@@ -4,7 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local EggConfig = require(ReplicatedStorage.Shared.Config.EggConfig)
 
-local Format = require(script.Parent.Format)
+local Format = require(ReplicatedStorage.Shared.Format)
 local Kit = require(script.Parent.Kit)
 
 local Odds = {}

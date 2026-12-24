@@ -18,7 +18,6 @@ local Kit = {}
 Kit.colors = table.freeze({
 	panel = Color3.fromRGB(35, 38, 48),
 	button = Color3.fromRGB(65, 110, 190),
-	row = Color3.fromRGB(60, 65, 80),
 	danger = Color3.fromRGB(190, 55, 55),
 	bonus = Color3.fromRGB(235, 160, 40),
 	text = Color3.new(1, 1, 1),
@@ -123,16 +122,6 @@ function Kit.button(parent: Instance, text: string, size: UDim2, color: Color3, 
 	round(button)
 	button.Activated:Connect(onActivated)
 	attach(button, parent)
-	return button
-end
-
--- Botão de lista: largura total, texto à esquerda, cresce conforme o texto.
-function Kit.row(parent: Instance, text: string, onActivated: () -> ()): TextButton
-	local button = Kit.button(parent, text, UDim2.new(1, 0, 0, 56), Kit.colors.row, onActivated)
-	button.AutomaticSize = Enum.AutomaticSize.Y
-	button.TextSize = Kit.textSize.small
-	button.TextXAlignment = Enum.TextXAlignment.Left
-	Kit.pad(button, 8)
 	return button
 end
 

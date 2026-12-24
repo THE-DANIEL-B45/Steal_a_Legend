@@ -31,7 +31,9 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - `src/server/DevTools.luau` creates `ServerStorage.Dev` in Studio only: `Dev:Invoke("hatchNow", player)`, `("setVelocidade", player, n)`, `("call", "Service", "fn", ...)`.
 - Studio falls back to in-memory data when DataStore API access is off, with a warning.
 - Rojo can miss a file replaced by `perl -i` or `sed -i`. If a script is missing or old in Studio, rewrite the file.
-- An item exists once in `PlayerData.items`; its `slot` field says where it is (nil = inventory).
+- An item exists once in `PlayerData.items`; its `slot` field says where it is. `slot` nil means the **Roblox Backpack**: `InventoryTools` mirrors those items as Tools. There is no custom inventory screen, by the owner's decision.
+- `SlotPrompts` (client) shows place, replace or hatch near the player's own slots; `TempleService` validates again using the Tool in hand.
+- Money, income and Velocidade are always shown as whole numbers, through `shared/Format`.
 - Subagents edit only their own area (see `MVP_Plano.md`); the coordinator owns `src/shared`, `Main` and `Contracts`.
 
 ## GDD markers
@@ -52,7 +54,7 @@ Steal an egg from a region in the corridor, which wakes its guardian; escape to 
 - **Income multipliers add, not multiply:** `income/s = biome base × (rarity + modifier bonus + quality bonus)`.
 - **Three separate rolls:** rarity and modifier are rolled when eggs renew at night; quality is rolled when the egg cracks. Egg appearance shows biome and rarity, never the creature.
 - **Rewards scale with income per second** (or treadmill gain per second for Velocidade), never with the current balance. This covers crates, boss, Índice and other rewards.
-- **Guardian hits:** the first knocks the player down and drops the egg with a 10 s timer; the second returns it to the nest. The count resets when the egg returns to the nest or changes owner. Bat hits don't count.
+- **Guardian hits:** both hits push and knock the player down. The first drops the egg with a 10 s timer and frees the guardian (next thief or back to the nest; it returns if the egg is recovered); the second returns the egg to the nest. The count resets when the egg returns to the nest or changes owner. Bat hits don't count.
 - **A follower stays in its slot** and keeps earning; replacing it in the slot stops it following.
 - **Night (every 5 min)** is the only time eggs respawn. It returns everyone to base, and carried stolen eggs are lost.
 - **Safe zone:** no stealing or bat use there, and temples can never be robbed.

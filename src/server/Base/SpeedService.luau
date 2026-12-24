@@ -15,12 +15,11 @@ local bindRemote = require(script.Parent.bindRemote)
 local isStandingOn = require(script.Parent.isStandingOn)
 
 local TICK_SECONDS = 0.25
-local UPDATE_SECONDS = 1 -- entre envios da Velocidade ao cliente
 
 -- Horários em Workspace:GetServerTimeNow(), porque o cliente recebe alguns deles.
 type State = {
 	steppedAt: number,
-	sentAt: number,
+	trainedSeconds: number, -- tempo na esteira ainda não convertido em Velocidade
 	nextBubbleAt: number?, -- nil fora da esteira
 	bubbleId: number,
 	bubbleExpiresAt: number?, -- nil = nenhuma bolha para clicar
@@ -45,9 +44,12 @@ local function step(player: Player, state: State)
 	end
 
 	local multiplier = if now < state.bonusEndsAt then SpeedConfig.bubbleMultiplier else 1
-	data.velocidade += SpeedService.getGainPerSecond(player) * multiplier * elapsed
-	if now - state.sentAt >= UPDATE_SECONDS then
-		state.sentAt = now
+	-- Segundos inteiros, para a Velocidade subir em valores redondos.
+	state.trainedSeconds += elapsed
+	local seconds = math.floor(state.trainedSeconds)
+	if seconds > 0 then
+		state.trainedSeconds -= seconds
+		data.velocidade += SpeedService.getGainPerSecond(player) * multiplier * seconds
 		services.DataService.markChanged(player)
 	end
 
@@ -98,7 +100,7 @@ end
 function SpeedService.playerReady(player: Player)
 	states[player] = {
 		steppedAt = Workspace:GetServerTimeNow(),
-		sentAt = 0,
+		trainedSeconds = 0,
 		bubbleId = 0,
 		bonusEndsAt = 0,
 		characterAdded = player.CharacterAdded:Connect(function(character: Model)

@@ -18,7 +18,7 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Velocidade inicial | 5 | GDD |
 | Velocidade de movimento base | 16 studs/s | Provisório (padrão do Roblox) |
 | Ovos carregados por vez | 1 | GDD |
-| Limite do inventário | 100 itens; cheio, não pega ovo | Provisório |
+| Limite da mochila | 100 itens; cheio, não pega ovo | Provisório |
 
 ## 2. Mundo (`WorldConfig`)
 
@@ -84,6 +84,7 @@ Cada ovo recebe no máximo um modificador (Provisório).
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Tempo do ovo caído no chão | 10 s | GDD |
+| Tempo segurando o botão para pegar um ovo | 1,5 s | GDD |
 | Distância para pegar um ovo | 10 | Provisório |
 | Folga do servidor nessa distância, por causa da latência | 4 | Provisório |
 | Distância do ovo caído até as bordas do corredor | 4 | Provisório |
@@ -115,7 +116,7 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 | Alcance do golpe | 5 | Provisório |
 | Velocidade extra máxima abaixo do requisito | 120% | Provisório |
 | Velocidade extra mínima abaixo do requisito | 5% | Provisório |
-| Distância atrás do jogador após ele recuperar o ovo | 20 | Provisório |
+| Distância atrás do ladrão ao alcançá-lo de longe | 20 | Provisório |
 | Velocidade ao voltar ao ninho ou alcançar um ladrão distante | 150 studs/s | Provisório |
 | Distância do guardião até as paredes | 3 | Provisório |
 | Tempo do jogador caído | 1,5 s | Provisório |
@@ -168,6 +169,8 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Preço do 7º slot | 15.000 | Provisório |
 | Preço do 8º slot | 40.000 | Provisório |
 | Máximo de slots | 8 | Provisório |
+| Distância para usar um slot do templo | 12 | Provisório |
+| Folga do servidor nessa distância | 4 | Provisório |
 | Valor de venda | 5× a renda por segundo | GDD |
 | Ganho offline | Desligado no MVP | Provisório |
 

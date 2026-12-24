@@ -37,6 +37,7 @@ return table.freeze({
 	modifiers = modifiers,
 	qualities = qualities,
 	droppedSeconds = 10, -- ovo no chão antes de voltar ao ninho
+	pickupHoldSeconds = 1.5, -- segurar o botão para pegar
 	pickupDistance = 10, -- [TESTAR]
 	pickupTolerance = 4, -- [TESTAR] folga na conferência do servidor, por causa da latência
 	dropMargin = 4, -- [TESTAR] do ovo no chão até as bordas do corredor

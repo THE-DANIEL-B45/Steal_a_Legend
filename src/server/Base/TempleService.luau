@@ -6,19 +6,22 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage.Shared
 local Contracts = require(script.Parent.Parent.Contracts)
+local EconomyConfig = require(Shared.Config.EconomyConfig)
 local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
 local bindRemote = require(script.Parent.bindRemote)
+local InventoryTools = require(script.Parent.InventoryTools)
 
--- O que está desenhado em um slot. Os campos de ovo são nil em criaturas.
-type Display = { itemId: string, model: Model, timer: TextLabel?, prompt: ProximityPrompt? }
+-- O que está desenhado em um slot. Só ovos têm timer.
+type Display = { itemId: string, model: Model, timer: TextLabel? }
 
 local TempleService = {}
 
 local services: Contracts.Services
 local displays: { [Player]: { [number]: Display } } = {}
+local characterAdded: { [Player]: RBXScriptConnection } = {}
 local folder: Folder
 local rng = Random.new()
 
@@ -45,15 +48,14 @@ local function clearSlot(player: Player, slot: number)
 end
 
 local function refreshEgg(display: Display, egg: Types.Egg)
-	local timer, prompt = display.timer, display.prompt
-	if not timer or not prompt or not egg.hatchAt then
+	local timer = display.timer
+	if not timer or not egg.hatchAt then
 		return
 	end
 	local remaining = math.max(0, math.ceil(egg.hatchAt - os.time()))
 	timer.Text = if remaining > 0
 		then string.format("%d:%02d", remaining // 60, remaining % 60)
 		else "Pronto!"
-	prompt.Enabled = remaining == 0
 end
 
 local function createTimer(model: Model): TextLabel
@@ -75,13 +77,74 @@ local function createTimer(model: Model): TextLabel
 	return label
 end
 
-local showItem: (player: Player, item: Types.Item) -> ()
+local function createModel(item: Types.Item): Model
+	return if item.kind == "egg"
+		then services.ModelService.createEgg(item.regionId, item.rarity, item.modifier)
+		else services.ModelService.createCreature(item.creatureId)
+end
 
-local function hatch(player: Player, itemId: string)
-	local data = services.DataService.get(player)
-	local egg = data and data.items[itemId]
-	if not data or not egg or egg.kind ~= "egg" or not egg.slot or not egg.hatchAt or egg.hatchAt > os.time() then
+local function syncTools(player: Player, data: Types.PlayerData)
+	InventoryTools.sync(player, data.items, createModel)
+end
+
+local function showItem(player: Player, item: Types.Item)
+	local slot = item.slot
+	local slots = displays[player]
+	local cframe = slot and services.WorldService.getSlotCFrame(player, slot)
+	if not slot or not slots or not cframe then
 		return
+	end
+	clearSlot(player, slot)
+
+	local model = createModel(item)
+	model:PivotTo(cframe)
+	local display: Display = { itemId = item.id, model = model }
+	slots[slot] = display
+
+	if item.kind == "egg" then
+		display.timer = createTimer(model)
+		refreshEgg(display, item)
+	end
+	model.Parent = folder
+end
+
+-- Perto o bastante do slot? Conferido pela posição no servidor.
+local function isNearSlot(player: Player, slot: number): boolean
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local cframe = services.WorldService.getSlotCFrame(player, slot)
+	if not cframe or not root or not root:IsA("BasePart") then
+		return false
+	end
+	return (root.Position - cframe.Position).Magnitude <= EconomyConfig.slotDistance + EconomyConfig.slotTolerance
+end
+
+-- Dados do jogador, se ele puder usar esse slot agora; senão, o motivo.
+local function checkSlot(player: Player, slot: any): (Types.PlayerData?, Types.Result)
+	local data = services.DataService.get(player)
+	if not data or not displays[player] then
+		return nil, fail("Seu progresso ainda está carregando.")
+	end
+	if type(slot) ~= "number" or slot % 1 ~= 0 then
+		return nil, fail("Pedido inválido.")
+	end
+	if slot < 1 or slot > data.slotCount then
+		return nil, fail("Esse slot ainda não está liberado.")
+	end
+	if not isNearSlot(player, slot) then
+		return nil, fail("Chegue mais perto do slot.")
+	end
+	return data, { ok = true }
+end
+
+local function hatchEgg(player: Player, slot: any): Types.Result
+	local data, result = checkSlot(player, slot)
+	if not data then
+		return result
+	end
+	local egg = findInSlot(data, slot)
+	if not egg or egg.kind ~= "egg" or not egg.hatchAt or egg.hatchAt > os.time() then
+		return fail("Esse ovo ainda não está pronto.")
 	end
 	local creature: Types.Creature = {
 		kind = "creature",
@@ -91,65 +154,25 @@ local function hatch(player: Player, itemId: string)
 		rarity = egg.rarity,
 		modifier = egg.modifier,
 		quality = Formulas.rollQuality(rng:NextNumber()),
-		slot = egg.slot,
+		slot = slot,
 	}
-	data.items[itemId] = creature
+	data.items[egg.id] = creature
 	services.DataService.markChanged(player)
 	Remotes.event("EggHatched"):FireClient(player, creature)
 	showItem(player, creature)
+	return result
 end
 
-function showItem(player: Player, item: Types.Item)
-	local slot = item.slot
-	local slots = displays[player]
-	local cframe = slot and services.WorldService.getSlotCFrame(player, slot)
-	if not slot or not slots or not cframe then
-		return
+-- Coloca no slot o item que está na mão do jogador.
+local function placeItem(player: Player, slot: any): Types.Result
+	local data, result = checkSlot(player, slot)
+	if not data then
+		return result
 	end
-	clearSlot(player, slot)
-
-	local model = if item.kind == "egg"
-		then services.ModelService.createEgg(item.regionId, item.rarity, item.modifier)
-		else services.ModelService.createCreature(item.creatureId)
-	model:PivotTo(cframe)
-	local display: Display = { itemId = item.id, model = model }
-	slots[slot] = display
-
-	if item.kind == "egg" then
-		local prompt = Instance.new("ProximityPrompt")
-		prompt.ObjectText = "Ovo"
-		prompt.ActionText = "Chocar"
-		prompt.RequiresLineOfSight = false
-		prompt.Parent = model.PrimaryPart
-		prompt.Triggered:Connect(function(triggeredBy: Player)
-			if triggeredBy == player then
-				hatch(player, item.id)
-			end
-		end)
-		display.prompt = prompt
-		display.timer = createTimer(model)
-		refreshEgg(display, item)
-	end
-	model.Parent = folder
-end
-
-local function placeItem(player: Player, itemId: any, slot: any): Types.Result
-	local data = services.DataService.get(player)
-	if not data or not displays[player] then
-		return fail("Seu progresso ainda está carregando.")
-	end
-	if type(itemId) ~= "string" or type(slot) ~= "number" or slot % 1 ~= 0 then
-		return fail("Pedido inválido.")
-	end
-	if slot < 1 or slot > data.slotCount then
-		return fail("Esse slot ainda não está liberado.")
-	end
-	local item = data.items[itemId]
-	if not item then
-		return fail("Item não encontrado.")
-	end
-	if item.slot then
-		return fail("Esse item já está em um slot.")
+	local heldId = InventoryTools.getHeldId(player)
+	local item = heldId and data.items[heldId]
+	if not item or item.slot then
+		return fail("Equipe um ovo ou uma criatura primeiro.")
 	end
 
 	local previous = findInSlot(data, slot)
@@ -169,7 +192,8 @@ local function placeItem(player: Player, itemId: any, slot: any): Types.Result
 	end
 	services.DataService.markChanged(player)
 	showItem(player, item)
-	return { ok = true }
+	syncTools(player, data)
+	return result
 end
 
 function TempleService.init(given: Contracts.Services)
@@ -181,6 +205,7 @@ end
 
 function TempleService.start()
 	bindRemote("PlaceItem", placeItem)
+	bindRemote("HatchEgg", hatchEgg)
 	task.spawn(function()
 		while true do
 			task.wait(1)
@@ -209,9 +234,18 @@ function TempleService.playerReady(player: Player)
 	for _, item in data.items do
 		showItem(player, item)
 	end
+	characterAdded[player] = player.CharacterAdded:Connect(function()
+		InventoryTools.rebuild(player, data.items, createModel)
+	end)
+	InventoryTools.rebuild(player, data.items, createModel)
 end
 
 function TempleService.playerRemoving(player: Player)
+	if characterAdded[player] then
+		characterAdded[player]:Disconnect()
+		characterAdded[player] = nil
+	end
+	InventoryTools.clear(player)
 	local slots = displays[player]
 	displays[player] = nil
 	if slots then
@@ -229,6 +263,7 @@ function TempleService.addEgg(player: Player, regionId: number, rarity: string, 
 	local id = HttpService:GenerateGUID(false)
 	data.items[id] = { kind = "egg", id = id, regionId = regionId, rarity = rarity, modifier = modifier }
 	services.DataService.markChanged(player)
+	syncTools(player, data)
 	return true
 end
 

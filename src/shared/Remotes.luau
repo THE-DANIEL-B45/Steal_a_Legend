@@ -4,9 +4,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 -- Cliente pede, servidor valida e responde com Types.Result. O serviço indicado é quem atende.
--- Pegar ovo, chocar e coletar não estão aqui: usam ProximityPrompt ou posição, só no servidor.
+-- Pegar ovo e coletar não estão aqui: usam ProximityPrompt ou posição, só no servidor.
 local FUNCTIONS = {
-	"PlaceItem", -- TempleService (itemId: string, slot: number)
+	"PlaceItem", -- TempleService (slot: number) usa o item equipado na mão
+	"HatchEgg", -- TempleService (slot: number)
 	"SetFollower", -- TempleService (itemId: string?) nil = nenhum
 	"SellCreature", -- TempleService (itemId: string)
 	"BuySlots", -- TempleService ()

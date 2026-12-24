@@ -1,6 +1,7 @@
 -- Testes das regras puras, fora do Studio. Uso: luau tests/run.luau
 local CreatureConfig = require("../src/shared/Config/CreatureConfig")
 local EggConfig = require("../src/shared/Config/EggConfig")
+local Format = require("../src/shared/Format")
 local Formulas = require("../src/shared/Formulas")
 local GuardianConfig = require("../src/shared/Config/GuardianConfig")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
@@ -59,6 +60,13 @@ test("toda raridade tem criatura em cada região", function()
 		for _, rarity in EggConfig.rarities do
 			Formulas.rollCreature(regionId, rarity.id, 0.999)
 		end
+	end
+end)
+
+test("números sem casas decimais até um milhão", function()
+	for value, expected in { [0] = "0", [12.5] = "13", [999.4] = "999", [1234.5] = "1.235", [999999] = "999.999", [3450000] = "3,4 mi" } do
+		local text = Format.number(value)
+		assert(text == expected, `{value}: esperado {expected}, veio {text}`)
 	end
 end)
 

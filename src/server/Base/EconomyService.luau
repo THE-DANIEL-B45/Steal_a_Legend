@@ -22,15 +22,16 @@ end
 
 local function step(player: Player, state: State)
 	local now = os.clock()
-	local elapsed = now - state.accruedAt
-	state.accruedAt = now
+	-- Segundos inteiros, para a renda subir em valores redondos.
+	local seconds = math.floor(now - state.accruedAt)
+	state.accruedAt += seconds
 	local data = services.DataService.get(player)
 	if not data then
 		return
 	end
 
 	local income = EconomyService.getIncome(player)
-	data.pendingMoney += income * elapsed
+	data.pendingMoney += income * seconds
 
 	-- Só reais inteiros vão para o saldo; a fração continua pendente.
 	local amount = math.floor(data.pendingMoney)

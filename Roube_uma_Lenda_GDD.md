@@ -58,8 +58,10 @@ O comprimento do corredor e os multiplicadores de movimento devem ser calibrados
 - Cada região tem **6 ovos**.
 - A aparência do ovo indica **bioma e raridade**. Ele nunca revela a criatura.
 - Um ovo gera qualquer criatura da sua raridade naquele bioma.
-- O jogador carrega **um ovo por vez**, na mão.
-- Ao entrar na zona segura, o ovo vai para o inventário. Dali o jogador o coloca em um slot livre ou no lugar de uma criatura.
+- Para pegar um ovo, no ninho ou caído no chão, o jogador segura o botão por **1,5 s**.
+- Durante a fuga, o jogador carrega **um ovo roubado por vez**, na mão.
+- Ao entrar na zona segura, o ovo vai para o **inventário padrão do Roblox** (a mochila com a hotbar 1, 2, 3...). Não existe uma tela de inventário própria.
+- Para usar um ovo ou uma criatura do inventário, o jogador o equipa na mão e chega perto de um slot do templo. Aparece a opção de **colocar**, se o slot estiver vazio, ou de **substituir**, se houver uma criatura nele. Um ovo que ainda está chocando não pode ser substituído.
 - Os ovos só reaparecem quando cai a noite.
 
 ### Raridades
@@ -115,6 +117,7 @@ Todas as chances (raridade, modificador e qualidade) ficam visíveis em uma tela
 ### Perseguição
 - Há **um guardião por região**, que acorda quando um ovo é roubado.
 - Ele persegue um jogador por vez. Outros podem roubar enquanto ele está ocupado.
+- Ele só persegue quem está com um ovo na mão. Se o ovo cai, ele não fica esperando: vai atrás de outro ladrão ou volta ao ninho.
 - Ao terminar, volta rapidamente ao ninho e vai atrás do próximo ladrão.
 - Se o próximo ladrão já estiver longe, o guardião acelera até ficar um pouco atrás dele, deixando chance de fuga.
 - Quando o jogador chega à zona segura, o guardião desiste e o ovo é dele.
@@ -122,9 +125,9 @@ Todas as chances (raridade, modificador e qualidade) ficam visíveis em uma tela
 ### O que acontece ao ser atingido
 | Situação                              | Resultado                                                                                           |
 | ------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Primeiro golpe (ataque ou habilidade) | Knockback e queda. O ovo fica no chão com um contador de 10 s. O jogador se levanta no mesmo lugar. |
-| Recuperou o ovo                       | A fuga continua. O guardião avança quase instantaneamente até um pouco atrás do jogador.            |
-| Segundo golpe do guardião             | O ovo volta ao ninho e o guardião retorna rapidamente. O jogador continua onde está.                |
+| Primeiro golpe (ataque ou habilidade) | Empurrão curto e queda. O ovo fica no chão com um contador de 10 s e o jogador se levanta praticamente no mesmo lugar. O guardião vai atrás de outro ladrão ou volta ao ninho. |
+| Recuperou o ovo | A fuga continua. O guardião volta a persegui-lo e avança quase instantaneamente até um pouco atrás dele. Se estiver atrás de outro ladrão, termina essa perseguição antes. |
+| Segundo golpe do guardião | O mesmo empurrão e queda do primeiro. O ovo volta ao ninho e o guardião retorna rapidamente. |
 | Contador chega a zero                 | O ovo volta ao ninho.                                                                               |
 
 A contagem de golpes zera quando o ovo volta ao ninho ou muda de dono. Golpes de bastão não contam.
@@ -298,9 +301,10 @@ Dinheiro, Velocidade, contador da noite, contador do chefe e alerta de persegui�
 | 2x Dinheiro | Atalho para o passe de 29 Robux. |
 
 ### Outras telas
-Inventário, loja do spawn (venda), tela de probabilidades, popup do evento e revelação do ovo.
+Loja do spawn (venda), tela de probabilidades, popup do evento e revelação do ovo.
 
 ### Diretrizes
+- Dinheiro, renda e Velocidade aparecem sempre como números inteiros, arredondados. A partir de 1 milhão, são abreviados (3,4 mi).
 - Criar a interface como um **kit único** de botões, janelas, fontes e cores.
 - Priorizar o celular: botões grandes e telas com poucos toques.
 

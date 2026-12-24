@@ -22,7 +22,8 @@ Sem VFX, SFX ou arte final. O cenário é feito de blocos, a UI é a mais simple
 ### Ovos
 - 6 por região, no final dela. A cor indica bioma e raridade, sem revelar a criatura.
 - Raridade e modificador são sorteados quando os ovos são renovados; a qualidade, quando o ovo racha.
-- O jogador carrega um ovo por vez. Ao entrar na zona segura, ele vai para o inventário.
+- Segurar o botão por 1,5 s pega o ovo. O jogador carrega um ovo roubado por vez e, ao entrar na zona segura, ele vai para a mochila do Roblox (hotbar).
+- Com o item equipado, chegar perto de um slot mostra a opção de colocar ou substituir.
 
 ### Criaturas
 Uma por raridade em cada região: 6 por região, 12 no total. A raridade de cada uma é provisória.
@@ -60,7 +61,7 @@ Uma por raridade em cada região: 6 por região, 12 no total. A raridade de cada
 
 ### UI básica
 - HUD: dinheiro, Velocidade, contador da noite e alerta de perseguição.
-- Telas: inventário, venda, upgrades, resultado do choque e probabilidades.
+- Telas: criaturas (renda e seguidor, etapa 4), venda, upgrades, resultado do choque e probabilidades.
 - Botões grandes, que funcionem no celular.
 
 ## 3. O que fica para depois

@@ -5,8 +5,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Formulas = require(ReplicatedStorage.Shared.Formulas)
 local Types = require(ReplicatedStorage.Shared.Types)
 
-local Format = require(script.Parent.Format)
-local ItemText = require(script.Parent.ItemText)
+local Format = require(ReplicatedStorage.Shared.Format)
+local ItemText = require(ReplicatedStorage.Shared.ItemText)
 local Kit = require(script.Parent.Kit)
 
 local HatchPopup = {}

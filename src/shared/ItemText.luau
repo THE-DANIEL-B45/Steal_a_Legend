@@ -1,14 +1,12 @@
 --!strict
 -- Textos que descrevem um ovo ou uma criatura.
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Shared = ReplicatedStorage.Shared
-local CreatureConfig = require(Shared.Config.CreatureConfig)
-local Formulas = require(Shared.Formulas)
-local RegionConfig = require(Shared.Config.RegionConfig)
-local Types = require(Shared.Types)
+local CreatureConfig = require("./Config/CreatureConfig")
+local Formulas = require("./Formulas")
+local RegionConfig = require("./Config/RegionConfig")
+local Types = require("./Types")
 
-local Format = require(script.Parent.Format)
+local Format = require("./Format")
 
 local SEPARATOR = " · "
 local NO_MODIFIER = "Nenhum"
@@ -26,16 +24,15 @@ end
 
 function ItemText.title(item: Types.Item): string
 	if item.kind == "egg" then
-		return `Ovo: {RegionConfig[item.regionId].name}`
+		return `Ovo {item.rarity}`
 	end
 	return creatureName(item.creatureId)
 end
 
 function ItemText.details(item: Types.Item): string
-	local details = { item.rarity }
-	if item.kind == "creature" then
-		table.insert(details, item.quality)
-	end
+	local details = if item.kind == "egg"
+		then { RegionConfig[item.regionId].name }
+		else { item.rarity, item.quality }
 	if item.modifier ~= NO_MODIFIER then
 		table.insert(details, item.modifier)
 	end

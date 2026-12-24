@@ -8,23 +8,22 @@ local UI = script.Parent:WaitForChild("UI")
 local Bubble = require(UI.Bubble)
 local HatchPopup = require(UI.HatchPopup)
 local Hud = require(UI.Hud)
-local Inventory = require(UI.Inventory)
 local Odds = require(UI.Odds)
+local SlotPrompts = require(UI.SlotPrompts)
 local Toast = require(UI.Toast)
 
 local TICK_SECONDS = 0.25
 
 Toast.start()
-Inventory.start()
 Odds.start()
 HatchPopup.start()
 Bubble.start()
-Hud.start(Inventory.open, Odds.open)
+Hud.start(Odds.open)
 
 -- Avisos enviados antes desta linha ficam guardados até a conexão.
 Remotes.event("StateChanged").OnClientEvent:Connect(function(state)
 	Hud.update(state)
-	Inventory.update(state)
+	SlotPrompts.update(state)
 	Bubble.update(state)
 end)
 Remotes.event("NightChanged").OnClientEvent:Connect(Hud.setNight)
@@ -38,7 +37,7 @@ print("[Cliente] iniciado")
 -- Contadores de tempo de todas as telas.
 while true do
 	Hud.tick()
-	Inventory.tick()
+	SlotPrompts.tick()
 	Bubble.tick()
 	task.wait(TICK_SECONDS)
 end

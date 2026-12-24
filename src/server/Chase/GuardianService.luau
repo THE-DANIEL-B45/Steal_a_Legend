@@ -29,7 +29,6 @@ type Guardian = {
 	queue: { Run },
 	current: Run?,
 	rushing: boolean, -- avançando até ficar recoverDistance atrás do alvo
-	eggPosition: Vector3, -- último lugar em que o alvo estava com o ovo
 }
 
 local GuardianService = {}
@@ -88,7 +87,6 @@ local function chooseNext(guardian: Guardian, rushIfFar: boolean)
 			local distance = flatten(living.root.Position - guardian.position).Magnitude
 			guardian.current = run
 			guardian.rushing = rushIfFar and distance > GuardianConfig.recoverDistance
-			guardian.eggPosition = living.root.Position
 			Remotes.event("ChaseChanged"):FireClient(run.player, guardian.regionId)
 			return
 		end
@@ -101,14 +99,16 @@ local function hit(run: Run, direction: Vector3)
 		services.EggService.returnEgg(run.player)
 	else
 		services.EggService.dropEgg(run.player)
-		services.CombatService.knockDown(run.player, direction)
 	end
+	services.CombatService.knockDown(run.player, direction)
 end
 
 local function chase(guardian: Guardian, run: Run, dt: number)
 	local player = run.player
 	if not services.EggService.isCarrying(player) then
-		moveTowards(guardian, guardian.eggPosition, GuardianConfig.rushSpeed * dt, GuardianConfig.hitDistance)
+		-- O ovo caiu: a fuga espera na fila, com os golpes já contados, e o guardião fica livre.
+		clearCurrent(guardian)
+		table.insert(guardian.queue, run)
 		return
 	end
 	local living = getLiving(player)
@@ -117,7 +117,6 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 		return
 	end
 	local target = living.root.Position
-	guardian.eggPosition = target
 
 	if guardian.rushing then
 		-- Atrás é para o fundo do corredor, longe da zona segura.
@@ -157,8 +156,12 @@ local function update(guardian: Guardian, dt: number)
 	local run = guardian.current
 	if run then
 		chase(guardian, run, dt)
-	elseif moveTowards(guardian, guardian.home.Position, GuardianConfig.rushSpeed * dt, 0) and #guardian.queue == 0 then
-		goToSleep(guardian)
+	elseif moveTowards(guardian, guardian.home.Position, GuardianConfig.rushSpeed * dt, 0) then
+		if #guardian.queue == 0 then
+			goToSleep(guardian)
+		else
+			guardian.model:PivotTo(guardian.home)
+		end
 	end
 end
 
@@ -182,7 +185,6 @@ function GuardianService.start()
 			queue = {},
 			current = nil,
 			rushing = false,
-			eggPosition = home.Position,
 		}
 		goToSleep(guardian)
 		guardian.model.Parent = folder
@@ -209,14 +211,6 @@ function GuardianService.eggStolen(player: Player, regionId: number)
 	if guardian.state == "asleep" then
 		guardian.state = "waking"
 		guardian.wakesAt = os.clock() + GuardianConfig.wakeSeconds
-	end
-end
-
-function GuardianService.eggRecovered(player: Player, regionId: number)
-	local guardian = guardians[regionId]
-	local run = guardian.current
-	if run and run.player == player then
-		guardian.rushing = true
 	end
 end
 

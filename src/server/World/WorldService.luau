@@ -367,6 +367,7 @@ function WorldService.playerReady(player: Player)
 	for _, base in bases do
 		if not base.owner then
 			base.owner = player
+			base.model:SetAttribute("OwnerUserId", player.UserId)
 			base.sign.Text = player.DisplayName
 			player.RespawnLocation = base.spawnLocation
 			showOpenSlots(base, EconomyConfig.startSlots)
@@ -381,6 +382,7 @@ function WorldService.playerRemoving(player: Player)
 	local base = findBase(player)
 	if base then
 		base.owner = nil
+		base.model:SetAttribute("OwnerUserId", nil)
 		base.sign.Text = "Base livre"
 		showOpenSlots(base, 0)
 	end

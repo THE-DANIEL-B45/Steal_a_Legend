@@ -13,7 +13,7 @@ return table.freeze({
 	minExtraSpeed = 0.05,
 
 	hitDistance = 5, -- [TESTAR]
-	recoverDistance = 20, -- [TESTAR] distância atrás do jogador após recuperar o ovo
+	recoverDistance = 20, -- [TESTAR] distância atrás do ladrão ao alcançá-lo de longe
 	rushSpeed = 150, -- [TESTAR] studs/s ao voltar ao ninho ou se aproximar de um ladrão distante
 	-- Do centro do guardião às bordas do corredor. Precisa ser menor que hitDistance, senão quem
 	-- corre encostado na parede nunca é atingido. [TESTAR]

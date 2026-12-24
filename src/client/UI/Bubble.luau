@@ -8,7 +8,7 @@ local Remotes = require(Shared.Remotes)
 local SpeedConfig = require(Shared.Config.SpeedConfig)
 local Types = require(Shared.Types)
 
-local Format = require(script.Parent.Format)
+local Format = require(ReplicatedStorage.Shared.Format)
 local Kit = require(script.Parent.Kit)
 local Toast = require(script.Parent.Toast)
 

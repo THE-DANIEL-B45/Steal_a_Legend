@@ -7,7 +7,7 @@ local Shared = ReplicatedStorage.Shared
 local RegionConfig = require(Shared.Config.RegionConfig)
 local Types = require(Shared.Types)
 
-local Format = require(script.Parent.Format)
+local Format = require(ReplicatedStorage.Shared.Format)
 local Kit = require(script.Parent.Kit)
 
 local BUTTON_SIZE = UDim2.fromOffset(120, 52)
@@ -23,7 +23,7 @@ local nightLabel: TextLabel
 local nightChangesAt: number?
 local isNight = false
 
-function Hud.start(openInventory: () -> (), openOdds: () -> ())
+function Hud.start(openOdds: () -> ())
 	local screen = Kit.screen("Hud", 0)
 
 	local stats = Kit.panel(screen, UDim2.fromOffset(190, 0))
@@ -69,13 +69,12 @@ function Hud.start(openInventory: () -> (), openOdds: () -> ())
 	buttons.AutomaticSize = Enum.AutomaticSize.Y
 	Kit.stack(buttons, Kit.gap)
 	buttons.Parent = screen
-	Kit.button(buttons, "Inventário", BUTTON_SIZE, Kit.colors.button, openInventory)
 	Kit.button(buttons, "Chances", BUTTON_SIZE, Kit.colors.button, openOdds)
 end
 
 function Hud.update(state: Types.PlayerState)
 	moneyLabel.Text = `${Format.number(state.money)}`
-	pendingLabel.Text = `A coletar: ${Format.number(state.pendingMoney)}`
+	pendingLabel.Text = `A coletar: ${Format.number(math.floor(state.pendingMoney))}`
 	incomeLabel.Text = `Renda: ${Format.number(state.incomePerSecond)}/s`
 	velocidadeLabel.Text = `Velocidade: {Format.number(state.velocidade)}`
 end

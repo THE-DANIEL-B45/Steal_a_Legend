@@ -75,12 +75,13 @@ local function endRun(egg: Egg)
 	end
 end
 
+-- Mão esquerda: a direita fica livre para o item equipado da mochila.
 local function showInHand(egg: Egg, character: Model)
 	local model = newModel(egg)
 	local size = model:GetExtentsSize()
 	local hand = (
-		character:FindFirstChild("RightHand")
-		or character:FindFirstChild("Right Arm")
+		character:FindFirstChild("LeftHand")
+		or character:FindFirstChild("Left Arm")
 		or character:FindFirstChild("HumanoidRootPart")
 	) :: BasePart
 	-- Em pé, à frente da mão.
@@ -143,9 +144,7 @@ local function pickUp(player: Player, egg: Egg)
 	runs[player] = egg
 	showInHand(egg, living.character)
 
-	if recovered then
-		services.GuardianService.eggRecovered(player, egg.regionId)
-	else
+	if not recovered then
 		services.GuardianService.eggStolen(player, egg.regionId)
 	end
 end
@@ -158,6 +157,7 @@ local function showOnGround(egg: Egg, cframe: CFrame): Model
 	prompt.ActionText = "Pegar ovo"
 	prompt.ObjectText = `Ovo {egg.rarity}`
 	prompt.MaxActivationDistance = EggConfig.pickupDistance
+	prompt.HoldDuration = EggConfig.pickupHoldSeconds
 	prompt.RequiresLineOfSight = false
 	prompt.Triggered:Connect(function(player: Player)
 		pickUp(player, egg)
