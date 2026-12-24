@@ -1,7 +1,6 @@
 --!strict
 return table.freeze({
 	height = 15, -- 3x o jogador
-	nestDistance = 18, -- [TESTAR] distância até os ovos
 	wakeSeconds = 1, -- [TESTAR]
 	hitsToReturnEgg = 2,
 

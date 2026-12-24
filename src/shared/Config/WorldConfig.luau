@@ -8,8 +8,10 @@ return table.freeze({
 	baseDepth = 50,
 	baseSpacing = 32, -- entre os centros de bases vizinhas
 	corridorWidth = 80,
-	regionLength = 75,
-	eggOffsetInRegion = 50, -- do começo da região até o centro do ninho
-	eggSideOffset = 20, -- do meio do corredor até o ninho
+	regionLength = 90,
+	guardianOffsetInRegion = 58, -- do começo da região até o guardião
+	guardianSideOffset = 20, -- do meio do corredor até o guardião
+	eggRadius = 14, -- do guardião até cada ovo
+	eggArcDegrees = 200, -- arco dos ovos, centrado na frente do guardião
 	wallHeight = 30,
 })

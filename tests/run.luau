@@ -73,8 +73,11 @@ end)
 -- Fuga em linha reta, sem investida. Devolve true se o jogador chegou à zona segura.
 local function escapes(regionId, velocidade, walkSpeed)
 	local dt = 1 / 60
-	local remaining = WorldConfig.eggOffsetInRegion + (regionId - 1) * WorldConfig.regionLength
-	local gap = GuardianConfig.nestDistance + walkSpeed * GuardianConfig.wakeSeconds
+	-- Ovo da frente do arco, o mais perto da saída.
+	local remaining = (regionId - 1) * WorldConfig.regionLength
+		+ WorldConfig.guardianOffsetInRegion
+		- WorldConfig.eggRadius
+	local gap = WorldConfig.eggRadius + walkSpeed * GuardianConfig.wakeSeconds
 	remaining -= walkSpeed * GuardianConfig.wakeSeconds
 	while remaining > 0 do
 		local speed = Formulas.guardianSpeed(walkSpeed, velocidade, RegionConfig[regionId].requirement, gap)

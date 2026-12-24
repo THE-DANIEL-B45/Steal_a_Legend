@@ -3,16 +3,16 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
--- Cliente pede, servidor valida e responde com Types.Result.
+-- Cliente pede, servidor valida e responde com Types.Result. O serviço indicado é quem atende.
+-- Pegar ovo, chocar e coletar não estão aqui: usam ProximityPrompt ou posição, só no servidor.
 local FUNCTIONS = {
-	"PlaceItem", -- (itemId: string, slot: number)
-	"HatchEgg", -- (itemId: string)
-	"SetFollower", -- (itemId: string?) nil = nenhum
-	"SellCreature", -- (itemId: string)
-	"BuySlots", -- ()
-	"BuyTreadmill", -- ()
-	"ClickBubble", -- (bubbleId: number)
-	"SwingBat", -- ()
+	"PlaceItem", -- TempleService (itemId: string, slot: number)
+	"SetFollower", -- TempleService (itemId: string?) nil = nenhum
+	"SellCreature", -- TempleService (itemId: string)
+	"BuySlots", -- TempleService ()
+	"BuyTreadmill", -- SpeedService ()
+	"ClickBubble", -- SpeedService (bubbleId: number)
+	"SwingBat", -- CombatService ()
 }
 
 -- Servidor avisa o cliente. Horários em workspace:GetServerTimeNow().

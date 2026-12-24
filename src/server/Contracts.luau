@@ -29,11 +29,19 @@ export type WorldService = Service & {
 	sendToBase: (player: Player) -> (),
 }
 
+-- Modelos simples de teste. Todos: PrimaryPart definido, ancorados, sem colisão, sem Parent,
+-- pivô no centro da base e frente em -Z.
+export type ModelService = Service & {
+	createEgg: (regionId: number, rarity: string, modifier: string) -> Model, -- não revela a criatura
+	createCreature: (creatureId: string) -> Model, -- cabe em 5 x 5 studs
+	createGuardian: (regionId: number) -> Model, -- altura de GuardianConfig.height
+}
+
 export type DataService = Service & {
 	load: (player: Player) -> boolean, -- false = não entrar com dados vazios
 	release: (player: Player) -> (), -- salva e solta a trava
 	get: (player: Player) -> Types.PlayerData?,
-	markChanged: (player: Player) -> (), -- reenvia StateChanged ao cliente
+	markChanged: (player: Player) -> (), -- reenvia StateChanged, juntando chamadas próximas
 }
 
 export type EconomyService = Service & {
@@ -81,6 +89,7 @@ export type NightService = Service & {
 
 export type Services = {
 	WorldService: WorldService,
+	ModelService: ModelService,
 	DataService: DataService,
 	EconomyService: EconomyService,
 	TempleService: TempleService,

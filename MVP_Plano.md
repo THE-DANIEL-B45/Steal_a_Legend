@@ -1,6 +1,6 @@
 # Plano do MVP: Roube uma Lenda
 
-**Status:** etapa 1 concluída e confirmada no Studio. Etapa 2 (mapa em blocos) pronta, aguardando aprovação do espaço.
+**Status:** etapas 1 e 2 concluídas, mapa aprovado. Etapa 3 em andamento.
 **Fonte das regras:** `Roube_uma_Lenda_GDD.md`. **Números:** `MVP_Parametros.md`.
 
 ## 1. Objetivo
@@ -104,7 +104,7 @@ src/
 | Agente | Área | Pode editar |
 |---|---|---|
 | **Mestre** | Contratos, configs, integração, testes no Studio e commits | `src/shared` e inicialização |
-| **A: Mundo e UI** | Mapa em blocos, modelos simples e telas | `src/server/World`, `src/client` |
+| **A: Mundo e UI** | Mapa em blocos, modelos simples (ModelService) e telas | `src/server/World`, `src/client` |
 | **B: Base e economia** | Dados, economia, templo e Velocidade | `src/server/Data`, `src/server/Base` |
 | **C: Fuga** | Ovos, guardiões, bastão e noite | `src/server/Chase` |
 

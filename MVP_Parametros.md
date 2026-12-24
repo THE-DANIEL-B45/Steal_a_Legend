@@ -27,14 +27,16 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Praça (largura × profundidade) | 264 × 90 | Provisório |
 | Base de cada jogador (largura × profundidade) | 26 × 50 | Provisório |
 | Largura do corredor | 80 | Provisório |
-| Comprimento de cada região | 75 | Provisório |
+| Comprimento de cada região | 90 | Provisório |
 | Espaço entre bases vizinhas, de centro a centro | 32 | Provisório |
 | Altura das paredes | 30 | Provisório |
-| Distância do meio do corredor ao ninho | 20 | Provisório |
-| Distância da linha segura aos ovos da região 1 | 50, lado esquerdo | Provisório |
-| Distância da linha segura aos ovos da região 2 | 125, lado direito | Provisório |
+| Distância do meio do corredor ao guardião | 20 | Provisório |
+| Distância do guardião a cada ovo | 14, em arco de 200° na frente e nos lados | Provisório |
+| Espaço livre atrás do guardião | 25 | Provisório |
+| Distância da linha segura aos ovos da região 1 | 45 a 60, lado esquerdo | Provisório |
+| Distância da linha segura aos ovos da região 2 | 135 a 150, lado direito | Provisório |
 
-Com 7 regiões de 75 studs e multiplicador 2,2, ir e voltar pelo corredor inteiro leva cerca de 30 s, metade da meta de 1 minuto do GDD, que está marcada como [TESTAR].
+Com 7 regiões de 90 studs e multiplicador 2,2, ir e voltar pelo corredor inteiro leva cerca de 35 s, abaixo da meta de 1 minuto do GDD, que está marcada como [TESTAR].
 
 ## 3. Regiões (`RegionConfig`)
 
@@ -105,7 +107,6 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Altura | 15 (3× o jogador) | Exemplo do GDD |
-| Distância inicial até os ovos | 18 | Provisório |
 | Tempo para acordar | 1 s | Provisório |
 | Distância mantida quando o jogador atinge o requisito | 8 | Provisório |
 | Velocidade para manter a pressão, enquanto estiver mais longe que isso | 1,15× o movimento do jogador | Provisório |
@@ -119,7 +120,7 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 **Fórmula provisória, abaixo do requisito:**
 velocidade do guardião = movimento do jogador × (1 + maior valor entre 5% e 120% × (1 − Velocidade ÷ requisito))
 
-Na conta, sem a investida, dá para escapar da região 2 em linha reta a partir de 156 de Velocidade, segundo a simulação em `tests/run.luau`.
+Na conta, sem a investida, dá para escapar da região 2 em linha reta a partir de 165 de Velocidade, segundo a simulação em `tests/run.luau`.
 
 ### Investida do Minotauro
 | Parâmetro | Valor | Origem |

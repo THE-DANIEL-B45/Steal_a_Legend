@@ -5,9 +5,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 
+local DevTools = require(script.Parent.DevTools)
+
 -- Ordem de inicialização: { pasta, módulo }.
 local SERVICES = {
 	{ "World", "WorldService" },
+	{ "World", "ModelService" },
 	{ "Data", "DataService" },
 	{ "Base", "EconomyService" },
 	{ "Base", "TempleService" },
@@ -44,6 +47,8 @@ for _, service in loaded do
 		service.start()
 	end
 end
+
+DevTools.create(services)
 
 local ready: { [Player]: boolean } = {}
 local releasing: { [Player]: boolean } = {}

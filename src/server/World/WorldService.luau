@@ -8,7 +8,6 @@ local Workspace = game:GetService("Workspace")
 
 local Config = ReplicatedStorage.Shared.Config
 local EconomyConfig = require(Config.EconomyConfig)
-local GuardianConfig = require(Config.GuardianConfig)
 local RegionConfig = require(Config.RegionConfig)
 local WorldConfig = require(Config.WorldConfig)
 
@@ -420,30 +419,26 @@ function WorldService.getShopCounter(): BasePart
 	return shopCounter
 end
 
-local function nestCenter(regionId: number): Vector3
+-- No chão, virado para a saída, com espaço livre atrás.
+function WorldService.getGuardianCFrame(regionId: number): CFrame
 	local side = if RegionConfig[regionId].eggSide == "Left" then -1 else 1
-	local z = -((regionId - 1) * WorldConfig.regionLength + WorldConfig.eggOffsetInRegion)
-	return Vector3.new(side * WorldConfig.eggSideOffset, 0, z)
+	local z = -((regionId - 1) * WorldConfig.regionLength + WorldConfig.guardianOffsetInRegion)
+	local position = Vector3.new(side * WorldConfig.guardianSideOffset, 0, z)
+	return CFrame.lookAt(position, position + Vector3.zAxis)
 end
 
--- Duas colunas, no chão.
+-- Em arco ao redor do guardião, no chão, sem ovos atrás dele.
 function WorldService.getEggCFrames(regionId: number): { CFrame }
-	local center = nestCenter(regionId)
+	local guardian = WorldService.getGuardianCFrame(regionId)
 	local count = RegionConfig[regionId].eggCount
-	local rows = math.ceil(count / 2)
+	local arc = math.rad(WorldConfig.eggArcDegrees)
 	local cframes = {}
 	for index = 1, count do
-		local column = if index % 2 == 1 then -4 else 4
-		local row = (math.ceil(index / 2) - (rows + 1) / 2) * 8
-		table.insert(cframes, CFrame.new(center + Vector3.new(column, 0, row)))
+		local progress = if count > 1 then (index - 1) / (count - 1) else 0.5
+		local angle = (progress - 0.5) * arc
+		table.insert(cframes, guardian * CFrame.Angles(0, angle, 0) * CFrame.new(0, 0, -WorldConfig.eggRadius))
 	end
 	return cframes
-end
-
--- Atrás dos ovos, no chão, virado para a saída.
-function WorldService.getGuardianCFrame(regionId: number): CFrame
-	local position = nestCenter(regionId) - Vector3.new(0, 0, GuardianConfig.nestDistance)
-	return CFrame.lookAt(position, position + Vector3.zAxis)
 end
 
 function WorldService.isInSafeZone(position: Vector3): boolean
