@@ -4,6 +4,7 @@ local EggConfig = require("../src/shared/Config/EggConfig")
 local Formulas = require("../src/shared/Formulas")
 local GuardianConfig = require("../src/shared/Config/GuardianConfig")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
+local WorldConfig = require("../src/shared/Config/WorldConfig")
 
 local passed, failed = 0, 0
 local function test(name, callback)
@@ -72,7 +73,7 @@ end)
 -- Fuga em linha reta, sem investida. Devolve true se o jogador chegou à zona segura.
 local function escapes(regionId, velocidade, walkSpeed)
 	local dt = 1 / 60
-	local remaining = 130 + (regionId - 1) * 150
+	local remaining = WorldConfig.eggOffsetInRegion + (regionId - 1) * WorldConfig.regionLength
 	local gap = GuardianConfig.nestDistance + walkSpeed * GuardianConfig.wakeSeconds
 	remaining -= walkSpeed * GuardianConfig.wakeSeconds
 	while remaining > 0 do

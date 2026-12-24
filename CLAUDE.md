@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. Only the foundation exists so far: configs, types, remotes, pure formulas, service contracts and the server bootstrap.
+"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. So far there is the foundation (configs, types, remotes, pure formulas, service contracts, server bootstrap) and the blockout map, which `WorldService` builds at server start, so it is only visible during Play.
 
 - `Roube_uma_Lenda_GDD.md`: the game design document and source of truth. Read the relevant section before implementing a system.
 - `MVP_Plano.md`: MVP scope, architecture, agent areas, stages and test checklist.

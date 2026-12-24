@@ -18,8 +18,10 @@ export type Service = {
 export type WorldService = Service & {
 	getBase: (player: Player) -> Model?,
 	getSlotCFrame: (player: Player, slot: number) -> CFrame?,
+	setOpenSlots: (player: Player, count: number) -> (), -- só a cor dos slots
 	getTreadmill: (player: Player) -> BasePart?,
 	getCollectButton: (player: Player) -> BasePart?,
+	getShopCounter: () -> BasePart,
 	getEggCFrames: (regionId: number) -> { CFrame },
 	getGuardianCFrame: (regionId: number) -> CFrame,
 	isInSafeZone: (position: Vector3) -> boolean,

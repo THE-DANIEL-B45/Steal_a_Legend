@@ -28,8 +28,11 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Base de cada jogador | 40 × 40 | Provisório |
 | Largura do corredor | 80 | Provisório |
 | Comprimento de cada região | 150 | Provisório |
-| Distância da linha segura aos ovos da região 1 | 130, lado esquerdo | Provisório |
-| Distância da linha segura aos ovos da região 2 | 280, lado direito | Provisório |
+| Espaço entre bases vizinhas, de centro a centro | 60 | Provisório |
+| Altura das paredes | 30 | Provisório |
+| Distância do meio do corredor ao ninho | 20 | Provisório |
+| Distância da linha segura aos ovos da região 1 | 120, lado esquerdo | Provisório |
+| Distância da linha segura aos ovos da região 2 | 270, lado direito | Provisório |
 
 Com 7 regiões de 150 studs e multiplicador 2,2, ir e voltar pelo corredor inteiro leva cerca de 1 minuto, a meta do GDD.
 
@@ -116,7 +119,7 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 **Fórmula provisória, abaixo do requisito:**
 velocidade do guardião = movimento do jogador × (1 + maior valor entre 5% e 60% × (1 − Velocidade ÷ requisito))
 
-Na conta, sem a investida, dá para escapar da região 2 em linha reta a partir de 161 de Velocidade, segundo a simulação em `tests/run.luau`.
+Na conta, sem a investida, dá para escapar da região 2 em linha reta a partir de 160 de Velocidade, segundo a simulação em `tests/run.luau`.
 
 ### Investida do Minotauro
 | Parâmetro | Valor | Origem |

@@ -1,6 +1,6 @@
 # Plano do MVP: Roube uma Lenda
 
-**Status:** etapa 1 em andamento. O código base está pronto; falta confirmar no Studio.
+**Status:** etapa 1 concluída e confirmada no Studio. Etapa 2 (mapa em blocos) pronta, aguardando aprovação do espaço.
 **Fonte das regras:** `Roube_uma_Lenda_GDD.md`. **Números:** `MVP_Parametros.md`.
 
 ## 1. Objetivo
