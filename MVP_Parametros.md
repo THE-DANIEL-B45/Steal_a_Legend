@@ -24,17 +24,17 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Praça | 240 × 240 | Provisório |
-| Base de cada jogador | 40 × 40 | Provisório |
+| Praça (largura × profundidade) | 264 × 90 | Provisório |
+| Base de cada jogador (largura × profundidade) | 26 × 50 | Provisório |
 | Largura do corredor | 80 | Provisório |
-| Comprimento de cada região | 150 | Provisório |
-| Espaço entre bases vizinhas, de centro a centro | 60 | Provisório |
+| Comprimento de cada região | 75 | Provisório |
+| Espaço entre bases vizinhas, de centro a centro | 32 | Provisório |
 | Altura das paredes | 30 | Provisório |
 | Distância do meio do corredor ao ninho | 20 | Provisório |
-| Distância da linha segura aos ovos da região 1 | 120, lado esquerdo | Provisório |
-| Distância da linha segura aos ovos da região 2 | 270, lado direito | Provisório |
+| Distância da linha segura aos ovos da região 1 | 50, lado esquerdo | Provisório |
+| Distância da linha segura aos ovos da região 2 | 125, lado direito | Provisório |
 
-Com 7 regiões de 150 studs e multiplicador 2,2, ir e voltar pelo corredor inteiro leva cerca de 1 minuto, a meta do GDD.
+Com 7 regiões de 75 studs e multiplicador 2,2, ir e voltar pelo corredor inteiro leva cerca de 30 s, metade da meta de 1 minuto do GDD, que está marcada como [TESTAR].
 
 ## 3. Regiões (`RegionConfig`)
 
@@ -105,21 +105,21 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Altura | 15 (3× o jogador) | Exemplo do GDD |
-| Distância inicial até os ovos | 20 | Provisório |
+| Distância inicial até os ovos | 18 | Provisório |
 | Tempo para acordar | 1 s | Provisório |
 | Distância mantida quando o jogador atinge o requisito | 8 | Provisório |
 | Velocidade para manter a pressão, enquanto estiver mais longe que isso | 1,15× o movimento do jogador | Provisório |
 | Alcance do golpe | 5 | Provisório |
-| Velocidade extra máxima abaixo do requisito | 60% | Provisório |
+| Velocidade extra máxima abaixo do requisito | 120% | Provisório |
 | Velocidade extra mínima abaixo do requisito | 5% | Provisório |
 | Distância atrás do jogador após ele recuperar o ovo | 20 | Provisório |
 | Tempo do jogador caído | 1,5 s | Provisório |
 | Golpes para o ovo voltar ao ninho | 2 | GDD |
 
 **Fórmula provisória, abaixo do requisito:**
-velocidade do guardião = movimento do jogador × (1 + maior valor entre 5% e 60% × (1 − Velocidade ÷ requisito))
+velocidade do guardião = movimento do jogador × (1 + maior valor entre 5% e 120% × (1 − Velocidade ÷ requisito))
 
-Na conta, sem a investida, dá para escapar da região 2 em linha reta a partir de 160 de Velocidade, segundo a simulação em `tests/run.luau`.
+Na conta, sem a investida, dá para escapar da região 2 em linha reta a partir de 156 de Velocidade, segundo a simulação em `tests/run.luau`.
 
 ### Investida do Minotauro
 | Parâmetro | Valor | Origem |

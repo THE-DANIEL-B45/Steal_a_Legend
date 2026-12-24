@@ -21,6 +21,7 @@ local COLORS = {
 	wall = Color3.fromRGB(99, 95, 98),
 	base = Color3.fromRGB(202, 191, 163),
 	temple = Color3.fromRGB(235, 226, 200),
+	roof = Color3.fromRGB(150, 70, 55),
 	slotOpen = Color3.fromRGB(120, 170, 220),
 	slotLocked = Color3.fromRGB(80, 80, 85),
 	treadmill = Color3.fromRGB(50, 50, 55),
@@ -36,21 +37,22 @@ local COLORS = {
 	},
 }
 
--- Posições dentro da base: X para a direita, Z negativo para a frente (praça).
--- Os primeiros slots são os mais próximos da entrada.
-local SLOT_OFFSETS = {
-	Vector3.new(-4.5, 0, -1),
-	Vector3.new(4.5, 0, -1),
-	Vector3.new(-13.5, 0, -1),
-	Vector3.new(13.5, 0, -1),
-	Vector3.new(-4.5, 0, 8),
-	Vector3.new(4.5, 0, 8),
-	Vector3.new(-13.5, 0, 8),
-	Vector3.new(13.5, 0, 8),
+-- Medidas dentro da base: X para a direita, Z negativo para a frente (corredor).
+-- O celeiro ocupa o fundo; a esteira e o botão ficam na frente dele.
+local BARN = {
+	depth = 36,
+	centerZ = 7,
+	wallHeight = 10,
+	roofRise = 8,
+	roofOverhang = 1.5,
 }
-local TREADMILL_OFFSET = Vector3.new(-13, 0, -12)
-local COLLECT_OFFSET = Vector3.new(10, 0, -13)
-local SPAWN_OFFSET = Vector3.new(0, 0, -28)
+-- Slots em pares, um de cada lado, começando pela entrada.
+local SLOT_SIDE_X = 8.5
+local SLOT_FIRST_Z = -6
+local SLOT_SPACING_Z = 8.5
+local TREADMILL_OFFSET = Vector3.new(-9, 0, -18)
+local COLLECT_OFFSET = Vector3.new(9, 0, -18)
+local SPAWN_OFFSET = Vector3.new(0, 0, -31)
 
 type Base = {
 	model: Model,
@@ -103,19 +105,20 @@ local function label(part: BasePart, face: Enum.NormalId, text: string): TextLab
 end
 
 local function buildPlaza(parent: Instance)
-	local size, half = WorldConfig.plazaSize, WorldConfig.plazaSize / 2
+	local width, depth = WorldConfig.plazaWidth, WorldConfig.plazaDepth
+	local half = width / 2
 	local height, corridorHalf = WorldConfig.wallHeight, WorldConfig.corridorWidth / 2
 
-	block(parent, "Floor", Vector3.new(size, FLOOR_THICKNESS, size), CFrame.new(0, -FLOOR_THICKNESS, half), COLORS.plaza)
+	block(parent, "Floor", Vector3.new(width, FLOOR_THICKNESS, depth), CFrame.new(0, -FLOOR_THICKNESS, depth / 2), COLORS.plaza)
 
 	local outer = half + WALL_THICKNESS / 2
-	block(parent, "WallLeft", Vector3.new(WALL_THICKNESS, height, size), CFrame.new(-outer, 0, half), COLORS.wall)
-	block(parent, "WallRight", Vector3.new(WALL_THICKNESS, height, size), CFrame.new(outer, 0, half), COLORS.wall)
+	block(parent, "WallLeft", Vector3.new(WALL_THICKNESS, height, depth), CFrame.new(-outer, 0, depth / 2), COLORS.wall)
+	block(parent, "WallRight", Vector3.new(WALL_THICKNESS, height, depth), CFrame.new(outer, 0, depth / 2), COLORS.wall)
 	block(
 		parent,
 		"WallBack",
-		Vector3.new(size, height, WALL_THICKNESS),
-		CFrame.new(0, 0, size + WALL_THICKNESS / 2),
+		Vector3.new(width, height, WALL_THICKNESS),
+		CFrame.new(0, 0, depth + WALL_THICKNESS / 2),
 		COLORS.wall
 	)
 	-- Frente: duas paredes, com a entrada do corredor no meio.
@@ -212,34 +215,86 @@ local function buildCorridor(parent: Instance)
 	)
 end
 
+-- Paredes nos lados e no fundo, frente aberta e telhado de duas águas.
+local function buildBarn(parent: Instance, center: CFrame)
+	local halfWidth = WorldConfig.baseWidth / 2
+	local wall, rise = BARN.wallHeight, BARN.roofRise
+	local backZ = BARN.centerZ + BARN.depth / 2
+	local frontZ = BARN.centerZ - BARN.depth / 2
+
+	block(
+		parent,
+		"BarnBack",
+		Vector3.new(WorldConfig.baseWidth, wall, 1),
+		center * CFrame.new(0, 0, backZ - 0.5),
+		COLORS.temple
+	)
+
+	local slope = math.atan2(rise, halfWidth)
+	local roofLength = math.sqrt(rise ^ 2 + halfWidth ^ 2) + BARN.roofOverhang
+	for _, side in { -1, 1 } do
+		block(
+			parent,
+			"BarnWall",
+			Vector3.new(1, wall, BARN.depth),
+			center * CFrame.new(side * (halfWidth - 0.5), 0, BARN.centerZ),
+			COLORS.temple
+		)
+		-- Cada água do telhado desce do topo para o lado.
+		block(
+			parent,
+			"BarnRoof",
+			Vector3.new(roofLength, 1, BARN.depth + 2),
+			center
+				* CFrame.new(0, wall + rise, BARN.centerZ)
+				* CFrame.Angles(0, 0, -side * slope)
+				* CFrame.new(side * roofLength / 2, 0, 0),
+			COLORS.roof
+		)
+		-- Triângulos que fecham o telhado na frente e no fundo.
+		for _, z in { frontZ + 0.5, backZ - 0.5 } do
+			local gable = Instance.new("WedgePart")
+			gable.Name = "BarnGable"
+			gable.Anchored = true
+			gable.Size = Vector3.new(1, rise, halfWidth)
+			gable.CFrame = center
+				* CFrame.new(side * halfWidth / 2, wall + rise / 2, z)
+				* CFrame.Angles(0, -side * math.pi / 2, 0)
+			gable.Color = COLORS.temple
+			gable.Material = Enum.Material.SmoothPlastic
+			gable.Parent = parent
+		end
+	end
+end
+
 local function buildBase(parent: Instance, index: number): Base
-	-- Bases ímpares à esquerda, pares à direita, em fileiras a partir do corredor.
+	-- Lado a lado, de frente para o corredor. As primeiras ficam no meio,
+	-- ímpares para a esquerda e pares para a direita.
 	local side = if index % 2 == 1 then -1 else 1
-	local row = math.ceil(index / 2)
-	local rows = math.ceil(WorldConfig.baseCount / 2)
-	local x = side * (WorldConfig.plazaSize - WorldConfig.baseSize) / 2
-	local z = WorldConfig.plazaSize / 2 + (row - (rows + 1) / 2) * WorldConfig.baseSpacing
-	local center = CFrame.lookAt(Vector3.new(x, 0, z), Vector3.new(0, 0, z))
+	local x = side * (math.ceil(index / 2) - 0.5) * WorldConfig.baseSpacing
+	local center = CFrame.new(x, 0, WorldConfig.plazaDepth - WorldConfig.baseDepth / 2)
 
 	local model = Instance.new("Model")
 	model.Name = `Base{index}`
 
-	local size = WorldConfig.baseSize
-	local floor = block(model, "Floor", Vector3.new(size, 0.2, size), center, COLORS.base)
-	model.PrimaryPart = floor
-
-	-- Templo provisório: fundo, duas colunas e teto.
-	block(model, "TempleBack", Vector3.new(34, 14, 2), center * CFrame.new(0, 0, 18), COLORS.temple)
-	for _, columnX in { -16, 16 } do
-		block(model, "TempleColumn", Vector3.new(2, 14, 2), center * CFrame.new(columnX, 0, 13), COLORS.temple)
-	end
-	block(model, "TempleRoof", Vector3.new(36, 2, 8), center * CFrame.new(0, 14, 15.5), COLORS.temple)
-	local signPart = block(model, "Sign", Vector3.new(24, 4, 1), center * CFrame.new(0, 16, 12), COLORS.wall)
+	local floorSize = Vector3.new(WorldConfig.baseWidth, 0.2, WorldConfig.baseDepth)
+	model.PrimaryPart = block(model, "Floor", floorSize, center, COLORS.base)
+	buildBarn(model, center)
+	local signPart = block(
+		model,
+		"Sign",
+		Vector3.new(14, 3, 0.5),
+		center * CFrame.new(0, BARN.wallHeight + 0.5, BARN.centerZ - BARN.depth / 2 - 0.25),
+		COLORS.wall
+	)
 
 	local slots = {}
 	for slot = 1, MAX_SLOTS do
-		local offset = assert(SLOT_OFFSETS[slot], "faltam posições em SLOT_OFFSETS")
-		local pad = block(model, `Slot{slot}`, Vector3.new(6, 0.5, 6), center * CFrame.new(offset), COLORS.slotLocked)
+		local slotSide = if slot % 2 == 1 then -1 else 1
+		local z = SLOT_FIRST_Z + (math.ceil(slot / 2) - 1) * SLOT_SPACING_Z
+		-- Virado para o corredor central do celeiro.
+		local cframe = center * CFrame.new(slotSide * SLOT_SIDE_X, 0, z) * CFrame.Angles(0, slotSide * math.pi / 2, 0)
+		local pad = block(model, `Slot{slot}`, Vector3.new(6, 0.5, 6), cframe, COLORS.slotLocked)
 		pad:SetAttribute("Slot", slot)
 		table.insert(slots, pad)
 	end
@@ -337,7 +392,7 @@ function WorldService.getBase(player: Player): Model?
 	return base and base.model
 end
 
--- Centro do topo do slot, virado para a praça.
+-- Centro do topo do slot, virado para o meio do celeiro.
 function WorldService.getSlotCFrame(player: Player, slot: number): CFrame?
 	local base = findBase(player)
 	local pad = base and base.slots[slot]

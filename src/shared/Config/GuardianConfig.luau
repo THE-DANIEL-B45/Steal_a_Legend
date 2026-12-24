@@ -1,7 +1,7 @@
 --!strict
 return table.freeze({
 	height = 15, -- 3x o jogador
-	nestDistance = 20, -- [TESTAR] distância até os ovos
+	nestDistance = 18, -- [TESTAR] distância até os ovos
 	wakeSeconds = 1, -- [TESTAR]
 	hitsToReturnEgg = 2,
 
@@ -10,7 +10,7 @@ return table.freeze({
 	pressureSpeedScale = 1.15, -- enquanto estiver mais longe que pressureDistance
 
 	-- Jogador abaixo do requisito: velocidade extra sobre o movimento dele. [TESTAR]
-	maxExtraSpeed = 0.6,
+	maxExtraSpeed = 1.2,
 	minExtraSpeed = 0.05,
 
 	hitDistance = 5, -- [TESTAR]

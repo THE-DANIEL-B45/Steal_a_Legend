@@ -14,7 +14,7 @@ Sem VFX, SFX ou arte final. O cenário é feito de blocos, a UI é a mais simple
 ## 2. O que será feito
 
 ### Mundo
-- Praça com 8 bases. Cada base tem templo, slots, esteira e botão verde de coleta.
+- Praça retangular com 8 bases lado a lado, de frente para o corredor. O templo tem formato de celeiro, com os slots dentro, em pares, um de cada lado. A esteira e o botão verde de coleta ficam na frente.
 - Loja de venda perto da entrada do corredor e linha no chão marcando a zona segura.
 - Corredor com as regiões 1 (Floresta Encantada) e 2 (Labirinto de Creta), diferenciadas só por cor.
 - Paredão que fecha o corredor à noite.
