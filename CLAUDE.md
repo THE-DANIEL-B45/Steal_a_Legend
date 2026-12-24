@@ -1,0 +1,60 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Current state
+
+"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, in **pre-production**. The repository has no code, Rojo project, toolchain, tests or git history yet, so there are no build, lint or test commands. Add them here once they exist.
+
+- `Roube_uma_Lenda_GDD.md`: the game design document and source of truth. Read the relevant section before implementing a system.
+- `Dica.txt`: the owner's tips for working with AI; the ones that affect how you work are under "Working rules".
+- The GDD references `Guia_Gerador_de_Prompts_3D.md` (3D prompt guide), which is not in this folder.
+
+Project docs are in Brazilian Portuguese, and so are the game's terms.
+
+### GDD markers
+
+- Unmarked text: closed decision; don't change it.
+- **[TESTAR]**: placeholder number that needs balancing; keep it easy to tune.
+- **[PROPOSTA]**: suggestion, not approved.
+- **[DECIDIR]**: open; ask rather than invent. Section 21 lists most pending items. The launch scope (section 20) is itself undecided; the proposal is regions 1 and 2 with the full core loop, tutorial, bat and saving.
+
+## Core loop
+
+Steal an egg from a region in the corridor, which wakes its guardian; escape to the safe zone; hatch the egg in your temple; the creature earns money. Money buys slots, temple and treadmill upgrades; the treadmill raises Velocidade, which opens harder regions.
+
+## Rules that span systems
+
+- **Two separate speed values.** *Velocidade* is an attribute (treadmill, rewards) that can grow huge and only decides whether a guardian can catch the player. *Multiplicador de movimento* comes from the following creature and is the only one that changes actual walking speed. Never feed Velocidade into `WalkSpeed`.
+- **Guardian speed is relative** to the chased player's current movement speed. At or above the region's Velocidade requirement, it pressures but never catches; below it, it closes in faster the larger the gap. The movement multiplier must not change a chase's outcome.
+- **Income multipliers add, not multiply:** `income/s = biome base × (rarity + modifier bonus + quality bonus)`.
+- **Three separate rolls:** rarity and modifier are rolled when eggs renew at night; quality is rolled when the egg cracks. Egg appearance shows biome and rarity, never the creature.
+- **Rewards scale with income per second** (or treadmill gain per second for Velocidade), never with the current balance. This covers crates, boss, Índice and other rewards.
+- **Guardian hits:** the first knocks the player down and drops the egg with a 10 s timer; the second returns it to the nest. The count resets when the egg returns to the nest or changes owner. Bat hits don't count.
+- **A follower stays in its slot** and keeps earning; replacing it in the slot stops it following.
+- **Night (every 5 min)** is the only time eggs respawn. It returns everyone to base, and carried stolen eggs are lost.
+- **Safe zone:** no stealing or bat use there, and temples can never be robbed.
+- **Tutorial exceptions:** a reserved egg, automatic hatching, an invincible player and no bat.
+
+## Technical requirements
+
+- Progress saving is the top priority: creatures, eggs, slots, money, Velocidade, Índice and purchases.
+- Money, eggs, steals and rolls are validated on the server.
+- All tunable numbers live in config scripts grouped by area (eggs, guardians, economy, events) so the owner can edit them directly.
+- All odds are visible to players. No loot boxes sold for Robux.
+
+## Art, UI and feedback
+
+- Style: stylized faceted low-poly / chunky geometric 3D, with matte solid colors (usually 3 to 6 per creature). Avoid a Minecraft look, noise and photorealism.
+- Outlines are applied in-game, not painted on models. `Highlight` is reserved for creatures, guardians and eggs because of its 255-instance limit.
+- Size things relative to the default Roblox character.
+- UI is one shared kit of buttons, windows, fonts and colors, designed for mobile first.
+- Every action needs both visual and sound feedback; guardian abilities need a visual and audible warning before they hit.
+- Special creatures inspired by known characters need their own name, silhouette, colors and details, to avoid copyright removal.
+
+## Working rules
+
+- Do one thing at a time, and split large work into stages. Build maps as plain blocks first to check the space, then decorate.
+- Test the game before reporting something as working.
+- Save a version (Roblox version history) before each large change.
+- At the end of a session, record what changed or was added in the project's rules file. No separate one exists yet, so use this file for rules and conventions, and the GDD for design decisions.

@@ -1,0 +1,92 @@
+--!strict
+-- O que cada serviço oferece aos outros. Alterar só pelo agente mestre.
+--
+-- Um serviço recebe os demais em init(services) e nunca dá require em outro serviço.
+-- Só o dono altera o próprio dado; os outros chamam as funções abaixo.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Types = require(ReplicatedStorage.Shared.Types)
+
+-- Ciclo de vida, todos opcionais. Main chama na ordem da lista de serviços.
+export type Service = {
+	init: ((services: Services) -> ())?, -- guardar referências; não chamar outros serviços
+	start: (() -> ())?, -- ligar loops e remotes
+	playerReady: ((player: Player) -> ())?, -- dados já carregados
+	playerRemoving: ((player: Player) -> ())?, -- dados ainda disponíveis; ordem inversa
+}
+
+-- Mapa em blocos. Posições vêm daqui, nunca fixas em outros serviços.
+export type WorldService = Service & {
+	getBase: (player: Player) -> Model?,
+	getSlotCFrame: (player: Player, slot: number) -> CFrame?,
+	getTreadmill: (player: Player) -> BasePart?,
+	getCollectButton: (player: Player) -> BasePart?,
+	getEggCFrames: (regionId: number) -> { CFrame },
+	getGuardianCFrame: (regionId: number) -> CFrame,
+	isInSafeZone: (position: Vector3) -> boolean,
+	setWallClosed: (closed: boolean) -> (),
+	sendToBase: (player: Player) -> (),
+}
+
+export type DataService = Service & {
+	load: (player: Player) -> boolean, -- false = não entrar com dados vazios
+	release: (player: Player) -> (), -- salva e solta a trava
+	get: (player: Player) -> Types.PlayerData?,
+	markChanged: (player: Player) -> (), -- reenvia StateChanged ao cliente
+}
+
+export type EconomyService = Service & {
+	addMoney: (player: Player, amount: number) -> (),
+	trySpend: (player: Player, amount: number) -> boolean,
+	getIncome: (player: Player) -> number,
+}
+
+export type TempleService = Service & {
+	addEgg: (player: Player, regionId: number, rarity: string, modifier: string) -> boolean,
+	hasInventorySpace: (player: Player) -> boolean,
+	getFollowerRegion: (player: Player) -> number?,
+}
+
+export type SpeedService = Service & {
+	getVelocidade: (player: Player) -> number,
+	getGainPerSecond: (player: Player) -> number,
+	getBubbleBonusEndsAt: (player: Player) -> number?,
+	getWalkSpeed: (player: Player) -> number,
+	refreshWalkSpeed: (player: Player) -> (), -- após trocar seguidor, nascer ou levantar
+}
+
+export type EggService = Service & {
+	isCarrying: (player: Player) -> boolean,
+	dropEgg: (player: Player) -> (), -- cai no chão com contador
+	returnEgg: (player: Player) -> (), -- volta ao ninho
+	renewAll: () -> (), -- só a noite chama
+}
+
+export type GuardianService = Service & {
+	eggStolen: (player: Player, regionId: number) -> (), -- roubo ou troca de dono
+	eggRecovered: (player: Player, regionId: number) -> (), -- mesmo dono pegou do chão
+	eggGone: (player: Player, regionId: number) -> (), -- ninho, zona segura ou saída
+	resetAll: () -> (),
+}
+
+export type CombatService = Service & {
+	knockDown: (player: Player, direction: Vector3) -> (),
+	isDown: (player: Player) -> boolean,
+}
+
+export type NightService = Service & {
+	isNight: () -> boolean,
+}
+
+export type Services = {
+	WorldService: WorldService,
+	DataService: DataService,
+	EconomyService: EconomyService,
+	TempleService: TempleService,
+	SpeedService: SpeedService,
+	EggService: EggService,
+	GuardianService: GuardianService,
+	CombatService: CombatService,
+	NightService: NightService,
+}
+
+return nil

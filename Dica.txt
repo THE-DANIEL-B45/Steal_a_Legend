@@ -1,0 +1,79 @@
+Dicas para geração de imagens:
+
+1-> seja específico, não fale frases curtas, dê sempre contexto para a IA saber exatamente o que você quer,
+quanto mais contexto melhor. Para facilitar, tente usar o chat por voz e descreva com todos os detalhes
+possíveis o que vc quer fazer.
+
+2-> 5 perguntas. Antes de pedir para ela fazer, descreva a sua ideia e peça para ela te fazer 5 perguntas para ajudar ela a
+melhorar prompt. Dessa forma ela ganha contexto nas lacunas que ela mesmo percebe que você não comentou.
+
+3-> Onde fica? Se for implementar algo no roblox studio, diga qual o tamanho e onde aquele objeto fica, caso contrário
+ele mesmo fará isso por você. Uma dica é utilizar o tamanho do personagem do roblox como comparativo do
+tamanho de algo que vc quer criar: "Faça um gollen 3x maior que um personagem do roblox normal".
+
+4-> Utilize imagens, não adjetivos. "legal" pode ser qualquer coisa, então ao invés de pedir pra ele fazer
+algo "legal", crie uma imagem exatamente do que você quer e, se for preciso até tire uma imagem do jogo de
+outra pessoa para replicar UI por exemplo.
+
+5-> Peça 1 coisa por vez. Se você tentar fazer 10 coisas de uma vez, você terá 10 coisas inacabadas. Além
+disso, você pode criar estágios para um trabalho grande. Ou seja, ao invés de gastar todos os tokens de uma
+vez só criando um mapa que você não vai gostar e vai jogar fora, pq n tentar pedir ele para criar apenas
+uma base do mapa, ou seja, criar o mapa mas sem nenhuma beleza, só blocos, para conseguir medir se o espaço
+está correto, e só depois pedir para ele adicionar cores, modelos, enfeites.
+
+6-> Nunca diga que está quebrado ou errado, a IA não entende porque e vai acabar gastando muitos tokens.
+Diga exatamente o que está quebrado para ela resolver.
+
+7-> faça ele testar o próprio jogo. A IA adora falar que tudo está perfeito, então deixe ela testar primeiro.
+
+8-> mantenha sempre um arquivo com as regras e o estilo do jogo, para a cada novo chat poder pedir para ele
+ler o arquivo primeiro e não inventar nada ou mudar de estilo. No final do chat, peça para ele colocar no
+arquivo o que ocorreu durante a sessão, qualquer mudança ou adição.
+
+9-> se estiver repetindo o mesmo processo várias e várias vezes, crie uma habilidade para isso.
+
+10-> você pode dividir a tarefa em multiplos agentes, com diferentes funções e diferentes especializações. Um
+constrói, outro testa, outro faz a arte e outro pesquisa. É mais rápido e cada um fica focado em sua própria
+tarefa. Além disso, deixe um agente mestre, responsável por organizar e fazer com que nenhum dos agentes mexa
+na área de outra pessoa.
+
+11-> Use esforços diferentes, alto esforço para planejar sistemas inteiros, baixo esforço para mudar a cor de
+um botão.
+
+12-> Habilite a opção de dar todas as permissões para ele, isso faz ele não ficar te esperando.
+
+13-> faça seu agente salvar uma cópia antes de cada grande mudança. A IA pode sem querer destruir seu jogo
+em um segundo. O roblox já tem isso integrado e se chama historico de versoes, so pedir para o claude para
+usar esse recurso.
+
+14-> Defina seu estilo artístico antes de criar qualquer coisa, caso contrário cada modelo parecerá de um
+jogo diferente.
+
+15-> Crie a interface como um kit, não como um botão de cada vez, caso contrário tem grandes chances dele
+criar estilos totalmente diferentes, pode usar uma skill para ajudar e uma imagem de referencia.
+
+16-> sons são importantes, adicione sons, o roblox tem uma biblioteca de sons gratuitos que o claude pode 
+utilizar.
+
+17-> crie feedback sonoro e visual para o jogo, cada ação precisa de uma reação, um som ou um efeito, um
+número na tela, uma vibração.
+
+18-> Loop do jogo deve ser facilmente explicado em duas frases, além de um arquivo md descrevendo ele
+facilmente e simples.
+
+19-> Jogador entrou? nao deixe ele parado, dê a ele algo para fazer nos primeiros 10 segundos, ou ele vai
+se sentir perdido e vai ir embora, um tutorial pode funcionar.
+
+20-> Coloque todos os numeros em um script de facil acesso de configuração separado por grupos, assim
+vc mesmo pode alterar os valores sem precisar pedir toda vez. Não precisa ser necessariamente tudo em um
+mesmo script, mas o importante é estar tudo de facil acesso.
+
+21-> Salvamento de progresso é o mínimo, prioridade máxima.
+
+22-> Se algo for aleatório, mostre as probabilidades. Não crie lootboxes pagas, elas são proibidas.
+
+23-> Sua imagem e icone do jogo são muito importantes, gaste bastante tempo neles, isso que chamará novos
+jogadores, se precisar faça mais de uma versão e além disso, tente copiar jogos que estão viralizando.
+
+24-> Sistema de leaderboards e coisas absurdas fazem os jogadores quererem ser melhores que outros, isso 
+ajuda no engajamento se eles conseguirem ver o que eles podem atingir desde o começo.

@@ -1,0 +1,122 @@
+-- Testes das regras puras, fora do Studio. Uso: luau tests/run.luau
+local CreatureConfig = require("../src/shared/Config/CreatureConfig")
+local EggConfig = require("../src/shared/Config/EggConfig")
+local Formulas = require("../src/shared/Formulas")
+local GuardianConfig = require("../src/shared/Config/GuardianConfig")
+local RegionConfig = require("../src/shared/Config/RegionConfig")
+
+local passed, failed = 0, 0
+local function test(name, callback)
+	local ok, message = pcall(callback)
+	if ok then
+		passed += 1
+	else
+		failed += 1
+		print(`FALHOU  {name}: {message}`)
+	end
+end
+local function near(actual, expected, tolerance)
+	assert(math.abs(actual - expected) <= (tolerance or 1e-9), `esperado {expected}, veio {actual}`)
+end
+
+test("renda do exemplo do GDD", function()
+	near(Formulas.incomePerSecond(1, "Raro", "Diamante", "Ótimo"), 35)
+end)
+
+test("venda vale 5x a renda", function()
+	near(Formulas.sellValue(35), 175)
+end)
+
+test("modificador altera o tempo de choque", function()
+	near(Formulas.hatchSeconds("Comum", "Nenhum"), 30)
+	near(Formulas.hatchSeconds("Raro", "Diamante"), 270)
+end)
+
+for name, list in { raridades = EggConfig.rarities, modificadores = EggConfig.modifiers, qualidades = EggConfig.qualities } do
+	test(`chances somam 100%: {name}`, function()
+		local total = 0
+		for _, entry in list do
+			total += entry.chance
+		end
+		near(total, 1)
+	end)
+	test(`sorteio respeita as chances: {name}`, function()
+		local random, counts, rolls = math.random, {}, 1_000_000
+		math.randomseed(1)
+		for _ = 1, rolls do
+			local id = Formulas.pick(list, random())
+			counts[id] = (counts[id] or 0) + 1
+		end
+		for _, entry in list do
+			near((counts[entry.id] or 0) / rolls, entry.chance, 0.002)
+		end
+	end)
+end
+
+test("toda raridade tem criatura em cada região", function()
+	for regionId in RegionConfig do
+		for _, rarity in EggConfig.rarities do
+			Formulas.rollCreature(regionId, rarity.id, 0.999)
+		end
+	end
+end)
+
+test("ids de criatura não se repetem", function()
+	local seen = {}
+	for _, creature in CreatureConfig do
+		assert(not seen[creature.id], creature.id)
+		seen[creature.id] = true
+	end
+end)
+
+-- Fuga em linha reta, sem investida. Devolve true se o jogador chegou à zona segura.
+local function escapes(regionId, velocidade, walkSpeed)
+	local dt = 1 / 60
+	local remaining = 130 + (regionId - 1) * 150
+	local gap = GuardianConfig.nestDistance + walkSpeed * GuardianConfig.wakeSeconds
+	remaining -= walkSpeed * GuardianConfig.wakeSeconds
+	while remaining > 0 do
+		local speed = Formulas.guardianSpeed(walkSpeed, velocidade, RegionConfig[regionId].requirement, gap)
+		gap += (walkSpeed - speed) * dt
+		remaining -= walkSpeed * dt
+		if gap <= GuardianConfig.hitDistance then
+			return false
+		end
+	end
+	return true
+end
+
+test("no requisito escapa; muito abaixo é alcançado", function()
+	assert(escapes(1, 5, 16), "região 1 com 5")
+	assert(escapes(2, 200, 16), "região 2 com 200")
+	assert(not escapes(2, 5, 16), "região 2 com 5")
+	assert(not escapes(2, 120, 16), "região 2 com 120")
+end)
+
+test("guardião para na distância de pressão", function()
+	near(Formulas.guardianSpeed(16, 200, 200, GuardianConfig.pressureDistance), 0)
+end)
+
+test("Velocidade não altera o movimento; seguidor altera", function()
+	near(Formulas.walkSpeed(nil), 16)
+	near(Formulas.walkSpeed(2), 19.2)
+end)
+
+local function minimumToEscape(walkSpeed)
+	for velocidade = 0, 200 do
+		if escapes(2, velocidade, walkSpeed) then
+			return velocidade
+		end
+	end
+	return nil
+end
+local slow, fast = minimumToEscape(16), minimumToEscape(19.2)
+print(`Região 2: escapa a partir de {slow} (sem seguidor) e {fast} (seguidor 1,2x)`)
+test("seguidor quase não muda a fuga", function()
+	near(fast, slow, 10)
+end)
+
+print(`{passed} passaram, {failed} falharam`)
+if failed > 0 then
+	error("há testes falhando")
+end

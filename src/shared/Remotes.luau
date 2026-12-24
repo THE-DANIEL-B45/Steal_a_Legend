@@ -1,0 +1,57 @@
+--!strict
+-- Toda comunicação cliente <-> servidor passa por esta lista.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+-- Cliente pede, servidor valida e responde com Types.Result.
+local FUNCTIONS = {
+	"PlaceItem", -- (itemId: string, slot: number)
+	"HatchEgg", -- (itemId: string)
+	"SetFollower", -- (itemId: string?) nil = nenhum
+	"SellCreature", -- (itemId: string)
+	"BuySlots", -- ()
+	"BuyTreadmill", -- ()
+	"ClickBubble", -- (bubbleId: number)
+	"SwingBat", -- ()
+}
+
+-- Servidor avisa o cliente. Horários em workspace:GetServerTimeNow().
+local EVENTS = {
+	"StateChanged", -- (state: Types.PlayerState)
+	"NightChanged", -- (isNight: boolean, changesAt: number)
+	"ChaseChanged", -- (regionId: number?) nil = ninguém perseguindo
+	"EggHatched", -- (creature: Types.Creature)
+	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
+	"Notify", -- (message: string)
+}
+
+local Remotes = {}
+local FOLDER_NAME = "RemoteInstances"
+
+-- Chamado uma vez pelo servidor, antes de qualquer serviço.
+function Remotes.create()
+	assert(RunService:IsServer(), "Remotes.create só no servidor")
+	local folder = Instance.new("Folder")
+	folder.Name = FOLDER_NAME
+	for _, name in FUNCTIONS do
+		local remote = Instance.new("RemoteFunction")
+		remote.Name = name
+		remote.Parent = folder
+	end
+	for _, name in EVENTS do
+		local remote = Instance.new("RemoteEvent")
+		remote.Name = name
+		remote.Parent = folder
+	end
+	folder.Parent = ReplicatedStorage
+end
+
+function Remotes.func(name: string): RemoteFunction
+	return ReplicatedStorage:WaitForChild(FOLDER_NAME):WaitForChild(name) :: RemoteFunction
+end
+
+function Remotes.event(name: string): RemoteEvent
+	return ReplicatedStorage:WaitForChild(FOLDER_NAME):WaitForChild(name) :: RemoteEvent
+end
+
+return Remotes

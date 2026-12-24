@@ -1,0 +1,34 @@
+--!strict
+-- A posição na lista é o número da região (regionId).
+export type Region = {
+	name: string,
+	guardian: string,
+	requirement: number, -- Velocidade exigida
+	moveMultiplier: number, -- dado pela criatura seguidora desta região
+	baseIncome: number, -- dinheiro por segundo
+	eggCount: number,
+	eggSide: "Left" | "Right",
+}
+
+local regions: { Region } = {
+	{
+		name = "Floresta Encantada",
+		guardian = "Ent Ancestral",
+		requirement = 5, -- [TESTAR]
+		moveMultiplier = 1, -- [TESTAR]
+		baseIncome = 10, -- [TESTAR]
+		eggCount = 6,
+		eggSide = "Left",
+	},
+	{
+		name = "Labirinto de Creta",
+		guardian = "Minotauro",
+		requirement = 200, -- [TESTAR]
+		moveMultiplier = 1.2, -- [TESTAR]
+		baseIncome = 50, -- [TESTAR]
+		eggCount = 6,
+		eggSide = "Right",
+	},
+}
+
+return regions

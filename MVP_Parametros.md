@@ -1,0 +1,195 @@
+# Parâmetros do MVP
+
+**Status:** valores planejados. Ainda não há código; quando houver, os valores valem em `src/shared/Config`, e este arquivo será atualizado junto.
+
+**Origem de cada valor:**
+- **GDD:** decisão fechada no GDD.
+- **GDD [TESTAR]:** valor de exemplo do GDD, a balancear.
+- **Provisório:** o GDD não define; escolhi um valor para o teste.
+
+Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
+
+## 1. Jogador (`PlayerConfig`)
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Jogadores por servidor | 8 | GDD |
+| Dinheiro inicial | 0 | GDD |
+| Velocidade inicial | 5 | GDD |
+| Velocidade de movimento base | 16 studs/s | Provisório (padrão do Roblox) |
+| Ovos carregados por vez | 1 | GDD |
+| Limite do inventário | 100 itens; cheio, não pega ovo | Provisório |
+
+## 2. Mundo (`WorldConfig`)
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Praça | 240 × 240 | Provisório |
+| Base de cada jogador | 40 × 40 | Provisório |
+| Largura do corredor | 80 | Provisório |
+| Comprimento de cada região | 150 | Provisório |
+| Distância da linha segura aos ovos da região 1 | 130, lado esquerdo | Provisório |
+| Distância da linha segura aos ovos da região 2 | 280, lado direito | Provisório |
+
+Com 7 regiões de 150 studs e multiplicador 2,2, ir e voltar pelo corredor inteiro leva cerca de 1 minuto, a meta do GDD.
+
+## 3. Regiões (`RegionConfig`)
+
+| Parâmetro | Região 1 | Região 2 | Origem |
+|---|---|---|---|
+| Guardião | Ent Ancestral | Minotauro | GDD |
+| Requisito de Velocidade | 5 | 200 | GDD [TESTAR] |
+| Multiplicador de movimento da criatura | 1,0 | 1,2 | GDD [TESTAR] |
+| Renda base por segundo | 10 | 50 | Provisório |
+| Ovos | 6 | 6 | GDD |
+
+## 4. Ovos (`EggConfig`)
+
+### Raridade (GDD [TESTAR])
+| Raridade | Multiplicador | Chance | Tempo para chocar |
+|---|---|---|---|
+| Comum | 1 | 55% | 30 s |
+| Incomum | 1,5 | 25% | 1 min |
+| Raro | 2 | 12% | 3 min |
+| Épico | 3,5 | 5% | 8 min |
+| Lendário | 5 | 2,5% | 20 min |
+| Mítico | 8 | 0,5% | 45 min |
+
+### Modificador
+| Modificador | Bônus (GDD [TESTAR]) | Chance (GDD [TESTAR]) | Tempo de choque (Provisório) |
+|---|---|---|---|
+| Nenhum | +0 | cerca de 94,17% (restante) | × 1 |
+| Secreto | +0,5 | 1 em 25 | × 1,25 |
+| Diamante | +1 | 1 em 75 | × 1,5 |
+| Cósmico | +3 | 1 em 250 | × 2 |
+| Divino | +4 | 1 em 1.000 | × 3 |
+
+Cada ovo recebe no máximo um modificador (Provisório).
+
+### Qualidade (GDD [TESTAR])
+| Qualidade | Bônus | Chance |
+|---|---|---|
+| Normal | +0 | 60% |
+| Bom | +0,25 | 25% |
+| Ótimo | +0,5 | 10% |
+| Perfeito | +1 | 4% |
+| Imaculado | +2 | 1% |
+
+### Outros
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Tempo do ovo caído no chão | 10 s | GDD |
+| Distância para pegar um ovo | 10 | Provisório |
+| O choque continua com o jogador offline | Sim | Provisório |
+
+## 5. Criaturas (`CreatureConfig`)
+
+Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem modificador e com qualidade Normal.
+
+| Raridade | Região 1 | Renda | Região 2 | Renda |
+|---|---|---|---|---|
+| Comum | Fada | 10/s | Sátiro | 50/s |
+| Incomum | Centauro | 15/s | Harpia | 75/s |
+| Raro | Basilisco | 20/s | Cérbero | 100/s |
+| Épico | Grifo | 35/s | Quimera | 175/s |
+| Lendário | Pégaso | 50/s | Medusa | 250/s |
+| Mítico | Unicórnio | 80/s | Hidra | 400/s |
+
+**Fórmula (GDD):** renda = base da região × (raridade + modificador + qualidade).
+
+## 6. Guardiões (`GuardianConfig`)
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Altura | 15 (3× o jogador) | Exemplo do GDD |
+| Distância inicial até os ovos | 20 | Provisório |
+| Tempo para acordar | 1 s | Provisório |
+| Distância mantida quando o jogador atinge o requisito | 8 | Provisório |
+| Alcance do golpe | 5 | Provisório |
+| Velocidade extra máxima abaixo do requisito | 60% | Provisório |
+| Velocidade extra mínima abaixo do requisito | 5% | Provisório |
+| Distância atrás do jogador após ele recuperar o ovo | 20 | Provisório |
+| Tempo do jogador caído | 1,5 s | Provisório |
+| Golpes para o ovo voltar ao ninho | 2 | GDD |
+
+**Fórmula provisória, abaixo do requisito:**
+velocidade do guardião = movimento do jogador × (1 + maior valor entre 5% e 60% × (1 − Velocidade ÷ requisito))
+
+Na conta, sem a investida, dá para escapar da região 2 em linha reta a partir de cerca de 160 de Velocidade.
+
+### Investida do Minotauro
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Intervalo | 6 s | Provisório |
+| Aviso antes do ataque | 1 s | Provisório |
+| Velocidade | 2,5× o movimento do jogador | Provisório |
+| Duração | 1,2 s | Provisório |
+| Largura do acerto | 6 | Provisório |
+| Pode acertar quem já tem o requisito | Sim, se não desviar | Provisório |
+
+## 7. Velocidade e esteira (`SpeedConfig`)
+
+| Nível | Ganho por segundo | Preço |
+|---|---|---|
+| 1 | 1 | Grátis |
+| 2 | 2 | 500 |
+| 3 | 4 | 2.500 |
+| 4 | 8 | 10.000 |
+| 5 | 15 | 40.000 |
+
+Todos os níveis são provisórios.
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Bônus da bolha | 2× por 10 s | GDD |
+| Intervalo entre bolhas | 20 a 35 s | Provisório |
+| Tempo da bolha na tela | 6 s | Provisório |
+
+No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
+
+## 8. Templo e economia (`EconomyConfig`)
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Slots iniciais | 2 | GDD |
+| Primeiro upgrade | 4 slots | GDD |
+| Preço do primeiro upgrade | 300 | Provisório |
+| Preço do 5º slot | 2.000 | Provisório |
+| Preço do 6º slot | 6.000 | Provisório |
+| Preço do 7º slot | 15.000 | Provisório |
+| Preço do 8º slot | 40.000 | Provisório |
+| Máximo de slots | 8 | Provisório |
+| Valor de venda | 5× a renda por segundo | GDD |
+| Ganho offline | Desligado no MVP | Provisório |
+
+## 9. Bastão (`CombatConfig`)
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Recarga | 3 s | GDD |
+| Alcance | 7 | Provisório |
+| Tempo do alvo caído | 1,5 s | Provisório |
+| Uso na zona segura | Proibido | GDD |
+
+## 10. Noite (`NightConfig`)
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Intervalo | 5 min | GDD |
+| Duração do paredão | 10 s | GDD |
+| Aviso no HUD | Últimos 30 s | GDD |
+
+## 11. Salvamento (`DataConfig`)
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Salvamento automático | 60 s, e ao sair | Provisório |
+| Tentativas em caso de falha | 5, com espera crescente | Provisório |
+| Validade da trava de sessão | 180 s sem renovação | Provisório |
+| Versão do formato | 1 | Provisório |
+
+## 12. Pontos para observar no teste
+
+1. **O Ent quase nunca vai alcançar ninguém.** Todos começam com 5 de Velocidade, que já é o requisito da região 1. Isso garante a primeira fuga, como o GDD pede, mas a regra dos dois golpes só aparece de verdade na região 2.
+2. **Investida contra quem já tem o requisito.** O GDD diz que o guardião não alcança esse jogador. Considerei a investida uma exceção, para o desvio ter utilidade. Se não for a sua intenção, basta desligar o parâmetro.
+3. **Lendário e Mítico demoram.** Com 20 e 45 minutos de choque, usarei um atalho só no Studio para testá-los.

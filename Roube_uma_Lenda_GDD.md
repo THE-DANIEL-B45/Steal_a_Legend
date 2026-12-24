@@ -1,0 +1,394 @@
+# Roube uma Lenda — Game Design Document
+
+**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** pré-produção
+
+**Legenda:** texto sem marca é decisão fechada · **[TESTAR]** valor de exemplo, precisa de balanceamento · **[PROPOSTA]** sugestão ainda não aprovada · **[DECIDIR]** em aberto
+
+---
+
+## 1. Visão geral
+
+**O jogo em duas frases:** roube ovos de guardiões lendários, fuja até a zona segura e choque criaturas que geram dinheiro no seu templo. Use o dinheiro e a velocidade conquistados para alcançar regiões mais perigosas e lendas mais valiosas.
+
+### Pilares
+- **Tensão na fuga:** cada guardião persegue de um jeito próprio e outros jogadores podem derrubar você.
+- **Coleção:** criaturas de várias mitologias, com raridades, qualidades e modificadores.
+- **Progressão visível:** o templo fica mais bonito, o jogador fica mais rápido e a renda cresce.
+- **Encontro coletivo:** um chefe gigante que o servidor enfrenta junto.
+
+### Identidade
+O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultura popular aparecem como **criaturas especiais** dentro de algumas regiões, nunca como tema de uma região inteira.
+
+## 2. Loop principal
+
+1. Entrar no corredor e escolher uma região.
+2. Roubar um ovo, o que acorda o guardião.
+3. Fugir até a zona segura.
+4. Colocar o ovo no templo, esperar e chocar.
+5. Coletar o dinheiro gerado pelas criaturas.
+6. Melhorar o templo e a esteira.
+7. Treinar velocidade e avançar para a próxima região.
+
+## 3. Mundo
+
+### Spawn (zona segura)
+- Praça quadrada com **8 templos**, um por jogador. O jogador nasce em frente ao seu.
+- Cada base tem templo, slots, esteira e botão verde de coleta.
+- Perto da entrada do corredor fica a loja do spawn.
+- Uma linha no chão separa o spawn do corredor.
+- Ninguém pode roubar nada de ninguém aqui, e os templos nunca podem ser roubados.
+
+### Corredor
+- Um corredor gigante com as regiões em sequência, cada uma com tema próprio.
+- Os ovos ficam no final de cada região, alternando entre o lado esquerdo e o direito.
+- O guardião dorme atrás dos ovos.
+- Caixotes caem do céu nas regiões (seção 11).
+
+### Tempo de percurso
+| Meta                                               | Valor                          |
+| -------------------------------------------------- | ------------------------------ |
+| Ida e volta à última região, com criatura adequada | cerca de 1 minuto **[TESTAR]** |
+| Limite máximo aceitável                            | 2 minutos **[TESTAR]**         |
+
+O comprimento do corredor e os multiplicadores de movimento devem ser calibrados juntos para cumprir essa meta.
+
+## 4. Ovos
+
+### Regras
+- Cada região tem **6 ovos**.
+- A aparência do ovo indica **bioma e raridade**. Ele nunca revela a criatura.
+- Um ovo gera qualquer criatura da sua raridade naquele bioma.
+- O jogador carrega **um ovo por vez**, na mão.
+- Ao entrar na zona segura, o ovo vai para o inventário. Dali o jogador o coloca em um slot livre ou no lugar de uma criatura.
+- Os ovos só reaparecem quando cai a noite.
+
+### Raridades
+| Raridade | Multiplicador de renda **[TESTAR]** | Chance no ovo **[TESTAR]** | Tempo para chocar **[TESTAR]** |
+|---|---|---|---|
+| Comum | 1 | 55% | 30 s |
+| Incomum | 1,5 | 25% | 1 min |
+| Raro | 2 | 12% | 3 min |
+| Épico | 3,5 | 5% | 8 min |
+| Lendário | 5 | 2,5% | 20 min |
+| Mítico | 8 | 0,5% | 45 min |
+
+### Modificadores
+Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: somam um bônus à renda e alteram o tempo de choque.
+
+| Modificador | Bônus somado **[TESTAR]** | Chance **[TESTAR]** |
+| ----------- | ------------------------- | ------------------- |
+| Secreto     | +0,5                      | 1 em 25             |
+| Diamante    | +1                        | 1 em 75             |
+| Cósmico     | +3                        | 1 em 250            |
+| Divino      | +4                        | 1 em 1.000          |
+
+### Qualidade
+Sorteada quando o ovo racha.
+
+| Qualidade | Bônus somado **[TESTAR]** | Chance **[TESTAR]** |
+| --------- | ------------------------- | ------------------- |
+| Normal    | +0                        | 60%                 |
+| Bom       | +0,25                     | 25%                 |
+| Ótimo     | +0,5                      | 10%                 |
+| Perfeito  | +1                        | 4%                  |
+| Imaculado | +2                        | 1%                  |
+
+### Cálculo da renda
+Os multiplicadores **se somam**:
+
+> Renda por segundo = Base do bioma × (raridade + bônus do modificador + bônus da qualidade)
+
+Exemplo: base 10/s, Raro (2) + Diamante (+1) + Ótimo (+0,5) = 10 × 3,5 = **35/s**.
+
+A base aumenta de bioma para bioma. Os valores de raridade e os bônus são os mesmos em todos.
+
+### Chocar
+1. O ovo fica no slot durante o tempo de choque.
+2. Quando pronto, o jogador precisa ir até ele e interagir.
+3. A câmera dá zoom na criatura e uma **roleta de qualidade** aparece ao lado.
+4. Se for nova, a criatura entra no Índice e libera uma recompensa.
+
+Todas as chances (raridade, modificador e qualidade) ficam visíveis em uma tela de probabilidades.
+
+## 5. Guardiões
+
+### Perseguição
+- Há **um guardião por região**, que acorda quando um ovo é roubado.
+- Ele persegue um jogador por vez. Outros podem roubar enquanto ele está ocupado.
+- Ao terminar, volta rapidamente ao ninho e vai atrás do próximo ladrão.
+- Se o próximo ladrão já estiver longe, o guardião acelera até ficar um pouco atrás dele, deixando chance de fuga.
+- Quando o jogador chega à zona segura, o guardião desiste e o ovo é dele.
+
+### O que acontece ao ser atingido
+| Situação                              | Resultado                                                                                           |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Primeiro golpe (ataque ou habilidade) | Knockback e queda. O ovo fica no chão com um contador de 10 s. O jogador se levanta no mesmo lugar. |
+| Recuperou o ovo                       | A fuga continua. O guardião avança quase instantaneamente até um pouco atrás do jogador.            |
+| Segundo golpe do guardião             | O ovo volta ao ninho e o guardião retorna rapidamente. O jogador continua onde está.                |
+| Contador chega a zero                 | O ovo volta ao ninho.                                                                               |
+
+A contagem de golpes zera quando o ovo volta ao ninho ou muda de dono. Golpes de bastão não contam.
+
+### Habilidades
+| Região | Guardião | Habilidade |
+|---|---|---|
+| 1 | Ent Ancestral | **[DECIDIR]** |
+| 2 | Minotauro | Investida em linha reta, mais rápida que o normal e sem fazer curvas. O jogador desvia para o lado. |
+| 3 | Ciclope | Lança pedras na direção do jogador. |
+| 4 | Kraken | Persegue enquanto tentáculos brotam do chão. Tocar em um prende o jogador, permitindo a captura. |
+| 5 | Jörmungandr | **[DECIDIR]** |
+| 6 | Esfinge | **[DECIDIR]** |
+| 7 | Oni | **[DECIDIR]** |
+
+Toda habilidade deve ter um aviso visual e sonoro antes de acertar, para o erro parecer justo. 
+
+## 6. Velocidade
+
+Existem dois valores independentes:
+
+| Valor | De onde vem | Para que serve |
+|---|---|---|
+| **Velocidade** (atributo) | Esteira e recompensas | Define se o guardião consegue alcançar o jogador. |
+| **Multiplicador de movimento** | Criatura que está seguindo | Faz o personagem andar de fato mais rápido. Não altera o atributo. |
+
+O atributo pode chegar a números enormes, mas o movimento na tela nunca fica absurdo.
+
+### Regra da perseguição
+- O guardião não tem uma velocidade fixa: cada um exige um **requisito de Velocidade**.
+- **Atingiu o requisito:** o guardião pressiona de perto, mas não alcança.
+- **Abaixo do requisito:** o guardião se aproxima, e quanto maior a diferença, mais rápido ele chega.
+
+Calcular a velocidade do guardião em relação à velocidade de movimento atual do jogador. Assim o multiplicador da criatura encurta o percurso sem mudar o resultado da perseguição.
+
+### Valores de referência **[TESTAR]**
+| Região | Requisito de Velocidade | Multiplicador de movimento da criatura |
+|---|---|---|
+| 1 | 5 | 1,0 |
+| 2 | 200 | 1,2 |
+| 3 | 1.000 | 1,4 |
+| 4 | 5.000 | 1,6 |
+| 5 | 25.000 | 1,8 |
+| 6 | 120.000 | 2,0 |
+| 7 | 600.000 | 2,2 |
+
+### Esteira
+- Cada base tem uma. Em cima dela, o jogador ganha Velocidade por segundo.
+- Pode ser usada AFK.
+- Bolhas **2x** aparecem de tempos em tempos. Clicar dá ganho dobrado, premiando quem está ativo. Duração do bônus: 10s
+- Upgrades aumentam o ganho por segundo.
+
+## 7. Disputa entre jogadores
+
+- O jogador tem um **bastão** para derrubar quem estiver perto durante a fuga.
+- O alvo sofre o mesmo knockback do guardião, fica caído por um instante e solta o ovo. ovos caidos voltam ao ninho após 10 s.
+- O atacante pode pegar o ovo. O guardião passa a persegui-lo e chega rapidamente.
+- Proibido na zona segura. Templos nunca podem ser roubados.
+- Recarga de 3 s no bastão, para evitar que alguém fique sendo derrubado sem parar.
+
+## 8. Noite
+
+- Acontece a cada **5 minutos**.
+- Todos voltam para a base. Quem estiver carregando um ovo roubado o perde.
+- Um paredão fecha e esconde o corredor por **10 segundos**.
+- Todos os ovos são renovados, com raridades e modificadores sorteados.
+- A noite pode coincidir com o evento de chefe sem problema.
+- Mostrar um contador no HUD e avisar nos últimos 30 segundos.
+
+## 9. Criaturas e templo
+
+### Slots
+- O templo começa com **2 slots**. O primeiro upgrade leva a **4**.
+- Mais slots podem ser comprados com dinheiro ou Robux.
+- Cada upgrade deixa o templo mais bonito e místico.
+
+### Renda e coleta
+- Criaturas em slots animam e geram dinheiro por segundo.
+- O dinheiro é coletado no botão verde da base.
+- Criaturas no inventário não geram dinheiro e podem ser vendidas na loja do spawn por 5x o valor que ela gera por segundo.
+
+### Substituição
+Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior para o inventário. Se ela estiver seguindo o jogador, deixa de seguir.
+
+### Seguidor
+- Só **uma** criatura segue o jogador por vez.
+- Ela continua no slot, marcada como "Seguindo", e continua gerando dinheiro.
+- Aplica o multiplicador de movimento, quebra caixotes e luta no evento de chefe.
+
+## 10. Evento de chefe
+
+- Acontece a cada **15 minutos**.
+- Faltando 3 minutos, um popup abre as inscrições. A participação é opcional.
+- Cada participante entra com sua melhor criatura, que ataca o chefe.
+- O jogador também pode bater com o bastão, causando **metade do dano da sua criatura**.
+- Recompensas: **somente dinheiro e Velocidade**, maiores quanto mais dano o grupo causar.
+- O evento termina quando o chefe morre ou o tempo acaba. Todos voltam ao spawn.
+- **[DECIDIR]** Qual é o chefe, duração do evento, vida do chefe e o que acontece com um ovo carregado na hora do teleporte.
+- Vida do chefe proporcional ao dano total dos inscritos.
+
+## 11. Caixotes
+
+- Caem do céu periodicamente, com no máximo **2 ativos por região**.
+- O jogador manda o seguidor atacar. Se o jogador se afastar ou escolher outro caixote, o ataque é interrompido.
+- O dano é proporcional à renda da criatura. Exemplo **[TESTAR]:** 1.000/s causa 100 de dano.
+- A recompensa é dinheiro ou Velocidade.
+
+## 12. Economia e progressão
+
+### Regra das recompensas
+Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** do jogador, nunca pelo saldo. Gastar antes de um prêmio não prejudica ninguém.
+
+- Dinheiro: baseado no dinheiro gerado por segundo.
+- Velocidade: baseada no ganho por segundo da esteira.
+
+### Fontes e gastos
+| Ganha dinheiro com                                                  | Gasta dinheiro em      |
+| ------------------------------------------------------------------- | ---------------------- |
+| Criaturas, caixotes, chefe, Índice, venda de criaturas, recompensas | Slots, templo, esteira |
+
+
+### Longo prazo
+- **Índice:** criaturas por região. Descobertas aparecem com foto, as demais como silhuetas pretas. Cada nova descoberta dá um prêmio. Modificadores não formam uma coleção separada.
+- **Ganho offline:** existe. Taxa e limite de horas: **[DECIDIR]**
+- **Rebirth:** previsto. O que reinicia, o que se mantém e qual o bônus: **[DECIDIR]**
+
+## 13. Monetização
+
+| Produto                | Conteúdo                                                                  |
+| ---------------------- | ------------------------------------------------------------------------- |
+| 2x Dinheiro (29 Robux) | Dobra o dinheiro recebido, para sempre.                                   |
+| Pacotes de dinheiro    | Compra direta de dinheiro do jogo.                                        |
+| Slots extras           | Mais espaço no templo.                                                    |
+| VIP                    | Benefícios: **[DECIDIR]**                                                 |
+| Pacote inicial         | Inclui uma criatura exclusiva com renda alta. Demais itens: **[DECIDIR]** |
+
+A criatura do pacote vem com qualidade fixa e mostrada antes da compra, sem sorteio.
+
+Não haverá caixas de sorte vendidas por Robux.
+
+## 14. Primeiros 5 minutos
+
+O jogador começa com **5 de Velocidade** e **0 de dinheiro**. Uma seta guia cada passo e aparece assim que ele entra.
+
+1. Ir até o primeiro ovo da região 1.
+2. Pegar o ovo e fugir.
+3. Levar ao templo e colocar no slot.
+4. O ovo racha **automaticamente** e mostra a criatura e sua qualidade.
+5. Coletar o dinheiro no botão verde.
+6. Comprar o primeiro upgrade (de 2 para 4 slots). O jogo garante dinheiro suficiente.
+7. Ir até a esteira e ganhar Velocidade.
+8. Fim do tutorial. Jogo livre, com possível popup do pacote inicial **[DECIDIR]**.
+
+Proteções do tutorial:
+- um ovo reservado para o novato, caso os 6 já tenham sido levados;
+- a primeira fuga é vencível com 5 de Velocidade e o jogador fica invencível durante o tutorial não permitindo bastão.
+
+## 15. Interface
+
+### HUD
+Dinheiro, Velocidade, contador da noite, contador do chefe e alerta de perseguição.
+
+### Botões no lado direito
+| Botão | Função |
+|---|---|
+| Recompensas | Prêmios por tempo jogado. |
+| Criaturas | Lista com renda de cada uma, escolher seguidor, "Equipar melhores" e ocupação dos slots. |
+| Índice | Coleção por região e prêmios de descoberta. |
+| Diário | Prêmios por entrar a cada dia. |
+| Loja | Itens pagos com Robux. |
+| 2x Dinheiro | Atalho para o passe de 29 Robux. |
+
+### Outras telas
+Inventário, loja do spawn (venda), tela de probabilidades, popup do evento e revelação do ovo.
+
+### Diretrizes
+- Criar a interface como um **kit único** de botões, janelas, fontes e cores.
+- Priorizar o celular: botões grandes e telas com poucos toques.
+
+## 16. Arte
+
+**Estilo:** *Stylized Faceted Low-Poly / Chunky Geometric 3D*, inspirado nos voxels populares do Roblox.
+
+- Formas grandes, facetadas, com chanfros e silhueta legível.
+- Cores sólidas e foscas, geralmente 3 a 6 principais por criatura.
+- Evitar milhares de cubinhos, aparência de Minecraft, ruído e fotorrealismo.
+- **Outline** aplicado dentro do jogo (`Highlight` ou malha de contorno). As imagens de referência e os modelos são feitos **sem** contorno pintado.
+- O `Highlight` tem limite de 255 instâncias visíveis. Usar só em criaturas, guardiões e ovos.
+- Usar o personagem padrão do Roblox como régua. Exemplo: guardião com 3x a altura do jogador.
+
+Os prompts de criaturas e mapas seguem o arquivo `Guia_Gerador_de_Prompts_3D.md`, com quatro vistas por referência.
+
+**Thumbnail e ícone:** chamativos, com várias versões para testar. São prioridade, pois atraem novos jogadores.
+
+## 17. Som e feedback
+
+Toda ação precisa de uma reação visual e sonora.
+
+| Ação | Feedback **[PROPOSTA]** |
+|---|---|
+| Pegar ovo | Som de impacto e brilho na cor da raridade |
+| Guardião acorda | Rugido, tremor de câmera e música de perseguição |
+| Ser derrubado | Som de pancada, vibração e contador sobre o ovo |
+| Chegar à zona segura | Fanfarra curta |
+| Chocar | Rachaduras, explosão de partículas e roleta |
+| Coletar dinheiro | Moedas voando e número na tela |
+| Noite | Sino, escurecimento e paredão |
+
+A biblioteca de áudio gratuita do Roblox pode ser usada.
+
+## 18. Regiões e criaturas
+
+A raridade de cada criatura é **[DECIDIR]**. Várias criaturas do mesmo bioma podem ter a mesma raridade, mas todas as raridades sorteáveis precisam ter ao menos uma criatura.
+
+| #   | Região              | Guardião      | Criaturas                                                                                                      |
+| --- | ------------------- | ------------- | -------------------------------------------------------------------------------------------------------------- |
+| 1   | Floresta Encantada  | Ent Ancestral | Unicórnio, Fada, Pégaso, Grifo, Basilisco, Centauro, Fada das Trevas, Manticora                                |
+| 2   | Labirinto de Creta  | Minotauro     | Hidra, Cérbero, Harpia, Quimera, Medusa, Sátiro                                                                |
+| 3   | Forja Vulcânica     | Ciclope       | Fênix, Dragão de Fogo, Salamandra, Cão Infernal, Quimera de Fogo, Elemental de Lava, Ifrit, Salamandra Dourada |
+| 4   | Atlantis            | Kraken        | Sereia, Sirena, Hipocampo, Leviatã, Serpente Marinha, Tritão, Peixe Abissal, Dragão Aquático, Megalodon        |
+| 5   | Reinos Nórdicos     | Jörmungandr   | Fenrir, Sleipnir, Valquíria, Gigante de Gelo, Troll, Dragão de Gelo, Ratatoskr, Corvo Mágico                   |
+| 6   | Deserto Egípcio     | Esfinge       | Anúbis, Ammit, Bennu, Escaravelho Gigante, Serpente Apep, Djinn, Gato Sagrado, Guardião das Areias             |
+| 7   | Floresta dos Yokais | Oni           | Kitsune, Kappa, Tengu, Tanuki, Kirin, Bakeneko, Dragão Oriental, Yuki-onna                                     |
+
+### Criaturas especiais
+Homenagens a ícones conhecidos (referências: Verity, Poppy Playtime, Sonic amaldiçoado, SCPs, Grinch), com o mesmo clima, mas com **nome, silhueta, cores e detalhes próprios**. Exemplo: um ladrão de presentes peludo, inspirado no Grinch, nos Reinos Nórdicos. Semelhança forte demais pode causar a remoção do jogo por direitos autorais.
+
+## 19. Técnico e produção
+
+### Requisitos
+- **Salvamento de progresso é prioridade máxima:** criaturas, ovos, slots, dinheiro, Velocidade, Índice e compras.
+- Dinheiro, ovos, roubos e sorteios são validados no servidor.
+- Todos os números em scripts de configuração, separados por grupo (ovos, guardiões, economia, eventos).
+- Placares de Velocidade e de renda, para os jogadores verem até onde podem chegar.
+
+### Como trabalhar com IA
+- Manter um arquivo de regras e estilo, lido no início de cada conversa e atualizado no final.
+- Pedir uma coisa por vez, informando local, tamanho e imagens de referência.
+- Montar primeiro o mapa em blocos para medir o espaço, depois decorar.
+- Descrever exatamente o que está quebrado.
+- Pedir que a IA teste o jogo, e conferir o resultado.
+- Salvar uma versão antes de cada grande mudança (histórico de versões do Roblox).
+- Com vários agentes, definir a área de cada um e um agente coordenador.
+
+## 20. Escopo de lançamento **[DECIDIR]**
+
+As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lançamento.
+
+**[PROPOSTA] Primeira versão:**
+- Regiões 1 e 2, com cerca de 6 criaturas cada.
+- Loop completo: roubo, guardiões, templo, choque, renda, esteira, noite e salvamento.
+- Tutorial e bastão.
+
+**Atualizações seguintes:** chefe, caixotes, novas regiões, criaturas especiais, placares e rebirth.
+
+## 21. Pendências
+
+- [ ] Habilidades do Ent, Jörmungandr, Esfinge e Oni
+- [ ] Raridade de cada criatura
+- [ ] Balanceamento: velocidade, esteira, renda, preços, chances e tempos
+- [ ] Rebirth
+- [ ] Ganho offline: taxa e limite
+- [ ] Chefe: identidade, vida e duração
+- [ ] Benefícios do VIP e conteúdo do pacote inicial
+- [ ] Manter ou não a compra de sorte com dinheiro
+- [ ] Sereia e Sirena parecem repetidas: diferenciar ou trocar uma
+- [ ] Escopo da primeira versão
