@@ -13,11 +13,11 @@ local SERVICES = {
 	{ "World", "ModelService" },
 	{ "Data", "DataService" },
 	{ "Base", "EconomyService" },
+	{ "Chase", "CombatService" }, -- antes do templo: o bastão ocupa a tecla 1 da mochila
 	{ "Base", "TempleService" },
 	{ "Base", "SpeedService" },
 	{ "Chase", "EggService" },
 	{ "Chase", "GuardianService" },
-	{ "Chase", "CombatService" },
 	{ "Chase", "NightService" },
 }
 

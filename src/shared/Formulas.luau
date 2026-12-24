@@ -64,7 +64,17 @@ function Formulas.incomePerSecond(regionId: number, rarity: string, modifier: st
 end
 
 function Formulas.sellValue(incomePerSecond: number): number
-	return incomePerSecond * EconomyConfig.sellIncomeSeconds
+	return math.round(incomePerSecond * EconomyConfig.sellIncomeSeconds)
+end
+
+-- Próxima compra de slots; nil quando o templo está completo.
+function Formulas.nextSlotUpgrade(slotCount: number): EconomyConfig.SlotUpgrade?
+	for _, upgrade in EconomyConfig.slotUpgrades do
+		if upgrade.slots > slotCount then
+			return upgrade
+		end
+	end
+	return nil
 end
 
 function Formulas.hatchSeconds(rarity: string, modifier: string): number

@@ -1,7 +1,12 @@
 --!strict
 -- Atalhos de teste, criados só no Studio. Uso: ServerStorage.Dev:Invoke("comando", ...)
+local HttpService = game:GetService("HttpService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
+
+local CreatureConfig = require(ReplicatedStorage.Shared.Config.CreatureConfig)
+local Profile = require(script.Parent.Data.Profile)
 
 local DevTools = {}
 
@@ -30,6 +35,42 @@ function DevTools.create(services: { [string]: any })
 	function commands.setVelocidade(player: Player, value: number)
 		services.DataService.get(player).velocidade = value
 		services.DataService.markChanged(player)
+	end
+
+	-- Entra na mochila na próxima mudança de itens (addEgg, colocar, "Equipar melhores"...).
+	function commands.addCreature(player: Player, creatureId: string, quality: string)
+		for _, creature in CreatureConfig do
+			if creature.id == creatureId then
+				local id = HttpService:GenerateGUID(false)
+				services.DataService.get(player).items[id] = {
+					kind = "creature",
+					id = id,
+					creatureId = creatureId,
+					regionId = creature.regionId,
+					rarity = creature.rarity,
+					modifier = "Nenhum",
+					quality = quality,
+				}
+				services.DataService.markChanged(player)
+				return id
+			end
+		end
+		error(`criatura desconhecida: {creatureId}`)
+	end
+
+	-- Apaga o progresso do jogador e o desconecta, para entrar de novo do zero.
+	function commands.resetData(player: Player)
+		local data = services.DataService.get(player)
+		table.clear(data)
+		for key, value in Profile.new() :: any do
+			data[key] = value
+		end
+		player:Kick("Progresso zerado. Entre de novo.")
+	end
+
+	-- Antecipa a próxima troca entre dia e noite.
+	function commands.nightIn(seconds: number)
+		services.NightService.changeIn(seconds)
 	end
 
 	local dev = Instance.new("BindableFunction")

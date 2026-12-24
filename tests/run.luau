@@ -29,6 +29,21 @@ test("venda vale 5x a renda", function()
 	near(Formulas.sellValue(35), 175)
 end)
 
+test("venda nunca tem centavos", function()
+	near(Formulas.sellValue(12.5), 63)
+end)
+
+test("compras de slots seguem a ordem", function()
+	local slots, bought = 2, {}
+	local upgrade = Formulas.nextSlotUpgrade(slots)
+	while upgrade do
+		slots = upgrade.slots
+		table.insert(bought, slots)
+		upgrade = Formulas.nextSlotUpgrade(slots)
+	end
+	assert(table.concat(bought, ",") == "4,5,6,7,8", table.concat(bought, ","))
+end)
+
 test("modificador altera o tempo de choque", function()
 	near(Formulas.hatchSeconds("Comum", "Nenhum"), 30)
 	near(Formulas.hatchSeconds("Raro", "Diamante"), 270)
@@ -78,7 +93,7 @@ test("ids de criatura não se repetem", function()
 	end
 end)
 
--- Fuga em linha reta, sem investida. Devolve true se o jogador chegou à zona segura.
+-- Fuga em linha reta, sem desviar da investida. Devolve true se o jogador chegou à zona segura.
 local function escapes(regionId, velocidade, walkSpeed)
 	local dt = 1 / 60
 	-- Ovo da frente do arco, o mais perto da saída.
@@ -87,8 +102,19 @@ local function escapes(regionId, velocidade, walkSpeed)
 		- WorldConfig.eggRadius
 	local gap = WorldConfig.eggRadius + walkSpeed * GuardianConfig.wakeSeconds
 	remaining -= walkSpeed * GuardianConfig.wakeSeconds
+	local charge = GuardianConfig.charge
+	local elapsed, chargeAt = 0, if regionId == charge.regionId then charge.firstDelaySeconds else math.huge
 	while remaining > 0 do
 		local speed = Formulas.guardianSpeed(walkSpeed, velocidade, RegionConfig[regionId].requirement)
+		elapsed += dt
+		local phase = elapsed - chargeAt
+		if phase >= charge.warningSeconds + charge.durationSeconds + charge.restSeconds then
+			chargeAt = elapsed + charge.cooldownSeconds
+		elseif phase >= charge.warningSeconds and phase < charge.warningSeconds + charge.durationSeconds then
+			speed = walkSpeed * charge.speedScale
+		elseif phase >= 0 then
+			speed = 0
+		end
 		gap += (walkSpeed - speed) * dt
 		remaining -= walkSpeed * dt
 		if gap <= GuardianConfig.hitDistance then

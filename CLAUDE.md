@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. Stages 1 to 3 of `MVP_Plano.md` are built: the core loop works (steal, chase, hatch, income, treadmill, saving). Stage 4 (charge, follower UI, bat, night, selling, upgrades) is not. `WorldService` builds the map at server start, so it is only visible during Play.
+"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. Stages 1 to 4 of `MVP_Plano.md` are built: the whole MVP loop works, including charge, follower, bat, night, selling, upgrades and real saving. Next are final tests and balancing. `WorldService` builds the map at server start, so it is only visible during Play.
 
 - `Roube_uma_Lenda_GDD.md`: the game design document and source of truth. Read the relevant section before implementing a system.
 - `MVP_Plano.md`: MVP scope, architecture, agent areas, stages and test checklist.
@@ -25,10 +25,13 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 ## Code structure
 
 - `src/shared` → `ReplicatedStorage.Shared`, `src/server` → `ServerScriptService.Server`, `src/client` → `StarterPlayerScripts.Client`.
-- `src/server/Main.server.luau` is the only server script. It loads the services in a fixed order, then calls `init`, `start`, `playerReady` and `playerRemoving` on them. Services that don't exist yet are skipped with a print.
+- `src/server/Main.server.luau` is the only server script. It loads the services in a fixed order, then calls `init`, `start`, `playerReady` and `playerRemoving` on them.
 - `src/server/Contracts.luau` defines what each service exposes. Services get each other through `init(services)`, never through `require`, and only the owner changes its own data.
 - `src/shared/Remotes.luau` lists all client/server communication. `Formulas.luau` must stay free of Roblox APIs so it runs in the tests.
-- `src/server/DevTools.luau` creates `ServerStorage.Dev` in Studio only: `Dev:Invoke("hatchNow", player)`, `("setVelocidade", player, n)`, `("call", "Service", "fn", ...)`.
+- `src/server/DevTools.luau` creates `ServerStorage.Dev` in Studio only: `Dev:Invoke("hatchNow", player)`, `("setVelocidade", player, n)`, `("addCreature", player, id, quality)`, `("nightIn", seconds)`, `("resetData", player)`, `("call", "Service", "fn", ...)`. It returns copies: changing a returned table changes nothing in the game.
+- Studio playtests write to the owner's real save. After testing with fake items, run `resetData`, but only if the owner had no progress of their own.
+- Two-player tests: `StudioTestService:ExecuteMultiplayerTestAsync(2, args)` from the Edit datamodel, with a temporary server Script that returns its log through `EndTest`. Remove the scripts afterwards.
+- A ProximityPrompt only fires when it is on screen: point the camera at it in automated tests.
 - Studio falls back to in-memory data when DataStore API access is off, with a warning.
 - Rojo can miss a file replaced by `perl -i` or `sed -i`. If a script is missing or old in Studio, rewrite the file.
 - An item exists once in `PlayerData.items`; its `slot` field says where it is. `slot` nil means the **Roblox Backpack**: `InventoryTools` mirrors those items as Tools. There is no custom inventory screen, by the owner's decision.

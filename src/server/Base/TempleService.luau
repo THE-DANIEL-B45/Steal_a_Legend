@@ -12,6 +12,7 @@ local PlayerConfig = require(Shared.Config.PlayerConfig)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
 local bindRemote = require(script.Parent.bindRemote)
+local FollowerModel = require(script.Parent.FollowerModel)
 local InventoryTools = require(script.Parent.InventoryTools)
 
 -- O que está desenhado em um slot. Só ovos têm timer.
@@ -108,6 +109,33 @@ local function showItem(player: Player, item: Types.Item)
 	model.Parent = folder
 end
 
+-- `id` nil = nenhum seguidor.
+local function changeFollower(player: Player, data: Types.PlayerData, id: string?)
+	data.followerId = id
+	services.SpeedService.refreshWalkSpeed(player)
+	local item = id and data.items[id]
+	if item then
+		FollowerModel.show(player, createModel(item))
+	else
+		FollowerModel.clear(player)
+	end
+end
+
+-- Volta para o inventário. Uma criatura fora do slot não pode seguir o jogador.
+local function removeFromSlot(player: Player, data: Types.PlayerData, item: Types.Item)
+	if item.slot then
+		clearSlot(player, item.slot)
+		item.slot = nil
+	end
+	if data.followerId == item.id then
+		changeFollower(player, data, nil)
+	end
+end
+
+local function getIncome(creature: Types.Creature): number
+	return Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
+end
+
 -- Perto o bastante do slot? Conferido pela posição no servidor.
 local function isNearSlot(player: Player, slot: number): boolean
 	local character = player.Character
@@ -180,11 +208,7 @@ local function placeItem(player: Player, slot: any): Types.Result
 		if previous.kind == "egg" then
 			return fail("Já há um ovo nesse slot. Espere ele chocar.")
 		end
-		previous.slot = nil
-		if data.followerId == previous.id then
-			data.followerId = nil
-			services.SpeedService.refreshWalkSpeed(player)
-		end
+		removeFromSlot(player, data, previous)
 	end
 	item.slot = slot
 	if item.kind == "egg" then
@@ -196,8 +220,114 @@ local function placeItem(player: Player, slot: any): Types.Result
 	return result
 end
 
+local function setFollower(player: Player, itemId: any): Types.Result
+	local data = services.DataService.get(player)
+	if not data then
+		return fail("Seu progresso ainda está carregando.")
+	end
+	if itemId ~= nil then
+		local item = if type(itemId) == "string" then data.items[itemId] else nil
+		if not item or item.kind ~= "creature" or not item.slot then
+			return fail("Só uma criatura que está em um slot pode seguir você.")
+		end
+	end
+	changeFollower(player, data, itemId)
+	services.DataService.markChanged(player)
+	return { ok = true }
+end
+
+-- Põe nos slots as criaturas de maior renda. Slots com ovo não mudam.
+local function equipBest(player: Player): Types.Result
+	local data = services.DataService.get(player)
+	if not data or not displays[player] then
+		return fail("Seu progresso ainda está carregando.")
+	end
+	local creatures: { Types.Creature } = {}
+	local available = data.slotCount
+	for _, item in data.items do
+		if item.kind == "creature" then
+			table.insert(creatures, item)
+		elseif item.slot then
+			available -= 1
+		end
+	end
+	table.sort(creatures, function(a, b)
+		local incomeA, incomeB = getIncome(a), getIncome(b)
+		if incomeA ~= incomeB then
+			return incomeA > incomeB
+		elseif (a.slot ~= nil) ~= (b.slot ~= nil) then
+			return a.slot ~= nil -- no empate, fica quem já está no slot
+		end
+		return a.id < b.id
+	end)
+	for index = available + 1, #creatures do
+		removeFromSlot(player, data, creatures[index])
+	end
+	local slot = 1
+	for index = 1, math.min(available, #creatures) do
+		local creature = creatures[index]
+		if not creature.slot then
+			while findInSlot(data, slot) do
+				slot += 1
+			end
+			creature.slot = slot
+			showItem(player, creature)
+		end
+	end
+	services.DataService.markChanged(player)
+	syncTools(player, data)
+	return { ok = true }
+end
+
+local function isNearShop(player: Player): boolean
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root or not root:IsA("BasePart") then
+		return false
+	end
+	local distance = (root.Position - services.WorldService.getShopCounter().Position).Magnitude
+	return distance <= EconomyConfig.shopDistance + EconomyConfig.shopTolerance
+end
+
+local function sellCreature(player: Player, itemId: any): Types.Result
+	local data = services.DataService.get(player)
+	if not data then
+		return fail("Seu progresso ainda está carregando.")
+	end
+	local item = if type(itemId) == "string" then data.items[itemId] else nil
+	if not item or item.kind ~= "creature" or item.slot then
+		return fail("Só dá para vender criaturas que estão na mochila.")
+	end
+	if not isNearShop(player) then
+		return fail("Chegue mais perto da loja.")
+	end
+	data.items[item.id] = nil
+	syncTools(player, data)
+	services.EconomyService.addMoney(player, Formulas.sellValue(getIncome(item)))
+	return { ok = true }
+end
+
+local function buySlots(player: Player): Types.Result
+	local data = services.DataService.get(player)
+	if not data then
+		return fail("Seu progresso ainda está carregando.")
+	end
+	local upgrade = Formulas.nextSlotUpgrade(data.slotCount)
+	if not upgrade then
+		return fail("Seu templo já tem todos os slots.")
+	end
+	if not services.EconomyService.trySpend(player, upgrade.price) then
+		return fail("Dinheiro insuficiente.")
+	end
+	data.slotCount = upgrade.slots
+	services.WorldService.setOpenSlots(player, data.slotCount)
+	services.DataService.markChanged(player)
+	return { ok = true }
+end
+
 function TempleService.init(given: Contracts.Services)
 	services = given
+	FollowerModel.init()
 	folder = Instance.new("Folder")
 	folder.Name = "TempleItems"
 	folder.Parent = Workspace
@@ -206,6 +336,10 @@ end
 function TempleService.start()
 	bindRemote("PlaceItem", placeItem)
 	bindRemote("HatchEgg", hatchEgg)
+	bindRemote("SetFollower", setFollower)
+	bindRemote("EquipBest", equipBest)
+	bindRemote("SellCreature", sellCreature)
+	bindRemote("BuySlots", buySlots)
 	task.spawn(function()
 		while true do
 			task.wait(1)
@@ -234,9 +368,15 @@ function TempleService.playerReady(player: Player)
 	for _, item in data.items do
 		showItem(player, item)
 	end
-	characterAdded[player] = player.CharacterAdded:Connect(function()
+	characterAdded[player] = player.CharacterAdded:Connect(function(character: Model)
 		InventoryTools.rebuild(player, data.items, createModel)
+		-- Refaz o seguidor: o anterior estava preso ao personagem antigo.
+		character:WaitForChild("HumanoidRootPart", 10)
+		if player.Character == character and displays[player] then
+			changeFollower(player, data, data.followerId)
+		end
 	end)
+	changeFollower(player, data, data.followerId)
 	InventoryTools.rebuild(player, data.items, createModel)
 end
 
@@ -246,6 +386,7 @@ function TempleService.playerRemoving(player: Player)
 		characterAdded[player] = nil
 	end
 	InventoryTools.clear(player)
+	FollowerModel.clear(player)
 	local slots = displays[player]
 	displays[player] = nil
 	if slots then

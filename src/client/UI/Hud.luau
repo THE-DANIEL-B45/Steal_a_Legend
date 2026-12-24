@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage.Shared
+local NightConfig = require(Shared.Config.NightConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local Types = require(Shared.Types)
 
@@ -23,7 +24,7 @@ local nightLabel: TextLabel
 local nightChangesAt: number?
 local isNight = false
 
-function Hud.start(openOdds: () -> ())
+function Hud.start(menu: { { text: string, open: () -> () } })
 	local screen = Kit.screen("Hud", 0)
 
 	local stats = Kit.panel(screen, UDim2.fromOffset(190, 0))
@@ -69,7 +70,9 @@ function Hud.start(openOdds: () -> ())
 	buttons.AutomaticSize = Enum.AutomaticSize.Y
 	Kit.stack(buttons, Kit.gap)
 	buttons.Parent = screen
-	Kit.button(buttons, "Chances", BUTTON_SIZE, Kit.colors.button, openOdds)
+	for _, entry in menu do
+		Kit.button(buttons, entry.text, BUTTON_SIZE, Kit.colors.button, entry.open)
+	end
 end
 
 function Hud.update(state: Types.PlayerState)
@@ -95,8 +98,14 @@ end
 
 function Hud.tick()
 	if nightChangesAt then
-		local left = Format.duration(nightChangesAt - Workspace:GetServerTimeNow())
-		nightLabel.Text = if isNight then `Noite: {left}` else `Noite em {left}`
+		local seconds = nightChangesAt - Workspace:GetServerTimeNow()
+		local left = Format.duration(seconds)
+		local warning = not isNight and seconds <= NightConfig.warningSeconds
+		nightLabel.BackgroundColor3 = if warning then Kit.colors.bonus else Kit.colors.panel
+		nightLabel.Text = if isNight
+			then `Noite: o corredor reabre em {left}`
+			elseif warning then `A noite cai em {left}! Volte com seu ovo.`
+			else `Noite em {left}`
 	end
 end
 

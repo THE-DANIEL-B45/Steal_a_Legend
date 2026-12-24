@@ -136,7 +136,7 @@ A contagem de golpes zera quando o ovo volta ao ninho ou muda de dono. Golpes de
 | Região | Guardião | Habilidade |
 |---|---|---|
 | 1 | Ent Ancestral | **[DECIDIR]** |
-| 2 | Minotauro | Investida em linha reta, mais rápida que o normal e sem fazer curvas. O jogador desvia para o lado. |
+| 2 | Minotauro | Investida em linha reta, mais rápida que o normal e sem fazer curvas. O jogador desvia para o lado. **[PROPOSTA]** Uma faixa vermelha no chão avisa 1 s antes, e ela acerta até quem atingiu o requisito, se não desviar. |
 | 3 | Ciclope | Lança pedras na direção do jogador. |
 | 4 | Kraken | Persegue enquanto tentáculos brotam do chão. Tocar em um prende o jogador, permitindo a captura. |
 | 5 | Jörmungandr | **[DECIDIR]** |
@@ -182,7 +182,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ## 7. Disputa entre jogadores
 
-- O jogador tem um **bastão** para derrubar quem estiver perto durante a fuga.
+- O jogador tem um **bastão** para derrubar quem estiver perto durante a fuga. **[PROPOSTA]** Ele fica na tecla 1 da hotbar.
 - O alvo sofre o mesmo knockback do guardião, fica caído por um instante e solta o ovo. ovos caidos voltam ao ninho após 10 s.
 - O atacante pode pegar o ovo. O guardião passa a persegui-lo e chega rapidamente.
 - Proibido na zona segura. Templos nunca podem ser roubados.
@@ -191,7 +191,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 ## 8. Noite
 
 - Acontece a cada **5 minutos**.
-- Todos voltam para a base. Quem estiver carregando um ovo roubado o perde.
+- Todos voltam para a base. **[PROPOSTA]** Quem já está na praça fica onde está, para não interromper a esteira AFK. Quem estiver carregando um ovo roubado o perde.
 - Um paredão fecha e esconde o corredor por **10 segundos**.
 - Todos os ovos são renovados, com raridades e modificadores sorteados.
 - A noite pode coincidir com o evento de chefe sem problema.

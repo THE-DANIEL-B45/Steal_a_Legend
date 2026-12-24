@@ -1,16 +1,21 @@
 --!strict
--- Knockback e queda.
+-- Bastão, knockback e queda.
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local CombatConfig = require(ReplicatedStorage.Shared.Config.CombatConfig)
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Types = require(ReplicatedStorage.Shared.Types)
 local Contracts = require(script.Parent.Parent.Contracts)
 local getLiving = require(script.Parent.getLiving)
+local createBat = require(script.Parent.createBat)
 
 local CombatService = {}
 
 local services: Contracts.Services
 -- O personagem que caiu: quem renasce não continua caído.
 local down: { [Player]: Model } = {}
+local swungAt: { [Player]: number } = {} -- os.clock()
 
 function CombatService.init(allServices: Contracts.Services)
 	services = allServices
@@ -18,6 +23,7 @@ end
 
 function CombatService.playerRemoving(player: Player)
 	down[player] = nil
+	swungAt[player] = nil
 end
 
 -- O cliente simula o próprio personagem e ignora impulsos do servidor, mas obedece a
@@ -81,6 +87,67 @@ function CombatService.knockDown(player: Player, direction: Vector3)
 			services.SpeedService.refreshWalkSpeed(player)
 		end
 	end)
+end
+
+-- StarterGear é copiado pelo Roblox a cada nascimento, antes dos itens do jogador.
+local function giveBat(player: Player)
+	createBat().Parent = player:WaitForChild("StarterGear", 10)
+	local backpack = player:FindFirstChildOfClass("Backpack")
+	if backpack then
+		createBat().Parent = backpack
+	end
+end
+
+local function isHoldingBat(character: Model): boolean
+	local tool = character:FindFirstChildOfClass("Tool")
+	return tool ~= nil and tool:GetAttribute("IsBat") == true
+end
+
+-- O mais próximo à frente de quem bate, dentro do alcance.
+local function findTarget(attacker: Player, root: BasePart): (Player?, Vector3)
+	local best: Player?, bestOffset = nil, Vector3.zero
+	local bestDistance = CombatConfig.batRange
+	for _, player in Players:GetPlayers() do
+		local living = player ~= attacker and getLiving(player)
+		if living and not CombatService.isDown(player) and not services.WorldService.isInSafeZone(living.root.Position) then
+			local offset = living.root.Position - root.Position
+			if offset.Magnitude <= bestDistance and offset:Dot(root.CFrame.LookVector) >= 0 then
+				best, bestOffset, bestDistance = player, offset, offset.Magnitude
+			end
+		end
+	end
+	return best, bestOffset
+end
+
+local function swingBat(player: Player): Types.Result
+	local living = getLiving(player)
+	if not living or CombatService.isDown(player) or not isHoldingBat(living.character) then
+		return { ok = false }
+	end
+	if services.WorldService.isInSafeZone(living.root.Position) then
+		return { ok = false, message = "O bastão só funciona no corredor." }
+	end
+	local now = os.clock()
+	if now - (swungAt[player] or -math.huge) < CombatConfig.batCooldownSeconds then
+		return { ok = false }
+	end
+	swungAt[player] = now
+
+	local target, offset = findTarget(player, living.root)
+	if target then
+		-- Não conta como golpe do guardião: os golpes ficam com GuardianService.
+		services.EggService.dropEgg(target)
+		CombatService.knockDown(target, offset)
+	end
+	return { ok = true }
+end
+
+function CombatService.start()
+	Remotes.func("SwingBat").OnServerInvoke = swingBat
+end
+
+function CombatService.playerReady(player: Player)
+	giveBat(player)
 end
 
 return CombatService

@@ -21,10 +21,12 @@ return table.freeze({
 	-- Investida do Minotauro. [TESTAR]
 	charge = table.freeze({
 		regionId = 2,
-		cooldownSeconds = 6,
+		firstDelaySeconds = 2, -- do começo da perseguição até a primeira
+		cooldownSeconds = 6, -- do fim de uma até a próxima
 		warningSeconds = 1,
-		speedScale = 2.5,
+		speedScale = 2.8,
 		durationSeconds = 1.2,
+		restSeconds = 0.5, -- parado depois de correr, sem golpear
 		hitWidth = 6,
 	}),
 })

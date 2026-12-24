@@ -146,6 +146,14 @@ local function buildPlaza(parent: Instance)
 	shopCounter = block(parent, "ShopCounter", Vector3.new(14, 4, 4), CFrame.new(54, 0, 8), COLORS.shop)
 	local shopSign = block(parent, "ShopSign", Vector3.new(14, 4, 1), CFrame.new(54, 10, 4), COLORS.shop)
 	label(shopSign, Enum.NormalId.Back, "LOJA")
+	-- O cliente abre a janela de venda ao acionar este botão.
+	local shopPrompt = Instance.new("ProximityPrompt")
+	shopPrompt.Name = "ShopPrompt"
+	shopPrompt.ActionText = "Vender criaturas"
+	shopPrompt.ObjectText = "Loja"
+	shopPrompt.MaxActivationDistance = EconomyConfig.shopDistance
+	shopPrompt.RequiresLineOfSight = false
+	shopPrompt.Parent = shopCounter
 end
 
 local function buildCorridor(parent: Instance)

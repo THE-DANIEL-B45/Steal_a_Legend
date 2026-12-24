@@ -81,12 +81,30 @@ local function clickBubble(player: Player, bubbleId: any): Types.Result
 	return { ok = true }
 end
 
+local function buyTreadmill(player: Player): Types.Result
+	local data = services.DataService.get(player)
+	if not data then
+		return { ok = false, message = "Seu progresso ainda está carregando." }
+	end
+	local nextLevel = SpeedConfig.treadmillLevels[data.treadmillLevel + 1]
+	if not nextLevel then
+		return { ok = false, message = "Sua esteira já está no nível máximo." }
+	end
+	if not services.EconomyService.trySpend(player, nextLevel.price) then
+		return { ok = false, message = "Dinheiro insuficiente." }
+	end
+	data.treadmillLevel += 1
+	services.DataService.markChanged(player)
+	return { ok = true }
+end
+
 function SpeedService.init(given: Contracts.Services)
 	services = given
 end
 
 function SpeedService.start()
 	bindRemote("ClickBubble", clickBubble)
+	bindRemote("BuyTreadmill", buyTreadmill)
 	task.spawn(function()
 		while true do
 			task.wait(TICK_SECONDS)

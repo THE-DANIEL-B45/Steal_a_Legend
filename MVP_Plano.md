@@ -1,6 +1,6 @@
 # Plano do MVP: Roube uma Lenda
 
-**Status:** etapas 1 e 2 concluídas. Etapa 3 (loop da região 1) funcionando no Studio; falta testar o salvamento real e 2 jogadores.
+**Status:** etapas 1 a 4 concluídas e testadas no Studio, com salvamento real e 2 jogadores simulados. Próxima: etapa 5 (testes finais) e etapa 6 (você joga).
 **Fonte das regras:** `Roube_uma_Lenda_GDD.md`. **Números:** `MVP_Parametros.md`.
 
 ## 1. Objetivo
@@ -53,15 +53,15 @@ Uma por raridade em cada região: 6 por região, 12 no total. A raridade de cada
 - Esteira com ganho por segundo, níveis de upgrade e bolha 2x clicável.
 
 ### Disputa e noite
-- Bastão que derruba outros jogadores no corredor, com recarga de 3 s.
-- Noite a cada 5 minutos: todos voltam à base, ovos carregados são perdidos e todos os ovos são renovados.
+- Bastão na tecla 1 da mochila. Derruba o jogador mais próximo à frente, só no corredor, com recarga de 3 s.
+- Noite a cada 5 minutos: quem está no corredor volta à base, ovos carregados são perdidos e todos os ovos são renovados.
 
 ### Salvamento
 - Dinheiro, Velocidade, criaturas, ovos, slots, nível da esteira e seguidor.
 
 ### UI básica
 - HUD: dinheiro, Velocidade, contador da noite e alerta de perseguição.
-- Telas: criaturas (renda e seguidor, etapa 4), venda, upgrades, resultado do choque e probabilidades.
+- Telas: criaturas (renda, seguidor e "Equipar melhores"), venda, upgrades, resultado do choque e probabilidades.
 - Botões grandes, que funcionem no celular.
 
 ## 3. O que fica para depois

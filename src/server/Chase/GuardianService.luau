@@ -16,19 +16,25 @@ local Formulas = require(Shared.Formulas)
 local Remotes = require(Shared.Remotes)
 local Contracts = require(script.Parent.Parent.Contracts)
 local getLiving = require(script.Parent.getLiving)
+local Charge = require(script.Parent.Charge)
 
-type Run = { player: Player, hits: number }
+type Run = {
+	player: Player,
+	hits: number,
+	chaseAt: number?, -- os.clock(); roubo com o guardião no ninho: ele leva um instante para reagir
+}
 
 type Guardian = {
 	regionId: number,
 	model: Model,
 	home: CFrame,
 	position: Vector3,
-	state: "asleep" | "waking" | "awake",
-	wakesAt: number, -- os.clock()
+	state: "asleep" | "awake",
 	queue: { Run },
 	current: Run?,
 	rushing: boolean, -- avançando até ficar recoverDistance atrás do alvo
+	charge: Charge.Charge?,
+	nextChargeAt: number, -- os.clock()
 }
 
 local GuardianService = {}
@@ -70,7 +76,15 @@ local function goToSleep(guardian: Guardian)
 	guardian.model:PivotTo(guardian.home)
 end
 
+local function stopCharge(guardian: Guardian)
+	if guardian.charge then
+		Charge.stop(guardian.charge)
+		guardian.charge = nil
+	end
+end
+
 local function clearCurrent(guardian: Guardian)
+	stopCharge(guardian)
 	local run = guardian.current
 	if run then
 		guardian.current = nil
@@ -79,14 +93,18 @@ local function clearCurrent(guardian: Guardian)
 end
 
 -- Quem está com o ovo no chão espera na fila até pegá-lo de novo.
-local function chooseNext(guardian: Guardian, rushIfFar: boolean)
+local function chooseNext(guardian: Guardian)
 	for index, run in guardian.queue do
-		local living = services.EggService.isCarrying(run.player) and getLiving(run.player)
+		local ready = not run.chaseAt or os.clock() >= run.chaseAt
+		local living = ready and services.EggService.isCarrying(run.player) and getLiving(run.player)
 		if living then
 			table.remove(guardian.queue, index)
 			local distance = flatten(living.root.Position - guardian.position).Magnitude
 			guardian.current = run
-			guardian.rushing = rushIfFar and distance > GuardianConfig.recoverDistance
+			guardian.nextChargeAt = os.clock() + GuardianConfig.charge.firstDelaySeconds
+			-- Quem acabou de roubar no ninho mantém a vantagem que abriu.
+			guardian.rushing = not run.chaseAt and distance > GuardianConfig.recoverDistance
+			run.chaseAt = nil
 			Remotes.event("ChaseChanged"):FireClient(run.player, guardian.regionId)
 			return
 		end
@@ -101,6 +119,22 @@ local function hit(run: Run, direction: Vector3)
 		services.EggService.dropEgg(run.player)
 	end
 	services.CombatService.knockDown(run.player, direction)
+end
+
+local function updateCharge(guardian: Guardian, run: Run, charge: Charge.Charge, target: Vector3, dt: number)
+	if Charge.advance(charge) then
+		guardian.charge = nil
+		guardian.nextChargeAt = os.clock() + GuardianConfig.charge.cooldownSeconds
+	elseif charge.phase == "running" then
+		local offset = flatten(target - guardian.position)
+		local step = services.SpeedService.getWalkSpeed(run.player) * GuardianConfig.charge.speedScale * dt
+		if Charge.hits(charge, offset, step) then
+			stopCharge(guardian)
+			hit(run, offset)
+		else
+			moveTowards(guardian, guardian.position + charge.direction * step, step, 0)
+		end
+	end
 end
 
 local function chase(guardian: Guardian, run: Run, dt: number)
@@ -118,6 +152,10 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 	end
 	local target = living.root.Position
 
+	if guardian.charge then
+		updateCharge(guardian, run, guardian.charge, target, dt)
+		return
+	end
 	if guardian.rushing then
 		-- Atrás é para o fundo do corredor, longe da zona segura.
 		local behind = clampToCorridor(target - Vector3.zAxis * GuardianConfig.recoverDistance)
@@ -132,7 +170,16 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 		hit(run, offset)
 		return
 	end
-	local speed = Formulas.guardianSpeed(services.SpeedService.getWalkSpeed(player), velocidade, requirement)
+	local walkSpeed = services.SpeedService.getWalkSpeed(player)
+	if
+		guardian.regionId == GuardianConfig.charge.regionId
+		and os.clock() >= guardian.nextChargeAt
+		and offset.Magnitude <= Charge.reach(walkSpeed)
+	then
+		guardian.charge = Charge.start(guardian.position, offset.Unit, walkSpeed, guardian.model.Parent :: Instance)
+		return
+	end
+	local speed = Formulas.guardianSpeed(walkSpeed, velocidade, requirement)
 	moveTowards(guardian, target, speed * dt, 0)
 end
 
@@ -140,14 +187,8 @@ local function update(guardian: Guardian, dt: number)
 	if guardian.state == "asleep" then
 		return
 	end
-	if guardian.state == "waking" then
-		if os.clock() < guardian.wakesAt then
-			return
-		end
-		guardian.state = "awake"
-		chooseNext(guardian, false)
-	elseif not guardian.current then
-		chooseNext(guardian, true)
+	if not guardian.current then
+		chooseNext(guardian)
 	end
 
 	local run = guardian.current
@@ -178,10 +219,11 @@ function GuardianService.start()
 			home = home,
 			position = flatten(home.Position),
 			state = "asleep",
-			wakesAt = 0,
 			queue = {},
 			current = nil,
 			rushing = false,
+			charge = nil,
+			nextChargeAt = 0,
 		}
 		goToSleep(guardian)
 		guardian.model.Parent = folder
@@ -197,18 +239,20 @@ end
 
 function GuardianService.eggStolen(player: Player, regionId: number)
 	local guardian = guardians[regionId]
-	local run: Run = { player = player, hits = 0 }
-	if guardian.state == "awake" and not guardian.current then
+	local isHome = not guardian.current and (guardian.position - flatten(guardian.home.Position)).Magnitude < 1
+	local run: Run = {
+		player = player,
+		hits = 0,
+		chaseAt = if isHome then os.clock() + GuardianConfig.wakeSeconds else nil,
+	}
+	if not isHome and not guardian.current then
 		-- Se o ovo perseguido acabou de mudar de dono, o guardião segue atrás do mesmo ovo,
 		-- na frente de quem já esperava na fila.
 		table.insert(guardian.queue, 1, run)
 	else
 		table.insert(guardian.queue, run)
 	end
-	if guardian.state == "asleep" then
-		guardian.state = "waking"
-		guardian.wakesAt = os.clock() + GuardianConfig.wakeSeconds
-	end
+	guardian.state = "awake"
 end
 
 function GuardianService.eggGone(player: Player, regionId: number)

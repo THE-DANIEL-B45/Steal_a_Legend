@@ -1,6 +1,6 @@
 # Parâmetros do MVP
 
-**Status:** valores já configurados em `src/shared/Config`, que é o que o jogo usa. Os de investida, bastão, noite, venda, slots pagos e níveis da esteira só entram em uso na etapa 4. Ao mudar um valor lá, atualize este arquivo.
+**Status:** valores já configurados em `src/shared/Config`, que é o que o jogo usa. Ao mudar um valor lá, atualize este arquivo.
 
 **Origem de cada valor:**
 - **GDD:** decisão fechada no GDD.
@@ -124,16 +124,20 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 **Fórmula provisória, abaixo do requisito:**
 velocidade do guardião = movimento do jogador × (1 + maior valor entre 5% e 120% × (1 − Velocidade ÷ requisito))
 
-Na conta, sem a investida, dá para escapar da região 2 em linha reta a partir de 165 de Velocidade, segundo a simulação em `tests/run.luau`.
+Na conta, com a investida e sem desviar dela, dá para escapar da região 2 em linha reta a partir de 168 de Velocidade, segundo a simulação em `tests/run.luau`.
 
 ### Investida do Minotauro
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Intervalo | 6 s | Provisório |
+| Do começo da perseguição até a primeira | 2 s | Provisório |
+| Intervalo entre o fim de uma e a próxima | 6 s | Provisório |
 | Aviso antes do ataque | 1 s | Provisório |
-| Velocidade | 2,5× o movimento do jogador | Provisório |
+| Velocidade | 2,8× o movimento do jogador | Provisório |
 | Duração | 1,2 s | Provisório |
+| Pausa depois de correr | 0,5 s | Provisório |
 | Largura do acerto | 6 | Provisório |
+
+A direção é travada no começo do aviso, e uma faixa vermelha no chão mostra onde ela vai passar. Quem já atingiu o requisito também pode ser atingido se correr reto dentro da faixa.
 
 ## 7. Velocidade e esteira (`SpeedConfig`)
 
@@ -170,7 +174,8 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Tempo segurando o botão para substituir | 1,5 s | Provisório |
 | Distância para usar um slot do templo | 12 | Provisório |
 | Folga do servidor nessa distância | 4 | Provisório |
-| Valor de venda | 5× a renda por segundo | GDD |
+| Valor de venda | 5× a renda por segundo, arredondado | GDD |
+| Distância para vender na loja | 14, com folga de 4 no servidor | Provisório |
 | Ganho offline | Desligado no MVP | Provisório |
 
 ## 9. Bastão (`CombatConfig`)
@@ -178,7 +183,7 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Recarga | 3 s | GDD |
-| Alcance | 7 | Provisório |
+| Alcance | 7, só à frente | Provisório |
 | Tempo do alvo caído | 1,5 s | Provisório |
 | Empurrão: velocidade horizontal / vertical | 18 / 14 studs/s, desloca cerca de 7 studs | Provisório |
 | Empurrão: duração | 0,2 s | Provisório |

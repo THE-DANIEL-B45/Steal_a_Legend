@@ -4,6 +4,7 @@ local Players = game:GetService("Players")
 
 local FONT = Enum.Font.GothamBold
 local HEADER_HEIGHT = 48
+local ROW_BUTTON = Vector2.new(112, 48)
 
 export type Window = {
 	title: TextLabel,
@@ -17,6 +18,8 @@ local Kit = {}
 
 Kit.colors = table.freeze({
 	panel = Color3.fromRGB(35, 38, 48),
+	row = Color3.fromRGB(56, 61, 78),
+	disabled = Color3.fromRGB(90, 93, 102),
 	button = Color3.fromRGB(65, 110, 190),
 	danger = Color3.fromRGB(190, 55, 55),
 	bonus = Color3.fromRGB(235, 160, 40),
@@ -123,6 +126,39 @@ function Kit.button(parent: Instance, text: string, size: UDim2, color: Color3, 
 	button.Activated:Connect(onActivated)
 	attach(button, parent)
 	return button
+end
+
+-- Linha de lista: textos à esquerda e, se `button` vier, uma ação à direita.
+function Kit.row(
+	parent: Instance,
+	title: string,
+	details: string,
+	button: { text: string, color: Color3, onActivated: (TextButton) -> () }?
+)
+	local row = Kit.panel(parent, UDim2.fromScale(1, 0))
+	row.BackgroundColor3 = Kit.colors.row
+	row.AutomaticSize = Enum.AutomaticSize.Y
+	Kit.pad(row, Kit.gap)
+
+	local texts = Instance.new("Frame")
+	texts.BackgroundTransparency = 1
+	texts.Size = UDim2.new(1, if button then -ROW_BUTTON.X - Kit.gap else 0, 0, ROW_BUTTON.Y)
+	texts.AutomaticSize = Enum.AutomaticSize.Y
+	Kit.stack(texts, 2)
+	texts.Parent = row
+	for _, label in { Kit.text(texts, title, Kit.textSize.normal), Kit.text(texts, details, Kit.textSize.small) } do
+		label.TextXAlignment = Enum.TextXAlignment.Left
+	end
+
+	if button then
+		local action: TextButton
+		action = Kit.button(row, button.text, UDim2.fromOffset(ROW_BUTTON.X, ROW_BUTTON.Y), button.color, function()
+			button.onActivated(action)
+		end)
+		action.AnchorPoint = Vector2.new(1, 0)
+		action.Position = UDim2.fromScale(1, 0)
+		action.TextSize = Kit.textSize.small
+	end
 end
 
 -- Destrói o conteúdo criado, mantendo layout e margens.

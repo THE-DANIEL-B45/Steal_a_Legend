@@ -4,13 +4,17 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Remotes = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Remotes"))
 
+local Bat = require(script.Parent:WaitForChild("Input"):WaitForChild("Bat"))
 local UI = script.Parent:WaitForChild("UI")
 local Bubble = require(UI.Bubble)
+local Creatures = require(UI.Creatures)
 local HatchPopup = require(UI.HatchPopup)
 local Hud = require(UI.Hud)
 local Odds = require(UI.Odds)
+local Shop = require(UI.Shop)
 local SlotPrompts = require(UI.SlotPrompts)
 local Toast = require(UI.Toast)
+local Upgrades = require(UI.Upgrades)
 
 local TICK_SECONDS = 0.25
 
@@ -18,12 +22,23 @@ Toast.start()
 Odds.start()
 HatchPopup.start()
 Bubble.start()
-Hud.start(Odds.open)
+Creatures.start()
+Shop.start()
+Upgrades.start()
+Hud.start({
+	{ text = "Criaturas", open = Creatures.open },
+	{ text = "Upgrades", open = Upgrades.open },
+	{ text = "Chances", open = Odds.open },
+})
+Bat.start()
 
 -- Avisos enviados antes desta linha ficam guardados até a conexão.
 Remotes.event("StateChanged").OnClientEvent:Connect(function(state)
 	Hud.update(state)
 	SlotPrompts.update(state)
+	Creatures.update(state)
+	Shop.update(state)
+	Upgrades.update(state)
 	Bubble.update(state)
 end)
 Remotes.event("NightChanged").OnClientEvent:Connect(Hud.setNight)
