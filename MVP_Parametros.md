@@ -111,8 +111,7 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 |---|---|---|
 | Altura | 15 (3× o jogador) | Exemplo do GDD |
 | Tempo para acordar | 1 s | Provisório |
-| Distância mantida quando o jogador atinge o requisito | 8 | Provisório |
-| Velocidade para manter a pressão, enquanto estiver mais longe que isso | 1,15× o movimento do jogador | Provisório |
+| Velocidade quando o jogador atinge o requisito | 95% do movimento do jogador | Provisório |
 | Alcance do golpe | 5 | Provisório |
 | Velocidade extra máxima abaixo do requisito | 120% | Provisório |
 | Velocidade extra mínima abaixo do requisito | 5% | Provisório |
@@ -135,7 +134,6 @@ Na conta, sem a investida, dá para escapar da região 2 em linha reta a partir 
 | Velocidade | 2,5× o movimento do jogador | Provisório |
 | Duração | 1,2 s | Provisório |
 | Largura do acerto | 6 | Provisório |
-| Pode acertar quem já tem o requisito | Sim, se não desviar | Provisório |
 
 ## 7. Velocidade e esteira (`SpeedConfig`)
 
@@ -169,6 +167,7 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Preço do 7º slot | 15.000 | Provisório |
 | Preço do 8º slot | 40.000 | Provisório |
 | Máximo de slots | 8 | Provisório |
+| Tempo segurando o botão para substituir | 1,5 s | Provisório |
 | Distância para usar um slot do templo | 12 | Provisório |
 | Folga do servidor nessa distância | 4 | Provisório |
 | Valor de venda | 5× a renda por segundo | GDD |
@@ -204,6 +203,5 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 
 ## 12. Pontos para observar no teste
 
-1. **O Ent quase nunca vai alcançar ninguém.** Todos começam com 5 de Velocidade, que já é o requisito da região 1. Isso garante a primeira fuga, como o GDD pede, mas a regra dos dois golpes só aparece de verdade na região 2.
-2. **Investida contra quem já tem o requisito.** O GDD diz que o guardião não alcança esse jogador. Considerei a investida uma exceção, para o desvio ter utilidade. Se não for a sua intenção, basta desligar o parâmetro.
-3. **Lendário e Mítico demoram.** Com 20 e 45 minutos de choque, usarei um atalho só no Studio para testá-los.
+1. **O Ent só alcança quem para ou erra o caminho.** Todos começam com 5 de Velocidade, que já é o requisito da região 1. Isso garante a primeira fuga para quem continua correndo.
+2. **Lendário e Mítico demoram.** Com 20 e 45 minutos de choque, usarei um atalho só no Studio para testá-los.

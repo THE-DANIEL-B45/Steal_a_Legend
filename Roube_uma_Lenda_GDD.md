@@ -61,7 +61,7 @@ O comprimento do corredor e os multiplicadores de movimento devem ser calibrados
 - Para pegar um ovo, no ninho ou caído no chão, o jogador segura o botão por **1,5 s**.
 - Durante a fuga, o jogador carrega **um ovo roubado por vez**, na mão.
 - Ao entrar na zona segura, o ovo vai para o **inventário padrão do Roblox** (a mochila com a hotbar 1, 2, 3...). Não existe uma tela de inventário própria.
-- Para usar um ovo ou uma criatura do inventário, o jogador o equipa na mão e chega perto de um slot do templo. Aparece a opção de **colocar**, se o slot estiver vazio, ou de **substituir**, se houver uma criatura nele. Um ovo que ainda está chocando não pode ser substituído.
+- Para usar um ovo ou uma criatura do inventário, o jogador o equipa na mão e chega perto de um slot do templo. Aparece a opção de **colocar**, se o slot estiver vazio, ou de **substituir**, se houver uma criatura nele. Colocar é um toque; substituir exige **segurar o botão**. Um ovo que ainda está chocando não pode ser substituído.
 - Os ovos só reaparecem quando cai a noite.
 
 ### Raridades
@@ -151,14 +151,14 @@ Existem dois valores independentes:
 
 | Valor | De onde vem | Para que serve |
 |---|---|---|
-| **Velocidade** (atributo) | Esteira e recompensas | Define se o guardião consegue alcançar o jogador. |
+| **Velocidade** (atributo) | Esteira e recompensas | Define se o guardião é mais rápido ou mais lento que o jogador na fuga. |
 | **Multiplicador de movimento** | Criatura que está seguindo | Faz o personagem andar de fato mais rápido. Não altera o atributo. |
 
 O atributo pode chegar a números enormes, mas o movimento na tela nunca fica absurdo.
 
 ### Regra da perseguição
 - O guardião não tem uma velocidade fixa: cada um exige um **requisito de Velocidade**.
-- **Atingiu o requisito:** o guardião pressiona de perto, mas não alcança.
+- **Atingiu o requisito:** o guardião corre um pouco mais devagar que o jogador. Não alcança quem continua fugindo, mas alcança e golpeia quem para ou perde tempo.
 - **Abaixo do requisito:** o guardião se aproxima, e quanto maior a diferença, mais rápido ele chega.
 
 Calcular a velocidade do guardião em relação à velocidade de movimento atual do jogador. Assim o multiplicador da criatura encurta o percurso sem mudar o resultado da perseguição.

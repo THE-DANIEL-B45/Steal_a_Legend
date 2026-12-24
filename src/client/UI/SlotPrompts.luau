@@ -13,7 +13,7 @@ local Types = require(Shared.Types)
 
 local Toast = require(script.Parent.Toast)
 
-type Action = { remote: "HatchEgg" | "PlaceItem", text: string, object: string }
+type Action = { remote: "HatchEgg" | "PlaceItem", text: string, object: string, holdSeconds: number }
 
 local SlotPrompts = {}
 
@@ -44,7 +44,7 @@ local function getAction(occupant: Types.Item?, held: Types.Item?): Action?
 	if occupant and occupant.kind == "egg" then
 		-- hatchAt vem do relógio do servidor, não do aparelho do jogador.
 		if occupant.hatchAt and occupant.hatchAt <= Workspace:GetServerTimeNow() then
-			return { remote = "HatchEgg", text = "Chocar", object = ItemText.title(occupant) }
+			return { remote = "HatchEgg", text = "Chocar", object = ItemText.title(occupant), holdSeconds = 0 }
 		end
 		return nil
 	end
@@ -52,12 +52,18 @@ local function getAction(occupant: Types.Item?, held: Types.Item?): Action?
 		return nil
 	end
 	if occupant then
-		return { remote = "PlaceItem", text = `Substituir {ItemText.title(occupant)}`, object = ItemText.title(held) }
+		return {
+			remote = "PlaceItem",
+			text = `Substituir {ItemText.title(occupant)}`,
+			object = ItemText.title(held),
+			holdSeconds = EconomyConfig.slotReplaceHoldSeconds,
+		}
 	end
 	return {
 		remote = "PlaceItem",
 		text = if held.kind == "egg" then "Colocar ovo" else "Colocar criatura",
 		object = ItemText.title(held),
+		holdSeconds = 0,
 	}
 end
 
@@ -124,6 +130,7 @@ function SlotPrompts.tick()
 			if action then
 				prompt.ActionText = action.text
 				prompt.ObjectText = action.object
+				prompt.HoldDuration = action.holdSeconds
 				prompt:SetAttribute("Remote", action.remote)
 			end
 			prompt.Enabled = action ~= nil

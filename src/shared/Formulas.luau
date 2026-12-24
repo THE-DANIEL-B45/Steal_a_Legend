@@ -77,13 +77,11 @@ function Formulas.walkSpeed(followerRegionId: number?): number
 	return PlayerConfig.baseWalkSpeed * multiplier
 end
 
--- Velocidade do guardião em studs/s. `walkSpeed` é o movimento atual do perseguido.
-function Formulas.guardianSpeed(walkSpeed: number, velocidade: number, requirement: number, distance: number): number
+-- Velocidade do guardião em studs/s. `walkSpeed` é a do perseguido correndo, mesmo que ele esteja parado:
+-- assim quem para é alcançado.
+function Formulas.guardianSpeed(walkSpeed: number, velocidade: number, requirement: number): number
 	if velocidade >= requirement then
-		if distance <= GuardianConfig.pressureDistance then
-			return 0
-		end
-		return walkSpeed * GuardianConfig.pressureSpeedScale
+		return walkSpeed * GuardianConfig.reachedSpeedScale
 	end
 	local missing = 1 - velocidade / requirement
 	local extra = math.max(GuardianConfig.minExtraSpeed, GuardianConfig.maxExtraSpeed * missing)

@@ -127,16 +127,13 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 
 	local velocidade = services.SpeedService.getVelocidade(player)
 	local requirement = RegionConfig[guardian.regionId].requirement
-	local canHit = velocidade < requirement
 	local offset = flatten(target - guardian.position)
-	local distance = offset.Magnitude
-	if canHit and distance <= GuardianConfig.hitDistance then
+	if offset.Magnitude <= GuardianConfig.hitDistance then
 		hit(run, offset)
 		return
 	end
-	local speed =
-		Formulas.guardianSpeed(services.SpeedService.getWalkSpeed(player), velocidade, requirement, distance)
-	moveTowards(guardian, target, speed * dt, if canHit then 0 else GuardianConfig.pressureDistance)
+	local speed = Formulas.guardianSpeed(services.SpeedService.getWalkSpeed(player), velocidade, requirement)
+	moveTowards(guardian, target, speed * dt, 0)
 end
 
 local function update(guardian: Guardian, dt: number)

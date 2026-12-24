@@ -4,9 +4,8 @@ return table.freeze({
 	wakeSeconds = 1, -- [TESTAR]
 	hitsToReturnEgg = 2,
 
-	-- Jogador atingiu o requisito: pressiona, mas não alcança. [TESTAR]
-	pressureDistance = 8,
-	pressureSpeedScale = 1.15, -- enquanto estiver mais longe que pressureDistance
+	-- Jogador atingiu o requisito: um pouco mais lento que ele. Só alcança quem para ou perde tempo.
+	reachedSpeedScale = 0.95, -- [TESTAR]
 
 	-- Jogador abaixo do requisito: velocidade extra sobre o movimento dele. [TESTAR]
 	maxExtraSpeed = 1.2,
@@ -27,6 +26,5 @@ return table.freeze({
 		speedScale = 2.5,
 		durationSeconds = 1.2,
 		hitWidth = 6,
-		hitsPlayersAtRequirement = true,
 	}),
 })

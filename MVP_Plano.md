@@ -23,7 +23,7 @@ Sem VFX, SFX ou arte final. O cenário é feito de blocos, a UI é a mais simple
 - 6 por região, no final dela. A cor indica bioma e raridade, sem revelar a criatura.
 - Raridade e modificador são sorteados quando os ovos são renovados; a qualidade, quando o ovo racha.
 - Segurar o botão por 1,5 s pega o ovo. O jogador carrega um ovo roubado por vez e, ao entrar na zona segura, ele vai para a mochila do Roblox (hotbar).
-- Com o item equipado, chegar perto de um slot mostra a opção de colocar ou substituir.
+- Com o item equipado, chegar perto de um slot mostra a opção de colocar (um toque) ou substituir (segurar 1,5 s).
 
 ### Criaturas
 Uma por raridade em cada região: 6 por região, 12 no total. A raridade de cada uma é provisória.
@@ -131,7 +131,7 @@ Cada etapa termina com teste no Studio e um commit.
 
 - [ ] Renda bate com o exemplo do GDD: base 10, Raro + Diamante + Ótimo = 35/s.
 - [ ] As chances de cada sorteio somam 100% e batem em uma simulação grande.
-- [ ] Com o requisito de Velocidade, o guardião pressiona e não alcança; abaixo dele, alcança.
+- [ ] Com o requisito de Velocidade, o guardião não alcança quem corre, mas alcança quem para; abaixo dele, alcança os dois.
 - [ ] O multiplicador do seguidor não muda o resultado da perseguição.
 - [ ] Primeiro golpe, recuperação, segundo golpe e contador zerado seguem o GDD.
 - [ ] A contagem de golpes zera quando o ovo muda de dono, e o bastão não conta.

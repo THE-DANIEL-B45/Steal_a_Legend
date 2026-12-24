@@ -50,7 +50,7 @@ Steal an egg from a region in the corridor, which wakes its guardian; escape to 
 ## Rules that span systems
 
 - **Two separate speed values.** *Velocidade* is an attribute (treadmill, rewards) that can grow huge and only decides whether a guardian can catch the player. *Multiplicador de movimento* comes from the following creature and is the only one that changes actual walking speed. Never feed Velocidade into `WalkSpeed`.
-- **Guardian speed is relative** to the chased player's current movement speed. At or above the region's Velocidade requirement, it pressures but never catches; below it, it closes in faster the larger the gap. The movement multiplier must not change a chase's outcome.
+- **Guardian speed is relative** to the chased player's current movement speed. At or above the region's Velocidade requirement, it runs slightly slower than the player, so it never catches someone who keeps running but does hit anyone who stops; below it, it closes in faster the larger the gap. The movement multiplier must not change a chase's outcome.
 - **Income multipliers add, not multiply:** `income/s = biome base × (rarity + modifier bonus + quality bonus)`.
 - **Three separate rolls:** rarity and modifier are rolled when eggs renew at night; quality is rolled when the egg cracks. Egg appearance shows biome and rarity, never the creature.
 - **Rewards scale with income per second** (or treadmill gain per second for Velocidade), never with the current balance. This covers crates, boss, Índice and other rewards.

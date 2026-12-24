@@ -88,7 +88,7 @@ local function escapes(regionId, velocidade, walkSpeed)
 	local gap = WorldConfig.eggRadius + walkSpeed * GuardianConfig.wakeSeconds
 	remaining -= walkSpeed * GuardianConfig.wakeSeconds
 	while remaining > 0 do
-		local speed = Formulas.guardianSpeed(walkSpeed, velocidade, RegionConfig[regionId].requirement, gap)
+		local speed = Formulas.guardianSpeed(walkSpeed, velocidade, RegionConfig[regionId].requirement)
 		gap += (walkSpeed - speed) * dt
 		remaining -= walkSpeed * dt
 		if gap <= GuardianConfig.hitDistance then
@@ -105,8 +105,9 @@ test("no requisito escapa; muito abaixo é alcançado", function()
 	assert(not escapes(2, 120, 16), "região 2 com 120")
 end)
 
-test("guardião para na distância de pressão", function()
-	near(Formulas.guardianSpeed(16, 200, 200, GuardianConfig.pressureDistance), 0)
+test("no requisito o guardião é um pouco mais lento, mas não para", function()
+	local speed = Formulas.guardianSpeed(16, 200, 200)
+	assert(speed > 0 and speed < 16, `velocidade {speed}`)
 end)
 
 test("Velocidade não altera o movimento; seguidor altera", function()
