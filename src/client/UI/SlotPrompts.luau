@@ -1,6 +1,7 @@
 --!strict
--- Opção que aparece ao chegar perto de um slot do próprio templo: chocar, colocar ou substituir.
--- Fica no cliente para os outros jogadores não a verem; o servidor confere tudo de novo.
+-- Opções que aparecem ao chegar perto de um slot do próprio templo.
+-- E: chocar, colocar ou substituir. F: pedir para a criatura seguir ou parar de seguir.
+-- Ficam no cliente para os outros jogadores não as verem; o servidor confere tudo de novo.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -8,29 +9,23 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage.Shared
 local EconomyConfig = require(Shared.Config.EconomyConfig)
 local ItemText = require(Shared.ItemText)
-local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
 
-local Toast = require(script.Parent.Toast)
+local findBase = require(script.Parent.findBase)
+local request = require(script.Parent.request)
 
-type Action = { remote: "HatchEgg" | "PlaceItem", text: string, object: string, holdSeconds: number }
+type Action = { text: string, object: string, holdSeconds: number, run: () -> () }
+type SlotPrompt = { prompt: ProximityPrompt, action: Action? }
+
+local FOLLOW_OFFSET = Vector2.new(0, -80) -- acima da opção do E, para as duas caberem
 
 local SlotPrompts = {}
 
 local player = Players.LocalPlayer
 local state: Types.PlayerState?
-local prompts: { [number]: ProximityPrompt } = {}
+local itemPrompts: { [number]: SlotPrompt } = {}
+local followPrompts: { [number]: SlotPrompt } = {}
 local waiting = false -- pedido em andamento
-
-local function findBase(): Instance?
-	local map = Workspace:FindFirstChild("Map")
-	for _, child in if map then map:GetChildren() else {} do
-		if child:GetAttribute("OwnerUserId") == player.UserId then
-			return child
-		end
-	end
-	return nil
-end
 
 local function getHeldItem(current: Types.PlayerState): Types.Item?
 	local character = player.Character
@@ -40,68 +35,97 @@ local function getHeldItem(current: Types.PlayerState): Types.Item?
 	return if item and not item.slot then item else nil
 end
 
-local function getAction(occupant: Types.Item?, held: Types.Item?): Action?
+local function getItemAction(slot: number, occupant: Types.Item?, held: Types.Item?): Action?
 	if occupant and occupant.kind == "egg" then
 		-- hatchAt vem do relógio do servidor, não do aparelho do jogador.
-		if occupant.hatchAt and occupant.hatchAt <= Workspace:GetServerTimeNow() then
-			return { remote = "HatchEgg", text = "Chocar", object = ItemText.title(occupant), holdSeconds = 0 }
+		if not occupant.hatchAt or occupant.hatchAt > Workspace:GetServerTimeNow() then
+			return nil
 		end
-		return nil
+		return {
+			text = "Chocar",
+			object = ItemText.title(occupant),
+			holdSeconds = 0,
+			run = function()
+				request("HatchEgg", slot)
+			end,
+		}
 	end
 	if not held then
 		return nil
 	end
-	if occupant then
-		return {
-			remote = "PlaceItem",
-			text = `Substituir {ItemText.title(occupant)}`,
-			object = ItemText.title(held),
-			holdSeconds = EconomyConfig.slotReplaceHoldSeconds,
-		}
-	end
 	return {
-		remote = "PlaceItem",
-		text = if held.kind == "egg" then "Colocar ovo" else "Colocar criatura",
+		text = if occupant
+			then `Substituir {ItemText.title(occupant)}`
+			elseif held.kind == "egg" then "Colocar ovo"
+			else "Colocar criatura",
 		object = ItemText.title(held),
-		holdSeconds = 0,
+		holdSeconds = if occupant then EconomyConfig.slotReplaceHoldSeconds else 0,
+		run = function()
+			request("PlaceItem", slot)
+		end,
 	}
 end
 
-local function request(slot: number)
-	local prompt = prompts[slot]
-	local remote = prompt and prompt:GetAttribute("Remote")
-	if waiting or type(remote) ~= "string" then
-		return
+local function getFollowAction(occupant: Types.Item?, followerId: string?): Action?
+	if not occupant or occupant.kind ~= "creature" then
+		return nil
 	end
-	waiting = true
-	local ok, result = pcall(function(): Types.Result
-		return Remotes.func(remote):InvokeServer(slot)
-	end)
-	waiting = false
-	if not ok or not result.ok then
-		Toast.show(ok and result.message or "Não foi possível usar o slot. Tente de novo.")
-	end
+	local following = followerId == occupant.id
+	return {
+		text = if following then "Parar de seguir" else "Seguir",
+		object = ItemText.title(occupant),
+		holdSeconds = 0,
+		run = function()
+			request("SetFollower", if following then nil else occupant.id)
+		end,
+	}
 end
 
--- A peça do slot pode sumir e voltar com o streaming, e levar o prompt junto.
-local function getPrompt(slot: number, pad: Instance): ProximityPrompt
-	local prompt = prompts[slot]
-	if prompt and prompt.Parent == pad then
-		return prompt
-	end
-	if prompt then
-		prompt:Destroy()
-	end
-	prompt = Instance.new("ProximityPrompt")
+local function createPrompt(pad: Instance): SlotPrompt
+	local prompt = Instance.new("ProximityPrompt")
 	prompt.MaxActivationDistance = EconomyConfig.slotDistance
 	prompt.RequiresLineOfSight = false
 	prompt.Enabled = false
+	local entry: SlotPrompt = { prompt = prompt, action = nil }
 	prompt.Triggered:Connect(function()
-		request(slot)
+		if waiting or not entry.action then
+			return
+		end
+		waiting = true
+		entry.action.run()
+		waiting = false
 	end)
 	prompt.Parent = pad
-	prompts[slot] = prompt
-	return prompt
+	return entry
+end
+
+-- A peça do slot pode sumir e voltar com o streaming, e levar o prompt junto.
+local function getPrompt(list: { [number]: SlotPrompt }, slot: number, pad: Instance): SlotPrompt
+	local entry = list[slot]
+	if entry and entry.prompt.Parent == pad then
+		return entry
+	end
+	if entry then
+		entry.prompt:Destroy()
+	end
+	entry = createPrompt(pad)
+	if list == followPrompts then
+		entry.prompt.KeyboardKeyCode = Enum.KeyCode.F
+		entry.prompt.GamepadKeyCode = Enum.KeyCode.ButtonY
+		entry.prompt.UIOffset = FOLLOW_OFFSET
+	end
+	list[slot] = entry
+	return entry
+end
+
+local function show(entry: SlotPrompt, action: Action?)
+	entry.action = action
+	if action then
+		entry.prompt.ActionText = action.text
+		entry.prompt.ObjectText = action.object
+		entry.prompt.HoldDuration = action.holdSeconds
+	end
+	entry.prompt.Enabled = action ~= nil
 end
 
 function SlotPrompts.update(newState: Types.PlayerState)
@@ -125,15 +149,8 @@ function SlotPrompts.tick()
 	for slot = 1, current.slotCount do
 		local pad = base:FindFirstChild(`Slot{slot}`)
 		if pad then
-			local prompt = getPrompt(slot, pad)
-			local action = getAction(bySlot[slot], held)
-			if action then
-				prompt.ActionText = action.text
-				prompt.ObjectText = action.object
-				prompt.HoldDuration = action.holdSeconds
-				prompt:SetAttribute("Remote", action.remote)
-			end
-			prompt.Enabled = action ~= nil
+			show(getPrompt(itemPrompts, slot, pad), getItemAction(slot, bySlot[slot], held))
+			show(getPrompt(followPrompts, slot, pad), getFollowAction(bySlot[slot], current.followerId))
 		end
 	end
 end

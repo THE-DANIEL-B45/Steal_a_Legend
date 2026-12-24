@@ -26,6 +26,7 @@ local COLORS = {
 	treadmill = Color3.fromRGB(50, 50, 55),
 	collect = Color3.fromRGB(60, 200, 80),
 	shop = Color3.fromRGB(196, 120, 60),
+	sign = Color3.fromRGB(120, 82, 48),
 	line = Color3.fromRGB(80, 255, 120),
 	nest = Color3.fromRGB(110, 80, 50),
 	guardianNest = Color3.fromRGB(120, 50, 50),
@@ -51,6 +52,12 @@ local SLOT_FIRST_Z = -6
 local SLOT_SPACING_Z = 8.5
 local TREADMILL_OFFSET = Vector3.new(-9, 0, -18)
 local COLLECT_OFFSET = Vector3.new(9, 0, -18)
+-- Placas de upgrade, na entrada do celeiro: uma atrás da esteira, outra atrás do botão de coleta.
+local SIGN_SIZE = Vector3.new(6, 4.5, 0.5)
+local SIGN_OFFSETS = {
+	TreadmillSign = Vector3.new(-9, 0, -12),
+	TempleSign = Vector3.new(9, 0, -12),
+}
 local SPAWN_OFFSET = Vector3.new(0, 0, -31)
 
 type Base = {
@@ -304,6 +311,13 @@ local function buildBase(parent: Instance, index: number): Base
 		local pad = block(model, `Slot{slot}`, Vector3.new(6, 0.5, 6), cframe, COLORS.slotLocked)
 		pad:SetAttribute("Slot", slot)
 		table.insert(slots, pad)
+	end
+
+	-- Só o dono as vê: o cliente dele mostra a placa e desenha o botão de compra.
+	for name, offset in SIGN_OFFSETS do
+		local sign = block(model, name, SIGN_SIZE, center * CFrame.new(offset), COLORS.sign)
+		sign.CanCollide = false
+		sign.Transparency = 1
 	end
 
 	local spawnLocation = Instance.new("SpawnLocation")

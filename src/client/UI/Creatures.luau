@@ -1,6 +1,7 @@
 --!strict
--- Lista de criaturas: renda de cada uma, ocupação dos slots e escolha do seguidor.
+-- O que há em cada slot do templo, inclusive ovos e slots vazios, e as criaturas da mochila.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
@@ -17,13 +18,61 @@ local Creatures = {}
 local window: Kit.Window
 local state: Types.PlayerState?
 local drawn = "" -- o que está na tela; a renda chega a cada segundo e não deve refazer a lista
+local eggLabels: { { label: TextLabel, egg: Types.Egg } } = {}
 
-local function describe(current: Types.PlayerState, creatures: { Types.Creature }, usedSlots: number): string
-	local parts = { tostring(current.followerId), tostring(current.slotCount), tostring(usedSlots) }
-	for _, creature in creatures do
-		table.insert(parts, `{creature.id}:{creature.slot}`)
+local function describe(current: Types.PlayerState): string
+	local parts = {}
+	for id, item in current.items do
+		if item.slot or item.kind == "creature" then
+			table.insert(parts, `{id}:{item.kind}:{item.slot}`)
+		end
 	end
-	return table.concat(parts, "|")
+	table.sort(parts)
+	return `{current.followerId}|{current.slotCount}|{current.incomePerSecond}|{table.concat(parts, "|")}`
+end
+
+local function describeCreature(creature: Types.Creature): string
+	local move = string.gsub(tostring(RegionConfig[creature.regionId].moveMultiplier), "%.", ",")
+	return `{ItemText.details(creature)}\nMovimento {move}x`
+end
+
+local function describeEgg(egg: Types.Egg): string
+	-- hatchAt vem do relógio do servidor, não do aparelho do jogador.
+	local left = (egg.hatchAt or 0) - Workspace:GetServerTimeNow()
+	local progress = if left > 0 then `Choca em {Format.duration(left)}` else "Pronto! Vá até ele para chocar"
+	return `{ItemText.details(egg)}\n{progress}`
+end
+
+local function addSlot(slot: number, item: Types.Item?, followerId: string?)
+	if not item then
+		Kit.row(window.body, `Slot {slot}: vazio`, "Equipe um ovo ou uma criatura e chegue perto dele.", {})
+	elseif item.kind == "egg" then
+		local label = Kit.row(window.body, `Slot {slot}: {ItemText.title(item)}`, describeEgg(item), {})
+		table.insert(eggLabels, { label = label, egg = item })
+	else
+		local following = followerId == item.id
+		Kit.row(
+			window.body,
+			`Slot {slot}: {ItemText.title(item)}`,
+			describeCreature(item) .. (if following then "\nSeguindo você" else ""),
+			{
+				{
+					text = if following then "Parar de seguir" else "Seguir",
+					color = if following then Kit.colors.danger else Kit.colors.button,
+					onActivated = function()
+						request("SetFollower", if following then nil else item.id)
+					end,
+				},
+				{
+					text = "Guardar",
+					color = Kit.colors.button,
+					onActivated = function()
+						request("StoreCreature", item.id)
+					end,
+				},
+			}
+		)
+	end
 end
 
 local function draw(force: boolean)
@@ -31,53 +80,44 @@ local function draw(force: boolean)
 	if not current or not window.isOpen() then
 		return
 	end
-	local creatures = listCreatures(current)
-	local usedSlots = 0
-	for _, item in current.items do
-		if item.slot then
-			usedSlots += 1
-		end
-	end
-	local description = describe(current, creatures, usedSlots)
+	local description = describe(current)
 	if description == drawn and not force then
 		return
 	end
 	drawn = description
 
 	Kit.clear(window.body)
+	table.clear(eggLabels)
+	local bySlot: { [number]: Types.Item } = {}
+	local usedSlots = 0
+	for _, item in current.items do
+		if item.slot then
+			bySlot[item.slot] = item
+			usedSlots += 1
+		end
+	end
 	Kit.text(
 		window.body,
 		`Slots: {usedSlots} de {current.slotCount} · Renda: ${Format.number(current.incomePerSecond)}/s`,
 		Kit.textSize.normal
 	)
-	if #creatures == 0 then
-		Kit.text(window.body, "Você ainda não tem criaturas. Roube um ovo e choque no seu templo!", Kit.textSize.normal)
-		return
-	end
 	Kit.button(window.body, "Equipar melhores", UDim2.new(1, 0, 0, 48), Kit.colors.button, function()
 		request("EquipBest")
 	end)
-	for _, creature in creatures do
-		local following = current.followerId == creature.id
-		local place = if following
-			then "Seguindo você"
-			elseif creature.slot then `No slot {creature.slot}`
-			else "Na mochila, sem gerar renda"
-		local move = string.gsub(tostring(RegionConfig[creature.regionId].moveMultiplier), "%.", ",")
-		Kit.row(
-			window.body,
-			ItemText.title(creature),
-			`{ItemText.details(creature)}\n{place} · movimento {move}x`,
-			if creature.slot
-				then {
-					text = if following then "Parar" else "Seguir",
-					color = if following then Kit.colors.danger else Kit.colors.button,
-					onActivated = function()
-						request("SetFollower", if following then nil else creature.id)
-					end,
-				}
-				else nil
-		)
+	for slot = 1, current.slotCount do
+		addSlot(slot, bySlot[slot], current.followerId)
+	end
+
+	Kit.text(window.body, "Na mochila (não geram renda)", Kit.textSize.normal)
+	local stored = 0
+	for _, creature in listCreatures(current) do
+		if not creature.slot then
+			stored += 1
+			Kit.row(window.body, ItemText.title(creature), describeCreature(creature), {})
+		end
+	end
+	if stored == 0 then
+		Kit.text(window.body, "Nenhuma criatura.", Kit.textSize.small)
 	end
 end
 
@@ -93,6 +133,14 @@ end
 function Creatures.update(newState: Types.PlayerState)
 	state = newState
 	draw(false)
+end
+
+function Creatures.tick()
+	if window.isOpen() then
+		for _, entry in eggLabels do
+			entry.label.Text = describeEgg(entry.egg)
+		end
+	end
 end
 
 return Creatures

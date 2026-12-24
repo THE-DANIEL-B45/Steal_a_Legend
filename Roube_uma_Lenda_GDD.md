@@ -136,7 +136,7 @@ A contagem de golpes zera quando o ovo volta ao ninho ou muda de dono. Golpes de
 | Região | Guardião | Habilidade |
 |---|---|---|
 | 1 | Ent Ancestral | **[DECIDIR]** |
-| 2 | Minotauro | Investida em linha reta, mais rápida que o normal e sem fazer curvas. O jogador desvia para o lado. **[PROPOSTA]** Uma faixa vermelha no chão avisa 1 s antes, e ela acerta até quem atingiu o requisito, se não desviar. |
+| 2 | Minotauro | Investida em linha reta, mais rápida que o normal e sem fazer curvas. O jogador desvia para o lado. Uma faixa vermelha no chão avisa 1 s antes, e ela acerta até quem atingiu o requisito, se não desviar. |
 | 3 | Ciclope | Lança pedras na direção do jogador. |
 | 4 | Kraken | Persegue enquanto tentáculos brotam do chão. Tocar em um prende o jogador, permitindo a captura. |
 | 5 | Jörmungandr | **[DECIDIR]** |
@@ -178,7 +178,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - Cada base tem uma. Em cima dela, o jogador ganha Velocidade por segundo.
 - Pode ser usada AFK.
 - Bolhas **2x** aparecem de tempos em tempos. Clicar dá ganho dobrado, premiando quem está ativo. Duração do bônus: 10s
-- Upgrades aumentam o ganho por segundo.
+- Upgrades aumentam o ganho por segundo. São comprados em uma **placa com botão ao lado da esteira**.
 
 ## 7. Disputa entre jogadores
 
@@ -191,7 +191,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 ## 8. Noite
 
 - Acontece a cada **5 minutos**.
-- Todos voltam para a base. **[PROPOSTA]** Quem já está na praça fica onde está, para não interromper a esteira AFK. Quem estiver carregando um ovo roubado o perde.
+- Todos voltam para a base. Quem já está na praça fica onde está, para não interromper a esteira AFK. Quem estiver carregando um ovo roubado o perde.
 - Um paredão fecha e esconde o corredor por **10 segundos**.
 - Todos os ovos são renovados, com raridades e modificadores sorteados.
 - A noite pode coincidir com o evento de chefe sem problema.
@@ -200,7 +200,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 ## 9. Criaturas e templo
 
 ### Slots
-- O templo começa com **2 slots**. O primeiro upgrade leva a **4**.
+- O templo começa com **2 slots**. O primeiro upgrade leva a **4**. Os upgrades do templo são comprados em uma **placa com botão ao lado dele**. Não existe um menu de upgrades.
 - Mais slots podem ser comprados com dinheiro ou Robux.
 - Cada upgrade deixa o templo mais bonito e místico.
 
@@ -214,6 +214,7 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 
 ### Seguidor
 - Só **uma** criatura segue o jogador por vez.
+- O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **F**.
 - Ela continua no slot, marcada como "Seguindo", e continua gerando dinheiro.
 - Aplica o multiplicador de movimento, quebra caixotes e luta no evento de chefe.
 
@@ -294,7 +295,7 @@ Dinheiro, Velocidade, contador da noite, contador do chefe e alerta de persegui�
 | Botão | Função |
 |---|---|
 | Recompensas | Prêmios por tempo jogado. |
-| Criaturas | Lista com renda de cada uma, escolher seguidor, "Equipar melhores" e ocupação dos slots. |
+| Criaturas | Mostra cada slot: criatura, ovo (com o tempo que falta) ou vazio. Permite escolher o seguidor, guardar uma criatura na mochila e "Equipar melhores". Mostra também as criaturas da mochila. |
 | Índice | Coleção por região e prêmios de descoberta. |
 | Diário | Prêmios por entrar a cada dia. |
 | Loja | Itens pagos com Robux. |

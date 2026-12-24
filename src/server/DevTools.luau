@@ -58,14 +58,15 @@ function DevTools.create(services: { [string]: any })
 		error(`criatura desconhecida: {creatureId}`)
 	end
 
-	-- Apaga o progresso do jogador e o desconecta, para entrar de novo do zero.
-	function commands.resetData(player: Player)
+	-- Troca o progresso do jogador e o desconecta. Sem `saved`, volta ao zero.
+	-- Com `saved` (cópia vinda de DataService.get), devolve o progresso guardado antes de um teste.
+	function commands.resetData(player: Player, saved: any?)
 		local data = services.DataService.get(player)
 		table.clear(data)
-		for key, value in Profile.new() :: any do
+		for key, value in saved or Profile.new() :: any do
 			data[key] = value
 		end
-		player:Kick("Progresso zerado. Entre de novo.")
+		player:Kick("Progresso trocado pelo comando de teste. Entre de novo.")
 	end
 
 	-- Antecipa a próxima troca entre dia e noite.

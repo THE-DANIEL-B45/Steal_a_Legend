@@ -52,23 +52,25 @@ local function draw(force: boolean)
 		local text = `Vender ${Format.number(price)}`
 		local confirming = false
 		Kit.row(window.body, ItemText.title(creature), ItemText.details(creature), {
-			text = text,
-			color = Kit.colors.button,
-			-- A venda não tem volta: pede um segundo toque.
-			onActivated = function(button: TextButton)
-				if confirming then
-					request("SellCreature", creature.id)
-					return
-				end
-				confirming = true
-				button.Text = "Confirmar?"
-				button.BackgroundColor3 = Kit.colors.danger
-				task.delay(CONFIRM_SECONDS, function()
-					confirming = false
-					button.Text = text
-					button.BackgroundColor3 = Kit.colors.button
-				end)
-			end,
+			{
+				text = text,
+				color = Kit.colors.button,
+				-- A venda não tem volta: pede um segundo toque.
+				onActivated = function(button: TextButton)
+					if confirming then
+						request("SellCreature", creature.id)
+						return
+					end
+					confirming = true
+					button.Text = "Confirmar?"
+					button.BackgroundColor3 = Kit.colors.danger
+					task.delay(CONFIRM_SECONDS, function()
+						confirming = false
+						button.Text = text
+						button.BackgroundColor3 = Kit.colors.button
+					end)
+				end,
+			},
 		})
 	end
 end

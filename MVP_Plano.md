@@ -46,7 +46,7 @@ Uma por raridade em cada região: 6 por região, 12 no total. A raridade de cada
 ### Base e economia
 - Colocar ovo ou criatura em um slot, esperar, chocar e ver a qualidade sorteada.
 - Renda por segundo, coleta no botão verde e venda de criaturas do inventário.
-- Upgrade do templo de 2 para 4 slots e compra de slots extras com dinheiro.
+- Upgrade do templo de 2 para 4 slots e compra de slots extras com dinheiro, em placas com botão na base. A esteira tem a placa dela.
 - Uma criatura seguidora, que aplica o multiplicador de movimento e continua gerando renda no slot.
 
 ### Velocidade
@@ -61,7 +61,7 @@ Uma por raridade em cada região: 6 por região, 12 no total. A raridade de cada
 
 ### UI básica
 - HUD: dinheiro, Velocidade, contador da noite e alerta de perseguição.
-- Telas: criaturas (renda, seguidor e "Equipar melhores"), venda, upgrades, resultado do choque e probabilidades.
+- Telas: criaturas (renda, seguidor, guardar e "Equipar melhores"), venda, resultado do choque e probabilidades.
 - Botões grandes, que funcionem no celular.
 
 ## 3. O que fica para depois

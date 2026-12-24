@@ -9,6 +9,7 @@ local FUNCTIONS = {
 	"PlaceItem", -- TempleService (slot: number) usa o item equipado na mão
 	"HatchEgg", -- TempleService (slot: number)
 	"SetFollower", -- TempleService (itemId: string?) nil = nenhum
+	"StoreCreature", -- TempleService (itemId: string) tira do slot e devolve à mochila
 	"EquipBest", -- TempleService () maiores rendas nos slots
 	"SellCreature", -- TempleService (itemId: string)
 	"BuySlots", -- TempleService ()

@@ -236,6 +236,24 @@ local function setFollower(player: Player, itemId: any): Types.Result
 	return { ok = true }
 end
 
+local function storeCreature(player: Player, itemId: any): Types.Result
+	local data = services.DataService.get(player)
+	if not data or not displays[player] then
+		return fail("Seu progresso ainda está carregando.")
+	end
+	local item = if type(itemId) == "string" then data.items[itemId] else nil
+	if not item or item.kind ~= "creature" or not item.slot then
+		return fail("Essa criatura não está em um slot.")
+	end
+	if not TempleService.hasInventorySpace(player) then
+		return fail("Sua mochila está cheia.")
+	end
+	removeFromSlot(player, data, item)
+	services.DataService.markChanged(player)
+	syncTools(player, data)
+	return { ok = true }
+end
+
 -- Põe nos slots as criaturas de maior renda. Slots com ovo não mudam.
 local function equipBest(player: Player): Types.Result
 	local data = services.DataService.get(player)
@@ -337,6 +355,7 @@ function TempleService.start()
 	bindRemote("PlaceItem", placeItem)
 	bindRemote("HatchEgg", hatchEgg)
 	bindRemote("SetFollower", setFollower)
+	bindRemote("StoreCreature", storeCreature)
 	bindRemote("EquipBest", equipBest)
 	bindRemote("SellCreature", sellCreature)
 	bindRemote("BuySlots", buySlots)

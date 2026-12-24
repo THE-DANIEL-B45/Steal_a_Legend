@@ -14,7 +14,7 @@ local Odds = require(UI.Odds)
 local Shop = require(UI.Shop)
 local SlotPrompts = require(UI.SlotPrompts)
 local Toast = require(UI.Toast)
-local Upgrades = require(UI.Upgrades)
+local UpgradeSigns = require(UI.UpgradeSigns)
 
 local TICK_SECONDS = 0.25
 
@@ -24,10 +24,9 @@ HatchPopup.start()
 Bubble.start()
 Creatures.start()
 Shop.start()
-Upgrades.start()
+UpgradeSigns.start()
 Hud.start({
 	{ text = "Criaturas", open = Creatures.open },
-	{ text = "Upgrades", open = Upgrades.open },
 	{ text = "Chances", open = Odds.open },
 })
 Bat.start()
@@ -38,7 +37,7 @@ Remotes.event("StateChanged").OnClientEvent:Connect(function(state)
 	SlotPrompts.update(state)
 	Creatures.update(state)
 	Shop.update(state)
-	Upgrades.update(state)
+	UpgradeSigns.update(state)
 	Bubble.update(state)
 end)
 Remotes.event("NightChanged").OnClientEvent:Connect(Hud.setNight)
@@ -53,6 +52,8 @@ print("[Cliente] iniciado")
 while true do
 	Hud.tick()
 	SlotPrompts.tick()
+	Creatures.tick()
+	UpgradeSigns.tick()
 	Bubble.tick()
 	task.wait(TICK_SECONDS)
 end

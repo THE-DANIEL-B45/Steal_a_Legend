@@ -21,6 +21,7 @@ Kit.colors = table.freeze({
 	row = Color3.fromRGB(56, 61, 78),
 	disabled = Color3.fromRGB(90, 93, 102),
 	button = Color3.fromRGB(65, 110, 190),
+	buy = Color3.fromRGB(50, 160, 75),
 	danger = Color3.fromRGB(190, 55, 55),
 	bonus = Color3.fromRGB(235, 160, 40),
 	text = Color3.new(1, 1, 1),
@@ -128,13 +129,10 @@ function Kit.button(parent: Instance, text: string, size: UDim2, color: Color3, 
 	return button
 end
 
--- Linha de lista: textos à esquerda e, se `button` vier, uma ação à direita.
-function Kit.row(
-	parent: Instance,
-	title: string,
-	details: string,
-	button: { text: string, color: Color3, onActivated: (TextButton) -> () }?
-)
+export type RowButton = { text: string, color: Color3, onActivated: (TextButton) -> () }
+
+-- Linha de lista: textos à esquerda e ações empilhadas à direita. Devolve o texto de detalhes.
+function Kit.row(parent: Instance, title: string, details: string, buttons: { RowButton }): TextLabel
 	local row = Kit.panel(parent, UDim2.fromScale(1, 0))
 	row.BackgroundColor3 = Kit.colors.row
 	row.AutomaticSize = Enum.AutomaticSize.Y
@@ -142,23 +140,25 @@ function Kit.row(
 
 	local texts = Instance.new("Frame")
 	texts.BackgroundTransparency = 1
-	texts.Size = UDim2.new(1, if button then -ROW_BUTTON.X - Kit.gap else 0, 0, ROW_BUTTON.Y)
+	texts.Size = UDim2.new(1, if #buttons > 0 then -ROW_BUTTON.X - Kit.gap else 0, 0, ROW_BUTTON.Y)
 	texts.AutomaticSize = Enum.AutomaticSize.Y
 	Kit.stack(texts, 2)
 	texts.Parent = row
-	for _, label in { Kit.text(texts, title, Kit.textSize.normal), Kit.text(texts, details, Kit.textSize.small) } do
-		label.TextXAlignment = Enum.TextXAlignment.Left
-	end
+	local titleLabel = Kit.text(texts, title, Kit.textSize.normal)
+	local detailsLabel = Kit.text(texts, details, Kit.textSize.small)
+	titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+	detailsLabel.TextXAlignment = Enum.TextXAlignment.Left
 
-	if button then
+	for index, info in buttons do
 		local action: TextButton
-		action = Kit.button(row, button.text, UDim2.fromOffset(ROW_BUTTON.X, ROW_BUTTON.Y), button.color, function()
-			button.onActivated(action)
+		action = Kit.button(row, info.text, UDim2.fromOffset(ROW_BUTTON.X, ROW_BUTTON.Y), info.color, function()
+			info.onActivated(action)
 		end)
 		action.AnchorPoint = Vector2.new(1, 0)
-		action.Position = UDim2.fromScale(1, 0)
+		action.Position = UDim2.new(1, 0, 0, (index - 1) * (ROW_BUTTON.Y + Kit.gap))
 		action.TextSize = Kit.textSize.small
 	end
+	return detailsLabel
 end
 
 -- Destrói o conteúdo criado, mantendo layout e margens.

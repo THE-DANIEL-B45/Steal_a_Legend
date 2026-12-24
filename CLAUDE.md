@@ -29,13 +29,14 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - `src/server/Contracts.luau` defines what each service exposes. Services get each other through `init(services)`, never through `require`, and only the owner changes its own data.
 - `src/shared/Remotes.luau` lists all client/server communication. `Formulas.luau` must stay free of Roblox APIs so it runs in the tests.
 - `src/server/DevTools.luau` creates `ServerStorage.Dev` in Studio only: `Dev:Invoke("hatchNow", player)`, `("setVelocidade", player, n)`, `("addCreature", player, id, quality)`, `("nightIn", seconds)`, `("resetData", player)`, `("call", "Service", "fn", ...)`. It returns copies: changing a returned table changes nothing in the game.
-- Studio playtests write to the owner's real save. After testing with fake items, run `resetData`, but only if the owner had no progress of their own.
+- Studio playtests write to the owner's real save. Before testing with fake items, copy the profile (`call DataService get`, as JSON); afterwards, give it back with `resetData(player, saved)`.
 - Two-player tests: `StudioTestService:ExecuteMultiplayerTestAsync(2, args)` from the Edit datamodel, with a temporary server Script that returns its log through `EndTest`. Remove the scripts afterwards.
 - A ProximityPrompt only fires when it is on screen: point the camera at it in automated tests.
 - Studio falls back to in-memory data when DataStore API access is off, with a warning.
 - Rojo can miss a file replaced by `perl -i` or `sed -i`. If a script is missing or old in Studio, rewrite the file.
 - An item exists once in `PlayerData.items`; its `slot` field says where it is. `slot` nil means the **Roblox Backpack**: `InventoryTools` mirrors those items as Tools. There is no custom inventory screen, by the owner's decision.
-- `SlotPrompts` (client) shows place, replace or hatch near the player's own slots; `TempleService` validates again using the Tool in hand.
+- `SlotPrompts` (client) shows place, replace or hatch near the player's own slots (E) and follow (F); `TempleService` validates again using the Tool in hand.
+- Upgrades are bought on signs in the base (`UpgradeSigns`), never in a menu, by the owner's decision. Server parts, client-side `SurfaceGui` with `Adornee`.
 - Money, income and Velocidade are always shown as whole numbers, through `shared/Format`.
 - Subagents edit only their own area (see `MVP_Plano.md`); the coordinator owns `src/shared`, `Main` and `Contracts`.
 
