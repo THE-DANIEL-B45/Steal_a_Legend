@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. So far there is the foundation (configs, types, remotes, pure formulas, service contracts, server bootstrap) and the blockout map, which `WorldService` builds at server start, so it is only visible during Play.
+"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. Stages 1 to 3 of `MVP_Plano.md` are built: the core loop works (steal, chase, hatch, income, treadmill, saving). Stage 4 (charge, follower UI, bat, night, selling, upgrades) is not. `WorldService` builds the map at server start, so it is only visible during Play.
 
 - `Roube_uma_Lenda_GDD.md`: the game design document and source of truth. Read the relevant section before implementing a system.
 - `MVP_Plano.md`: MVP scope, architecture, agent areas, stages and test checklist.
@@ -28,6 +28,9 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - `src/server/Main.server.luau` is the only server script. It loads the services in a fixed order, then calls `init`, `start`, `playerReady` and `playerRemoving` on them. Services that don't exist yet are skipped with a print.
 - `src/server/Contracts.luau` defines what each service exposes. Services get each other through `init(services)`, never through `require`, and only the owner changes its own data.
 - `src/shared/Remotes.luau` lists all client/server communication. `Formulas.luau` must stay free of Roblox APIs so it runs in the tests.
+- `src/server/DevTools.luau` creates `ServerStorage.Dev` in Studio only: `Dev:Invoke("hatchNow", player)`, `("setVelocidade", player, n)`, `("call", "Service", "fn", ...)`.
+- Studio falls back to in-memory data when DataStore API access is off, with a warning.
+- Rojo can miss a file replaced by `perl -i` or `sed -i`. If a script is missing or old in Studio, rewrite the file.
 - An item exists once in `PlayerData.items`; its `slot` field says where it is (nil = inventory).
 - Subagents edit only their own area (see `MVP_Plano.md`); the coordinator owns `src/shared`, `Main` and `Contracts`.
 

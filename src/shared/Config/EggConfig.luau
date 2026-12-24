@@ -38,4 +38,6 @@ return table.freeze({
 	qualities = qualities,
 	droppedSeconds = 10, -- ovo no chão antes de voltar ao ninho
 	pickupDistance = 10, -- [TESTAR]
+	pickupTolerance = 4, -- [TESTAR] folga na conferência do servidor, por causa da latência
+	dropMargin = 4, -- [TESTAR] do ovo no chão até as bordas do corredor
 })

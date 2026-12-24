@@ -1,6 +1,6 @@
 # Plano do MVP: Roube uma Lenda
 
-**Status:** etapas 1 e 2 concluídas, mapa aprovado. Etapa 3 em andamento.
+**Status:** etapas 1 e 2 concluídas. Etapa 3 (loop da região 1) funcionando no Studio; falta testar o salvamento real e 2 jogadores.
 **Fonte das regras:** `Roube_uma_Lenda_GDD.md`. **Números:** `MVP_Parametros.md`.
 
 ## 1. Objetivo

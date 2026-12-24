@@ -1,0 +1,110 @@
+--!strict
+-- Único dono de money e pendingMoney.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Contracts = require(script.Parent.Parent.Contracts)
+local Formulas = require(ReplicatedStorage.Shared.Formulas)
+local isStandingOn = require(script.Parent.isStandingOn)
+
+local TICK_SECONDS = 0.25
+local UPDATE_SECONDS = 1 -- entre envios da renda e entre coletas de quem fica parado no botão
+
+type State = { accruedAt: number, sentAt: number, collectedAt: number }
+
+local EconomyService = {}
+
+local services: Contracts.Services
+local states: { [Player]: State } = {}
+
+local function isValidAmount(amount: number): boolean
+	return type(amount) == "number" and amount >= 0 and amount < math.huge
+end
+
+local function step(player: Player, state: State)
+	local now = os.clock()
+	local elapsed = now - state.accruedAt
+	state.accruedAt = now
+	local data = services.DataService.get(player)
+	if not data then
+		return
+	end
+
+	local income = EconomyService.getIncome(player)
+	data.pendingMoney += income * elapsed
+
+	-- Só reais inteiros vão para o saldo; a fração continua pendente.
+	local amount = math.floor(data.pendingMoney)
+	if
+		amount > 0
+		and now - state.collectedAt >= UPDATE_SECONDS
+		and isStandingOn(player, services.WorldService.getCollectButton(player))
+	then
+		data.pendingMoney -= amount
+		state.collectedAt = now
+		state.sentAt = now
+		EconomyService.addMoney(player, amount)
+	elseif income > 0 and now - state.sentAt >= UPDATE_SECONDS then
+		state.sentAt = now
+		services.DataService.markChanged(player)
+	end
+end
+
+function EconomyService.init(given: Contracts.Services)
+	services = given
+end
+
+function EconomyService.start()
+	task.spawn(function()
+		while true do
+			task.wait(TICK_SECONDS)
+			for player, state in states do
+				step(player, state)
+			end
+		end
+	end)
+end
+
+function EconomyService.playerReady(player: Player)
+	states[player] = { accruedAt = os.clock(), sentAt = 0, collectedAt = 0 }
+end
+
+function EconomyService.playerRemoving(player: Player)
+	states[player] = nil
+end
+
+function EconomyService.addMoney(player: Player, amount: number)
+	local data = services.DataService.get(player)
+	if not isValidAmount(amount) then
+		warn(`[EconomyService] valor recusado: {amount}`)
+		return
+	end
+	if data then
+		data.money += amount
+		services.DataService.markChanged(player)
+	end
+end
+
+function EconomyService.trySpend(player: Player, amount: number): boolean
+	local data = services.DataService.get(player)
+	if not data or not isValidAmount(amount) or data.money < amount then
+		return false
+	end
+	data.money -= amount
+	services.DataService.markChanged(player)
+	return true
+end
+
+function EconomyService.getIncome(player: Player): number
+	local data = services.DataService.get(player)
+	local total = 0
+	if data then
+		for _, item in data.items do
+			if item.kind == "creature" and item.slot then
+				total += Formulas.incomePerSecond(item.regionId, item.rarity, item.modifier, item.quality)
+			end
+		end
+	end
+	return total
+end
+
+return EconomyService

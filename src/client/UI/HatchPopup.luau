@@ -1,0 +1,33 @@
+--!strict
+-- Mostra a criatura que acabou de nascer.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Formulas = require(ReplicatedStorage.Shared.Formulas)
+local Types = require(ReplicatedStorage.Shared.Types)
+
+local Format = require(script.Parent.Format)
+local ItemText = require(script.Parent.ItemText)
+local Kit = require(script.Parent.Kit)
+
+local HatchPopup = {}
+
+local window: Kit.Window
+
+function HatchPopup.start()
+	window = Kit.window("O ovo chocou!")
+end
+
+function HatchPopup.show(creature: Types.Creature)
+	local income = Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
+	Kit.clear(window.body)
+	Kit.text(window.body, ItemText.title(creature), Kit.textSize.large)
+	Kit.text(window.body, `Raridade: {creature.rarity}`, Kit.textSize.normal)
+	Kit.text(window.body, `Qualidade: {creature.quality}`, Kit.textSize.normal)
+	Kit.text(window.body, `Modificador: {creature.modifier}`, Kit.textSize.normal)
+	local incomeLabel = Kit.text(window.body, `Renda: ${Format.number(income)}/s`, Kit.textSize.normal)
+	incomeLabel.TextColor3 = Kit.colors.money
+	Kit.button(window.body, "Continuar", UDim2.new(1, 0, 0, 52), Kit.colors.button, window.close)
+	window.open()
+end
+
+return HatchPopup

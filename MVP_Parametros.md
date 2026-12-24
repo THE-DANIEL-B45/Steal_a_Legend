@@ -1,6 +1,6 @@
 # Parâmetros do MVP
 
-**Status:** valores já configurados em `src/shared/Config`, que é o que o jogo usa. As mecânicas que os utilizam ainda serão feitas. Ao mudar um valor lá, atualize este arquivo.
+**Status:** valores já configurados em `src/shared/Config`, que é o que o jogo usa. Os de investida, bastão, noite, venda, slots pagos e níveis da esteira só entram em uso na etapa 4. Ao mudar um valor lá, atualize este arquivo.
 
 **Origem de cada valor:**
 - **GDD:** decisão fechada no GDD.
@@ -85,6 +85,8 @@ Cada ovo recebe no máximo um modificador (Provisório).
 |---|---|---|
 | Tempo do ovo caído no chão | 10 s | GDD |
 | Distância para pegar um ovo | 10 | Provisório |
+| Folga do servidor nessa distância, por causa da latência | 4 | Provisório |
+| Distância do ovo caído até as bordas do corredor | 4 | Provisório |
 | O choque continua com o jogador offline | Sim | Provisório |
 
 ## 5. Criaturas (`CreatureConfig`)
@@ -114,6 +116,8 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 | Velocidade extra máxima abaixo do requisito | 120% | Provisório |
 | Velocidade extra mínima abaixo do requisito | 5% | Provisório |
 | Distância atrás do jogador após ele recuperar o ovo | 20 | Provisório |
+| Velocidade ao voltar ao ninho ou alcançar um ladrão distante | 150 studs/s | Provisório |
+| Distância do guardião até as paredes | 3 | Provisório |
 | Tempo do jogador caído | 1,5 s | Provisório |
 | Golpes para o ovo voltar ao ninho | 2 | GDD |
 
@@ -174,6 +178,8 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Recarga | 3 s | GDD |
 | Alcance | 7 | Provisório |
 | Tempo do alvo caído | 1,5 s | Provisório |
+| Empurrão: velocidade horizontal / vertical | 18 / 14 studs/s, desloca cerca de 7 studs | Provisório |
+| Empurrão: duração | 0,2 s | Provisório |
 | Uso na zona segura | Proibido | GDD |
 
 ## 10. Noite (`NightConfig`)

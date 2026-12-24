@@ -1,0 +1,153 @@
+--!strict
+-- Formato do save: perfil inicial, migração de versões antigas e conferência dos campos.
+-- Sem yield: roda dentro do UpdateAsync.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage.Shared
+local CreatureConfig = require(Shared.Config.CreatureConfig)
+local DataConfig = require(Shared.Config.DataConfig)
+local EconomyConfig = require(Shared.Config.EconomyConfig)
+local EggConfig = require(Shared.Config.EggConfig)
+local Formulas = require(Shared.Formulas)
+local PlayerConfig = require(Shared.Config.PlayerConfig)
+local RegionConfig = require(Shared.Config.RegionConfig)
+local SpeedConfig = require(Shared.Config.SpeedConfig)
+local Types = require(Shared.Types)
+
+local MAX_SLOTS = EconomyConfig.slotUpgrades[#EconomyConfig.slotUpgrades].slots
+
+-- [versão] leva os dados dessa versão para a seguinte.
+-- Ao aumentar DataConfig.version, adicionar aqui a função da versão anterior.
+local MIGRATIONS: { [number]: (data: any) -> () } = {}
+
+local function idSet(list: { any }): { [any]: boolean }
+	local set = {}
+	for _, entry in list do
+		set[entry.id] = true
+	end
+	return set
+end
+
+local CREATURES = idSet(CreatureConfig)
+local RARITIES = idSet(EggConfig.rarities)
+local MODIFIERS = idSet(EggConfig.modifiers)
+local QUALITIES = idSet(EggConfig.qualities)
+
+local Profile = {}
+
+function Profile.new(): Types.PlayerData
+	return {
+		version = DataConfig.version,
+		money = PlayerConfig.startMoney,
+		pendingMoney = 0,
+		velocidade = PlayerConfig.startVelocidade,
+		slotCount = EconomyConfig.startSlots,
+		treadmillLevel = 1,
+		followerId = nil,
+		items = {},
+	}
+end
+
+local function amountOr(value: any, default: number): number
+	if type(value) == "number" and value >= 0 and value < math.huge then
+		return value
+	end
+	return default
+end
+
+local function integerOr(value: any, min: number, max: number, default: number): number
+	if type(value) == "number" and value % 1 == 0 then
+		return math.clamp(value, min, max)
+	end
+	return default
+end
+
+local function readItem(id: any, raw: any): Types.Item?
+	if type(id) ~= "string" or type(raw) ~= "table" or raw.id ~= id then
+		return nil
+	end
+	if type(raw.regionId) ~= "number" or not RegionConfig[raw.regionId] then
+		return nil
+	end
+	if not RARITIES[raw.rarity] or not MODIFIERS[raw.modifier] then
+		return nil
+	end
+	if raw.kind == "egg" then
+		return {
+			kind = "egg" :: "egg",
+			id = id,
+			regionId = raw.regionId,
+			rarity = raw.rarity,
+			modifier = raw.modifier,
+			slot = raw.slot,
+			hatchAt = raw.hatchAt,
+		}
+	end
+	if raw.kind == "creature" and CREATURES[raw.creatureId] and QUALITIES[raw.quality] then
+		return {
+			kind = "creature" :: "creature",
+			id = id,
+			creatureId = raw.creatureId,
+			regionId = raw.regionId,
+			rarity = raw.rarity,
+			modifier = raw.modifier,
+			quality = raw.quality,
+			slot = raw.slot,
+		}
+	end
+	return nil
+end
+
+-- Devolve os dados prontos para uso e os itens que esta versão do jogo não reconhece.
+-- Esses itens continuam no save, fora do jogo, para nada ser apagado por engano.
+function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]: any })
+	for version = raw.version, DataConfig.version - 1 do
+		local migrate = MIGRATIONS[version]
+		assert(migrate, `falta a migração da versão {version}`)
+		migrate(raw)
+	end
+
+	local data = Profile.new()
+	data.money = amountOr(raw.money, data.money)
+	data.pendingMoney = amountOr(raw.pendingMoney, data.pendingMoney)
+	data.velocidade = amountOr(raw.velocidade, data.velocidade)
+	data.slotCount = integerOr(raw.slotCount, EconomyConfig.startSlots, MAX_SLOTS, data.slotCount)
+	data.treadmillLevel = integerOr(raw.treadmillLevel, 1, #SpeedConfig.treadmillLevels, data.treadmillLevel)
+
+	local unknown: { [string]: any } = {}
+	local usedSlots: { [number]: boolean } = {}
+	for _, source in { raw.items, rawUnknown } :: { any } do
+		if type(source) ~= "table" then
+			continue
+		end
+		for id, rawItem in source do
+			local item = readItem(id, rawItem)
+			if not item then
+				unknown[tostring(id)] = rawItem
+				continue
+			end
+			local slot = item.slot
+			if type(slot) ~= "number" or slot % 1 ~= 0 or slot < 1 or slot > data.slotCount or usedSlots[slot] then
+				item.slot = nil
+			else
+				usedSlots[slot] = true
+			end
+			if item.kind == "egg" then
+				if not item.slot then
+					item.hatchAt = nil
+				elseif type(item.hatchAt) ~= "number" then
+					item.hatchAt = os.time() + Formulas.hatchSeconds(item.rarity, item.modifier)
+				end
+			end
+			data.items[item.id] = item
+		end
+	end
+
+	local follower = if type(raw.followerId) == "string" then data.items[raw.followerId] else nil
+	if follower and follower.kind == "creature" and follower.slot then
+		data.followerId = follower.id
+	end
+	return data, unknown
+end
+
+return Profile

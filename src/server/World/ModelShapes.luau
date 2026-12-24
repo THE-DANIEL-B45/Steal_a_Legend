@@ -1,0 +1,364 @@
+--!strict
+-- Aparência dos modelos de teste, só como dados. Quem monta as peças é o ModelService.
+--
+-- Posições em studs a partir do centro da base, com a frente em -Z.
+-- A primeira peça de cada modelo vira a PrimaryPart e não deve ter `angles`.
+export type Piece = {
+	shape: ("Sphere" | "Cylinder")?, -- padrão: bloco. O cilindro fica em pé (Y = altura)
+	size: Vector3,
+	at: Vector3, -- centro da peça
+	angles: Vector3?, -- graus
+	mirror: boolean?, -- cria também a cópia do outro lado (X invertido)
+	color: string, -- nome na paleta do modelo
+}
+export type Shape = {
+	palette: { [string]: Color3 },
+	groups: { { Piece } }, -- grupos permitem reaproveitar corpos parecidos
+}
+export type GuardianShape = Shape & { height: number } -- altura em que as peças foram desenhadas
+
+local rgb = Color3.fromRGB
+local v3 = Vector3.new
+
+local QUADRUPED: { Piece } = {
+	{ size = v3(1.4, 1.3, 3), at = v3(0, 2.05, 0.2), color = "body" },
+	{ size = v3(0.4, 1.4, 0.4), at = v3(0.45, 0.7, -1), mirror = true, color = "legs" },
+	{ size = v3(0.4, 1.4, 0.4), at = v3(0.45, 0.7, 1.4), mirror = true, color = "legs" },
+}
+
+local HORSE_HEAD: { Piece } = {
+	{ size = v3(0.7, 1.6, 0.8), at = v3(0, 3.2, -1.2), color = "body" },
+	{ size = v3(0.7, 0.7, 1.4), at = v3(0, 3.9, -1.6), color = "body" },
+	{ size = v3(0.15, 0.4, 0.15), at = v3(0.22, 4.4, -1.1), mirror = true, color = "body" },
+	{ size = v3(0.25, 1.8, 0.35), at = v3(0, 3.6, -0.7), color = "hair" },
+	{ size = v3(0.3, 1.4, 0.3), at = v3(0, 2, 1.95), angles = v3(-15, 0, 0), color = "hair" },
+}
+
+local WINGS: { Piece } = {
+	{ size = v3(1.9, 0.2, 1.5), at = v3(1.4, 3.2, 0.3), angles = v3(0, 0, 35), mirror = true, color = "wings" },
+}
+
+local BIPED: { Piece } = {
+	{ size = v3(1.1, 1.3, 0.7), at = v3(0, 2.35, 0), color = "body" },
+	{ size = v3(0.45, 1.7, 0.5), at = v3(0.3, 0.85, 0), mirror = true, color = "legs" },
+	{ shape = "Sphere", size = v3(1, 1.1, 1), at = v3(0, 3.5, 0), color = "skin" },
+}
+
+local ARMS: { Piece } = {
+	{ size = v3(0.35, 1.3, 0.35), at = v3(0.75, 2.3, 0), mirror = true, color = "skin" },
+}
+
+local COIL: { Piece } = {
+	{ size = v3(2.8, 0.8, 2.8), at = v3(0, 0.4, 0.5), color = "scales" },
+	{ size = v3(1.9, 0.7, 1.9), at = v3(0, 1.15, 0.5), color = "scales" },
+}
+
+local creatures: { [string]: Shape } = {
+	fada = {
+		palette = {
+			body = rgb(110, 200, 90),
+			legs = rgb(245, 205, 170),
+			skin = rgb(245, 205, 170),
+			hair = rgb(255, 120, 180),
+			wings = rgb(170, 225, 255),
+		},
+		groups = {
+			BIPED,
+			ARMS,
+			{
+				{ size = v3(1.5, 0.6, 1.1), at = v3(0, 1.6, 0), color = "body" },
+				{ size = v3(1.1, 0.4, 1.1), at = v3(0, 4, 0.05), color = "hair" },
+				{ size = v3(1.6, 1, 0.1), at = v3(1.1, 3.2, 0.5), angles = v3(0, 0, 30), mirror = true, color = "wings" },
+				{ size = v3(1.2, 0.7, 0.1), at = v3(1, 2.2, 0.5), angles = v3(0, 0, -25), mirror = true, color = "wings" },
+			},
+		},
+	},
+	centauro = {
+		palette = {
+			body = rgb(130, 80, 50),
+			legs = rgb(90, 55, 35),
+			skin = rgb(225, 170, 125),
+			hair = rgb(50, 35, 30),
+		},
+		groups = {
+			QUADRUPED,
+			{
+				{ size = v3(1.2, 1.7, 0.8), at = v3(0, 3.4, -0.9), color = "skin" },
+				{ size = v3(0.35, 1.4, 0.35), at = v3(0.8, 3.4, -1), mirror = true, color = "skin" },
+				{ shape = "Sphere", size = v3(0.9, 1, 0.9), at = v3(0, 4.7, -0.9), color = "skin" },
+				{ size = v3(0.95, 0.5, 0.7), at = v3(0, 5, -0.7), color = "hair" },
+				{ size = v3(0.3, 1.4, 0.3), at = v3(0, 2, 1.95), angles = v3(-15, 0, 0), color = "hair" },
+			},
+		},
+	},
+	basilisco = {
+		palette = {
+			scales = rgb(60, 130, 60),
+			belly = rgb(200, 210, 110),
+			crown = rgb(250, 200, 40),
+			eyes = rgb(230, 40, 40),
+		},
+		groups = {
+			COIL,
+			{
+				{ size = v3(0.9, 2.4, 0.9), at = v3(0, 2.6, 0), color = "scales" },
+				{ size = v3(0.6, 2.2, 0.1), at = v3(0, 2.5, -0.5), color = "belly" },
+				{ size = v3(1.3, 0.8, 1.7), at = v3(0, 4.1, -0.4), color = "scales" },
+				{ size = v3(0.9, 0.5, 0.5), at = v3(0, 4.7, 0), color = "crown" },
+				{ size = v3(0.15, 0.25, 0.25), at = v3(0.65, 4.25, -0.8), mirror = true, color = "eyes" },
+			},
+		},
+	},
+	grifo = {
+		palette = {
+			body = rgb(215, 160, 70),
+			legs = rgb(190, 130, 50),
+			feathers = rgb(245, 240, 230),
+			wings = rgb(120, 75, 45),
+			beak = rgb(255, 140, 30),
+		},
+		groups = {
+			QUADRUPED,
+			WINGS,
+			{
+				{ size = v3(1, 1.3, 1), at = v3(0, 2.9, -1), color = "feathers" },
+				{ shape = "Sphere", size = v3(1.3, 1.3, 1.3), at = v3(0, 3.8, -1.2), color = "feathers" },
+				{ size = v3(0.4, 0.4, 0.6), at = v3(0, 3.7, -2), color = "beak" },
+				{ size = v3(0.2, 0.2, 0.8), at = v3(0, 2.3, 2), color = "body" },
+			},
+		},
+	},
+	pegaso = {
+		palette = {
+			body = rgb(245, 245, 250),
+			legs = rgb(225, 225, 235),
+			hair = rgb(250, 195, 60),
+			wings = rgb(150, 210, 255),
+		},
+		groups = { QUADRUPED, HORSE_HEAD, WINGS },
+	},
+	unicornio = {
+		palette = {
+			body = rgb(215, 180, 250),
+			legs = rgb(185, 145, 230),
+			hair = rgb(255, 90, 170),
+			horn = rgb(255, 215, 60),
+		},
+		groups = {
+			QUADRUPED,
+			HORSE_HEAD,
+			{
+				{ size = v3(0.25, 1.4, 0.25), at = v3(0, 4.8, -1.9), angles = v3(-20, 0, 0), color = "horn" },
+			},
+		},
+	},
+
+	satiro = {
+		palette = {
+			body = rgb(215, 155, 110),
+			skin = rgb(215, 155, 110),
+			legs = rgb(100, 65, 40),
+			horns = rgb(235, 225, 200),
+			flute = rgb(200, 170, 60),
+		},
+		groups = {
+			BIPED,
+			ARMS,
+			{
+				{ size = v3(1.2, 0.6, 0.9), at = v3(0, 1.6, 0), color = "legs" },
+				{ size = v3(0.4, 0.5, 0.2), at = v3(0, 2.95, -0.45), color = "legs" },
+				{ size = v3(0.25, 0.8, 0.25), at = v3(0.35, 4.2, 0), angles = v3(0, 0, -20), mirror = true, color = "horns" },
+				{ size = v3(1.4, 0.25, 0.25), at = v3(0.5, 2.7, -0.6), color = "flute" },
+			},
+		},
+	},
+	harpia = {
+		palette = {
+			body = rgb(130, 70, 150),
+			skin = rgb(240, 200, 170),
+			legs = rgb(240, 180, 50),
+			wings = rgb(90, 45, 115),
+			hair = rgb(60, 30, 80),
+		},
+		groups = {
+			BIPED,
+			{
+				{ size = v3(1.7, 1.6, 0.25), at = v3(1.4, 2.7, 0.1), angles = v3(0, 0, 15), mirror = true, color = "wings" },
+				{ size = v3(1.1, 0.8, 0.6), at = v3(0, 3.7, 0.35), color = "hair" },
+				{ size = v3(0.5, 0.2, 0.9), at = v3(0.3, 0.1, -0.3), mirror = true, color = "legs" },
+				{ size = v3(0.9, 0.2, 1.2), at = v3(0, 1.8, 0.8), color = "wings" },
+			},
+		},
+	},
+	cerbero = {
+		palette = {
+			body = rgb(60, 55, 65),
+			legs = rgb(45, 40, 50),
+			snout = rgb(130, 90, 70),
+			eyes = rgb(255, 70, 30),
+		},
+		groups = {
+			QUADRUPED,
+			{
+				{ size = v3(0.9, 0.9, 1), at = v3(0, 3.3, -1.4), color = "body" },
+				{ size = v3(0.5, 0.4, 0.5), at = v3(0, 3.1, -2.1), color = "snout" },
+				{ size = v3(0.2, 0.2, 0.1), at = v3(0.25, 3.5, -1.92), mirror = true, color = "eyes" },
+				{ size = v3(0.9, 0.9, 1), at = v3(1.05, 2.8, -1.2), mirror = true, color = "body" },
+				{ size = v3(0.5, 0.4, 0.5), at = v3(1.05, 2.6, -1.9), mirror = true, color = "snout" },
+				{ size = v3(0.5, 0.2, 0.1), at = v3(1.05, 3, -1.72), mirror = true, color = "eyes" },
+				{ size = v3(0.2, 0.4, 0.2), at = v3(0.3, 3.9, -1.2), mirror = true, color = "body" },
+				{ size = v3(0.25, 1, 0.25), at = v3(0, 2.8, 1.8), angles = v3(20, 0, 0), color = "body" },
+			},
+		},
+	},
+	quimera = {
+		palette = {
+			body = rgb(230, 140, 50),
+			legs = rgb(205, 115, 40),
+			mane = rgb(140, 50, 30),
+			goat = rgb(235, 230, 220),
+			horns = rgb(90, 80, 75),
+			snake = rgb(70, 170, 70),
+		},
+		groups = {
+			QUADRUPED,
+			{
+				{ size = v3(1.9, 1.9, 0.6), at = v3(0, 2.8, -1.2), color = "mane" },
+				{ size = v3(1.1, 1.1, 0.9), at = v3(0, 2.8, -1.9), color = "body" },
+				{ size = v3(0.5, 1.2, 0.5), at = v3(0, 3.2, 0.4), color = "goat" },
+				{ size = v3(0.6, 0.6, 1), at = v3(0, 4, 0.2), color = "goat" },
+				{ size = v3(0.2, 0.7, 0.2), at = v3(0.2, 4.6, 0.5), angles = v3(20, 0, 0), mirror = true, color = "horns" },
+				{ size = v3(0.3, 1.7, 0.3), at = v3(0, 2.9, 1.85), color = "snake" },
+				{ size = v3(0.5, 0.4, 0.8), at = v3(0, 3.9, 1.7), color = "snake" },
+			},
+		},
+	},
+	medusa = {
+		palette = {
+			scales = rgb(40, 120, 90),
+			skin = rgb(165, 205, 140),
+			dress = rgb(235, 190, 70),
+			snakes = rgb(130, 230, 60),
+			eyes = rgb(230, 40, 90),
+		},
+		groups = {
+			COIL,
+			{
+				{ size = v3(1.1, 1.7, 0.7), at = v3(0, 2.3, 0.3), color = "dress" },
+				{ size = v3(0.35, 1.4, 0.35), at = v3(0.75, 2.4, 0.2), mirror = true, color = "skin" },
+				{ shape = "Sphere", size = v3(1.1, 1.2, 1.1), at = v3(0, 3.7, 0.3), color = "skin" },
+				{ size = v3(0.2, 0.2, 0.15), at = v3(0.22, 3.8, -0.22), mirror = true, color = "eyes" },
+				{ size = v3(0.2, 1, 0.2), at = v3(0.25, 4.5, 0.3), angles = v3(0, 0, -15), mirror = true, color = "snakes" },
+				{ size = v3(0.2, 1, 0.2), at = v3(0.75, 4.1, 0.3), angles = v3(0, 0, -60), mirror = true, color = "snakes" },
+				{ size = v3(0.2, 1, 0.2), at = v3(0.75, 3.4, 0.4), angles = v3(0, 0, -115), mirror = true, color = "snakes" },
+			},
+		},
+	},
+	hidra = {
+		palette = {
+			body = rgb(30, 140, 160),
+			belly = rgb(150, 220, 210),
+			heads = rgb(20, 100, 130),
+			eyes = rgb(255, 230, 60),
+		},
+		groups = {
+			{
+				{ size = v3(2.2, 1.4, 2.4), at = v3(0, 1.4, 0.6), color = "body" },
+				{ size = v3(1.6, 1, 0.1), at = v3(0, 1.4, -0.62), color = "belly" },
+				{ size = v3(0.7, 0.9, 0.8), at = v3(1, 0.45, -0.2), mirror = true, color = "body" },
+				{ size = v3(0.7, 0.9, 0.8), at = v3(1, 0.45, 1.4), mirror = true, color = "body" },
+				{ size = v3(0.5, 2.6, 0.5), at = v3(0, 3.3, 0), color = "body" },
+				{ size = v3(0.8, 0.7, 1.3), at = v3(0, 4.8, -0.4), color = "heads" },
+				{ size = v3(0.5, 0.2, 0.1), at = v3(0, 4.95, -1.07), color = "eyes" },
+				{ size = v3(0.5, 2.2, 0.5), at = v3(1.1, 2.9, -0.3), angles = v3(0, 0, -25), mirror = true, color = "body" },
+				{ size = v3(0.8, 0.7, 1.3), at = v3(1.6, 4, -0.8), mirror = true, color = "heads" },
+				{ size = v3(0.5, 0.2, 0.1), at = v3(1.6, 4.15, -1.47), mirror = true, color = "eyes" },
+			},
+		},
+	},
+}
+
+-- A posição na lista é o número da região.
+local guardians: { GuardianShape } = {
+	{ -- Ent Ancestral
+		height = 15,
+		palette = {
+			bark = rgb(105, 75, 50),
+			roots = rgb(80, 55, 35),
+			leaves = rgb(65, 140, 60),
+			moss = rgb(120, 170, 80),
+			eyes = rgb(255, 220, 80),
+		},
+		groups = {
+			{
+				{ size = v3(4, 8.5, 3.6), at = v3(0, 6.5, 0), color = "bark" },
+				{ size = v3(1.8, 3, 3), at = v3(1.4, 1.5, 0), mirror = true, color = "roots" },
+				{ size = v3(1.3, 6, 1.3), at = v3(3.2, 6.5, -0.4), angles = v3(0, 0, 20), mirror = true, color = "roots" },
+				{ size = v3(0.8, 0.6, 0.3), at = v3(0.9, 8.4, -1.9), mirror = true, color = "eyes" },
+				{ size = v3(2, 2.6, 0.5), at = v3(0, 6.4, -2), color = "moss" },
+				{ shape = "Sphere", size = v3(8, 5, 8), at = v3(0, 12.5, 0), color = "leaves" },
+				{ shape = "Sphere", size = v3(4.5, 3.5, 4.5), at = v3(3, 11, 0), mirror = true, color = "leaves" },
+			},
+		},
+	},
+	{ -- Minotauro
+		height = 15,
+		palette = {
+			skin = rgb(140, 75, 50),
+			fur = rgb(80, 45, 35),
+			horns = rgb(240, 230, 200),
+			cloth = rgb(160, 35, 35),
+			gold = rgb(240, 190, 50),
+			eyes = rgb(255, 60, 40),
+		},
+		groups = {
+			{
+				{ size = v3(5, 5, 2.8), at = v3(0, 7.5, 0), color = "skin" },
+				{ size = v3(1.8, 5, 2.2), at = v3(1.3, 2.5, 0), mirror = true, color = "fur" },
+				{ size = v3(4.4, 1.8, 3.1), at = v3(0, 4.9, 0), color = "cloth" },
+				{ size = v3(1.6, 5.5, 1.8), at = v3(3.3, 7, -0.2), mirror = true, color = "skin" },
+				{ size = v3(2.8, 2.8, 3), at = v3(0, 11.2, -0.6), color = "fur" },
+				{ size = v3(1.8, 1.3, 1.2), at = v3(0, 10.6, -2.6), color = "skin" },
+				{ size = v3(0.7, 0.6, 0.2), at = v3(0, 10.1, -3.25), color = "gold" },
+				{ size = v3(0.6, 0.4, 0.2), at = v3(0.75, 11.8, -2.15), mirror = true, color = "eyes" },
+				{ size = v3(1.8, 0.8, 0.8), at = v3(2.1, 12, -0.5), mirror = true, color = "horns" },
+				{ size = v3(0.8, 2.8, 0.8), at = v3(2.8, 13.6, -0.5), mirror = true, color = "horns" },
+			},
+		},
+	},
+}
+
+-- Casca na cor do bioma, faixa na cor da raridade e bola no topo só com modificador.
+local egg = {
+	regionColors = {
+		rgb(50, 105, 60), -- Floresta Encantada
+		rgb(150, 110, 80), -- Labirinto de Creta
+	},
+	rarityColors = {
+		["Comum"] = rgb(225, 225, 225),
+		["Incomum"] = rgb(90, 235, 100),
+		["Raro"] = rgb(50, 130, 255),
+		["Épico"] = rgb(170, 70, 240),
+		["Lendário"] = rgb(255, 190, 0),
+		["Mítico"] = rgb(240, 35, 60),
+	} :: { [string]: Color3 },
+	modifierColors = {
+		["Secreto"] = rgb(25, 25, 30),
+		["Diamante"] = rgb(130, 240, 255),
+		["Cósmico"] = rgb(85, 40, 200),
+		["Divino"] = rgb(255, 245, 170),
+	} :: { [string]: Color3 },
+	pieces = {
+		{ shape = "Sphere", size = v3(2.2, 2.8, 2.2), at = v3(0, 1.4, 0), color = "biome" },
+		{ shape = "Cylinder", size = v3(2.3, 0.8, 2.3), at = v3(0, 1.4, 0), color = "rarity" },
+	} :: { Piece },
+	modifierPieces = {
+		{ shape = "Sphere", size = v3(0.8, 0.8, 0.8), at = v3(0, 3, 0), color = "modifier" },
+	} :: { Piece },
+}
+
+return table.freeze({
+	creatures = creatures,
+	guardians = guardians,
+	egg = egg,
+})
