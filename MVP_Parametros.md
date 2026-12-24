@@ -1,6 +1,6 @@
 # Parâmetros do MVP
 
-**Status:** valores planejados. Ainda não há código; quando houver, os valores valem em `src/shared/Config`, e este arquivo será atualizado junto.
+**Status:** valores já configurados em `src/shared/Config`, que é o que o jogo usa. As mecânicas que os utilizam ainda serão feitas. Ao mudar um valor lá, atualize este arquivo.
 
 **Origem de cada valor:**
 - **GDD:** decisão fechada no GDD.
@@ -105,6 +105,7 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 | Distância inicial até os ovos | 20 | Provisório |
 | Tempo para acordar | 1 s | Provisório |
 | Distância mantida quando o jogador atinge o requisito | 8 | Provisório |
+| Velocidade para manter a pressão, enquanto estiver mais longe que isso | 1,15× o movimento do jogador | Provisório |
 | Alcance do golpe | 5 | Provisório |
 | Velocidade extra máxima abaixo do requisito | 60% | Provisório |
 | Velocidade extra mínima abaixo do requisito | 5% | Provisório |
@@ -115,7 +116,7 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 **Fórmula provisória, abaixo do requisito:**
 velocidade do guardião = movimento do jogador × (1 + maior valor entre 5% e 60% × (1 − Velocidade ÷ requisito))
 
-Na conta, sem a investida, dá para escapar da região 2 em linha reta a partir de cerca de 160 de Velocidade.
+Na conta, sem a investida, dá para escapar da região 2 em linha reta a partir de 161 de Velocidade, segundo a simulação em `tests/run.luau`.
 
 ### Investida do Minotauro
 | Parâmetro | Valor | Origem |

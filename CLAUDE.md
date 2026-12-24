@@ -4,15 +4,34 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, in **pre-production**. The repository has no code, Rojo project, toolchain, tests or git history yet, so there are no build, lint or test commands. Add them here once they exist.
+"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. Only the foundation exists so far: configs, types, remotes, pure formulas, service contracts and the server bootstrap.
 
 - `Roube_uma_Lenda_GDD.md`: the game design document and source of truth. Read the relevant section before implementing a system.
+- `MVP_Plano.md`: MVP scope, architecture, agent areas, stages and test checklist.
+- `MVP_Parametros.md`: every configured value and where it came from. Update it whenever a config value changes.
 - `Dica.txt`: the owner's tips for working with AI; the ones that affect how you work are under "Working rules".
 - The GDD references `Guia_Gerador_de_Prompts_3D.md` (3D prompt guide), which is not in this folder.
 
 Project docs are in Brazilian Portuguese, and so are the game's terms.
 
-### GDD markers
+## Commands
+
+Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches the Studio plugin version).
+
+- Sync to Studio: `rojo serve`, then Connect in the Studio plugin.
+- Check that the project builds: `rojo build -o build/check.rbxlx`
+- Test the pure rules: `luau tests/run.luau`. It runs every test; there is no filter. The Luau CLI is not installed permanently; get it from the `luau-lang/luau` GitHub releases.
+
+## Code structure
+
+- `src/shared` → `ReplicatedStorage.Shared`, `src/server` → `ServerScriptService.Server`, `src/client` → `StarterPlayerScripts.Client`.
+- `src/server/Main.server.luau` is the only server script. It loads the services in a fixed order, then calls `init`, `start`, `playerReady` and `playerRemoving` on them. Services that don't exist yet are skipped with a print.
+- `src/server/Contracts.luau` defines what each service exposes. Services get each other through `init(services)`, never through `require`, and only the owner changes its own data.
+- `src/shared/Remotes.luau` lists all client/server communication. `Formulas.luau` must stay free of Roblox APIs so it runs in the tests.
+- An item exists once in `PlayerData.items`; its `slot` field says where it is (nil = inventory).
+- Subagents edit only their own area (see `MVP_Plano.md`); the coordinator owns `src/shared`, `Main` and `Contracts`.
+
+## GDD markers
 
 - Unmarked text: closed decision; don't change it.
 - **[TESTAR]**: placeholder number that needs balancing; keep it easy to tune.
