@@ -177,7 +177,7 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Folga do servidor nessa distância | 4 | Provisório |
 | Valor de venda | 5× a renda por segundo, arredondado | GDD |
 | Distância para vender na loja | 14, com folga de 4 no servidor | Provisório |
-| Ganho offline | Desligado no MVP | Provisório |
+| Ganho offline | Ver seção 12 | GDD |
 
 ## 9. Bastão (`CombatConfig`)
 
@@ -242,6 +242,14 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | 5 | Ovo Lendário |
 | 6 | 1.800 s de renda |
 | 7 | Ovo Mítico + 3.600 s de renda + 1.800 s de esteira |
+
+**Ganho offline (`OfflineConfig`)**
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Parte da renda gerada | 10% | GDD |
+| Limite | 8 horas | GDD |
+| Tempo mínimo fora | 5 minutos | GDD |
 
 **Caixotes (`CrateConfig`)**
 

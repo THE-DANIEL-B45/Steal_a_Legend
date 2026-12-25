@@ -20,7 +20,7 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 6 | Recompensas por tempo e Diário | Feito |
 | 7 | Placares | Feito; falta cadastrar no site do Roblox |
 | 8 | Caixotes | Feito |
-| 9 | Ganho offline | A conversar |
+| 9 | Ganho offline | Feito, aguardando feedback |
 | 10 | Chefe | A conversar |
 | 11 | Regiões 3 a 7 | A conversar |
 | 12 | Compras com Robux | A conversar |
@@ -133,7 +133,14 @@ Prêmios por tempo jogado e por entrar a cada dia.
 - [ ] Celular de verdade.
 
 ### 9. Ganho offline
-**Decidir:** taxa e limite. Sugestão: 50% da renda, por até 8 horas.
+**Decidido (25/12/2026):** 10% da renda por até 8 horas, em uma janela com "Resgatar", a partir de 5 minutos fora. Save versão 5.
+
+**Testes:**
+- [x] Abaixo de 5 min não dá nada; 1 hora e o limite de 8 horas dão o valor certo ($50/s: $18.000 e $144.000).
+- [x] Resgatar paga uma vez só; repetir o pedido não paga de novo.
+- [x] No tutorial, a janela não abre e o servidor recusa.
+- [x] No save real: calculado na entrada, guardado ao sair sem resgatar e não somado de novo.
+- [ ] Celular de verdade.
 
 ### 10. Chefe
 Inscrição, dano, vida proporcional aos inscritos e prêmios.

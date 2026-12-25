@@ -136,6 +136,9 @@ export type TutorialService = Service & {
 -- Prêmio por criatura descoberta, resgatado pelo jogador. Só atende o cliente.
 export type IndexService = Service
 
+-- Só atende o cliente.
+export type OfflineService = Service
+
 -- Só mostra dados dos outros serviços.
 export type LeaderboardService = Service
 
@@ -157,6 +160,7 @@ export type Services = {
 	BoostService: BoostService,
 	PlaytimeService: PlaytimeService,
 	DailyService: DailyService,
+	OfflineService: OfflineService,
 	LeaderboardService: LeaderboardService,
 }
 

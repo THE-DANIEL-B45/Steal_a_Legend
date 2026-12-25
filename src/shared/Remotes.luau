@@ -19,6 +19,7 @@ local FUNCTIONS = {
 	"ClaimDiscovery", -- IndexService (creatureId: string)
 	"ClaimPlaytime", -- PlaytimeService (minutes: number)
 	"ClaimDaily", -- DailyService ()
+	"ClaimOffline", -- OfflineService ()
 }
 
 -- Servidor avisa o cliente. Horários em workspace:GetServerTimeNow().

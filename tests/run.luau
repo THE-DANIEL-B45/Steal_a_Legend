@@ -167,6 +167,15 @@ test("prêmio do caixote exige 15% do dano", function()
 	assert(all.a and all.h)
 end)
 
+test("ganho offline: 10% da renda, de 5 min a 8 h", function()
+	near(Formulas.offlineMoney(50, 299), 0)
+	near(Formulas.offlineMoney(50, 300), 1500)
+	near(Formulas.offlineMoney(50, 8 * 3600), 144000)
+	near(Formulas.offlineMoney(50, 100 * 3600), 144000)
+	near(Formulas.offlineMoney(0, 3600), 0)
+	near(Formulas.offlineMoney(50, -100), 0)
+end)
+
 test("todo prêmio tem texto e raridade válida", function()
 	for _, list in { DailyConfig.prizes, PlaytimeConfig.prizes } do
 		for index, prize in list do

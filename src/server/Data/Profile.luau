@@ -47,6 +47,10 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 		data.daily = { nextStep = 1, claimedOn = 0 }
 		data.boostSeconds = 0
 	end,
+	-- 5: ganho com o jogador fora.
+	[4] = function(data)
+		data.offlineMoney = 0
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -79,6 +83,7 @@ function Profile.new(): Types.PlayerData
 		playtime = { day = 0, seconds = 0, claimed = {} },
 		daily = { nextStep = 1, claimedOn = 0 },
 		boostSeconds = 0,
+		offlineMoney = 0,
 		lastSeenAt = nil,
 		items = {},
 	}
@@ -173,6 +178,7 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 		data.daily.claimedOn = amountOr(raw.daily.claimedOn, 0)
 	end
 	data.boostSeconds = amountOr(raw.boostSeconds, 0)
+	data.offlineMoney = amountOr(raw.offlineMoney, 0)
 
 	local unknown: { [string]: any } = {}
 	local usedSlots: { [number]: boolean } = {}

@@ -290,7 +290,10 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
   - **Dois quadros no mapa**, na parede da entrada do corredor: maiores rendas e maiores Velocidades. Mostram **somente os jogadores daquele servidor**, do maior para o menor.
   - **Lista de jogadores do Roblox:** só a Velocidade. A aba do servidor mostra quem está nele; as abas Amigos e Global comparam o jogo inteiro.
   - A renda dos quadros não conta o bônus temporário de 2x.
-- **Ganho offline:** existe. Taxa e limite de horas: **[DECIDIR]**
+- **Ganho offline:** com o jogador fora, suas criaturas geram **10% da renda normal, por até 8 horas**.
+  - Ao entrar, uma janela mostra o valor, com o botão "Resgatar". Só conta a partir de 5 minutos fora.
+  - Quem fechar sem resgatar não perde: o valor fica guardado, soma com o da próxima ausência, e a janela volta na visita seguinte.
+  - O bônus temporário de 2x não conta, e o resgate só é liberado depois do tutorial.
 - **Rebirth:** previsto. O que reinicia, o que se mantém e qual o bônus: **[DECIDIR]**
 
 ## 13. Monetização
@@ -432,7 +435,7 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 - [ ] Raridade de cada criatura
 - [ ] Balanceamento: velocidade, esteira, renda, preços, chances e tempos
 - [ ] Rebirth
-- [ ] Ganho offline: taxa e limite
+- [x] Ganho offline: 10% da renda, por até 8 horas
 - [ ] Chefe: identidade, vida e duração
 - [ ] Benefícios do VIP e conteúdo do pacote inicial
 - [ ] Manter ou não a compra de sorte com dinheiro

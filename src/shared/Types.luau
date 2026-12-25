@@ -52,6 +52,7 @@ export type PlayerData = {
 	playtime: Playtime, -- tempo jogado hoje e prêmios já resgatados
 	daily: Daily,
 	boostSeconds: number, -- quanto resta do bônus de dinheiro e Velocidade
+	offlineMoney: number, -- gerado com o jogador fora e ainda não resgatado
 	lastSeenAt: number?, -- os.time() do último salvamento da visita anterior; nil na primeira
 	items: { [string]: Item },
 }

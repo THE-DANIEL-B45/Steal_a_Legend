@@ -5,6 +5,7 @@ local CreatureConfig = require("./Config/CreatureConfig")
 local EconomyConfig = require("./Config/EconomyConfig")
 local EggConfig = require("./Config/EggConfig")
 local GuardianConfig = require("./Config/GuardianConfig")
+local OfflineConfig = require("./Config/OfflineConfig")
 local PlayerConfig = require("./Config/PlayerConfig")
 local RegionConfig = require("./Config/RegionConfig")
 local RewardConfig = require("./Config/RewardConfig")
@@ -135,6 +136,14 @@ function Formulas.crateWinners<T>(damage: { [T]: number }, maxHealth: number): {
 		end
 	end
 	return if next(winners) then winners else helpers
+end
+
+-- Dinheiro gerado com o jogador fora, sempre inteiro.
+function Formulas.offlineMoney(incomePerSecond: number, awaySeconds: number): number
+	if awaySeconds < OfflineConfig.minAwaySeconds then
+		return 0
+	end
+	return math.floor(incomePerSecond * OfflineConfig.incomeShare * math.min(awaySeconds, OfflineConfig.maxSeconds))
 end
 
 -- `eggState` é o do ovo roubado por ele: "carried", "dropped" ou nil.
