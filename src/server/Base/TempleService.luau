@@ -484,10 +484,23 @@ function TempleService.hasInventorySpace(player: Player): boolean
 	return count < PlayerConfig.inventoryLimit
 end
 
-function TempleService.getFollowerRegion(player: Player): number?
+function TempleService.getFollower(player: Player): Types.Creature?
 	local data = services.DataService.get(player)
 	local follower = data and data.followerId and data.items[data.followerId]
-	return if follower and follower.kind == "creature" and follower.slot then follower.regionId else nil
+	return if follower and follower.kind == "creature" and follower.slot then follower else nil
+end
+
+function TempleService.sendFollower(player: Player, target: CFrame)
+	FollowerModel.send(player, target)
+end
+
+function TempleService.recallFollower(player: Player)
+	FollowerModel.recall(player)
+end
+
+function TempleService.getFollowerRegion(player: Player): number?
+	local follower = TempleService.getFollower(player)
+	return follower and follower.regionId
 end
 
 return TempleService

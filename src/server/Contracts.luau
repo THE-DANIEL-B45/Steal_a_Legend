@@ -26,6 +26,7 @@ export type WorldService = Service & {
 	getEggCFrames: (regionId: number) -> { CFrame },
 	getTutorialEggCFrame: (regionId: number) -> CFrame,
 	getGuardianCFrame: (regionId: number) -> CFrame,
+	getRandomPoint: (regionId: number, margin: number) -> Vector3, -- no chão, longe das bordas
 	isInSafeZone: (position: Vector3) -> boolean,
 	setWallClosed: (closed: boolean) -> (),
 	sendToBase: (player: Player) -> (),
@@ -36,6 +37,7 @@ export type WorldService = Service & {
 export type ModelService = Service & {
 	createEgg: (regionId: number, rarity: string, modifier: string) -> Model, -- não revela a criatura
 	createCreature: (creatureId: string) -> Model, -- cabe em 5 x 5 studs
+	createCrate: () -> Model,
 	createGuardian: (regionId: number) -> Model, -- altura de GuardianConfig.height
 }
 
@@ -57,6 +59,9 @@ export type TempleService = Service & {
 	addEgg: (player: Player, regionId: number, rarity: string, modifier: string) -> boolean,
 	hasInventorySpace: (player: Player) -> boolean,
 	getFollowerRegion: (player: Player) -> number?,
+	getFollower: (player: Player) -> Types.Creature?,
+	sendFollower: (player: Player, target: CFrame) -> (), -- deixa o jogador e vai até lá
+	recallFollower: (player: Player) -> (), -- volta para trás do jogador
 	addCreature: (player: Player, regionId: number, rarity: string) -> boolean, -- sorteada, já chocada, na mochila
 	hatchReady: (player: Player) -> (), -- choca os ovos prontos sem o jogador interagir
 }
@@ -90,6 +95,11 @@ export type CombatService = Service & {
 	isDown: (player: Player) -> boolean,
 }
 
+-- Caixotes nas regiões. Só avisa os outros serviços.
+export type CrateService = Service & {
+	spawn: (regionId: number) -> Vector3?,
+}
+
 export type NightService = Service & {
 	isNight: () -> boolean,
 }
@@ -100,7 +110,8 @@ export type RewardService = Service & {
 	getVelocidade: (player: Player, seconds: number) -> number,
 	giveMoney: (player: Player, seconds: number) -> number,
 	giveVelocidade: (player: Player, seconds: number) -> number,
-	-- Entrega tudo ou nada. `markClaimed` roda antes da entrega, para nunca pagar duas vezes.
+	givePrize: (player: Player, prize: Types.Prize) -> (), -- entrega e avisa, sem conferir nada
+	-- Resgate pelo jogador: confere tutorial e espaço, e entrega tudo ou nada. `markClaimed` roda antes da entrega, para nunca pagar duas vezes.
 	claimPrize: (player: Player, prize: Types.Prize, markClaimed: () -> ()) -> Types.Result,
 }
 
@@ -139,6 +150,7 @@ export type Services = {
 	GuardianService: GuardianService,
 	CombatService: CombatService,
 	NightService: NightService,
+	CrateService: CrateService,
 	RewardService: RewardService,
 	TutorialService: TutorialService,
 	IndexService: IndexService,

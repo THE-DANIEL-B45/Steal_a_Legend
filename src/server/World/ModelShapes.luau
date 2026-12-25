@@ -53,6 +53,17 @@ local COIL: { Piece } = {
 	{ size = v3(1.9, 0.7, 1.9), at = v3(0, 1.15, 0.5), color = "scales" },
 }
 
+local crate: Shape = {
+	palette = { wood = rgb(160, 110, 60), band = rgb(235, 160, 40) },
+	groups = {
+		{
+			{ size = v3(4.4, 4.4, 4.4), at = v3(0, 2.2, 0), color = "wood" },
+			{ size = v3(4.7, 0.6, 4.7), at = v3(0, 0.6, 0), color = "band" },
+			{ size = v3(4.7, 0.6, 4.7), at = v3(0, 3.8, 0), color = "band" },
+		},
+	},
+}
+
 local creatures: { [string]: Shape } = {
 	fada = {
 		palette = {
@@ -361,4 +372,5 @@ return table.freeze({
 	creatures = creatures,
 	guardians = guardians,
 	egg = egg,
+	crate = crate,
 })

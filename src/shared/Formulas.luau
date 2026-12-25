@@ -1,5 +1,6 @@
 --!strict
 -- Regras puras: sem serviços do Roblox, para rodar em tests/run.luau.
+local CrateConfig = require("./Config/CrateConfig")
 local CreatureConfig = require("./Config/CreatureConfig")
 local EconomyConfig = require("./Config/EconomyConfig")
 local EggConfig = require("./Config/EggConfig")
@@ -110,6 +111,16 @@ function Formulas.farthestRegion(items: { [string]: Types.Item }): number
 		end
 	end
 	return farthest
+end
+
+-- Dano por segundo de um seguidor em um caixote.
+function Formulas.crateDamage(incomePerSecond: number): number
+	return incomePerSecond * CrateConfig.damagePerIncome
+end
+
+-- O que uma criatura Comum da região, sem bônus, tira em `breakSeconds`.
+function Formulas.crateHealth(regionId: number): number
+	return Formulas.crateDamage(RegionConfig[regionId].baseIncome) * CrateConfig.breakSeconds
 end
 
 -- `eggState` é o do ovo roubado por ele: "carried", "dropped" ou nil.

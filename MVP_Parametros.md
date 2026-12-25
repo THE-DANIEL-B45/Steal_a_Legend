@@ -243,6 +243,19 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | 6 | 1.800 s de renda |
 | 7 | Ovo Mítico + 3.600 s de renda + 1.800 s de esteira |
 
+**Caixotes (`CrateConfig`)**
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Ativos por região | 2 | GDD |
+| Intervalo entre quedas, por região | 60 a 90 s | GDD [TESTAR] |
+| Dano por segundo | 10% da renda da criatura | GDD [TESTAR] |
+| Tempo de uma Comum da região, sozinha | 15 s (vida: 15 na região 1, 75 na região 2) | GDD [TESTAR] |
+| Prêmio | 60 s de renda (50%) ou de esteira (50%) | GDD [TESTAR] |
+| Distância para escolher "Atacar" | 14 | Provisório |
+| Distância em que o ataque para | 25 | Provisório |
+| Distância mínima do guardião | 28 | Provisório |
+
 **Placares (`LeaderboardConfig`)**
 
 | Parâmetro | Valor | Origem |

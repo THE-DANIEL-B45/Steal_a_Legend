@@ -1,0 +1,22 @@
+--!strict
+return table.freeze({
+	maxPerRegion = 2,
+	minIntervalSeconds = 60, -- [TESTAR] entre uma queda e a próxima, em cada região
+	maxIntervalSeconds = 90, -- [TESTAR]
+	fallSeconds = 1.5, -- [TESTAR]
+	fallHeight = 60, -- [TESTAR]
+
+	damagePerIncome = 0.1, -- [TESTAR] renda de 1.000/s causa 100 de dano por segundo
+	breakSeconds = 15, -- [TESTAR] uma criatura Comum da região, sozinha, sem bônus
+	hitSeconds = 1, -- entre golpes
+
+	promptDistance = 14, -- [TESTAR]
+	attackDistance = 25, -- [TESTAR] mais longe que isso, o ataque para
+
+	rewardSeconds = 60, -- [TESTAR] de renda ou de esteira
+	moneyChance = 0.5, -- o resto é Velocidade
+
+	guardianDistance = 28, -- [TESTAR] do guardião ao caixote, para não cair sobre os ovos
+	crateDistance = 14, -- [TESTAR] entre caixotes
+	wallMargin = 8, -- [TESTAR] das bordas da região
+})

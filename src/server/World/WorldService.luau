@@ -80,6 +80,8 @@ type Base = {
 
 local WorldService = {}
 
+local rng = Random.new()
+
 local bases: { Base } = {}
 local nightWall: BasePart
 local shopCounter: BasePart
@@ -480,6 +482,13 @@ end
 -- O mesmo lugar para todos os novatos: cada um só vê o próprio ovo.
 function WorldService.getTutorialEggCFrame(regionId: number): CFrame
 	return WorldService.getGuardianCFrame(regionId) * CFrame.new(0, 0, -WorldConfig.tutorialEggRadius)
+end
+
+-- Ponto qualquer do chão da região, a pelo menos `margin` das bordas.
+function WorldService.getRandomPoint(regionId: number, margin: number): Vector3
+	local side = WorldConfig.corridorWidth / 2 - margin
+	local depth = rng:NextNumber(margin, WorldConfig.regionLength - margin)
+	return Vector3.new(rng:NextNumber(-side, side), 0, -(regionId - 1) * WorldConfig.regionLength - depth)
 end
 
 function WorldService.isInSafeZone(position: Vector3): boolean

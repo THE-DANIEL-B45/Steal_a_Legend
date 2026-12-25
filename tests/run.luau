@@ -150,6 +150,15 @@ test("região dos prêmios é a mais distante entre as criaturas", function()
 	near(Formulas.farthestRegion({ a = { kind = "creature", regionId = 2 }, b = { kind = "creature", regionId = 1 } }), 2)
 end)
 
+test("caixote: Comum da região leva 15 s; mais forte, menos", function()
+	for regionId in RegionConfig do
+		local health = Formulas.crateHealth(regionId)
+		near(health / Formulas.crateDamage(Formulas.incomePerSecond(regionId, "Comum", "Nenhum", "Normal")), 15)
+		assert(health / Formulas.crateDamage(Formulas.incomePerSecond(regionId, "Mítico", "Nenhum", "Normal")) < 2)
+	end
+	near(Formulas.crateDamage(1000), 100)
+end)
+
 test("todo prêmio tem texto e raridade válida", function()
 	for _, list in { DailyConfig.prizes, PlaytimeConfig.prizes } do
 		for index, prize in list do

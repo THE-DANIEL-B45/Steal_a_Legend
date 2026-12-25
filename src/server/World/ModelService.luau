@@ -130,6 +130,10 @@ function ModelService.createCreature(creatureId: string): Model
 	return model
 end
 
+function ModelService.createCrate(): Model
+	return build("Crate", ModelShapes.crate, 1)
+end
+
 function ModelService.createGuardian(regionId: number): Model
 	local shape = ModelShapes.guardians[regionId]
 	assert(shape, `região sem modelo de guardião: {regionId}`)

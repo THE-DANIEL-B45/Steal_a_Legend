@@ -232,10 +232,13 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 
 ## 11. Caixotes
 
-- Caem do céu periodicamente, com no máximo **2 ativos por região**.
-- O jogador manda o seguidor atacar. Se o jogador se afastar ou escolher outro caixote, o ataque é interrompido.
-- O dano é proporcional à renda da criatura. Exemplo **[TESTAR]:** 1.000/s causa 100 de dano.
-- A recompensa é dinheiro ou Velocidade.
+- Cai um novo a cada **60 a 90 segundos** **[TESTAR]** em cada região, com no máximo **2 ativos por região**. Nunca em cima dos ovos ou do guardião.
+- O jogador chega perto, escolhe "Atacar", e o seguidor vai até o caixote. Se o jogador se afastar, trocar de seguidor ou escolher outro caixote, o ataque é interrompido. O caixote guarda o dano já sofrido.
+- O dano é proporcional à renda da criatura: 1.000/s causa 100 de dano por segundo **[TESTAR]**.
+- **Vida:** uma criatura Comum da região, sem bônus, leva cerca de **15 segundos** **[TESTAR]** sozinha. As mais fortes quebram mais rápido.
+- **Recompensa:** **1 minuto** **[TESTAR]** de renda ou de esteira, sorteado meio a meio.
+- **Vários jogadores:** todos que acertaram ao menos um golpe ganham o prêmio inteiro, cada um pelo próprio ganho. Ninguém divide nem disputa.
+- Bloqueado durante o tutorial. Os caixotes continuam no lugar depois da noite.
 
 ## 12. Economia e progressão
 

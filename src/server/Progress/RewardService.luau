@@ -49,7 +49,15 @@ function RewardService.claimPrize(player: Player, prize: Types.Prize, markClaime
 		return { ok = false, message = "Sua mochila está cheia. Libere espaço para resgatar." }
 	end
 	markClaimed()
+	RewardService.givePrize(player, prize)
+	return { ok = true }
+end
 
+function RewardService.givePrize(player: Player, prize: Types.Prize)
+	local data = services.DataService.get(player)
+	if not data then
+		return
+	end
 	local regionId = Formulas.farthestRegion(data.items)
 	local income = services.EconomyService.getIncome(player)
 	local text = PrizeText.describe(prize, income, services.SpeedService.getGainPerSecond(player), regionId)
@@ -70,7 +78,6 @@ function RewardService.claimPrize(player: Player, prize: Types.Prize, markClaime
 	end
 	services.DataService.markChanged(player)
 	Remotes.event("Notify"):FireClient(player, `Você recebeu: {text}`)
-	return { ok = true }
 end
 
 return RewardService
