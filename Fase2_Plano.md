@@ -1,0 +1,87 @@
+# Fase 2: sistemas que faltam
+
+Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
+**Regras:** `Roube_uma_Lenda_GDD.md`. **Números:** `MVP_Parametros.md`.
+
+## Como trabalhamos
+- Um tópico por vez. Cada um é uma implementação separada, conversada antes de começar.
+- Um tópico termina com: teste das regras puras, teste no Studio, documentos atualizados, commit e envio ao GitHub.
+- Depois de cada tópico, pausa para o seu feedback.
+
+## Andamento
+
+| # | Tópico | Estado |
+|---|---|---|
+| 1 | Atualizar os documentos | Feito, aguardando feedback |
+| 2 | Fechar o MVP: testes finais | Testes feitos; falta você jogar |
+| 3 | Base para os novos sistemas | Feito, aguardando feedback |
+| 4 | Tutorial | Feito, aguardando feedback |
+| 5 | Índice | A conversar |
+| 6 | Recompensas por tempo e Diário | A conversar |
+| 7 | Placares | A conversar |
+| 8 | Caixotes | A conversar |
+| 9 | Ganho offline | A conversar |
+| 10 | Chefe | A conversar |
+| 11 | Regiões 3 a 7 | A conversar |
+| 12 | Compras com Robux | A conversar |
+| 13 | Rebirth | A conversar |
+
+## Tópicos
+
+### 1. Atualizar os documentos
+GDD, parâmetros, plano do MVP e `CLAUDE.md` iguais ao que o jogo faz hoje.
+
+### 2. Fechar o MVP: testes finais
+Rodar a lista da seção 7 do `MVP_Plano.md`, inclusive com 2 jogadores, e corrigir o que falhar.
+
+### 3. Base para os novos sistemas
+- **Save versão 2**, com migração que preserva o progresso atual. Guarda o passo do tutorial, as criaturas já descobertas (para o Índice) e a última visita (para o ganho offline). Os campos dos prêmios por tempo e Diário entram no tópico 6, depois de decidir as regras.
+- **RewardService:** único lugar que calcula prêmios, pela renda ou pelo ganho da esteira por segundo, nunca pelo saldo, com um mínimo para quem ainda tem renda 0.
+
+### 4. Tutorial
+- Os passos da seção 14 do GDD, controlados pelo servidor, com seta simples. Continua de onde parou se o jogador sair.
+- Ovo reservado, choque automático, jogador invencível e sem bastão, dinheiro garantido para o primeiro upgrade.
+- Escolhas feitas na construção, a confirmar: o novato só pega o ovo do tutorial (senão roubaria sem risco para sempre), o ovo dele choca em no máximo 5 s, e quem já tinha progresso não faz o tutorial.
+
+### 5. Índice
+Registra cada criatura descoberta, por região, e paga um prêmio por descoberta, contando as que o jogador já tem.
+**Decidir:** tamanho do prêmio.
+
+### 6. Recompensas por tempo e Diário
+Prêmios por tempo jogado e por entrar a cada dia.
+**Decidir:** intervalos, tamanho dos prêmios e o que acontece ao perder um dia.
+
+### 7. Placares
+Velocidade e renda, com `OrderedDataStore`. A aba global do Roblox aceita só um deles; o outro precisa de um quadro no mapa.
+**Decidir:** qual vai na aba do Roblox.
+
+### 8. Caixotes
+Até 2 por região. O seguidor, hoje preso ao jogador, passa a ir até o caixote e atacar.
+**Decidir:** intervalo, vida e tamanho do prêmio.
+
+### 9. Ganho offline
+**Decidir:** taxa e limite. Sugestão: 50% da renda, por até 8 horas.
+
+### 10. Chefe
+Inscrição, dano, vida proporcional aos inscritos e prêmios.
+**Decidir:** qual é o chefe, duração e o que acontece com um ovo carregado no teleporte.
+
+### 11. Regiões 3 a 7
+Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
+**Atenção:** a esteira para em 15/s. Ir de 120.000 a 600.000 de Velocidade levaria cerca de 9 horas; ela precisa de mais níveis antes das regiões finais.
+**Decidir:** habilidades de Jörmungandr, Esfinge e Oni, e a raridade de cada criatura.
+
+### 12. Compras com Robux
+2x Dinheiro, pacotes de dinheiro e slots, com recibo salvo para nunca cobrar sem entregar.
+**Decidir:** preços, benefícios do VIP e conteúdo do pacote inicial.
+
+### 13. Rebirth
+Por último, porque depende da economia completa.
+**Decidir:** o que reinicia, o que fica e qual o bônus.
+
+## Decisões gerais em aberto
+- **Primeira versão:** lançar com as regiões 1 e 2 depois do tutorial? Sugestão: sim, incluindo o Índice.
+- **Bastão na tecla 1:** já funciona assim; o GDD ainda marca como proposta. Sugestão: fechar.
+- **Ent sem habilidade:** sugestão: manter, por ser a região de aprendizado.
+- **Raridades das 12 criaturas atuais:** sugestão: aprovar as que estão no jogo.
+- **Sorte comprada com dinheiro:** sugestão: cortar. Com pacotes de dinheiro em Robux, viraria item aleatório pago, que tem regras próprias no Roblox.

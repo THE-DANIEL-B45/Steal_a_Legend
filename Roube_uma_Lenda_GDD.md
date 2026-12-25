@@ -1,6 +1,6 @@
 # Roube uma Lenda — Game Design Document
 
-**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** pré-produção
+**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as regiões 1 e 2; próximos sistemas em `Fase2_Plano.md`
 
 **Legenda:** texto sem marca é decisão fechada · **[TESTAR]** valor de exemplo, precisa de balanceamento · **[PROPOSTA]** sugestão ainda não aprovada · **[DECIDIR]** em aberto
 
@@ -32,7 +32,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 ## 3. Mundo
 
 ### Spawn (zona segura)
-- Praça quadrada com **8 templos**, um por jogador. O jogador nasce em frente ao seu.
+- Praça retangular com **8 templos** lado a lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
 - Cada base tem templo, slots, esteira e botão verde de coleta.
 - Perto da entrada do corredor fica a loja do spawn.
 - Uma linha no chão separa o spawn do corredor.
@@ -41,7 +41,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 ### Corredor
 - Um corredor gigante com as regiões em sequência, cada uma com tema próprio.
 - Os ovos ficam no final de cada região, alternando entre o lado esquerdo e o direito.
-- O guardião dorme atrás dos ovos.
+- O guardião dorme no meio dos ovos, que ficam em arco na frente e nos lados dele. Atrás dele não há ovos.
 - Caixotes caem do céu nas regiões (seção 11).
 
 ### Tempo de percurso
@@ -342,7 +342,7 @@ A biblioteca de áudio gratuita do Roblox pode ser usada.
 
 ## 18. Regiões e criaturas
 
-A raridade de cada criatura é **[DECIDIR]**. Várias criaturas do mesmo bioma podem ter a mesma raridade, mas todas as raridades sorteáveis precisam ter ao menos uma criatura.
+A raridade de cada criatura é **[DECIDIR]**. Várias criaturas do mesmo bioma podem ter a mesma raridade, mas todas as raridades sorteáveis precisam ter ao menos uma criatura. As 12 que já estão no jogo usam raridades provisórias, listadas em `MVP_Parametros.md` (seção 5).
 
 | #   | Região              | Guardião      | Criaturas                                                                                                      |
 | --- | ------------------- | ------------- | -------------------------------------------------------------------------------------------------------------- |

@@ -10,6 +10,7 @@ local EconomyConfig = require(Shared.Config.EconomyConfig)
 local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
 local Remotes = require(Shared.Remotes)
+local TutorialConfig = require(Shared.Config.TutorialConfig)
 local Types = require(Shared.Types)
 local bindRemote = require(script.Parent.bindRemote)
 local FollowerModel = require(script.Parent.FollowerModel)
@@ -165,15 +166,11 @@ local function checkSlot(player: Player, slot: any): (Types.PlayerData?, Types.R
 	return data, { ok = true }
 end
 
-local function hatchEgg(player: Player, slot: any): Types.Result
-	local data, result = checkSlot(player, slot)
-	if not data then
-		return result
-	end
-	local egg = findInSlot(data, slot)
-	if not egg or egg.kind ~= "egg" or not egg.hatchAt or egg.hatchAt > os.time() then
-		return fail("Esse ovo ainda não está pronto.")
-	end
+local function isReady(item: Types.Item): boolean
+	return item.kind == "egg" and item.slot ~= nil and item.hatchAt ~= nil and item.hatchAt <= os.time()
+end
+
+local function hatch(player: Player, data: Types.PlayerData, egg: Types.Egg)
 	local creature: Types.Creature = {
 		kind = "creature",
 		id = egg.id, -- o mesmo item, agora chocado: o ovo deixa de existir
@@ -182,12 +179,25 @@ local function hatchEgg(player: Player, slot: any): Types.Result
 		rarity = egg.rarity,
 		modifier = egg.modifier,
 		quality = Formulas.rollQuality(rng:NextNumber()),
-		slot = slot,
+		slot = egg.slot,
 	}
 	data.items[egg.id] = creature
+	data.discovered[creature.creatureId] = true
 	services.DataService.markChanged(player)
 	Remotes.event("EggHatched"):FireClient(player, creature)
 	showItem(player, creature)
+end
+
+local function hatchEgg(player: Player, slot: any): Types.Result
+	local data, result = checkSlot(player, slot)
+	if not data then
+		return result
+	end
+	local egg = findInSlot(data, slot)
+	if not egg or egg.kind ~= "egg" or not isReady(egg) then
+		return fail("Esse ovo ainda não está pronto.")
+	end
+	hatch(player, data, egg)
 	return result
 end
 
@@ -212,7 +222,11 @@ local function placeItem(player: Player, slot: any): Types.Result
 	end
 	item.slot = slot
 	if item.kind == "egg" then
-		item.hatchAt = os.time() + Formulas.hatchSeconds(item.rarity, item.modifier)
+		local seconds = Formulas.hatchSeconds(item.rarity, item.modifier)
+		if services.TutorialService.isActive(player) then
+			seconds = math.min(seconds, TutorialConfig.hatchSeconds)
+		end
+		item.hatchAt = os.time() + seconds
 	end
 	services.DataService.markChanged(player)
 	showItem(player, item)
@@ -425,6 +439,22 @@ function TempleService.addEgg(player: Player, regionId: number, rarity: string, 
 	services.DataService.markChanged(player)
 	syncTools(player, data)
 	return true
+end
+
+function TempleService.hatchReady(player: Player)
+	local data = services.DataService.get(player)
+	if not data or not displays[player] then
+		return
+	end
+	local ready: { Types.Egg } = {}
+	for _, item in data.items do
+		if item.kind == "egg" and isReady(item) then
+			table.insert(ready, item)
+		end
+	end
+	for _, egg in ready do
+		hatch(player, data, egg)
+	end
 end
 
 function TempleService.hasInventorySpace(player: Player): boolean

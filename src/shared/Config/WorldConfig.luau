@@ -13,5 +13,7 @@ return table.freeze({
 	guardianSideOffset = 20, -- do meio do corredor até o guardião
 	eggRadius = 14, -- do guardião até cada ovo
 	eggArcDegrees = 200, -- arco dos ovos, centrado na frente do guardião
+	reservedEggRadius = 20, -- ovos reservados do tutorial, por fora dos outros
+	reservedEggArcDegrees = 120,
 	wallHeight = 30,
 })

@@ -93,6 +93,39 @@ test("ids de criatura não se repetem", function()
 	end
 end)
 
+test("prêmio usa a renda, com um mínimo para quem está começando", function()
+	near(Formulas.moneyReward(35, 60), 2100)
+	near(Formulas.moneyReward(0, 60), 600)
+	near(Formulas.velocidadeReward(4, 30), 120)
+end)
+
+test("tutorial avança e volta conforme o estado do jogador", function()
+	local data = { tutorialStep = "steal", money = 0, pendingMoney = 0, slotCount = 2, items = {} }
+	local function expect(step, carrying, trained)
+		data.tutorialStep = Formulas.nextTutorialStep(data, carrying or false, trained or 0)
+		assert(data.tutorialStep == step, `esperado {step}, veio {data.tutorialStep}`)
+	end
+	expect("steal")
+	expect("escape", true)
+	expect("steal") -- perdeu o ovo
+	data.items.a = { kind = "egg" }
+	expect("place")
+	data.items.a.slot = 1
+	expect("hatch")
+	data.items.a.kind = "creature"
+	expect("collect")
+	data.items.a.slot = nil -- guardou a criatura antes de render
+	expect("place")
+	data.items.a.slot = 1
+	data.money = 12
+	expect("upgrade")
+	data.money, data.slotCount = 0, 4
+	expect("train")
+	expect("train", false, 4)
+	expect("done", false, 5)
+	expect("done")
+end)
+
 -- Fuga em linha reta, sem desviar da investida. Devolve true se o jogador chegou à zona segura.
 local function escapes(regionId, velocidade, walkSpeed)
 	local dt = 1 / 60

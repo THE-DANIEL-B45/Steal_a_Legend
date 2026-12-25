@@ -11,6 +11,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage.Shared
 local EggConfig = require(Shared.Config.EggConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
+local TutorialConfig = require(Shared.Config.TutorialConfig)
 local WorldConfig = require(Shared.Config.WorldConfig)
 local Formulas = require(Shared.Formulas)
 local Remotes = require(Shared.Remotes)
@@ -24,6 +25,7 @@ type Egg = {
 	state: "nest" | "carried" | "dropped" | "gone",
 	owner: Player?, -- de quem é a fuga atual
 	character: Model?, -- quem segura o ovo
+	reservedFor: Player?, -- ovo do tutorial: só esse jogador pega
 	returnsAt: number, -- os.clock(), só no chão
 	countdown: TextLabel?, -- só no chão
 	model: Model?,
@@ -37,6 +39,7 @@ local EggService = {}
 local services: Contracts.Services
 local nests: { Nest } = {}
 local runs: { [Player]: Egg } = {}
+local reserved: { { player: Player, nest: Nest } } = {} -- também estão em nests
 local random = Random.new()
 local folder: Folder
 
@@ -118,6 +121,14 @@ local function pickUp(player: Player, egg: Egg)
 		services.WorldService.isInSafeZone(position)
 		or flatDistance(position, model:GetPivot().Position) > EggConfig.pickupDistance + EggConfig.pickupTolerance
 	then
+		return
+	end
+	if egg.reservedFor and egg.reservedFor ~= player then
+		notify(player, "Esse ovo está reservado para quem está no tutorial.")
+		return
+	end
+	if not services.TutorialService.canTakeEgg(player, egg.regionId) then
+		notify(player, "Siga a seta para terminar o tutorial primeiro.")
 		return
 	end
 	if EggService.isCarrying(player) then
@@ -203,6 +214,42 @@ local function findNest(egg: Egg): Nest?
 	return nil
 end
 
+local function newEgg(regionId: number, rarity: string, modifier: string): Egg
+	return {
+		regionId = regionId,
+		rarity = rarity,
+		modifier = modifier,
+		state = "nest",
+		owner = nil,
+		character = nil,
+		reservedFor = nil,
+		returnsAt = 0,
+		countdown = nil,
+		model = nil,
+	}
+end
+
+-- Tira do mapa o ninho reservado. O ovo dele, se estiver com o jogador, vai junto.
+local function clearReserved(player: Player)
+	for index, nest in reserved do
+		if nest.player == player then
+			table.remove(reserved, index)
+			local nestIndex = table.find(nests, nest.nest)
+			if nestIndex then
+				table.remove(nests, nestIndex)
+			end
+			local egg = nest.nest.egg
+			if egg then
+				nest.nest.egg = nil
+				egg.state = "gone"
+				clearModel(egg)
+				endRun(egg)
+			end
+			return
+		end
+	end
+end
+
 local function deliver(nest: Nest, egg: Egg, player: Player)
 	-- Tira o ovo do mundo antes de entregar: um erro em addEgg não pode entregar duas vezes.
 	egg.state = "gone"
@@ -213,6 +260,8 @@ local function deliver(nest: Nest, egg: Egg, player: Player)
 		nest.egg = egg
 		putInNest(nest, egg)
 		notify(player, "Não foi possível guardar o ovo. Ele voltou ao ninho.")
+	else
+		clearReserved(player)
 	end
 end
 
@@ -264,6 +313,7 @@ function EggService.start()
 end
 
 function EggService.playerRemoving(player: Player)
+	clearReserved(player)
 	local egg = runs[player]
 	if not egg then
 		return
@@ -315,7 +365,46 @@ function EggService.returnEgg(player: Player)
 	end
 end
 
+-- Onde está o ovo para o qual a seta do tutorial aponta: o mais perto da saída.
+function EggService.getTutorialEgg(player: Player): Vector3?
+	local own = runs[player]
+	if own and own.state == "dropped" and own.model then
+		return own.model:GetPivot().Position
+	end
+	local best: Vector3? = nil
+	for _, nest in nests do
+		local egg = nest.egg
+		if
+			nest.regionId == TutorialConfig.regionId
+			and egg
+			and egg.state == "nest"
+			and (not egg.reservedFor or egg.reservedFor == player)
+			and (not best or nest.cframe.Z > best.Z)
+		then
+			best = nest.cframe.Position
+		end
+	end
+	if best then
+		return best
+	end
+	local cframe = services.WorldService.getReservedEggCFrame(player, TutorialConfig.regionId)
+	if not cframe then
+		return nil
+	end
+	clearReserved(player)
+	local egg = newEgg(TutorialConfig.regionId, TutorialConfig.reservedRarity, "Nenhum")
+	egg.reservedFor = player
+	local nest: Nest = { regionId = TutorialConfig.regionId, cframe = cframe, egg = egg }
+	table.insert(nests, nest)
+	table.insert(reserved, { player = player, nest = nest })
+	showOnGround(egg, cframe)
+	return cframe.Position
+end
+
 function EggService.renewAll()
+	while reserved[1] do
+		clearReserved(reserved[1].player)
+	end
 	for _, nest in nests do
 		local old = nest.egg
 		if old then
@@ -323,17 +412,11 @@ function EggService.renewAll()
 			clearModel(old)
 			endRun(old)
 		end
-		local egg: Egg = {
-			regionId = nest.regionId,
-			rarity = Formulas.rollRarity(random:NextNumber()),
-			modifier = Formulas.rollModifier(random:NextNumber()),
-			state = "nest",
-			owner = nil,
-			character = nil,
-			returnsAt = 0,
-			countdown = nil,
-			model = nil,
-		}
+		local egg = newEgg(
+			nest.regionId,
+			Formulas.rollRarity(random:NextNumber()),
+			Formulas.rollModifier(random:NextNumber())
+		)
 		nest.egg = egg
 		showOnGround(egg, nest.cframe)
 	end

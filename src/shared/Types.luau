@@ -33,6 +33,9 @@ export type PlayerData = {
 	slotCount: number,
 	treadmillLevel: number,
 	followerId: string?, -- id de uma criatura que está em um slot
+	tutorialStep: string, -- TutorialConfig; "done" = terminado
+	discovered: { [string]: boolean }, -- creatureId já chocado alguma vez, para o Índice
+	lastSeenAt: number?, -- os.time() do último salvamento da visita anterior; nil na primeira
 	items: { [string]: Item },
 }
 

@@ -142,6 +142,16 @@ function SpeedService.getVelocidade(player: Player): number
 	return if data then data.velocidade else PlayerConfig.startVelocidade
 end
 
+function SpeedService.addVelocidade(player: Player, amount: number)
+	local data = services.DataService.get(player)
+	if type(amount) ~= "number" or not (amount >= 0 and amount < math.huge) then
+		warn(`[SpeedService] valor recusado: {amount}`)
+	elseif data then
+		data.velocidade += amount
+		services.DataService.markChanged(player)
+	end
+end
+
 -- Ganho do nível da esteira, sem o bônus temporário da bolha.
 function SpeedService.getGainPerSecond(player: Player): number
 	local data = services.DataService.get(player)

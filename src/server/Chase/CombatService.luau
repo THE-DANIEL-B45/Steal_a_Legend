@@ -109,7 +109,12 @@ local function findTarget(attacker: Player, root: BasePart): (Player?, Vector3)
 	local bestDistance = CombatConfig.batRange
 	for _, player in Players:GetPlayers() do
 		local living = player ~= attacker and getLiving(player)
-		if living and not CombatService.isDown(player) and not services.WorldService.isInSafeZone(living.root.Position) then
+		if
+			living
+			and not CombatService.isDown(player)
+			and not services.TutorialService.isActive(player)
+			and not services.WorldService.isInSafeZone(living.root.Position)
+		then
 			local offset = living.root.Position - root.Position
 			if offset.Magnitude <= bestDistance and offset:Dot(root.CFrame.LookVector) >= 0 then
 				best, bestOffset, bestDistance = player, offset, offset.Magnitude
@@ -126,6 +131,9 @@ local function swingBat(player: Player): Types.Result
 	end
 	if services.WorldService.isInSafeZone(living.root.Position) then
 		return { ok = false, message = "O bastão só funciona no corredor." }
+	end
+	if services.TutorialService.isActive(player) then
+		return { ok = false, message = "O bastão é liberado no fim do tutorial." }
 	end
 	local now = os.clock()
 	if now - (swungAt[player] or -math.huge) < CombatConfig.batCooldownSeconds then

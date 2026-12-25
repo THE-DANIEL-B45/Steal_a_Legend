@@ -465,6 +465,20 @@ function WorldService.getEggCFrames(regionId: number): { CFrame }
 	return cframes
 end
 
+-- Ovos reservados do tutorial: um arco mais aberto, com um lugar para cada base.
+function WorldService.getReservedEggCFrame(player: Player, regionId: number): CFrame?
+	for index, base in bases do
+		if base.owner == player then
+			local progress = (index - 1) / (WorldConfig.baseCount - 1)
+			local angle = (progress - 0.5) * math.rad(WorldConfig.reservedEggArcDegrees)
+			return WorldService.getGuardianCFrame(regionId)
+				* CFrame.Angles(0, angle, 0)
+				* CFrame.new(0, 0, -WorldConfig.reservedEggRadius)
+		end
+	end
+	return nil
+end
+
 function WorldService.isInSafeZone(position: Vector3): boolean
 	return position.Z >= 0
 end

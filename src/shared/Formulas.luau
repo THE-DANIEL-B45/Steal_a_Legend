@@ -6,6 +6,9 @@ local EggConfig = require("./Config/EggConfig")
 local GuardianConfig = require("./Config/GuardianConfig")
 local PlayerConfig = require("./Config/PlayerConfig")
 local RegionConfig = require("./Config/RegionConfig")
+local RewardConfig = require("./Config/RewardConfig")
+local TutorialConfig = require("./Config/TutorialConfig")
+local Types = require("./Types")
 
 local Formulas = {}
 
@@ -65,6 +68,45 @@ end
 
 function Formulas.sellValue(incomePerSecond: number): number
 	return math.round(incomePerSecond * EconomyConfig.sellIncomeSeconds)
+end
+
+-- Prêmios valem alguns segundos do ganho do jogador, nunca uma parte do saldo.
+function Formulas.moneyReward(incomePerSecond: number, seconds: number): number
+	return math.round(math.max(incomePerSecond, RewardConfig.minIncomePerSecond) * seconds)
+end
+
+function Formulas.velocidadeReward(gainPerSecond: number, seconds: number): number
+	return math.round(gainPerSecond * seconds)
+end
+
+-- Passo do tutorial conforme o que o jogador já tem. Volta atrás se ele perder o ovo ou guardar a criatura.
+function Formulas.nextTutorialStep(data: Types.PlayerData, isCarrying: boolean, trained: number): string
+	local step = data.tutorialStep
+	if step == "done" then
+		return step
+	elseif step == "train" then
+		return if trained >= TutorialConfig.trainGain then "done" else step
+	elseif data.slotCount > EconomyConfig.startSlots then
+		return "train"
+	elseif step == "upgrade" or data.money >= 1 then
+		return "upgrade"
+	end
+	local hasItem, hasEggInSlot, hasCreatureInSlot = false, false, false
+	for _, item in data.items do
+		hasItem = true
+		if item.slot then
+			hasEggInSlot = hasEggInSlot or item.kind == "egg"
+			hasCreatureInSlot = hasCreatureInSlot or item.kind == "creature"
+		end
+	end
+	if hasCreatureInSlot or data.pendingMoney >= 1 then
+		return "collect"
+	elseif hasEggInSlot then
+		return "hatch"
+	elseif hasItem then
+		return "place"
+	end
+	return if isCarrying then "escape" else "steal"
 end
 
 -- Próxima compra de slots; nil quando o templo está completo.

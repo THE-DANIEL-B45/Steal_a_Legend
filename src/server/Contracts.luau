@@ -23,6 +23,7 @@ export type WorldService = Service & {
 	getCollectButton: (player: Player) -> BasePart?,
 	getShopCounter: () -> BasePart,
 	getEggCFrames: (regionId: number) -> { CFrame },
+	getReservedEggCFrame: (player: Player, regionId: number) -> CFrame?, -- um lugar por base
 	getGuardianCFrame: (regionId: number) -> CFrame,
 	isInSafeZone: (position: Vector3) -> boolean,
 	setWallClosed: (closed: boolean) -> (),
@@ -54,10 +55,12 @@ export type TempleService = Service & {
 	addEgg: (player: Player, regionId: number, rarity: string, modifier: string) -> boolean,
 	hasInventorySpace: (player: Player) -> boolean,
 	getFollowerRegion: (player: Player) -> number?,
+	hatchReady: (player: Player) -> (), -- choca os ovos prontos sem o jogador interagir
 }
 
 export type SpeedService = Service & {
 	getVelocidade: (player: Player) -> number,
+	addVelocidade: (player: Player, amount: number) -> (),
 	getGainPerSecond: (player: Player) -> number,
 	getBubbleBonusEndsAt: (player: Player) -> number?,
 	getWalkSpeed: (player: Player) -> number,
@@ -69,6 +72,7 @@ export type EggService = Service & {
 	dropEgg: (player: Player) -> (), -- cai no chão com contador
 	returnEgg: (player: Player) -> (), -- volta ao ninho
 	renewAll: () -> (), -- só a noite chama
+	getTutorialEgg: (player: Player) -> Vector3?, -- cria um ovo reservado se não sobrou nenhum
 }
 
 export type GuardianService = Service & {
@@ -86,6 +90,19 @@ export type NightService = Service & {
 	isNight: () -> boolean,
 }
 
+-- `seconds` = quantos segundos de ganho o prêmio vale. Os give devolvem o valor entregue.
+export type RewardService = Service & {
+	getMoney: (player: Player, seconds: number) -> number,
+	getVelocidade: (player: Player, seconds: number) -> number,
+	giveMoney: (player: Player, seconds: number) -> number,
+	giveVelocidade: (player: Player, seconds: number) -> number,
+}
+
+export type TutorialService = Service & {
+	isActive: (player: Player) -> boolean, -- invencível e sem bastão
+	canTakeEgg: (player: Player, regionId: number) -> boolean,
+}
+
 export type Services = {
 	WorldService: WorldService,
 	ModelService: ModelService,
@@ -97,6 +114,8 @@ export type Services = {
 	GuardianService: GuardianService,
 	CombatService: CombatService,
 	NightService: NightService,
+	RewardService: RewardService,
+	TutorialService: TutorialService,
 }
 
 return nil

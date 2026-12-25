@@ -26,6 +26,7 @@ local EVENTS = {
 	"EggHatched", -- (creature: Types.Creature)
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)
+	"TutorialChanged", -- (step: string, target: Vector3?) TutorialConfig; "done" = terminou
 }
 
 local Remotes = {}

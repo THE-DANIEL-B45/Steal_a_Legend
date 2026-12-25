@@ -8,6 +8,7 @@ local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local ServerStorage = game:GetService("ServerStorage")
 
 local Shared = ReplicatedStorage.Shared
 local Contracts = require(script.Parent.Parent.Contracts)
@@ -90,9 +91,9 @@ local function isAccessError(message: string): boolean
 	return false
 end
 
-local function switchToMemory()
+local function switchToMemory(reason: string)
 	useMemory = true
-	warn("[DataService] DataStore indisponível no Studio: o progresso fica só na memória e NÃO será salvo")
+	warn(`[DataService] {reason}: o progresso fica só na memória e NÃO será salvo`)
 end
 
 -- "retry": trava de outra sessão ou falha de rede. "refused": tentar de novo não resolve.
@@ -128,7 +129,7 @@ local function acquire(player: Player, lockId: string): ("ok" | "retry" | "refus
 
 	if not ok then
 		if RunService:IsStudio() and not useMemory and isAccessError(tostring(message)) then
-			switchToMemory()
+			switchToMemory("DataStore indisponível no Studio")
 			return acquire(player, lockId)
 		end
 		warn(`[DataService] falha ao carregar {key}: {message}`)
@@ -161,6 +162,7 @@ end
 -- Uma tentativa de gravação. Quem chama garante que não há outra em andamento.
 local function write(session: Session, unlock: boolean): boolean
 	local snapshot = deepCopy(session.data)
+	snapshot.lastSeenAt = os.time() -- só no save: em jogo continua valendo a visita anterior
 	local owned = false
 	session.saving = true
 	local ok, message = pcall(update, session.key, session.userId, function(stored: any): Record?
@@ -255,8 +257,13 @@ end
 
 function DataService.init(given: Contracts.Services)
 	services = given
-	if RunService:IsStudio() and game.GameId == 0 then
-		switchToMemory()
+	if RunService:IsStudio() then
+		if game.GameId == 0 then
+			switchToMemory("lugar não publicado")
+		elseif ServerStorage:GetAttribute("TestData") then
+			-- Entra como jogador novo, sem ler nem gravar o progresso real.
+			switchToMemory("atributo TestData ligado em ServerStorage")
+		end
 	end
 end
 

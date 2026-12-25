@@ -4,11 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. Stages 1 to 4 of `MVP_Plano.md` are built: the whole MVP loop works, including charge, follower, bat, night, selling, upgrades and real saving. Next are final tests and balancing. `WorldService` builds the map at server start, so it is only visible during Play.
+"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. The MVP loop of `MVP_Plano.md` works, plus the tutorial and the reward calculation. The next systems are in `Fase2_Plano.md`. The code is on GitHub (private, remote `origin`). `WorldService` builds the map at server start, so it is only visible during Play.
 
 - `Roube_uma_Lenda_GDD.md`: the game design document and source of truth. Read the relevant section before implementing a system.
 - `MVP_Plano.md`: MVP scope, architecture, agent areas, stages and test checklist.
 - `MVP_Parametros.md`: every configured value and where it came from. Update it whenever a config value changes.
+- `Fase2_Plano.md`: the current phase, one topic at a time with the owner's feedback between topics. Check its status table before starting work.
 - `Dica.txt`: the owner's tips for working with AI; the ones that affect how you work are under "Working rules".
 - The GDD references `Guia_Gerador_de_Prompts_3D.md` (3D prompt guide), which is not in this folder.
 
@@ -29,7 +30,11 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - `src/server/Contracts.luau` defines what each service exposes. Services get each other through `init(services)`, never through `require`, and only the owner changes its own data.
 - `src/shared/Remotes.luau` lists all client/server communication. `Formulas.luau` must stay free of Roblox APIs so it runs in the tests.
 - `src/server/DevTools.luau` creates `ServerStorage.Dev` in Studio only: `Dev:Invoke("hatchNow", player)`, `("setVelocidade", player, n)`, `("addCreature", player, id, quality)`, `("nightIn", seconds)`, `("resetData", player)`, `("call", "Service", "fn", ...)`. It returns copies: changing a returned table changes nothing in the game.
-- Studio playtests write to the owner's real save. Before testing with fake items, copy the profile (`call DataService get`, as JSON); afterwards, give it back with `resetData(player, saved)`.
+- To test as a new player without touching the owner's save, set the attribute `TestData = true` on `ServerStorage` in Edit mode before Play: data stays in memory. Remove it afterwards.
+- `TutorialService` deduces the step from the player's state (`Formulas.nextTutorialStep`), so it never needs events from other services. While `isActive`, the player is invincible, has no bat and can only take the tutorial egg.
+- Prizes go through `RewardService`, sized in seconds of income or treadmill gain. Never compute one from the balance.
+- When `PlayerData` changes, raise `DataConfig.version` and add the migration in `Profile.luau`.
+- Studio playtests without `TestData` write to the owner's real save. Before testing with fake items, copy the profile (`call DataService get`, as JSON); afterwards, give it back with `resetData(player, saved)`.
 - Two-player tests: `StudioTestService:ExecuteMultiplayerTestAsync(2, args)` from the Edit datamodel, with a temporary server Script that returns its log through `EndTest`. Remove the scripts afterwards.
 - A ProximityPrompt only fires when it is on screen: point the camera at it in automated tests.
 - Studio falls back to in-memory data when DataStore API access is off, with a warning.

@@ -31,6 +31,7 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Espaço entre bases vizinhas, de centro a centro | 32 | Provisório |
 | Altura das paredes | 30 | Provisório |
 | Distância do meio do corredor ao guardião | 20 | Provisório |
+| Distância do começo da região ao guardião | 58 | Provisório |
 | Distância do guardião a cada ovo | 14, em arco de 200° na frente e nos lados | Provisório |
 | Espaço livre atrás do guardião | 25 | Provisório |
 | Distância da linha segura aos ovos da região 1 | 45 a 60, lado esquerdo | Provisório |
@@ -124,7 +125,7 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 **Fórmula provisória, abaixo do requisito:**
 velocidade do guardião = movimento do jogador × (1 + maior valor entre 5% e 120% × (1 − Velocidade ÷ requisito))
 
-Na conta, com a investida e sem desviar dela, dá para escapar da região 2 em linha reta a partir de 168 de Velocidade, segundo a simulação em `tests/run.luau`.
+Na conta, dá para escapar da região 2 em linha reta a partir de 168 de Velocidade, segundo a simulação em `tests/run.luau`, se o jogador correr no instante em que pega o ovo. No teste no Studio, com 200, um pequeno atraso já bastou para a investida acertar quem corre reto; quem desvia escapa.
 
 ### Investida do Minotauro
 | Parâmetro | Valor | Origem |
@@ -187,6 +188,8 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Tempo do alvo caído | 1,5 s | Provisório |
 | Empurrão: velocidade horizontal / vertical | 18 / 14 studs/s, desloca cerca de 7 studs | Provisório |
 | Empurrão: duração | 0,2 s | Provisório |
+| Empurrão: giro do corpo | 5 rad/s | Provisório |
+| Empurrão: aceleração máxima | 2.000 studs/s², para não vencer uma parede | Provisório |
 | Uso na zona segura | Proibido | GDD |
 
 ## 10. Noite (`NightConfig`)
@@ -204,9 +207,27 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Salvamento automático | 60 s, e ao sair | Provisório |
 | Tentativas em caso de falha | 5, com espera crescente | Provisório |
 | Validade da trava de sessão | 180 s sem renovação | Provisório |
-| Versão do formato | 1 | Provisório |
+| Versão do formato | 2 | Provisório |
 
-## 12. Pontos para observar no teste
+## 12. Prêmios (`RewardConfig`)
+
+Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo (GDD).
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Renda mínima considerada no cálculo | 10/s | Provisório |
+
+## 13. Tutorial (`TutorialConfig`)
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Região dos ovos do tutorial | 1 | GDD |
+| Tempo máximo de choque | 5 s, para um ovo raro não travar o tutorial | Provisório |
+| Velocidade a ganhar na esteira para terminar | 5 | Provisório |
+| Ovo reservado | Comum, sem modificador | Provisório |
+| Lugar dos ovos reservados (`WorldConfig`) | a 20 do guardião, em arco de 120°, um por base | Provisório |
+
+## 14. Pontos para observar no teste
 
 1. **O Ent só alcança quem para ou erra o caminho.** Todos começam com 5 de Velocidade, que já é o requisito da região 1. Isso garante a primeira fuga para quem continua correndo.
 2. **Lendário e Mítico demoram.** Com 20 e 45 minutos de choque, usarei um atalho só no Studio para testá-los.

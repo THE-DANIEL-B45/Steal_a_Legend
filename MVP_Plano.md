@@ -1,6 +1,6 @@
 # Plano do MVP: Roube uma Lenda
 
-**Status:** etapas 1 a 4 concluídas e testadas no Studio, com salvamento real e 2 jogadores simulados. Próxima: etapa 5 (testes finais) e etapa 6 (você joga).
+**Status:** etapas 1 a 4 concluídas e testadas no Studio, com salvamento real e 2 jogadores simulados. A etapa 5 (testes finais) e os próximos sistemas continuam em `Fase2_Plano.md`.
 **Fonte das regras:** `Roube_uma_Lenda_GDD.md`. **Números:** `MVP_Parametros.md`.
 
 ## 1. Objetivo
@@ -76,7 +76,7 @@ O código fica em arquivos Luau nesta pasta e é enviado ao Studio pelo Rojo. O 
 src/
   shared/   Config/, Types, Remotes, Formulas
   server/   World/, Data/, Base/, Chase/
-  client/   UI/, Input/, Camera/
+  client/   UI/, Input/
 ```
 
 ### Quem é dono de cada dado
@@ -129,18 +129,18 @@ Cada etapa termina com teste no Studio e um commit.
 
 ## 7. Testes
 
-- [ ] Renda bate com o exemplo do GDD: base 10, Raro + Diamante + Ótimo = 35/s.
-- [ ] As chances de cada sorteio somam 100% e batem em uma simulação grande.
-- [ ] Com o requisito de Velocidade, o guardião não alcança quem corre, mas alcança quem para; abaixo dele, alcança os dois.
-- [ ] O multiplicador do seguidor não muda o resultado da perseguição.
-- [ ] Primeiro golpe, recuperação, segundo golpe e contador zerado seguem o GDD.
-- [ ] A contagem de golpes zera quando o ovo muda de dono, e o bastão não conta.
-- [ ] Dois jogadores tentando pegar o mesmo ovo: só um consegue.
-- [ ] Sair carregando um ovo devolve o ovo ao ninho.
-- [ ] Noite durante uma fuga, com ovo na mão e com ovo no chão.
-- [ ] Sair e voltar mantém tudo, sem perder nem duplicar itens.
-- [ ] Pedidos inválidos do cliente são recusados.
-- [ ] Uma sessão completa sem erros no Output.
+- [x] Renda bate com o exemplo do GDD: base 10, Raro + Diamante + Ótimo = 35/s.
+- [x] As chances de cada sorteio somam 100% e batem em uma simulação grande.
+- [x] Com o requisito de Velocidade, o guardião não alcança quem corre, mas alcança quem para; abaixo dele, alcança os dois.
+- [x] O multiplicador do seguidor não muda o resultado da perseguição.
+- [x] Primeiro golpe, recuperação, segundo golpe e contador zerado seguem o GDD.
+- [x] A contagem de golpes zera quando o ovo muda de dono, e o bastão não conta.
+- [x] Dois jogadores tentando pegar o mesmo ovo: só um consegue.
+- [x] Sair carregando um ovo devolve o ovo ao ninho.
+- [x] Noite durante uma fuga, com ovo na mão e com ovo no chão.
+- [x] Sair e voltar mantém tudo, sem perder nem duplicar itens.
+- [x] Pedidos inválidos do cliente são recusados.
+- [x] Uma sessão completa sem erros no Output.
 
 ## 8. O que preciso de você
 

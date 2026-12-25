@@ -14,6 +14,7 @@ local Odds = require(UI.Odds)
 local Shop = require(UI.Shop)
 local SlotPrompts = require(UI.SlotPrompts)
 local Toast = require(UI.Toast)
+local Tutorial = require(UI.Tutorial)
 local UpgradeSigns = require(UI.UpgradeSigns)
 
 local TICK_SECONDS = 0.25
@@ -45,6 +46,7 @@ Remotes.event("ChaseChanged").OnClientEvent:Connect(Hud.setChase)
 Remotes.event("EggHatched").OnClientEvent:Connect(HatchPopup.show)
 Remotes.event("BubbleSpawned").OnClientEvent:Connect(Bubble.spawned)
 Remotes.event("Notify").OnClientEvent:Connect(Toast.show)
+Remotes.event("TutorialChanged").OnClientEvent:Connect(Tutorial.show)
 
 print("[Cliente] iniciado")
 
@@ -55,5 +57,6 @@ while true do
 	Creatures.tick()
 	UpgradeSigns.tick()
 	Bubble.tick()
+	Tutorial.tick()
 	task.wait(TICK_SECONDS)
 end

@@ -12,13 +12,31 @@ local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local SpeedConfig = require(Shared.Config.SpeedConfig)
+local TutorialConfig = require(Shared.Config.TutorialConfig)
 local Types = require(Shared.Types)
 
+local FIRST_TUTORIAL_STEP = "steal"
 local MAX_SLOTS = EconomyConfig.slotUpgrades[#EconomyConfig.slotUpgrades].slots
 
 -- [versão] leva os dados dessa versão para a seguinte.
 -- Ao aumentar DataConfig.version, adicionar aqui a função da versão anterior.
-local MIGRATIONS: { [number]: (data: any) -> () } = {}
+local MIGRATIONS: { [number]: (data: any) -> () } = {
+	-- 2: tutorial, criaturas descobertas e última visita. Quem já progrediu não refaz o tutorial.
+	[1] = function(data)
+		local items = if type(data.items) == "table" then data.items else {}
+		data.discovered = {}
+		for _, item in items do
+			if type(item) == "table" and type(item.creatureId) == "string" then
+				data.discovered[item.creatureId] = true
+			end
+		end
+		local progressed = next(items) ~= nil
+			or data.money ~= PlayerConfig.startMoney
+			or data.velocidade ~= PlayerConfig.startVelocidade
+			or data.slotCount ~= EconomyConfig.startSlots
+		data.tutorialStep = if progressed then "done" else FIRST_TUTORIAL_STEP
+	end,
+}
 
 local function idSet(list: { any }): { [any]: boolean }
 	local set = {}
@@ -44,6 +62,9 @@ function Profile.new(): Types.PlayerData
 		slotCount = EconomyConfig.startSlots,
 		treadmillLevel = 1,
 		followerId = nil,
+		tutorialStep = FIRST_TUTORIAL_STEP,
+		discovered = {},
+		lastSeenAt = nil,
 		items = {},
 	}
 end
@@ -113,6 +134,15 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 	data.velocidade = amountOr(raw.velocidade, data.velocidade)
 	data.slotCount = integerOr(raw.slotCount, EconomyConfig.startSlots, MAX_SLOTS, data.slotCount)
 	data.treadmillLevel = integerOr(raw.treadmillLevel, 1, #SpeedConfig.treadmillLevels, data.treadmillLevel)
+
+	-- Um passo desconhecido não pode prender um jogador antigo no tutorial.
+	data.tutorialStep = if TutorialConfig.texts[raw.tutorialStep] then raw.tutorialStep else "done"
+	data.lastSeenAt = if type(raw.lastSeenAt) == "number" then raw.lastSeenAt else nil
+	if type(raw.discovered) == "table" then
+		for creatureId in raw.discovered do
+			data.discovered[tostring(creatureId)] = true
+		end
+	end
 
 	local unknown: { [string]: any } = {}
 	local usedSlots: { [number]: boolean } = {}

@@ -21,6 +21,7 @@ local incomeLabel: TextLabel
 local velocidadeLabel: TextLabel
 local chaseLabel: TextLabel
 local nightLabel: TextLabel
+local objectiveLabel: TextLabel
 local nightChangesAt: number?
 local isNight = false
 
@@ -59,6 +60,8 @@ function Hud.start(menu: { { text: string, open: () -> () } })
 	nightLabel.Visible = false
 	chaseLabel = Kit.banner(alerts, "", Kit.colors.danger)
 	chaseLabel.Visible = false
+	objectiveLabel = Kit.banner(alerts, "", Kit.colors.button)
+	objectiveLabel.Visible = false
 
 	-- Um pouco acima do meio, para sobrar espaço para o botão de pular.
 	local buttons = Instance.new("Frame")
@@ -87,6 +90,12 @@ function Hud.setChase(regionId: number?)
 	if regionId then
 		chaseLabel.Text = `{RegionConfig[regionId].guardian} está atrás de você!`
 	end
+end
+
+-- Passo do tutorial; nil esconde.
+function Hud.setObjective(text: string?)
+	objectiveLabel.Visible = text ~= nil
+	objectiveLabel.Text = text or ""
 end
 
 function Hud.setNight(night: boolean, changesAt: number)
