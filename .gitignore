@@ -2,3 +2,4 @@ build/
 sourcemap.json
 *.rbxl.lock
 *.rbxlx.lock
+*.blend1
