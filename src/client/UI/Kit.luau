@@ -147,8 +147,8 @@ end
 
 export type RowButton = { text: string, color: Color3, onActivated: (TextButton) -> () }
 
--- Linha de lista: textos à esquerda e ações empilhadas à direita. Devolve o texto de detalhes.
-function Kit.row(parent: Instance, title: string, details: string, buttons: { RowButton }): TextLabel
+-- Linha de lista: textos à esquerda e ações empilhadas à direita. Devolve o texto de detalhes e os botões.
+function Kit.row(parent: Instance, title: string, details: string, buttons: { RowButton }): (TextLabel, { TextButton })
 	local row = Kit.panel(parent, UDim2.fromScale(1, 0))
 	row.BackgroundColor3 = Kit.colors.row
 	row.AutomaticSize = Enum.AutomaticSize.Y
@@ -165,6 +165,7 @@ function Kit.row(parent: Instance, title: string, details: string, buttons: { Ro
 	titleLabel.TextXAlignment = Enum.TextXAlignment.Left
 	detailsLabel.TextXAlignment = Enum.TextXAlignment.Left
 
+	local actions: { TextButton } = {}
 	for index, info in buttons do
 		local action: TextButton
 		action = Kit.button(row, info.text, UDim2.fromOffset(ROW_BUTTON.X, ROW_BUTTON.Y), info.color, function()
@@ -173,8 +174,9 @@ function Kit.row(parent: Instance, title: string, details: string, buttons: { Ro
 		action.AnchorPoint = Vector2.new(1, 0)
 		action.Position = UDim2.new(1, 0, 0, (index - 1) * (ROW_BUTTON.Y + Kit.gap))
 		action.TextSize = Kit.textSize.small
+		actions[index] = action
 	end
-	return detailsLabel
+	return detailsLabel, actions
 end
 
 -- Destrói o conteúdo criado, mantendo layout e margens.

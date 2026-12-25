@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
 local CreatureConfig = require(Shared.Config.CreatureConfig)
+local DailyConfig = require(Shared.Config.DailyConfig)
 local DataConfig = require(Shared.Config.DataConfig)
 local EconomyConfig = require(Shared.Config.EconomyConfig)
 local EggConfig = require(Shared.Config.EggConfig)
@@ -40,6 +41,12 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 	[2] = function(data)
 		data.indexClaimed = {}
 	end,
+	-- 4: prêmios por tempo, Diário e bônus temporário.
+	[3] = function(data)
+		data.playtime = { day = 0, seconds = 0, claimed = {} }
+		data.daily = { nextStep = 1, claimedOn = 0 }
+		data.boostSeconds = 0
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -69,6 +76,9 @@ function Profile.new(): Types.PlayerData
 		tutorialStep = FIRST_TUTORIAL_STEP,
 		discovered = {},
 		indexClaimed = {},
+		playtime = { day = 0, seconds = 0, claimed = {} },
+		daily = { nextStep = 1, claimedOn = 0 },
+		boostSeconds = 0,
 		lastSeenAt = nil,
 		items = {},
 	}
@@ -153,6 +163,16 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 	data.lastSeenAt = if type(raw.lastSeenAt) == "number" then raw.lastSeenAt else nil
 	data.discovered = readSet(raw.discovered)
 	data.indexClaimed = readSet(raw.indexClaimed)
+	if type(raw.playtime) == "table" then
+		data.playtime.day = amountOr(raw.playtime.day, 0)
+		data.playtime.seconds = amountOr(raw.playtime.seconds, 0)
+		data.playtime.claimed = readSet(raw.playtime.claimed)
+	end
+	if type(raw.daily) == "table" then
+		data.daily.nextStep = integerOr(raw.daily.nextStep, 1, #DailyConfig.prizes, 1)
+		data.daily.claimedOn = amountOr(raw.daily.claimedOn, 0)
+	end
+	data.boostSeconds = amountOr(raw.boostSeconds, 0)
 
 	local unknown: { [string]: any } = {}
 	local usedSlots: { [number]: boolean } = {}

@@ -4,6 +4,9 @@ local EggConfig = require("../src/shared/Config/EggConfig")
 local Format = require("../src/shared/Format")
 local Formulas = require("../src/shared/Formulas")
 local GuardianConfig = require("../src/shared/Config/GuardianConfig")
+local DailyConfig = require("../src/shared/Config/DailyConfig")
+local PlaytimeConfig = require("../src/shared/Config/PlaytimeConfig")
+local PrizeText = require("../src/shared/PrizeText")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
 local WorldConfig = require("../src/shared/Config/WorldConfig")
 
@@ -105,6 +108,45 @@ test("prêmio do Índice só para criatura descoberta e uma vez", function()
 	assert(not Formulas.canClaimDiscovery(data, "grifo"))
 	data.indexClaimed.fada = true
 	assert(not Formulas.canClaimDiscovery(data, "fada"))
+end)
+
+test("o dia dos prêmios vira à meia-noite de Brasília", function()
+	local midnight = 1_798_254_000 -- 26/12/2026 03:00 UTC
+	near(Formulas.dayNumber(midnight) - Formulas.dayNumber(midnight - 1), 1)
+	near(Formulas.dayNumber(midnight + 86399), Formulas.dayNumber(midnight))
+	near(Formulas.secondsToNextDay(midnight - 1), 1)
+	near(Formulas.secondsToNextDay(midnight), 86400)
+end)
+
+test("prêmio por tempo: só depois do tempo e uma vez", function()
+	local playtime = { day = 1, seconds = 0, claimed = {} }
+	assert(not Formulas.canClaimPlaytime(playtime, 1, 59))
+	assert(Formulas.canClaimPlaytime(playtime, 1, 60))
+	playtime.claimed["1"] = true
+	assert(not Formulas.canClaimPlaytime(playtime, 1, 60))
+end)
+
+test("Diário: um por dia, e faltar não impede", function()
+	assert(not Formulas.canClaimDaily({ nextStep = 2, claimedOn = 10 }, 10))
+	assert(Formulas.canClaimDaily({ nextStep = 2, claimedOn = 10 }, 11))
+	assert(Formulas.canClaimDaily({ nextStep = 2, claimedOn = 10 }, 15))
+end)
+
+test("região dos prêmios é a mais distante entre as criaturas", function()
+	near(Formulas.farthestRegion({}), 1)
+	near(Formulas.farthestRegion({ a = { kind = "egg", regionId = 2 } }), 1)
+	near(Formulas.farthestRegion({ a = { kind = "creature", regionId = 2 }, b = { kind = "creature", regionId = 1 } }), 2)
+end)
+
+test("todo prêmio tem texto e raridade válida", function()
+	for _, list in { DailyConfig.prizes, PlaytimeConfig.prizes } do
+		for index, prize in list do
+			assert(#PrizeText.describe(prize, 0, 1, 2) > 0, `prêmio {index} vazio`)
+			if prize.egg or prize.creature then
+				Formulas.rollCreature(2, prize.egg or prize.creature, 0)
+			end
+		end
+	end
 end)
 
 test("tutorial avança e volta conforme o estado do jogador", function()

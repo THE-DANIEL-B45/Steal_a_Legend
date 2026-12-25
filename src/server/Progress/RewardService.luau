@@ -4,6 +4,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Contracts = require(script.Parent.Parent.Contracts)
 local Formulas = require(ReplicatedStorage.Shared.Formulas)
+local PrizeText = require(ReplicatedStorage.Shared.PrizeText)
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Types = require(ReplicatedStorage.Shared.Types)
 
 local RewardService = {}
 
@@ -31,6 +34,43 @@ function RewardService.giveVelocidade(player: Player, seconds: number): number
 	local amount = RewardService.getVelocidade(player, seconds)
 	services.SpeedService.addVelocidade(player, amount)
 	return amount
+end
+
+function RewardService.claimPrize(player: Player, prize: Types.Prize, markClaimed: () -> ()): Types.Result
+	local data = services.DataService.get(player)
+	if not data then
+		return { ok = false, message = "Seu progresso ainda está carregando." }
+	end
+	-- Um prêmio no meio do tutorial pularia passos dele.
+	if services.TutorialService.isActive(player) then
+		return { ok = false, message = "Termine o tutorial para resgatar." }
+	end
+	if (prize.egg or prize.creature) and not services.TempleService.hasInventorySpace(player) then
+		return { ok = false, message = "Sua mochila está cheia. Libere espaço para resgatar." }
+	end
+	markClaimed()
+
+	local regionId = Formulas.farthestRegion(data.items)
+	local income = services.EconomyService.getIncome(player)
+	local text = PrizeText.describe(prize, income, services.SpeedService.getGainPerSecond(player), regionId)
+	if prize.moneySeconds then
+		RewardService.giveMoney(player, prize.moneySeconds)
+	end
+	if prize.velocidadeSeconds then
+		RewardService.giveVelocidade(player, prize.velocidadeSeconds)
+	end
+	if prize.boostSeconds then
+		services.BoostService.add(player, prize.boostSeconds)
+	end
+	if prize.egg then
+		services.TempleService.addEgg(player, regionId, prize.egg, "Nenhum")
+	end
+	if prize.creature then
+		services.TempleService.addCreature(player, regionId, prize.creature)
+	end
+	services.DataService.markChanged(player)
+	Remotes.event("Notify"):FireClient(player, `Você recebeu: {text}`)
+	return { ok = true }
 end
 
 return RewardService

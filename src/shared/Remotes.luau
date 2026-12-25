@@ -17,6 +17,8 @@ local FUNCTIONS = {
 	"ClickBubble", -- SpeedService (bubbleId: number)
 	"SwingBat", -- CombatService ()
 	"ClaimDiscovery", -- IndexService (creatureId: string)
+	"ClaimPlaytime", -- PlaytimeService (minutes: number)
+	"ClaimDaily", -- DailyService ()
 }
 
 -- Servidor avisa o cliente. Horários em workspace:GetServerTimeNow().

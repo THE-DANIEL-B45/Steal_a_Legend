@@ -170,6 +170,7 @@ local function isReady(item: Types.Item): boolean
 	return item.kind == "egg" and item.slot ~= nil and item.hatchAt ~= nil and item.hatchAt <= os.time()
 end
 
+-- `egg` pode ser um ovo do jogador ou um que nunca existiu, no caso de criatura dada como prêmio.
 local function hatch(player: Player, data: Types.PlayerData, egg: Types.Egg)
 	local creature: Types.Creature = {
 		kind = "creature",
@@ -438,6 +439,17 @@ function TempleService.addEgg(player: Player, regionId: number, rarity: string, 
 	local id = HttpService:GenerateGUID(false)
 	data.items[id] = { kind = "egg", id = id, regionId = regionId, rarity = rarity, modifier = modifier }
 	services.DataService.markChanged(player)
+	syncTools(player, data)
+	return true
+end
+
+function TempleService.addCreature(player: Player, regionId: number, rarity: string): boolean
+	local data = services.DataService.get(player)
+	if not data or not TempleService.hasInventorySpace(player) then
+		return false
+	end
+	local id = HttpService:GenerateGUID(false)
+	hatch(player, data, { kind = "egg", id = id, regionId = regionId, rarity = rarity, modifier = "Nenhum" })
 	syncTools(player, data)
 	return true
 end

@@ -6,12 +6,15 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage.Shared
 local NightConfig = require(Shared.Config.NightConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
+local RewardConfig = require(Shared.Config.RewardConfig)
 local Types = require(Shared.Types)
 
 local Format = require(ReplicatedStorage.Shared.Format)
 local Kit = require(script.Parent.Kit)
 
-local BUTTON_SIZE = UDim2.fromOffset(120, 52)
+local MENU_COLUMNS = 2
+local BUTTON_WIDTH = 104
+local BUTTON_HEIGHT = 48
 
 local Hud = {}
 
@@ -22,6 +25,8 @@ local velocidadeLabel: TextLabel
 local chaseLabel: TextLabel
 local nightLabel: TextLabel
 local objectiveLabel: TextLabel
+local boostLabel: TextLabel
+local boostEndsAt: number?
 local menuButtons: { [string]: TextButton } = {}
 local nightChangesAt: number?
 local isNight = false
@@ -63,26 +68,28 @@ function Hud.start(menu: { { text: string, open: () -> () } })
 	chaseLabel.Visible = false
 	objectiveLabel = Kit.banner(alerts, "", Kit.colors.button)
 	objectiveLabel.Visible = false
+	boostLabel = Kit.banner(alerts, "", Kit.colors.bonus)
+	boostLabel.Visible = false
 
 	-- Um pouco acima do meio, para sobrar espaço para o botão de pular.
-	local buttons = Instance.new("Frame")
+	local buttons = Kit.grid(screen, MENU_COLUMNS, BUTTON_HEIGHT)
 	buttons.Name = "Buttons"
-	buttons.BackgroundTransparency = 1
 	buttons.AnchorPoint = Vector2.new(1, 0.5)
 	buttons.Position = UDim2.new(1, -Kit.gap, 0.5, -10)
-	buttons.Size = UDim2.fromOffset(120, 0)
-	buttons.AutomaticSize = Enum.AutomaticSize.Y
-	Kit.stack(buttons, Kit.gap)
-	buttons.Parent = screen
+	buttons.Size = UDim2.fromOffset(MENU_COLUMNS * (BUTTON_WIDTH + Kit.gap), 0)
 	for _, entry in menu do
-		menuButtons[entry.text] = Kit.button(buttons, entry.text, BUTTON_SIZE, Kit.colors.button, entry.open)
+		local button = Kit.button(buttons, entry.text, UDim2.new(), Kit.colors.button, entry.open)
+		button.TextSize = Kit.textSize.small
+		menuButtons[entry.text] = button
 	end
 end
 
 function Hud.update(state: Types.PlayerState)
 	moneyLabel.Text = `${Format.number(state.money)}`
 	pendingLabel.Text = `A coletar: ${Format.number(math.floor(state.pendingMoney))}`
-	incomeLabel.Text = `Renda: ${Format.number(state.incomePerSecond)}/s`
+	boostEndsAt = state.boostEndsAt
+	local multiplier = if boostEndsAt then RewardConfig.boostMultiplier else 1
+	incomeLabel.Text = `Renda: ${Format.number(state.incomePerSecond * multiplier)}/s`
 	velocidadeLabel.Text = `Velocidade: {Format.number(state.velocidade)}`
 end
 
@@ -114,6 +121,11 @@ function Hud.setNight(night: boolean, changesAt: number)
 end
 
 function Hud.tick()
+	local boostLeft = if boostEndsAt then boostEndsAt - Workspace:GetServerTimeNow() else 0
+	boostLabel.Visible = boostLeft > 0
+	if boostLeft > 0 then
+		boostLabel.Text = `{RewardConfig.boostMultiplier}x dinheiro e Velocidade: {Format.duration(boostLeft)}`
+	end
 	if nightChangesAt then
 		local seconds = nightChangesAt - Workspace:GetServerTimeNow()
 		local left = Format.duration(seconds)

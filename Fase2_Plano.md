@@ -16,8 +16,8 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 2 | Fechar o MVP: testes finais | Testes feitos; falta você jogar |
 | 3 | Base para os novos sistemas | Feito, aguardando feedback |
 | 4 | Tutorial | Feito |
-| 5 | Índice | Feito, aguardando feedback |
-| 6 | Recompensas por tempo e Diário | A conversar |
+| 5 | Índice | Feito |
+| 6 | Recompensas por tempo e Diário | Feito, aguardando feedback |
 | 7 | Placares | A conversar |
 | 8 | Caixotes | A conversar |
 | 9 | Ganho offline | A conversar |
@@ -82,7 +82,26 @@ Registra cada criatura descoberta, por região, e paga um prêmio por descoberta
 
 ### 6. Recompensas por tempo e Diário
 Prêmios por tempo jogado e por entrar a cada dia.
-**Decidir:** intervalos, tamanho dos prêmios e o que acontece ao perder um dia.
+
+**Decidido (25/12/2026):** as tabelas de prêmios estão na seção 12 do GDD. Quem perde um dia continua de onde parou.
+
+**Como ficou:**
+- Botões "Recompensas" e "Diário", com o número de prêmios prontos. O menu da direita passou a ter duas colunas.
+- Aviso com o tempo restante do bônus 2x; a renda do HUD já aparece dobrada.
+- Os prêmios são listas em `PlaytimeConfig` e `DailyConfig`; um só lugar (`RewardService.claimPrize`) entrega qualquer um.
+- Save versão 4, com migração.
+
+**Testes:**
+- [x] Cada prêmio por tempo só sai depois do tempo e uma vez; os 7 dias entregam o previsto e o ciclo recomeça.
+- [x] Quatro pedidos do Diário ao mesmo tempo pagam um só.
+- [x] Com criatura da região 2, ovos e valores vêm da região 2.
+- [x] Mochila cheia: recusa sem gastar o prêmio.
+- [x] Bônus: renda de $50/s vira $100/s, esteira de 1/s vira 2/s, e volta ao normal no fim.
+- [x] Virada do dia zera o tempo e os resgates. No tutorial, nada é entregue.
+- [x] O save real passou para a versão 4 sem perder nada, e o tempo jogado continua ao voltar.
+- [ ] Resgatar, sair e entrar de novo: continua "Resgatado".
+- [ ] Sair com o bônus 2x ativo e voltar: continua com o tempo que restava.
+- [ ] Celular de verdade.
 
 ### 7. Placares
 Velocidade e renda, com `OrderedDataStore`. A aba global do Roblox aceita só um deles; o outro precisa de um quadro no mapa.

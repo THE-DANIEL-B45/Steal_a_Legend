@@ -252,6 +252,8 @@ local function sendState(player: Player, session: Session)
 	state.incomePerSecond = services.EconomyService.getIncome(player)
 	state.velocidadePerSecond = services.SpeedService.getGainPerSecond(player)
 	state.bubbleBonusEndsAt = services.SpeedService.getBubbleBonusEndsAt(player)
+	state.boostEndsAt = services.BoostService.getEndsAt(player)
+	state.playtimeStartedAt = services.PlaytimeService.getStartedAt(player)
 	Remotes.event("StateChanged"):FireClient(player, state :: Types.PlayerState)
 end
 

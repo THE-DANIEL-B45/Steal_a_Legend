@@ -31,7 +31,7 @@ local function step(player: Player, state: State)
 	end
 
 	local income = EconomyService.getIncome(player)
-	data.pendingMoney += income * seconds
+	data.pendingMoney += income * services.BoostService.getMultiplier(player) * seconds
 
 	-- Só reais inteiros vão para o saldo; a fração continua pendente.
 	local amount = math.floor(data.pendingMoney)
@@ -95,6 +95,7 @@ function EconomyService.trySpend(player: Player, amount: number): boolean
 	return true
 end
 
+-- Renda das criaturas, sem o bônus temporário.
 function EconomyService.getIncome(player: Player): number
 	local data = services.DataService.get(player)
 	local total = 0

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. The MVP loop of `MVP_Plano.md` works, plus the tutorial, the reward calculation and the Índice. The next systems are in `Fase2_Plano.md`. The code is on GitHub (private, remote `origin`). `WorldService` builds the map at server start, so it is only visible during Play.
+"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. The MVP loop of `MVP_Plano.md` works, plus the tutorial, the reward calculation, the Índice, the playtime rewards and the Diário. The next systems are in `Fase2_Plano.md`. The code is on GitHub (private, remote `origin`). `WorldService` builds the map at server start, so it is only visible during Play.
 
 - `Roube_uma_Lenda_GDD.md`: the game design document and source of truth. Read the relevant section before implementing a system.
 - `MVP_Plano.md`: MVP scope, architecture, agent areas, stages and test checklist.
@@ -33,6 +33,8 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - To test as a new player without touching the owner's save, set the attribute `TestData = true` on `ServerStorage` in Edit mode before Play: data stays in memory. Remove it afterwards.
 - `TutorialService` deduces the step from the player's state (`Formulas.nextTutorialStep`), so it never needs events from other services. While `isActive`, the bat works neither for nor against the player, who can only take their own tutorial egg; the guardian hits them normally. That egg has the `OnlyFor` attribute (UserId), and `EggPrompts` (client) removes it for everyone else.
 - Prizes go through `RewardService`, sized in seconds of income or treadmill gain. Never compute one from the balance.
+- A `Prize` (Types) is plain config: `RewardService.claimPrize` delivers any of them, `PrizeText` describes them and `PrizeWindow` (client) lists them. Reuse these for new prizes. Eggs and creatures come from `Formulas.farthestRegion`.
+- `BoostService` owns the timed 2x. `getIncome` and `getGainPerSecond` stay without it, so it never inflates prizes. Reward days change at midnight in Brasília (`Formulas.dayNumber`).
 - Índice: `TempleService` marks `discovered` on hatch; `IndexService` owns `indexClaimed` and pays on `ClaimDiscovery`. The photos clone `ReplicatedStorage.CreatureModels`, built by `ModelService`, so new models show up there by themselves.
 - When `PlayerData` changes, raise `DataConfig.version` and add the migration in `Profile.luau`.
 - Studio playtests without `TestData` write to the owner's real save. Before testing with fake items, copy the profile (`call DataService get`, as JSON); afterwards, give it back with `resetData(player, saved)`.

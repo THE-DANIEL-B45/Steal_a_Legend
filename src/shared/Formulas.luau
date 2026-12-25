@@ -84,6 +84,34 @@ function Formulas.canClaimDiscovery(data: Types.PlayerData, creatureId: string):
 	return data.discovered[creatureId] == true and not data.indexClaimed[creatureId]
 end
 
+-- Dia dos prêmios, contado em dias corridos. `time` em segundos unix.
+function Formulas.dayNumber(time: number): number
+	return math.floor((time - RewardConfig.dayStartsAtUtcHour * 3600) / 86400)
+end
+
+function Formulas.secondsToNextDay(time: number): number
+	return 86400 - (time - RewardConfig.dayStartsAtUtcHour * 3600) % 86400
+end
+
+function Formulas.canClaimPlaytime(playtime: Types.Playtime, minutes: number, playedSeconds: number): boolean
+	return playedSeconds >= minutes * 60 and not playtime.claimed[tostring(minutes)]
+end
+
+function Formulas.canClaimDaily(daily: Types.Daily, today: number): boolean
+	return today > daily.claimedOn
+end
+
+-- Região dos ovos e criaturas dados como prêmio: a mais distante entre as criaturas do jogador.
+function Formulas.farthestRegion(items: { [string]: Types.Item }): number
+	local farthest = 1
+	for _, item in items do
+		if item.kind == "creature" then
+			farthest = math.max(farthest, item.regionId)
+		end
+	end
+	return farthest
+end
+
 -- `eggState` é o do ovo roubado por ele: "carried", "dropped" ou nil.
 -- Passo do tutorial conforme o que o jogador já tem. Volta atrás se ele perder o ovo ou guardar a criatura.
 function Formulas.nextTutorialStep(data: Types.PlayerData, eggState: string?, trained: number): string

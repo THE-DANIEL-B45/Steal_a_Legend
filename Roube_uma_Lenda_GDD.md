@@ -256,6 +256,32 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
   - **Resgate manual:** o jogador abre o Índice e toca em "Resgatar" em cada criatura. O botão do Índice mostra quantos prêmios esperam.
   - Criaturas não descobertas mostram silhueta, "???" e a raridade.
   - O resgate só é liberado depois do tutorial.
+- **Recompensas por tempo jogado:** contam o tempo do dia, somando todas as entradas. O jogador resgata cada uma na tela, no mesmo dia; à meia-noite (horário de Brasília) todas recomeçam.
+
+  | Tempo | Prêmio |
+  |---|---|
+  | 1 min | Dinheiro: 1 min de renda **[TESTAR]** |
+  | 3 min | Velocidade: 2 min de esteira **[TESTAR]** |
+  | 5 min | Dinheiro: 4 min de renda **[TESTAR]** |
+  | 10 min | **Criatura Épica aleatória**, já chocada, direto na mochila |
+  | 20 min | Dinheiro: 8 min de renda **[TESTAR]** |
+  | 30 min | **2x dinheiro e Velocidade por 10 min** |
+
+- **Diário:** um prêmio por dia, em um ciclo de 7. Quem falta **continua de onde parou**, sem voltar ao dia 1.
+
+  | Dia | Prêmio |
+  |---|---|
+  | 1 | Dinheiro: 10 min de renda **[TESTAR]** |
+  | 2 | Ovo Raro aleatório |
+  | 3 | Ovo Épico aleatório |
+  | 4 | Velocidade: 15 min de esteira **[TESTAR]** |
+  | 5 | Ovo Lendário aleatório |
+  | 6 | Dinheiro: 30 min de renda **[TESTAR]** |
+  | 7 | Ovo Mítico aleatório + dinheiro (60 min de renda) + Velocidade (30 min de esteira) **[TESTAR]** |
+
+- **Região dos ovos e criaturas dados como prêmio:** a mais distante entre as criaturas que o jogador tem; sem criaturas, a região 1. Vêm sem modificador, e a qualidade é sorteada como em qualquer ovo.
+- **Bônus de 2x:** o tempo só corre com o jogador no jogo. Soma com a bolha da esteira (as duas juntas dão 3x) e não aumenta o valor dos outros prêmios.
+- Com a mochila cheia, prêmios com ovo ou criatura esperam o jogador liberar espaço. Nenhum prêmio é resgatado durante o tutorial.
 - **Ganho offline:** existe. Taxa e limite de horas: **[DECIDIR]**
 - **Rebirth:** previsto. O que reinicia, o que se mantém e qual o bônus: **[DECIDIR]**
 
@@ -301,10 +327,10 @@ Dinheiro, Velocidade, contador da noite, contador do chefe e alerta de persegui�
 ### Botões no lado direito
 | Botão | Função |
 |---|---|
-| Recompensas | Prêmios por tempo jogado. |
+| Recompensas | Prêmios por tempo jogado no dia, com contador e botão de resgatar. |
 | Criaturas | Mostra cada slot: criatura, ovo (com o tempo que falta) ou vazio. Permite escolher o seguidor, guardar uma criatura na mochila e "Equipar melhores". Mostra também as criaturas da mochila. |
 | Índice | Coleção por região, com botão para resgatar o prêmio de cada descoberta. |
-| Diário | Prêmios por entrar a cada dia. |
+| Diário | Os 7 prêmios do ciclo, com botão de resgatar o do dia. |
 | Loja | Itens pagos com Robux. |
 | 2x Dinheiro | Atalho para o passe de 29 Robux. |
 

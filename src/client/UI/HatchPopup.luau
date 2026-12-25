@@ -14,7 +14,7 @@ local HatchPopup = {}
 local window: Kit.Window
 
 function HatchPopup.start()
-	window = Kit.window("O ovo chocou!")
+	window = Kit.window("Você ganhou uma criatura!")
 end
 
 function HatchPopup.show(creature: Types.Creature, isNew: boolean)

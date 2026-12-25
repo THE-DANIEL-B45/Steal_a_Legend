@@ -217,6 +217,31 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 |---|---|---|
 | Renda mínima considerada no cálculo | 10/s | Provisório |
 | Índice: prêmio por criatura nova | 60 s de renda (mínimo $600) | GDD |
+| Bônus temporário | 2x dinheiro e Velocidade | GDD |
+| Virada do dia dos prêmios | 03:00 UTC (meia-noite em Brasília) | Provisório |
+
+**Por tempo jogado (`PlaytimeConfig`).** Tempos e tipos: GDD. Tamanhos: provisórios.
+
+| Minutos | Prêmio |
+|---|---|
+| 1 | 60 s de renda |
+| 3 | 120 s de esteira |
+| 5 | 240 s de renda |
+| 10 | Criatura Épica |
+| 20 | 480 s de renda |
+| 30 | Bônus 2x por 600 s |
+
+**Diário (`DailyConfig`).** Tipos: GDD. Tamanhos: provisórios.
+
+| Dia | Prêmio |
+|---|---|
+| 1 | 600 s de renda |
+| 2 | Ovo Raro |
+| 3 | Ovo Épico |
+| 4 | 900 s de esteira |
+| 5 | Ovo Lendário |
+| 6 | 1.800 s de renda |
+| 7 | Ovo Mítico + 3.600 s de renda + 1.800 s de esteira |
 
 ## 13. Tutorial (`TutorialConfig`)
 

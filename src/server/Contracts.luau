@@ -55,6 +55,7 @@ export type TempleService = Service & {
 	addEgg: (player: Player, regionId: number, rarity: string, modifier: string) -> boolean,
 	hasInventorySpace: (player: Player) -> boolean,
 	getFollowerRegion: (player: Player) -> number?,
+	addCreature: (player: Player, regionId: number, rarity: string) -> boolean, -- sorteada, já chocada, na mochila
 	hatchReady: (player: Player) -> (), -- choca os ovos prontos sem o jogador interagir
 }
 
@@ -97,7 +98,23 @@ export type RewardService = Service & {
 	getVelocidade: (player: Player, seconds: number) -> number,
 	giveMoney: (player: Player, seconds: number) -> number,
 	giveVelocidade: (player: Player, seconds: number) -> number,
+	-- Entrega tudo ou nada. `markClaimed` roda antes da entrega, para nunca pagar duas vezes.
+	claimPrize: (player: Player, prize: Types.Prize, markClaimed: () -> ()) -> Types.Result,
 }
+
+-- Bônus temporário de dinheiro e Velocidade. Não aumenta os prêmios.
+export type BoostService = Service & {
+	add: (player: Player, seconds: number) -> (),
+	getEndsAt: (player: Player) -> number?,
+	getMultiplier: (player: Player) -> number, -- 1 sem bônus
+}
+
+export type PlaytimeService = Service & {
+	getStartedAt: (player: Player) -> number?,
+}
+
+-- Só atende o cliente.
+export type DailyService = Service
 
 export type TutorialService = Service & {
 	isActive: (player: Player) -> boolean, -- bastão desligado e só pega o próprio ovo
@@ -120,6 +137,9 @@ export type Services = {
 	RewardService: RewardService,
 	TutorialService: TutorialService,
 	IndexService: IndexService,
+	BoostService: BoostService,
+	PlaytimeService: PlaytimeService,
+	DailyService: DailyService,
 }
 
 return nil

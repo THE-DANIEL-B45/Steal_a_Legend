@@ -29,9 +29,12 @@ function Format.percent(chance: number): string
 	return string.gsub(text, "%.", ",") .. "%"
 end
 
--- 125 -> "2:05"
+-- 125 -> "2:05"; 3725 -> "1:02:05"
 function Format.duration(seconds: number): string
 	local total = math.max(0, math.ceil(seconds))
+	if total >= 3600 then
+		return string.format("%d:%02d:%02d", total // 3600, total // 60 % 60, total % 60)
+	end
 	return string.format("%d:%02d", total // 60, total % 60)
 end
 

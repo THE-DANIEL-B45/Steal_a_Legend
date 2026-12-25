@@ -8,11 +8,13 @@ local Bat = require(script.Parent:WaitForChild("Input"):WaitForChild("Bat"))
 local UI = script.Parent:WaitForChild("UI")
 local Bubble = require(UI.Bubble)
 local Creatures = require(UI.Creatures)
+local Daily = require(UI.Daily)
 local EggPrompts = require(UI.EggPrompts)
 local HatchPopup = require(UI.HatchPopup)
 local Hud = require(UI.Hud)
 local Index = require(UI.Index)
 local Odds = require(UI.Odds)
+local Playtime = require(UI.Playtime)
 local Shop = require(UI.Shop)
 local SlotPrompts = require(UI.SlotPrompts)
 local Toast = require(UI.Toast)
@@ -28,8 +30,12 @@ Bubble.start()
 Creatures.start()
 Shop.start()
 Index.start()
+local playtime = Playtime.create()
+local daily = Daily.create()
 UpgradeSigns.start()
 Hud.start({
+	{ text = playtime.title, open = playtime.open },
+	{ text = daily.title, open = daily.open },
 	{ text = "Criaturas", open = Creatures.open },
 	{ text = Index.title, open = Index.open },
 	{ text = "Chances", open = Odds.open },
@@ -45,6 +51,8 @@ Remotes.event("StateChanged").OnClientEvent:Connect(function(state)
 	Creatures.update(state)
 	Shop.update(state)
 	Index.update(state)
+	playtime.update(state)
+	daily.update(state)
 	UpgradeSigns.update(state)
 	Bubble.update(state)
 end)
@@ -65,5 +73,7 @@ while true do
 	UpgradeSigns.tick()
 	Bubble.tick()
 	Tutorial.tick()
+	playtime.tick()
+	daily.tick()
 	task.wait(TICK_SECONDS)
 end

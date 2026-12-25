@@ -43,7 +43,11 @@ local function step(player: Player, state: State)
 		return
 	end
 
-	local multiplier = if now < state.bonusEndsAt then SpeedConfig.bubbleMultiplier else 1
+	-- Os bônus se somam: bolha 2x com bônus 2x dá 3x.
+	local multiplier = services.BoostService.getMultiplier(player)
+	if now < state.bonusEndsAt then
+		multiplier += SpeedConfig.bubbleMultiplier - 1
+	end
 	-- Segundos inteiros, para a Velocidade subir em valores redondos.
 	state.trainedSeconds += elapsed
 	local seconds = math.floor(state.trainedSeconds)
@@ -152,7 +156,7 @@ function SpeedService.addVelocidade(player: Player, amount: number)
 	end
 end
 
--- Ganho do nível da esteira, sem o bônus temporário da bolha.
+-- Ganho do nível da esteira, sem os bônus temporários.
 function SpeedService.getGainPerSecond(player: Player): number
 	local data = services.DataService.get(player)
 	return SpeedConfig.treadmillLevels[if data then data.treadmillLevel else 1].gainPerSecond
