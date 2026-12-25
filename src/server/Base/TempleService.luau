@@ -182,9 +182,10 @@ local function hatch(player: Player, data: Types.PlayerData, egg: Types.Egg)
 		slot = egg.slot,
 	}
 	data.items[egg.id] = creature
+	local isNew = not data.discovered[creature.creatureId]
 	data.discovered[creature.creatureId] = true
 	services.DataService.markChanged(player)
-	Remotes.event("EggHatched"):FireClient(player, creature)
+	Remotes.event("EggHatched"):FireClient(player, creature, isNew)
 	showItem(player, creature)
 end
 

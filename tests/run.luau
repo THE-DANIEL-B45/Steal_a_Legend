@@ -99,6 +99,14 @@ test("prêmio usa a renda, com um mínimo para quem está começando", function(
 	near(Formulas.velocidadeReward(4, 30), 120)
 end)
 
+test("prêmio do Índice só para criatura descoberta e uma vez", function()
+	local data = { discovered = { fada = true }, indexClaimed = {} }
+	assert(Formulas.canClaimDiscovery(data, "fada"))
+	assert(not Formulas.canClaimDiscovery(data, "grifo"))
+	data.indexClaimed.fada = true
+	assert(not Formulas.canClaimDiscovery(data, "fada"))
+end)
+
 test("tutorial avança e volta conforme o estado do jogador", function()
 	local data = { tutorialStep = "steal", money = 0, pendingMoney = 0, slotCount = 2, items = {} }
 	local function expect(step, eggState, trained)

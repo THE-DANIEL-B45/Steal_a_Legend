@@ -22,6 +22,7 @@ local velocidadeLabel: TextLabel
 local chaseLabel: TextLabel
 local nightLabel: TextLabel
 local objectiveLabel: TextLabel
+local menuButtons: { [string]: TextButton } = {}
 local nightChangesAt: number?
 local isNight = false
 
@@ -74,7 +75,7 @@ function Hud.start(menu: { { text: string, open: () -> () } })
 	Kit.stack(buttons, Kit.gap)
 	buttons.Parent = screen
 	for _, entry in menu do
-		Kit.button(buttons, entry.text, BUTTON_SIZE, Kit.colors.button, entry.open)
+		menuButtons[entry.text] = Kit.button(buttons, entry.text, BUTTON_SIZE, Kit.colors.button, entry.open)
 	end
 end
 
@@ -90,6 +91,13 @@ function Hud.setChase(regionId: number?)
 	if regionId then
 		chaseLabel.Text = `{RegionConfig[regionId].guardian} está atrás de você!`
 	end
+end
+
+-- Destaca um botão do menu com quantos prêmios esperam nele.
+function Hud.setButtonCount(text: string, count: number)
+	local button = menuButtons[text]
+	button.Text = if count > 0 then `{text} ({count})` else text
+	button.BackgroundColor3 = if count > 0 then Kit.colors.bonus else Kit.colors.button
 end
 
 -- Passo do tutorial; nil esconde.

@@ -108,7 +108,7 @@ A base aumenta de bioma para bioma. Os valores de raridade e os bônus são os m
 1. O ovo fica no slot durante o tempo de choque.
 2. Quando pronto, o jogador precisa ir até ele e interagir.
 3. A câmera dá zoom na criatura e uma **roleta de qualidade** aparece ao lado.
-4. Se for nova, a criatura entra no Índice e libera uma recompensa.
+4. Se for nova, a criatura entra no Índice e libera uma recompensa, resgatada na tela do Índice.
 
 Todas as chances (raridade, modificador e qualidade) ficam visíveis em uma tela de probabilidades.
 
@@ -251,7 +251,11 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
 
 
 ### Longo prazo
-- **Índice:** criaturas por região. Descobertas aparecem com foto, as demais como silhuetas pretas. Cada nova descoberta dá um prêmio. Modificadores não formam uma coleção separada.
+- **Índice:** criaturas por região. Descobertas aparecem com foto, as demais como silhuetas pretas. Modificadores não formam uma coleção separada.
+  - **Prêmio:** cada criatura nova vale **60 segundos da renda** do jogador, com mínimo de $600 para quem está começando. O valor usa a renda do momento do resgate.
+  - **Resgate manual:** o jogador abre o Índice e toca em "Resgatar" em cada criatura. O botão do Índice mostra quantos prêmios esperam.
+  - Criaturas não descobertas mostram silhueta, "???" e a raridade.
+  - O resgate só é liberado depois do tutorial.
 - **Ganho offline:** existe. Taxa e limite de horas: **[DECIDIR]**
 - **Rebirth:** previsto. O que reinicia, o que se mantém e qual o bônus: **[DECIDIR]**
 
@@ -299,7 +303,7 @@ Dinheiro, Velocidade, contador da noite, contador do chefe e alerta de persegui�
 |---|---|
 | Recompensas | Prêmios por tempo jogado. |
 | Criaturas | Mostra cada slot: criatura, ovo (com o tempo que falta) ou vazio. Permite escolher o seguidor, guardar uma criatura na mochila e "Equipar melhores". Mostra também as criaturas da mochila. |
-| Índice | Coleção por região e prêmios de descoberta. |
+| Índice | Coleção por região, com botão para resgatar o prêmio de cada descoberta. |
 | Diário | Prêmios por entrar a cada dia. |
 | Loja | Itens pagos com Robux. |
 | 2x Dinheiro | Atalho para o passe de 29 Robux. |

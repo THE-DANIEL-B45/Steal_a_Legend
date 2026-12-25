@@ -15,8 +15,8 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 1 | Atualizar os documentos | Feito, aguardando feedback |
 | 2 | Fechar o MVP: testes finais | Testes feitos; falta você jogar |
 | 3 | Base para os novos sistemas | Feito, aguardando feedback |
-| 4 | Tutorial | Feito, aguardando feedback |
-| 5 | Índice | A conversar |
+| 4 | Tutorial | Feito |
+| 5 | Índice | Feito, aguardando feedback |
 | 6 | Recompensas por tempo e Diário | A conversar |
 | 7 | Placares | A conversar |
 | 8 | Caixotes | A conversar |
@@ -60,7 +60,25 @@ Rodar a lista da seção 7 do `MVP_Plano.md`, inclusive com 2 jogadores, e corri
 
 ### 5. Índice
 Registra cada criatura descoberta, por região, e paga um prêmio por descoberta, contando as que o jogador já tem.
-**Decidir:** tamanho do prêmio.
+
+**Decidido (25/12/2026):** 60 segundos de renda por criatura nova, mínimo de $600, com botão "Resgatar" em vez de entrega automática. Criaturas já descobertas também ficam para resgatar.
+
+**Como ficou:**
+- Botão "Índice" na direita, laranja e com o número de prêmios quando há algo a resgatar.
+- Foto e nome das descobertas; silhueta, "???" e raridade das demais; contagem por região.
+- Ao chocar uma criatura inédita, a tela mostra "Nova no Índice!".
+- Resgate bloqueado durante o tutorial, para o dinheiro não pular o passo de coletar.
+- Save versão 3, com migração.
+
+**Testes:**
+- [x] Prêmio de $600 sem renda e de $2.100 com $35/s.
+- [x] Cinco pedidos ao mesmo tempo pagam uma vez só.
+- [x] O servidor recusa criatura não descoberta, inexistente, pedido inválido e resgate no tutorial.
+- [x] Chocar uma criatura inédita avisa e aumenta o número no botão.
+- [x] O save real passou para a versão 3 sem perder nada.
+- [x] Os textos dos botões cabem em janelas de largura de celular.
+- [ ] Resgatar, sair e entrar de novo: o prêmio continua como "Resgatado".
+- [ ] Celular de verdade.
 
 ### 6. Recompensas por tempo e Diário
 Prêmios por tempo jogado e por entrar a cada dia.

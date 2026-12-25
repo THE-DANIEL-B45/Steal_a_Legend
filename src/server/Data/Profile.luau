@@ -36,6 +36,10 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 			or data.slotCount ~= EconomyConfig.startSlots
 		data.tutorialStep = if progressed then "done" else FIRST_TUTORIAL_STEP
 	end,
+	-- 3: prêmios do Índice. As criaturas já descobertas ficam todas para resgatar.
+	[2] = function(data)
+		data.indexClaimed = {}
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -64,6 +68,7 @@ function Profile.new(): Types.PlayerData
 		followerId = nil,
 		tutorialStep = FIRST_TUTORIAL_STEP,
 		discovered = {},
+		indexClaimed = {},
 		lastSeenAt = nil,
 		items = {},
 	}
@@ -81,6 +86,14 @@ local function integerOr(value: any, min: number, max: number, default: number):
 		return math.clamp(value, min, max)
 	end
 	return default
+end
+
+local function readSet(raw: any): { [string]: boolean }
+	local set = {}
+	for id in if type(raw) == "table" then raw else {} do
+		set[tostring(id)] = true
+	end
+	return set
 end
 
 local function readItem(id: any, raw: any): Types.Item?
@@ -138,11 +151,8 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 	-- Um passo desconhecido não pode prender um jogador antigo no tutorial.
 	data.tutorialStep = if TutorialConfig.texts[raw.tutorialStep] then raw.tutorialStep else "done"
 	data.lastSeenAt = if type(raw.lastSeenAt) == "number" then raw.lastSeenAt else nil
-	if type(raw.discovered) == "table" then
-		for creatureId in raw.discovered do
-			data.discovered[tostring(creatureId)] = true
-		end
-	end
+	data.discovered = readSet(raw.discovered)
+	data.indexClaimed = readSet(raw.indexClaimed)
 
 	local unknown: { [string]: any } = {}
 	local usedSlots: { [number]: boolean } = {}

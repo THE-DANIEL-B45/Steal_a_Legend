@@ -66,6 +66,22 @@ function Kit.stack(object: GuiObject, gap: number)
 	layout.Parent = object
 end
 
+-- Grade com colunas iguais, que cresce conforme os filhos.
+function Kit.grid(parent: Instance, columns: number, cellHeight: number): Frame
+	local frame = Instance.new("Frame")
+	frame.BackgroundTransparency = 1
+	frame.Size = UDim2.fromScale(1, 0)
+	frame.AutomaticSize = Enum.AutomaticSize.Y
+	local layout = Instance.new("UIGridLayout")
+	layout.SortOrder = Enum.SortOrder.LayoutOrder
+	layout.CellPadding = UDim2.fromOffset(Kit.gap, Kit.gap)
+	layout.CellSize = UDim2.new(1 / columns, -Kit.gap, 0, cellHeight)
+	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	layout.Parent = frame
+	attach(frame, parent)
+	return frame
+end
+
 function Kit.screen(name: string, displayOrder: number): ScreenGui
 	local screen = Instance.new("ScreenGui")
 	screen.Name = name

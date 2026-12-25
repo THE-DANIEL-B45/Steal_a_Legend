@@ -37,6 +37,13 @@ function DevTools.create(services: { [string]: any })
 		services.DataService.markChanged(player)
 	end
 
+	-- Troca um campo de PlayerData: ("setData", player, "tutorialStep", "done")
+	function commands.setData(player: Player, key: string, value: any)
+		local data = services.DataService.get(player)
+		data[key] = value
+		services.DataService.markChanged(player)
+	end
+
 	-- Entra na mochila na próxima mudança de itens (addEgg, colocar, "Equipar melhores"...).
 	function commands.addCreature(player: Player, creatureId: string, quality: string)
 		for _, creature in CreatureConfig do

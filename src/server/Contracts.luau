@@ -103,6 +103,9 @@ export type TutorialService = Service & {
 	isActive: (player: Player) -> boolean, -- bastão desligado e só pega o próprio ovo
 }
 
+-- Prêmio por criatura descoberta, resgatado pelo jogador. Só atende o cliente.
+export type IndexService = Service
+
 export type Services = {
 	WorldService: WorldService,
 	ModelService: ModelService,
@@ -116,6 +119,7 @@ export type Services = {
 	NightService: NightService,
 	RewardService: RewardService,
 	TutorialService: TutorialService,
+	IndexService: IndexService,
 }
 
 return nil

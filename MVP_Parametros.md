@@ -216,6 +216,7 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Renda mínima considerada no cálculo | 10/s | Provisório |
+| Índice: prêmio por criatura nova | 60 s de renda (mínimo $600) | GDD |
 
 ## 13. Tutorial (`TutorialConfig`)
 

@@ -21,6 +21,7 @@ local SERVICES = {
 	{ "Chase", "NightService" },
 	{ "Progress", "RewardService" },
 	{ "Progress", "TutorialService" },
+	{ "Progress", "IndexService" },
 }
 
 Remotes.create()

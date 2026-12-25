@@ -79,6 +79,11 @@ function Formulas.velocidadeReward(gainPerSecond: number, seconds: number): numb
 	return math.round(gainPerSecond * seconds)
 end
 
+-- O prêmio do Índice é pago uma vez por criatura descoberta.
+function Formulas.canClaimDiscovery(data: Types.PlayerData, creatureId: string): boolean
+	return data.discovered[creatureId] == true and not data.indexClaimed[creatureId]
+end
+
 -- `eggState` é o do ovo roubado por ele: "carried", "dropped" ou nil.
 -- Passo do tutorial conforme o que o jogador já tem. Volta atrás se ele perder o ovo ou guardar a criatura.
 function Formulas.nextTutorialStep(data: Types.PlayerData, eggState: string?, trained: number): string

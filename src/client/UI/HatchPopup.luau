@@ -17,10 +17,13 @@ function HatchPopup.start()
 	window = Kit.window("O ovo chocou!")
 end
 
-function HatchPopup.show(creature: Types.Creature)
+function HatchPopup.show(creature: Types.Creature, isNew: boolean)
 	local income = Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
 	Kit.clear(window.body)
 	Kit.text(window.body, ItemText.title(creature), Kit.textSize.large)
+	if isNew then
+		Kit.text(window.body, "Nova no Índice!", Kit.textSize.normal).TextColor3 = Kit.colors.bonus
+	end
 	Kit.text(window.body, `Raridade: {creature.rarity}`, Kit.textSize.normal)
 	Kit.text(window.body, `Qualidade: {creature.quality}`, Kit.textSize.normal)
 	Kit.text(window.body, `Modificador: {creature.modifier}`, Kit.textSize.normal)

@@ -16,6 +16,7 @@ local FUNCTIONS = {
 	"BuyTreadmill", -- SpeedService ()
 	"ClickBubble", -- SpeedService (bubbleId: number)
 	"SwingBat", -- CombatService ()
+	"ClaimDiscovery", -- IndexService (creatureId: string)
 }
 
 -- Servidor avisa o cliente. Horários em workspace:GetServerTimeNow().
@@ -23,7 +24,7 @@ local EVENTS = {
 	"StateChanged", -- (state: Types.PlayerState)
 	"NightChanged", -- (isNight: boolean, changesAt: number)
 	"ChaseChanged", -- (regionId: number?) nil = ninguém perseguindo
-	"EggHatched", -- (creature: Types.Creature)
+	"EggHatched", -- (creature: Types.Creature, isNew: boolean)
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)
 	"TutorialChanged", -- (step: string, target: Vector3?) TutorialConfig; "done" = terminou

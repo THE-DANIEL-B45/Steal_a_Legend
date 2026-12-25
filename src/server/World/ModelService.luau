@@ -13,6 +13,16 @@ local NAME_MAX_DISTANCE = 60
 
 local ModelService = {}
 
+-- Um modelo de cada criatura, para o cliente montar as fotos do Índice.
+function ModelService.start()
+	local folder = Instance.new("Folder")
+	folder.Name = "CreatureModels"
+	for _, creature in CreatureConfig do
+		ModelService.createCreature(creature.id).Parent = folder
+	end
+	folder.Parent = ReplicatedStorage
+end
+
 local function addPart(model: Model, piece: ModelShapes.Piece, color: Color3, scale: number, side: number)
 	local size = piece.size * scale
 	local angles = piece.angles or Vector3.zero

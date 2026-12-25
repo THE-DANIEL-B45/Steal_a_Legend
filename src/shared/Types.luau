@@ -35,6 +35,7 @@ export type PlayerData = {
 	followerId: string?, -- id de uma criatura que está em um slot
 	tutorialStep: string, -- TutorialConfig; "done" = terminado
 	discovered: { [string]: boolean }, -- creatureId já chocado alguma vez, para o Índice
+	indexClaimed: { [string]: boolean }, -- creatureId cujo prêmio de descoberta já foi resgatado
 	lastSeenAt: number?, -- os.time() do último salvamento da visita anterior; nil na primeira
 	items: { [string]: Item },
 }
