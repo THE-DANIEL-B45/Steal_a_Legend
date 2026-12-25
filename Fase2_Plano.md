@@ -114,9 +114,9 @@ Prêmios por tempo jogado e por entrar a cada dia.
 - [ ] Servidor cheio: ver se a lista de jogadores do Roblox cobre os botões da direita.
 
 **No site do Roblox, por você:**
-- [ ] Publicar a versão atual.
-- [ ] Creator Hub > o jogo > Leaderboard > criar com o ordered data store `GlobalVelocidade` e ativar.
-- [ ] Mudar o limite de jogadores por servidor para 8. No Studio está em 60, e só há 8 bases.
+- [x] Criar o placar no Creator Hub com o ordered data store `GlobalVelocidade`.
+- [x] Limite de 8 jogadores por servidor. Conferido no site; no Studio, `Players.MaxPlayers` mostra 60 mesmo assim.
+- [ ] Enviar a versão atual com File > Publish, mantendo o jogo privado, para testar as abas no app do Roblox.
 
 ### 8. Caixotes
 Até 2 por região. O seguidor, hoje preso ao jogador, passa a ir até o caixote e atacar.
