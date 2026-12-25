@@ -17,8 +17,8 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 3 | Base para os novos sistemas | Feito, aguardando feedback |
 | 4 | Tutorial | Feito |
 | 5 | Índice | Feito |
-| 6 | Recompensas por tempo e Diário | Feito, aguardando feedback |
-| 7 | Placares | A conversar |
+| 6 | Recompensas por tempo e Diário | Feito |
+| 7 | Placares | Feito; falta cadastrar no site do Roblox |
 | 8 | Caixotes | A conversar |
 | 9 | Ganho offline | A conversar |
 | 10 | Chefe | A conversar |
@@ -104,8 +104,19 @@ Prêmios por tempo jogado e por entrar a cada dia.
 - [ ] Celular de verdade.
 
 ### 7. Placares
-Velocidade e renda, com `OrderedDataStore`. A aba global do Roblox aceita só um deles; o outro precisa de um quadro no mapa.
-**Decidir:** qual vai na aba do Roblox.
+**Decidido (25/12/2026):** dois quadros no mapa, renda e Velocidade, só com os jogadores do servidor. Na aba do Roblox, só a Velocidade.
+
+**Testes:**
+- [x] Com 2 jogadores: ordem certa, valores atualizados e quem sai some do quadro.
+- [x] A lista do Roblox recebe a Velocidade.
+- [x] O valor é gravado no placar global; dados de teste não são.
+- [ ] Abas Amigos e Global, depois de publicar e cadastrar.
+- [ ] Servidor cheio: ver se a lista de jogadores do Roblox cobre os botões da direita.
+
+**No site do Roblox, por você:**
+- [ ] Publicar a versão atual.
+- [ ] Creator Hub > o jogo > Leaderboard > criar com o ordered data store `GlobalVelocidade` e ativar.
+- [ ] Mudar o limite de jogadores por servidor para 8. No Studio está em 60, e só há 8 bases.
 
 ### 8. Caixotes
 Até 2 por região. O seguidor, hoje preso ao jogador, passa a ir até o caixote e atacar.

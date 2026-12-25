@@ -35,6 +35,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 - Praça retangular com **8 templos** lado a lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
 - Cada base tem templo, slots, esteira e botão verde de coleta.
 - Perto da entrada do corredor fica a loja do spawn.
+- Do outro lado da entrada ficam os dois quadros de placar.
 - Uma linha no chão separa o spawn do corredor.
 - Ninguém pode roubar nada de ninguém aqui, e os templos nunca podem ser roubados.
 
@@ -282,6 +283,10 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
 - **Região dos ovos e criaturas dados como prêmio:** a mais distante entre as criaturas que o jogador tem; sem criaturas, a região 1. Vêm sem modificador, e a qualidade é sorteada como em qualquer ovo.
 - **Bônus de 2x:** o tempo só corre com o jogador no jogo. Soma com a bolha da esteira (as duas juntas dão 3x) e não aumenta o valor dos outros prêmios.
 - Com a mochila cheia, prêmios com ovo ou criatura esperam o jogador liberar espaço. Nenhum prêmio é resgatado durante o tutorial.
+- **Placares:** para os jogadores verem até onde podem chegar.
+  - **Dois quadros no mapa**, na parede da entrada do corredor: maiores rendas e maiores Velocidades. Mostram **somente os jogadores daquele servidor**, do maior para o menor.
+  - **Lista de jogadores do Roblox:** só a Velocidade. A aba do servidor mostra quem está nele; as abas Amigos e Global comparam o jogo inteiro.
+  - A renda dos quadros não conta o bônus temporário de 2x.
 - **Ganho offline:** existe. Taxa e limite de horas: **[DECIDIR]**
 - **Rebirth:** previsto. O que reinicia, o que se mantém e qual o bônus: **[DECIDIR]**
 
@@ -396,7 +401,7 @@ Homenagens a ícones conhecidos (referências: Verity, Poppy Playtime, Sonic ama
 - **Salvamento de progresso é prioridade máxima:** criaturas, ovos, slots, dinheiro, Velocidade, Índice e compras.
 - Dinheiro, ovos, roubos e sorteios são validados no servidor.
 - Todos os números em scripts de configuração, separados por grupo (ovos, guardiões, economia, eventos).
-- Placares de Velocidade e de renda, para os jogadores verem até onde podem chegar.
+- Placares de Velocidade e de renda (seção 12).
 
 ### Como trabalhar com IA
 - Manter um arquivo de regras e estilo, lido no início de cada conversa e atualizado no final.

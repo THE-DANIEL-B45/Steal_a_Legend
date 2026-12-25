@@ -312,6 +312,10 @@ function DataService.get(player: Player): Types.PlayerData?
 	return session and session.data
 end
 
+function DataService.isPersistent(): boolean
+	return not useMemory
+end
+
 function DataService.markChanged(player: Player)
 	local session = sessions[player]
 	if not session or session.stateQueued then

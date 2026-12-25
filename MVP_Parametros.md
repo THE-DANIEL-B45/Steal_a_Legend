@@ -243,6 +243,14 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | 6 | 1.800 s de renda |
 | 7 | Ovo Mítico + 3.600 s de renda + 1.800 s de esteira |
 
+**Placares (`LeaderboardConfig`)**
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Atualização dos quadros e da lista | 1 s | Provisório |
+| Gravação do placar global | A cada 120 s, na entrada e na saída | Provisório |
+| Nome do placar global no Creator Hub | `GlobalVelocidade` | Definido |
+
 ## 13. Tutorial (`TutorialConfig`)
 
 | Parâmetro | Valor | Origem |

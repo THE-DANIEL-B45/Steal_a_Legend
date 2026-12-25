@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. The MVP loop of `MVP_Plano.md` works, plus the tutorial, the reward calculation, the Índice, the playtime rewards and the Diário. The next systems are in `Fase2_Plano.md`. The code is on GitHub (private, remote `origin`). `WorldService` builds the map at server start, so it is only visible during Play.
+"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. The MVP loop of `MVP_Plano.md` works, plus the tutorial, the reward calculation, the Índice, the playtime rewards, the Diário and the leaderboards. The next systems are in `Fase2_Plano.md`. The code is on GitHub (private, remote `origin`). `WorldService` builds the map at server start, so it is only visible during Play.
 
 - `Roube_uma_Lenda_GDD.md`: the game design document and source of truth. Read the relevant section before implementing a system.
 - `MVP_Plano.md`: MVP scope, architecture, agent areas, stages and test checklist.
@@ -36,6 +36,7 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - A `Prize` (Types) is plain config: `RewardService.claimPrize` delivers any of them, `PrizeText` describes them and `PrizeWindow` (client) lists them. Reuse these for new prizes. Eggs and creatures come from `Formulas.farthestRegion`.
 - `BoostService` owns the timed 2x. `getIncome` and `getGainPerSecond` stay without it, so it never inflates prizes. Reward days change at midnight in Brasília (`Formulas.dayNumber`).
 - Índice: `TempleService` marks `discovered` on hatch; `IndexService` owns `indexClaimed` and pays on `ClaimDiscovery`. The photos clone `ReplicatedStorage.CreatureModels`, built by `ModelService`, so new models show up there by themselves.
+- `LeaderboardService` only displays: map boards and `leaderstats` for this server, plus the `GlobalVelocidade` OrderedDataStore that Roblox reads for its Friends/Global tabs. It skips the global write when `DataService.isPersistent()` is false.
 - When `PlayerData` changes, raise `DataConfig.version` and add the migration in `Profile.luau`.
 - Studio playtests without `TestData` write to the owner's real save. Before testing with fake items, copy the profile (`call DataService get`, as JSON); afterwards, give it back with `resetData(player, saved)`.
 - Two-player tests: `StudioTestService:ExecuteMultiplayerTestAsync(2, args)` from the Edit datamodel, with a temporary server Script that returns its log through `EndTest`. Remove the scripts afterwards.

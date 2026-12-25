@@ -27,6 +27,7 @@ local COLORS = {
 	collect = Color3.fromRGB(60, 200, 80),
 	shop = Color3.fromRGB(196, 120, 60),
 	sign = Color3.fromRGB(120, 82, 48),
+	board = Color3.fromRGB(35, 38, 48),
 	line = Color3.fromRGB(80, 255, 120),
 	nest = Color3.fromRGB(110, 80, 50),
 	guardianNest = Color3.fromRGB(120, 50, 50),
@@ -58,6 +59,12 @@ local SIGN_OFFSETS = {
 	TreadmillSign = Vector3.new(-9, 0, -12),
 	TempleSign = Vector3.new(9, 0, -12),
 }
+-- Quadros de placar, na parede da frente, à esquerda da entrada do corredor.
+local BOARD_SIZE = Vector3.new(24, 18, 1)
+local BOARD_POSITIONS = {
+	Income = Vector3.new(-88, 5, 0.5),
+	Velocidade = Vector3.new(-61, 5, 0.5),
+}
 local SPAWN_OFFSET = Vector3.new(0, 0, -31)
 
 type Base = {
@@ -76,6 +83,7 @@ local WorldService = {}
 local bases: { Base } = {}
 local nightWall: BasePart
 local shopCounter: BasePart
+local boards: { [string]: BasePart } = {}
 
 -- `cframe` é o centro da face de baixo, para tudo ficar apoiado no chão.
 local function block(parent: Instance, name: string, size: Vector3, cframe: CFrame, color: Color3): Part
@@ -161,6 +169,10 @@ local function buildPlaza(parent: Instance)
 	shopPrompt.MaxActivationDistance = EconomyConfig.shopDistance
 	shopPrompt.RequiresLineOfSight = false
 	shopPrompt.Parent = shopCounter
+
+	for name, position in BOARD_POSITIONS do
+		boards[name] = block(parent, `Board{name}`, BOARD_SIZE, CFrame.new(position), COLORS.board)
+	end
 end
 
 local function buildCorridor(parent: Instance)
@@ -472,6 +484,10 @@ end
 
 function WorldService.isInSafeZone(position: Vector3): boolean
 	return position.Z >= 0
+end
+
+function WorldService.getBoard(name: "Income" | "Velocidade"): BasePart
+	return boards[name]
 end
 
 function WorldService.setWallClosed(closed: boolean)

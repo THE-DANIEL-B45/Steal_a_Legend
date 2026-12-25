@@ -22,6 +22,7 @@ export type WorldService = Service & {
 	getTreadmill: (player: Player) -> BasePart?,
 	getCollectButton: (player: Player) -> BasePart?,
 	getShopCounter: () -> BasePart,
+	getBoard: (name: "Income" | "Velocidade") -> BasePart, -- placar; a face Back é a frente
 	getEggCFrames: (regionId: number) -> { CFrame },
 	getTutorialEggCFrame: (regionId: number) -> CFrame,
 	getGuardianCFrame: (regionId: number) -> CFrame,
@@ -42,6 +43,7 @@ export type DataService = Service & {
 	load: (player: Player) -> boolean, -- false = não entrar com dados vazios
 	release: (player: Player) -> (), -- salva e solta a trava
 	get: (player: Player) -> Types.PlayerData?,
+	isPersistent: () -> boolean, -- false = dados de teste, só na memória
 	markChanged: (player: Player) -> (), -- reenvia StateChanged, juntando chamadas próximas
 }
 
@@ -123,6 +125,9 @@ export type TutorialService = Service & {
 -- Prêmio por criatura descoberta, resgatado pelo jogador. Só atende o cliente.
 export type IndexService = Service
 
+-- Só mostra dados dos outros serviços.
+export type LeaderboardService = Service
+
 export type Services = {
 	WorldService: WorldService,
 	ModelService: ModelService,
@@ -140,6 +145,7 @@ export type Services = {
 	BoostService: BoostService,
 	PlaytimeService: PlaytimeService,
 	DailyService: DailyService,
+	LeaderboardService: LeaderboardService,
 }
 
 return nil

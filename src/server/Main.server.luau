@@ -25,6 +25,7 @@ local SERVICES = {
 	{ "Progress", "BoostService" },
 	{ "Progress", "PlaytimeService" },
 	{ "Progress", "DailyService" },
+	{ "Progress", "LeaderboardService" },
 }
 
 Remotes.create()
