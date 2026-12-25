@@ -123,6 +123,20 @@ function Formulas.crateHealth(regionId: number): number
 	return Formulas.crateDamage(RegionConfig[regionId].baseIncome) * CrateConfig.breakSeconds
 end
 
+-- Quem causou dano suficiente para o prêmio. Se ninguém chegou ao mínimo (muita gente no mesmo
+-- caixote), todos os que ajudaram ganham.
+function Formulas.crateWinners<T>(damage: { [T]: number }, maxHealth: number): { [T]: boolean }
+	local winners, helpers = {}, {}
+	for helper, amount in damage do
+		helpers[helper] = true
+		-- Folga para a soma de frações.
+		if amount >= maxHealth * CrateConfig.minDamageShare - 1e-6 then
+			winners[helper] = true
+		end
+	end
+	return if next(winners) then winners else helpers
+end
+
 -- `eggState` é o do ovo roubado por ele: "carried", "dropped" ou nil.
 -- Passo do tutorial conforme o que o jogador já tem. Volta atrás se ele perder o ovo ou guardar a criatura.
 function Formulas.nextTutorialStep(data: Types.PlayerData, eggState: string?, trained: number): string

@@ -19,7 +19,7 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 5 | Índice | Feito |
 | 6 | Recompensas por tempo e Diário | Feito |
 | 7 | Placares | Feito; falta cadastrar no site do Roblox |
-| 8 | Caixotes | Feito, aguardando feedback |
+| 8 | Caixotes | Feito |
 | 9 | Ganho offline | A conversar |
 | 10 | Chefe | A conversar |
 | 11 | Regiões 3 a 7 | A conversar |
@@ -119,13 +119,14 @@ Prêmios por tempo jogado e por entrar a cada dia.
 - [ ] Enviar a versão atual com File > Publish, mantendo o jogo privado, para testar as abas no app do Roblox.
 
 ### 8. Caixotes
-**Decidido (25/12/2026):** um novo a cada 60 a 90 s por região, 15 s para uma Comum quebrar, prêmio de 1 minuto de renda ou de esteira, inteiro para todos que ajudaram.
+**Decidido (25/12/2026):** um novo a cada 60 a 90 s por região, 15 s para uma Comum quebrar, prêmio de 1 minuto de renda ou de esteira, inteiro para todos que causaram pelo menos 15% do dano.
 
 **Testes com 2 jogadores:**
 - [x] No máximo 2 por região, longe do guardião e entre si; caem sozinhos nas duas regiões.
 - [x] Uma Comum quebra em 15 s; em dupla é mais rápido.
 - [x] Cada um recebe pela própria renda: $25/s ganhou $1.500 e $50/s ganhou $3.000 no mesmo caixote. Quem não ajudou não recebe.
 - [x] Prêmio de Velocidade também sai.
+- [x] Quem entrou no fim e ficou abaixo de 15% recebeu só o aviso; quem passou de 15% ganhou.
 - [x] Afastar-se ou trocar de criatura interrompe, e o dano fica. Voltar continua de onde parou.
 - [x] Sem seguidor ou no tutorial, nada acontece com o caixote.
 - [x] Jogador que sai no meio não deixa nada para trás.

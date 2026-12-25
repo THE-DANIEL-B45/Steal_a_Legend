@@ -237,7 +237,7 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - O dano é proporcional à renda da criatura: 1.000/s causa 100 de dano por segundo **[TESTAR]**.
 - **Vida:** uma criatura Comum da região, sem bônus, leva cerca de **15 segundos** **[TESTAR]** sozinha. As mais fortes quebram mais rápido.
 - **Recompensa:** **1 minuto** **[TESTAR]** de renda ou de esteira, sorteado meio a meio.
-- **Vários jogadores:** todos que acertaram ao menos um golpe ganham o prêmio inteiro, cada um pelo próprio ganho. Ninguém divide nem disputa.
+- **Vários jogadores:** quem causou pelo menos **15% do dano** **[TESTAR]** ganha o prêmio inteiro, cada um pelo próprio ganho, sem dividir. Quem ficou abaixo recebe um aviso. Se ninguém chegar a 15%, por haver muita gente no mesmo caixote, todos que ajudaram ganham.
 - Bloqueado durante o tutorial. Os caixotes continuam no lugar depois da noite.
 
 ## 12. Economia e progressão

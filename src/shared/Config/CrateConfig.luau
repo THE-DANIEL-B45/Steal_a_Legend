@@ -13,6 +13,7 @@ return table.freeze({
 	promptDistance = 14, -- [TESTAR]
 	attackDistance = 25, -- [TESTAR] mais longe que isso, o ataque para
 
+	minDamageShare = 0.15, -- [TESTAR] parte da vida do caixote que o jogador precisa tirar para ganhar o prêmio
 	rewardSeconds = 60, -- [TESTAR] de renda ou de esteira
 	moneyChance = 0.5, -- o resto é Velocidade
 

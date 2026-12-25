@@ -159,6 +159,14 @@ test("caixote: Comum da região leva 15 s; mais forte, menos", function()
 	near(Formulas.crateDamage(1000), 100)
 end)
 
+test("prêmio do caixote exige 15% do dano", function()
+	local winners = Formulas.crateWinners({ a = 12.75, b = 2.25, c = 2.2 }, 15)
+	assert(winners.a and winners.b and not winners.c)
+	-- 8 iguais: 12,5% cada um
+	local all = Formulas.crateWinners({ a = 1, b = 1, c = 1, d = 1, e = 1, f = 1, g = 1, h = 1 }, 8)
+	assert(all.a and all.h)
+end)
+
 test("todo prêmio tem texto e raridade válida", function()
 	for _, list in { DailyConfig.prizes, PlaytimeConfig.prizes } do
 		for index, prize in list do

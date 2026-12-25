@@ -26,7 +26,7 @@ type Crate = {
 	maxHealth: number,
 	bar: Frame,
 	label: TextLabel,
-	helpers: { [Player]: boolean }, -- quem acertou ao menos um golpe
+	damage: { [Player]: number }, -- quanto cada um já tirou
 	broken: boolean,
 }
 type Attack = { crate: Crate, creatureId: string, nextHitAt: number }
@@ -130,9 +130,14 @@ local function breakCrate(crate: Crate)
 	local prize: Types.Prize = if random:NextNumber() < CrateConfig.moneyChance
 		then { moneySeconds = CrateConfig.rewardSeconds }
 		else { velocidadeSeconds = CrateConfig.rewardSeconds }
-	for player in crate.helpers do
-		if player.Parent == Players then
+	local winners = Formulas.crateWinners(crate.damage, crate.maxHealth)
+	for player in crate.damage do
+		if player.Parent ~= Players then
+			continue
+		elseif winners[player] then
 			services.RewardService.givePrize(player, prize)
+		else
+			notify(player, `Cause pelo menos {Format.percent(CrateConfig.minDamageShare)} do dano para ganhar o prêmio.`)
 		end
 	end
 end
@@ -157,8 +162,10 @@ local function stepAttack(player: Player, attack: Attack)
 	local crate = attack.crate
 	local income =
 		Formulas.incomePerSecond(follower.regionId, follower.rarity, follower.modifier, follower.quality)
-	crate.health -= Formulas.crateDamage(income) * CrateConfig.hitSeconds
-	crate.helpers[player] = true
+	-- Só conta o que o caixote ainda tinha.
+	local damage = math.min(Formulas.crateDamage(income) * CrateConfig.hitSeconds, crate.health)
+	crate.health -= damage
+	crate.damage[player] = (crate.damage[player] or 0) + damage
 	showHealth(crate)
 	-- Folga para a soma de frações não deixar um resto invisível.
 	if crate.health <= 1e-6 then
@@ -227,7 +234,7 @@ end
 function CrateService.playerRemoving(player: Player)
 	attacks[player] = nil
 	for _, crate in crates do
-		crate.helpers[player] = nil
+		crate.damage[player] = nil
 	end
 end
 
@@ -255,7 +262,7 @@ function CrateService.spawn(regionId: number): Vector3?
 		maxHealth = maxHealth,
 		bar = bar,
 		label = label,
-		helpers = {},
+		damage = {},
 		broken = false,
 	}
 	showHealth(crate)
