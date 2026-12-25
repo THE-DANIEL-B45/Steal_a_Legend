@@ -23,7 +23,7 @@ export type WorldService = Service & {
 	getCollectButton: (player: Player) -> BasePart?,
 	getShopCounter: () -> BasePart,
 	getEggCFrames: (regionId: number) -> { CFrame },
-	getReservedEggCFrame: (player: Player, regionId: number) -> CFrame?, -- um lugar por base
+	getTutorialEggCFrame: (regionId: number) -> CFrame,
 	getGuardianCFrame: (regionId: number) -> CFrame,
 	isInSafeZone: (position: Vector3) -> boolean,
 	setWallClosed: (closed: boolean) -> (),
@@ -72,7 +72,8 @@ export type EggService = Service & {
 	dropEgg: (player: Player) -> (), -- cai no chão com contador
 	returnEgg: (player: Player) -> (), -- volta ao ninho
 	renewAll: () -> (), -- só a noite chama
-	getTutorialEgg: (player: Player) -> Vector3?, -- cria um ovo reservado se não sobrou nenhum
+	getEggState: (player: Player) -> string?, -- "carried", "dropped" ou nil
+	getTutorialEgg: (player: Player) -> Vector3, -- ovo que só esse jogador vê; cria se faltar
 }
 
 export type GuardianService = Service & {
@@ -99,8 +100,7 @@ export type RewardService = Service & {
 }
 
 export type TutorialService = Service & {
-	isActive: (player: Player) -> boolean, -- invencível e sem bastão
-	canTakeEgg: (player: Player, regionId: number) -> boolean,
+	isActive: (player: Player) -> boolean, -- bastão desligado e só pega o próprio ovo
 }
 
 export type Services = {

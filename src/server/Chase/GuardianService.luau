@@ -128,7 +128,7 @@ local function updateCharge(guardian: Guardian, run: Run, charge: Charge.Charge,
 	elseif charge.phase == "running" then
 		local offset = flatten(target - guardian.position)
 		local step = services.SpeedService.getWalkSpeed(run.player) * GuardianConfig.charge.speedScale * dt
-		if Charge.hits(charge, offset, step) and not services.TutorialService.isActive(run.player) then
+		if Charge.hits(charge, offset, step) then
 			stopCharge(guardian)
 			hit(run, offset)
 		else
@@ -167,9 +167,6 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 	local requirement = RegionConfig[guardian.regionId].requirement
 	local offset = flatten(target - guardian.position)
 	if offset.Magnitude <= GuardianConfig.hitDistance then
-		if services.TutorialService.isActive(player) then
-			return -- novato invencível: o guardião só fica por perto
-		end
 		hit(run, offset)
 		return
 	end

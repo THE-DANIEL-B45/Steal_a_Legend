@@ -31,7 +31,7 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - `src/shared/Remotes.luau` lists all client/server communication. `Formulas.luau` must stay free of Roblox APIs so it runs in the tests.
 - `src/server/DevTools.luau` creates `ServerStorage.Dev` in Studio only: `Dev:Invoke("hatchNow", player)`, `("setVelocidade", player, n)`, `("addCreature", player, id, quality)`, `("nightIn", seconds)`, `("resetData", player)`, `("call", "Service", "fn", ...)`. It returns copies: changing a returned table changes nothing in the game.
 - To test as a new player without touching the owner's save, set the attribute `TestData = true` on `ServerStorage` in Edit mode before Play: data stays in memory. Remove it afterwards.
-- `TutorialService` deduces the step from the player's state (`Formulas.nextTutorialStep`), so it never needs events from other services. While `isActive`, the player is invincible, has no bat and can only take the tutorial egg.
+- `TutorialService` deduces the step from the player's state (`Formulas.nextTutorialStep`), so it never needs events from other services. While `isActive`, the bat works neither for nor against the player, who can only take their own tutorial egg; the guardian hits them normally. That egg has the `OnlyFor` attribute (UserId), and `EggPrompts` (client) removes it for everyone else.
 - Prizes go through `RewardService`, sized in seconds of income or treadmill gain. Never compute one from the balance.
 - When `PlayerData` changes, raise `DataConfig.version` and add the migration in `Profile.luau`.
 - Studio playtests without `TestData` write to the owner's real save. Before testing with fake items, copy the profile (`call DataService get`, as JSON); afterwards, give it back with `resetData(player, saved)`.
@@ -67,7 +67,7 @@ Steal an egg from a region in the corridor, which wakes its guardian; escape to 
 - **A follower stays in its slot** and keeps earning; replacing it in the slot stops it following.
 - **Night (every 5 min)** is the only time eggs respawn. It returns everyone to base, and carried stolen eggs are lost.
 - **Safe zone:** no stealing or bat use there, and temples can never be robbed.
-- **Tutorial exceptions:** a reserved egg, automatic hatching, an invincible player and no bat.
+- **Tutorial exceptions:** a personal egg (always Comum, visible only to its owner, the only one they can take), automatic hatching and no bat. The guardian still hits the player.
 
 ## Technical requirements
 

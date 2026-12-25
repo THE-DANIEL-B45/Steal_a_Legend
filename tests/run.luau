@@ -101,13 +101,15 @@ end)
 
 test("tutorial avança e volta conforme o estado do jogador", function()
 	local data = { tutorialStep = "steal", money = 0, pendingMoney = 0, slotCount = 2, items = {} }
-	local function expect(step, carrying, trained)
-		data.tutorialStep = Formulas.nextTutorialStep(data, carrying or false, trained or 0)
+	local function expect(step, eggState, trained)
+		data.tutorialStep = Formulas.nextTutorialStep(data, eggState, trained or 0)
 		assert(data.tutorialStep == step, `esperado {step}, veio {data.tutorialStep}`)
 	end
 	expect("steal")
-	expect("escape", true)
-	expect("steal") -- perdeu o ovo
+	expect("escape", "carried")
+	expect("recover", "dropped") -- 1º golpe do guardião
+	expect("escape", "carried")
+	expect("steal") -- 2º golpe: voltou ao ninho
 	data.items.a = { kind = "egg" }
 	expect("place")
 	data.items.a.slot = 1
@@ -121,8 +123,8 @@ test("tutorial avança e volta conforme o estado do jogador", function()
 	expect("upgrade")
 	data.money, data.slotCount = 0, 4
 	expect("train")
-	expect("train", false, 4)
-	expect("done", false, 5)
+	expect("train", nil, 4)
+	expect("done", nil, 5)
 	expect("done")
 end)
 

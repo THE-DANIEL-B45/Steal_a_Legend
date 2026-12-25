@@ -64,6 +64,9 @@ end
 local function newModel(egg: Egg): Model
 	clearModel(egg)
 	local model = services.ModelService.createEgg(egg.regionId, egg.rarity, egg.modifier)
+	if egg.reservedFor then
+		model:SetAttribute("OnlyFor", egg.reservedFor.UserId) -- EggPrompts esconde dos outros
+	end
 	egg.model = model
 	return model
 end
@@ -123,12 +126,8 @@ local function pickUp(player: Player, egg: Egg)
 	then
 		return
 	end
-	if egg.reservedFor and egg.reservedFor ~= player then
-		notify(player, "Esse ovo está reservado para quem está no tutorial.")
-		return
-	end
-	if not services.TutorialService.canTakeEgg(player, egg.regionId) then
-		notify(player, "Siga a seta para terminar o tutorial primeiro.")
+	-- Novato só pega o próprio ovo, e ninguém pega o dele. O cliente já esconde essas opções.
+	if egg.reservedFor ~= (if services.TutorialService.isActive(player) then player else nil) then
 		return
 	end
 	if EggService.isCarrying(player) then
@@ -365,34 +364,22 @@ function EggService.returnEgg(player: Player)
 	end
 end
 
--- Onde está o ovo para o qual a seta do tutorial aponta: o mais perto da saída.
-function EggService.getTutorialEgg(player: Player): Vector3?
-	local own = runs[player]
-	if own and own.state == "dropped" and own.model then
-		return own.model:GetPivot().Position
-	end
-	local best: Vector3? = nil
-	for _, nest in nests do
-		local egg = nest.egg
-		if
-			nest.regionId == TutorialConfig.regionId
-			and egg
-			and egg.state == "nest"
-			and (not egg.reservedFor or egg.reservedFor == player)
-			and (not best or nest.cframe.Z > best.Z)
-		then
-			best = nest.cframe.Position
+function EggService.getEggState(player: Player): string?
+	local egg = runs[player]
+	return egg and egg.state
+end
+
+-- Onde está o ovo do tutorial desse jogador, no ninho ou no chão.
+function EggService.getTutorialEgg(player: Player): Vector3
+	for _, entry in reserved do
+		local egg = entry.nest.egg
+		if entry.player == player and egg and egg.model then
+			return egg.model:GetPivot().Position
 		end
 	end
-	if best then
-		return best
-	end
-	local cframe = services.WorldService.getReservedEggCFrame(player, TutorialConfig.regionId)
-	if not cframe then
-		return nil
-	end
 	clearReserved(player)
-	local egg = newEgg(TutorialConfig.regionId, TutorialConfig.reservedRarity, "Nenhum")
+	local cframe = services.WorldService.getTutorialEggCFrame(TutorialConfig.regionId)
+	local egg = newEgg(TutorialConfig.regionId, TutorialConfig.eggRarity, "Nenhum")
 	egg.reservedFor = player
 	local nest: Nest = { regionId = TutorialConfig.regionId, cframe = cframe, egg = egg }
 	table.insert(nests, nest)

@@ -221,11 +221,11 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Região dos ovos do tutorial | 1 | GDD |
-| Tempo máximo de choque | 5 s, para um ovo raro não travar o tutorial | Provisório |
+| Região do ovo do tutorial | 1 | GDD |
+| Tempo máximo de choque | 5 s | GDD [TESTAR] |
 | Velocidade a ganhar na esteira para terminar | 5 | Provisório |
-| Ovo reservado | Comum, sem modificador | Provisório |
-| Lugar dos ovos reservados (`WorldConfig`) | a 20 do guardião, em arco de 120°, um por base | Provisório |
+| Ovo do tutorial | Sempre Comum, sem modificador, visível só para o dono | GDD |
+| Distância do guardião ao ovo do tutorial (`WorldConfig`) | 20, na frente dele | Provisório |
 
 ## 14. Pontos para observar no teste
 

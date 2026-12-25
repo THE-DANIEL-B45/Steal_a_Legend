@@ -8,7 +8,6 @@ local Contracts = require(script.Parent.Parent.Contracts)
 local EconomyConfig = require(Shared.Config.EconomyConfig)
 local Formulas = require(Shared.Formulas)
 local Remotes = require(Shared.Remotes)
-local TutorialConfig = require(Shared.Config.TutorialConfig)
 local Types = require(Shared.Types)
 
 local TICK_SECONDS = 0.25
@@ -52,7 +51,7 @@ end
 -- Para onde a seta aponta.
 local function getTarget(player: Player, data: Types.PlayerData, step: string): Vector3?
 	local world = services.WorldService
-	if step == "steal" then
+	if step == "steal" or step == "recover" then
 		return services.EggService.getTutorialEgg(player)
 	elseif step == "escape" then
 		return SAFE_POINT
@@ -81,7 +80,7 @@ local function update(player: Player, state: State)
 		services.TempleService.hatchReady(player)
 	end
 	local trained = if state.trainFrom then data.velocidade - state.trainFrom else 0
-	local step = Formulas.nextTutorialStep(data, services.EggService.isCarrying(player), trained)
+	local step = Formulas.nextTutorialStep(data, services.EggService.getEggState(player), trained)
 	if step ~= data.tutorialStep then
 		data.tutorialStep = step
 		services.DataService.markChanged(player)
@@ -129,19 +128,11 @@ function TutorialService.playerRemoving(player: Player)
 	states[player] = nil
 end
 
--- Durante o tutorial o jogador é invencível e o bastão não funciona, nem contra ele nem com ele.
+-- Durante o tutorial o bastão não funciona, nem contra o jogador nem com ele, e ele só pega o
+-- próprio ovo (EggService). O guardião o golpeia como a qualquer um.
 function TutorialService.isActive(player: Player): boolean
 	local data = services.DataService.get(player)
 	return data ~= nil and data.tutorialStep ~= "done"
-end
-
--- Um novato invencível só pega o ovo do tutorial; senão, poderia roubar sem risco para sempre.
-function TutorialService.canTakeEgg(player: Player, regionId: number): boolean
-	local data = services.DataService.get(player)
-	if not data or data.tutorialStep == "done" then
-		return true
-	end
-	return regionId == TutorialConfig.regionId and (data.tutorialStep == "steal" or data.tutorialStep == "escape")
 end
 
 return TutorialService

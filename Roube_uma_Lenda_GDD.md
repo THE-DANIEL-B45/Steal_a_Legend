@@ -283,8 +283,11 @@ O jogador começa com **5 de Velocidade** e **0 de dinheiro**. Uma seta guia cad
 8. Fim do tutorial. Jogo livre, com possível popup do pacote inicial **[DECIDIR]**.
 
 Proteções do tutorial:
-- um ovo reservado para o novato, caso os 6 já tenham sido levados;
-- a primeira fuga é vencível com 5 de Velocidade e o jogador fica invencível durante o tutorial não permitindo bastão.
+- cada novato tem o próprio ovo do tutorial, **sempre Comum**, além dos 6 da região. Só ele vê esse ovo, e é o único que ele pode pegar até terminar o tutorial. Os outros jogadores não veem nada;
+- esse ovo choca em até 5 s **[TESTAR]**;
+- **bastão desligado:** outros jogadores não podem derrubar o novato, e ele não pode usar o bastão;
+- **o guardião golpeia o novato normalmente**, para não ficar preso em alguém parado enquanto outros roubam. No primeiro golpe, o tutorial manda recuperar o ovo caído; no segundo, manda pegar o ovo de novo no ninho;
+- a primeira fuga é vencível com 5 de Velocidade.
 
 ## 15. Interface
 

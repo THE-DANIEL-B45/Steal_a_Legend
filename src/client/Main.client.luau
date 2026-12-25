@@ -8,6 +8,7 @@ local Bat = require(script.Parent:WaitForChild("Input"):WaitForChild("Bat"))
 local UI = script.Parent:WaitForChild("UI")
 local Bubble = require(UI.Bubble)
 local Creatures = require(UI.Creatures)
+local EggPrompts = require(UI.EggPrompts)
 local HatchPopup = require(UI.HatchPopup)
 local Hud = require(UI.Hud)
 local Odds = require(UI.Odds)
@@ -31,10 +32,12 @@ Hud.start({
 	{ text = "Chances", open = Odds.open },
 })
 Bat.start()
+EggPrompts.start()
 
 -- Avisos enviados antes desta linha ficam guardados até a conexão.
 Remotes.event("StateChanged").OnClientEvent:Connect(function(state)
 	Hud.update(state)
+	EggPrompts.update(state)
 	SlotPrompts.update(state)
 	Creatures.update(state)
 	Shop.update(state)

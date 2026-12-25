@@ -79,8 +79,9 @@ function Formulas.velocidadeReward(gainPerSecond: number, seconds: number): numb
 	return math.round(gainPerSecond * seconds)
 end
 
+-- `eggState` é o do ovo roubado por ele: "carried", "dropped" ou nil.
 -- Passo do tutorial conforme o que o jogador já tem. Volta atrás se ele perder o ovo ou guardar a criatura.
-function Formulas.nextTutorialStep(data: Types.PlayerData, isCarrying: boolean, trained: number): string
+function Formulas.nextTutorialStep(data: Types.PlayerData, eggState: string?, trained: number): string
 	local step = data.tutorialStep
 	if step == "done" then
 		return step
@@ -106,7 +107,7 @@ function Formulas.nextTutorialStep(data: Types.PlayerData, isCarrying: boolean, 
 	elseif hasItem then
 		return "place"
 	end
-	return if isCarrying then "escape" else "steal"
+	return if eggState == "carried" then "escape" elseif eggState == "dropped" then "recover" else "steal"
 end
 
 -- Próxima compra de slots; nil quando o templo está completo.

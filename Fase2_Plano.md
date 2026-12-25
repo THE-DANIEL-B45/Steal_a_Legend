@@ -40,8 +40,23 @@ Rodar a lista da seção 7 do `MVP_Plano.md`, inclusive com 2 jogadores, e corri
 
 ### 4. Tutorial
 - Os passos da seção 14 do GDD, controlados pelo servidor, com seta simples. Continua de onde parou se o jogador sair.
-- Ovo reservado, choque automático, jogador invencível e sem bastão, dinheiro garantido para o primeiro upgrade.
-- Escolhas feitas na construção, a confirmar: o novato só pega o ovo do tutorial (senão roubaria sem risco para sempre), o ovo dele choca em no máximo 5 s, e quem já tinha progresso não faz o tutorial.
+- Choque automático em até 5 s, sem bastão e com dinheiro garantido para o primeiro upgrade.
+- Quem já tinha progresso não faz o tutorial.
+
+**Mudanças depois do seu feedback (25/12/2026):**
+- O novato tem o próprio ovo, sempre Comum, que só ele vê e é o único que ele pega. Antes, ele podia pegar qualquer ovo da região 1.
+- O guardião voltou a golpear o novato. Antes, um novato parado prendia o guardião, e os outros roubavam sem perseguição.
+- Passo novo: recuperar o ovo caído.
+- Segundo golpe logo após recuperar o ovo perto do ninho: avaliado como justo, sem mudança.
+
+**Testes com 2 jogadores:**
+- [x] O novato vê só o próprio ovo do tutorial, e não consegue pegar os outros nem forçando a opção.
+- [x] Os outros jogadores não veem esse ovo no ninho, na mão nem no chão.
+- [x] Novato parado é golpeado, o guardião fica livre e vai atrás do próximo ladrão.
+- [x] Primeiro golpe: o tutorial manda recuperar. Segundo golpe ou 10 s no chão: manda pegar de novo.
+- [x] O bastão de outro jogador não derruba o novato.
+- [x] Noite com o ovo do tutorial na mão: ele o perde e ganha outro no ninho.
+- [x] O ovo entregue é sempre Comum e sem modificador.
 
 ### 5. Índice
 Registra cada criatura descoberta, por região, e paga um prêmio por descoberta, contando as que o jogador já tem.
