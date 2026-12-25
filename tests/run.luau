@@ -81,6 +81,18 @@ test("toda raridade tem criatura em cada região", function()
 	end
 end)
 
+test("com duas criaturas da mesma raridade, o sorteio divide meio a meio", function()
+	table.insert(CreatureConfig, { id = "teste", name = "Teste", regionId = 1, rarity = "Épico" })
+	local counts, rolls = { grifo = 0, teste = 0 }, 100_000
+	math.randomseed(1)
+	for _ = 1, rolls do
+		counts[Formulas.rollCreature(1, "Épico", math.random())] += 1
+	end
+	table.remove(CreatureConfig)
+	near(counts.grifo / rolls, 0.5, 0.01)
+	near(counts.teste / rolls, 0.5, 0.01)
+end)
+
 test("números sem casas decimais até um milhão", function()
 	for value, expected in { [0] = "0", [12.5] = "13", [999.4] = "999", [1234.5] = "1.235", [999999] = "999.999", [3450000] = "3,4 mi" } do
 		local text = Format.number(value)
