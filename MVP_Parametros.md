@@ -284,14 +284,16 @@ Quantidade: GDD. Preços e multiplicadores: provisórios.
 
 | Chega à região | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|
-| Com os rebirths, no minuto | 3 | 10 | 27 | 60 | 109 | 174 |
+| Com os rebirths, no minuto | 3 | 10 | 27 | 60 | 106 | 172 |
 | Sem nenhum rebirth, no minuto | 3 | 10 | 29 | 83 | 238 | mais de 600 |
 
 | Rebirth | Feito no minuto | Recupera a Velocidade que tinha em |
 |---|---|---|
-| 1 | 15 | 8 min |
+| 1 | 15 | 7 min |
 | 2 | 45 | 12 min |
-| 3 | 85 | 15 min |
+| 3 | 83 | 13 min |
+
+O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 chegava no minuto 174: a diferença é pequena.
 
 ## 9. Bastão (`CombatConfig`)
 

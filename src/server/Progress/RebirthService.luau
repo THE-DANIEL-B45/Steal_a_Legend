@@ -1,5 +1,5 @@
 --!strict
--- Único dono de rebirths. Reinicia dinheiro, Velocidade e upgrades em troca de multiplicadores permanentes.
+-- Único dono de rebirths. Reinicia dinheiro, Velocidade e esteira, nunca o templo, em troca de multiplicadores permanentes.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
@@ -40,7 +40,6 @@ local function rebirth(player: Player): Types.Result
 	data.offlineMoney = 0
 	services.EconomyService.reset(player)
 	services.SpeedService.reset(player)
-	services.TempleService.resetSlots(player)
 	services.DataService.markChanged(player)
 	Remotes.event("Notify"):FireClient(
 		player,

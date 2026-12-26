@@ -338,8 +338,8 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
   | 3 | $400.000.000 **[TESTAR]** | 8x **[TESTAR]** |
 
   - Os multiplicadores são permanentes, e cada um substitui o anterior. O de dinheiro vale para a renda das criaturas e para tudo que é medido nela: prêmios e ganho offline. O valor de venda não muda.
-  - **Perde:** todo o dinheiro (inclusive o não coletado e o offline não resgatado), a Velocidade, os slots e o nível da esteira.
-  - **Mantém:** criaturas, ovos, Índice, recompensas e compras com Robux. As 2 melhores criaturas ficam nos slots (4, com o passe +2 Slots), e o resto vai para a mochila. Ovos prontos chocam na hora; os que ainda estão chocando vão para a mochila e recomeçam a contagem.
+  - **Perde:** todo o dinheiro (inclusive o não coletado e o offline não resgatado), a Velocidade e o nível da esteira.
+  - **Mantém:** o templo inteiro (slots, criaturas e ovos, que continuam chocando sem perder tempo), a mochila, o Índice, as recompensas e as compras com Robux.
   - Fica em um botão na tela, que fica **amarelo** quando dá para fazer. A janela mostra o que se ganha, o que se perde e o que se mantém, e pede confirmação.
   - Não funciona no tutorial, com um ovo roubado nem na luta do chefe.
 - **Ritmo:** um jogador ativo chega à região 7 em cerca de 3 horas, com os 3 rebirths. **[TESTAR]**
@@ -352,7 +352,7 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 |---|---|---|---|
 | 2x Dinheiro | Passe | 149 | Dobra a renda para sempre. Multiplica junto com o rebirth (8x vira 16x). |
 | VIP | Passe | 199 | Nome dourado com etiqueta VIP, também no chat; +20% na esteira; ganho offline de 20% da renda por até 12 horas. |
-| +2 Slots | Passe | 149 | Dois slots além dos 8. O rebirth não tira. |
+| +2 Slots | Passe | 149 | Dois slots além dos 8. |
 | Pacote Inicial | Uma vez por jogador | 99 | Fênix Celestial, 5 minutos de renda em dinheiro e 10 minutos de 2x. |
 | Dinheiro | Pacotes | 49 / 99 / 199 | 30 minutos, 1 hora ou 3 horas da renda do jogador. |
 | 2x por 30 minutos | Pacote | 39 | Dobra dinheiro e Velocidade. Só corre com o jogador no jogo. |

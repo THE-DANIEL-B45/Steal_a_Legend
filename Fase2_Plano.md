@@ -250,11 +250,13 @@ Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
 ### 13. Rebirth
 **Decidido (26/12/2026):** 3 rebirths durante a progressão, em um botão na tela que fica amarelo quando dá para fazer. Regras na seção 12 do GDD; preços e ritmo na seção 8.1 de `MVP_Parametros.md`. Save versão 6.
 
+**Mudado a pedido, em seguida:** o rebirth não reinicia mais o templo. Slots, criaturas e ovos chocando ficam como estão.
+
 **Testes:**
 - [x] Botão azul sem dinheiro e amarelo com dinheiro; janela com ganha, perde e mantém.
 - [x] Confirmação em dois toques, que expira em 4 s.
-- [x] Zera dinheiro (coletado, a coletar e offline), Velocidade, slots e esteira.
-- [x] As 2 melhores criaturas ficam nos slots, a seguidora continua seguindo, e o ovo chocando volta para a mochila.
+- [x] Zera dinheiro (coletado, a coletar e offline), Velocidade e esteira.
+- [x] Slots, criaturas, seguidora e ovos chocando não mudam.
 - [x] 2x, 4x e 8x na renda; esteira multiplicada, também na placa.
 - [x] Recusas: tutorial, sem dinheiro, ovo roubado, luta do chefe e depois do terceiro.
 - [x] Save da versão 5 convertido sem perder nada.
