@@ -1,5 +1,6 @@
 --!strict
 -- Atalhos de teste, criados só no Studio. Uso: ServerStorage.Dev:Invoke("comando", ...)
+-- Os do dia a dia estão explicados em Comandos_de_Teste.md.
 local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -30,6 +31,27 @@ function DevTools.create(services: { [string]: any })
 			end
 		end
 		services.DataService.markChanged(player)
+	end
+
+	-- Abre na hora o ovo de um slot do templo, só ele.
+	function commands.hatchSlot(player: Player, slot: number)
+		for _, item in services.DataService.get(player).items do
+			if item.kind == "egg" and item.slot == slot then
+				item.hatchAt = os.time()
+				services.TempleService.hatchReady(player, slot)
+				return
+			end
+		end
+		error(`não há ovo no slot {slot}`)
+	end
+
+	-- Soma ao que o jogador já tem.
+	function commands.giveMoney(player: Player, amount: number)
+		services.EconomyService.addMoney(player, amount)
+	end
+
+	function commands.giveVelocidade(player: Player, amount: number)
+		services.SpeedService.addVelocidade(player, amount)
 	end
 
 	function commands.setVelocidade(player: Player, value: number)

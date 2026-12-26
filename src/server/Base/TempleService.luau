@@ -461,14 +461,14 @@ function TempleService.addCreature(player: Player, regionId: number, rarity: str
 	return true
 end
 
-function TempleService.hatchReady(player: Player)
+function TempleService.hatchReady(player: Player, slot: number?)
 	local data = services.DataService.get(player)
 	if not data or not displays[player] then
 		return
 	end
 	local ready: { Types.Egg } = {}
 	for _, item in data.items do
-		if item.kind == "egg" and isReady(item) then
+		if item.kind == "egg" and isReady(item) and (not slot or item.slot == slot) then
 			table.insert(ready, item)
 		end
 	end

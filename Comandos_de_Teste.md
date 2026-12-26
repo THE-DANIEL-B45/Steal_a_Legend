@@ -1,0 +1,55 @@
+# Comandos de teste
+
+Funcionam só no Studio. No jogo publicado eles não existem.
+
+## Como usar
+1. Aperte **Play** e espere o personagem aparecer.
+2. Mude a visão para o **servidor**: botão "Client/Server" (Cliente/Servidor) na barra de teste do Studio.
+3. Cole o comando na **barra de comandos**, troque o número e aperte Enter. Se ela não aparece, ative a "Command Bar" no Studio.
+4. Volte para a visão do cliente para jogar.
+
+> **Atenção:** os comandos mudam o seu save de verdade. Para testar sem salvar, veja "Testar sem mexer no save".
+
+## Comandos
+
+### Começar a luta do chefe
+O número é em quantos segundos a luta começa. Dentro desse tempo, entre na luta pelo aviso na tela. É preciso ter terminado o tutorial e ter uma criatura.
+```lua
+game.ServerStorage.Dev:Invoke("bossIn", 15)
+```
+
+### Ganhar dinheiro
+Soma ao que você já tem. Escreva o número sem pontos.
+```lua
+game.ServerStorage.Dev:Invoke("giveMoney", game.Players:GetPlayers()[1], 1000000)
+```
+
+### Ganhar Velocidade
+Soma à que você já tem.
+```lua
+game.ServerStorage.Dev:Invoke("giveVelocidade", game.Players:GetPlayers()[1], 5000)
+```
+
+### Abrir o ovo de um slot
+O número é o slot do templo, de 1 a 8. O ovo precisa já estar no slot. Os outros ovos não mudam.
+```lua
+game.ServerStorage.Dev:Invoke("hatchSlot", game.Players:GetPlayers()[1], 1)
+```
+
+## Testar sem mexer no save
+Com o jogo **parado**, antes do Play, cole:
+```lua
+game.ServerStorage:SetAttribute("TestData", true)
+```
+Você entra como jogador novo, e nada é salvo. Para voltar ao normal, pare o jogo e cole:
+```lua
+game.ServerStorage:SetAttribute("TestData", nil)
+```
+
+## Se der erro
+| Mensagem | O que fazer |
+|---|---|
+| `Dev is not a valid member of ServerStorage` | Você está na visão do cliente, ou o jogo está parado. Aperte Play e mude para o servidor. |
+| `não há ovo no slot` | Coloque um ovo nesse slot antes, ou confira o número. |
+
+Com mais de um jogador no teste, `GetPlayers()[1]` é o primeiro que entrou. Para outro, use `game.Players.NomeDoJogador` no lugar.

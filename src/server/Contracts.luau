@@ -67,7 +67,7 @@ export type TempleService = Service & {
 	getBestCreature: (player: Player) -> Types.Creature?, -- maior renda, no templo ou na mochila
 	setFighter: (player: Player, creature: Types.Creature?) -> (), -- aparece no lugar da seguidora; nil = volta a ela
 	addCreature: (player: Player, regionId: number, rarity: string) -> boolean, -- sorteada, já chocada, na mochila
-	hatchReady: (player: Player) -> (), -- choca os ovos prontos sem o jogador interagir
+	hatchReady: (player: Player, slot: number?) -> (), -- choca os ovos prontos, ou só o do slot, sem o jogador interagir
 }
 
 export type SpeedService = Service & {
