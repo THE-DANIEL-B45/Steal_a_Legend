@@ -56,6 +56,15 @@ local regions: { Region } = {
 		eggCount = 6,
 		eggSide = "Left",
 	},
+	{
+		name = "Deserto Egípcio",
+		guardian = "Esfinge",
+		requirement = 120000, -- [TESTAR]
+		moveMultiplier = 2, -- [TESTAR]
+		baseIncome = 31250, -- [TESTAR]
+		eggCount = 6,
+		eggSide = "Right",
+	},
 }
 
 return regions

@@ -1,7 +1,6 @@
 --!strict
 -- Desenha o veneno de Jörmungandr: círculos de aviso, gotas voando da boca dele e poças no chão.
 -- Os acertos são do servidor.
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -17,17 +16,8 @@ local FADE_SECONDS = 0.3
 
 local VenomView = {}
 
--- Só as linhas lançadas contra o jogador local.
-local mine: { [Folder]: boolean } = {}
-
 function VenomView.show(targetId: number, from: Vector3, landsAt: number, spots: { Vector3 })
-	local folder = Instance.new("Folder")
-	folder.Name = "Venom"
-	folder.Parent = Workspace
-	if targetId == Players.LocalPlayer.UserId then
-		mine[folder] = true
-	end
-
+	local folder = EffectParts.chaseFolder("Venom", targetId)
 	local mouth = from * Vector3.new(1, 0, 1) + Vector3.yAxis * MOUTH_HEIGHT
 	local puddles: { Part }, drops: { Part } = {}, {}
 	for index, spot in spots do
@@ -63,18 +53,7 @@ function VenomView.show(targetId: number, from: Vector3, landsAt: number, spots:
 		end
 		RunService.PreRender:Wait()
 	end
-	mine[folder] = nil
 	folder:Destroy()
-end
-
--- Fim da perseguição: o veneno lançado contra o jogador deixa de acertar, então some.
-function VenomView.chaseChanged(regionId: number?)
-	if not regionId then
-		for folder in mine do
-			folder:Destroy()
-		end
-		table.clear(mine)
-	end
 end
 
 return VenomView

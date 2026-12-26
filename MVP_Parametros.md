@@ -39,18 +39,19 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Distância da linha segura aos ovos da região 3 | 225 a 240, lado esquerdo | Provisório |
 | Distância da linha segura aos ovos da região 4 | 315 a 330, lado direito | Provisório |
 | Distância da linha segura aos ovos da região 5 | 405 a 420, lado esquerdo | Provisório |
+| Distância da linha segura aos ovos da região 6 | 495 a 510, lado direito | Provisório |
 
 Com 7 regiões de 90 studs e multiplicador 2,2, ir e voltar pelo corredor inteiro leva cerca de 35 s, abaixo da meta de 1 minuto do GDD, que está marcada como [TESTAR].
 
 ## 3. Regiões (`RegionConfig`)
 
-| Parâmetro | Região 1 | Região 2 | Região 3 | Região 4 | Região 5 | Origem |
-|---|---|---|---|---|---|---|
-| Guardião | Ent Ancestral | Minotauro | Ciclope | Kraken | Jörmungandr | GDD |
-| Requisito de Velocidade | 5 | 200 | 1.000 | 5.000 | 25.000 | GDD [TESTAR] |
-| Multiplicador de movimento da criatura | 1,0 | 1,2 | 1,4 | 1,6 | 1,8 | GDD [TESTAR] |
-| Renda base por segundo (5x a cada região) | 10 | 50 | 250 | 1.250 | 6.250 | GDD [TESTAR] |
-| Ovos | 6 | 6 | 6 | 6 | 6 | GDD |
+| Parâmetro | Região 1 | Região 2 | Região 3 | Região 4 | Região 5 | Região 6 | Origem |
+|---|---|---|---|---|---|---|---|
+| Guardião | Ent Ancestral | Minotauro | Ciclope | Kraken | Jörmungandr | Esfinge | GDD |
+| Requisito de Velocidade | 5 | 200 | 1.000 | 5.000 | 25.000 | 120.000 | GDD [TESTAR] |
+| Multiplicador de movimento da criatura | 1,0 | 1,2 | 1,4 | 1,6 | 1,8 | 2,0 | GDD [TESTAR] |
+| Renda base por segundo (5x a cada região) | 10 | 50 | 250 | 1.250 | 6.250 | 31.250 | GDD [TESTAR] |
+| Ovos | 6 | 6 | 6 | 6 | 6 | 6 | GDD |
 
 ## 4. Ovos (`EggConfig`)
 
@@ -98,14 +99,14 @@ Cada ovo recebe no máximo um modificador (Provisório).
 
 Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem modificador e com qualidade Normal.
 
-| Raridade | Região 1 | Renda | Região 2 | Renda | Região 3 | Renda | Região 4 | Renda | Região 5 | Renda |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Comum | Fada | 10/s | Sátiro | 50/s | Salamandra | 250/s | Peixe Abissal | 1.250/s | Ratatoskr | 6.250/s |
-| Incomum | Centauro | 15/s | Harpia | 75/s | Cão Infernal | 375/s | Hipocampo | 1.875/s | Troll | 9.375/s |
-| Raro | Basilisco | 20/s | Cérbero | 100/s | Elemental de Lava | 500/s | Sereia | 2.500/s | Valquíria | 12.500/s |
-| Épico | Grifo | 35/s | Quimera | 175/s | Ifrit | 875/s | Serpente Marinha | 4.375/s | Gigante de Gelo | 21.875/s |
-| Lendário | Pégaso | 50/s | Medusa | 250/s | Dragão de Fogo | 1.250/s | Megalodon | 6.250/s | Dragão de Gelo | 31.250/s |
-| Mítico | Unicórnio | 80/s | Hidra | 400/s | Fênix | 2.000/s | Leviatã | 10.000/s | Fenrir | 50.000/s |
+| Raridade | Região 1 | Renda | Região 2 | Renda | Região 3 | Renda | Região 4 | Renda | Região 5 | Renda | Região 6 | Renda |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Comum | Fada | 10/s | Sátiro | 50/s | Salamandra | 250/s | Peixe Abissal | 1.250/s | Ratatoskr | 6.250/s | Escaravelho Gigante | 31.250/s |
+| Incomum | Centauro | 15/s | Harpia | 75/s | Cão Infernal | 375/s | Hipocampo | 1.875/s | Troll | 9.375/s | Gato Sagrado | 46.875/s |
+| Raro | Basilisco | 20/s | Cérbero | 100/s | Elemental de Lava | 500/s | Sereia | 2.500/s | Valquíria | 12.500/s | Ammit | 62.500/s |
+| Épico | Grifo | 35/s | Quimera | 175/s | Ifrit | 875/s | Serpente Marinha | 4.375/s | Gigante de Gelo | 21.875/s | Djinn | 109.375/s |
+| Lendário | Pégaso | 50/s | Medusa | 250/s | Dragão de Fogo | 1.250/s | Megalodon | 6.250/s | Dragão de Gelo | 31.250/s | Serpente Apep | 156.250/s |
+| Mítico | Unicórnio | 80/s | Hidra | 400/s | Fênix | 2.000/s | Leviatã | 10.000/s | Fenrir | 50.000/s | Anúbis | 250.000/s |
 
 **Fórmula (GDD):** renda = base da região × (raridade + modificador + qualidade).
 
@@ -187,6 +188,21 @@ O primeiro sempre brota onde o jogador vai estar se continuar reto. Cada tentác
 | Altura dos pés que passa por cima | mais de 1 | Provisório |
 
 A linha atravessa o corredor de parede a parede. A abertura pode ficar longe demais para dar tempo; aí é preciso pular.
+
+### Portais da Esfinge
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Do começo da perseguição até os primeiros | 2 s | Provisório |
+| De um grupo até o próximo | 5 s | GDD |
+| Portais por grupo | 3, um deles azul | GDD |
+| Quem corre reto chega neles em | 2 s, em qualquer velocidade | Provisório |
+| Tempo abertos | 4 s; quem não passou é pego | Provisório |
+| Tamanho de cada portal | 9 de largura, 10 de altura | Provisório |
+| Distância entre os centros | 11 | Provisório |
+| Folga do azul além da borda | 1 | Provisório |
+| Distância mínima da linha segura | 6 | Provisório |
+
+Não há outro aviso no chão: os próprios portais aparecem 2 s antes. Eles não têm colisão.
 
 ## 7. Velocidade e esteira (`SpeedConfig`)
 

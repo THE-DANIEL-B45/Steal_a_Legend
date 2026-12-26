@@ -265,6 +265,8 @@ test("no requisito escapa; muito abaixo é alcançado", function()
 	assert(not escapes(4, 1000, 16), "região 4 com 1000")
 	assert(escapes(5, 25000, 16), "região 5 com 25000")
 	assert(not escapes(5, 5000, 16), "região 5 com 5000")
+	assert(escapes(6, 120000, 16), "região 6 com 120000")
+	assert(not escapes(6, 25000, 16), "região 6 com 25000")
 end)
 
 test("no requisito o guardião é um pouco mais lento, mas não para", function()
@@ -308,6 +310,18 @@ test("veneno de Jörmungandr: dá para pular a linha, e só pela abertura se pas
 	local airSeconds = 2 * math.sqrt(2 * 7.2 / 196.2) -- pulo e gravidade padrão do Roblox
 	assert(venom.width + 2 * venom.jitter < airSeconds * PlayerConfig.baseWalkSpeed * 0.7, "linha grossa demais")
 	assert(venom.spacing ^ 2 + (2 * venom.jitter) ^ 2 < venom.width ^ 2, "fresta entre duas poças")
+end)
+
+test("portais da Esfinge: um grupo por vez, e o azul mais longe dá tempo", function()
+	local portals = GuardianConfig.portals
+	assert(portals.openSeconds + 0.4 < portals.intervalSeconds, "dois grupos ao mesmo tempo")
+	assert(portals.width < portals.spacing, "portais encostados")
+	-- Jogador na parede: a fila fica toda para um lado dele.
+	local wall = WorldConfig.corridorWidth / 2
+	local sideways = wall - (wall - 2 * portals.spacing - portals.width / 2)
+	local forward = PlayerConfig.baseWalkSpeed * portals.arriveSeconds
+	local seconds = math.sqrt(sideways ^ 2 + forward ^ 2) / PlayerConfig.baseWalkSpeed
+	assert(seconds + 0.5 < portals.openSeconds, `{seconds} s até o azul`)
 end)
 
 -- Com os slots que se pode ter naquela região, todos com uma criatura Incomum dela.

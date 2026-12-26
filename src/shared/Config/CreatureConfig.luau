@@ -38,6 +38,13 @@ local creatures: { Creature } = {
 	{ id = "gigante_gelo", name = "Gigante de Gelo", regionId = 5, rarity = "Épico" },
 	{ id = "dragao_gelo", name = "Dragão de Gelo", regionId = 5, rarity = "Lendário" },
 	{ id = "fenrir", name = "Fenrir", regionId = 5, rarity = "Mítico" },
+
+	{ id = "escaravelho_gigante", name = "Escaravelho Gigante", regionId = 6, rarity = "Comum" },
+	{ id = "gato_sagrado", name = "Gato Sagrado", regionId = 6, rarity = "Incomum" },
+	{ id = "ammit", name = "Ammit", regionId = 6, rarity = "Raro" },
+	{ id = "djinn", name = "Djinn", regionId = 6, rarity = "Épico" },
+	{ id = "serpente_apep", name = "Serpente Apep", regionId = 6, rarity = "Lendário" },
+	{ id = "anubis", name = "Anúbis", regionId = 6, rarity = "Mítico" },
 }
 
 return creatures

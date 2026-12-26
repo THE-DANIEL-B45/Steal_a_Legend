@@ -22,7 +22,7 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 8 | Caixotes | Feito |
 | 9 | Ganho offline | Feito, aguardando feedback |
 | 10 | Chefe | Feito, aguardando feedback |
-| 11 | Regiões 3 a 7 | Regiões 3 a 5 feitas; 5 aguardando feedback; 6 e 7 a fazer |
+| 11 | Regiões 3 a 7 | Regiões 3 a 6 feitas; 6 aguardando feedback; 7 a fazer |
 | 12 | Compras com Robux | A conversar |
 | 13 | Rebirth | A conversar |
 
@@ -207,13 +207,22 @@ Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
 - [ ] Vários jogadores na região 5 ao mesmo tempo.
 - [ ] Celular de verdade.
 
+**Região 6, Deserto Egípcio (Esfinge).** Decidido: portais a cada 5 s; vermelho e não passar por nenhum contam como golpe. **Testes:**
+- [x] Passar pelo azul: seguro nas 18 vezes, em 4 fugas, com movimento de 1x e 2x. Uma delas correndo encostado na parede.
+- [x] Passar pelo vermelho: knockback e o ovo cai.
+- [x] Dar a volta por fora, ou demorar 4 s sem passar: a Esfinge salta e o ovo cai.
+- [x] Com 25.000 de Velocidade, a Esfinge alcança.
+- [x] Ovo da região 6 choca e entra no Índice.
+- [x] Os portais e o veneno somem da tela quando a perseguição acaba.
+- [ ] Vários jogadores na região 6 ao mesmo tempo.
+- [ ] Celular de verdade.
+
 **Rebalanceamento (26/12/2026):** prêmios de dinheiro menores (tempo jogado, Diário e Índice) e slots 5 a 8 mais caros. Valores e simulação em `MVP_Parametros.md`.
 
-**Decidido para as próximas (26/12/2026):**
-- **Esfinge (região 6):** três portais na frente do jogador, um azul e dois vermelhos. Vermelho causa knockback, azul não faz nada, e quem não passa por nenhum é pego.
+**Decidido para a próxima (26/12/2026):**
 - **Oni (região 7):** bate no chão, e um rastro de terra, como um terremoto, vem na direção do jogador.
 
-**[DECIDIR] antes de cada uma:** o knockback do portal vermelho e o rastro do Oni contam como golpe?
+**[DECIDIR] antes de começar:** como o jogador escapa do rastro do Oni, e se ele conta como golpe.
 
 ### 12. Compras com Robux
 2x Dinheiro, pacotes de dinheiro e slots, com recibo salvo para nunca cobrar sem entregar.

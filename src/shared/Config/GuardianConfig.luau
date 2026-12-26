@@ -78,4 +78,18 @@ return table.freeze({
 		gap = 12, -- abertura
 		height = 1, -- pés acima disso passam por cima
 	}),
+
+	-- Portais da Esfinge: três, um deles seguro. [TESTAR], menos o que está marcado como decidido.
+	portals = table.freeze({
+		regionId = 6,
+		firstDelaySeconds = 2, -- do começo da perseguição até os primeiros
+		intervalSeconds = 5, -- decidido: do começo de um grupo até o próximo
+		arriveSeconds = 2, -- quem corre reto chega aos portais neste tempo
+		openSeconds = 4, -- quem não passou até aqui é pego
+		width = 9, -- com as colunas
+		height = 10,
+		spacing = 11, -- entre os centros
+		safeMargin = 1, -- folga do azul além da borda
+		exitMargin = 6, -- não abrem mais perto da linha segura que isto
+	}),
 })

@@ -33,6 +33,7 @@ local EVENTS = {
 	"TentaclesRising", -- (risesAt: number, spots: { Vector3 }) tentáculos do Kraken
 	"TentacleGrabbed", -- (risesAt: number, index: number) um deles prendeu o jogador
 	"VenomSpat", -- (targetId: number, from: Vector3, landsAt: number, spots: { Vector3 }) veneno de Jörmungandr
+	"PortalsOpened", -- (targetId: number, closesAt: number, spots: { Vector3 }, safeIndex: number) portais da Esfinge
 	"EggHatched", -- (creature: Types.Creature, isNew: boolean)
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)

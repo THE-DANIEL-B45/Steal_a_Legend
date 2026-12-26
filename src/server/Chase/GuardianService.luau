@@ -16,6 +16,7 @@ local Remotes = require(Shared.Remotes)
 local Contracts = require(script.Parent.Parent.Contracts)
 local getLiving = require(script.Parent.getLiving)
 local Charge = require(script.Parent.Charge)
+local Portals = require(script.Parent.Portals)
 local Rocks = require(script.Parent.Rocks)
 local Tentacles = require(script.Parent.Tentacles)
 local Venom = require(script.Parent.Venom)
@@ -26,6 +27,7 @@ local RUNNING_ABILITIES: { [number]: { module: any, config: any } } = {
 	[GuardianConfig.rocks.regionId] = { module = Rocks, config = GuardianConfig.rocks },
 	[GuardianConfig.tentacles.regionId] = { module = Tentacles, config = GuardianConfig.tentacles },
 	[GuardianConfig.venom.regionId] = { module = Venom, config = GuardianConfig.venom },
+	[GuardianConfig.portals.regionId] = { module = Portals, config = GuardianConfig.portals },
 }
 
 type Run = {
@@ -43,6 +45,7 @@ type Guardian = {
 	queue: { Run },
 	current: Run?,
 	rushing: boolean, -- avançando até ficar recoverDistance atrás do alvo
+	pouncing: boolean, -- saltando sobre o alvo: o golpe é certo
 	charge: Charge.Charge?,
 	volleys: { any }, -- ataques de RUNNING_ABILITIES em andamento
 	nextAbilityAt: number, -- os.clock()
@@ -91,6 +94,7 @@ end
 
 local function clearCurrent(guardian: Guardian)
 	stopCharge(guardian)
+	guardian.pouncing = false
 	table.clear(guardian.volleys)
 	local run = guardian.current
 	if run then
@@ -146,7 +150,7 @@ local function updateCharge(guardian: Guardian, run: Run, charge: Charge.Charge,
 	end
 end
 
--- Devolve true quando o perseguido foi golpeado.
+-- Devolve true quando o perseguido foi golpeado ou vai ser, pelo salto.
 local function updateAbility(guardian: Guardian, run: Run, root: BasePart): boolean
 	local ability = RUNNING_ABILITIES[guardian.regionId]
 	if not ability then
@@ -159,6 +163,10 @@ local function updateAbility(guardian: Guardian, run: Run, root: BasePart): bool
 			table.clear(guardian.volleys)
 			hit(run, vector)
 			return true
+		elseif outcome == "caught" then
+			table.clear(guardian.volleys)
+			guardian.pouncing = true
+			return true
 		elseif outcome == "grab" then
 			services.CombatService.hold(player, vector, ability.config.holdSeconds)
 		elseif outcome == "over" then
@@ -167,7 +175,7 @@ local function updateAbility(guardian: Guardian, run: Run, root: BasePart): bool
 	end
 	if os.clock() >= guardian.nextAbilityAt and not services.CombatService.isHeld(player) then
 		guardian.nextAbilityAt = os.clock() + ability.config.intervalSeconds
-		local volley = ability.module.start(player, root, guardian.position)
+		local volley = ability.module.start(player, root, guardian.position, services.SpeedService.getWalkSpeed(player))
 		if volley then
 			table.insert(guardian.volleys, volley)
 		end
@@ -198,6 +206,14 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 		-- Atrás é para o fundo do corredor, longe da zona segura.
 		local behind = corridor.clamp(target - Vector3.zAxis * GuardianConfig.recoverDistance, GuardianConfig.corridorMargin)
 		guardian.rushing = not moveTowards(guardian, behind, GuardianConfig.rushSpeed * dt, 0)
+		return
+	end
+
+	if guardian.pouncing then
+		if moveTowards(guardian, target, GuardianConfig.rushSpeed * dt, GuardianConfig.hitDistance) then
+			guardian.pouncing = false
+			hit(run, flatten(target - guardian.position))
+		end
 		return
 	end
 
@@ -264,6 +280,7 @@ function GuardianService.start()
 			queue = {},
 			current = nil,
 			rushing = false,
+			pouncing = false,
 			charge = nil,
 			volleys = {},
 			nextAbilityAt = 0,

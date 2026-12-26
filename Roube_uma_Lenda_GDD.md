@@ -1,6 +1,6 @@
 # Roube uma Lenda — Game Design Document
 
-**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as regiões 1 a 5, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline e chefe; próximos sistemas em `Fase2_Plano.md`
+**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as regiões 1 a 6, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline e chefe; próximos sistemas em `Fase2_Plano.md`
 
 **Legenda:** texto sem marca é decisão fechada · **[TESTAR]** valor de exemplo, precisa de balanceamento · **[PROPOSTA]** sugestão ainda não aprovada · **[DECIDIR]** em aberto
 
@@ -145,7 +145,7 @@ A contagem de golpes zera quando o ovo volta ao ninho ou muda de dono. Golpes de
 | 3 | Ciclope | A cada 3,5 s, várias pedras com o dobro do tamanho do jogador caem do céu, espalhadas ao acaso em volta dele e um pouco à frente. Círculos vermelhos no chão avisam 1 s antes, e uma delas sempre mira onde ele vai estar se continuar reto. As pedras quebram ao bater no chão. Ser atingido conta como um golpe do guardião. O Ciclope continua correndo enquanto elas caem. |
 | 4 | Kraken | Persegue enquanto 3 a 5 tentáculos por vez brotam do chão à frente do jogador, em lugares aleatórios. Círculos vermelhos avisam 1 s antes, e os tentáculos ficam 3 s. Encostar em um prende o jogador por 1,5 s, sem contar como golpe: o golpe só vem se o Kraken alcançar. |
 | 5 | Jörmungandr | A cada 4 s, cospe veneno, que forma uma linha de poças atravessando o caminho do jogador. Círculos vermelhos avisam 1 s antes, e as poças ficam 4 s. Cada linha tem uma abertura, e a posição das poças e da abertura é sempre aleatória. O jogador pula por cima da linha ou passa pela abertura. Pisar em uma poça conta como um golpe do guardião. |
-| 6 | Esfinge | Três portais aparecem na frente do jogador: um azul e dois vermelhos. Passar por um vermelho causa knockback; pelo azul, não acontece nada. Se ele não passar por nenhum, a Esfinge o pega. |
+| 6 | Esfinge | A cada 5 s, três portais aparecem lado a lado na frente do jogador, no caminho da saída: um azul e dois vermelhos, com o azul em posição sorteada. Passar pelo azul é seguro. Passar por um vermelho causa knockback e conta como um golpe do guardião. Se ele não passar por nenhum, dando a volta ou demorando, a Esfinge salta sobre ele, o que também conta como golpe. |
 | 7 | Oni | Bate no chão, e um rastro de terra levantada, como um terremoto, vem na direção do jogador. |
 
 Toda habilidade deve ter um aviso visual e sonoro antes de acertar, para o erro parecer justo. 
@@ -475,7 +475,7 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 - [x] Jörmungandr: linhas de poças de veneno, com abertura
 - [x] Esfinge: três portais, um azul e dois vermelhos
 - [x] Oni: pancada no chão com rastro de terremoto
-- [ ] Detalhes das habilidades das regiões 6 e 7 (`Fase2_Plano.md`, tópico 11)
+- [ ] Detalhes da habilidade da região 7 (`Fase2_Plano.md`, tópico 11)
 - [ ] Raridade de cada criatura
 - [ ] Balanceamento: velocidade, esteira, renda, preços, chances, tempos e dificuldade do chefe
 - [ ] Rever a renda de 5x por região quando todos os sistemas estiverem prontos

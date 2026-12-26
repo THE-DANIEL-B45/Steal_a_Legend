@@ -695,6 +695,157 @@ local creatures: { [string]: Shape } = {
 			},
 		},
 	},
+
+	escaravelho_gigante = {
+		palette = {
+			shell = rgb(35, 110, 130),
+			gold = rgb(235, 185, 60),
+			legs = rgb(30, 40, 55),
+			orb = rgb(245, 130, 50),
+		},
+		groups = {
+			{
+				{ size = v3(1.8, 0.8, 2.4), at = v3(0, 1, 0.3), color = "legs" },
+				{ size = v3(1.05, 1, 2.3), at = v3(0.54, 1.7, 0.5), angles = v3(0, 0, -10), mirror = true, color = "shell" },
+				{ size = v3(0.15, 1.1, 2.2), at = v3(0, 1.8, 0.5), color = "gold" },
+				{ size = v3(1.8, 0.9, 0.8), at = v3(0, 1.6, -1), color = "gold" },
+				{ size = v3(1.2, 0.7, 0.7), at = v3(0, 1.4, -1.7), color = "shell" },
+				{ size = v3(0.2, 0.9, 0.2), at = v3(0.35, 2, -1.9), angles = v3(-25, 0, -15), mirror = true, color = "gold" },
+				{ size = v3(1.1, 0.25, 0.25), at = v3(1.4, 0.6, -0.7), angles = v3(0, 20, -35), mirror = true, color = "legs" },
+				{ size = v3(1.1, 0.25, 0.25), at = v3(1.4, 0.6, 0.3), angles = v3(0, 0, -35), mirror = true, color = "legs" },
+				{ size = v3(1.1, 0.25, 0.25), at = v3(1.4, 0.6, 1.2), angles = v3(0, -20, -35), mirror = true, color = "legs" },
+				{ shape = "Sphere", size = v3(0.8, 0.8, 0.8), at = v3(0, 2.9, -0.9), color = "orb" },
+			},
+		},
+	},
+	gato_sagrado = {
+		palette = {
+			fur = rgb(50, 48, 62),
+			gold = rgb(240, 190, 65),
+			eyes = rgb(90, 235, 170),
+			cloth = rgb(45, 120, 190),
+		},
+		groups = {
+			{
+				{ size = v3(1.2, 1.8, 1.1), at = v3(0, 1.5, 0.4), color = "fur" },
+				{ size = v3(0.4, 1.7, 0.4), at = v3(0.35, 0.85, -0.3), mirror = true, color = "fur" },
+				{ size = v3(0.6, 0.7, 1.2), at = v3(0.6, 0.35, 0.6), mirror = true, color = "fur" },
+				{ size = v3(1.1, 0.35, 1.1), at = v3(0, 2.4, 0.1), color = "gold" },
+				{ size = v3(0.8, 0.5, 0.2), at = v3(0, 2.1, -0.4), color = "cloth" },
+				{ size = v3(1.2, 1, 1.1), at = v3(0, 3.1, -0.1), color = "fur" },
+				{ size = v3(0.5, 0.35, 0.3), at = v3(0, 2.85, -0.75), color = "fur" },
+				{ size = v3(0.3, 0.2, 0.1), at = v3(0.3, 3.2, -0.66), mirror = true, color = "eyes" },
+				{ size = v3(0.35, 0.7, 0.25), at = v3(0.4, 3.9, 0), angles = v3(0, 0, -8), mirror = true, color = "fur" },
+				{ size = v3(0.12, 0.35, 0.3), at = v3(0.62, 3.75, 0), mirror = true, color = "gold" },
+				{ size = v3(0.3, 2, 0.3), at = v3(0, 1.6, 1.4), angles = v3(25, 0, 0), color = "fur" },
+			},
+		},
+	},
+	ammit = {
+		palette = {
+			body = rgb(165, 125, 75),
+			legs = rgb(120, 125, 130),
+			head = rgb(85, 130, 70),
+			mane = rgb(205, 120, 45),
+			teeth = rgb(250, 245, 225),
+			eyes = rgb(255, 210, 50),
+		},
+		groups = {
+			{
+				{ size = v3(1.9, 1.7, 3.2), at = v3(0, 1.9, 0.4), color = "body" },
+				{ size = v3(0.7, 1.2, 0.8), at = v3(0.6, 0.6, -0.8), mirror = true, color = "body" },
+				{ size = v3(0.9, 1.3, 1), at = v3(0.6, 0.65, 1.5), mirror = true, color = "legs" },
+				{ size = v3(2, 1.2, 1), at = v3(0, 1.9, 1.7), color = "legs" },
+				{ size = v3(2.3, 2.2, 0.9), at = v3(0, 2.6, -1.2), color = "mane" },
+				{ size = v3(1.3, 0.9, 1.2), at = v3(0, 2.9, -1.9), color = "head" },
+				{ size = v3(0.9, 0.45, 1.6), at = v3(0, 2.9, -3), color = "head" },
+				{ size = v3(0.8, 0.3, 1.4), at = v3(0, 2.4, -2.8), angles = v3(12, 0, 0), color = "head" },
+				{ size = v3(0.85, 0.15, 1.3), at = v3(0, 2.65, -2.95), color = "teeth" },
+				{ size = v3(0.25, 0.3, 0.3), at = v3(0.4, 3.45, -2), mirror = true, color = "eyes" },
+				{ size = v3(0.3, 0.3, 1.2), at = v3(0, 2, 2.6), angles = v3(-20, 0, 0), color = "legs" },
+			},
+		},
+	},
+	djinn = {
+		palette = {
+			skin = rgb(70, 120, 215),
+			smoke = rgb(130, 175, 245),
+			gold = rgb(245, 195, 70),
+			cloth = rgb(170, 60, 160),
+			eyes = rgb(255, 245, 170),
+		},
+		groups = {
+			{
+				{ size = v3(1.7, 1.5, 1), at = v3(0, 3.4, 0), color = "skin" },
+				{ size = v3(1.4, 0.8, 1), at = v3(0, 2.4, 0.1), color = "cloth" },
+				{ size = v3(1.1, 0.7, 0.9), at = v3(0, 1.7, 0.2), color = "smoke" },
+				{ size = v3(0.8, 0.7, 0.7), at = v3(0, 1.1, 0.4), angles = v3(0, 25, 0), color = "smoke" },
+				{ size = v3(0.5, 0.7, 0.5), at = v3(0, 0.5, 0.2), angles = v3(0, 50, 0), color = "smoke" },
+				{ size = v3(1.75, 0.3, 1.1), at = v3(0, 2.75, 0), color = "gold" },
+				{ size = v3(1, 1, 0.95), at = v3(0, 4.7, -0.1), color = "skin" },
+				{ size = v3(1.2, 0.5, 1.15), at = v3(0, 5.3, -0.05), color = "cloth" },
+				{ shape = "Sphere", size = v3(0.4, 0.5, 0.3), at = v3(0, 5.4, -0.6), color = "gold" },
+				{ size = v3(0.25, 0.15, 0.1), at = v3(0.25, 4.8, -0.6), mirror = true, color = "eyes" },
+				{ size = v3(0.3, 0.6, 0.3), at = v3(0, 4.05, -0.5), color = "cloth" },
+				{ size = v3(0.55, 1.2, 0.6), at = v3(1.15, 3.5, -0.1), angles = v3(0, 0, 15), mirror = true, color = "skin" },
+				{ size = v3(1.3, 0.45, 0.45), at = v3(0.4, 3, -0.75), angles = v3(0, 0, 10), mirror = true, color = "skin" },
+				{ size = v3(0.65, 0.3, 0.7), at = v3(1.2, 3, -0.1), mirror = true, color = "gold" },
+			},
+		},
+	},
+	serpente_apep = {
+		palette = {
+			scales = rgb(95, 35, 50),
+			belly = rgb(235, 175, 90),
+			spikes = rgb(30, 25, 35),
+			eyes = rgb(255, 240, 90),
+			sun = rgb(255, 150, 40),
+		},
+		groups = {
+			COIL,
+			{
+				{ size = v3(1, 2.8, 1), at = v3(0, 2.8, 0.4), color = "scales" },
+				{ size = v3(0.7, 2.6, 0.1), at = v3(0, 2.8, -0.15), color = "belly" },
+				{ size = v3(2.8, 1.8, 0.4), at = v3(0, 4, 0.4), color = "scales" },
+				{ size = v3(2, 1.3, 0.1), at = v3(0, 4, 0.15), color = "belly" },
+				{ size = v3(1.3, 0.9, 1.8), at = v3(0, 4.9, -0.3), color = "scales" },
+				{ size = v3(0.9, 0.2, 1.2), at = v3(0, 4.4, -0.6), color = "belly" },
+				{ size = v3(0.15, 0.3, 0.35), at = v3(0.62, 5.1, -0.8), mirror = true, color = "eyes" },
+				{ size = v3(0.2, 0.9, 0.3), at = v3(0.4, 5.6, 0.3), angles = v3(30, 0, -15), mirror = true, color = "spikes" },
+				{ size = v3(0.15, 0.6, 0.15), at = v3(0.35, 4.1, -1.1), mirror = true, color = "spikes" },
+				{ shape = "Sphere", size = v3(0.9, 0.9, 0.9), at = v3(0, 6, -0.3), color = "sun" },
+			},
+		},
+	},
+	anubis = {
+		palette = {
+			body = rgb(40, 38, 50),
+			legs = rgb(40, 38, 50),
+			skin = rgb(40, 38, 50),
+			gold = rgb(245, 195, 65),
+			cloth = rgb(245, 240, 225),
+			eyes = rgb(70, 220, 255),
+		},
+		groups = {
+			ARMS,
+			{
+				{ size = v3(1.3, 1.5, 0.8), at = v3(0, 2.9, 0), color = "body" },
+				{ size = v3(0.45, 1.5, 0.5), at = v3(0.35, 0.75, 0), mirror = true, color = "legs" },
+				{ size = v3(1.4, 1, 0.9), at = v3(0, 1.8, 0), color = "cloth" },
+				{ size = v3(0.4, 1.1, 0.15), at = v3(0, 1.7, -0.5), color = "gold" },
+				{ size = v3(1.6, 0.5, 1), at = v3(0, 3.6, 0), color = "gold" },
+				{ size = v3(1, 1, 1), at = v3(0, 4.4, 0), color = "body" },
+				{ size = v3(0.5, 0.5, 1.1), at = v3(0, 4.2, -0.9), color = "body" },
+				{ size = v3(0.25, 0.15, 0.1), at = v3(0.27, 4.6, -0.52), mirror = true, color = "eyes" },
+				{ size = v3(0.3, 1.2, 0.25), at = v3(0.35, 5.4, 0.1), mirror = true, color = "body" },
+				{ size = v3(0.1, 0.8, 0.1), at = v3(0.35, 5.35, -0.05), mirror = true, color = "gold" },
+				{ size = v3(0.25, 1.4, 1.1), at = v3(0.6, 4, 0.15), mirror = true, color = "gold" },
+				{ size = v3(0.15, 4.8, 0.15), at = v3(1.1, 2.6, -0.5), color = "gold" },
+				{ size = v3(0.7, 0.2, 0.2), at = v3(1.1, 5, -0.5), color = "gold" },
+				{ shape = "Sphere", size = v3(0.6, 0.6, 0.6), at = v3(1.1, 5.4, -0.5), color = "eyes" },
+			},
+		},
+	},
 }
 
 -- A posição na lista é o número da região.
@@ -826,6 +977,36 @@ local guardians: { GuardianShape } = {
 			},
 		},
 	},
+	{ -- Esfinge
+		height = 15,
+		palette = {
+			fur = rgb(225, 175, 95),
+			stripe = rgb(45, 90, 170),
+			skin = rgb(205, 145, 90),
+			gold = rgb(250, 205, 75),
+			wings = rgb(245, 235, 210),
+			eyes = rgb(60, 230, 255),
+		},
+		groups = {
+			{
+				{ size = v3(6, 4.5, 10), at = v3(0, 4.8, 1.5), color = "fur" },
+				{ size = v3(1.8, 3, 2), at = v3(2, 1.5, -2.6), mirror = true, color = "fur" },
+				{ size = v3(2, 3, 2.4), at = v3(2, 1.5, 5), mirror = true, color = "fur" },
+				{ size = v3(2, 1, 2.6), at = v3(2, 0.5, -4), mirror = true, color = "fur" },
+				{ size = v3(4.6, 4, 3), at = v3(0, 7.8, -2.6), color = "fur" },
+				{ size = v3(4.8, 1, 3.2), at = v3(0, 8.8, -2.7), color = "gold" },
+				{ size = v3(3, 3.4, 3), at = v3(0, 11.2, -3), color = "skin" },
+				{ size = v3(4, 1.2, 3.8), at = v3(0, 13.3, -2.8), color = "stripe" },
+				{ size = v3(1, 4.6, 2.6), at = v3(2.1, 10.8, -2.6), angles = v3(0, 0, 8), mirror = true, color = "stripe" },
+				{ size = v3(1.1, 0.5, 2.7), at = v3(2.15, 10, -2.6), angles = v3(0, 0, 8), mirror = true, color = "gold" },
+				{ size = v3(0.6, 1.6, 0.6), at = v3(0, 14.1, -4.6), color = "gold" },
+				{ size = v3(0.7, 0.35, 0.2), at = v3(0.75, 11.6, -4.55), mirror = true, color = "eyes" },
+				{ size = v3(0.6, 1.3, 0.6), at = v3(0, 9.1, -4.4), color = "stripe" },
+				{ size = v3(0.5, 4.5, 6), at = v3(4, 8.4, 2), angles = v3(-20, 0, -30), mirror = true, color = "wings" },
+				{ size = v3(0.8, 0.8, 4), at = v3(0, 6, 7.6), angles = v3(35, 0, 0), color = "fur" },
+			},
+		},
+	},
 }
 
 -- Casca na cor do bioma, faixa na cor da raridade e bola no topo só com modificador.
@@ -836,6 +1017,7 @@ local egg = {
 		rgb(85, 45, 45), -- Forja Vulcânica
 		rgb(35, 95, 120), -- Atlantis
 		rgb(140, 170, 205), -- Reinos Nórdicos
+		rgb(205, 135, 50), -- Deserto Egípcio
 	},
 	rarityColors = {
 		["Comum"] = rgb(225, 225, 225),
