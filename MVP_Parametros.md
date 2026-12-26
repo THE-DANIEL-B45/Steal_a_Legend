@@ -225,21 +225,23 @@ O rastro do meio mira onde o jogador vai estar se continuar reto. Os rastros par
 |---|---|---|
 | 1 | 1 | Grátis |
 | 2 | 2 | 500 |
-| 3 | 4 | 2.500 |
-| 4 | 8 | 250.000 |
-| 5 | 15 | 2.500.000 |
-| 6 | 35 | 60.000.000 |
-| 7 | 100 | 1.200.000.000 |
+| 3 | 3 | 5.000 |
+| 4 | 5 | 2.000.000 |
+| 5 | 8 | 60.000.000 |
+| 6 | 14 | 2.000.000.000 |
+| 7 | 30 | 50.000.000.000 |
 
-Todos os níveis são provisórios. Do 3 em diante, cada nível serve para treinar até o requisito da região de mesmo número, e o preço sobe junto com a renda. Os níveis 4 e 5 custavam 10.000 e 40.000: na região 2 já dava para comprar os dois e chegar à região 3 em menos de 1 minuto de esteira.
+O ganho é multiplicado pelo rebirth (seção 8.1).
 
-| Até a região | Nível | Tempo, sem bolhas |
-|---|---|---|
-| 3 | 3 | 3 min |
-| 4 | 4 | 8 min |
-| 5 | 5 | 22 min |
-| 6 | 6 | 45 min |
-| 7 | 7 | 80 min |
+Todos os níveis são provisórios. Do 3 em diante, cada nível serve para treinar até o requisito da região de mesmo número, e o preço sobe junto com a renda, já com os rebirths.
+
+| Até a região | Nível | Rebirths feitos | Tempo, sem bolhas |
+|---|---|---|---|
+| 3 | 3 | 0 | 4 min |
+| 4 | 4 | 1 | 7 min |
+| 5 | 5 | 2 | 10 min |
+| 6 | 6 | 2 | 28 min |
+| 7 | 7 | 3 | 33 min |
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
@@ -257,9 +259,9 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Primeiro upgrade | 4 slots | GDD |
 | Preço do primeiro upgrade | 300 | Provisório |
 | Preço do 5º slot | 10.000 | Provisório |
-| Preço do 6º slot | 75.000 | Provisório |
-| Preço do 7º slot | 1.000.000 | Provisório |
-| Preço do 8º slot | 50.000.000 | Provisório |
+| Preço do 6º slot | 100.000 | Provisório |
+| Preço do 7º slot | 10.000.000 | Provisório |
+| Preço do 8º slot | 1.000.000.000 | Provisório |
 | Máximo de slots | 8 | Provisório |
 | Tempo segurando o botão para substituir | 1,5 s | Provisório |
 | Distância para usar um slot do templo | 12 | Provisório |
@@ -267,6 +269,29 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Valor de venda | 5× a renda por segundo, arredondado | GDD |
 | Distância para vender na loja | 14, com folga de 4 no servidor | Provisório |
 | Ganho offline | Ver seção 12 | GDD |
+
+### 8.1 Rebirth (`RebirthConfig`)
+
+| Rebirth | Preço | Dinheiro | Esteira |
+|---|---|---|---|
+| 1 | 500.000 | 2x | 2x |
+| 2 | 15.000.000 | 4x | 4x |
+| 3 | 400.000.000 | 8x | 8x |
+
+Quantidade: GDD. Preços e multiplicadores: provisórios.
+
+**Ritmo em uma simulação de jogador ativo** (mediana de 21 partidas; estimativa, não teste com jogadores). Ele rouba ou treina o tempo todo, acerta 80% das fugas e compra sempre o mais barato:
+
+| Chega à região | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|
+| Com os rebirths, no minuto | 3 | 10 | 27 | 60 | 109 | 174 |
+| Sem nenhum rebirth, no minuto | 3 | 10 | 29 | 83 | 238 | mais de 600 |
+
+| Rebirth | Feito no minuto | Recupera a Velocidade que tinha em |
+|---|---|---|
+| 1 | 15 | 8 min |
+| 2 | 45 | 12 min |
+| 3 | 85 | 15 min |
 
 ## 9. Bastão (`CombatConfig`)
 
@@ -350,7 +375,7 @@ A última coluna mostra que só cortar os prêmios não resolveria: os preços t
 | Antes, no minuto | 3 | 9 | 19 | 38 | 58 | 110 |
 | Agora, no minuto | 3 | 9 | 19 | 43 | 91 | 180 |
 
-A última compra (nível 7 da esteira) passou do minuto 46 para o 130. A simulação supõe que o jogador rouba ou treina o tempo todo e acerta 80% das fugas. Refazer a conta depois do rebirth.
+A última compra (nível 7 da esteira) passou do minuto 46 para o 130. A simulação supõe que o jogador rouba ou treina o tempo todo e acerta 80% das fugas. Estes valores já foram trocados pelos da seção 8.1, com o rebirth.
 
 **Ganho offline (`OfflineConfig`)**
 

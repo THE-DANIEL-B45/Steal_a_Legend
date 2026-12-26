@@ -45,6 +45,7 @@ export type PlayerData = {
 	velocidade: number,
 	slotCount: number,
 	treadmillLevel: number,
+	rebirths: number, -- quantos já fez; RebirthConfig
 	followerId: string?, -- id de uma criatura que está em um slot
 	tutorialStep: string, -- TutorialConfig; "done" = terminado
 	discovered: { [string]: boolean }, -- creatureId já chocado alguma vez, para o Índice
@@ -59,7 +60,7 @@ export type PlayerData = {
 
 -- O que o cliente recebe para desenhar a UI.
 export type PlayerState = PlayerData & {
-	incomePerSecond: number, -- sem bônus temporários, como o de baixo
+	incomePerSecond: number, -- com o rebirth e sem bônus temporários, como o de baixo
 	velocidadePerSecond: number,
 	boostEndsAt: number?, -- workspace:GetServerTimeNow(); nil = sem bônus
 	playtimeStartedAt: number?, -- como se todo o tempo de hoje fosse seguido

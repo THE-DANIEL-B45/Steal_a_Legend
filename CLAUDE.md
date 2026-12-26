@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. The MVP loop of `MVP_Plano.md` works, plus the tutorial, the reward calculation, the Índice, the playtime rewards, the Diário, the leaderboards, the crates, the offline income and the boss. The next systems are in `Fase2_Plano.md`. The code is on GitHub (private, remote `origin`). `WorldService` builds the map at server start, so it is only visible during Play.
+"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. The MVP loop of `MVP_Plano.md` works, plus the tutorial, the reward calculation, the Índice, the playtime rewards, the Diário, the leaderboards, the crates, the offline income, the boss, the 7 regions and the rebirth. The next systems are in `Fase2_Plano.md`. The code is on GitHub (private, remote `origin`). `WorldService` builds the map at server start, so it is only visible during Play.
 
 - `Roube_uma_Lenda_GDD.md`: the game design document and source of truth. Read the relevant section before implementing a system.
 - `MVP_Plano.md`: MVP scope, architecture, agent areas, stages and test checklist.
@@ -35,6 +35,7 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - Prizes go through `RewardService`, sized in seconds of income or treadmill gain. Never compute one from the balance.
 - A `Prize` (Types) is plain config: `RewardService.claimPrize` delivers any of them, `PrizeText` describes them and `PrizeWindow` (client) lists them. Reuse these for new prizes. Eggs and creatures come from `Formulas.farthestRegion`.
 - `BoostService` owns the timed 2x. `getIncome` and `getGainPerSecond` stay without it, so it never inflates prizes. Reward days change at midnight in Brasília (`Formulas.dayNumber`).
+- `RebirthService` owns `rebirths`. Its multipliers are already inside `getIncome` and `getGainPerSecond`, so prizes scale with them; a single creature's income (`Formulas.incomePerSecond`) never includes them. Slot and treadmill prices assume the rebirths: after changing any of them, check the pace again.
 - Índice: `TempleService` marks `discovered` on hatch; `IndexService` owns `indexClaimed` and pays on `ClaimDiscovery`. The photos clone `ReplicatedStorage.CreatureModels`, built by `ModelService`, so new models show up there by themselves.
 - `LeaderboardService` only displays: map boards and `leaderstats` for this server, plus the `GlobalVelocidade` OrderedDataStore that Roblox reads for its Friends/Global tabs. It skips the global write when `DataService.isPersistent()` is false.
 - `CrateService` drives crates and attacks. The follower is not attached to its player: the server only sets its owner and `AttackFrom` attributes (`TempleService.sendFollower`/`recallFollower`), and each client moves it (`client/World/Followers`). Its server position means nothing.

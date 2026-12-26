@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Contracts = require(script.Parent.Parent.Contracts)
 local Formulas = require(ReplicatedStorage.Shared.Formulas)
+local PlayerConfig = require(ReplicatedStorage.Shared.Config.PlayerConfig)
 local isStandingOn = require(script.Parent.isStandingOn)
 
 local TICK_SECONDS = 0.25
@@ -95,7 +96,17 @@ function EconomyService.trySpend(player: Player, amount: number): boolean
 	return true
 end
 
--- Renda das criaturas, sem o bônus temporário.
+-- Com o que ainda não foi coletado.
+function EconomyService.reset(player: Player)
+	local data = services.DataService.get(player)
+	if data then
+		data.money = PlayerConfig.startMoney
+		data.pendingMoney = 0
+		services.DataService.markChanged(player)
+	end
+end
+
+-- Renda das criaturas, com o rebirth e sem o bônus temporário.
 function EconomyService.getIncome(player: Player): number
 	local data = services.DataService.get(player)
 	local total = 0
@@ -106,7 +117,8 @@ function EconomyService.getIncome(player: Player): number
 			end
 		end
 	end
-	return total
+	local multiplier = services.RebirthService.getMultipliers(player)
+	return total * multiplier
 end
 
 return EconomyService

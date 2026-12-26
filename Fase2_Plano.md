@@ -24,7 +24,7 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 10 | Chefe | Feito, aguardando feedback |
 | 11 | Regiões 3 a 7 | Feito, com o ritmo revisado |
 | 12 | Compras com Robux | A conversar |
-| 13 | Rebirth | Regras principais decididas; faltam detalhes |
+| 13 | Rebirth | Feito antes do 12, aguardando feedback |
 
 ## Tópicos
 
@@ -236,9 +236,18 @@ Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
 **Decidir:** preços, benefícios do VIP e conteúdo do pacote inicial.
 
 ### 13. Rebirth
-**Decidido (26/12/2026):** acontece durante a progressão. Custa dinheiro, reinicia a Velocidade e os upgrades, mantém as criaturas e dá multiplicadores de dinheiro e de esteira. Regras no GDD.
-[PROPOSTA] Fazer antes do tópico 12, porque muda o ritmo e, com ele, o valor dos pacotes de dinheiro.
-**Decidir:** quantos rebirths, preços e bônus de cada um, criaturas que não cabem nos slots, dinheiro que sobra e onde fica o botão.
+**Decidido (26/12/2026):** 3 rebirths durante a progressão, em um botão na tela que fica amarelo quando dá para fazer. Regras na seção 12 do GDD; preços e ritmo na seção 8.1 de `MVP_Parametros.md`. Save versão 6.
+
+**Testes:**
+- [x] Botão azul sem dinheiro e amarelo com dinheiro; janela com ganha, perde e mantém.
+- [x] Confirmação em dois toques, que expira em 4 s.
+- [x] Zera dinheiro (coletado, a coletar e offline), Velocidade, slots e esteira.
+- [x] As 2 melhores criaturas ficam nos slots, a seguidora continua seguindo, e o ovo chocando volta para a mochila.
+- [x] 2x, 4x e 8x na renda; esteira multiplicada, também na placa.
+- [x] Recusas: tutorial, sem dinheiro, ovo roubado, luta do chefe e depois do terceiro.
+- [x] Save da versão 5 convertido sem perder nada.
+- [ ] Sair e voltar ao jogo publicado depois de um rebirth.
+- [ ] Celular de verdade.
 
 ## Decisões gerais em aberto
 - **Primeira versão:** lançar com as regiões 1 e 2 depois do tutorial? Sugestão: sim, incluindo o Índice.

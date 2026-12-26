@@ -53,7 +53,8 @@ export type DataService = Service & {
 export type EconomyService = Service & {
 	addMoney: (player: Player, amount: number) -> (),
 	trySpend: (player: Player, amount: number) -> boolean,
-	getIncome: (player: Player) -> number,
+	getIncome: (player: Player) -> number, -- com o rebirth, sem o bônus temporário
+	reset: (player: Player) -> (), -- só para o rebirth, como os outros `reset`
 }
 
 export type TempleService = Service & {
@@ -67,13 +68,15 @@ export type TempleService = Service & {
 	getBestCreature: (player: Player) -> Types.Creature?, -- maior renda, no templo ou na mochila
 	setFighter: (player: Player, creature: Types.Creature?) -> (), -- aparece no lugar da seguidora; nil = volta a ela
 	addCreature: (player: Player, regionId: number, rarity: string) -> boolean, -- sorteada, já chocada, na mochila
+	resetSlots: (player: Player) -> (), -- volta aos slots iniciais, com as melhores criaturas
 	hatchReady: (player: Player, slot: number?) -> (), -- choca os ovos prontos, ou só o do slot, sem o jogador interagir
 }
 
 export type SpeedService = Service & {
 	getVelocidade: (player: Player) -> number,
 	addVelocidade: (player: Player, amount: number) -> (),
-	getGainPerSecond: (player: Player) -> number,
+	getGainPerSecond: (player: Player) -> number, -- com o rebirth, sem os bônus temporários
+	reset: (player: Player) -> (), -- Velocidade e nível da esteira
 	getBubbleBonusEndsAt: (player: Player) -> number?,
 	getWalkSpeed: (player: Player) -> number,
 	refreshWalkSpeed: (player: Player) -> (), -- após trocar seguidor, nascer ou levantar
@@ -136,6 +139,11 @@ export type BoostService = Service & {
 	getMultiplier: (player: Player) -> number, -- 1 sem bônus
 }
 
+-- Reinício em troca de multiplicadores permanentes, pedido pelo jogador.
+export type RebirthService = Service & {
+	getMultipliers: (player: Player) -> (number, number), -- dinheiro, esteira
+}
+
 export type PlaytimeService = Service & {
 	getStartedAt: (player: Player) -> number?,
 }
@@ -173,6 +181,7 @@ export type Services = {
 	TutorialService: TutorialService,
 	IndexService: IndexService,
 	BoostService: BoostService,
+	RebirthService: RebirthService,
 	PlaytimeService: PlaytimeService,
 	DailyService: DailyService,
 	OfflineService: OfflineService,

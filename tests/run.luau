@@ -11,6 +11,7 @@ local DailyConfig = require("../src/shared/Config/DailyConfig")
 local PlayerConfig = require("../src/shared/Config/PlayerConfig")
 local PlaytimeConfig = require("../src/shared/Config/PlaytimeConfig")
 local PrizeText = require("../src/shared/PrizeText")
+local RebirthConfig = require("../src/shared/Config/RebirthConfig")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
 local RewardConfig = require("../src/shared/Config/RewardConfig")
 local SpeedConfig = require("../src/shared/Config/SpeedConfig")
@@ -283,13 +284,28 @@ test("cada região rende 5x a anterior e exige mais Velocidade", function()
 	end
 end)
 
-test("esteira: tempo entre regiões com o nível de cada uma", function()
-	local requirements = { 5, 200, 1000, 5000, 25000, 120000, 600000 } -- GDD, seção 6
-	local minutes = { [3] = { 3, 6 }, [4] = { 7, 12 }, [5] = { 17, 25 }, [6] = { 40, 50 }, [7] = { 70, 90 } }
+-- Com o rebirth que o jogador costuma ter ao treinar para cada região.
+test("esteira: tempo entre regiões com o nível e o rebirth de cada uma", function()
+	local rebirths = { [3] = 0, [4] = 1, [5] = 2, [6] = 2, [7] = 3 }
+	local minutes = { [3] = { 3, 6 }, [4] = { 5, 10 }, [5] = { 8, 14 }, [6] = { 22, 35 }, [7] = { 28, 40 } }
 	for regionId, range in minutes do
-		local gain = SpeedConfig.treadmillLevels[regionId].gainPerSecond
-		local time = (requirements[regionId] - requirements[regionId - 1]) / gain / 60
+		local _, multiplier = Formulas.rebirthMultipliers(rebirths[regionId])
+		local distance = RegionConfig[regionId].requirement - RegionConfig[regionId - 1].requirement
+		local time = distance / SpeedConfig.treadmillLevels[regionId].gainPerSecond / multiplier / 60
 		assert(time >= range[1] and time <= range[2], `região {regionId}: {time} min`)
+	end
+	local last = RegionConfig[7].requirement - RegionConfig[6].requirement
+	assert(last / SpeedConfig.treadmillLevels[7].gainPerSecond / 3600 > 4, "dá para dispensar o rebirth")
+end)
+
+test("rebirth: multiplicadores e preços crescem", function()
+	local money, treadmill = Formulas.rebirthMultipliers(0)
+	assert(money == 1 and treadmill == 1)
+	local price = 0
+	for index, rebirth in RebirthConfig.rebirths do
+		local nextMoney, nextTreadmill = Formulas.rebirthMultipliers(index)
+		assert(nextMoney > money and nextTreadmill > treadmill and rebirth.price > price, `rebirth {index}`)
+		money, treadmill, price = nextMoney, nextTreadmill, rebirth.price
 	end
 end)
 
@@ -338,9 +354,10 @@ end)
 
 -- Com os slots que se pode ter naquela região, todos com uma criatura Incomum dela.
 test("cada slot custa alguns minutos da renda da sua região", function()
-	for index, regionId in { 1, 2, 3, 5 } do
+	for index, regionId in { 1, 2, 4, 6 } do
+		local multiplier = Formulas.rebirthMultipliers(index - 2)
 		local upgrade = EconomyConfig.slotUpgrades[index + 1]
-		local income = Formulas.incomePerSecond(regionId, "Incomum", "Nenhum", "Normal") * (upgrade.slots - 1)
+		local income = Formulas.incomePerSecond(regionId, "Incomum", "Nenhum", "Normal") * (upgrade.slots - 1) * multiplier
 		local minutes = upgrade.price / income / 60
 		assert(minutes >= 2 and minutes <= 15, `slot {upgrade.slots}: {minutes} min`)
 	end

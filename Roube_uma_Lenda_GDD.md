@@ -1,6 +1,6 @@
 # Roube uma Lenda — Game Design Document
 
-**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as as 7 regiões, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline e chefe; próximos sistemas em `Fase2_Plano.md`
+**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as 7 regiões, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline, chefe e rebirth; próximos sistemas em `Fase2_Plano.md`
 
 **Legenda:** texto sem marca é decisão fechada · **[TESTAR]** valor de exemplo, precisa de balanceamento · **[PROPOSTA]** sugestão ainda não aprovada · **[DECIDIR]** em aberto
 
@@ -207,7 +207,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ### Slots
 - O templo começa com **2 slots**. O primeiro upgrade leva a **4**. Os upgrades do templo são comprados em uma **placa com botão ao lado dele**. Não existe um menu de upgrades.
-- Mais slots podem ser comprados com dinheiro ou Robux. Do 5º ao 8º, cada um custa alguns minutos da renda das regiões 1, 2, 3 e 5, nessa ordem, para o templo acompanhar o avanço no corredor. **[TESTAR]**
+- Mais slots podem ser comprados com dinheiro ou Robux. Do 5º ao 8º, cada um custa alguns minutos da renda das regiões 1, 2, 4 e 6, nessa ordem e já com os rebirths, para o templo acompanhar o avanço no corredor. **[TESTAR]**
 - Cada upgrade deixa o templo mais bonito e místico.
 
 ### Renda e coleta
@@ -329,12 +329,20 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
   - Ao entrar, uma janela mostra o valor, com o botão "Resgatar". Só conta a partir de 5 minutos fora.
   - Quem fechar sem resgatar não perde: o valor fica guardado, soma com o da próxima ausência, e a janela volta na visita seguinte.
   - O bônus temporário de 2x não conta, e o resgate só é liberado depois do tutorial.
-- **Rebirth:** acontece durante a progressão, não no fim do jogo. É a saída para quem travou porque tudo ficou caro.
-  - **Custa dinheiro.** O primeiro deve custar cerca de $200.000 **[TESTAR]**.
-  - **Dá multiplicadores permanentes** de dinheiro e de esteira, por exemplo 2x em cada **[TESTAR]**. Com eles, o jogador volta rápido ao ponto em que estava e passa dele.
-  - **Reinicia** a Velocidade e os upgrades (slots e esteira). **Mantém** as criaturas.
-  - Quantos rebirths existem, os preços seguintes e o que acontece com as criaturas que não cabem nos slots: **[DECIDIR]**
-- **Ritmo:** um jogador ativo chega à região 7 em cerca de 3 horas, sem contar o rebirth. **[TESTAR]**
+- **Rebirth:** acontece durante a progressão, não no fim do jogo. É a saída para quem travou porque tudo ficou caro, e os preços do jogo contam com ele. São **3**:
+
+  | Rebirth | Preço | Dinheiro e esteira |
+  |---|---|---|
+  | 1 | $500.000 **[TESTAR]** | 2x **[TESTAR]** |
+  | 2 | $15.000.000 **[TESTAR]** | 4x **[TESTAR]** |
+  | 3 | $400.000.000 **[TESTAR]** | 8x **[TESTAR]** |
+
+  - Os multiplicadores são permanentes, e cada um substitui o anterior. O de dinheiro vale para a renda das criaturas e para tudo que é medido nela: prêmios e ganho offline. O valor de venda não muda.
+  - **Perde:** todo o dinheiro (inclusive o não coletado e o offline não resgatado), a Velocidade, os slots e o nível da esteira.
+  - **Mantém:** criaturas, ovos, Índice e recompensas. As 2 melhores criaturas ficam nos slots, e o resto vai para a mochila. Ovos prontos chocam na hora; os que ainda estão chocando vão para a mochila e recomeçam a contagem.
+  - Fica em um botão na tela, que fica **amarelo** quando dá para fazer. A janela mostra o que se ganha, o que se perde e o que se mantém, e pede confirmação.
+  - Não funciona no tutorial, com um ovo roubado nem na luta do chefe.
+- **Ritmo:** um jogador ativo chega à região 7 em cerca de 3 horas, com os 3 rebirths. **[TESTAR]**
 
 ## 13. Monetização
 
@@ -385,6 +393,7 @@ Dinheiro, Velocidade, contador da noite, contador do chefe e alerta de persegui�
 | Diário | Os 7 prêmios do ciclo, com botão de resgatar o do dia. |
 | Chances | Tela com todas as probabilidades. |
 | Chefe | Janela da Medusa Colossal: tempo que falta, número de inscritos e botão para participar ou cancelar. |
+| Rebirth | Preço, o que se ganha, o que se perde e o que se mantém. O botão fica amarelo quando dá para fazer. |
 | Loja | Itens pagos com Robux. Ainda não está no jogo. |
 | 2x Dinheiro | Atalho para o passe de 29 Robux. Ainda não está no jogo. |
 
@@ -470,9 +479,9 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 - Loop completo: roubo, guardiões, templo, choque, renda, esteira, noite e salvamento.
 - Tutorial e bastão.
 
-**Também já prontos:** Índice, recompensas por tempo, Diário, placares, caixotes, ganho offline e chefe.
+**Também já prontos:** Índice, recompensas por tempo, Diário, placares, caixotes, ganho offline, chefe e rebirth.
 
-**Atualizações seguintes:** novas regiões, criaturas especiais, compras com Robux e rebirth.
+**Atualizações seguintes:** novas regiões, criaturas especiais, e compras com Robux.
 
 ## 21. Pendências
 
@@ -483,8 +492,8 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 - [ ] Raridade de cada criatura
 - [ ] Balanceamento: velocidade, esteira, renda, preços, chances, tempos e dificuldade do chefe
 - [x] Renda de 5x por região mantida; o ritmo foi ajustado pelos preços
-- [ ] Rever o ritmo depois do rebirth
-- [ ] Rebirth: quantos, preços e criaturas que não cabem nos slots
+- [x] Ritmo revisto com o rebirth
+- [x] Rebirth: 3, na tela, com preços do jogo ajustados para eles
 - [x] Ganho offline: 10% da renda, por até 8 horas
 - [x] Chefe: Medusa Colossal, até 3 minutos, vida pela força dos inscritos
 - [ ] Benefícios do VIP e conteúdo do pacote inicial

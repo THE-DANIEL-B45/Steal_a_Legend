@@ -8,6 +8,7 @@ local EggConfig = require("./Config/EggConfig")
 local GuardianConfig = require("./Config/GuardianConfig")
 local OfflineConfig = require("./Config/OfflineConfig")
 local PlayerConfig = require("./Config/PlayerConfig")
+local RebirthConfig = require("./Config/RebirthConfig")
 local RegionConfig = require("./Config/RegionConfig")
 local RewardConfig = require("./Config/RewardConfig")
 local TutorialConfig = require("./Config/TutorialConfig")
@@ -212,6 +213,15 @@ function Formulas.nextTutorialStep(data: Types.PlayerData, eggState: string?, tr
 		return "place"
 	end
 	return if eggState == "carried" then "escape" elseif eggState == "dropped" then "recover" else "steal"
+end
+
+-- Dinheiro e esteira, conforme quantos rebirths o jogador fez.
+function Formulas.rebirthMultipliers(rebirths: number): (number, number)
+	local rebirth = RebirthConfig.rebirths[rebirths]
+	if not rebirth then
+		return 1, 1
+	end
+	return rebirth.money, rebirth.treadmill
 end
 
 -- Próxima compra de slots; nil quando o templo está completo.

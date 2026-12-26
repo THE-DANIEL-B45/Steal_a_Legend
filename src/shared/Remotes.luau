@@ -14,6 +14,7 @@ local FUNCTIONS = {
 	"SellCreature", -- TempleService (itemId: string)
 	"BuySlots", -- TempleService ()
 	"BuyTreadmill", -- SpeedService ()
+	"Rebirth", -- RebirthService ()
 	"ClickBubble", -- SpeedService (bubbleId: number)
 	"SwingBat", -- CombatService ()
 	"ClaimDiscovery", -- IndexService (creatureId: string)

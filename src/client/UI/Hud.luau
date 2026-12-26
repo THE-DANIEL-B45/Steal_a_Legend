@@ -124,6 +124,13 @@ function Hud.setButtonCount(text: string, count: number)
 	button.BackgroundColor3 = if count > 0 then Kit.colors.bonus else Kit.colors.button
 end
 
+-- Amarelo quando a ação do botão está disponível.
+function Hud.setButtonReady(text: string, ready: boolean)
+	local button = menuButtons[text]
+	button.BackgroundColor3 = if ready then Kit.colors.ready else Kit.colors.button
+	button.TextColor3 = if ready then Kit.colors.darkText else Kit.colors.text
+end
+
 -- Passo do tutorial; nil esconde.
 function Hud.setObjective(text: string?)
 	objectiveLabel.Visible = text ~= nil

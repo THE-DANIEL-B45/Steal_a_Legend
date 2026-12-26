@@ -5,6 +5,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
+local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local Types = require(Shared.Types)
@@ -96,9 +97,12 @@ local function draw(force: boolean)
 			usedSlots += 1
 		end
 	end
+	-- As linhas de cada criatura mostram a renda sem o rebirth.
+	local multiplier = Formulas.rebirthMultipliers(current.rebirths)
+	local rebirthNote = if multiplier > 1 then ` ({multiplier}x do rebirth)` else ""
 	Kit.text(
 		window.body,
-		`Slots: {usedSlots} de {current.slotCount} · Renda: ${Format.number(current.incomePerSecond)}/s`,
+		`Slots: {usedSlots} de {current.slotCount} · Renda: ${Format.number(current.incomePerSecond)}/s{rebirthNote}`,
 		Kit.textSize.normal
 	)
 	Kit.button(window.body, "Equipar melhores", UDim2.new(1, 0, 0, 48), Kit.colors.button, function()

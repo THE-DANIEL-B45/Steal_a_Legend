@@ -11,6 +11,7 @@ local EconomyConfig = require(Shared.Config.EconomyConfig)
 local EggConfig = require(Shared.Config.EggConfig)
 local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
+local RebirthConfig = require(Shared.Config.RebirthConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local SpeedConfig = require(Shared.Config.SpeedConfig)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
@@ -51,6 +52,10 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 	[4] = function(data)
 		data.offlineMoney = 0
 	end,
+	-- 6: rebirth.
+	[5] = function(data)
+		data.rebirths = 0
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -76,6 +81,7 @@ function Profile.new(): Types.PlayerData
 		velocidade = PlayerConfig.startVelocidade,
 		slotCount = EconomyConfig.startSlots,
 		treadmillLevel = 1,
+		rebirths = 0,
 		followerId = nil,
 		tutorialStep = FIRST_TUTORIAL_STEP,
 		discovered = {},
@@ -162,6 +168,7 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 	data.velocidade = amountOr(raw.velocidade, data.velocidade)
 	data.slotCount = integerOr(raw.slotCount, EconomyConfig.startSlots, MAX_SLOTS, data.slotCount)
 	data.treadmillLevel = integerOr(raw.treadmillLevel, 1, #SpeedConfig.treadmillLevels, data.treadmillLevel)
+	data.rebirths = integerOr(raw.rebirths, 0, #RebirthConfig.rebirths, 0)
 
 	-- Um passo desconhecido não pode prender um jogador antigo no tutorial.
 	data.tutorialStep = if TutorialConfig.texts[raw.tutorialStep] then raw.tutorialStep else "done"

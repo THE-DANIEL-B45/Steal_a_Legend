@@ -36,6 +36,14 @@ O número é o slot do templo, de 1 a 8. O ovo precisa já estar no slot. Os out
 game.ServerStorage.Dev:Invoke("hatchSlot", game.Players:GetPlayers()[1], 1)
 ```
 
+### Mudar quantos rebirths você tem
+
+```lua
+game.ServerStorage.Dev:Invoke("setData", game.Players:GetPlayers()[1], "rebirths", 0)
+```
+
+De 0 a 3. Só muda o multiplicador: não zera nada. Para testar o rebirth completo, ganhe dinheiro e use o botão **Rebirth** na tela.
+
 ## Testar sem mexer no save
 Com o jogo **parado**, antes do Play, cole:
 ```lua

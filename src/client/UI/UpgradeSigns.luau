@@ -75,12 +75,13 @@ function UpgradeSigns.update(state: Types.PlayerState)
 		state.money
 	)
 	local level = state.treadmillLevel
-	local gain = SpeedConfig.treadmillLevels[level].gainPerSecond
+	local _, multiplier = Formulas.rebirthMultipliers(state.rebirths)
+	local gain = SpeedConfig.treadmillLevels[level].gainPerSecond * multiplier
 	local nextLevel = SpeedConfig.treadmillLevels[level + 1]
 	setSign(
 		"TreadmillSign",
 		`Esteira nível {level}`,
-		if nextLevel then `+{gain} → +{nextLevel.gainPerSecond} /s` else `+{gain} /s`,
+		if nextLevel then `+{gain} → +{nextLevel.gainPerSecond * multiplier} /s` else `+{gain} /s`,
 		nextLevel and nextLevel.price,
 		state.money
 	)

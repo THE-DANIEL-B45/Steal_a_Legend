@@ -158,10 +158,20 @@ function SpeedService.addVelocidade(player: Player, amount: number)
 	end
 end
 
--- Ganho do nível da esteira, sem os bônus temporários.
+function SpeedService.reset(player: Player)
+	local data = services.DataService.get(player)
+	if data then
+		data.velocidade = PlayerConfig.startVelocidade
+		data.treadmillLevel = 1
+		services.DataService.markChanged(player)
+	end
+end
+
+-- Ganho do nível da esteira, com o rebirth e sem os bônus temporários.
 function SpeedService.getGainPerSecond(player: Player): number
 	local data = services.DataService.get(player)
-	return SpeedConfig.treadmillLevels[if data then data.treadmillLevel else 1].gainPerSecond
+	local _, multiplier = services.RebirthService.getMultipliers(player)
+	return SpeedConfig.treadmillLevels[if data then data.treadmillLevel else 1].gainPerSecond * multiplier
 end
 
 function SpeedService.getBubbleBonusEndsAt(player: Player): number?

@@ -461,6 +461,30 @@ function TempleService.addCreature(player: Player, regionId: number, rarity: str
 	return true
 end
 
+function TempleService.resetSlots(player: Player)
+	local data = services.DataService.get(player)
+	if not data or not displays[player] then
+		return
+	end
+	TempleService.hatchReady(player) -- ovo pronto não perde o tempo de choque
+	local followerId = data.followerId
+	for _, item in data.items do
+		if item.slot then
+			removeFromSlot(player, data, item)
+			if item.kind == "egg" then
+				item.hatchAt = nil
+			end
+		end
+	end
+	data.slotCount = EconomyConfig.startSlots
+	services.WorldService.setOpenSlots(player, data.slotCount)
+	equipBest(player)
+	local follower = if followerId then data.items[followerId] else nil
+	if follower and follower.slot then
+		changeFollower(player, data, followerId)
+	end
+end
+
 function TempleService.hatchReady(player: Player, slot: number?)
 	local data = services.DataService.get(player)
 	if not data or not displays[player] then
