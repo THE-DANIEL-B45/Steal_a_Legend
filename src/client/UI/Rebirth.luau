@@ -24,6 +24,7 @@ local window: Kit.Window
 local headerLabel: TextLabel
 local gainLabel: TextLabel
 local loseLabel: TextLabel
+local keepLabel: TextLabel
 local sections: { TextLabel } = {}
 local button: TextButton
 local current: Types.PlayerState?
@@ -66,10 +67,15 @@ local function draw()
 	headerLabel.Text = `Rebirth {state.rebirths + 1} de {total}`
 	gainLabel.Text = `Dinheiro: {money}x → {nextRebirth.money}x\n`
 		.. `Velocidade da esteira: {treadmill}x → {nextRebirth.treadmill}x\nPara sempre.`
+	local slotsAfter = EconomyConfig.startSlots + state.extraSlots
 	loseLabel.Text = `Todo o dinheiro: ${Format.number(state.money)} → $0\n`
 		.. `Velocidade: {Format.number(state.velocidade)} → {PlayerConfig.startVelocidade}\n`
-		.. `Slots do templo: {state.slotCount} → {EconomyConfig.startSlots}\n`
+		.. `Slots do templo: {state.slotCount + state.extraSlots} → {slotsAfter}\n`
 		.. `Esteira: nível {state.treadmillLevel} → nível 1`
+
+	keepLabel.Text = "Todas as criaturas e ovos, o Índice, as recompensas e as compras com Robux.\n"
+		.. `As {slotsAfter} melhores criaturas ficam nos slots, e o resto vai para a mochila.\n`
+		.. "Ovos que estão chocando também vão para a mochila e recomeçam a contagem."
 
 	local price = `${Format.number(nextRebirth.price)}`
 	if not canPay then
@@ -109,13 +115,7 @@ function Rebirth.start()
 	headerLabel = Kit.text(window.body, "", Kit.textSize.large)
 	gainLabel = section("Você ganha", Kit.colors.money, "")
 	loseLabel = section("Você perde", Kit.colors.lose, "")
-	section(
-		"Você mantém",
-		Kit.colors.text,
-		"Todas as criaturas e ovos, o Índice e as recompensas.\n"
-			.. `As {EconomyConfig.startSlots} melhores criaturas ficam nos slots, e o resto vai para a mochila.\n`
-			.. "Ovos que estão chocando também vão para a mochila e recomeçam a contagem."
-	)
+	keepLabel = section("Você mantém", Kit.colors.text, "")
 	button = Kit.button(window.body, "", UDim2.new(1, 0, 0, 52), Kit.colors.buy, press)
 end
 

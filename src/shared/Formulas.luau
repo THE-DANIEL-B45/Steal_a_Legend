@@ -16,6 +16,18 @@ local Types = require("./Types")
 
 local Formulas = {}
 
+local exclusives: { [string]: boolean } = {}
+for _, creature in CreatureConfig do
+	if creature.exclusiveQuality then
+		exclusives[creature.id] = true
+	end
+end
+
+-- Vem da loja de Robux: fora dos sorteios, da venda e da região dos prêmios.
+function Formulas.isExclusive(creatureId: string): boolean
+	return exclusives[creatureId] == true
+end
+
 local function find<T>(list: { T & { id: string } }, id: string): T
 	for _, entry in list do
 		if entry.id == id then
@@ -54,7 +66,7 @@ end
 function Formulas.rollCreature(regionId: number, rarity: string, roll: number): string
 	local options = {}
 	for _, creature in CreatureConfig do
-		if creature.regionId == regionId and creature.rarity == rarity then
+		if creature.regionId == regionId and creature.rarity == rarity and not exclusives[creature.id] then
 			table.insert(options, creature.id)
 		end
 	end
@@ -109,7 +121,7 @@ end
 function Formulas.farthestRegion(items: { [string]: Types.Item }): number
 	local farthest = 1
 	for _, item in items do
-		if item.kind == "creature" then
+		if item.kind == "creature" and not exclusives[item.creatureId] then
 			farthest = math.max(farthest, item.regionId)
 		end
 	end
@@ -176,12 +188,21 @@ function Formulas.bossPrize(damage: number, maxHealth: number): Types.Prize?
 	}
 end
 
+-- Parte da renda e tempo máximo.
+function Formulas.offlineTerms(isVip: boolean): (number, number)
+	if isVip then
+		return OfflineConfig.vipIncomeShare, OfflineConfig.vipMaxSeconds
+	end
+	return OfflineConfig.incomeShare, OfflineConfig.maxSeconds
+end
+
 -- Dinheiro gerado com o jogador fora, sempre inteiro.
-function Formulas.offlineMoney(incomePerSecond: number, awaySeconds: number): number
+function Formulas.offlineMoney(incomePerSecond: number, awaySeconds: number, isVip: boolean): number
 	if awaySeconds < OfflineConfig.minAwaySeconds then
 		return 0
 	end
-	return math.floor(incomePerSecond * OfflineConfig.incomeShare * math.min(awaySeconds, OfflineConfig.maxSeconds))
+	local share, maxSeconds = Formulas.offlineTerms(isVip)
+	return math.floor(incomePerSecond * share * math.min(awaySeconds, maxSeconds))
 end
 
 -- `eggState` é o do ovo roubado por ele: "carried", "dropped" ou nil.

@@ -70,7 +70,8 @@ function UpgradeSigns.update(state: Types.PlayerState)
 	setSign(
 		"TempleSign",
 		"Templo",
-		if slots then `{state.slotCount} → {slots.slots} slots` else `{state.slotCount} slots`,
+		(if slots then `{state.slotCount} → {slots.slots} slots` else `{state.slotCount} slots`)
+			.. (if state.extraSlots > 0 then ` (+{state.extraSlots})` else ""),
 		slots and slots.price,
 		state.money
 	)
@@ -81,7 +82,8 @@ function UpgradeSigns.update(state: Types.PlayerState)
 	setSign(
 		"TreadmillSign",
 		`Esteira nível {level}`,
-		if nextLevel then `+{gain} → +{nextLevel.gainPerSecond * multiplier} /s` else `+{gain} /s`,
+		(if nextLevel then `+{gain} → +{nextLevel.gainPerSecond * multiplier} /s` else `+{gain} /s`)
+			.. (if state.passes.vip then "\nVIP: +20%" else ""),
 		nextLevel and nextLevel.price,
 		state.money
 	)

@@ -10,6 +10,7 @@ local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
 local Remotes = require(Shared.Remotes)
 local SpeedConfig = require(Shared.Config.SpeedConfig)
+local StoreConfig = require(Shared.Config.StoreConfig)
 local Types = require(Shared.Types)
 local bindRemote = require(script.Parent.bindRemote)
 local isStandingOn = require(script.Parent.isStandingOn)
@@ -167,10 +168,13 @@ function SpeedService.reset(player: Player)
 	end
 end
 
--- Ganho do nível da esteira, com o rebirth e sem os bônus temporários.
+-- Ganho do nível da esteira, com o rebirth e o VIP, sem os bônus temporários.
 function SpeedService.getGainPerSecond(player: Player): number
 	local data = services.DataService.get(player)
 	local _, multiplier = services.RebirthService.getMultipliers(player)
+	if services.StoreService.ownsPass(player, "vip") then
+		multiplier *= StoreConfig.vipTreadmillMultiplier
+	end
 	return SpeedConfig.treadmillLevels[if data then data.treadmillLevel else 1].gainPerSecond * multiplier
 end
 

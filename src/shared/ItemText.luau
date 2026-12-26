@@ -22,6 +22,10 @@ local function creatureName(creatureId: string): string
 	return creatureId
 end
 
+function ItemText.rarity(creatureId: string, rarity: string): string
+	return if Formulas.isExclusive(creatureId) then "Exclusiva" else rarity
+end
+
 function ItemText.title(item: Types.Item): string
 	if item.kind == "egg" then
 		return `Ovo {item.rarity}`
@@ -32,7 +36,7 @@ end
 function ItemText.details(item: Types.Item): string
 	local details = if item.kind == "egg"
 		then { RegionConfig[item.regionId].name }
-		else { item.rarity, item.quality }
+		else { ItemText.rarity(item.creatureId, item.rarity), item.quality }
 	if item.modifier ~= NO_MODIFIER then
 		table.insert(details, item.modifier)
 	end

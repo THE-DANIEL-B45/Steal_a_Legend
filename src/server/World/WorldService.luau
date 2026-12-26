@@ -9,11 +9,12 @@ local Workspace = game:GetService("Workspace")
 local Config = ReplicatedStorage.Shared.Config
 local EconomyConfig = require(Config.EconomyConfig)
 local RegionConfig = require(Config.RegionConfig)
+local StoreConfig = require(Config.StoreConfig)
 local WorldConfig = require(Config.WorldConfig)
 
 local FLOOR_THICKNESS = 2
 local WALL_THICKNESS = 4
-local MAX_SLOTS = EconomyConfig.slotUpgrades[#EconomyConfig.slotUpgrades].slots
+local MAX_SLOTS = EconomyConfig.slotUpgrades[#EconomyConfig.slotUpgrades].slots + StoreConfig.extraSlots
 
 local COLORS = {
 	plaza = Color3.fromRGB(163, 162, 165),
@@ -54,8 +55,8 @@ local BARN = {
 }
 -- Slots em pares, um de cada lado, começando pela entrada.
 local SLOT_SIDE_X = 8.5
-local SLOT_FIRST_Z = -6
-local SLOT_SPACING_Z = 8.5
+local SLOT_FIRST_Z = -6.5
+local SLOT_SPACING_Z = 6.8
 local TREADMILL_OFFSET = Vector3.new(-9, 0, -18)
 local COLLECT_OFFSET = Vector3.new(9, 0, -18)
 -- Placas de upgrade, na entrada do celeiro: uma atrás da esteira, outra atrás do botão de coleta.

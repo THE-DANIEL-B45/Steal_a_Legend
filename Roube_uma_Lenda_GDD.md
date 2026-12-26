@@ -1,6 +1,6 @@
 # Roube uma Lenda — Game Design Document
 
-**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as 7 regiões, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline, chefe e rebirth; próximos sistemas em `Fase2_Plano.md`
+**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as 7 regiões, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline, chefe, rebirth e compras com Robux; próximos sistemas em `Fase2_Plano.md`
 
 **Legenda:** texto sem marca é decisão fechada · **[TESTAR]** valor de exemplo, precisa de balanceamento · **[PROPOSTA]** sugestão ainda não aprovada · **[DECIDIR]** em aberto
 
@@ -207,7 +207,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ### Slots
 - O templo começa com **2 slots**. O primeiro upgrade leva a **4**. Os upgrades do templo são comprados em uma **placa com botão ao lado dele**. Não existe um menu de upgrades.
-- Mais slots podem ser comprados com dinheiro ou Robux. Do 5º ao 8º, cada um custa alguns minutos da renda das regiões 1, 2, 4 e 6, nessa ordem e já com os rebirths, para o templo acompanhar o avanço no corredor. **[TESTAR]**
+- Mais slots podem ser comprados com dinheiro, até 8. Um passe de Robux dá mais 2. Do 5º ao 8º, cada um custa alguns minutos da renda das regiões 1, 2, 4 e 6, nessa ordem e já com os rebirths, para o templo acompanhar o avanço no corredor. **[TESTAR]**
 - Cada upgrade deixa o templo mais bonito e místico.
 
 ### Renda e coleta
@@ -325,7 +325,7 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
   - **Dois quadros no mapa**, na parede da entrada do corredor: maiores rendas e maiores Velocidades. Mostram **somente os jogadores daquele servidor**, do maior para o menor.
   - **Lista de jogadores do Roblox:** só a Velocidade. A aba do servidor mostra quem está nele; as abas Amigos e Global comparam o jogo inteiro.
   - A renda dos quadros não conta o bônus temporário de 2x.
-- **Ganho offline:** com o jogador fora, suas criaturas geram **10% da renda normal, por até 8 horas**.
+- **Ganho offline:** com o jogador fora, suas criaturas geram **10% da renda normal, por até 8 horas**. Com o VIP, 20% por até 12 horas.
   - Ao entrar, uma janela mostra o valor, com o botão "Resgatar". Só conta a partir de 5 minutos fora.
   - Quem fechar sem resgatar não perde: o valor fica guardado, soma com o da próxima ausência, e a janela volta na visita seguinte.
   - O bônus temporário de 2x não conta, e o resgate só é liberado depois do tutorial.
@@ -339,24 +339,28 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
 
   - Os multiplicadores são permanentes, e cada um substitui o anterior. O de dinheiro vale para a renda das criaturas e para tudo que é medido nela: prêmios e ganho offline. O valor de venda não muda.
   - **Perde:** todo o dinheiro (inclusive o não coletado e o offline não resgatado), a Velocidade, os slots e o nível da esteira.
-  - **Mantém:** criaturas, ovos, Índice e recompensas. As 2 melhores criaturas ficam nos slots, e o resto vai para a mochila. Ovos prontos chocam na hora; os que ainda estão chocando vão para a mochila e recomeçam a contagem.
+  - **Mantém:** criaturas, ovos, Índice, recompensas e compras com Robux. As 2 melhores criaturas ficam nos slots (4, com o passe +2 Slots), e o resto vai para a mochila. Ovos prontos chocam na hora; os que ainda estão chocando vão para a mochila e recomeçam a contagem.
   - Fica em um botão na tela, que fica **amarelo** quando dá para fazer. A janela mostra o que se ganha, o que se perde e o que se mantém, e pede confirmação.
   - Não funciona no tutorial, com um ovo roubado nem na luta do chefe.
 - **Ritmo:** um jogador ativo chega à região 7 em cerca de 3 horas, com os 3 rebirths. **[TESTAR]**
 
 ## 13. Monetização
 
-| Produto                | Conteúdo                                                                  |
-| ---------------------- | ------------------------------------------------------------------------- |
-| 2x Dinheiro (29 Robux) | Dobra o dinheiro recebido, para sempre.                                   |
-| Pacotes de dinheiro    | Compra direta de dinheiro do jogo.                                        |
-| Slots extras           | Mais espaço no templo.                                                    |
-| VIP                    | Benefícios: **[DECIDIR]**                                                 |
-| Pacote inicial         | Inclui uma criatura exclusiva com renda alta. Demais itens: **[DECIDIR]** |
+Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 
-A criatura do pacote vem com qualidade fixa e mostrada antes da compra, sem sorteio.
+| Produto | Tipo | Robux | Conteúdo |
+|---|---|---|---|
+| 2x Dinheiro | Passe | 149 | Dobra a renda para sempre. Multiplica junto com o rebirth (8x vira 16x). |
+| VIP | Passe | 199 | Nome dourado com etiqueta VIP, também no chat; +20% na esteira; ganho offline de 20% da renda por até 12 horas. |
+| +2 Slots | Passe | 149 | Dois slots além dos 8. O rebirth não tira. |
+| Pacote Inicial | Uma vez por jogador | 99 | Fênix Celestial, 5 minutos de renda em dinheiro e 10 minutos de 2x. |
+| Dinheiro | Pacotes | 49 / 99 / 199 | 30 minutos, 1 hora ou 3 horas da renda do jogador. |
+| 2x por 30 minutos | Pacote | 39 | Dobra dinheiro e Velocidade. Só corre com o jogador no jogo. |
 
-Não haverá caixas de sorte vendidas por Robux.
+- **Fênix Celestial:** exclusiva do Pacote Inicial. Branca e dourada, com asas brilhantes e uma coroa de luz, e deixa um rastro de fogo por onde passa. Vem sempre Perfeita e rende **$500/s**, tudo mostrado antes da compra. Não sai de ovos, não pode ser vendida, não conta para a "região mais distante" dos prêmios e tem uma seção própria no Índice.
+- A loja fica em um botão na tela. Mostra o preço que o Roblox cobra daquele jogador e avisa que o rebirth zera o dinheiro. Só vende depois do tutorial.
+- Uma compra só é confirmada ao Roblox depois de entregue e salva, e nunca é entregue duas vezes.
+- **Nada de sorte paga:** não há caixas de sorte, ovos nem sorte vendidos por Robux ou por dinheiro do jogo.
 
 ## 14. Primeiros 5 minutos
 
@@ -394,8 +398,9 @@ Dinheiro, Velocidade, contador da noite, contador do chefe e alerta de persegui�
 | Chances | Tela com todas as probabilidades. |
 | Chefe | Janela da Medusa Colossal: tempo que falta, número de inscritos e botão para participar ou cancelar. |
 | Rebirth | Preço, o que se ganha, o que se perde e o que se mantém. O botão fica amarelo quando dá para fazer. |
-| Loja | Itens pagos com Robux. Ainda não está no jogo. |
-| 2x Dinheiro | Atalho para o passe de 29 Robux. Ainda não está no jogo. |
+| Loja | Itens pagos com Robux (seção 13). |
+
+O atalho "2x Dinheiro" fica à esquerda, abaixo do dinheiro. Abre a Loja, e só aparece com o passe à venda e para quem ainda não o tem.
 
 ### Outras telas
 Loja do spawn (venda), revelação do ovo, ganho offline, popup de inscrição do chefe, tela de quem morreu na luta (mostra a quem está assistindo) e popup "Fim da luta", com o que o jogador ganhou.
@@ -479,9 +484,9 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 - Loop completo: roubo, guardiões, templo, choque, renda, esteira, noite e salvamento.
 - Tutorial e bastão.
 
-**Também já prontos:** Índice, recompensas por tempo, Diário, placares, caixotes, ganho offline, chefe e rebirth.
+**Também já prontos:** Índice, recompensas por tempo, Diário, placares, caixotes, ganho offline, chefe, rebirth e compras com Robux.
 
-**Atualizações seguintes:** novas regiões, criaturas especiais, e compras com Robux.
+**Atualizações seguintes:** novas regiões e criaturas especiais.
 
 ## 21. Pendências
 
@@ -496,7 +501,7 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 - [x] Rebirth: 3, na tela, com preços do jogo ajustados para eles
 - [x] Ganho offline: 10% da renda, por até 8 horas
 - [x] Chefe: Medusa Colossal, até 3 minutos, vida pela força dos inscritos
-- [ ] Benefícios do VIP e conteúdo do pacote inicial
-- [ ] Manter ou não a compra de sorte com dinheiro
+- [x] Benefícios do VIP e conteúdo do pacote inicial
+- [x] Compra de sorte com dinheiro: cortada
 - [ ] Sereia e Sirena parecem repetidas: diferenciar ou trocar uma
 - [ ] Escopo da primeira versão

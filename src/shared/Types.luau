@@ -32,6 +32,7 @@ export type Prize = {
 	egg: string?, -- raridade; da região mais distante das criaturas do jogador
 	creature: string?, -- raridade; já chocada, da mesma região
 	boostSeconds: number?, -- duração do bônus de dinheiro e Velocidade
+	exclusive: string?, -- creatureId de uma criatura exclusiva da loja
 }
 
 -- `day` e `claimedOn` são Formulas.dayNumber. As chaves de `claimed` são os minutos, como texto.
@@ -55,16 +56,20 @@ export type PlayerData = {
 	boostSeconds: number, -- quanto resta do bônus de dinheiro e Velocidade
 	offlineMoney: number, -- gerado com o jogador fora e ainda não resgatado
 	lastSeenAt: number?, -- os.time() do último salvamento da visita anterior; nil na primeira
+	receipts: { string }, -- compras com Robux já entregues, da mais antiga para a mais nova
+	starterPack: boolean, -- já comprou o Pacote Inicial
 	items: { [string]: Item },
 }
 
 -- O que o cliente recebe para desenhar a UI.
 export type PlayerState = PlayerData & {
-	incomePerSecond: number, -- com o rebirth e sem bônus temporários, como o de baixo
+	incomePerSecond: number, -- com o rebirth e os passes, sem bônus temporários, como o de baixo
 	velocidadePerSecond: number,
 	boostEndsAt: number?, -- workspace:GetServerTimeNow(); nil = sem bônus
 	playtimeStartedAt: number?, -- como se todo o tempo de hoje fosse seguido
 	bubbleBonusEndsAt: number?, -- workspace:GetServerTimeNow()
+	passes: { [string]: boolean }, -- StoreConfig.passes que o jogador tem
+	extraSlots: number, -- somados a slotCount
 }
 
 -- Evento do chefe. Horários em workspace:GetServerTimeNow().

@@ -47,13 +47,14 @@ export type DataService = Service & {
 	release: (player: Player) -> (), -- salva e solta a trava
 	get: (player: Player) -> Types.PlayerData?,
 	isPersistent: () -> boolean, -- false = dados de teste, só na memória
+	save: (player: Player) -> boolean, -- grava agora; true só com a gravação confirmada
 	markChanged: (player: Player) -> (), -- reenvia StateChanged, juntando chamadas próximas
 }
 
 export type EconomyService = Service & {
 	addMoney: (player: Player, amount: number) -> (),
 	trySpend: (player: Player, amount: number) -> boolean,
-	getIncome: (player: Player) -> number, -- com o rebirth, sem o bônus temporário
+	getIncome: (player: Player) -> number, -- com o rebirth e os passes, sem o bônus temporário
 	reset: (player: Player) -> (), -- só para o rebirth, como os outros `reset`
 }
 
@@ -68,6 +69,8 @@ export type TempleService = Service & {
 	getBestCreature: (player: Player) -> Types.Creature?, -- maior renda, no templo ou na mochila
 	setFighter: (player: Player, creature: Types.Creature?) -> (), -- aparece no lugar da seguidora; nil = volta a ela
 	addCreature: (player: Player, regionId: number, rarity: string) -> boolean, -- sorteada, já chocada, na mochila
+	addExclusive: (player: Player, creatureId: string) -> (), -- comprada na loja; entra mesmo com a mochila cheia
+	refreshSlots: (player: Player) -> (), -- após mudar o passe de slots; o que não cabe vai para a mochila
 	resetSlots: (player: Player) -> (), -- volta aos slots iniciais, com as melhores criaturas
 	hatchReady: (player: Player, slot: number?) -> (), -- choca os ovos prontos, ou só o do slot, sem o jogador interagir
 }
@@ -75,7 +78,7 @@ export type TempleService = Service & {
 export type SpeedService = Service & {
 	getVelocidade: (player: Player) -> number,
 	addVelocidade: (player: Player, amount: number) -> (),
-	getGainPerSecond: (player: Player) -> number, -- com o rebirth, sem os bônus temporários
+	getGainPerSecond: (player: Player) -> number, -- com o rebirth e os passes, sem os bônus temporários
 	reset: (player: Player) -> (), -- Velocidade e nível da esteira
 	getBubbleBonusEndsAt: (player: Player) -> number?,
 	getWalkSpeed: (player: Player) -> number,
@@ -144,6 +147,16 @@ export type RebirthService = Service & {
 	getMultipliers: (player: Player) -> (number, number), -- dinheiro, esteira
 }
 
+-- Compras com Robux: passes e produtos.
+export type StoreService = Service & {
+	ownsPass: (player: Player, key: string) -> boolean, -- StoreConfig.passes
+	getPasses: (player: Player) -> { [string]: boolean },
+	getExtraSlots: (player: Player) -> number,
+	waitForPasses: (player: Player) -> (), -- espera a resposta do Roblox, por até alguns segundos
+	setPassForTest: (player: Player, key: string, owned: boolean) -> (),
+	buyForTest: (player: Player, key: string, purchaseId: string) -> string,
+}
+
 export type PlaytimeService = Service & {
 	getStartedAt: (player: Player) -> number?,
 }
@@ -182,6 +195,7 @@ export type Services = {
 	IndexService: IndexService,
 	BoostService: BoostService,
 	RebirthService: RebirthService,
+	StoreService: StoreService,
 	PlaytimeService: PlaytimeService,
 	DailyService: DailyService,
 	OfflineService: OfflineService,

@@ -15,6 +15,7 @@ local RebirthConfig = require("../src/shared/Config/RebirthConfig")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
 local RewardConfig = require("../src/shared/Config/RewardConfig")
 local SpeedConfig = require("../src/shared/Config/SpeedConfig")
+local StoreConfig = require("../src/shared/Config/StoreConfig")
 local WorldConfig = require("../src/shared/Config/WorldConfig")
 
 local passed, failed = 0, 0
@@ -174,13 +175,36 @@ test("prêmio do caixote exige 15% do dano", function()
 	assert(all.a and all.h)
 end)
 
-test("ganho offline: 10% da renda, de 5 min a 8 h", function()
-	near(Formulas.offlineMoney(50, 299), 0)
-	near(Formulas.offlineMoney(50, 300), 1500)
-	near(Formulas.offlineMoney(50, 8 * 3600), 144000)
-	near(Formulas.offlineMoney(50, 100 * 3600), 144000)
-	near(Formulas.offlineMoney(0, 3600), 0)
-	near(Formulas.offlineMoney(50, -100), 0)
+test("ganho offline: 10% por até 8 h; VIP, 20% por até 12 h", function()
+	near(Formulas.offlineMoney(50, 299, false), 0)
+	near(Formulas.offlineMoney(50, 300, false), 1500)
+	near(Formulas.offlineMoney(50, 100 * 3600, false), 144000)
+	near(Formulas.offlineMoney(50, 299, true), 0)
+	near(Formulas.offlineMoney(50, 8 * 3600, true), 288000)
+	near(Formulas.offlineMoney(50, 100 * 3600, true), 432000)
+	near(Formulas.offlineMoney(0, 3600, false), 0)
+	near(Formulas.offlineMoney(50, -100, false), 0)
+end)
+
+test("criatura exclusiva: fora dos sorteios e da região dos prêmios, e rende $500/s", function()
+	for step = 0, 99 do
+		assert(not Formulas.isExclusive(Formulas.rollCreature(3, "Comum", step / 100)))
+	end
+	near(Formulas.farthestRegion({ a = { kind = "creature", regionId = 3, creatureId = "fenix_celestial" } }), 1)
+	near(Formulas.incomePerSecond(3, "Comum", "Nenhum", "Perfeito"), 500)
+end)
+
+test("loja: chaves e ids não se repetem, e todo produto tem conteúdo", function()
+	local seen = {}
+	for _, list in { StoreConfig.passes, StoreConfig.products } do
+		for _, entry in list do
+			assert(entry.id > 0 and not seen[entry.id] and not seen[entry.key], entry.key)
+			seen[entry.id], seen[entry.key] = true, true
+			assert(not entry.prize or #PrizeText.describe(entry.prize, 0, 1, 1) > 0, entry.key)
+		end
+	end
+	local starter = PrizeText.describe(StoreConfig.products[1].prize, 0, 1, 1)
+	assert(starter == "Fênix Celestial (exclusiva, Perfeito, $500/s) + $3.000 + 2x dinheiro e Velocidade por 10 min", starter)
 end)
 
 test("todo prêmio tem texto e raridade válida", function()

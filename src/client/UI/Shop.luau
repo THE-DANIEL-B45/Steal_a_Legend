@@ -29,7 +29,7 @@ local function draw(force: boolean)
 	local creatures: { Types.Creature } = {}
 	local ids = {}
 	for _, creature in listCreatures(current) do
-		if not creature.slot then
+		if not creature.slot and not Formulas.isExclusive(creature.creatureId) then
 			table.insert(creatures, creature)
 			table.insert(ids, creature.id)
 		end

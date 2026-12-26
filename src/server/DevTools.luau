@@ -98,6 +98,16 @@ function DevTools.create(services: { [string]: any })
 		player:Kick("Progresso trocado pelo comando de teste. Entre de novo.")
 	end
 
+	-- Liga ou desliga um passe só nesta visita: ("setPass", player, "vip", true)
+	function commands.setPass(player: Player, key: string, owned: boolean)
+		services.StoreService.setPassForTest(player, key, owned)
+	end
+
+	-- Entrega um produto da loja sem cobrar. O mesmo `purchaseId` nunca é entregue duas vezes.
+	function commands.buyProduct(player: Player, key: string, purchaseId: string?)
+		return services.StoreService.buyForTest(player, key, purchaseId or HttpService:GenerateGUID(false))
+	end
+
 	-- Antecipa a próxima troca entre dia e noite.
 	function commands.nightIn(seconds: number)
 		services.NightService.changeIn(seconds)

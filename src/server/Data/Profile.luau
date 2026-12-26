@@ -14,6 +14,7 @@ local PlayerConfig = require(Shared.Config.PlayerConfig)
 local RebirthConfig = require(Shared.Config.RebirthConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local SpeedConfig = require(Shared.Config.SpeedConfig)
+local StoreConfig = require(Shared.Config.StoreConfig)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
 local Types = require(Shared.Types)
 
@@ -56,6 +57,11 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 	[5] = function(data)
 		data.rebirths = 0
 	end,
+	-- 7: compras com Robux.
+	[6] = function(data)
+		data.receipts = {}
+		data.starterPack = false
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -91,6 +97,8 @@ function Profile.new(): Types.PlayerData
 		boostSeconds = 0,
 		offlineMoney = 0,
 		lastSeenAt = nil,
+		receipts = {},
+		starterPack = false,
 		items = {},
 	}
 end
@@ -187,6 +195,13 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 	data.boostSeconds = amountOr(raw.boostSeconds, 0)
 	data.offlineMoney = amountOr(raw.offlineMoney, 0)
 
+	for _, id in if type(raw.receipts) == "table" then raw.receipts else {} do
+		table.insert(data.receipts, tostring(id))
+	end
+	data.starterPack = raw.starterPack == true
+
+	-- Com os slots extras; se o jogador não tiver mais o passe, o TempleService esvazia os que sobrarem.
+	local maxSlot = data.slotCount + StoreConfig.extraSlots
 	local unknown: { [string]: any } = {}
 	local usedSlots: { [number]: boolean } = {}
 	for _, source in { raw.items, rawUnknown } :: { any } do
@@ -200,7 +215,7 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 				continue
 			end
 			local slot = item.slot
-			if type(slot) ~= "number" or slot % 1 ~= 0 or slot < 1 or slot > data.slotCount or usedSlots[slot] then
+			if type(slot) ~= "number" or slot % 1 ~= 0 or slot < 1 or slot > maxSlot or usedSlots[slot] then
 				item.slot = nil
 			else
 				usedSlots[slot] = true

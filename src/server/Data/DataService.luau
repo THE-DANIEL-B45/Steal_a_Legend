@@ -249,9 +249,12 @@ local function sendState(player: Player, session: Session)
 	end
 	session.stateSentAt = os.clock()
 	local state = table.clone(session.data) :: any
+	state.receipts = {} -- só interessam ao servidor
 	state.incomePerSecond = services.EconomyService.getIncome(player)
 	state.velocidadePerSecond = services.SpeedService.getGainPerSecond(player)
 	state.bubbleBonusEndsAt = services.SpeedService.getBubbleBonusEndsAt(player)
+	state.passes = services.StoreService.getPasses(player)
+	state.extraSlots = services.StoreService.getExtraSlots(player)
 	state.boostEndsAt = services.BoostService.getEndsAt(player)
 	state.playtimeStartedAt = services.PlaytimeService.getStartedAt(player)
 	Remotes.event("StateChanged"):FireClient(player, state :: Types.PlayerState)
@@ -310,6 +313,18 @@ end
 function DataService.get(player: Player): Types.PlayerData?
 	local session = sessions[player]
 	return session and session.data
+end
+
+function DataService.save(player: Player): boolean
+	local session = sessions[player]
+	while session and session.saving do
+		task.wait()
+	end
+	-- Quem saiu durante a espera já está sendo salvo por `release`.
+	if not session or sessions[player] ~= session or session.lost then
+		return false
+	end
+	return write(session, false) and not session.lost
 end
 
 function DataService.isPersistent(): boolean

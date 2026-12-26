@@ -70,6 +70,9 @@ function RewardService.givePrize(player: Player, prize: Types.Prize): string
 	if prize.boostSeconds then
 		services.BoostService.add(player, prize.boostSeconds)
 	end
+	if prize.exclusive then
+		services.TempleService.addExclusive(player, prize.exclusive)
+	end
 	if prize.egg then
 		services.TempleService.addEgg(player, regionId, prize.egg, "Nenhum", true)
 	end

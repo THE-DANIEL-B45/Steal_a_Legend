@@ -262,7 +262,7 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Preço do 6º slot | 100.000 | Provisório |
 | Preço do 7º slot | 10.000.000 | Provisório |
 | Preço do 8º slot | 1.000.000.000 | Provisório |
-| Máximo de slots | 8 | Provisório |
+| Máximo de slots | 8, mais 2 com o passe | GDD |
 | Tempo segurando o botão para substituir | 1,5 s | Provisório |
 | Distância para usar um slot do templo | 12 | Provisório |
 | Folga do servidor nessa distância | 4 | Provisório |
@@ -384,6 +384,24 @@ A última compra (nível 7 da esteira) passou do minuto 46 para o 130. A simula�
 | Parte da renda gerada | 10% | GDD |
 | Limite | 8 horas | GDD |
 | Tempo mínimo fora | 5 minutos | GDD |
+| Com o VIP | 20%, por até 12 horas | GDD |
+
+**Compras com Robux (`StoreConfig`)**
+
+Preços e "à venda" ficam no Creator Hub, não no código. Todos foram criados fora de venda.
+
+| Produto | Robux | Valor no jogo | Id |
+|---|---|---|---|
+| 2x Dinheiro | 149 | 2x, multiplicado pelo rebirth | 2133731177 |
+| VIP | 199 | esteira 1,2x | 2134008620 |
+| +2 Slots | 149 | 2 | 2133994681 |
+| Pacote Inicial | 99 | 300 s de renda + 10 min de 2x + Fênix Celestial | 3753159555 |
+| 2x por 30 minutos | 39 | 1.800 s | 3753159573 |
+| Dinheiro | 49 / 99 / 199 | 1.800 / 3.600 / 10.800 s de renda | 3753159558 / 3753159563 / 3753159568 |
+
+A Fênix Celestial é, no `CreatureConfig`, uma Comum Perfeita da região 3, só para render $500/s e dar 1,4x de movimento. Recibos guardados no save: os 100 últimos.
+
+Minutos até a região 7 na simulação: 174 sem comprar; 150 com 2x Dinheiro; 157 com o VIP; 174 com os slots; 135 com os três passes; 158 com um pacote de 3 horas.
 
 **Caixotes (`CrateConfig`)**
 

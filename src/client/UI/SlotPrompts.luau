@@ -146,7 +146,7 @@ function SlotPrompts.tick()
 		end
 	end
 	local held = getHeldItem(current)
-	for slot = 1, current.slotCount do
+	for slot = 1, current.slotCount + current.extraSlots do
 		local pad = base:FindFirstChild(`Slot{slot}`)
 		if pad then
 			show(getPrompt(itemPrompts, slot, pad), getItemAction(slot, bySlot[slot], held))

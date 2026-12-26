@@ -24,7 +24,7 @@ function ModelService.start()
 	folder.Parent = ReplicatedStorage
 end
 
-local function addPart(model: Model, piece: ModelShapes.Piece, color: Color3, scale: number, side: number)
+local function addPart(model: Model, piece: ModelShapes.Piece, color: Color3, material: Enum.Material, scale: number, side: number)
 	local size = piece.size * scale
 	local angles = piece.angles or Vector3.zero
 	local cframe = CFrame.new(piece.at.X * side * scale, piece.at.Y * scale, piece.at.Z * scale)
@@ -38,7 +38,7 @@ local function addPart(model: Model, piece: ModelShapes.Piece, color: Color3, sc
 	part.CanQuery = false
 	part.Massless = true
 	part.Color = color
-	part.Material = Enum.Material.SmoothPlastic
+	part.Material = material
 	if piece.shape == "Cylinder" then
 		-- O cilindro do Roblox é deitado, com a altura em X.
 		part.Shape = Enum.PartType.Cylinder
@@ -70,9 +70,12 @@ local function build(name: string, shape: ModelShapes.Shape, scale: number): Mod
 		for _, piece in group do
 			local color = shape.palette[piece.color]
 			assert(color, `cor {piece.color} não existe na paleta de {name}`)
-			addPart(model, piece, color, scale, 1)
+			local material = if shape.glow and shape.glow[piece.color]
+				then Enum.Material.Neon
+				else Enum.Material.SmoothPlastic
+			addPart(model, piece, color, material, scale, 1)
 			if piece.mirror then
-				addPart(model, piece, color, scale, -1)
+				addPart(model, piece, color, material, scale, -1)
 			end
 		end
 	end
@@ -122,6 +125,7 @@ function ModelService.createCreature(creatureId: string): Model
 	local shape = ModelShapes.creatures[creatureId]
 	assert(shape, `criatura sem modelo: {creatureId}`)
 	local model = build(creatureId, shape, 1)
+	model:SetAttribute("FireTrail", shape.fireTrail) -- client/World/Followers
 	for _, creature in CreatureConfig do
 		if creature.id == creatureId then
 			addNameTag(model, creature.name)

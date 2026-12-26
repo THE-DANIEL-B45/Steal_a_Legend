@@ -1,5 +1,6 @@
 --!strict
 -- Texto de um prêmio, igual na tela e no aviso de entrega. Sem serviços do Roblox.
+local CreatureConfig = require("./Config/CreatureConfig")
 local Format = require("./Format")
 local Formulas = require("./Formulas")
 local RegionConfig = require("./Config/RegionConfig")
@@ -11,6 +12,16 @@ local PrizeText = {}
 function PrizeText.describe(prize: Types.Prize, incomePerSecond: number, gainPerSecond: number, regionId: number): string
 	local region = RegionConfig[regionId].name
 	local parts = {}
+	for _, creature in CreatureConfig do
+		if creature.exclusiveQuality and creature.id == prize.exclusive then
+			local income =
+				Formulas.incomePerSecond(creature.regionId, creature.rarity, "Nenhum", creature.exclusiveQuality)
+			table.insert(
+				parts,
+				`{creature.name} (exclusiva, {creature.exclusiveQuality}, ${Format.number(income)}/s)`
+			)
+		end
+	end
 	if prize.egg then
 		table.insert(parts, `Ovo {prize.egg} aleatório ({region})`)
 	end

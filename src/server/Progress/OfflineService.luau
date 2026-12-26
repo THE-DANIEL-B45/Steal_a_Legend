@@ -13,6 +13,8 @@ local bindRemote = require(script.Parent.Parent.Base.bindRemote)
 local OfflineService = {}
 
 local services: Contracts.Services
+local waiting: { [Player]: boolean } = {} -- ganho desta visita ainda não calculado
+local joinedAt: { [Player]: number } = {} -- os.time()
 
 local function claim(player: Player): Types.Result
 	local data = services.DataService.get(player)
@@ -39,14 +41,35 @@ function OfflineService.start()
 end
 
 -- Uma vez por visita: lastSeenAt continua sendo o da visita anterior até o próximo carregamento.
-function OfflineService.playerReady(player: Player)
+local function count(player: Player)
+	if not waiting[player] then
+		return
+	end
+	waiting[player] = nil
 	local data = services.DataService.get(player)
 	if data and data.lastSeenAt then
+		local away = joinedAt[player] - data.lastSeenAt
+		local isVip = services.StoreService.ownsPass(player, "vip")
 		-- Soma ao que ficou sem resgatar.
-		data.offlineMoney +=
-			Formulas.offlineMoney(services.EconomyService.getIncome(player), os.time() - data.lastSeenAt)
+		data.offlineMoney += Formulas.offlineMoney(services.EconomyService.getIncome(player), away, isVip)
 		services.DataService.markChanged(player)
 	end
+end
+
+-- Os passes mudam a conta, e o Roblox demora um instante para dizer quais o jogador tem.
+function OfflineService.playerReady(player: Player)
+	waiting[player] = true
+	joinedAt[player] = os.time()
+	task.spawn(function()
+		services.StoreService.waitForPasses(player)
+		count(player)
+	end)
+end
+
+-- Quem sai antes da resposta não perde o ganho.
+function OfflineService.playerRemoving(player: Player)
+	count(player)
+	joinedAt[player] = nil
 end
 
 return OfflineService
