@@ -144,7 +144,7 @@ A contagem de golpes zera quando o ovo volta ao ninho ou muda de dono. Golpes de
 | 2 | Minotauro | Investida em linha reta, mais rápida que o normal e sem fazer curvas. O jogador desvia para o lado. Uma faixa vermelha no chão avisa 1 s antes, e ela acerta até quem atingiu o requisito, se não desviar. |
 | 3 | Ciclope | A cada 3,5 s, várias pedras com o dobro do tamanho do jogador caem do céu, espalhadas ao acaso em volta dele e um pouco à frente. Círculos vermelhos no chão avisam 1 s antes, e uma delas sempre mira onde ele vai estar se continuar reto. As pedras quebram ao bater no chão. Ser atingido conta como um golpe do guardião. O Ciclope continua correndo enquanto elas caem. |
 | 4 | Kraken | Persegue enquanto tentáculos brotam do chão. Tocar em um prende o jogador, permitindo a captura. |
-| 5 | Jörmungandr | **[DECIDIR]** |
+| 5 | Jörmungandr | Cospe veneno, que forma linhas de poças atravessando o caminho do jogador. Cada linha tem uma abertura, e a posição das poças e da abertura é sempre aleatória. O jogador pula por cima da linha ou passa pela abertura. **[PROPOSTA]** Pisar em uma poça conta como um golpe do guardião. |
 | 6 | Esfinge | **[DECIDIR]** |
 | 7 | Oni | **[DECIDIR]** |
 
@@ -472,7 +472,8 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 ## 21. Pendências
 
 - [x] Ent: sem habilidade, por ser a região de aprendizado
-- [ ] Habilidades de Jörmungandr, Esfinge e Oni (ideias em `Fase2_Plano.md`, tópico 11)
+- [x] Jörmungandr: linhas de poças de veneno, com abertura
+- [ ] Habilidades da Esfinge e do Oni (ideias em `Fase2_Plano.md`, tópico 11)
 - [ ] Raridade de cada criatura
 - [ ] Balanceamento: velocidade, esteira, renda, preços, chances, tempos e dificuldade do chefe
 - [ ] Rever a renda de 5x por região quando todos os sistemas estiverem prontos

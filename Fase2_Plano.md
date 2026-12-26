@@ -175,6 +175,8 @@ Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
 - A renda base continua 5x a da região anterior. Rever a dificuldade quando tudo estiver pronto.
 - O Ent fica sem habilidade, por ser a região de aprendizado.
 - Esteira com níveis até a região 7; os preços dos níveis 4 e 5 subiram.
+- **Jörmungandr (região 5):** linhas de poças de veneno no caminho, em posições aleatórias. O jogador pula por cima ou passa pela abertura.
+  - [PROPOSTA] Valores para o primeiro teste: uma linha a cada 4 s, aviso de 1 s, 4 studs de espessura, abertura de 12, some depois de 4 s. Pisar conta como golpe.
 
 **Região 3, Forja Vulcânica (Ciclope). Testes:**
 - [x] Correr reto: a pedra acerta e o ovo cai, nas 2 tentativas.
@@ -187,9 +189,6 @@ Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
 - [ ] Vários jogadores na região 3 ao mesmo tempo.
 
 **[PROPOSTA] Habilidades que faltam, para escolher:**
-- **Jörmungandr (5).** Na mitologia: serpente gigante que dá a volta no mundo, com veneno mortal.
-  - *Cerco (sugestão):* o corpo sobe do chão em um anel em volta do jogador, com uma só abertura, e vai fechando. É preciso sair pela abertura.
-  - *Veneno:* cospe poças que ficam alguns segundos no caminho. Pisar em uma conta como golpe.
 - **Esfinge (6).** Na mitologia: guardiã de templos e, na versão grega, devora quem erra o enigma.
   - *Enigma (sugestão):* um símbolo aparece sobre ela e três portais surgem à frente, cada um com um símbolo. Passar pelo certo é seguro; pelo errado, conta como golpe.
   - *Tempestade de areia:* esconde a visão, e só um caminho fica claro.
