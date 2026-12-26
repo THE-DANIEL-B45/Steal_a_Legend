@@ -287,6 +287,135 @@ local creatures: { [string]: Shape } = {
 			},
 		},
 	},
+
+	salamandra = {
+		palette = {
+			body = rgb(235, 95, 40),
+			legs = rgb(190, 60, 30),
+			spots = rgb(255, 205, 60),
+			eyes = rgb(30, 25, 25),
+		},
+		groups = {
+			{
+				{ size = v3(1.3, 0.8, 2.6), at = v3(0, 0.9, 0.2), color = "body" },
+				{ size = v3(1.2, 0.7, 1.1), at = v3(0, 1.1, -1.6), color = "body" },
+				{ size = v3(0.9, 0.35, 0.35), at = v3(0.9, 0.35, -0.7), mirror = true, color = "legs" },
+				{ size = v3(0.9, 0.35, 0.35), at = v3(0.9, 0.35, 1.1), mirror = true, color = "legs" },
+				{ size = v3(0.6, 0.5, 1.4), at = v3(0, 0.8, 2.1), color = "body" },
+				{ size = v3(0.35, 0.35, 1.1), at = v3(0, 0.75, 3.2), color = "spots" },
+				{ size = v3(0.5, 0.1, 0.5), at = v3(0.3, 1.33, -0.3), color = "spots" },
+				{ size = v3(0.5, 0.1, 0.5), at = v3(-0.3, 1.33, 0.7), color = "spots" },
+				{ size = v3(0.25, 0.3, 0.25), at = v3(0.4, 1.5, -1.8), mirror = true, color = "eyes" },
+			},
+		},
+	},
+	cao_infernal = {
+		palette = {
+			body = rgb(70, 30, 30),
+			legs = rgb(45, 20, 22),
+			fire = rgb(255, 130, 30),
+			snout = rgb(110, 45, 40),
+			eyes = rgb(255, 230, 70),
+		},
+		groups = {
+			QUADRUPED,
+			{
+				{ size = v3(1.2, 1.2, 1.2), at = v3(0, 3.1, -1.5), color = "body" },
+				{ size = v3(0.7, 0.5, 0.8), at = v3(0, 2.8, -2.4), color = "snout" },
+				{ size = v3(0.25, 0.2, 0.1), at = v3(0.32, 3.35, -2.12), mirror = true, color = "eyes" },
+				{ size = v3(0.3, 0.7, 0.3), at = v3(0.4, 4, -1.3), angles = v3(0, 0, -15), mirror = true, color = "body" },
+				{ size = v3(0.4, 0.8, 0.5), at = v3(0, 3, -0.6), angles = v3(20, 0, 0), color = "fire" },
+				{ size = v3(0.4, 0.7, 0.5), at = v3(0, 2.95, 0.3), angles = v3(20, 0, 0), color = "fire" },
+				{ size = v3(0.4, 1.3, 0.4), at = v3(0, 2.9, 1.9), angles = v3(30, 0, 0), color = "fire" },
+			},
+		},
+	},
+	elemental_lava = {
+		palette = {
+			rock = rgb(70, 60, 65),
+			lava = rgb(255, 110, 20),
+			glow = rgb(255, 210, 70),
+		},
+		groups = {
+			{
+				{ size = v3(2, 1.7, 1.4), at = v3(0, 2.7, 0), color = "rock" },
+				{ size = v3(1.3, 0.5, 1), at = v3(0, 1.6, 0), color = "lava" },
+				{ size = v3(0.7, 1.4, 0.8), at = v3(0.55, 0.7, 0), mirror = true, color = "rock" },
+				{ size = v3(0.8, 0.9, 0.1), at = v3(0, 2.8, -0.72), color = "lava" },
+				{ size = v3(1, 0.8, 0.9), at = v3(0, 4, -0.1), color = "rock" },
+				{ size = v3(0.25, 0.2, 0.1), at = v3(0.25, 4.05, -0.57), mirror = true, color = "glow" },
+				{ size = v3(0.6, 0.7, 0.6), at = v3(1.45, 3, 0), mirror = true, color = "lava" },
+				{ size = v3(0.9, 1.4, 0.9), at = v3(1.55, 2, 0), mirror = true, color = "rock" },
+			},
+		},
+	},
+	ifrit = {
+		palette = {
+			body = rgb(175, 35, 40),
+			skin = rgb(205, 55, 45),
+			smoke = rgb(75, 55, 70),
+			horns = rgb(40, 30, 35),
+			fire = rgb(255, 170, 40),
+		},
+		groups = {
+			{
+				{ shape = "Cylinder", size = v3(0.8, 0.8, 0.8), at = v3(0, 0.4, 0), color = "smoke" },
+				{ shape = "Cylinder", size = v3(1.4, 0.8, 1.4), at = v3(0, 1.2, 0), color = "smoke" },
+				{ size = v3(1.9, 1.6, 1), at = v3(0, 2.4, 0), color = "body" },
+				{ size = v3(1.5, 0.3, 1.1), at = v3(0, 1.7, 0), color = "fire" },
+				{ size = v3(0.6, 1.6, 0.6), at = v3(1.35, 2.4, -0.1), angles = v3(0, 0, 12), mirror = true, color = "skin" },
+				{ size = v3(1, 1, 1), at = v3(0, 3.8, 0), color = "skin" },
+				{ size = v3(0.25, 0.15, 0.1), at = v3(0.25, 3.9, -0.52), mirror = true, color = "fire" },
+				{ size = v3(0.3, 1.1, 0.3), at = v3(0.6, 4.6, 0), angles = v3(0, 0, -25), mirror = true, color = "horns" },
+				{ size = v3(0.5, 0.9, 0.5), at = v3(0, 4.7, 0.1), color = "fire" },
+			},
+		},
+	},
+	dragao_fogo = {
+		palette = {
+			body = rgb(200, 40, 35),
+			legs = rgb(150, 28, 28),
+			wings = rgb(95, 20, 30),
+			belly = rgb(250, 190, 90),
+			horns = rgb(245, 230, 200),
+		},
+		groups = {
+			QUADRUPED,
+			{
+				{ size = v3(2.6, 0.2, 2), at = v3(1.8, 3.5, 0.3), angles = v3(0, 0, 35), mirror = true, color = "wings" },
+				{ size = v3(1, 0.1, 2.4), at = v3(0, 1.36, 0.1), color = "belly" },
+				{ size = v3(0.7, 1.7, 0.7), at = v3(0, 3.3, -1.2), angles = v3(15, 0, 0), color = "body" },
+				{ size = v3(1, 0.9, 1.6), at = v3(0, 4.3, -1.8), color = "body" },
+				{ size = v3(0.8, 0.2, 0.9), at = v3(0, 3.8, -2.2), color = "belly" },
+				{ size = v3(0.25, 0.9, 0.25), at = v3(0.35, 5, -1.2), angles = v3(30, 0, 0), mirror = true, color = "horns" },
+				{ size = v3(0.6, 0.6, 1.4), at = v3(0, 1.9, 2.3), color = "body" },
+				{ size = v3(0.35, 0.35, 1.2), at = v3(0, 1.9, 3.5), color = "legs" },
+				{ size = v3(0.9, 0.2, 0.6), at = v3(0, 1.9, 4.2), color = "horns" },
+			},
+		},
+	},
+	fenix = {
+		palette = {
+			body = rgb(255, 120, 30),
+			wings = rgb(235, 60, 30),
+			tips = rgb(255, 220, 80),
+			beak = rgb(120, 60, 30),
+		},
+		groups = {
+			{
+				{ shape = "Sphere", size = v3(1.6, 1.9, 2.2), at = v3(0, 2.3, 0), color = "body" },
+				{ size = v3(2, 0.2, 1.4), at = v3(1.6, 3, 0.1), angles = v3(0, 0, 30), mirror = true, color = "wings" },
+				{ size = v3(1.1, 0.2, 1.1), at = v3(2.9, 3.8, 0.2), angles = v3(0, 0, 30), mirror = true, color = "tips" },
+				{ shape = "Sphere", size = v3(1, 1, 1), at = v3(0, 3.6, -0.8), color = "body" },
+				{ size = v3(0.3, 0.3, 0.6), at = v3(0, 3.5, -1.4), color = "beak" },
+				{ size = v3(0.2, 0.9, 0.3), at = v3(0, 4.4, -0.6), angles = v3(20, 0, 0), color = "tips" },
+				{ size = v3(0.2, 0.7, 0.3), at = v3(0.25, 4.2, -0.5), angles = v3(20, 0, -20), mirror = true, color = "tips" },
+				{ size = v3(0.2, 1.4, 0.2), at = v3(0.35, 0.7, 0), mirror = true, color = "beak" },
+				{ size = v3(0.4, 0.2, 2.2), at = v3(0, 1.9, 2), angles = v3(-20, 0, 0), color = "wings" },
+				{ size = v3(0.4, 0.2, 1.9), at = v3(0.5, 1.9, 1.8), angles = v3(-20, 15, 0), mirror = true, color = "tips" },
+			},
+		},
+	},
 }
 
 -- A posição na lista é o número da região.
@@ -337,6 +466,33 @@ local guardians: { GuardianShape } = {
 			},
 		},
 	},
+	{ -- Ciclope
+		height = 15,
+		palette = {
+			skin = rgb(205, 130, 85),
+			apron = rgb(85, 60, 50),
+			metal = rgb(120, 120, 130),
+			eye = rgb(250, 245, 230),
+			pupil = rgb(230, 70, 30),
+			brow = rgb(110, 60, 40),
+		},
+		groups = {
+			{
+				{ size = v3(6, 5, 3.4), at = v3(0, 7.8, 0), color = "skin" },
+				{ size = v3(2, 5, 2.4), at = v3(1.5, 2.5, 0), mirror = true, color = "skin" },
+				{ size = v3(5, 5.5, 0.4), at = v3(0, 6.2, -1.85), color = "apron" },
+				{ size = v3(6.2, 0.8, 3.6), at = v3(0, 5.2, 0), color = "metal" },
+				{ size = v3(2, 6, 2.2), at = v3(4, 7, -0.2), angles = v3(0, 0, 8), mirror = true, color = "skin" },
+				{ size = v3(2.4, 1.2, 2.6), at = v3(4.3, 4.6, -0.2), mirror = true, color = "metal" },
+				{ size = v3(4, 4, 3.6), at = v3(0, 12.3, -0.2), color = "skin" },
+				{ shape = "Sphere", size = v3(2.2, 2.2, 0.8), at = v3(0, 12.6, -2), color = "eye" },
+				{ shape = "Sphere", size = v3(1, 1, 0.5), at = v3(0, 12.6, -2.3), color = "pupil" },
+				{ size = v3(2.8, 0.6, 0.6), at = v3(0, 14, -2), color = "brow" },
+				{ size = v3(1.8, 0.4, 0.2), at = v3(0, 10.9, -2.05), color = "brow" },
+				{ size = v3(0.8, 0.7, 0.8), at = v3(0, 14.65, -0.4), color = "brow" },
+			},
+		},
+	},
 }
 
 -- Casca na cor do bioma, faixa na cor da raridade e bola no topo só com modificador.
@@ -344,6 +500,7 @@ local egg = {
 	regionColors = {
 		rgb(50, 105, 60), -- Floresta Encantada
 		rgb(150, 110, 80), -- Labirinto de Creta
+		rgb(85, 45, 45), -- Forja Vulcânica
 	},
 	rarityColors = {
 		["Comum"] = rgb(225, 225, 225),

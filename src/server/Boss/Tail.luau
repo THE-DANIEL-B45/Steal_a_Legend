@@ -7,9 +7,9 @@ local Shared = ReplicatedStorage.Shared
 local BossConfig = require(Shared.Config.BossConfig)
 local BossMath = require(Shared.BossMath)
 local FightState = require(script.Parent.FightState)
+local getViewDelay = require(script.Parent.Parent.Chase.getViewDelay)
 
-local REPLICATION_SECONDS = 0.2 -- atraso do movimento até o servidor, além do ping
-local MAX_DELAY = 0.4
+local MAX_DELAY = 0.4 -- o maior que getViewDelay devolve
 local random = Random.new()
 
 local function run(fight: FightState.Fight)
@@ -26,7 +26,7 @@ local function run(fight: FightState.Fight)
 			local player, living = entry.fighter.player, entry.living
 			-- O servidor vê o jogador um pouco no passado: compara com a cauda daquele instante,
 			-- que é a que ele tinha na tela ao pular.
-			local delay = math.min(REPLICATION_SECONDS + player:GetNetworkPing(), MAX_DELAY)
+			local delay = getViewDelay(player)
 			local elapsed = Workspace:GetServerTimeNow() - delay - sweepsAt
 			local angle = start + 2 * math.pi * math.clamp(elapsed / BossConfig.tailSeconds, 0, 1)
 			local from = previous[player] or start

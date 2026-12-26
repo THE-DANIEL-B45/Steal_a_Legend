@@ -29,6 +29,7 @@ local EVENTS = {
 	"StateChanged", -- (state: Types.PlayerState)
 	"NightChanged", -- (isNight: boolean, changesAt: number)
 	"ChaseChanged", -- (regionId: number?) nil = ninguém perseguindo
+	"RocksFalling", -- (landsAt: number, spots: { Vector3 }) pedras do Ciclope
 	"EggHatched", -- (creature: Types.Creature, isNew: boolean)
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)

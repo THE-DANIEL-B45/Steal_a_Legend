@@ -17,6 +17,13 @@ local creatures: { Creature } = {
 	{ id = "quimera", name = "Quimera", regionId = 2, rarity = "Épico" },
 	{ id = "medusa", name = "Medusa", regionId = 2, rarity = "Lendário" },
 	{ id = "hidra", name = "Hidra", regionId = 2, rarity = "Mítico" },
+
+	{ id = "salamandra", name = "Salamandra", regionId = 3, rarity = "Comum" },
+	{ id = "cao_infernal", name = "Cão Infernal", regionId = 3, rarity = "Incomum" },
+	{ id = "elemental_lava", name = "Elemental de Lava", regionId = 3, rarity = "Raro" },
+	{ id = "ifrit", name = "Ifrit", regionId = 3, rarity = "Épico" },
+	{ id = "dragao_fogo", name = "Dragão de Fogo", regionId = 3, rarity = "Lendário" },
+	{ id = "fenix", name = "Fênix", regionId = 3, rarity = "Mítico" },
 }
 
 return creatures

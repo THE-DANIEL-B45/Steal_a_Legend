@@ -29,6 +29,15 @@ local regions: { Region } = {
 		eggCount = 6,
 		eggSide = "Right",
 	},
+	{
+		name = "Forja Vulcânica",
+		guardian = "Ciclope",
+		requirement = 1000, -- [TESTAR]
+		moveMultiplier = 1.4, -- [TESTAR]
+		baseIncome = 250, -- [TESTAR] cada região rende 5x a anterior
+		eggCount = 6,
+		eggSide = "Left",
+	},
 }
 
 return regions

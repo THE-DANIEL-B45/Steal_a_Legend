@@ -29,4 +29,19 @@ return table.freeze({
 		restSeconds = 0.5, -- parado depois de correr, sem golpear
 		hitWidth = 6,
 	}),
+
+	-- Pedras do Ciclope. [TESTAR], menos o que está marcado como decidido.
+	rocks = table.freeze({
+		regionId = 3,
+		firstDelaySeconds = 2, -- do começo da perseguição até a primeira chuva
+		intervalSeconds = 3.5, -- decidido: do começo de uma até a próxima
+		warningSeconds = 1, -- decidido: círculo no chão antes de cair
+		count = 4,
+		width = 8, -- decidido: o dobro do jogador
+		height = 10,
+		hitMargin = 1, -- além da borda do círculo, para o corpo do jogador
+		spread = 20, -- raio em que caem, em volta de um ponto à frente do jogador
+		aheadDistance = 6, -- desse ponto até onde o jogador vai estar
+		gap = 5, -- espaço mínimo entre duas, para sempre dar para passar
+	}),
 })

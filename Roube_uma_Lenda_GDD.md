@@ -1,6 +1,6 @@
 # Roube uma Lenda — Game Design Document
 
-**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as regiões 1 e 2, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline e chefe; próximos sistemas em `Fase2_Plano.md`
+**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as regiões 1 a 3, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline e chefe; próximos sistemas em `Fase2_Plano.md`
 
 **Legenda:** texto sem marca é decisão fechada · **[TESTAR]** valor de exemplo, precisa de balanceamento · **[PROPOSTA]** sugestão ainda não aprovada · **[DECIDIR]** em aberto
 
@@ -107,7 +107,7 @@ Os multiplicadores **se somam**:
 
 Exemplo: base 10/s, Raro (2) + Diamante (+1) + Ótimo (+0,5) = 10 × 3,5 = **35/s**.
 
-A base aumenta de bioma para bioma. Os valores de raridade e os bônus são os mesmos em todos.
+A base de cada bioma é **5 vezes** a do anterior, começando em 10/s **[TESTAR]**. Os valores de raridade e os bônus são os mesmos em todos.
 
 ### Chocar
 1. O ovo fica no slot durante o tempo de choque.
@@ -140,9 +140,9 @@ A contagem de golpes zera quando o ovo volta ao ninho ou muda de dono. Golpes de
 ### Habilidades
 | Região | Guardião | Habilidade |
 |---|---|---|
-| 1 | Ent Ancestral | **[DECIDIR]** |
+| 1 | Ent Ancestral | Nenhuma. É a região de aprendizado: o jogador só precisa aprender a roubar e fugir. |
 | 2 | Minotauro | Investida em linha reta, mais rápida que o normal e sem fazer curvas. O jogador desvia para o lado. Uma faixa vermelha no chão avisa 1 s antes, e ela acerta até quem atingiu o requisito, se não desviar. |
-| 3 | Ciclope | Lança pedras na direção do jogador. |
+| 3 | Ciclope | A cada 3,5 s, várias pedras com o dobro do tamanho do jogador caem do céu, espalhadas ao acaso em volta dele e um pouco à frente. Círculos vermelhos no chão avisam 1 s antes, e uma delas sempre mira onde ele vai estar se continuar reto. As pedras quebram ao bater no chão. Ser atingido conta como um golpe do guardião. O Ciclope continua correndo enquanto elas caem. |
 | 4 | Kraken | Persegue enquanto tentáculos brotam do chão. Tocar em um prende o jogador, permitindo a captura. |
 | 5 | Jörmungandr | **[DECIDIR]** |
 | 6 | Esfinge | **[DECIDIR]** |
@@ -184,6 +184,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - Pode ser usada AFK.
 - Bolhas **2x** aparecem de tempos em tempos. Clicar dá ganho dobrado, premiando quem está ativo. Duração do bônus: 10s
 - Upgrades aumentam o ganho por segundo. São comprados em uma **placa com botão ao lado da esteira**.
+- Tempo de esteira até cada região, com o nível feito para ela e sem bolhas **[TESTAR]**: 3 min até a região 3, 8 min até a 4, 22 min até a 5, 40 min até a 6 e 1 h até a 7.
 
 ## 7. Disputa entre jogadores
 
@@ -423,7 +424,7 @@ A biblioteca de áudio gratuita do Roblox pode ser usada.
 
 ## 18. Regiões e criaturas
 
-A raridade de cada criatura é **[DECIDIR]**. Várias criaturas do mesmo bioma podem ter a mesma raridade, mas todas as raridades sorteáveis precisam ter ao menos uma criatura. As 12 que já estão no jogo usam raridades provisórias, listadas em `MVP_Parametros.md` (seção 5).
+A raridade de cada criatura é **[DECIDIR]**. Várias criaturas do mesmo bioma podem ter a mesma raridade, mas todas as raridades sorteáveis precisam ter ao menos uma criatura. Por enquanto, cada região entra com 6 criaturas, uma por raridade, só para teste. As 18 que já estão no jogo usam raridades provisórias, listadas em `MVP_Parametros.md` (seção 5). As definitivas serão escolhidas depois que todos os sistemas estiverem prontos.
 
 | #   | Região              | Guardião      | Criaturas                                                                                                      |
 | --- | ------------------- | ------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -470,9 +471,11 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 
 ## 21. Pendências
 
-- [ ] Habilidades do Ent, Jörmungandr, Esfinge e Oni
+- [x] Ent: sem habilidade, por ser a região de aprendizado
+- [ ] Habilidades de Jörmungandr, Esfinge e Oni (ideias em `Fase2_Plano.md`, tópico 11)
 - [ ] Raridade de cada criatura
 - [ ] Balanceamento: velocidade, esteira, renda, preços, chances, tempos e dificuldade do chefe
+- [ ] Rever a renda de 5x por região quando todos os sistemas estiverem prontos
 - [ ] Rebirth
 - [x] Ganho offline: 10% da renda, por até 8 horas
 - [x] Chefe: Medusa Colossal, até 3 minutos, vida pela força dos inscritos

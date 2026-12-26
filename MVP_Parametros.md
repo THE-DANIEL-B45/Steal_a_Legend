@@ -36,18 +36,19 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Espaço livre atrás do guardião | 25 | Provisório |
 | Distância da linha segura aos ovos da região 1 | 45 a 60, lado esquerdo | Provisório |
 | Distância da linha segura aos ovos da região 2 | 135 a 150, lado direito | Provisório |
+| Distância da linha segura aos ovos da região 3 | 225 a 240, lado esquerdo | Provisório |
 
 Com 7 regiões de 90 studs e multiplicador 2,2, ir e voltar pelo corredor inteiro leva cerca de 35 s, abaixo da meta de 1 minuto do GDD, que está marcada como [TESTAR].
 
 ## 3. Regiões (`RegionConfig`)
 
-| Parâmetro | Região 1 | Região 2 | Origem |
-|---|---|---|---|
-| Guardião | Ent Ancestral | Minotauro | GDD |
-| Requisito de Velocidade | 5 | 200 | GDD [TESTAR] |
-| Multiplicador de movimento da criatura | 1,0 | 1,2 | GDD [TESTAR] |
-| Renda base por segundo | 10 | 50 | Provisório |
-| Ovos | 6 | 6 | GDD |
+| Parâmetro | Região 1 | Região 2 | Região 3 | Origem |
+|---|---|---|---|---|
+| Guardião | Ent Ancestral | Minotauro | Ciclope | GDD |
+| Requisito de Velocidade | 5 | 200 | 1.000 | GDD [TESTAR] |
+| Multiplicador de movimento da criatura | 1,0 | 1,2 | 1,4 | GDD [TESTAR] |
+| Renda base por segundo (5x a cada região) | 10 | 50 | 250 | GDD [TESTAR] |
+| Ovos | 6 | 6 | 6 | GDD |
 
 ## 4. Ovos (`EggConfig`)
 
@@ -95,14 +96,14 @@ Cada ovo recebe no máximo um modificador (Provisório).
 
 Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem modificador e com qualidade Normal.
 
-| Raridade | Região 1 | Renda | Região 2 | Renda |
-|---|---|---|---|---|
-| Comum | Fada | 10/s | Sátiro | 50/s |
-| Incomum | Centauro | 15/s | Harpia | 75/s |
-| Raro | Basilisco | 20/s | Cérbero | 100/s |
-| Épico | Grifo | 35/s | Quimera | 175/s |
-| Lendário | Pégaso | 50/s | Medusa | 250/s |
-| Mítico | Unicórnio | 80/s | Hidra | 400/s |
+| Raridade | Região 1 | Renda | Região 2 | Renda | Região 3 | Renda |
+|---|---|---|---|---|---|---|
+| Comum | Fada | 10/s | Sátiro | 50/s | Salamandra | 250/s |
+| Incomum | Centauro | 15/s | Harpia | 75/s | Cão Infernal | 375/s |
+| Raro | Basilisco | 20/s | Cérbero | 100/s | Elemental de Lava | 500/s |
+| Épico | Grifo | 35/s | Quimera | 175/s | Ifrit | 875/s |
+| Lendário | Pégaso | 50/s | Medusa | 250/s | Dragão de Fogo | 1.250/s |
+| Mítico | Unicórnio | 80/s | Hidra | 400/s | Fênix | 2.000/s |
 
 **Fórmula (GDD):** renda = base da região × (raridade + modificador + qualidade).
 
@@ -140,6 +141,20 @@ Na conta, dá para escapar da região 2 em linha reta a partir de 168 de Velocid
 
 A direção é travada no começo do aviso, e uma faixa vermelha no chão mostra onde ela vai passar. Quem já atingiu o requisito também pode ser atingido se correr reto dentro da faixa.
 
+### Pedras do Ciclope
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Do começo da perseguição até a primeira chuva | 2 s | Provisório |
+| De uma chuva até a próxima | 3,5 s | GDD |
+| Aviso no chão | 1 s | GDD |
+| Pedras por chuva | até 4 | Provisório |
+| Tamanho | 8 de largura, 10 de altura (o dobro do jogador) | GDD |
+| Folga do acerto além do círculo | 1 | Provisório |
+| Espalhadas em | raio de 20, com o centro 6 à frente do jogador | Provisório |
+| Espaço mínimo entre duas | 5 | Provisório |
+
+Só o jogador perseguido pode ser atingido. O servidor compara a posição dele com o atraso de rede, como na cauda da Medusa.
+
 ## 7. Velocidade e esteira (`SpeedConfig`)
 
 | Nível | Ganho por segundo | Preço |
@@ -147,10 +162,20 @@ A direção é travada no começo do aviso, e uma faixa vermelha no chão mostra
 | 1 | 1 | Grátis |
 | 2 | 2 | 500 |
 | 3 | 4 | 2.500 |
-| 4 | 8 | 10.000 |
-| 5 | 15 | 40.000 |
+| 4 | 8 | 250.000 |
+| 5 | 15 | 1.200.000 |
+| 6 | 40 | 6.000.000 |
+| 7 | 130 | 30.000.000 |
 
-Todos os níveis são provisórios.
+Todos os níveis são provisórios. Do 3 em diante, cada nível serve para treinar até o requisito da região de mesmo número, e o preço sobe 5x junto com a renda. Os níveis 4 e 5 custavam 10.000 e 40.000: na região 2 já dava para comprar os dois e chegar à região 3 em menos de 1 minuto de esteira.
+
+| Até a região | Nível | Tempo, sem bolhas |
+|---|---|---|
+| 3 | 3 | 3 min |
+| 4 | 4 | 8 min |
+| 5 | 5 | 22 min |
+| 6 | 6 | 40 min |
+| 7 | 7 | 62 min |
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
@@ -258,7 +283,7 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | Ativos por região | 2 | GDD |
 | Intervalo entre quedas, por região | 60 a 90 s | GDD [TESTAR] |
 | Dano por segundo | 10% da renda da criatura | GDD [TESTAR] |
-| Tempo de uma Comum da região, sozinha | 15 s (vida: 15 na região 1, 75 na região 2) | GDD [TESTAR] |
+| Tempo de uma Comum da região, sozinha | 15 s (vida: 15, 75 e 375 nas regiões 1, 2 e 3) | GDD [TESTAR] |
 | Prêmio | 60 s de renda (50%) ou de esteira (50%) | GDD [TESTAR] |
 | Participação mínima para ganhar | 15% do dano | GDD [TESTAR] |
 | Distância para escolher "Atacar" | 14 | Provisório |

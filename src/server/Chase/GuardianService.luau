@@ -17,6 +17,7 @@ local Remotes = require(Shared.Remotes)
 local Contracts = require(script.Parent.Parent.Contracts)
 local getLiving = require(script.Parent.getLiving)
 local Charge = require(script.Parent.Charge)
+local Rocks = require(script.Parent.Rocks)
 
 type Run = {
 	player: Player,
@@ -34,7 +35,8 @@ type Guardian = {
 	current: Run?,
 	rushing: boolean, -- avançando até ficar recoverDistance atrás do alvo
 	charge: Charge.Charge?,
-	nextChargeAt: number, -- os.clock()
+	rocks: Rocks.Volley?, -- caindo sobre o perseguido
+	nextAbilityAt: number, -- os.clock()
 }
 
 local GuardianService = {}
@@ -76,6 +78,15 @@ local function goToSleep(guardian: Guardian)
 	guardian.model:PivotTo(guardian.home)
 end
 
+local function getFirstDelay(regionId: number): number
+	for _, ability in { GuardianConfig.charge, GuardianConfig.rocks } :: { any } do
+		if ability.regionId == regionId then
+			return ability.firstDelaySeconds
+		end
+	end
+	return 0
+end
+
 local function stopCharge(guardian: Guardian)
 	if guardian.charge then
 		Charge.stop(guardian.charge)
@@ -85,6 +96,7 @@ end
 
 local function clearCurrent(guardian: Guardian)
 	stopCharge(guardian)
+	guardian.rocks = nil
 	local run = guardian.current
 	if run then
 		guardian.current = nil
@@ -101,7 +113,7 @@ local function chooseNext(guardian: Guardian)
 			table.remove(guardian.queue, index)
 			local distance = flatten(living.root.Position - guardian.position).Magnitude
 			guardian.current = run
-			guardian.nextChargeAt = os.clock() + GuardianConfig.charge.firstDelaySeconds
+			guardian.nextAbilityAt = os.clock() + getFirstDelay(guardian.regionId)
 			-- Quem acabou de roubar no ninho mantém a vantagem que abriu.
 			guardian.rushing = not run.chaseAt and distance > GuardianConfig.recoverDistance
 			run.chaseAt = nil
@@ -124,7 +136,7 @@ end
 local function updateCharge(guardian: Guardian, run: Run, charge: Charge.Charge, target: Vector3, dt: number)
 	if Charge.advance(charge) then
 		guardian.charge = nil
-		guardian.nextChargeAt = os.clock() + GuardianConfig.charge.cooldownSeconds
+		guardian.nextAbilityAt = os.clock() + GuardianConfig.charge.cooldownSeconds
 	elseif charge.phase == "running" then
 		local offset = flatten(target - guardian.position)
 		local step = services.SpeedService.getWalkSpeed(run.player) * GuardianConfig.charge.speedScale * dt
@@ -135,6 +147,27 @@ local function updateCharge(guardian: Guardian, run: Run, charge: Charge.Charge,
 			moveTowards(guardian, guardian.position + charge.direction * step, step, 0)
 		end
 	end
+end
+
+-- Ele continua correndo enquanto as pedras caem. Devolve true quando uma acerta o perseguido.
+local function updateRocks(guardian: Guardian, run: Run, root: BasePart): boolean
+	local volley = guardian.rocks
+	if volley then
+		if not Rocks.hasLanded(volley, run.player) then
+			return false
+		end
+		guardian.rocks = nil
+		local offset = Rocks.findHit(volley, root.Position)
+		if offset then
+			hit(run, offset)
+			return true
+		end
+	end
+	if guardian.regionId == GuardianConfig.rocks.regionId and os.clock() >= guardian.nextAbilityAt then
+		guardian.nextAbilityAt = os.clock() + GuardianConfig.rocks.intervalSeconds
+		guardian.rocks = Rocks.start(run.player, root)
+	end
+	return false
 end
 
 local function chase(guardian: Guardian, run: Run, dt: number)
@@ -163,6 +196,10 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 		return
 	end
 
+	if updateRocks(guardian, run, living.root) then
+		return
+	end
+
 	local velocidade = services.SpeedService.getVelocidade(player)
 	local requirement = RegionConfig[guardian.regionId].requirement
 	local offset = flatten(target - guardian.position)
@@ -173,7 +210,7 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 	local walkSpeed = services.SpeedService.getWalkSpeed(player)
 	if
 		guardian.regionId == GuardianConfig.charge.regionId
-		and os.clock() >= guardian.nextChargeAt
+		and os.clock() >= guardian.nextAbilityAt
 		and offset.Magnitude <= Charge.reach(walkSpeed)
 	then
 		guardian.charge = Charge.start(guardian.position, offset.Unit, walkSpeed, guardian.model.Parent :: Instance)
@@ -223,7 +260,8 @@ function GuardianService.start()
 			current = nil,
 			rushing = false,
 			charge = nil,
-			nextChargeAt = 0,
+			rocks = nil,
+			nextAbilityAt = 0,
 		}
 		goToSleep(guardian)
 		guardian.model.Parent = folder

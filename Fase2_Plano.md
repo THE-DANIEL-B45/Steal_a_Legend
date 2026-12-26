@@ -22,7 +22,7 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 8 | Caixotes | Feito |
 | 9 | Ganho offline | Feito, aguardando feedback |
 | 10 | Chefe | Feito, aguardando feedback |
-| 11 | Regiões 3 a 7 | A conversar |
+| 11 | Regiões 3 a 7 | Região 3 feita, aguardando feedback; 4 a 7 a conversar |
 | 12 | Compras com Robux | A conversar |
 | 13 | Rebirth | A conversar |
 
@@ -169,8 +169,35 @@ Prêmios por tempo jogado e por entrar a cada dia.
 
 ### 11. Regiões 3 a 7
 Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
-**Atenção:** a esteira para em 15/s. Ir de 120.000 a 600.000 de Velocidade levaria cerca de 9 horas; ela precisa de mais níveis antes das regiões finais.
-**Decidir:** habilidades de Jörmungandr, Esfinge e Oni, e a raridade de cada criatura.
+
+**Decidido (26/12/2026):**
+- Cada região entra com 6 criaturas, uma por raridade, só para teste. As raridades definitivas ficam para depois de todos os sistemas.
+- A renda base continua 5x a da região anterior. Rever a dificuldade quando tudo estiver pronto.
+- O Ent fica sem habilidade, por ser a região de aprendizado.
+- Esteira com níveis até a região 7; os preços dos níveis 4 e 5 subiram.
+
+**Região 3, Forja Vulcânica (Ciclope). Testes:**
+- [x] Correr reto: a pedra acerta e o ovo cai, nas 2 tentativas.
+- [x] Desviar dos círculos com 1.000 de Velocidade: escapou nas 5 tentativas, uma delas com criatura de 1,4x.
+- [x] Com 300 de Velocidade, o Ciclope alcança.
+- [x] Ovo da região 3 choca, a criatura rende $250/s e entra no Índice.
+- [x] Caixote da região 3 quebra em 15 s com uma Comum, com o pet solto indo até ele e voltando.
+- [x] A cauda da Medusa ainda pode ser pulada (o cálculo do atraso de rede agora é compartilhado).
+- [ ] Segundo golpe por pedra (mesmo código do golpe comum).
+- [ ] Vários jogadores na região 3 ao mesmo tempo.
+
+**[PROPOSTA] Habilidades que faltam, para escolher:**
+- **Jörmungandr (5).** Na mitologia: serpente gigante que dá a volta no mundo, com veneno mortal.
+  - *Cerco (sugestão):* o corpo sobe do chão em um anel em volta do jogador, com uma só abertura, e vai fechando. É preciso sair pela abertura.
+  - *Veneno:* cospe poças que ficam alguns segundos no caminho. Pisar em uma conta como golpe.
+- **Esfinge (6).** Na mitologia: guardiã de templos e, na versão grega, devora quem erra o enigma.
+  - *Enigma (sugestão):* um símbolo aparece sobre ela e três portais surgem à frente, cada um com um símbolo. Passar pelo certo é seguro; pelo errado, conta como golpe.
+  - *Tempestade de areia:* esconde a visão, e só um caminho fica claro.
+- **Oni (7).** No folclore: ogro de força enorme, com um porrete de ferro (kanabō).
+  - *Pancada (sugestão):* bate o porrete no chão e solta ondas que se espalham em círculo. É preciso pular cada uma, no tempo certo.
+  - *Raio:* cai onde o jogador está, com aviso, e o próximo cai mais rápido.
+
+**Decidir na região 4:** Sereia e Sirena, criaturas de Atlantis, são quase iguais. Diferenciar ou trocar uma?
 
 ### 12. Compras com Robux
 2x Dinheiro, pacotes de dinheiro e slots, com recibo salvo para nunca cobrar sem entregar.
@@ -183,6 +210,4 @@ Por último, porque depende da economia completa.
 ## Decisões gerais em aberto
 - **Primeira versão:** lançar com as regiões 1 e 2 depois do tutorial? Sugestão: sim, incluindo o Índice.
 - **Bastão na tecla 1:** já funciona assim; o GDD ainda marca como proposta. Sugestão: fechar.
-- **Ent sem habilidade:** sugestão: manter, por ser a região de aprendizado.
-- **Raridades das 12 criaturas atuais:** sugestão: aprovar as que estão no jogo.
 - **Sorte comprada com dinheiro:** sugestão: cortar. Com pacotes de dinheiro em Robux, viraria item aleatório pago, que tem regras próprias no Roblox.

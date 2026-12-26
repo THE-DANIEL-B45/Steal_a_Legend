@@ -10,6 +10,7 @@ local DailyConfig = require("../src/shared/Config/DailyConfig")
 local PlaytimeConfig = require("../src/shared/Config/PlaytimeConfig")
 local PrizeText = require("../src/shared/PrizeText")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
+local SpeedConfig = require("../src/shared/Config/SpeedConfig")
 local WorldConfig = require("../src/shared/Config/WorldConfig")
 
 local passed, failed = 0, 0
@@ -254,11 +255,39 @@ test("no requisito escapa; muito abaixo é alcançado", function()
 	assert(escapes(2, 200, 16), "região 2 com 200")
 	assert(not escapes(2, 5, 16), "região 2 com 5")
 	assert(not escapes(2, 120, 16), "região 2 com 120")
+	assert(escapes(3, 1000, 16), "região 3 com 1000")
+	assert(not escapes(3, 200, 16), "região 3 com 200")
+	assert(not escapes(3, 600, 16), "região 3 com 600")
 end)
 
 test("no requisito o guardião é um pouco mais lento, mas não para", function()
 	local speed = Formulas.guardianSpeed(16, 200, 200)
 	assert(speed > 0 and speed < 16, `velocidade {speed}`)
+end)
+
+test("cada região rende 5x a anterior e exige mais Velocidade", function()
+	for regionId = 2, #RegionConfig do
+		near(RegionConfig[regionId].baseIncome, RegionConfig[regionId - 1].baseIncome * 5)
+		assert(RegionConfig[regionId].requirement > RegionConfig[regionId - 1].requirement)
+	end
+end)
+
+test("esteira: tempo entre regiões com o nível de cada uma", function()
+	local requirements = { 5, 200, 1000, 5000, 25000, 120000, 600000 } -- GDD, seção 6
+	local minutes = { [3] = { 3, 6 }, [4] = { 7, 12 }, [5] = { 17, 25 }, [6] = { 33, 45 }, [7] = { 50, 70 } }
+	for regionId, range in minutes do
+		local gain = SpeedConfig.treadmillLevels[regionId].gainPerSecond
+		local time = (requirements[regionId] - requirements[regionId - 1]) / gain / 60
+		assert(time >= range[1] and time <= range[2], `região {regionId}: {time} min`)
+	end
+end)
+
+test("pedras do Ciclope: caem antes da próxima e deixam passagem", function()
+	local rocks = GuardianConfig.rocks
+	assert(rocks.warningSeconds + 0.4 < rocks.intervalSeconds, "duas chuvas ao mesmo tempo")
+	assert(rocks.gap > 2 * rocks.hitMargin, "sem passagem entre duas pedras")
+	-- Dá para sair do círculo andando de lado, mesmo sem criatura.
+	assert(16 * rocks.warningSeconds > rocks.width / 2 + rocks.hitMargin, "não dá tempo de sair")
 end)
 
 test("Velocidade não altera o movimento; seguidor altera", function()
