@@ -158,7 +158,12 @@ Prêmios por tempo jogado e por entrar a cada dia.
 - [x] Com 2 jogadores: quem estava atrás do outro não virou pedra; a pedra passa em 4 s.
 - [x] Com 2 jogadores: quem morre assiste ao outro; 46% de dano paga o degrau de 40%, pela renda de cada um.
 - [x] Ovo caído no chão na hora do teleporte: não é entregue.
-- [ ] Ovo na mão na hora do teleporte (mesmo código do caído).
+- [x] Ovo na mão na hora do teleporte: volta ao ninho, disponível para outro, e não é entregue.
+- [x] Recusa no tutorial (com ou sem criatura) e sem criatura, com a mensagem na tela.
+- [x] Sair no meio, com 3 jogadores: a luta segue igual e o pet de quem saiu some. Quem ficou recebe o prêmio.
+- [x] Entrar com a luta em andamento: nasce no spawn normal, não atira, não se inscreve e não recebe prêmio.
+- [x] O único jogador sai: a luta acaba sem deixar nada para trás, e outra pode começar.
+- [ ] Sair e voltar com a mesma conta, no jogo publicado (o Studio cria outra conta ao voltar).
 - [ ] Botão "Atirar" no celular e tiro no controle.
 - [ ] Servidor cheio, com 8 jogadores.
 

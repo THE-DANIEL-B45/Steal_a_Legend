@@ -1,6 +1,6 @@
 # Roube uma Lenda — Game Design Document
 
-**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as regiões 1 e 2; próximos sistemas em `Fase2_Plano.md`
+**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as regiões 1 e 2, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline e chefe; próximos sistemas em `Fase2_Plano.md`
 
 **Legenda:** texto sem marca é decisão fechada · **[TESTAR]** valor de exemplo, precisa de balanceamento · **[PROPOSTA]** sugestão ainda não aprovada · **[DECIDIR]** em aberto
 
@@ -44,6 +44,10 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 - Os ovos ficam no final de cada região, alternando entre o lado esquerdo e o direito.
 - O guardião dorme no meio dos ovos, que ficam em arco na frente e nos lados dele. Atrás dele não há ovos.
 - Caixotes caem do céu nas regiões (seção 11).
+
+### Arena do chefe
+- Fica longe do mapa principal. Só se chega nela pelo teleporte do evento (seção 10).
+- Ninguém pode usar o bastão contra outro jogador lá.
 
 ### Tempo de percurso
 | Meta                                               | Valor                          |
@@ -195,7 +199,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - Todos voltam para a base. Quem já está na praça fica onde está, para não interromper a esteira AFK. Quem estiver carregando um ovo roubado o perde.
 - Um paredão fecha e esconde o corredor por **10 segundos**.
 - Todos os ovos são renovados, com raridades e modificadores sorteados.
-- A noite pode coincidir com o evento de chefe sem problema.
+- A noite pode coincidir com o evento de chefe sem problema: quem está na arena continua na luta.
 - Mostrar um contador no HUD e avisar nos últimos 30 segundos.
 
 ## 9. Criaturas e templo
@@ -218,15 +222,17 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **F**.
 - Ela continua no slot, marcada como "Seguindo", e continua gerando dinheiro.
 - Aplica o multiplicador de movimento, quebra caixotes e luta no evento de chefe.
-- Anda solto do jogador, sempre no chão: demora um instante para segui-lo e passeia em volta quando ele para.
+- Anda solto do jogador, sempre no chão: demora um instante para segui-lo e passeia em volta quando ele para. O giro e o empurrão do jogador não o afetam.
 
 ## 10. Evento de chefe
 
 **Agenda**
 - Acontece a cada **15 minutos**. Faltando 3 minutos, um popup abre as inscrições. A participação é opcional.
 - Quem se inscreveu recebe um aviso faltando 30 segundos.
-- Quem está no tutorial ou não tem criatura não pode se inscrever. Não é preciso ter uma criatura seguindo.
-- Um ovo roubado que o jogador esteja carregando volta ao ninho na hora do teleporte.
+- Quem está no tutorial ou não tem criatura não pode se inscrever, e uma mensagem explica o motivo. Não é preciso ter uma criatura seguindo.
+- Dá para cancelar a inscrição até a luta começar. Sem nenhum inscrito, o evento é pulado até o próximo horário.
+- Um ovo roubado que o jogador esteja carregando volta ao ninho na hora do teleporte, e outro jogador pode pegá-lo.
+- As criaturas nos slots continuam gerando dinheiro durante a luta.
 
 **Arena e chefe**
 - O chefe é a **Medusa Colossal**, maior e diferente da criatura Medusa. Tem a altura de 10 personagens e fica no centro de uma arena quadrada.
@@ -239,15 +245,23 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - A criatura que mais causa dano entra sozinha na luta e ataca assim que o jogador sai do spawn.
 - Quem morre para de causar dano, junto com a criatura, e assiste aos outros até o fim.
 
+**Sair do jogo no meio da luta**
+- Para os outros, nada muda: a luta segue, com a mesma vida total da Medusa. Se não sobrar ninguém, ela acaba.
+- Quem saiu **perde o prêmio** daquela luta, mesmo que volte antes do fim.
+- Ao voltar, nasce no spawn normal, fora da luta, e pode se inscrever no próximo evento.
+
 **Ataques, em sequência**
 1. **Cauda:** se desenrola e dá uma volta na arena, em sentido anti-horário. Causa dano e empurra; dá para pular.
 2. **Olhar de pedra:** ela abaixa a cabeça e uma zona verde mostra o alcance do raio. Rochas caem nos pontos vermelhos, e a sombra delas corta a zona verde. Quem não tem nada entre si e a Medusa sofre dano e vira pedra por 4 segundos. Outros jogadores também servem de escudo. Depois, as rochas somem.
-3. **Serpentes:** 4 por jogador, que morrem com 2 tiros cada.
+3. **Serpentes:** 4 por jogador, que morrem com 2 tiros cada. A mordida tira vida, mas não derruba.
+
+Depois das serpentes, a sequência recomeça.
 
 **Prêmio**
-- Sobe a cada **20%** da vida tirada pelo grupo, até 4 minutos de renda e 4 minutos de esteira.
-- Derrotar a Medusa dá também um **Ovo Épico** da região mais distante das criaturas do jogador.
-- Vale para todos que ficaram, vivos ou não. Quem sai do jogo antes do fim não recebe.
+- Sobe a cada **20%** da vida tirada pelo grupo, até 4 minutos de renda e 4 minutos de esteira. Abaixo de 20%, não há prêmio.
+- Cada um recebe pelo próprio ganho, como nos caixotes.
+- Derrotar a Medusa dá também um **Ovo Épico** da região mais distante das criaturas do jogador. Ele entra mesmo com a mochila cheia.
+- Vale para todos que ficaram até o fim, vivos ou não.
 - No fim, todos voltam à base e um popup mostra o que ganharam.
 
 ## 11. Caixotes
@@ -305,7 +319,7 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
 
 - **Região dos ovos e criaturas dados como prêmio:** a mais distante entre as criaturas que o jogador tem; sem criaturas, a região 1. Vêm sem modificador, e a qualidade é sorteada como em qualquer ovo.
 - **Bônus de 2x:** o tempo só corre com o jogador no jogo. Soma com a bolha da esteira (as duas juntas dão 3x) e não aumenta o valor dos outros prêmios.
-- Com a mochila cheia, prêmios com ovo ou criatura esperam o jogador liberar espaço. Nenhum prêmio é resgatado durante o tutorial.
+- Com a mochila cheia, prêmios com ovo ou criatura esperam o jogador liberar espaço. O Ovo Épico do chefe é a exceção. Nenhum prêmio é resgatado durante o tutorial.
 - **Placares:** para os jogadores verem até onde podem chegar.
   - **Dois quadros no mapa**, na parede da entrada do corredor: maiores rendas e maiores Velocidades. Mostram **somente os jogadores daquele servidor**, do maior para o menor.
   - **Lista de jogadores do Roblox:** só a Velocidade. A aba do servidor mostra quem está nele; as abas Amigos e Global comparam o jogo inteiro.
@@ -344,6 +358,7 @@ O jogador começa com **5 de Velocidade** e **0 de dinheiro**. Uma seta guia cad
 8. Fim do tutorial. Jogo livre, com possível popup do pacote inicial **[DECIDIR]**.
 
 Proteções do tutorial:
+- não dá para se inscrever no chefe, e a janela de inscrição não abre sozinha;
 - cada novato tem o próprio ovo do tutorial, **sempre Comum**, além dos 6 da região. Só ele vê esse ovo, e é o único que ele pode pegar até terminar o tutorial. Os outros jogadores não veem nada;
 - esse ovo choca em até 5 s **[TESTAR]**;
 - **bastão desligado:** outros jogadores não podem derrubar o novato, e ele não pode usar o bastão;
@@ -353,7 +368,7 @@ Proteções do tutorial:
 ## 15. Interface
 
 ### HUD
-Dinheiro, Velocidade, contador da noite, contador do chefe e alerta de perseguição.
+Dinheiro, Velocidade, contador da noite, contador do chefe e alerta de perseguição. Na luta, o contador do chefe vira a barra de vida dele, com o tempo restante. No celular, aparece o botão "Atirar".
 
 ### Botões no lado direito
 | Botão | Função |
@@ -362,11 +377,13 @@ Dinheiro, Velocidade, contador da noite, contador do chefe e alerta de persegui�
 | Criaturas | Mostra cada slot: criatura, ovo (com o tempo que falta) ou vazio. Permite escolher o seguidor, guardar uma criatura na mochila e "Equipar melhores". Mostra também as criaturas da mochila. |
 | Índice | Coleção por região, com botão para resgatar o prêmio de cada descoberta. |
 | Diário | Os 7 prêmios do ciclo, com botão de resgatar o do dia. |
-| Loja | Itens pagos com Robux. |
-| 2x Dinheiro | Atalho para o passe de 29 Robux. |
+| Chances | Tela com todas as probabilidades. |
+| Chefe | Janela da Medusa Colossal: tempo que falta, número de inscritos e botão para participar ou cancelar. |
+| Loja | Itens pagos com Robux. Ainda não está no jogo. |
+| 2x Dinheiro | Atalho para o passe de 29 Robux. Ainda não está no jogo. |
 
 ### Outras telas
-Loja do spawn (venda), tela de probabilidades, popup do evento e revelação do ovo.
+Loja do spawn (venda), revelação do ovo, ganho offline, popup de inscrição do chefe, tela de quem morreu na luta (mostra a quem está assistindo) e popup "Fim da luta", com o que o jogador ganhou.
 
 ### Diretrizes
 - Dinheiro, renda e Velocidade aparecem sempre como números inteiros, arredondados. A partir de 1 milhão, são abreviados (3,4 mi).
@@ -447,13 +464,15 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 - Loop completo: roubo, guardiões, templo, choque, renda, esteira, noite e salvamento.
 - Tutorial e bastão.
 
-**Atualizações seguintes:** chefe, caixotes, novas regiões, criaturas especiais, placares e rebirth.
+**Também já prontos:** Índice, recompensas por tempo, Diário, placares, caixotes, ganho offline e chefe.
+
+**Atualizações seguintes:** novas regiões, criaturas especiais, compras com Robux e rebirth.
 
 ## 21. Pendências
 
 - [ ] Habilidades do Ent, Jörmungandr, Esfinge e Oni
 - [ ] Raridade de cada criatura
-- [ ] Balanceamento: velocidade, esteira, renda, preços, chances e tempos
+- [ ] Balanceamento: velocidade, esteira, renda, preços, chances, tempos e dificuldade do chefe
 - [ ] Rebirth
 - [x] Ganho offline: 10% da renda, por até 8 horas
 - [x] Chefe: Medusa Colossal, até 3 minutos, vida pela força dos inscritos

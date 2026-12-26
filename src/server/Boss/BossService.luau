@@ -90,6 +90,11 @@ local function runFight()
 	local current = if #joined > 0 then Fight.create(services, arena, joined) else nil
 	if current then
 		fight = current
+		for player in current.fighters do
+			if not ready[player] then
+				current.fighters[player] = nil -- saiu do jogo durante o teleporte
+			end
+		end
 		local boss = arena.hitboxes:FindFirstChildWhichIsA("BasePart")
 		for player in current.fighters do
 			player.ReplicationFocus = boss -- quem morrer continua vendo a arena

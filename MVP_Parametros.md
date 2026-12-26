@@ -207,7 +207,7 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Salvamento automático | 60 s, e ao sair | Provisório |
 | Tentativas em caso de falha | 5, com espera crescente | Provisório |
 | Validade da trava de sessão | 180 s sem renovação | Provisório |
-| Versão do formato | 2 | Provisório |
+| Versão do formato | 5 | Provisório |
 
 ## 12. Prêmios (`RewardConfig`)
 
