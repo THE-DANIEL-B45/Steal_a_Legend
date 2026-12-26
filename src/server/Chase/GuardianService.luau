@@ -17,6 +17,7 @@ local Contracts = require(script.Parent.Parent.Contracts)
 local getLiving = require(script.Parent.getLiving)
 local Charge = require(script.Parent.Charge)
 local Portals = require(script.Parent.Portals)
+local Quake = require(script.Parent.Quake)
 local Rocks = require(script.Parent.Rocks)
 local Tentacles = require(script.Parent.Tentacles)
 local Venom = require(script.Parent.Venom)
@@ -28,6 +29,7 @@ local RUNNING_ABILITIES: { [number]: { module: any, config: any } } = {
 	[GuardianConfig.tentacles.regionId] = { module = Tentacles, config = GuardianConfig.tentacles },
 	[GuardianConfig.venom.regionId] = { module = Venom, config = GuardianConfig.venom },
 	[GuardianConfig.portals.regionId] = { module = Portals, config = GuardianConfig.portals },
+	[GuardianConfig.quake.regionId] = { module = Quake, config = GuardianConfig.quake },
 }
 
 type Run = {

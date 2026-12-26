@@ -846,6 +846,162 @@ local creatures: { [string]: Shape } = {
 			},
 		},
 	},
+
+	tanuki = {
+		palette = {
+			fur = rgb(145, 105, 70),
+			belly = rgb(235, 215, 180),
+			mask = rgb(60, 45, 40),
+			leaf = rgb(100, 190, 80),
+			eyes = rgb(250, 250, 240),
+		},
+		groups = {
+			{
+				{ shape = "Sphere", size = v3(2, 2, 1.8), at = v3(0, 1.5, 0.1), color = "fur" },
+				{ shape = "Sphere", size = v3(1.5, 1.6, 0.6), at = v3(0, 1.4, -0.7), color = "belly" },
+				{ size = v3(0.6, 0.5, 0.9), at = v3(0.5, 0.25, -0.2), mirror = true, color = "mask" },
+				{ size = v3(0.4, 1, 0.4), at = v3(1, 1.6, -0.3), angles = v3(30, 0, 15), mirror = true, color = "mask" },
+				{ size = v3(1.5, 1.1, 1.2), at = v3(0, 3, -0.1), color = "fur" },
+				{ size = v3(0.5, 0.4, 0.15), at = v3(0.38, 3.05, -0.72), mirror = true, color = "mask" },
+				{ size = v3(0.18, 0.18, 0.1), at = v3(0.38, 3.08, -0.82), mirror = true, color = "eyes" },
+				{ size = v3(0.5, 0.35, 0.4), at = v3(0, 2.75, -0.85), color = "belly" },
+				{ size = v3(0.4, 0.45, 0.25), at = v3(0.5, 3.7, 0), mirror = true, color = "mask" },
+				{ size = v3(0.8, 0.12, 0.6), at = v3(0, 3.65, -0.2), angles = v3(0, 30, 8), color = "leaf" },
+				{ size = v3(0.8, 0.8, 1), at = v3(0, 1.1, 1.3), angles = v3(20, 0, 0), color = "fur" },
+				{ size = v3(0.82, 0.82, 0.5), at = v3(0, 1.4, 2), angles = v3(20, 0, 0), color = "mask" },
+			},
+		},
+	},
+	kappa = {
+		palette = {
+			skin = rgb(95, 170, 95),
+			shell = rgb(120, 85, 50),
+			belly = rgb(215, 215, 140),
+			beak = rgb(240, 185, 60),
+			water = rgb(120, 215, 255),
+			hair = rgb(35, 50, 45),
+		},
+		groups = {
+			ARMS,
+			{
+				{ size = v3(1.3, 1.5, 0.8), at = v3(0, 2, 0), color = "skin" },
+				{ size = v3(1, 1.2, 0.1), at = v3(0, 2, -0.42), color = "belly" },
+				{ shape = "Sphere", size = v3(1.7, 2, 1), at = v3(0, 2.1, 0.6), color = "shell" },
+				{ size = v3(0.45, 1.3, 0.5), at = v3(0.35, 0.65, 0), mirror = true, color = "skin" },
+				{ size = v3(0.7, 0.2, 0.9), at = v3(0.4, 0.1, -0.2), mirror = true, color = "beak" },
+				{ size = v3(1.2, 1, 1.1), at = v3(0, 3.3, 0), color = "skin" },
+				{ size = v3(0.7, 0.35, 0.6), at = v3(0, 3.1, -0.8), color = "beak" },
+				{ size = v3(0.2, 0.25, 0.1), at = v3(0.35, 3.5, -0.56), mirror = true, color = "hair" },
+				{ size = v3(1.4, 0.3, 1.3), at = v3(0, 3.8, 0), color = "hair" },
+				{ shape = "Cylinder", size = v3(0.9, 0.15, 0.9), at = v3(0, 4, 0), color = "water" },
+			},
+		},
+	},
+	tengu = {
+		palette = {
+			body = rgb(60, 75, 135),
+			legs = rgb(235, 230, 215),
+			skin = rgb(215, 60, 50),
+			wings = rgb(45, 42, 55),
+			hair = rgb(245, 245, 240),
+			wood = rgb(130, 90, 55),
+		},
+		groups = {
+			BIPED,
+			ARMS,
+			WINGS,
+			{
+				{ size = v3(0.25, 0.25, 1.2), at = v3(0, 3.5, -1), color = "skin" },
+				{ size = v3(0.45, 0.15, 0.1), at = v3(0.25, 3.8, -0.5), mirror = true, color = "hair" },
+				{ size = v3(0.8, 0.5, 0.3), at = v3(0, 3.05, -0.4), color = "hair" },
+				{ size = v3(1.1, 0.8, 0.5), at = v3(0, 3.7, 0.4), color = "hair" },
+				{ size = v3(0.5, 0.4, 0.5), at = v3(0, 4.2, -0.15), color = "wings" },
+				{ size = v3(1.15, 0.25, 0.75), at = v3(0, 1.8, 0), color = "skin" },
+				{ size = v3(0.5, 0.3, 0.8), at = v3(0.3, 0.1, 0), mirror = true, color = "wood" },
+				{ size = v3(0.1, 1.5, 0.9), at = v3(0.95, 2.4, -0.7), angles = v3(0, 0, -10), color = "hair" },
+			},
+		},
+	},
+	yuki_onna = {
+		palette = {
+			robe = rgb(235, 243, 255),
+			sash = rgb(130, 175, 235),
+			skin = rgb(225, 232, 250),
+			hair = rgb(40, 45, 75),
+			ice = rgb(150, 225, 255),
+		},
+		groups = {
+			{
+				{ size = v3(1.9, 0.8, 1.7), at = v3(0, 0.5, 0.1), color = "robe" },
+				{ size = v3(1.5, 1, 1.3), at = v3(0, 1.3, 0), color = "robe" },
+				{ size = v3(1.2, 1.4, 0.8), at = v3(0, 2.5, 0), color = "robe" },
+				{ size = v3(1.25, 0.4, 0.9), at = v3(0, 2.1, 0), color = "sash" },
+				{ size = v3(0.6, 1.4, 0.9), at = v3(0.9, 2.3, -0.2), angles = v3(20, 0, 18), mirror = true, color = "robe" },
+				{ size = v3(0.6, 0.2, 0.9), at = v3(1.1, 1.65, -0.4), angles = v3(20, 0, 18), mirror = true, color = "sash" },
+				{ shape = "Sphere", size = v3(1, 1.1, 1), at = v3(0, 3.8, -0.05), color = "skin" },
+				{ size = v3(1.2, 0.5, 1.15), at = v3(0, 4.3, 0.05), color = "hair" },
+				{ size = v3(1.2, 2.8, 0.4), at = v3(0, 3, 0.6), color = "hair" },
+				{ size = v3(0.25, 1.2, 0.4), at = v3(0.55, 3.6, -0.1), mirror = true, color = "hair" },
+				{ size = v3(0.35, 0.35, 0.1), at = v3(0.4, 4.4, -0.55), angles = v3(0, 0, 45), color = "ice" },
+				{ shape = "Sphere", size = v3(0.5, 0.5, 0.5), at = v3(1.5, 3.4, -0.4), mirror = true, color = "ice" },
+				{ shape = "Sphere", size = v3(0.35, 0.35, 0.35), at = v3(1.2, 4.8, 0), mirror = true, color = "ice" },
+			},
+		},
+	},
+	kirin = {
+		palette = {
+			body = rgb(250, 205, 90),
+			legs = rgb(230, 175, 70),
+			hair = rgb(235, 90, 60),
+			scales = rgb(70, 185, 160),
+			horn = rgb(250, 245, 225),
+		},
+		groups = {
+			QUADRUPED,
+			HORSE_HEAD,
+			{
+				{ size = v3(1.5, 0.6, 2.4), at = v3(0, 2.6, 0.3), color = "scales" },
+				{ size = v3(0.2, 1.3, 0.2), at = v3(0.25, 4.9, -1.3), angles = v3(25, 0, -12), mirror = true, color = "horn" },
+				{ size = v3(0.2, 0.7, 0.2), at = v3(0.5, 5.2, -0.9), angles = v3(0, 0, -50), mirror = true, color = "horn" },
+				{ size = v3(0.5, 0.8, 0.6), at = v3(0.5, 0.6, -1), mirror = true, color = "hair" },
+				{ size = v3(0.5, 0.8, 0.6), at = v3(0.5, 0.6, 1.4), mirror = true, color = "hair" },
+				{ size = v3(0.9, 1.2, 0.5), at = v3(0, 2.6, -1.4), color = "scales" },
+				{ size = v3(0.12, 0.12, 1), at = v3(0.4, 3.7, -2.2), angles = v3(0, -25, 0), mirror = true, color = "hair" },
+				{ size = v3(0.8, 0.9, 1), at = v3(0, 2.5, 2.4), angles = v3(30, 0, 0), color = "hair" },
+			},
+		},
+	},
+	kitsune = {
+		palette = {
+			fur = rgb(250, 250, 245),
+			tips = rgb(245, 125, 55),
+			mask = rgb(215, 45, 55),
+			eyes = rgb(255, 205, 60),
+			fire = rgb(95, 175, 255),
+		},
+		groups = {
+			{
+				{ size = v3(1.4, 1.4, 2.6), at = v3(0, 2, 0), color = "fur" },
+				{ size = v3(0.4, 1.5, 0.4), at = v3(0.42, 0.75, -0.9), mirror = true, color = "fur" },
+				{ size = v3(0.42, 0.5, 0.42), at = v3(0.42, 0.25, -0.9), mirror = true, color = "tips" },
+				{ size = v3(0.4, 1.5, 0.4), at = v3(0.42, 0.75, 0.9), mirror = true, color = "fur" },
+				{ size = v3(0.42, 0.5, 0.42), at = v3(0.42, 0.25, 0.9), mirror = true, color = "tips" },
+				{ size = v3(1.2, 1.1, 0.8), at = v3(0, 2.6, -1.2), color = "fur" },
+				{ size = v3(1.3, 1, 1.1), at = v3(0, 3.5, -1.5), color = "fur" },
+				{ size = v3(0.5, 0.4, 0.8), at = v3(0, 3.25, -2.3), color = "fur" },
+				{ size = v3(0.35, 0.15, 0.1), at = v3(0.35, 3.65, -2.08), mirror = true, color = "eyes" },
+				{ size = v3(0.2, 0.5, 0.1), at = v3(0, 3.8, -2.08), color = "mask" },
+				{ size = v3(0.4, 0.9, 0.25), at = v3(0.42, 4.3, -1.3), angles = v3(0, 0, -10), mirror = true, color = "tips" },
+				{ size = v3(0.6, 0.6, 2.6), at = v3(0, 3, 2.2), angles = v3(45, 0, 0), color = "fur" },
+				{ size = v3(0.6, 0.6, 2.6), at = v3(0.8, 2.7, 2.1), angles = v3(35, 25, 0), mirror = true, color = "fur" },
+				{ size = v3(0.6, 0.6, 2.4), at = v3(1.4, 2.2, 1.9), angles = v3(20, 50, 0), mirror = true, color = "fur" },
+				{ size = v3(0.65, 0.65, 0.8), at = v3(0, 4.1, 3.3), angles = v3(45, 0, 0), color = "tips" },
+				{ size = v3(0.65, 0.65, 0.8), at = v3(1.4, 3.6, 3.1), angles = v3(35, 25, 0), mirror = true, color = "tips" },
+				{ size = v3(0.65, 0.65, 0.8), at = v3(2.4, 2.7, 2.7), angles = v3(20, 50, 0), mirror = true, color = "tips" },
+				{ shape = "Sphere", size = v3(0.6, 0.6, 0.6), at = v3(1.5, 4.5, -0.6), mirror = true, color = "fire" },
+			},
+		},
+	},
 }
 
 -- A posição na lista é o número da região.
@@ -1007,6 +1163,39 @@ local guardians: { GuardianShape } = {
 			},
 		},
 	},
+	{ -- Oni
+		height = 15,
+		palette = {
+			skin = rgb(200, 50, 45),
+			cloth = rgb(235, 180, 60),
+			stripe = rgb(45, 35, 35),
+			hair = rgb(40, 35, 50),
+			horn = rgb(245, 235, 210),
+			club = rgb(70, 70, 85),
+			eyes = rgb(255, 235, 90),
+		},
+		groups = {
+			{
+				{ size = v3(7, 5.5, 4), at = v3(0, 7.6, 0), color = "skin" },
+				{ size = v3(6.4, 2.4, 4.2), at = v3(0, 4.2, 0), color = "cloth" },
+				{ size = v3(0.8, 2.5, 4.3), at = v3(1.6, 4.2, 0), mirror = true, color = "stripe" },
+				{ size = v3(2.4, 3.6, 2.6), at = v3(1.8, 1.8, 0), mirror = true, color = "skin" },
+				{ size = v3(3.8, 3.4, 3.4), at = v3(0, 11.9, -0.6), color = "skin" },
+				{ size = v3(4.2, 1.2, 3.8), at = v3(0, 13.6, -0.3), color = "hair" },
+				{ size = v3(4, 2.6, 1), at = v3(0, 12, 1.4), color = "hair" },
+				{ size = v3(0.7, 2.2, 0.7), at = v3(1.2, 14.4, -1.4), angles = v3(-15, 0, -12), mirror = true, color = "horn" },
+				{ size = v3(0.8, 0.4, 0.2), at = v3(0.9, 12.4, -2.35), mirror = true, color = "eyes" },
+				{ size = v3(2.4, 0.7, 0.4), at = v3(0, 10.9, -2.3), color = "stripe" },
+				{ size = v3(0.4, 1, 0.4), at = v3(0.8, 11.2, -2.5), mirror = true, color = "horn" },
+				{ size = v3(2.2, 5.4, 2.4), at = v3(4.6, 7.6, -0.4), angles = v3(15, 0, 12), mirror = true, color = "skin" },
+				{ size = v3(1.6, 1.6, 8), at = v3(5.2, 5.2, -4), color = "club" },
+				{ size = v3(2.2, 2.2, 4), at = v3(5.2, 5.2, -6.4), color = "club" },
+				{ size = v3(2.6, 0.5, 0.5), at = v3(5.2, 5.2, -5.4), color = "horn" },
+				{ size = v3(2.6, 0.5, 0.5), at = v3(5.2, 5.2, -7.4), color = "horn" },
+				{ size = v3(0.5, 2.6, 0.5), at = v3(5.2, 5.2, -6.4), color = "horn" },
+			},
+		},
+	},
 }
 
 -- Casca na cor do bioma, faixa na cor da raridade e bola no topo só com modificador.
@@ -1018,6 +1207,7 @@ local egg = {
 		rgb(35, 95, 120), -- Atlantis
 		rgb(140, 170, 205), -- Reinos Nórdicos
 		rgb(205, 135, 50), -- Deserto Egípcio
+		rgb(150, 80, 125), -- Floresta dos Yokais
 	},
 	rarityColors = {
 		["Comum"] = rgb(225, 225, 225),

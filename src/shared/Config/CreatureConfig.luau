@@ -45,6 +45,13 @@ local creatures: { Creature } = {
 	{ id = "djinn", name = "Djinn", regionId = 6, rarity = "Épico" },
 	{ id = "serpente_apep", name = "Serpente Apep", regionId = 6, rarity = "Lendário" },
 	{ id = "anubis", name = "Anúbis", regionId = 6, rarity = "Mítico" },
+
+	{ id = "tanuki", name = "Tanuki", regionId = 7, rarity = "Comum" },
+	{ id = "kappa", name = "Kappa", regionId = 7, rarity = "Incomum" },
+	{ id = "tengu", name = "Tengu", regionId = 7, rarity = "Raro" },
+	{ id = "yuki_onna", name = "Yuki-onna", regionId = 7, rarity = "Épico" },
+	{ id = "kirin", name = "Kirin", regionId = 7, rarity = "Lendário" },
+	{ id = "kitsune", name = "Kitsune", regionId = 7, rarity = "Mítico" },
 }
 
 return creatures

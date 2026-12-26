@@ -34,6 +34,7 @@ local EVENTS = {
 	"TentacleGrabbed", -- (risesAt: number, index: number) um deles prendeu o jogador
 	"VenomSpat", -- (targetId: number, from: Vector3, landsAt: number, spots: { Vector3 }) veneno de Jörmungandr
 	"PortalsOpened", -- (targetId: number, closesAt: number, spots: { Vector3 }, safeIndex: number) portais da Esfinge
+	"QuakeStruck", -- (targetId: number, strikesAt: number, origin: Vector3, trails: { { direction: Vector3, length: number } }, speed: number) pancada do Oni
 	"EggHatched", -- (creature: Types.Creature, isNew: boolean)
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)

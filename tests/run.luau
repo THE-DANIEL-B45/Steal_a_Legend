@@ -267,6 +267,8 @@ test("no requisito escapa; muito abaixo é alcançado", function()
 	assert(not escapes(5, 5000, 16), "região 5 com 5000")
 	assert(escapes(6, 120000, 16), "região 6 com 120000")
 	assert(not escapes(6, 25000, 16), "região 6 com 25000")
+	assert(escapes(7, 600000, 16), "região 7 com 600000")
+	assert(not escapes(7, 120000, 16), "região 7 com 120000")
 end)
 
 test("no requisito o guardião é um pouco mais lento, mas não para", function()
@@ -322,6 +324,16 @@ test("portais da Esfinge: um grupo por vez, e o azul mais longe dá tempo", func
 	local forward = PlayerConfig.baseWalkSpeed * portals.arriveSeconds
 	local seconds = math.sqrt(sideways ^ 2 + forward ^ 2) / PlayerConfig.baseWalkSpeed
 	assert(seconds + 0.5 < portals.openSeconds, `{seconds} s até o azul`)
+end)
+
+test("pancada do Oni: alcança quem corre reto e deixa espaço entre os rastros", function()
+	local quake = GuardianConfig.quake
+	local reach = quake.speedScale / (quake.speedScale - 1) -- x a distância na hora da pancada
+	assert(quake.lengthScale > reach, "acaba antes de alcançar")
+	local angle = math.rad(quake.sideDegrees)
+	local half = quake.width / 2 + quake.hitMargin
+	local nearest = 10 * reach -- jogador a 10 studs do Oni
+	assert(nearest * math.tan(angle) - half - half / math.cos(angle) >= 4, "sem lugar entre dois rastros")
 end)
 
 -- Com os slots que se pode ter naquela região, todos com uma criatura Incomum dela.

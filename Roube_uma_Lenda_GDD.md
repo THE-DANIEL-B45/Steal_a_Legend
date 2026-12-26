@@ -1,6 +1,6 @@
 # Roube uma Lenda — Game Design Document
 
-**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as regiões 1 a 6, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline e chefe; próximos sistemas em `Fase2_Plano.md`
+**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as as 7 regiões, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline e chefe; próximos sistemas em `Fase2_Plano.md`
 
 **Legenda:** texto sem marca é decisão fechada · **[TESTAR]** valor de exemplo, precisa de balanceamento · **[PROPOSTA]** sugestão ainda não aprovada · **[DECIDIR]** em aberto
 
@@ -146,7 +146,7 @@ A contagem de golpes zera quando o ovo volta ao ninho ou muda de dono. Golpes de
 | 4 | Kraken | Persegue enquanto 3 a 5 tentáculos por vez brotam do chão à frente do jogador, em lugares aleatórios. Círculos vermelhos avisam 1 s antes, e os tentáculos ficam 3 s. Encostar em um prende o jogador por 1,5 s, sem contar como golpe: o golpe só vem se o Kraken alcançar. |
 | 5 | Jörmungandr | A cada 4 s, cospe veneno, que forma uma linha de poças atravessando o caminho do jogador. Círculos vermelhos avisam 1 s antes, e as poças ficam 4 s. Cada linha tem uma abertura, e a posição das poças e da abertura é sempre aleatória. O jogador pula por cima da linha ou passa pela abertura. Pisar em uma poça conta como um golpe do guardião. |
 | 6 | Esfinge | A cada 5 s, três portais aparecem lado a lado na frente do jogador, no caminho da saída: um azul e dois vermelhos, com o azul em posição sorteada. Passar pelo azul é seguro. Passar por um vermelho causa knockback e conta como um golpe do guardião. Se ele não passar por nenhum, dando a volta ou demorando, a Esfinge salta sobre ele, o que também conta como golpe. |
-| 7 | Oni | Bate no chão, e um rastro de terra levantada, como um terremoto, vem na direção do jogador. |
+| 7 | Oni | A cada 4 s, bate no chão, e a terra sobe em três rastros: um para a frente, na direção do jogador, e dois meio para os lados. Eles são mais rápidos que o jogador e vão rachando o chão do golpe até o fim. Faixas vermelhas mostram 1 s antes onde vão pegar. Só dá para escapar indo para o lado; pular não adianta. Ser atingido conta como um golpe do guardião. |
 
 Toda habilidade deve ter um aviso visual e sonoro antes de acertar, para o erro parecer justo. 
 
@@ -474,8 +474,7 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 - [x] Ent: sem habilidade, por ser a região de aprendizado
 - [x] Jörmungandr: linhas de poças de veneno, com abertura
 - [x] Esfinge: três portais, um azul e dois vermelhos
-- [x] Oni: pancada no chão com rastro de terremoto
-- [ ] Detalhes da habilidade da região 7 (`Fase2_Plano.md`, tópico 11)
+- [x] Oni: pancada no chão com três rastros de terra
 - [ ] Raridade de cada criatura
 - [ ] Balanceamento: velocidade, esteira, renda, preços, chances, tempos e dificuldade do chefe
 - [ ] Rever a renda de 5x por região quando todos os sistemas estiverem prontos

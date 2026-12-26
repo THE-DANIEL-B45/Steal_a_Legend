@@ -65,6 +65,15 @@ local regions: { Region } = {
 		eggCount = 6,
 		eggSide = "Right",
 	},
+	{
+		name = "Floresta dos Yokais",
+		guardian = "Oni",
+		requirement = 600000, -- [TESTAR]
+		moveMultiplier = 2.2, -- [TESTAR]
+		baseIncome = 156250, -- [TESTAR]
+		eggCount = 6,
+		eggSide = "Left",
+	},
 }
 
 return regions

@@ -22,7 +22,7 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 8 | Caixotes | Feito |
 | 9 | Ganho offline | Feito, aguardando feedback |
 | 10 | Chefe | Feito, aguardando feedback |
-| 11 | Regiões 3 a 7 | Regiões 3 a 6 feitas; 6 aguardando feedback; 7 a fazer |
+| 11 | Regiões 3 a 7 | Todas feitas; 7 aguardando feedback; falta rever a dificuldade |
 | 12 | Compras com Robux | A conversar |
 | 13 | Rebirth | A conversar |
 
@@ -217,12 +217,19 @@ Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
 - [ ] Vários jogadores na região 6 ao mesmo tempo.
 - [ ] Celular de verdade.
 
+**Região 7, Floresta dos Yokais (Oni).** Decidido: três rastros; só se escapa indo para o lado; conta como golpe. **Testes:**
+- [x] Desviar para o lado: escapou das 26 pancadas, em 4 fugas, com movimento de 1x e 2,2x.
+- [x] Correr reto: o rastro alcança e o ovo cai.
+- [x] Pular em cima do rastro: acerta do mesmo jeito.
+- [x] Com 120.000 de Velocidade, o Oni alcança.
+- [x] Ovo da região 7 choca e entra no Índice.
+- [x] Os rastros somem da tela quando a perseguição acaba.
+- [ ] Vários jogadores na região 7 ao mesmo tempo.
+- [ ] Celular de verdade.
+
+**Falta neste tópico:** rever a dificuldade e a renda de 5x por região, agora que as 7 existem.
+
 **Rebalanceamento (26/12/2026):** prêmios de dinheiro menores (tempo jogado, Diário e Índice) e slots 5 a 8 mais caros. Valores e simulação em `MVP_Parametros.md`.
-
-**Decidido para a próxima (26/12/2026):**
-- **Oni (região 7):** bate no chão, e um rastro de terra, como um terremoto, vem na direção do jogador.
-
-**[DECIDIR] antes de começar:** como o jogador escapa do rastro do Oni, e se ele conta como golpe.
 
 ### 12. Compras com Robux
 2x Dinheiro, pacotes de dinheiro e slots, com recibo salvo para nunca cobrar sem entregar.

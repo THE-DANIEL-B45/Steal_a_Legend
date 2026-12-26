@@ -39,6 +39,7 @@ local COLORS = {
 		Color3.fromRGB(60, 130, 150), -- Atlantis
 		Color3.fromRGB(205, 220, 235), -- Reinos Nórdicos
 		Color3.fromRGB(230, 170, 85), -- Deserto Egípcio
+		Color3.fromRGB(190, 130, 155), -- Floresta dos Yokais
 	},
 }
 

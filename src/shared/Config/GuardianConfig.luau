@@ -92,4 +92,20 @@ return table.freeze({
 		safeMargin = 1, -- folga do azul além da borda
 		exitMargin = 6, -- não abrem mais perto da linha segura que isto
 	}),
+
+	-- Pancada do Oni: três rastros de terra em leque. [TESTAR]
+	quake = table.freeze({
+		regionId = 7,
+		firstDelaySeconds = 2, -- do começo da perseguição até a primeira
+		intervalSeconds = 4, -- do aviso de uma até o da próxima
+		warningSeconds = 1, -- faixas vermelhas antes de os rastros partirem
+		speedScale = 2.2, -- x o movimento do jogador
+		sideDegrees = 35, -- dos rastros laterais em relação ao do meio
+		width = 6,
+		hitMargin = 0.5, -- além da borda
+		depth = 4, -- da frente do rastro para trás, ainda acerta
+		lengthScale = 2.6, -- x a distância até o jogador na hora da pancada
+		minLength = 40,
+		maxLength = 90,
+	}),
 })
