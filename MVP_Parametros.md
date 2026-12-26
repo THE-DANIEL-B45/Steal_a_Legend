@@ -57,14 +57,27 @@ Com 7 regiões de 90 studs e multiplicador 2,2, ir e voltar pelo corredor inteir
 ## 4. Ovos (`EggConfig`)
 
 ### Raridade (GDD [TESTAR])
-| Raridade | Multiplicador | Chance | Tempo para chocar |
-|---|---|---|---|
-| Comum | 1 | 55% | 30 s |
-| Incomum | 1,5 | 25% | 1 min |
-| Raro | 2 | 12% | 3 min |
-| Épico | 3,5 | 5% | 8 min |
-| Lendário | 5 | 2,5% | 20 min |
-| Mítico | 8 | 0,5% | 45 min |
+| Raridade | Multiplicador | Chance |
+|---|---|---|
+| Comum | 1 | 55% |
+| Incomum | 1,5 | 25% |
+| Raro | 2 | 12% |
+| Épico | 3,5 | 5% |
+| Lendário | 5 | 2,5% |
+| Mítico | 8 | 0,5% |
+
+### Tempo para chocar (`EggConfig.hatchSeconds`, GDD [TESTAR])
+| Região | Comum | Incomum | Raro | Épico | Lendário | Mítico (máximo) |
+|---|---|---|---|---|---|---|
+| 1 | 10 s | 15 s | 20 s | 30 s | 45 s | 1 min |
+| 2 | 15 s | 30 s | 45 s | 1 min 30 s | 2 min | 3 min |
+| 3 | 30 s | 1 min | 2 min | 4 min | 5 min | 8 min |
+| 4 | 1 min | 2 min | 4 min | 8 min | 12 min | 20 min |
+| 5 | 2 min | 4 min | 8 min | 15 min | 30 min | 45 min |
+| 6 | 3 min | 6 min | 15 min | 30 min | 1 h | 1 h 30 min |
+| 7 | 5 min | 10 min | 30 min | 1 h | 2 h | 3 h |
+
+Na simulação, o ritmo até a região 7 não mudou: cerca de 3 horas (minuto 175).
 
 ### Modificador
 | Modificador | Bônus (GDD [TESTAR]) | Chance (GDD [TESTAR]) | Tempo de choque (Provisório) |
@@ -74,6 +87,8 @@ Com 7 regiões de 90 studs e multiplicador 2,2, ir e voltar pelo corredor inteir
 | Diamante | +1 | 1 em 75 | × 1,5 |
 | Cósmico | +3 | 1 em 250 | × 2 |
 | Divino | +4 | 1 em 1.000 | × 3 |
+
+O tempo com modificador nunca passa do máximo da região.
 
 Cada ovo recebe no máximo um modificador (Provisório).
 
@@ -462,4 +477,4 @@ Minutos até a região 7 na simulação: 174 sem comprar; 150 com 2x Dinheiro; 1
 ## 14. Pontos para observar no teste
 
 1. **O Ent só alcança quem para ou erra o caminho.** Todos começam com 5 de Velocidade, que já é o requisito da região 1. Isso garante a primeira fuga para quem continua correndo.
-2. **Lendário e Mítico demoram.** Com 20 e 45 minutos de choque, usarei um atalho só no Studio para testá-los.
+2. **Ovos das últimas regiões demoram.** Para testá-los no Studio, use `hatchSlot` (`Comandos_de_Teste.md`).

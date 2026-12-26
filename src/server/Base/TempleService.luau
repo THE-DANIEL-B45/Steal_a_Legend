@@ -8,6 +8,7 @@ local Shared = ReplicatedStorage.Shared
 local Contracts = require(script.Parent.Parent.Contracts)
 local CreatureConfig = require(Shared.Config.CreatureConfig)
 local EconomyConfig = require(Shared.Config.EconomyConfig)
+local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
 local Remotes = require(Shared.Remotes)
@@ -66,9 +67,7 @@ local function refreshEgg(display: Display, egg: Types.Egg)
 		return
 	end
 	local remaining = math.max(0, math.ceil(egg.hatchAt - os.time()))
-	timer.Text = if remaining > 0
-		then string.format("%d:%02d", remaining // 60, remaining % 60)
-		else "Pronto!"
+	timer.Text = if remaining > 0 then Format.duration(remaining) else "Pronto!"
 end
 
 local function createTimer(model: Model): TextLabel
@@ -239,7 +238,7 @@ local function placeItem(player: Player, slot: any): Types.Result
 	end
 	item.slot = slot
 	if item.kind == "egg" then
-		local seconds = Formulas.hatchSeconds(item.rarity, item.modifier)
+		local seconds = Formulas.hatchSeconds(item.regionId, item.rarity, item.modifier)
 		if services.TutorialService.isActive(player) then
 			seconds = math.min(seconds, TutorialConfig.hatchSeconds)
 		end

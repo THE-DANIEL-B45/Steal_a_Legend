@@ -70,14 +70,29 @@ O comprimento do corredor e os multiplicadores de movimento devem ser calibrados
 - Os ovos só reaparecem quando cai a noite.
 
 ### Raridades
-| Raridade | Multiplicador de renda **[TESTAR]** | Chance no ovo **[TESTAR]** | Tempo para chocar **[TESTAR]** |
-|---|---|---|---|
-| Comum | 1 | 55% | 30 s |
-| Incomum | 1,5 | 25% | 1 min |
-| Raro | 2 | 12% | 3 min |
-| Épico | 3,5 | 5% | 8 min |
-| Lendário | 5 | 2,5% | 20 min |
-| Mítico | 8 | 0,5% | 45 min |
+| Raridade | Multiplicador de renda **[TESTAR]** | Chance no ovo **[TESTAR]** |
+|---|---|---|
+| Comum | 1 | 55% |
+| Incomum | 1,5 | 25% |
+| Raro | 2 | 12% |
+| Épico | 3,5 | 5% |
+| Lendário | 5 | 2,5% |
+| Mítico | 8 | 0,5% |
+
+### Tempo para chocar **[TESTAR]**
+Depende da região e da raridade: rápido no começo, para o jogador novo não desistir, e longo no fim.
+
+| Região | Comum | Incomum | Raro | Épico | Lendário | Mítico (máximo) |
+|---|---|---|---|---|---|---|
+| 1 | 10 s | 15 s | 20 s | 30 s | 45 s | 1 min |
+| 2 | 15 s | 30 s | 45 s | 1 min 30 s | 2 min | 3 min |
+| 3 | 30 s | 1 min | 2 min | 4 min | 5 min | 8 min |
+| 4 | 1 min | 2 min | 4 min | 8 min | 12 min | 20 min |
+| 5 | 2 min | 4 min | 8 min | 15 min | 30 min | 45 min |
+| 6 | 3 min | 6 min | 15 min | 30 min | 1 h | 1 h 30 min |
+| 7 | 5 min | 10 min | 30 min | 1 h | 2 h | 3 h |
+
+Os modificadores aumentam o tempo, mas nunca além do máximo da região. O choque continua com o jogador fora.
 
 ### Modificadores
 Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: somam um bônus à renda e alteram o tempo de choque.

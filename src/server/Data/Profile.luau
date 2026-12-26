@@ -223,8 +223,10 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 			if item.kind == "egg" then
 				if not item.slot then
 					item.hatchAt = nil
-				elseif type(item.hatchAt) ~= "number" then
-					item.hatchAt = os.time() + Formulas.hatchSeconds(item.rarity, item.modifier)
+				else
+					-- Nunca falta mais que o tempo atual: se ele diminuir na configuração, vale para quem já esperava.
+					local latest = os.time() + Formulas.hatchSeconds(item.regionId, item.rarity, item.modifier)
+					item.hatchAt = if type(item.hatchAt) == "number" then math.min(item.hatchAt, latest) else latest
 				end
 			end
 			data.items[item.id] = item

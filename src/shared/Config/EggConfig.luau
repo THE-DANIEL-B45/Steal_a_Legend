@@ -1,17 +1,18 @@
 --!strict
 -- Chances entre 0 e 1. Em cada lista a soma precisa ser 1 (conferido em tests/run.luau).
-export type Rarity = { id: string, multiplier: number, chance: number, hatchSeconds: number }
+export type Rarity = { id: string, multiplier: number, chance: number }
+-- `hatchScale` multiplica o tempo de choque, sem passar do máximo da região.
 export type Modifier = { id: string, bonus: number, chance: number, hatchScale: number }
 export type Quality = { id: string, bonus: number, chance: number }
 
 -- [TESTAR]
 local rarities: { Rarity } = {
-	{ id = "Comum", multiplier = 1, chance = 0.55, hatchSeconds = 30 },
-	{ id = "Incomum", multiplier = 1.5, chance = 0.25, hatchSeconds = 60 },
-	{ id = "Raro", multiplier = 2, chance = 0.12, hatchSeconds = 180 },
-	{ id = "Épico", multiplier = 3.5, chance = 0.05, hatchSeconds = 480 },
-	{ id = "Lendário", multiplier = 5, chance = 0.025, hatchSeconds = 1200 },
-	{ id = "Mítico", multiplier = 8, chance = 0.005, hatchSeconds = 2700 },
+	{ id = "Comum", multiplier = 1, chance = 0.55 },
+	{ id = "Incomum", multiplier = 1.5, chance = 0.25 },
+	{ id = "Raro", multiplier = 2, chance = 0.12 },
+	{ id = "Épico", multiplier = 3.5, chance = 0.05 },
+	{ id = "Lendário", multiplier = 5, chance = 0.025 },
+	{ id = "Mítico", multiplier = 8, chance = 0.005 },
 }
 
 -- [TESTAR] "Nenhum" fica com o que sobra das outras chances.
@@ -32,7 +33,21 @@ local qualities: { Quality } = {
 	{ id = "Imaculado", bonus = 2, chance = 0.01 },
 }
 
+local MINUTE, HOUR = 60, 3600
+
+-- Tempo de choque em segundos: uma linha por região. O do Mítico é o máximo dela, mesmo com modificador. [TESTAR]
+local hatchSeconds: { { [string]: number } } = {
+	{ Comum = 10, Incomum = 15, Raro = 20, ["Épico"] = 30, ["Lendário"] = 45, ["Mítico"] = MINUTE },
+	{ Comum = 15, Incomum = 30, Raro = 45, ["Épico"] = 90, ["Lendário"] = 2 * MINUTE, ["Mítico"] = 3 * MINUTE },
+	{ Comum = 30, Incomum = MINUTE, Raro = 2 * MINUTE, ["Épico"] = 4 * MINUTE, ["Lendário"] = 5 * MINUTE, ["Mítico"] = 8 * MINUTE },
+	{ Comum = MINUTE, Incomum = 2 * MINUTE, Raro = 4 * MINUTE, ["Épico"] = 8 * MINUTE, ["Lendário"] = 12 * MINUTE, ["Mítico"] = 20 * MINUTE },
+	{ Comum = 2 * MINUTE, Incomum = 4 * MINUTE, Raro = 8 * MINUTE, ["Épico"] = 15 * MINUTE, ["Lendário"] = 30 * MINUTE, ["Mítico"] = 45 * MINUTE },
+	{ Comum = 3 * MINUTE, Incomum = 6 * MINUTE, Raro = 15 * MINUTE, ["Épico"] = 30 * MINUTE, ["Lendário"] = HOUR, ["Mítico"] = 90 * MINUTE },
+	{ Comum = 5 * MINUTE, Incomum = 10 * MINUTE, Raro = 30 * MINUTE, ["Épico"] = HOUR, ["Lendário"] = 2 * HOUR, ["Mítico"] = 3 * HOUR },
+}
+
 return table.freeze({
+	hatchSeconds = hatchSeconds,
 	rarities = rarities,
 	modifiers = modifiers,
 	qualities = qualities,

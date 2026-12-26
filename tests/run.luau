@@ -55,9 +55,28 @@ test("compras de slots seguem a ordem", function()
 	assert(table.concat(bought, ",") == "4,5,6,7,8", table.concat(bought, ","))
 end)
 
-test("modificador altera o tempo de choque", function()
-	near(Formulas.hatchSeconds("Comum", "Nenhum"), 30)
-	near(Formulas.hatchSeconds("Raro", "Diamante"), 270)
+test("tempo de choque depende da região, da raridade e do modificador", function()
+	near(Formulas.hatchSeconds(1, "Comum", "Nenhum"), 10)
+	near(Formulas.hatchSeconds(1, "Comum", "Secreto"), 13)
+	near(Formulas.hatchSeconds(3, "Raro", "Diamante"), 180)
+	near(Formulas.hatchSeconds(7, "Mítico", "Nenhum"), 3 * 3600)
+end)
+
+test("tempo de choque: sobe com a raridade e a região, e nunca passa do máximo", function()
+	assert(#EggConfig.hatchSeconds == #RegionConfig)
+	local limits = { 60, 180, 480, 1200, 2700, 5400, 10800 }
+	for regionId in RegionConfig do
+		local previous = 0
+		for _, rarity in EggConfig.rarities do
+			local seconds = Formulas.hatchSeconds(regionId, rarity.id, "Nenhum")
+			assert(seconds > previous, `{regionId} {rarity.id}`)
+			assert(regionId == 1 or seconds > Formulas.hatchSeconds(regionId - 1, rarity.id, "Nenhum"), `{regionId} {rarity.id}`)
+			previous = seconds
+			for _, modifier in EggConfig.modifiers do
+				assert(Formulas.hatchSeconds(regionId, rarity.id, modifier.id) <= limits[regionId])
+			end
+		end
+	end
 end)
 
 for name, list in { raridades = EggConfig.rarities, modificadores = EggConfig.modifiers, qualidades = EggConfig.qualities } do

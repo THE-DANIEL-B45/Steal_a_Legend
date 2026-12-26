@@ -255,8 +255,10 @@ function Formulas.nextSlotUpgrade(slotCount: number): EconomyConfig.SlotUpgrade?
 	return nil
 end
 
-function Formulas.hatchSeconds(rarity: string, modifier: string): number
-	return find(EggConfig.rarities :: any, rarity).hatchSeconds * find(EggConfig.modifiers :: any, modifier).hatchScale
+function Formulas.hatchSeconds(regionId: number, rarity: string, modifier: string): number
+	local times = EggConfig.hatchSeconds[regionId]
+	local seconds = times[rarity] * find(EggConfig.modifiers :: any, modifier).hatchScale
+	return math.ceil(math.min(seconds, times["Mítico"]))
 end
 
 -- Movimento real do personagem. A Velocidade (atributo) nunca entra aqui.
