@@ -3,6 +3,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = ReplicatedStorage.Shared.Config
+local BossConfig = require(Config.BossConfig)
 local CreatureConfig = require(Config.CreatureConfig)
 local GuardianConfig = require(Config.GuardianConfig)
 local RegionConfig = require(Config.RegionConfig)
@@ -132,6 +133,15 @@ end
 
 function ModelService.createCrate(): Model
 	return build("Crate", ModelShapes.crate, 1)
+end
+
+-- A cabeça é um modelo à parte, para o cliente abaixá-la.
+function ModelService.createBoss(): Model
+	local boss = ModelShapes.boss
+	local scale = BossConfig.bossHeight / boss.height
+	local model = build("Boss", boss.body, scale)
+	build("Head", boss.head, scale).Parent = model
+	return model
 end
 
 function ModelService.createGuardian(regionId: number): Model

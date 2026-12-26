@@ -21,7 +21,7 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 7 | Placares | Feito; falta cadastrar no site do Roblox |
 | 8 | Caixotes | Feito |
 | 9 | Ganho offline | Feito, aguardando feedback |
-| 10 | Chefe | A conversar |
+| 10 | Chefe | Feito, aguardando feedback |
 | 11 | Regiões 3 a 7 | A conversar |
 | 12 | Compras com Robux | A conversar |
 | 13 | Rebirth | A conversar |
@@ -143,8 +143,24 @@ Prêmios por tempo jogado e por entrar a cada dia.
 - [ ] Celular de verdade.
 
 ### 10. Chefe
-Inscrição, dano, vida proporcional aos inscritos e prêmios.
-**Decidir:** qual é o chefe, duração e o que acontece com um ovo carregado no teleporte.
+**Decidido (26/12/2026):** Medusa Colossal, com 3 ataques em sequência, estilingue no lugar do bastão e prêmio em degraus de 20%. As regras estão na seção 10 do GDD.
+
+**Mudanças que vieram junto:**
+- O pet deixou de ser preso ao corpo do jogador. Isso corrige o pet flutuando no knockback.
+- A mordida das serpentes tira vida, mas não derruba: com 4 por jogador, ele não conseguiria mais reagir.
+
+**Testes:**
+- [x] Pet: demora um instante para seguir, passeia com o jogador parado e fica de pé no chão durante o knockback.
+- [x] Inscrição pelo popup, contagem e teleporte com a melhor criatura, sem nenhuma seguindo.
+- [x] Vitória sozinho em 2:30, atirando sem parar e desviando: 4 min de renda e de esteira e o Ovo Épico.
+- [x] Jogador parado morre em 43 s; com 6% de dano, não há prêmio.
+- [x] Cauda: pular 0,2 a 0,35 s antes escapa, com compensação do atraso de rede.
+- [x] Com 2 jogadores: quem estava atrás do outro não virou pedra; a pedra passa em 4 s.
+- [x] Com 2 jogadores: quem morre assiste ao outro; 46% de dano paga o degrau de 40%, pela renda de cada um.
+- [x] Ovo caído no chão na hora do teleporte: não é entregue.
+- [ ] Ovo na mão na hora do teleporte (mesmo código do caído).
+- [ ] Botão "Atirar" no celular e tiro no controle.
+- [ ] Servidor cheio, com 8 jogadores.
 
 ### 11. Regiões 3 a 7
 Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.

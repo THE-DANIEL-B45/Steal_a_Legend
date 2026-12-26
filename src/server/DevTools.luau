@@ -81,6 +81,11 @@ function DevTools.create(services: { [string]: any })
 		services.NightService.changeIn(seconds)
 	end
 
+	-- Abre as inscrições do chefe, com a luta em `seconds`.
+	function commands.bossIn(seconds: number)
+		services.BossService.startIn(seconds)
+	end
+
 	local dev = Instance.new("BindableFunction")
 	dev.Name = "Dev"
 	dev.OnInvoke = function(command: string, ...: any): ...any

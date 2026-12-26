@@ -66,6 +66,27 @@ export type PlayerState = PlayerData & {
 	bubbleBonusEndsAt: number?, -- workspace:GetServerTimeNow()
 }
 
+-- Evento do chefe. Horários em workspace:GetServerTimeNow().
+export type BossStatus = {
+	phase: "waiting" | "signup" | "fight",
+	startsAt: number, -- começo da próxima luta; em "fight", da atual
+	joined: boolean, -- este jogador está inscrito
+	count: number, -- inscritos
+}
+export type BossFight = {
+	endsAt: number,
+	health: number,
+	maxHealth: number,
+	alive: { number }, -- UserIds de quem ainda luta
+}
+export type BossAttack = {
+	kind: "tail" | "gaze" | "snakes",
+	startsAt: number, -- começo do aviso
+	angle: number?, -- "tail": de onde a cauda parte
+	rocks: { Vector3 }?, -- "gaze": onde caem, no chão
+}
+export type BossResult = { won: boolean, share: number, prize: string? }
+
 export type Result = { ok: boolean, message: string? }
 
 return nil

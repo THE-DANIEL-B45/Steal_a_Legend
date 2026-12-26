@@ -57,7 +57,7 @@ function CombatService.isDown(player: Player): boolean
 	return character ~= nil and character == player.Character
 end
 
-function CombatService.knockDown(player: Player, direction: Vector3)
+function CombatService.knockDown(player: Player, direction: Vector3, seconds: number?)
 	local living = getLiving(player)
 	if not living or CombatService.isDown(player) then
 		return
@@ -76,7 +76,7 @@ function CombatService.knockDown(player: Player, direction: Vector3)
 	services.SpeedService.refreshWalkSpeed(player)
 	push(living.root, flat)
 
-	task.delay(CombatConfig.knockdownSeconds, function()
+	task.delay(seconds or CombatConfig.knockdownSeconds, function()
 		-- Renasceu ou saiu enquanto estava caído.
 		if down[player] ~= character then
 			return

@@ -53,10 +53,10 @@ function RewardService.claimPrize(player: Player, prize: Types.Prize, markClaime
 	return { ok = true }
 end
 
-function RewardService.givePrize(player: Player, prize: Types.Prize)
+function RewardService.givePrize(player: Player, prize: Types.Prize): string
 	local data = services.DataService.get(player)
 	if not data then
-		return
+		return ""
 	end
 	local regionId = Formulas.farthestRegion(data.items)
 	local income = services.EconomyService.getIncome(player)
@@ -71,13 +71,14 @@ function RewardService.givePrize(player: Player, prize: Types.Prize)
 		services.BoostService.add(player, prize.boostSeconds)
 	end
 	if prize.egg then
-		services.TempleService.addEgg(player, regionId, prize.egg, "Nenhum")
+		services.TempleService.addEgg(player, regionId, prize.egg, "Nenhum", true)
 	end
 	if prize.creature then
 		services.TempleService.addCreature(player, regionId, prize.creature)
 	end
 	services.DataService.markChanged(player)
 	Remotes.event("Notify"):FireClient(player, `Você recebeu: {text}`)
+	return text
 end
 
 return RewardService

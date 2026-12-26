@@ -265,6 +265,28 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | Distância em que o ataque para | 25 | Provisório |
 | Distância mínima do guardião | 28 | Provisório |
 
+**Chefe (`BossConfig`)**
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Intervalo / inscrição / aviso | 15 min / 3 min / 30 s | GDD |
+| Duração máxima | 180 s | GDD |
+| Vida | o que o grupo causa em 120 s sem parar | GDD |
+| Divisão do dano | 25% pet, 75% estilingue | Provisório |
+| Dano do pet | 10% da renda da criatura por segundo, como nos caixotes | Provisório |
+| Tempo mínimo atirando para vencer | uns 56% da luta toda | Resultado dos valores acima |
+| Entre tiros | 0,5 s | Provisório |
+| Dano por golpe / vida do jogador | 15 / 100, com 1 por segundo de recuperação (padrão do Roblox) | GDD |
+| Cauda | aviso de 1,5 s, volta em 6 s, 3 studs de altura | Provisório |
+| Rochas | 5 a 8 (vivos + 2), de 8 x 5,5 x 4 studs, entre 42 e 72 do centro | Tamanho: GDD |
+| Raio | 6,5 s depois do aviso; as rochas caem em 2 s | Provisório |
+| Pedra | 4 s | GDD |
+| Serpentes | 4 por jogador, 2 tiros cada | GDD |
+| Serpentes: movimento / mordida | 11 studs/s / no máximo uma a cada 1,5 s, sem derrubar | Provisório |
+| Arena | 196 x 196 studs, 8 spawns | 5 s andando: GDD |
+| Prêmio máximo | 240 s de renda + 240 s de esteira, em degraus de 20% | GDD |
+| Ovo da vitória | Épico; entra mesmo com a mochila cheia | GDD |
+
 **Placares (`LeaderboardConfig`)**
 
 | Parâmetro | Valor | Origem |

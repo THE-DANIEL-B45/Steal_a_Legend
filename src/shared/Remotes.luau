@@ -20,6 +20,8 @@ local FUNCTIONS = {
 	"ClaimPlaytime", -- PlaytimeService (minutes: number)
 	"ClaimDaily", -- DailyService ()
 	"ClaimOffline", -- OfflineService ()
+	"JoinBoss", -- BossService (join: boolean)
+	"ShootSlingshot", -- BossService (target: Vector3) ponto mirado
 }
 
 -- Servidor avisa o cliente. Horários em workspace:GetServerTimeNow().
@@ -30,6 +32,11 @@ local EVENTS = {
 	"EggHatched", -- (creature: Types.Creature, isNew: boolean)
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)
+	"BossChanged", -- (status: Types.BossStatus)
+	"BossFight", -- (fight: Types.BossFight?) nil = acabou; só para quem luta, como os de baixo
+	"BossAttack", -- (attack: Types.BossAttack)
+	"BossShot", -- (from: Vector3, to: Vector3) tiro de outro jogador
+	"BossEnded", -- (result: Types.BossResult)
 	"TutorialChanged", -- (step: string, target: Vector3?) TutorialConfig; "done" = terminou
 }
 

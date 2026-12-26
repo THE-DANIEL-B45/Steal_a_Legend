@@ -218,17 +218,37 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **F**.
 - Ela continua no slot, marcada como "Seguindo", e continua gerando dinheiro.
 - Aplica o multiplicador de movimento, quebra caixotes e luta no evento de chefe.
+- Anda solto do jogador, sempre no chão: demora um instante para segui-lo e passeia em volta quando ele para.
 
 ## 10. Evento de chefe
 
-- Acontece a cada **15 minutos**.
-- Faltando 3 minutos, um popup abre as inscrições. A participação é opcional.
-- Cada participante entra com sua melhor criatura, que ataca o chefe.
-- O jogador também pode bater com o bastão, causando **metade do dano da sua criatura**.
-- Recompensas: **somente dinheiro e Velocidade**, maiores quanto mais dano o grupo causar.
-- O evento termina quando o chefe morre ou o tempo acaba. Todos voltam ao spawn.
-- **[DECIDIR]** Qual é o chefe, duração do evento, vida do chefe e o que acontece com um ovo carregado na hora do teleporte.
-- Vida do chefe proporcional ao dano total dos inscritos.
+**Agenda**
+- Acontece a cada **15 minutos**. Faltando 3 minutos, um popup abre as inscrições. A participação é opcional.
+- Quem se inscreveu recebe um aviso faltando 30 segundos.
+- Quem está no tutorial ou não tem criatura não pode se inscrever. Não é preciso ter uma criatura seguindo.
+- Um ovo roubado que o jogador esteja carregando volta ao ninho na hora do teleporte.
+
+**Arena e chefe**
+- O chefe é a **Medusa Colossal**, maior e diferente da criatura Medusa. Tem a altura de 10 personagens e fica no centro de uma arena quadrada.
+- Os spawns ficam nas bordas, a uns 5 segundos andando dela.
+- A luta dura no máximo **3 minutos**. A vida dela soma a força dos inscritos: o grupo vence em cerca de 2 minutos se não parar de atirar.
+
+**Jogador**
+- Todos têm 100 de vida, perdem 15 por golpe e recuperam 1 por segundo, em qualquer nível.
+- Cada um recebe um **estilingue**, que atira de longe. O bastão não afeta a Medusa.
+- A criatura que mais causa dano entra sozinha na luta e ataca assim que o jogador sai do spawn.
+- Quem morre para de causar dano, junto com a criatura, e assiste aos outros até o fim.
+
+**Ataques, em sequência**
+1. **Cauda:** se desenrola e dá uma volta na arena, em sentido anti-horário. Causa dano e empurra; dá para pular.
+2. **Olhar de pedra:** ela abaixa a cabeça e uma zona verde mostra o alcance do raio. Rochas caem nos pontos vermelhos, e a sombra delas corta a zona verde. Quem não tem nada entre si e a Medusa sofre dano e vira pedra por 4 segundos. Outros jogadores também servem de escudo. Depois, as rochas somem.
+3. **Serpentes:** 4 por jogador, que morrem com 2 tiros cada.
+
+**Prêmio**
+- Sobe a cada **20%** da vida tirada pelo grupo, até 4 minutos de renda e 4 minutos de esteira.
+- Derrotar a Medusa dá também um **Ovo Épico** da região mais distante das criaturas do jogador.
+- Vale para todos que ficaram, vivos ou não. Quem sai do jogo antes do fim não recebe.
+- No fim, todos voltam à base e um popup mostra o que ganharam.
 
 ## 11. Caixotes
 
@@ -436,7 +456,7 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 - [ ] Balanceamento: velocidade, esteira, renda, preços, chances e tempos
 - [ ] Rebirth
 - [x] Ganho offline: 10% da renda, por até 8 horas
-- [ ] Chefe: identidade, vida e duração
+- [x] Chefe: Medusa Colossal, até 3 minutos, vida pela força dos inscritos
 - [ ] Benefícios do VIP e conteúdo do pacote inicial
 - [ ] Manter ou não a compra de sorte com dinheiro
 - [ ] Sereia e Sirena parecem repetidas: diferenciar ou trocar uma

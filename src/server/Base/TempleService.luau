@@ -24,6 +24,7 @@ local TempleService = {}
 local services: Contracts.Services
 local displays: { [Player]: { [number]: Display } } = {}
 local characterAdded: { [Player]: RBXScriptConnection } = {}
+local fighters: { [Player]: Types.Creature } = {} -- quem luta com o chefe leva esta no lugar da seguidora
 local folder: Folder
 local rng = Random.new()
 
@@ -110,16 +111,20 @@ local function showItem(player: Player, item: Types.Item)
 	model.Parent = folder
 end
 
--- `id` nil = nenhum seguidor.
-local function changeFollower(player: Player, data: Types.PlayerData, id: string?)
-	data.followerId = id
-	services.SpeedService.refreshWalkSpeed(player)
-	local item = id and data.items[id]
+local function showFollower(player: Player, data: Types.PlayerData)
+	local item: Types.Item? = fighters[player] or (data.followerId and data.items[data.followerId]) or nil
 	if item then
 		FollowerModel.show(player, createModel(item))
 	else
 		FollowerModel.clear(player)
 	end
+end
+
+-- `id` nil = nenhum seguidor.
+local function changeFollower(player: Player, data: Types.PlayerData, id: string?)
+	data.followerId = id
+	services.SpeedService.refreshWalkSpeed(player)
+	showFollower(player, data)
 end
 
 -- Volta para o inventário. Uma criatura fora do slot não pode seguir o jogador.
@@ -403,13 +408,8 @@ function TempleService.playerReady(player: Player)
 	for _, item in data.items do
 		showItem(player, item)
 	end
-	characterAdded[player] = player.CharacterAdded:Connect(function(character: Model)
+	characterAdded[player] = player.CharacterAdded:Connect(function()
 		InventoryTools.rebuild(player, data.items, createModel)
-		-- Refaz o seguidor: o anterior estava preso ao personagem antigo.
-		character:WaitForChild("HumanoidRootPart", 10)
-		if player.Character == character and displays[player] then
-			changeFollower(player, data, data.followerId)
-		end
 	end)
 	changeFollower(player, data, data.followerId)
 	InventoryTools.rebuild(player, data.items, createModel)
@@ -421,6 +421,7 @@ function TempleService.playerRemoving(player: Player)
 		characterAdded[player] = nil
 	end
 	InventoryTools.clear(player)
+	fighters[player] = nil
 	FollowerModel.clear(player)
 	local slots = displays[player]
 	displays[player] = nil
@@ -431,9 +432,15 @@ function TempleService.playerRemoving(player: Player)
 	end
 end
 
-function TempleService.addEgg(player: Player, regionId: number, rarity: string, modifier: string): boolean
+function TempleService.addEgg(
+	player: Player,
+	regionId: number,
+	rarity: string,
+	modifier: string,
+	ignoreLimit: boolean?
+): boolean
 	local data = services.DataService.get(player)
-	if not data or not TempleService.hasInventorySpace(player) then
+	if not data or not (ignoreLimit or TempleService.hasInventorySpace(player)) then
 		return false
 	end
 	local id = HttpService:GenerateGUID(false)
@@ -496,6 +503,26 @@ end
 
 function TempleService.recallFollower(player: Player)
 	FollowerModel.recall(player)
+end
+
+-- A de maior renda, no templo ou na mochila: é também a que causa mais dano.
+function TempleService.getBestCreature(player: Player): Types.Creature?
+	local data = services.DataService.get(player)
+	local best: Types.Creature? = nil
+	for _, item in if data then data.items else {} do
+		if item.kind == "creature" and (not best or getIncome(item) > getIncome(best)) then
+			best = item
+		end
+	end
+	return best
+end
+
+function TempleService.setFighter(player: Player, creature: Types.Creature?)
+	local data = services.DataService.get(player)
+	if data and displays[player] then
+		fighters[player] = creature
+		showFollower(player, data)
+	end
 end
 
 function TempleService.getFollowerRegion(player: Player): number?

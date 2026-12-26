@@ -38,6 +38,7 @@ export type ModelService = Service & {
 	createEgg: (regionId: number, rarity: string, modifier: string) -> Model, -- não revela a criatura
 	createCreature: (creatureId: string) -> Model, -- cabe em 5 x 5 studs
 	createCrate: () -> Model,
+	createBoss: () -> Model, -- altura de BossConfig.bossHeight; o filho Head tem o pivô na mesma base
 	createGuardian: (regionId: number) -> Model, -- altura de GuardianConfig.height
 }
 
@@ -56,12 +57,15 @@ export type EconomyService = Service & {
 }
 
 export type TempleService = Service & {
-	addEgg: (player: Player, regionId: number, rarity: string, modifier: string) -> boolean,
+	-- `ignoreLimit`: prêmios que o jogador não escolhe quando receber entram mesmo com a mochila cheia.
+	addEgg: (player: Player, regionId: number, rarity: string, modifier: string, ignoreLimit: boolean?) -> boolean,
 	hasInventorySpace: (player: Player) -> boolean,
 	getFollowerRegion: (player: Player) -> number?,
 	getFollower: (player: Player) -> Types.Creature?,
 	sendFollower: (player: Player, target: CFrame) -> (), -- deixa o jogador e vai até lá
 	recallFollower: (player: Player) -> (), -- volta para trás do jogador
+	getBestCreature: (player: Player) -> Types.Creature?, -- maior renda, no templo ou na mochila
+	setFighter: (player: Player, creature: Types.Creature?) -> (), -- aparece no lugar da seguidora; nil = volta a ela
 	addCreature: (player: Player, regionId: number, rarity: string) -> boolean, -- sorteada, já chocada, na mochila
 	hatchReady: (player: Player) -> (), -- choca os ovos prontos sem o jogador interagir
 }
@@ -73,6 +77,7 @@ export type SpeedService = Service & {
 	getBubbleBonusEndsAt: (player: Player) -> number?,
 	getWalkSpeed: (player: Player) -> number,
 	refreshWalkSpeed: (player: Player) -> (), -- após trocar seguidor, nascer ou levantar
+	setFixedWalkSpeed: (player: Player, speed: number?) -> (), -- ignora o seguidor; nil = volta ao normal
 }
 
 export type EggService = Service & {
@@ -91,13 +96,19 @@ export type GuardianService = Service & {
 }
 
 export type CombatService = Service & {
-	knockDown: (player: Player, direction: Vector3) -> (),
+	knockDown: (player: Player, direction: Vector3, seconds: number?) -> (),
 	isDown: (player: Player) -> boolean,
 }
 
 -- Caixotes nas regiões. Só avisa os outros serviços.
 export type CrateService = Service & {
 	spawn: (regionId: number) -> Vector3?,
+}
+
+-- Evento do chefe: inscrição, luta e prêmio. Só avisa os outros serviços.
+export type BossService = Service & {
+	isFighting: (player: Player) -> boolean, -- inclui quem morreu e está assistindo
+	startIn: (seconds: number) -> (), -- só para testes
 }
 
 export type NightService = Service & {
@@ -110,7 +121,7 @@ export type RewardService = Service & {
 	getVelocidade: (player: Player, seconds: number) -> number,
 	giveMoney: (player: Player, seconds: number) -> number,
 	giveVelocidade: (player: Player, seconds: number) -> number,
-	givePrize: (player: Player, prize: Types.Prize) -> (), -- entrega e avisa, sem conferir nada
+	givePrize: (player: Player, prize: Types.Prize) -> string, -- entrega e avisa, sem conferir nada; devolve o texto
 	-- Resgate pelo jogador: confere tutorial e espaço, e entrega tudo ou nada. `markClaimed` roda antes da entrega, para nunca pagar duas vezes.
 	claimPrize: (player: Player, prize: Types.Prize, markClaimed: () -> ()) -> Types.Result,
 }
@@ -154,6 +165,7 @@ export type Services = {
 	CombatService: CombatService,
 	NightService: NightService,
 	CrateService: CrateService,
+	BossService: BossService,
 	RewardService: RewardService,
 	TutorialService: TutorialService,
 	IndexService: IndexService,

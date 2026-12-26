@@ -26,6 +26,10 @@ local chaseLabel: TextLabel
 local nightLabel: TextLabel
 local objectiveLabel: TextLabel
 local boostLabel: TextLabel
+local bossLabel: TextLabel
+local bossBar: Frame
+local bossFill: Frame
+local bossText: TextLabel
 local boostEndsAt: number?
 local menuButtons: { [string]: TextButton } = {}
 local nightChangesAt: number?
@@ -70,6 +74,19 @@ function Hud.start(menu: { { text: string, open: () -> () } })
 	objectiveLabel.Visible = false
 	boostLabel = Kit.banner(alerts, "", Kit.colors.bonus)
 	boostLabel.Visible = false
+	bossLabel = Kit.banner(alerts, "", Kit.colors.panel)
+	bossLabel.Visible = false
+
+	bossBar = Kit.panel(alerts, UDim2.new(1, 0, 0, 34))
+	bossBar.Name = "BossBar"
+	bossBar.ClipsDescendants = true
+	bossBar.Visible = false
+	bossFill = Kit.panel(bossBar, UDim2.fromScale(1, 1))
+	bossFill.BackgroundColor3 = Kit.colors.danger
+	bossText = Kit.text(bossBar, "", Kit.textSize.normal)
+	bossText.AutomaticSize = Enum.AutomaticSize.None
+	bossText.Size = UDim2.fromScale(1, 1)
+	bossText.ZIndex = 2
 
 	-- Um pouco acima do meio, para sobrar espaço para o botão de pular.
 	local buttons = Kit.grid(screen, MENU_COLUMNS, BUTTON_HEIGHT)
@@ -111,6 +128,20 @@ end
 function Hud.setObjective(text: string?)
 	objectiveLabel.Visible = text ~= nil
 	objectiveLabel.Text = text or ""
+end
+
+-- Contagem até o chefe; nil esconde.
+function Hud.setBoss(text: string?, highlight: boolean)
+	bossLabel.Visible = text ~= nil
+	bossLabel.Text = text or ""
+	bossLabel.BackgroundColor3 = if highlight then Kit.colors.bonus else Kit.colors.panel
+end
+
+-- Vida do chefe, de 0 a 1; nil esconde.
+function Hud.setBossHealth(fraction: number?, text: string)
+	bossBar.Visible = fraction ~= nil
+	bossFill.Size = UDim2.fromScale(fraction or 0, 1)
+	bossText.Text = text
 end
 
 function Hud.setNight(night: boolean, changesAt: number)

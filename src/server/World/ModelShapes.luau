@@ -368,7 +368,56 @@ local egg = {
 	} :: { Piece },
 }
 
+-- Medusa Colossal, o chefe. Outra silhueta e outras cores que a criatura Medusa: roxa, de armadura e coroa.
+local boss = {
+	height = 10,
+	body = {
+		palette = {
+			scales = rgb(85, 55, 130),
+			belly = rgb(200, 175, 110),
+			armor = rgb(225, 170, 50),
+			skin = rgb(120, 175, 140),
+		},
+		groups = {
+			{
+				{ shape = "Cylinder", size = v3(7.2, 1.4, 7.2), at = v3(0, 0.7, 0), color = "scales" },
+				{ shape = "Cylinder", size = v3(5.6, 1.2, 5.6), at = v3(0, 2, 0), color = "scales" },
+				{ shape = "Cylinder", size = v3(3.8, 1, 3.8), at = v3(0, 3.1, 0), color = "scales" },
+				{ size = v3(1.9, 2.6, 1.3), at = v3(0, 4.9, 0), color = "skin" },
+				{ size = v3(1.3, 2.2, 0.2), at = v3(0, 4.5, -0.7), color = "belly" },
+				{ size = v3(2.2, 0.9, 1.5), at = v3(0, 5.6, 0), color = "armor" },
+				{ size = v3(1, 0.7, 1.2), at = v3(1.5, 5.9, 0), angles = v3(0, 0, -15), mirror = true, color = "armor" },
+				{ size = v3(0.5, 2.4, 0.6), at = v3(1.6, 4.5, -0.1), angles = v3(0, 0, 12), mirror = true, color = "skin" },
+			},
+		},
+	} :: Shape,
+	head = {
+		palette = {
+			skin = rgb(120, 175, 140),
+			eyes = rgb(120, 255, 90),
+			crown = rgb(225, 170, 50),
+			snakes = rgb(60, 130, 70),
+			mouths = rgb(190, 45, 60),
+		},
+		groups = {
+			{
+				{ size = v3(1.7, 1.7, 1.6), at = v3(0, 7, 0), color = "skin" },
+				{ size = v3(0.4, 0.25, 0.1), at = v3(0.42, 7.2, -0.82), mirror = true, color = "eyes" },
+				{ size = v3(0.8, 0.15, 0.1), at = v3(0, 6.5, -0.82), color = "mouths" },
+				{ size = v3(1.9, 0.4, 1.8), at = v3(0, 7.95, 0), color = "crown" },
+				{ size = v3(0.35, 1.8, 0.35), at = v3(0.4, 8.9, -0.4), angles = v3(-12, 0, -8), mirror = true, color = "snakes" },
+				{ size = v3(0.35, 1.8, 0.35), at = v3(0.5, 8.9, 0.4), angles = v3(12, 0, -14), mirror = true, color = "snakes" },
+				{ size = v3(0.35, 1.7, 0.35), at = v3(1.3, 8.3, 0), angles = v3(0, 0, -50), mirror = true, color = "snakes" },
+				{ size = v3(0.35, 1.8, 0.35), at = v3(1.2, 6.9, 0.5), angles = v3(0, 0, 35), mirror = true, color = "snakes" },
+				{ size = v3(0.5, 0.35, 0.6), at = v3(0.55, 9.8, -0.75), mirror = true, color = "mouths" },
+				{ size = v3(0.6, 0.35, 0.5), at = v3(2.05, 8.85, 0), mirror = true, color = "mouths" },
+			},
+		},
+	} :: Shape,
+}
+
 return table.freeze({
+	boss = boss,
 	creatures = creatures,
 	guardians = guardians,
 	egg = egg,

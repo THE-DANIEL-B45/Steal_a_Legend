@@ -31,6 +31,7 @@ local SpeedService = {}
 
 local services: Contracts.Services
 local states: { [Player]: State } = {}
+local fixedWalkSpeed: { [Player]: number } = {}
 local rng = Random.new()
 
 local function step(player: Player, state: State)
@@ -134,6 +135,7 @@ function SpeedService.playerReady(player: Player)
 end
 
 function SpeedService.playerRemoving(player: Player)
+	fixedWalkSpeed[player] = nil
 	local state = states[player]
 	if state then
 		state.characterAdded:Disconnect()
@@ -168,7 +170,12 @@ function SpeedService.getBubbleBonusEndsAt(player: Player): number?
 end
 
 function SpeedService.getWalkSpeed(player: Player): number
-	return Formulas.walkSpeed(services.TempleService.getFollowerRegion(player))
+	return fixedWalkSpeed[player] or Formulas.walkSpeed(services.TempleService.getFollowerRegion(player))
+end
+
+function SpeedService.setFixedWalkSpeed(player: Player, speed: number?)
+	fixedWalkSpeed[player] = speed
+	SpeedService.refreshWalkSpeed(player)
 end
 
 function SpeedService.refreshWalkSpeed(player: Player)

@@ -1,5 +1,6 @@
 --!strict
 -- Regras puras: sem serviços do Roblox, para rodar em tests/run.luau.
+local BossConfig = require("./Config/BossConfig")
 local CrateConfig = require("./Config/CrateConfig")
 local CreatureConfig = require("./Config/CreatureConfig")
 local EconomyConfig = require("./Config/EconomyConfig")
@@ -136,6 +137,42 @@ function Formulas.crateWinners<T>(damage: { [T]: number }, maxHealth: number): {
 		end
 	end
 	return if next(winners) then winners else helpers
+end
+
+-- Dano por segundo na luta com o chefe, do pet e do estilingue sem parar de atirar.
+function Formulas.bossDamage(incomePerSecond: number): (number, number)
+	local pet = Formulas.crateDamage(incomePerSecond)
+	return pet, pet * (1 - BossConfig.petShare) / BossConfig.petShare
+end
+
+-- O que o grupo tira em `parSeconds` sem parar. `incomes` = renda da criatura de cada um.
+function Formulas.bossHealth(incomes: { number }): number
+	local total = 0
+	for _, income in incomes do
+		local pet, slingshot = Formulas.bossDamage(income)
+		total += (pet + slingshot) * BossConfig.parSeconds
+	end
+	return total
+end
+
+-- Parte do prêmio máximo, em degraus.
+function Formulas.bossPrizeShare(damage: number, maxHealth: number): number
+	-- Folga para a soma de frações.
+	local steps = math.floor(damage / maxHealth * BossConfig.prizeSteps + 1e-6)
+	return math.clamp(steps, 0, BossConfig.prizeSteps) / BossConfig.prizeSteps
+end
+
+-- nil = nada a receber.
+function Formulas.bossPrize(damage: number, maxHealth: number): Types.Prize?
+	local share = Formulas.bossPrizeShare(damage, maxHealth)
+	if share == 0 then
+		return nil
+	end
+	return {
+		moneySeconds = BossConfig.prizeMoneySeconds * share,
+		velocidadeSeconds = BossConfig.prizeVelocidadeSeconds * share,
+		egg = if share == 1 then BossConfig.prizeEgg else nil,
+	}
 end
 
 -- Dinheiro gerado com o jogador fora, sempre inteiro.

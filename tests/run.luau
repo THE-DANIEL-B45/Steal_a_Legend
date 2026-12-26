@@ -1,4 +1,6 @@
 -- Testes das regras puras, fora do Studio. Uso: luau tests/run.luau
+local BossConfig = require("../src/shared/Config/BossConfig")
+local BossMath = require("../src/shared/BossMath")
 local CreatureConfig = require("../src/shared/Config/CreatureConfig")
 local EggConfig = require("../src/shared/Config/EggConfig")
 local Format = require("../src/shared/Format")
@@ -276,6 +278,66 @@ local slow, fast = minimumToEscape(16), minimumToEscape(19.2)
 print(`Região 2: escapa a partir de {slow} (sem seguidor) e {fast} (seguidor 1,2x)`)
 test("seguidor quase não muda a fuga", function()
 	near(fast, slow, 10)
+end)
+
+test("chefe: vence em 2 min sem parar; 80% do tempo atirando basta", function()
+	local pet, slingshot = Formulas.bossDamage(35)
+	local health = Formulas.bossHealth({ 35 })
+	near(health / (pet + slingshot), BossConfig.parSeconds, 1e-6)
+	assert(health / (pet + slingshot * 0.8) < BossConfig.fightSeconds, "80% não basta")
+	assert(health / (pet + slingshot * 0.5) > BossConfig.fightSeconds, "50% bastaria")
+	assert(health / pet > BossConfig.fightSeconds, "só o pet venceria")
+end)
+
+test("chefe: a vida soma a força de cada inscrito", function()
+	near(Formulas.bossHealth({ 10, 50 }), Formulas.bossHealth({ 10 }) + Formulas.bossHealth({ 50 }), 1e-6)
+end)
+
+test("chefe: prêmio em degraus de 20%, ovo só na vitória", function()
+	assert(Formulas.bossPrize(19.9, 100) == nil, "abaixo de 20%")
+	local partial = Formulas.bossPrize(79, 100)
+	near(partial.moneySeconds, 144)
+	near(partial.velocidadeSeconds, 144)
+	assert(partial.egg == nil, "ovo sem vitória")
+	local full = Formulas.bossPrize(100, 100)
+	near(full.moneySeconds, 240)
+	assert(full.egg == "Épico", "sem ovo na vitória")
+end)
+
+test("chefe: a cauda passa uma vez por cada ângulo", function()
+	for _, start in { 0, 1, 3, 6 } do
+		for angle = -3, 3, 0.37 do
+			local hits, steps = 0, 97
+			for step = 1, steps do
+				local from = start + 2 * math.pi * (step - 1) / steps
+				if BossMath.sweptOver(from, start + 2 * math.pi * step / steps, angle) then
+					hits += 1
+				end
+			end
+			assert(hits == 1, `{hits} vezes em {angle}`)
+		end
+	end
+end)
+
+local function area(triangles)
+	local total = 0
+	for _, triangle in triangles do
+		total += math.abs(triangle.a.x * triangle.b.z - triangle.a.z * triangle.b.x) / 2
+	end
+	return total
+end
+test("chefe: sem rochas o raio cobre a arena toda; com elas, sobra sombra", function()
+	near(area(BossMath.litTriangles({}, 8, 4, 98)), 196 * 196, 1e-3)
+	-- Rocha a 50 do centro, na direção -Z: sombra em trapézio da frente dela até a parede.
+	local shaded = 196 * 196 - area(BossMath.litTriangles({ { x = 0, z = -50 } }, 8, 4, 98))
+	near(shaded, 4 / 48 * (98 ^ 2 - 48 ^ 2), 1e-3)
+end)
+
+test("chefe: rocha atravessando o ângulo zero ou o canto", function()
+	for _, rock in { { x = 0, z = -50 }, { x = 35, z = 35 }, { x = 0, z = 50 }, { x = -60, z = 0 } } do
+		local covered = area(BossMath.litTriangles({ rock }, 8, 4, 98))
+		assert(covered < 196 * 196 - 300 and covered > 196 * 196 - 1500, `área {covered}`)
+	end
 end)
 
 print(`{passed} passaram, {failed} falharam`)
