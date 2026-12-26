@@ -32,6 +32,7 @@ local EVENTS = {
 	"RocksFalling", -- (landsAt: number, spots: { Vector3 }) pedras do Ciclope
 	"TentaclesRising", -- (risesAt: number, spots: { Vector3 }) tentáculos do Kraken
 	"TentacleGrabbed", -- (risesAt: number, index: number) um deles prendeu o jogador
+	"VenomSpat", -- (targetId: number, from: Vector3, landsAt: number, spots: { Vector3 }) veneno de Jörmungandr
 	"EggHatched", -- (creature: Types.Creature, isNew: boolean)
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)

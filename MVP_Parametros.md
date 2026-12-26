@@ -38,18 +38,19 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Distância da linha segura aos ovos da região 2 | 135 a 150, lado direito | Provisório |
 | Distância da linha segura aos ovos da região 3 | 225 a 240, lado esquerdo | Provisório |
 | Distância da linha segura aos ovos da região 4 | 315 a 330, lado direito | Provisório |
+| Distância da linha segura aos ovos da região 5 | 405 a 420, lado esquerdo | Provisório |
 
 Com 7 regiões de 90 studs e multiplicador 2,2, ir e voltar pelo corredor inteiro leva cerca de 35 s, abaixo da meta de 1 minuto do GDD, que está marcada como [TESTAR].
 
 ## 3. Regiões (`RegionConfig`)
 
-| Parâmetro | Região 1 | Região 2 | Região 3 | Região 4 | Origem |
-|---|---|---|---|---|---|
-| Guardião | Ent Ancestral | Minotauro | Ciclope | Kraken | GDD |
-| Requisito de Velocidade | 5 | 200 | 1.000 | 5.000 | GDD [TESTAR] |
-| Multiplicador de movimento da criatura | 1,0 | 1,2 | 1,4 | 1,6 | GDD [TESTAR] |
-| Renda base por segundo (5x a cada região) | 10 | 50 | 250 | 1.250 | GDD [TESTAR] |
-| Ovos | 6 | 6 | 6 | 6 | GDD |
+| Parâmetro | Região 1 | Região 2 | Região 3 | Região 4 | Região 5 | Origem |
+|---|---|---|---|---|---|---|
+| Guardião | Ent Ancestral | Minotauro | Ciclope | Kraken | Jörmungandr | GDD |
+| Requisito de Velocidade | 5 | 200 | 1.000 | 5.000 | 25.000 | GDD [TESTAR] |
+| Multiplicador de movimento da criatura | 1,0 | 1,2 | 1,4 | 1,6 | 1,8 | GDD [TESTAR] |
+| Renda base por segundo (5x a cada região) | 10 | 50 | 250 | 1.250 | 6.250 | GDD [TESTAR] |
+| Ovos | 6 | 6 | 6 | 6 | 6 | GDD |
 
 ## 4. Ovos (`EggConfig`)
 
@@ -97,14 +98,14 @@ Cada ovo recebe no máximo um modificador (Provisório).
 
 Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem modificador e com qualidade Normal.
 
-| Raridade | Região 1 | Renda | Região 2 | Renda | Região 3 | Renda | Região 4 | Renda |
-|---|---|---|---|---|---|---|---|---|
-| Comum | Fada | 10/s | Sátiro | 50/s | Salamandra | 250/s | Peixe Abissal | 1.250/s |
-| Incomum | Centauro | 15/s | Harpia | 75/s | Cão Infernal | 375/s | Hipocampo | 1.875/s |
-| Raro | Basilisco | 20/s | Cérbero | 100/s | Elemental de Lava | 500/s | Sereia | 2.500/s |
-| Épico | Grifo | 35/s | Quimera | 175/s | Ifrit | 875/s | Serpente Marinha | 4.375/s |
-| Lendário | Pégaso | 50/s | Medusa | 250/s | Dragão de Fogo | 1.250/s | Megalodon | 6.250/s |
-| Mítico | Unicórnio | 80/s | Hidra | 400/s | Fênix | 2.000/s | Leviatã | 10.000/s |
+| Raridade | Região 1 | Renda | Região 2 | Renda | Região 3 | Renda | Região 4 | Renda | Região 5 | Renda |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Comum | Fada | 10/s | Sátiro | 50/s | Salamandra | 250/s | Peixe Abissal | 1.250/s | Ratatoskr | 6.250/s |
+| Incomum | Centauro | 15/s | Harpia | 75/s | Cão Infernal | 375/s | Hipocampo | 1.875/s | Troll | 9.375/s |
+| Raro | Basilisco | 20/s | Cérbero | 100/s | Elemental de Lava | 500/s | Sereia | 2.500/s | Valquíria | 12.500/s |
+| Épico | Grifo | 35/s | Quimera | 175/s | Ifrit | 875/s | Serpente Marinha | 4.375/s | Gigante de Gelo | 21.875/s |
+| Lendário | Pégaso | 50/s | Medusa | 250/s | Dragão de Fogo | 1.250/s | Megalodon | 6.250/s | Dragão de Gelo | 31.250/s |
+| Mítico | Unicórnio | 80/s | Hidra | 400/s | Fênix | 2.000/s | Leviatã | 10.000/s | Fenrir | 50.000/s |
 
 **Fórmula (GDD):** renda = base da região × (raridade + modificador + qualidade).
 
@@ -171,6 +172,21 @@ Só o jogador perseguido pode ser atingido. O servidor compara a posição dele 
 | Espaço mínimo entre dois | 6 | Provisório |
 
 O primeiro sempre brota onde o jogador vai estar se continuar reto. Cada tentáculo prende uma vez só.
+
+### Veneno de Jörmungandr
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Do começo da perseguição até a primeira linha | 2 s | Provisório |
+| De uma linha até a próxima | 4 s | Provisório |
+| Aviso no chão | 1 s | Provisório |
+| Tempo das poças no chão | 4 s | Provisório |
+| Chegada de quem corre reto | 0,5 s depois de o veneno cair | Provisório |
+| Distância da linha a quem está parado | 12 | Provisório |
+| Largura de cada poça | 4, com até 0,75 de desvio para cada lado da linha | Provisório |
+| Abertura | 12, em lugar sorteado | Provisório |
+| Altura dos pés que passa por cima | mais de 1 | Provisório |
+
+A linha atravessa o corredor de parede a parede. A abertura pode ficar longe demais para dar tempo; aí é preciso pular.
 
 ## 7. Velocidade e esteira (`SpeedConfig`)
 

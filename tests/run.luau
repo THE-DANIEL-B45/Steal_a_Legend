@@ -8,6 +8,7 @@ local Format = require("../src/shared/Format")
 local Formulas = require("../src/shared/Formulas")
 local GuardianConfig = require("../src/shared/Config/GuardianConfig")
 local DailyConfig = require("../src/shared/Config/DailyConfig")
+local PlayerConfig = require("../src/shared/Config/PlayerConfig")
 local PlaytimeConfig = require("../src/shared/Config/PlaytimeConfig")
 local PrizeText = require("../src/shared/PrizeText")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
@@ -262,6 +263,8 @@ test("no requisito escapa; muito abaixo é alcançado", function()
 	assert(not escapes(3, 600, 16), "região 3 com 600")
 	assert(escapes(4, 5000, 16), "região 4 com 5000")
 	assert(not escapes(4, 1000, 16), "região 4 com 1000")
+	assert(escapes(5, 25000, 16), "região 5 com 25000")
+	assert(not escapes(5, 5000, 16), "região 5 com 5000")
 end)
 
 test("no requisito o guardião é um pouco mais lento, mas não para", function()
@@ -298,6 +301,13 @@ test("tentáculos do Kraken: um ataque por vez, com passagem", function()
 	local tentacles = GuardianConfig.tentacles
 	assert(tentacles.warningSeconds + tentacles.staySeconds + 0.4 < tentacles.intervalSeconds, "dois ao mesmo tempo")
 	assert(tentacles.gap > 2 * tentacles.grabMargin, "sem passagem entre dois")
+end)
+
+test("veneno de Jörmungandr: dá para pular a linha, e só pela abertura se passa andando", function()
+	local venom = GuardianConfig.venom
+	local airSeconds = 2 * math.sqrt(2 * 7.2 / 196.2) -- pulo e gravidade padrão do Roblox
+	assert(venom.width + 2 * venom.jitter < airSeconds * PlayerConfig.baseWalkSpeed * 0.7, "linha grossa demais")
+	assert(venom.spacing ^ 2 + (2 * venom.jitter) ^ 2 < venom.width ^ 2, "fresta entre duas poças")
 end)
 
 -- Com os slots que se pode ter naquela região, todos com uma criatura Incomum dela.

@@ -18,12 +18,14 @@ local getLiving = require(script.Parent.getLiving)
 local Charge = require(script.Parent.Charge)
 local Rocks = require(script.Parent.Rocks)
 local Tentacles = require(script.Parent.Tentacles)
+local Venom = require(script.Parent.Venom)
 local corridor = require(script.Parent.corridor)
 
 -- Habilidades que acontecem enquanto o guardião continua correndo, pelo número da região.
 local RUNNING_ABILITIES: { [number]: { module: any, config: any } } = {
 	[GuardianConfig.rocks.regionId] = { module = Rocks, config = GuardianConfig.rocks },
 	[GuardianConfig.tentacles.regionId] = { module = Tentacles, config = GuardianConfig.tentacles },
+	[GuardianConfig.venom.regionId] = { module = Venom, config = GuardianConfig.venom },
 }
 
 type Run = {
@@ -42,7 +44,7 @@ type Guardian = {
 	current: Run?,
 	rushing: boolean, -- avançando até ficar recoverDistance atrás do alvo
 	charge: Charge.Charge?,
-	volley: any?, -- ataque de RUNNING_ABILITIES em andamento
+	volleys: { any }, -- ataques de RUNNING_ABILITIES em andamento
 	nextAbilityAt: number, -- os.clock()
 }
 
@@ -89,7 +91,7 @@ end
 
 local function clearCurrent(guardian: Guardian)
 	stopCharge(guardian)
-	guardian.volley = nil
+	table.clear(guardian.volleys)
 	local run = guardian.current
 	if run then
 		guardian.current = nil
@@ -151,20 +153,24 @@ local function updateAbility(guardian: Guardian, run: Run, root: BasePart): bool
 		return false
 	end
 	local player = run.player
-	if guardian.volley then
-		local outcome, vector = ability.module.update(guardian.volley, player, root)
+	for index = #guardian.volleys, 1, -1 do
+		local outcome, vector = ability.module.update(guardian.volleys[index], player, root)
 		if outcome == "hit" then
-			guardian.volley = nil
+			table.clear(guardian.volleys)
 			hit(run, vector)
 			return true
 		elseif outcome == "grab" then
 			services.CombatService.hold(player, vector, ability.config.holdSeconds)
 		elseif outcome == "over" then
-			guardian.volley = nil
+			table.remove(guardian.volleys, index)
 		end
-	elseif os.clock() >= guardian.nextAbilityAt and not services.CombatService.isHeld(player) then
+	end
+	if os.clock() >= guardian.nextAbilityAt and not services.CombatService.isHeld(player) then
 		guardian.nextAbilityAt = os.clock() + ability.config.intervalSeconds
-		guardian.volley = ability.module.start(player, root)
+		local volley = ability.module.start(player, root, guardian.position)
+		if volley then
+			table.insert(guardian.volleys, volley)
+		end
 	end
 	return false
 end
@@ -259,7 +265,7 @@ function GuardianService.start()
 			current = nil,
 			rushing = false,
 			charge = nil,
-			volley = nil,
+			volleys = {},
 			nextAbilityAt = 0,
 		}
 		goToSleep(guardian)

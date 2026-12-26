@@ -22,7 +22,7 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 8 | Caixotes | Feito |
 | 9 | Ganho offline | Feito, aguardando feedback |
 | 10 | Chefe | Feito, aguardando feedback |
-| 11 | Regiões 3 a 7 | Regiões 3 e 4 feitas; 4 aguardando feedback; 5 a 7 a fazer |
+| 11 | Regiões 3 a 7 | Regiões 3 a 5 feitas; 5 aguardando feedback; 6 e 7 a fazer |
 | 12 | Compras com Robux | A conversar |
 | 13 | Rebirth | A conversar |
 
@@ -175,8 +175,7 @@ Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
 - A renda base continua 5x a da região anterior. Rever a dificuldade quando tudo estiver pronto.
 - O Ent fica sem habilidade, por ser a região de aprendizado.
 - Esteira com níveis até a região 7; os preços dos níveis 4 e 5 subiram.
-- **Jörmungandr (região 5):** linhas de poças de veneno no caminho, em posições aleatórias. O jogador pula por cima ou passa pela abertura.
-  - [PROPOSTA] Valores para o primeiro teste: uma linha a cada 4 s, aviso de 1 s, 4 studs de espessura, abertura de 12, some depois de 4 s. Pisar conta como golpe.
+- **Jörmungandr (região 5):** linhas de poças de veneno no caminho, em posições aleatórias. O jogador pula por cima ou passa pela abertura. Pisar conta como golpe.
 
 **Região 3, Forja Vulcânica (Ciclope). Testes:**
 - [x] Correr reto: a pedra acerta e o ovo cai, nas 2 tentativas.
@@ -195,6 +194,17 @@ Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
 - [x] A noite solta quem está preso e leva para a base; depois ele anda e pula normalmente.
 - [x] Ovo da região 4 choca, entra no Índice, e o prêmio paga 15 s de renda. Os slots cobram os preços novos.
 - [ ] Vários jogadores na região 4 ao mesmo tempo.
+- [ ] Celular de verdade.
+
+**Região 5, Reinos Nórdicos (Jörmungandr). Testes:**
+- [x] Correr reto: a linha acerta e o ovo cai.
+- [x] Pular: passou pelas 27 linhas em 5 fugas, pulando de 0,2 a 0,34 s antes e com movimento de 1x e 1,8x.
+- [x] Passar pela abertura, quando dá para alcançá-la: 5 de 5.
+- [x] Com 5.000 de Velocidade, Jörmungandr alcança.
+- [x] Ovo da região 5 choca e entra no Índice.
+- [x] O veneno some da tela quando a perseguição acaba.
+- [x] Ciclope e Kraken continuam funcionando depois da mudança no código compartilhado.
+- [ ] Vários jogadores na região 5 ao mesmo tempo.
 - [ ] Celular de verdade.
 
 **Rebalanceamento (26/12/2026):** prêmios de dinheiro menores (tempo jogado, Diário e Índice) e slots 5 a 8 mais caros. Valores e simulação em `MVP_Parametros.md`.

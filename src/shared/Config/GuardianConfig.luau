@@ -62,4 +62,20 @@ return table.freeze({
 		sideSpread = 20, -- para cada lado dele
 		gap = 6, -- espaço mínimo entre dois, para sempre dar para passar
 	}),
+
+	-- Linhas de veneno de Jörmungandr. [TESTAR]
+	venom = table.freeze({
+		regionId = 5,
+		firstDelaySeconds = 2, -- do começo da perseguição até a primeira
+		intervalSeconds = 4, -- do começo de uma linha até a próxima
+		warningSeconds = 1, -- círculos no chão antes de o veneno cair
+		staySeconds = 4,
+		aheadSeconds = 0.5, -- quem corre reto chega à linha este tempo depois de ela cair
+		minDistance = 12, -- da linha a quem está parado
+		width = 4, -- de cada poça
+		spacing = 3, -- entre os centros; menor que a largura, para não haver frestas
+		jitter = 0.75, -- quanto cada poça sai da linha, para cada lado
+		gap = 12, -- abertura
+		height = 1, -- pés acima disso passam por cima
+	}),
 })

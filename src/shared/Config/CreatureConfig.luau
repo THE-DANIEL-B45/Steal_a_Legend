@@ -31,6 +31,13 @@ local creatures: { Creature } = {
 	{ id = "serpente_marinha", name = "Serpente Marinha", regionId = 4, rarity = "Épico" },
 	{ id = "megalodon", name = "Megalodon", regionId = 4, rarity = "Lendário" },
 	{ id = "leviata", name = "Leviatã", regionId = 4, rarity = "Mítico" },
+
+	{ id = "ratatoskr", name = "Ratatoskr", regionId = 5, rarity = "Comum" },
+	{ id = "troll", name = "Troll", regionId = 5, rarity = "Incomum" },
+	{ id = "valquiria", name = "Valquíria", regionId = 5, rarity = "Raro" },
+	{ id = "gigante_gelo", name = "Gigante de Gelo", regionId = 5, rarity = "Épico" },
+	{ id = "dragao_gelo", name = "Dragão de Gelo", regionId = 5, rarity = "Lendário" },
+	{ id = "fenrir", name = "Fenrir", regionId = 5, rarity = "Mítico" },
 }
 
 return creatures

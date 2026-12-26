@@ -47,6 +47,15 @@ local regions: { Region } = {
 		eggCount = 6,
 		eggSide = "Right",
 	},
+	{
+		name = "Reinos Nórdicos",
+		guardian = "Jörmungandr",
+		requirement = 25000, -- [TESTAR]
+		moveMultiplier = 1.8, -- [TESTAR]
+		baseIncome = 6250, -- [TESTAR]
+		eggCount = 6,
+		eggSide = "Left",
+	},
 }
 
 return regions
