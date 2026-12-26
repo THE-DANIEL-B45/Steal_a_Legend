@@ -1,6 +1,6 @@
 # Roube uma Lenda — Game Design Document
 
-**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as regiões 1 a 3, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline e chefe; próximos sistemas em `Fase2_Plano.md`
+**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as regiões 1 a 4, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline e chefe; próximos sistemas em `Fase2_Plano.md`
 
 **Legenda:** texto sem marca é decisão fechada · **[TESTAR]** valor de exemplo, precisa de balanceamento · **[PROPOSTA]** sugestão ainda não aprovada · **[DECIDIR]** em aberto
 
@@ -143,10 +143,10 @@ A contagem de golpes zera quando o ovo volta ao ninho ou muda de dono. Golpes de
 | 1 | Ent Ancestral | Nenhuma. É a região de aprendizado: o jogador só precisa aprender a roubar e fugir. |
 | 2 | Minotauro | Investida em linha reta, mais rápida que o normal e sem fazer curvas. O jogador desvia para o lado. Uma faixa vermelha no chão avisa 1 s antes, e ela acerta até quem atingiu o requisito, se não desviar. |
 | 3 | Ciclope | A cada 3,5 s, várias pedras com o dobro do tamanho do jogador caem do céu, espalhadas ao acaso em volta dele e um pouco à frente. Círculos vermelhos no chão avisam 1 s antes, e uma delas sempre mira onde ele vai estar se continuar reto. As pedras quebram ao bater no chão. Ser atingido conta como um golpe do guardião. O Ciclope continua correndo enquanto elas caem. |
-| 4 | Kraken | Persegue enquanto tentáculos brotam do chão. Tocar em um prende o jogador, permitindo a captura. |
+| 4 | Kraken | Persegue enquanto 3 a 5 tentáculos por vez brotam do chão à frente do jogador, em lugares aleatórios. Círculos vermelhos avisam 1 s antes, e os tentáculos ficam 3 s. Encostar em um prende o jogador por 1,5 s, sem contar como golpe: o golpe só vem se o Kraken alcançar. |
 | 5 | Jörmungandr | Cospe veneno, que forma linhas de poças atravessando o caminho do jogador. Cada linha tem uma abertura, e a posição das poças e da abertura é sempre aleatória. O jogador pula por cima da linha ou passa pela abertura. **[PROPOSTA]** Pisar em uma poça conta como um golpe do guardião. |
-| 6 | Esfinge | **[DECIDIR]** |
-| 7 | Oni | **[DECIDIR]** |
+| 6 | Esfinge | Três portais aparecem na frente do jogador: um azul e dois vermelhos. Passar por um vermelho causa knockback; pelo azul, não acontece nada. Se ele não passar por nenhum, a Esfinge o pega. |
+| 7 | Oni | Bate no chão, e um rastro de terra levantada, como um terremoto, vem na direção do jogador. |
 
 Toda habilidade deve ter um aviso visual e sonoro antes de acertar, para o erro parecer justo. 
 
@@ -207,7 +207,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ### Slots
 - O templo começa com **2 slots**. O primeiro upgrade leva a **4**. Os upgrades do templo são comprados em uma **placa com botão ao lado dele**. Não existe um menu de upgrades.
-- Mais slots podem ser comprados com dinheiro ou Robux.
+- Mais slots podem ser comprados com dinheiro ou Robux. Do 5º ao 8º, cada um custa alguns minutos da renda das regiões 1, 2, 3 e 4, nessa ordem, para o templo acompanhar o avanço no corredor. **[TESTAR]**
 - Cada upgrade deixa o templo mais bonito e místico.
 
 ### Renda e coleta
@@ -291,7 +291,7 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
 
 ### Longo prazo
 - **Índice:** criaturas por região. Descobertas aparecem com foto, as demais como silhuetas pretas. Modificadores não formam uma coleção separada.
-  - **Prêmio:** cada criatura nova vale **60 segundos da renda** do jogador, com mínimo de $600 para quem está começando. O valor usa a renda do momento do resgate.
+  - **Prêmio:** cada criatura nova vale **15 segundos da renda** **[TESTAR]** do jogador, com mínimo de $150 para quem está começando. O valor usa a renda do momento do resgate.
   - **Resgate manual:** o jogador abre o Índice e toca em "Resgatar" em cada criatura. O botão do Índice mostra quantos prêmios esperam.
   - Criaturas não descobertas mostram silhueta, "???" e a raridade.
   - O resgate só é liberado depois do tutorial.
@@ -299,24 +299,24 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
 
   | Tempo | Prêmio |
   |---|---|
-  | 1 min | Dinheiro: 1 min de renda **[TESTAR]** |
-  | 3 min | Velocidade: 2 min de esteira **[TESTAR]** |
-  | 5 min | Dinheiro: 4 min de renda **[TESTAR]** |
+  | 1 min | Dinheiro: 20 s de renda **[TESTAR]** |
+  | 3 min | Velocidade: 1 min de esteira **[TESTAR]** |
+  | 5 min | Dinheiro: 1 min de renda **[TESTAR]** |
   | 10 min | **Criatura Épica aleatória**, já chocada, direto na mochila |
-  | 20 min | Dinheiro: 8 min de renda **[TESTAR]** |
+  | 20 min | Dinheiro: 3 min de renda **[TESTAR]** |
   | 30 min | **2x dinheiro e Velocidade por 10 min** |
 
 - **Diário:** um prêmio por dia, em um ciclo de 7. Quem falta **continua de onde parou**, sem voltar ao dia 1.
 
   | Dia | Prêmio |
   |---|---|
-  | 1 | Dinheiro: 10 min de renda **[TESTAR]** |
+  | 1 | Dinheiro: 3 min de renda **[TESTAR]** |
   | 2 | Ovo Raro aleatório |
   | 3 | Ovo Épico aleatório |
-  | 4 | Velocidade: 15 min de esteira **[TESTAR]** |
+  | 4 | Velocidade: 5 min de esteira **[TESTAR]** |
   | 5 | Ovo Lendário aleatório |
-  | 6 | Dinheiro: 30 min de renda **[TESTAR]** |
-  | 7 | Ovo Mítico aleatório + dinheiro (60 min de renda) + Velocidade (30 min de esteira) **[TESTAR]** |
+  | 6 | Dinheiro: 10 min de renda **[TESTAR]** |
+  | 7 | Ovo Mítico aleatório + dinheiro (20 min de renda) + Velocidade (10 min de esteira) **[TESTAR]** |
 
 - **Região dos ovos e criaturas dados como prêmio:** a mais distante entre as criaturas que o jogador tem; sem criaturas, a região 1. Vêm sem modificador, e a qualidade é sorteada como em qualquer ovo.
 - **Bônus de 2x:** o tempo só corre com o jogador no jogo. Soma com a bolha da esteira (as duas juntas dão 3x) e não aumenta o valor dos outros prêmios.
@@ -473,7 +473,9 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 
 - [x] Ent: sem habilidade, por ser a região de aprendizado
 - [x] Jörmungandr: linhas de poças de veneno, com abertura
-- [ ] Habilidades da Esfinge e do Oni (ideias em `Fase2_Plano.md`, tópico 11)
+- [x] Esfinge: três portais, um azul e dois vermelhos
+- [x] Oni: pancada no chão com rastro de terremoto
+- [ ] Detalhes das habilidades das regiões 5 a 7 (`Fase2_Plano.md`, tópico 11)
 - [ ] Raridade de cada criatura
 - [ ] Balanceamento: velocidade, esteira, renda, preços, chances, tempos e dificuldade do chefe
 - [ ] Rever a renda de 5x por região quando todos os sistemas estiverem prontos

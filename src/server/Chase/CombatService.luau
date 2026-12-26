@@ -16,6 +16,7 @@ local services: Contracts.Services
 -- O personagem que caiu: quem renasce não continua caído.
 local down: { [Player]: Model } = {}
 local swungAt: { [Player]: number } = {} -- os.clock()
+local held: { [Player]: { character: Model, release: () -> () } } = {}
 
 function CombatService.init(allServices: Contracts.Services)
 	services = allServices
@@ -24,6 +25,7 @@ end
 function CombatService.playerRemoving(player: Player)
 	down[player] = nil
 	swungAt[player] = nil
+	held[player] = nil
 end
 
 -- O cliente simula o próprio personagem e ignora impulsos do servidor, mas obedece a
@@ -57,12 +59,64 @@ function CombatService.isDown(player: Player): boolean
 	return character ~= nil and character == player.Character
 end
 
+function CombatService.isHeld(player: Player): boolean
+	local entry = held[player]
+	return entry ~= nil and entry.character == player.Character
+end
+
+-- Prende o jogador em `position`, sem derrubar nem tirar o ovo. Ser derrubado o solta.
+function CombatService.hold(player: Player, position: Vector3, seconds: number)
+	local living = getLiving(player)
+	if not living or CombatService.isDown(player) or CombatService.isHeld(player) then
+		return
+	end
+	local humanoid, root = living.humanoid, living.root
+	-- Ele já passou um pouco do ponto na própria tela: o puxão o traz de volta. Só na horizontal.
+	local attachment = Instance.new("Attachment")
+	attachment.Name = "Hold"
+	local align = Instance.new("AlignPosition")
+	align.Mode = Enum.PositionAlignmentMode.OneAttachment
+	align.Attachment0 = attachment
+	align.Position = position
+	align.ForceLimitMode = Enum.ForceLimitMode.PerAxis
+	align.MaxAxesForce = Vector3.new(1, 0, 1) * root.AssemblyMass * CombatConfig.knockbackAcceleration
+	align.Responsiveness = 40
+	align.Parent = attachment
+	attachment.Parent = root
+	local jumpHeight = humanoid.JumpHeight
+	humanoid.JumpHeight = 0
+
+	local entry
+	entry = {
+		character = living.character,
+		release = function()
+			if held[player] ~= entry then
+				return
+			end
+			held[player] = nil
+			attachment:Destroy()
+			humanoid.JumpHeight = jumpHeight
+			services.SpeedService.refreshWalkSpeed(player)
+		end,
+	}
+	held[player] = entry
+	services.SpeedService.refreshWalkSpeed(player)
+	task.delay(seconds, entry.release)
+end
+
+function CombatService.releaseHold(player: Player)
+	if held[player] then
+		held[player].release()
+	end
+end
+
 function CombatService.knockDown(player: Player, direction: Vector3, seconds: number?)
 	local living = getLiving(player)
 	if not living or CombatService.isDown(player) then
 		return
 	end
 	local character, humanoid = living.character, living.humanoid
+	CombatService.releaseHold(player)
 
 	local flat = Vector3.new(direction.X, 0, direction.Z)
 	if flat.Magnitude < 0.01 then

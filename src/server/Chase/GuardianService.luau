@@ -11,13 +11,20 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage.Shared
 local GuardianConfig = require(Shared.Config.GuardianConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
-local WorldConfig = require(Shared.Config.WorldConfig)
 local Formulas = require(Shared.Formulas)
 local Remotes = require(Shared.Remotes)
 local Contracts = require(script.Parent.Parent.Contracts)
 local getLiving = require(script.Parent.getLiving)
 local Charge = require(script.Parent.Charge)
 local Rocks = require(script.Parent.Rocks)
+local Tentacles = require(script.Parent.Tentacles)
+local corridor = require(script.Parent.corridor)
+
+-- Habilidades que acontecem enquanto o guardião continua correndo, pelo número da região.
+local RUNNING_ABILITIES: { [number]: { module: any, config: any } } = {
+	[GuardianConfig.rocks.regionId] = { module = Rocks, config = GuardianConfig.rocks },
+	[GuardianConfig.tentacles.regionId] = { module = Tentacles, config = GuardianConfig.tentacles },
+}
 
 type Run = {
 	player: Player,
@@ -35,7 +42,7 @@ type Guardian = {
 	current: Run?,
 	rushing: boolean, -- avançando até ficar recoverDistance atrás do alvo
 	charge: Charge.Charge?,
-	rocks: Rocks.Volley?, -- caindo sobre o perseguido
+	volley: any?, -- ataque de RUNNING_ABILITIES em andamento
 	nextAbilityAt: number, -- os.clock()
 }
 
@@ -48,16 +55,6 @@ local function flatten(vector: Vector3): Vector3
 	return Vector3.new(vector.X, 0, vector.Z)
 end
 
-local function clampToCorridor(position: Vector3): Vector3
-	local halfWidth = WorldConfig.corridorWidth / 2 - GuardianConfig.corridorMargin
-	local length = #RegionConfig * WorldConfig.regionLength
-	return Vector3.new(
-		math.clamp(position.X, -halfWidth, halfWidth),
-		0,
-		math.clamp(position.Z, -length + GuardianConfig.corridorMargin, -GuardianConfig.corridorMargin)
-	)
-end
-
 -- Anda até `stopDistance` do destino. Devolve true quando chega.
 local function moveTowards(guardian: Guardian, goal: Vector3, maxStep: number, stopDistance: number): boolean
 	local offset = flatten(goal - guardian.position)
@@ -66,7 +63,7 @@ local function moveTowards(guardian: Guardian, goal: Vector3, maxStep: number, s
 		return true
 	end
 	local direction = offset.Unit
-	guardian.position = clampToCorridor(guardian.position + direction * math.min(maxStep, remaining))
+	guardian.position = corridor.clamp(guardian.position + direction * math.min(maxStep, remaining), GuardianConfig.corridorMargin)
 	local position = guardian.position + Vector3.yAxis * guardian.home.Y
 	guardian.model:PivotTo(CFrame.lookAt(position, position + direction))
 	return maxStep >= remaining
@@ -79,12 +76,8 @@ local function goToSleep(guardian: Guardian)
 end
 
 local function getFirstDelay(regionId: number): number
-	for _, ability in { GuardianConfig.charge, GuardianConfig.rocks } :: { any } do
-		if ability.regionId == regionId then
-			return ability.firstDelaySeconds
-		end
-	end
-	return 0
+	local running = RUNNING_ABILITIES[regionId]
+	return if running then running.config.firstDelaySeconds else GuardianConfig.charge.firstDelaySeconds
 end
 
 local function stopCharge(guardian: Guardian)
@@ -96,10 +89,12 @@ end
 
 local function clearCurrent(guardian: Guardian)
 	stopCharge(guardian)
-	guardian.rocks = nil
+	guardian.volley = nil
 	local run = guardian.current
 	if run then
 		guardian.current = nil
+		-- A noite e o chefe teleportam o jogador logo depois disto.
+		services.CombatService.releaseHold(run.player)
 		Remotes.event("ChaseChanged"):FireClient(run.player, nil)
 	end
 end
@@ -149,23 +144,27 @@ local function updateCharge(guardian: Guardian, run: Run, charge: Charge.Charge,
 	end
 end
 
--- Ele continua correndo enquanto as pedras caem. Devolve true quando uma acerta o perseguido.
-local function updateRocks(guardian: Guardian, run: Run, root: BasePart): boolean
-	local volley = guardian.rocks
-	if volley then
-		if not Rocks.hasLanded(volley, run.player) then
-			return false
-		end
-		guardian.rocks = nil
-		local offset = Rocks.findHit(volley, root.Position)
-		if offset then
-			hit(run, offset)
-			return true
-		end
+-- Devolve true quando o perseguido foi golpeado.
+local function updateAbility(guardian: Guardian, run: Run, root: BasePart): boolean
+	local ability = RUNNING_ABILITIES[guardian.regionId]
+	if not ability then
+		return false
 	end
-	if guardian.regionId == GuardianConfig.rocks.regionId and os.clock() >= guardian.nextAbilityAt then
-		guardian.nextAbilityAt = os.clock() + GuardianConfig.rocks.intervalSeconds
-		guardian.rocks = Rocks.start(run.player, root)
+	local player = run.player
+	if guardian.volley then
+		local outcome, vector = ability.module.update(guardian.volley, player, root)
+		if outcome == "hit" then
+			guardian.volley = nil
+			hit(run, vector)
+			return true
+		elseif outcome == "grab" then
+			services.CombatService.hold(player, vector, ability.config.holdSeconds)
+		elseif outcome == "over" then
+			guardian.volley = nil
+		end
+	elseif os.clock() >= guardian.nextAbilityAt and not services.CombatService.isHeld(player) then
+		guardian.nextAbilityAt = os.clock() + ability.config.intervalSeconds
+		guardian.volley = ability.module.start(player, root)
 	end
 	return false
 end
@@ -191,12 +190,12 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 	end
 	if guardian.rushing then
 		-- Atrás é para o fundo do corredor, longe da zona segura.
-		local behind = clampToCorridor(target - Vector3.zAxis * GuardianConfig.recoverDistance)
+		local behind = corridor.clamp(target - Vector3.zAxis * GuardianConfig.recoverDistance, GuardianConfig.corridorMargin)
 		guardian.rushing = not moveTowards(guardian, behind, GuardianConfig.rushSpeed * dt, 0)
 		return
 	end
 
-	if updateRocks(guardian, run, living.root) then
+	if updateAbility(guardian, run, living.root) then
 		return
 	end
 
@@ -260,7 +259,7 @@ function GuardianService.start()
 			current = nil,
 			rushing = false,
 			charge = nil,
-			rocks = nil,
+			volley = nil,
 			nextAbilityAt = 0,
 		}
 		goToSleep(guardian)

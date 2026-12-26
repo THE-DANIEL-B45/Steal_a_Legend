@@ -185,8 +185,8 @@ function SpeedService.refreshWalkSpeed(player: Player)
 		return
 	end
 	local combat = services.CombatService :: Contracts.CombatService?
-	local isDown = combat ~= nil and combat.isDown(player)
-	humanoid.WalkSpeed = if isDown then 0 else SpeedService.getWalkSpeed(player)
+	local isStopped = combat ~= nil and (combat.isDown(player) or combat.isHeld(player))
+	humanoid.WalkSpeed = if isStopped then 0 else SpeedService.getWalkSpeed(player)
 end
 
 return SpeedService

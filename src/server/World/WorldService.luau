@@ -36,6 +36,7 @@ local COLORS = {
 		Color3.fromRGB(86, 140, 80), -- Floresta Encantada
 		Color3.fromRGB(200, 180, 130), -- Labirinto de Creta
 		Color3.fromRGB(105, 60, 55), -- Forja Vulcânica
+		Color3.fromRGB(60, 130, 150), -- Atlantis
 	},
 }
 

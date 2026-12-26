@@ -2,6 +2,7 @@
 local BossConfig = require("../src/shared/Config/BossConfig")
 local BossMath = require("../src/shared/BossMath")
 local CreatureConfig = require("../src/shared/Config/CreatureConfig")
+local EconomyConfig = require("../src/shared/Config/EconomyConfig")
 local EggConfig = require("../src/shared/Config/EggConfig")
 local Format = require("../src/shared/Format")
 local Formulas = require("../src/shared/Formulas")
@@ -10,6 +11,7 @@ local DailyConfig = require("../src/shared/Config/DailyConfig")
 local PlaytimeConfig = require("../src/shared/Config/PlaytimeConfig")
 local PrizeText = require("../src/shared/PrizeText")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
+local RewardConfig = require("../src/shared/Config/RewardConfig")
 local SpeedConfig = require("../src/shared/Config/SpeedConfig")
 local WorldConfig = require("../src/shared/Config/WorldConfig")
 
@@ -258,6 +260,8 @@ test("no requisito escapa; muito abaixo é alcançado", function()
 	assert(escapes(3, 1000, 16), "região 3 com 1000")
 	assert(not escapes(3, 200, 16), "região 3 com 200")
 	assert(not escapes(3, 600, 16), "região 3 com 600")
+	assert(escapes(4, 5000, 16), "região 4 com 5000")
+	assert(not escapes(4, 1000, 16), "região 4 com 1000")
 end)
 
 test("no requisito o guardião é um pouco mais lento, mas não para", function()
@@ -288,6 +292,32 @@ test("pedras do Ciclope: caem antes da próxima e deixam passagem", function()
 	assert(rocks.gap > 2 * rocks.hitMargin, "sem passagem entre duas pedras")
 	-- Dá para sair do círculo andando de lado, mesmo sem criatura.
 	assert(16 * rocks.warningSeconds > rocks.width / 2 + rocks.hitMargin, "não dá tempo de sair")
+end)
+
+test("tentáculos do Kraken: um ataque por vez, com passagem", function()
+	local tentacles = GuardianConfig.tentacles
+	assert(tentacles.warningSeconds + tentacles.staySeconds + 0.4 < tentacles.intervalSeconds, "dois ao mesmo tempo")
+	assert(tentacles.gap > 2 * tentacles.grabMargin, "sem passagem entre dois")
+end)
+
+-- Com os slots que se pode ter naquela região, todos com uma criatura Incomum dela.
+test("cada slot custa alguns minutos da renda da sua região", function()
+	for regionId = 1, 4 do
+		local upgrade = EconomyConfig.slotUpgrades[regionId + 1]
+		local income = Formulas.incomePerSecond(regionId, "Incomum", "Nenhum", "Normal") * (upgrade.slots - 1)
+		local minutes = upgrade.price / income / 60
+		assert(minutes >= 2 and minutes <= 8, `slot {upgrade.slots}: {minutes} min`)
+	end
+end)
+
+test("prêmios de dinheiro rápidos não passam de alguns minutos de renda", function()
+	local early = #CreatureConfig / #RegionConfig * RewardConfig.discoverySeconds -- a região 1 inteira
+	for _, prize in PlaytimeConfig.prizes do
+		if prize.minutes <= 5 then
+			early += prize.moneySeconds or 0
+		end
+	end
+	assert(early <= 180, `{early} s de renda nos primeiros 5 min`)
 end)
 
 test("Velocidade não altera o movimento; seguidor altera", function()

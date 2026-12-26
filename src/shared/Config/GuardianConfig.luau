@@ -44,4 +44,22 @@ return table.freeze({
 		aheadDistance = 6, -- desse ponto até onde o jogador vai estar
 		gap = 5, -- espaço mínimo entre duas, para sempre dar para passar
 	}),
+
+	-- Tentáculos do Kraken. [TESTAR], menos o que está marcado como decidido.
+	tentacles = table.freeze({
+		regionId = 4,
+		firstDelaySeconds = 2, -- do começo da perseguição até os primeiros
+		intervalSeconds = 5, -- do começo de um ataque até o próximo
+		warningSeconds = 1, -- decidido: círculo no chão antes de brotar
+		staySeconds = 3, -- decidido
+		holdSeconds = 1.5, -- decidido: tempo preso; não conta como golpe
+		minCount = 3, -- decidido
+		maxCount = 5, -- decidido
+		width = 5,
+		height = 12,
+		grabMargin = 1.2, -- além da borda, para o corpo do jogador
+		depth = 30, -- até onde brotam, à frente do jogador
+		sideSpread = 20, -- para cada lado dele
+		gap = 6, -- espaço mínimo entre dois, para sempre dar para passar
+	}),
 })

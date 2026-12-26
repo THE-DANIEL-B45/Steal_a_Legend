@@ -37,18 +37,19 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Distância da linha segura aos ovos da região 1 | 45 a 60, lado esquerdo | Provisório |
 | Distância da linha segura aos ovos da região 2 | 135 a 150, lado direito | Provisório |
 | Distância da linha segura aos ovos da região 3 | 225 a 240, lado esquerdo | Provisório |
+| Distância da linha segura aos ovos da região 4 | 315 a 330, lado direito | Provisório |
 
 Com 7 regiões de 90 studs e multiplicador 2,2, ir e voltar pelo corredor inteiro leva cerca de 35 s, abaixo da meta de 1 minuto do GDD, que está marcada como [TESTAR].
 
 ## 3. Regiões (`RegionConfig`)
 
-| Parâmetro | Região 1 | Região 2 | Região 3 | Origem |
-|---|---|---|---|---|
-| Guardião | Ent Ancestral | Minotauro | Ciclope | GDD |
-| Requisito de Velocidade | 5 | 200 | 1.000 | GDD [TESTAR] |
-| Multiplicador de movimento da criatura | 1,0 | 1,2 | 1,4 | GDD [TESTAR] |
-| Renda base por segundo (5x a cada região) | 10 | 50 | 250 | GDD [TESTAR] |
-| Ovos | 6 | 6 | 6 | GDD |
+| Parâmetro | Região 1 | Região 2 | Região 3 | Região 4 | Origem |
+|---|---|---|---|---|---|
+| Guardião | Ent Ancestral | Minotauro | Ciclope | Kraken | GDD |
+| Requisito de Velocidade | 5 | 200 | 1.000 | 5.000 | GDD [TESTAR] |
+| Multiplicador de movimento da criatura | 1,0 | 1,2 | 1,4 | 1,6 | GDD [TESTAR] |
+| Renda base por segundo (5x a cada região) | 10 | 50 | 250 | 1.250 | GDD [TESTAR] |
+| Ovos | 6 | 6 | 6 | 6 | GDD |
 
 ## 4. Ovos (`EggConfig`)
 
@@ -96,14 +97,14 @@ Cada ovo recebe no máximo um modificador (Provisório).
 
 Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem modificador e com qualidade Normal.
 
-| Raridade | Região 1 | Renda | Região 2 | Renda | Região 3 | Renda |
-|---|---|---|---|---|---|---|
-| Comum | Fada | 10/s | Sátiro | 50/s | Salamandra | 250/s |
-| Incomum | Centauro | 15/s | Harpia | 75/s | Cão Infernal | 375/s |
-| Raro | Basilisco | 20/s | Cérbero | 100/s | Elemental de Lava | 500/s |
-| Épico | Grifo | 35/s | Quimera | 175/s | Ifrit | 875/s |
-| Lendário | Pégaso | 50/s | Medusa | 250/s | Dragão de Fogo | 1.250/s |
-| Mítico | Unicórnio | 80/s | Hidra | 400/s | Fênix | 2.000/s |
+| Raridade | Região 1 | Renda | Região 2 | Renda | Região 3 | Renda | Região 4 | Renda |
+|---|---|---|---|---|---|---|---|---|
+| Comum | Fada | 10/s | Sátiro | 50/s | Salamandra | 250/s | Peixe Abissal | 1.250/s |
+| Incomum | Centauro | 15/s | Harpia | 75/s | Cão Infernal | 375/s | Hipocampo | 1.875/s |
+| Raro | Basilisco | 20/s | Cérbero | 100/s | Elemental de Lava | 500/s | Sereia | 2.500/s |
+| Épico | Grifo | 35/s | Quimera | 175/s | Ifrit | 875/s | Serpente Marinha | 4.375/s |
+| Lendário | Pégaso | 50/s | Medusa | 250/s | Dragão de Fogo | 1.250/s | Megalodon | 6.250/s |
+| Mítico | Unicórnio | 80/s | Hidra | 400/s | Fênix | 2.000/s | Leviatã | 10.000/s |
 
 **Fórmula (GDD):** renda = base da região × (raridade + modificador + qualidade).
 
@@ -155,6 +156,22 @@ A direção é travada no começo do aviso, e uma faixa vermelha no chão mostra
 
 Só o jogador perseguido pode ser atingido. O servidor compara a posição dele com o atraso de rede, como na cauda da Medusa.
 
+### Tentáculos do Kraken
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Do começo da perseguição até os primeiros | 2 s | Provisório |
+| De um ataque até o próximo | 5 s | Provisório |
+| Aviso no chão | 1 s | GDD |
+| Tempo na superfície | 3 s | GDD |
+| Tempo preso | 1,5 s, sem contar como golpe | GDD |
+| Tentáculos por ataque | 3 a 5 | GDD |
+| Tamanho | 5 de largura, 12 de altura | Provisório |
+| Folga do toque além da borda | 1,2 | Provisório |
+| Onde brotam | até 30 à frente do jogador e 20 para cada lado | Provisório |
+| Espaço mínimo entre dois | 6 | Provisório |
+
+O primeiro sempre brota onde o jogador vai estar se continuar reto. Cada tentáculo prende uma vez só.
+
 ## 7. Velocidade e esteira (`SpeedConfig`)
 
 | Nível | Ganho por segundo | Preço |
@@ -192,10 +209,10 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Slots iniciais | 2 | GDD |
 | Primeiro upgrade | 4 slots | GDD |
 | Preço do primeiro upgrade | 300 | Provisório |
-| Preço do 5º slot | 2.000 | Provisório |
-| Preço do 6º slot | 6.000 | Provisório |
-| Preço do 7º slot | 15.000 | Provisório |
-| Preço do 8º slot | 40.000 | Provisório |
+| Preço do 5º slot | 10.000 | Provisório |
+| Preço do 6º slot | 75.000 | Provisório |
+| Preço do 7º slot | 600.000 | Provisório |
+| Preço do 8º slot | 4.000.000 | Provisório |
 | Máximo de slots | 8 | Provisório |
 | Tempo segurando o botão para substituir | 1,5 s | Provisório |
 | Distância para usar um slot do templo | 12 | Provisório |
@@ -241,7 +258,7 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Renda mínima considerada no cálculo | 10/s | Provisório |
-| Índice: prêmio por criatura nova | 60 s de renda (mínimo $600) | GDD |
+| Índice: prêmio por criatura nova | 15 s de renda (mínimo $150) | GDD |
 | Bônus temporário | 2x dinheiro e Velocidade | GDD |
 | Virada do dia dos prêmios | 03:00 UTC (meia-noite em Brasília) | Provisório |
 
@@ -249,24 +266,35 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 
 | Minutos | Prêmio |
 |---|---|
-| 1 | 60 s de renda |
-| 3 | 120 s de esteira |
-| 5 | 240 s de renda |
+| 1 | 20 s de renda |
+| 3 | 60 s de esteira |
+| 5 | 60 s de renda |
 | 10 | Criatura Épica |
-| 20 | 480 s de renda |
+| 20 | 180 s de renda |
 | 30 | Bônus 2x por 600 s |
 
 **Diário (`DailyConfig`).** Tipos: GDD. Tamanhos: provisórios.
 
 | Dia | Prêmio |
 |---|---|
-| 1 | 600 s de renda |
+| 1 | 180 s de renda |
 | 2 | Ovo Raro |
 | 3 | Ovo Épico |
-| 4 | 900 s de esteira |
+| 4 | 300 s de esteira |
 | 5 | Ovo Lendário |
-| 6 | 1.800 s de renda |
-| 7 | Ovo Mítico + 3.600 s de renda + 1.800 s de esteira |
+| 6 | 600 s de renda |
+| 7 | Ovo Mítico + 1.200 s de renda + 600 s de esteira |
+
+**Rebalanceamento de 26/12/2026.** Os prêmios de dinheiro caíram e os slots 5 a 8 subiram, porque dava para comprar todos os slots em cerca de 5 minutos. Minuto de cada compra em uma simulação de jogador ativo (mediana de 60 partidas; é uma estimativa, não um teste com jogadores):
+
+| Slot | Antes | Agora | Antes, sem nenhum prêmio |
+|---|---|---|---|
+| 5º | 2 | 5 | 4 |
+| 6º | 3 | 10 | 6 |
+| 7º | 5 | 16 | 8 |
+| 8º | 6 | 29 | 11 |
+
+A última coluna mostra que só cortar os prêmios não resolveria: os preços também eram baixos.
 
 **Ganho offline (`OfflineConfig`)**
 

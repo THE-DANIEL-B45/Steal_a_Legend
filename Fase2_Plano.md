@@ -22,7 +22,7 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 8 | Caixotes | Feito |
 | 9 | Ganho offline | Feito, aguardando feedback |
 | 10 | Chefe | Feito, aguardando feedback |
-| 11 | Regiões 3 a 7 | Região 3 feita, aguardando feedback; 4 a 7 a conversar |
+| 11 | Regiões 3 a 7 | Regiões 3 e 4 feitas; 4 aguardando feedback; 5 a 7 a fazer |
 | 12 | Compras com Robux | A conversar |
 | 13 | Rebirth | A conversar |
 
@@ -188,15 +188,22 @@ Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
 - [ ] Segundo golpe por pedra (mesmo código do golpe comum).
 - [ ] Vários jogadores na região 3 ao mesmo tempo.
 
-**[PROPOSTA] Habilidades que faltam, para escolher:**
-- **Esfinge (6).** Na mitologia: guardiã de templos e, na versão grega, devora quem erra o enigma.
-  - *Enigma (sugestão):* um símbolo aparece sobre ela e três portais surgem à frente, cada um com um símbolo. Passar pelo certo é seguro; pelo errado, conta como golpe.
-  - *Tempestade de areia:* esconde a visão, e só um caminho fica claro.
-- **Oni (7).** No folclore: ogro de força enorme, com um porrete de ferro (kanabō).
-  - *Pancada (sugestão):* bate o porrete no chão e solta ondas que se espalham em círculo. É preciso pular cada uma, no tempo certo.
-  - *Raio:* cai onde o jogador está, com aviso, e o próximo cai mais rápido.
+**Região 4, Atlantis (Kraken).** Só a Sereia por enquanto; a Sirena fica para depois. **Testes:**
+- [x] Correr reto: o tentáculo prende por 1,5 s com o ovo na mão, e depois o Kraken alcança.
+- [x] Desviar com 5.000 de Velocidade: escapou nas 3 tentativas, sem ser preso.
+- [x] Com 1.000 de Velocidade, o Kraken alcança.
+- [x] A noite solta quem está preso e leva para a base; depois ele anda e pula normalmente.
+- [x] Ovo da região 4 choca, entra no Índice, e o prêmio paga 15 s de renda. Os slots cobram os preços novos.
+- [ ] Vários jogadores na região 4 ao mesmo tempo.
+- [ ] Celular de verdade.
 
-**Decidir na região 4:** Sereia e Sirena, criaturas de Atlantis, são quase iguais. Diferenciar ou trocar uma?
+**Rebalanceamento (26/12/2026):** prêmios de dinheiro menores (tempo jogado, Diário e Índice) e slots 5 a 8 mais caros. Valores e simulação em `MVP_Parametros.md`.
+
+**Decidido para as próximas (26/12/2026):**
+- **Esfinge (região 6):** três portais na frente do jogador, um azul e dois vermelhos. Vermelho causa knockback, azul não faz nada, e quem não passa por nenhum é pego.
+- **Oni (região 7):** bate no chão, e um rastro de terra, como um terremoto, vem na direção do jogador.
+
+**[DECIDIR] antes de cada uma:** o knockback do portal vermelho e o rastro do Oni contam como golpe?
 
 ### 12. Compras com Robux
 2x Dinheiro, pacotes de dinheiro e slots, com recibo salvo para nunca cobrar sem entregar.

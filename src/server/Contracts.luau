@@ -96,6 +96,9 @@ export type GuardianService = Service & {
 }
 
 export type CombatService = Service & {
+	hold: (player: Player, position: Vector3, seconds: number) -> (), -- preso no lugar, sem cair
+	isHeld: (player: Player) -> boolean,
+	releaseHold: (player: Player) -> (),
 	knockDown: (player: Player, direction: Vector3, seconds: number?) -> (),
 	isDown: (player: Player) -> boolean,
 }

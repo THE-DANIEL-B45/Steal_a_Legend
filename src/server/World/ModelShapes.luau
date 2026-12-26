@@ -416,6 +416,140 @@ local creatures: { [string]: Shape } = {
 			},
 		},
 	},
+
+	peixe_abissal = {
+		palette = {
+			body = rgb(45, 60, 95),
+			fins = rgb(70, 95, 140),
+			belly = rgb(150, 165, 190),
+			light = rgb(140, 255, 220),
+			teeth = rgb(245, 245, 235),
+		},
+		groups = {
+			{
+				{ shape = "Sphere", size = v3(2, 2, 2.6), at = v3(0, 2, 0), color = "body" },
+				{ size = v3(1.5, 0.5, 0.4), at = v3(0, 1.4, -1.2), color = "belly" },
+				{ size = v3(0.15, 0.4, 0.15), at = v3(0.4, 1.75, -1.35), mirror = true, color = "teeth" },
+				{ size = v3(0.15, 0.4, 0.15), at = v3(0, 1.75, -1.4), color = "teeth" },
+				{ shape = "Sphere", size = v3(0.45, 0.45, 0.3), at = v3(0.6, 2.5, -0.95), mirror = true, color = "light" },
+				{ size = v3(0.15, 1.3, 0.15), at = v3(0, 3.4, -0.7), angles = v3(-35, 0, 0), color = "fins" },
+				{ shape = "Sphere", size = v3(0.5, 0.5, 0.5), at = v3(0, 3.9, -1.2), color = "light" },
+				{ size = v3(0.9, 0.15, 0.8), at = v3(1.2, 1.9, 0.1), angles = v3(0, 0, -20), mirror = true, color = "fins" },
+				{ size = v3(0.2, 1.6, 0.9), at = v3(0, 2, 1.7), color = "fins" },
+			},
+		},
+	},
+	hipocampo = {
+		palette = {
+			body = rgb(70, 185, 200),
+			legs = rgb(55, 150, 170),
+			hair = rgb(250, 235, 150),
+			fins = rgb(240, 130, 150),
+		},
+		groups = {
+			HORSE_HEAD,
+			{
+				{ size = v3(1.4, 1.3, 1.8), at = v3(0, 2.05, -0.4), color = "body" },
+				{ size = v3(0.4, 1.4, 0.4), at = v3(0.45, 0.7, -1), mirror = true, color = "legs" },
+				{ size = v3(1.1, 1, 1.2), at = v3(0, 1.6, 1), color = "body" },
+				{ size = v3(0.8, 0.7, 1.2), at = v3(0, 1, 2), color = "legs" },
+				{ size = v3(0.5, 0.5, 1), at = v3(0, 1.1, 2.9), angles = v3(-30, 0, 0), color = "legs" },
+				{ size = v3(0.9, 0.15, 0.9), at = v3(0.5, 1.6, 3.4), angles = v3(-30, 25, 0), mirror = true, color = "fins" },
+				{ size = v3(0.15, 0.8, 0.8), at = v3(0.75, 2.4, 0.2), angles = v3(0, 0, -25), mirror = true, color = "fins" },
+			},
+		},
+	},
+	sereia = {
+		palette = {
+			skin = rgb(245, 205, 175),
+			tail = rgb(50, 175, 150),
+			fins = rgb(120, 225, 200),
+			hair = rgb(225, 80, 90),
+			shell = rgb(250, 215, 130),
+		},
+		groups = {
+			ARMS,
+			{
+				{ size = v3(1.1, 1.2, 0.7), at = v3(0, 2.4, 0), color = "skin" },
+				{ size = v3(1.15, 0.4, 0.75), at = v3(0, 2.6, 0), color = "shell" },
+				{ shape = "Sphere", size = v3(1, 1.1, 1), at = v3(0, 3.6, 0), color = "skin" },
+				{ size = v3(1.1, 0.4, 1.1), at = v3(0, 4.1, 0.05), color = "hair" },
+				{ size = v3(1.1, 1.8, 0.35), at = v3(0, 3.2, 0.55), color = "hair" },
+				{ size = v3(1.1, 0.9, 0.9), at = v3(0, 1.5, 0.1), color = "tail" },
+				{ size = v3(0.9, 0.8, 1.2), at = v3(0, 0.7, 0.5), color = "tail" },
+				{ size = v3(0.6, 0.5, 1.2), at = v3(0, 0.4, 1.5), color = "tail" },
+				{ size = v3(1, 0.15, 1.1), at = v3(0.55, 0.45, 2.4), angles = v3(0, 25, 0), mirror = true, color = "fins" },
+			},
+		},
+	},
+	serpente_marinha = {
+		palette = {
+			scales = rgb(40, 110, 170),
+			belly = rgb(190, 230, 220),
+			fins = rgb(90, 220, 190),
+			eyes = rgb(255, 220, 60),
+		},
+		groups = {
+			COIL,
+			{
+				{ size = v3(0.9, 2.6, 0.9), at = v3(0, 2.7, 0.3), color = "scales" },
+				{ size = v3(0.6, 2.4, 0.1), at = v3(0, 2.7, -0.2), color = "belly" },
+				{ size = v3(1.2, 0.8, 1.8), at = v3(0, 4.3, -0.2), color = "scales" },
+				{ size = v3(0.8, 0.2, 1), at = v3(0, 3.85, -0.6), color = "belly" },
+				{ size = v3(0.15, 1.2, 1.1), at = v3(0.75, 4.3, 0.5), angles = v3(0, 35, 0), mirror = true, color = "fins" },
+				{ size = v3(0.15, 0.8, 1.2), at = v3(0, 4.9, 0.1), color = "fins" },
+				{ size = v3(0.15, 1.6, 0.7), at = v3(0, 2.9, 1), color = "fins" },
+				{ size = v3(0.15, 0.25, 0.25), at = v3(0.6, 4.45, -0.7), mirror = true, color = "eyes" },
+			},
+		},
+	},
+	megalodon = {
+		palette = {
+			body = rgb(95, 115, 140),
+			belly = rgb(225, 230, 235),
+			fins = rgb(70, 88, 112),
+			teeth = rgb(255, 255, 250),
+			eyes = rgb(20, 20, 25),
+		},
+		groups = {
+			{
+				{ size = v3(2.2, 1.9, 3.4), at = v3(0, 2, 0), color = "body" },
+				{ size = v3(2, 0.6, 3), at = v3(0, 1, 0), color = "belly" },
+				{ size = v3(1.8, 1.1, 1.2), at = v3(0, 2.4, -2.1), color = "body" },
+				{ size = v3(1.5, 0.3, 0.9), at = v3(0, 1.3, -2), color = "belly" },
+				{ size = v3(1.4, 0.35, 0.15), at = v3(0, 1.75, -2.55), color = "teeth" },
+				{ size = v3(0.15, 0.3, 0.3), at = v3(0.92, 2.6, -2), mirror = true, color = "eyes" },
+				{ size = v3(0.25, 1.5, 1.1), at = v3(0, 3.5, 0), angles = v3(20, 0, 0), color = "fins" },
+				{ size = v3(1.7, 0.2, 1), at = v3(1.7, 1.5, -0.3), angles = v3(0, -20, -20), mirror = true, color = "fins" },
+				{ size = v3(1.2, 1.1, 1.4), at = v3(0, 2, 2.3), color = "body" },
+				{ size = v3(0.25, 2.6, 0.9), at = v3(0, 2.3, 3.3), color = "fins" },
+			},
+		},
+	},
+	leviata = {
+		palette = {
+			scales = rgb(30, 70, 110),
+			belly = rgb(110, 210, 200),
+			spikes = rgb(240, 200, 90),
+			eyes = rgb(255, 80, 80),
+			fins = rgb(60, 150, 190),
+		},
+		groups = {
+			{
+				{ size = v3(3, 1, 3), at = v3(0, 0.5, 0.6), color = "scales" },
+				{ size = v3(2.1, 0.9, 2.1), at = v3(0, 1.4, 0.6), color = "scales" },
+				{ size = v3(1.3, 2.4, 1.2), at = v3(0, 2.9, 0.3), color = "scales" },
+				{ size = v3(0.9, 2.2, 0.1), at = v3(0, 2.9, -0.35), color = "belly" },
+				{ size = v3(1.7, 1.1, 2.2), at = v3(0, 4.7, -0.4), color = "scales" },
+				{ size = v3(1.3, 0.3, 1.5), at = v3(0, 4, -0.8), color = "belly" },
+				{ size = v3(0.3, 1.2, 0.3), at = v3(0.6, 5.7, 0.3), angles = v3(25, 0, -15), mirror = true, color = "spikes" },
+				{ size = v3(0.25, 0.8, 0.25), at = v3(0, 5.6, -0.4), color = "spikes" },
+				{ size = v3(0.25, 0.8, 0.5), at = v3(0, 3.6, 1.1), angles = v3(30, 0, 0), color = "spikes" },
+				{ size = v3(0.1, 0.3, 0.4), at = v3(0.87, 5, -0.9), mirror = true, color = "eyes" },
+				{ size = v3(1.6, 1.4, 0.15), at = v3(1.3, 3.3, 0.5), angles = v3(0, -20, 25), mirror = true, color = "fins" },
+			},
+		},
+	},
 }
 
 -- A posição na lista é o número da região.
@@ -493,6 +627,31 @@ local guardians: { GuardianShape } = {
 			},
 		},
 	},
+	{ -- Kraken
+		height = 15,
+		palette = {
+			skin = rgb(150, 60, 120),
+			arms = rgb(115, 45, 100),
+			suckers = rgb(235, 170, 200),
+			eyes = rgb(255, 225, 70),
+			pupils = rgb(25, 20, 30),
+		},
+		groups = {
+			{
+				{ shape = "Sphere", size = v3(8, 9, 8), at = v3(0, 10.5, 0.5), color = "skin" },
+				{ size = v3(5.5, 4, 5), at = v3(0, 5.6, 0), color = "skin" },
+				{ shape = "Sphere", size = v3(1.8, 1.8, 0.9), at = v3(1.7, 7.6, -3.1), mirror = true, color = "eyes" },
+				{ size = v3(0.4, 1.2, 0.3), at = v3(1.7, 7.6, -3.55), mirror = true, color = "pupils" },
+				{ size = v3(1.4, 0.7, 0.4), at = v3(0, 5.2, -2.6), color = "pupils" },
+				{ size = v3(1.5, 5.5, 1.5), at = v3(1.6, 2.3, -2.4), angles = v3(25, 0, 12), mirror = true, color = "arms" },
+				{ size = v3(1.5, 5.5, 1.5), at = v3(1.6, 2.3, 2.4), angles = v3(-25, 0, 12), mirror = true, color = "arms" },
+				{ size = v3(1.6, 6, 1.6), at = v3(3.6, 2.6, 0), angles = v3(0, 0, 35), mirror = true, color = "arms" },
+				{ size = v3(1.3, 5, 1.3), at = v3(4.8, 6.6, -0.6), angles = v3(0, 0, -25), mirror = true, color = "arms" },
+				{ size = v3(0.7, 0.7, 0.2), at = v3(4.9, 7.4, -1.3), mirror = true, color = "suckers" },
+				{ size = v3(0.7, 0.7, 0.2), at = v3(4.5, 6, -1.3), mirror = true, color = "suckers" },
+			},
+		},
+	},
 }
 
 -- Casca na cor do bioma, faixa na cor da raridade e bola no topo só com modificador.
@@ -501,6 +660,7 @@ local egg = {
 		rgb(50, 105, 60), -- Floresta Encantada
 		rgb(150, 110, 80), -- Labirinto de Creta
 		rgb(85, 45, 45), -- Forja Vulcânica
+		rgb(35, 95, 120), -- Atlantis
 	},
 	rarityColors = {
 		["Comum"] = rgb(225, 225, 225),

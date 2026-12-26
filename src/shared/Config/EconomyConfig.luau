@@ -2,12 +2,13 @@
 export type SlotUpgrade = { slots: number, price: number }
 
 -- Comprados em ordem. O primeiro é o upgrade do templo (2 -> 4). Preços [TESTAR]
+-- Do 5º em diante, cada slot custa alguns minutos da renda da região 1, 2, 3 e 4.
 local slotUpgrades: { SlotUpgrade } = {
 	{ slots = 4, price = 300 },
-	{ slots = 5, price = 2_000 },
-	{ slots = 6, price = 6_000 },
-	{ slots = 7, price = 15_000 },
-	{ slots = 8, price = 40_000 },
+	{ slots = 5, price = 10_000 },
+	{ slots = 6, price = 75_000 },
+	{ slots = 7, price = 600_000 },
+	{ slots = 8, price = 4_000_000 },
 }
 
 return table.freeze({
