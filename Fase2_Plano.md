@@ -264,6 +264,6 @@ Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
 - [ ] Celular de verdade.
 
 ## Decisões gerais em aberto
-- **Primeira versão:** lançar com as regiões 1 e 2 depois do tutorial? Sugestão: sim, incluindo o Índice.
+- **Primeira versão:** decidido, com as 7 regiões, depois das artes e de uma nova lista de itens.
 - **Bastão na tecla 1:** já funciona assim; o GDD ainda marca como proposta. Sugestão: fechar.
 - **Sorte comprada com dinheiro:** cortada. Com pacotes de dinheiro em Robux, viraria item aleatório pago, que tem regras próprias no Roblox.

@@ -490,18 +490,11 @@ Homenagens a ícones conhecidos (referências: Verity, Poppy Playtime, Sonic ama
 - Salvar uma versão antes de cada grande mudança (histórico de versões do Roblox).
 - Com vários agentes, definir a área de cada um e um agente coordenador.
 
-## 20. Escopo de lançamento **[DECIDIR]**
+## 20. Escopo de lançamento
 
-As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lançamento.
+A primeira versão sai com as **7 regiões** e todos os sistemas já prontos. Antes dela, faltam as artes e uma nova lista de itens, ainda a definir.
 
-**[PROPOSTA] Primeira versão:**
-- Regiões 1 e 2, com cerca de 6 criaturas cada.
-- Loop completo: roubo, guardiões, templo, choque, renda, esteira, noite e salvamento.
-- Tutorial e bastão.
-
-**Também já prontos:** Índice, recompensas por tempo, Diário, placares, caixotes, ganho offline, chefe, rebirth e compras com Robux.
-
-**Atualizações seguintes:** novas regiões e criaturas especiais.
+**Atualizações seguintes:** criaturas especiais e o restante das 55 criaturas.
 
 ## 21. Pendências
 
@@ -519,4 +512,4 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 - [x] Benefícios do VIP e conteúdo do pacote inicial
 - [x] Compra de sorte com dinheiro: cortada
 - [ ] Sereia e Sirena parecem repetidas: diferenciar ou trocar uma
-- [ ] Escopo da primeira versão
+- [x] Escopo da primeira versão: as 7 regiões

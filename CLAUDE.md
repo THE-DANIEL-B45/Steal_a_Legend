@@ -67,7 +67,7 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - Unmarked text: closed decision; don't change it.
 - **[TESTAR]**: placeholder number that needs balancing; keep it easy to tune.
 - **[PROPOSTA]**: suggestion, not approved.
-- **[DECIDIR]**: open; ask rather than invent. Section 21 lists most pending items. The launch scope (section 20) is itself undecided; the proposal is regions 1 and 2 with the full core loop, tutorial, bat and saving.
+- **[DECIDIR]**: open; ask rather than invent. Section 21 lists most pending items. The first release has all 7 regions (section 20), after the art and a new list of items.
 
 ## Core loop
 
