@@ -268,7 +268,7 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 
 **Ataques, em sequência**
 1. **Cauda:** se desenrola e dá uma volta na arena, em sentido anti-horário. Causa dano e empurra; dá para pular.
-2. **Olhar de pedra:** ela abaixa a cabeça e uma zona verde mostra o alcance do raio. Rochas caem nos pontos vermelhos, e a sombra delas corta a zona verde. Quem não tem nada entre si e a Medusa sofre dano e vira pedra por 4 segundos. Outros jogadores também servem de escudo. Depois, as rochas somem.
+2. **Olhar de pedra:** ela abaixa a cabeça e uma zona verde mostra o alcance do raio. Rochas caem nos pontos vermelhos, em lugares sorteados a cada vez, mas sempre com uma ao alcance de quem não está em um canto da arena, e a sombra delas corta a zona verde. Quem não tem nada entre si e a Medusa sofre dano e vira pedra por 4 segundos. Outros jogadores também servem de escudo. Depois, as rochas somem.
 3. **Serpentes:** 4 por jogador, que morrem com 2 tiros cada. A mordida tira vida, mas não derruba.
 
 Depois das serpentes, a sequência recomeça.

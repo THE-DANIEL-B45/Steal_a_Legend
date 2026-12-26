@@ -44,8 +44,11 @@ return table.freeze({
 	rockDepth = 4,
 	rockMinCount = 5,
 	rockMaxCount = 8,
-	rockMinDistance = 42, -- do centro
-	rockMaxDistance = 72,
+	-- Caem em qualquer ponto da arena que respeite isto.
+	rockMinDistance = 32, -- do centro
+	rockWallMargin = 12, -- da parede, para caber gente atrás
+	rockMinGap = 20, -- entre duas rochas
+	rockMaxWalk = 90, -- de qualquer lugar, menos os cantos, até a mais próxima: 5,6 s andando
 	rockLandSeconds = 2, -- do aviso até bater no chão
 	rockFallSeconds = 0.8,
 	rockFallHeight = 70,

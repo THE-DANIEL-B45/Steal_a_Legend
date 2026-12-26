@@ -488,6 +488,29 @@ test("chefe: sem rochas o raio cobre a arena toda; com elas, sobra sombra", func
 	near(shaded, 4 / 48 * (98 ^ 2 - 48 ^ 2), 1e-3)
 end)
 
+test("chefe: rochas em lugares sorteados, sempre com uma ao alcance", function()
+	local rules = { half = 98, wallMargin = 12, minDistance = 32, minGap = 20, maxWalk = 90 }
+	assert(rules.maxWalk == BossConfig.rockMaxWalk and rules.maxWalk / 16 < BossConfig.gazeSeconds, "não dá tempo de chegar")
+	local quadrants = {}
+	for round = 1, 200 do
+		local count = 5 + round % 4
+		local rocks = BossMath.scatterRocks(count, rules, math.random)
+		assert(#rocks == count, "faltou rocha")
+		assert(BossMath.farthestFromRocks(rocks, rules.half) <= rules.maxWalk, "rocha longe demais")
+		local inFirst = 0
+		for index, rock in rocks do
+			assert(math.max(math.abs(rock.x), math.abs(rock.z)) <= 86 and rock.x ^ 2 + rock.z ^ 2 >= 32 ^ 2)
+			for other = 1, index - 1 do
+				assert((rock.x - rocks[other].x) ^ 2 + (rock.z - rocks[other].z) ^ 2 >= 20 ^ 2)
+			end
+			inFirst += if rock.x > 0 and rock.z > 0 then 1 else 0
+		end
+		quadrants[inFirst] = true
+	end
+	-- Um quarto da arena às vezes fica vazio e às vezes junta várias.
+	assert(quadrants[0] and quadrants[1] and quadrants[3], "sempre o mesmo desenho")
+end)
+
 test("chefe: rocha atravessando o ângulo zero ou o canto", function()
 	for _, rock in { { x = 0, z = -50 }, { x = 35, z = 35 }, { x = 0, z = 50 }, { x = -60, z = 0 } } do
 		local covered = area(BossMath.litTriangles({ rock }, 8, 4, 98))

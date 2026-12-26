@@ -447,7 +447,7 @@ Minutos até a região 7 na simulação: 174 sem comprar; 150 com 2x Dinheiro; 1
 | Entre tiros | 0,5 s | Provisório |
 | Dano por golpe / vida do jogador | 15 / 100, com 1 por segundo de recuperação (padrão do Roblox) | GDD |
 | Cauda | aviso de 1,5 s, volta em 6 s, 3 studs de altura | Provisório |
-| Rochas | 5 a 8 (vivos + 2), de 8 x 5,5 x 4 studs, entre 42 e 72 do centro | Tamanho: GDD |
+| Rochas | 5 a 8 (vivos + 2), de 8 x 5,5 x 4 studs, em pontos sorteados da arena: a 32 ou mais do centro, 12 da parede e 20 uma da outra, com uma a no máximo 90 de qualquer lugar, menos os cantos | Tamanho: GDD |
 | Raio | 6,5 s depois do aviso; as rochas caem em 2 s | Provisório |
 | Pedra | 4 s | GDD |
 | Serpentes | 4 por jogador, 2 tiros cada | GDD |

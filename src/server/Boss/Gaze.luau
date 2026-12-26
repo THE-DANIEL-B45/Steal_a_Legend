@@ -14,17 +14,16 @@ local petrify = require(script.Parent.petrify)
 local HIT_MARGIN = 1 -- além das bordas da rocha
 local random = Random.new()
 
--- Espalhadas em volta da Medusa, para sempre haver uma ao alcance de todos.
 local function choosePositions(count: number): { BossMath.Point }
-	local points = {}
-	local start = random:NextNumber(0, 2 * math.pi)
-	local step = 2 * math.pi / count
-	for index = 1, count do
-		local angle = start + step * (index + random:NextNumber(-0.25, 0.25))
-		local distance = random:NextNumber(BossConfig.rockMinDistance, BossConfig.rockMaxDistance)
-		table.insert(points, BossMath.pointAt(angle, distance))
-	end
-	return points
+	return BossMath.scatterRocks(count, {
+		half = BossConfig.arenaHalf,
+		wallMargin = BossConfig.rockWallMargin,
+		minDistance = BossConfig.rockMinDistance,
+		minGap = BossConfig.rockMinGap,
+		maxWalk = BossConfig.rockMaxWalk,
+	}, function()
+		return random:NextNumber()
+	end)
 end
 
 local function createRock(cframe: CFrame): Part
