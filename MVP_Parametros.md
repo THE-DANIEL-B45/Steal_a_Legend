@@ -227,19 +227,19 @@ O rastro do meio mira onde o jogador vai estar se continuar reto. Os rastros par
 | 2 | 2 | 500 |
 | 3 | 4 | 2.500 |
 | 4 | 8 | 250.000 |
-| 5 | 15 | 1.200.000 |
-| 6 | 40 | 6.000.000 |
-| 7 | 130 | 30.000.000 |
+| 5 | 15 | 2.500.000 |
+| 6 | 35 | 60.000.000 |
+| 7 | 100 | 1.200.000.000 |
 
-Todos os níveis são provisórios. Do 3 em diante, cada nível serve para treinar até o requisito da região de mesmo número, e o preço sobe 5x junto com a renda. Os níveis 4 e 5 custavam 10.000 e 40.000: na região 2 já dava para comprar os dois e chegar à região 3 em menos de 1 minuto de esteira.
+Todos os níveis são provisórios. Do 3 em diante, cada nível serve para treinar até o requisito da região de mesmo número, e o preço sobe junto com a renda. Os níveis 4 e 5 custavam 10.000 e 40.000: na região 2 já dava para comprar os dois e chegar à região 3 em menos de 1 minuto de esteira.
 
 | Até a região | Nível | Tempo, sem bolhas |
 |---|---|---|
 | 3 | 3 | 3 min |
 | 4 | 4 | 8 min |
 | 5 | 5 | 22 min |
-| 6 | 6 | 40 min |
-| 7 | 7 | 62 min |
+| 6 | 6 | 45 min |
+| 7 | 7 | 80 min |
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
@@ -258,8 +258,8 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Preço do primeiro upgrade | 300 | Provisório |
 | Preço do 5º slot | 10.000 | Provisório |
 | Preço do 6º slot | 75.000 | Provisório |
-| Preço do 7º slot | 600.000 | Provisório |
-| Preço do 8º slot | 4.000.000 | Provisório |
+| Preço do 7º slot | 1.000.000 | Provisório |
+| Preço do 8º slot | 50.000.000 | Provisório |
 | Máximo de slots | 8 | Provisório |
 | Tempo segurando o botão para substituir | 1,5 s | Provisório |
 | Distância para usar um slot do templo | 12 | Provisório |
@@ -342,6 +342,15 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | 8º | 6 | 29 | 11 |
 
 A última coluna mostra que só cortar os prêmios não resolveria: os preços também eram baixos.
+
+**Segundo ajuste, no mesmo dia.** Meta do dono do jogo: 3 horas de jogo ativo até a região 7, sem contar o rebirth. Subiram os slots 7 e 8 e os níveis 5 a 7 da esteira, e os níveis 6 e 7 passaram a dar menos Velocidade. Mesma simulação:
+
+| Chega à região | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|
+| Antes, no minuto | 3 | 9 | 19 | 38 | 58 | 110 |
+| Agora, no minuto | 3 | 9 | 19 | 43 | 91 | 180 |
+
+A última compra (nível 7 da esteira) passou do minuto 46 para o 130. A simulação supõe que o jogador rouba ou treina o tempo todo e acerta 80% das fugas. Refazer a conta depois do rebirth.
 
 **Ganho offline (`OfflineConfig`)**
 

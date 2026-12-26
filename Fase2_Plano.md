@@ -22,9 +22,9 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 8 | Caixotes | Feito |
 | 9 | Ganho offline | Feito, aguardando feedback |
 | 10 | Chefe | Feito, aguardando feedback |
-| 11 | Regiões 3 a 7 | Todas feitas; 7 aguardando feedback; falta rever a dificuldade |
+| 11 | Regiões 3 a 7 | Feito, com o ritmo revisado |
 | 12 | Compras com Robux | A conversar |
-| 13 | Rebirth | A conversar |
+| 13 | Rebirth | Regras principais decididas; faltam detalhes |
 
 ## Tópicos
 
@@ -227,7 +227,7 @@ Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
 - [ ] Vários jogadores na região 7 ao mesmo tempo.
 - [ ] Celular de verdade.
 
-**Falta neste tópico:** rever a dificuldade e a renda de 5x por região, agora que as 7 existem.
+**Ritmo revisado (26/12/2026):** meta de 3 horas de jogo ativo até a região 7. A renda de 5x por região ficou; subiram os preços dos últimos slots e níveis da esteira. Simulação em `MVP_Parametros.md`.
 
 **Rebalanceamento (26/12/2026):** prêmios de dinheiro menores (tempo jogado, Diário e Índice) e slots 5 a 8 mais caros. Valores e simulação em `MVP_Parametros.md`.
 
@@ -236,8 +236,9 @@ Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
 **Decidir:** preços, benefícios do VIP e conteúdo do pacote inicial.
 
 ### 13. Rebirth
-Por último, porque depende da economia completa.
-**Decidir:** o que reinicia, o que fica e qual o bônus.
+**Decidido (26/12/2026):** acontece durante a progressão. Custa dinheiro, reinicia a Velocidade e os upgrades, mantém as criaturas e dá multiplicadores de dinheiro e de esteira. Regras no GDD.
+[PROPOSTA] Fazer antes do tópico 12, porque muda o ritmo e, com ele, o valor dos pacotes de dinheiro.
+**Decidir:** quantos rebirths, preços e bônus de cada um, criaturas que não cabem nos slots, dinheiro que sobra e onde fica o botão.
 
 ## Decisões gerais em aberto
 - **Primeira versão:** lançar com as regiões 1 e 2 depois do tutorial? Sugestão: sim, incluindo o Índice.

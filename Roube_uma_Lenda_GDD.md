@@ -207,7 +207,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ### Slots
 - O templo começa com **2 slots**. O primeiro upgrade leva a **4**. Os upgrades do templo são comprados em uma **placa com botão ao lado dele**. Não existe um menu de upgrades.
-- Mais slots podem ser comprados com dinheiro ou Robux. Do 5º ao 8º, cada um custa alguns minutos da renda das regiões 1, 2, 3 e 4, nessa ordem, para o templo acompanhar o avanço no corredor. **[TESTAR]**
+- Mais slots podem ser comprados com dinheiro ou Robux. Do 5º ao 8º, cada um custa alguns minutos da renda das regiões 1, 2, 3 e 5, nessa ordem, para o templo acompanhar o avanço no corredor. **[TESTAR]**
 - Cada upgrade deixa o templo mais bonito e místico.
 
 ### Renda e coleta
@@ -329,7 +329,12 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
   - Ao entrar, uma janela mostra o valor, com o botão "Resgatar". Só conta a partir de 5 minutos fora.
   - Quem fechar sem resgatar não perde: o valor fica guardado, soma com o da próxima ausência, e a janela volta na visita seguinte.
   - O bônus temporário de 2x não conta, e o resgate só é liberado depois do tutorial.
-- **Rebirth:** previsto. O que reinicia, o que se mantém e qual o bônus: **[DECIDIR]**
+- **Rebirth:** acontece durante a progressão, não no fim do jogo. É a saída para quem travou porque tudo ficou caro.
+  - **Custa dinheiro.** O primeiro deve custar cerca de $200.000 **[TESTAR]**.
+  - **Dá multiplicadores permanentes** de dinheiro e de esteira, por exemplo 2x em cada **[TESTAR]**. Com eles, o jogador volta rápido ao ponto em que estava e passa dele.
+  - **Reinicia** a Velocidade e os upgrades (slots e esteira). **Mantém** as criaturas.
+  - Quantos rebirths existem, os preços seguintes e o que acontece com as criaturas que não cabem nos slots: **[DECIDIR]**
+- **Ritmo:** um jogador ativo chega à região 7 em cerca de 3 horas, sem contar o rebirth. **[TESTAR]**
 
 ## 13. Monetização
 
@@ -477,8 +482,9 @@ As 7 regiões e 55 criaturas são a visão completa, não o compromisso de lanç
 - [x] Oni: pancada no chão com três rastros de terra
 - [ ] Raridade de cada criatura
 - [ ] Balanceamento: velocidade, esteira, renda, preços, chances, tempos e dificuldade do chefe
-- [ ] Rever a renda de 5x por região quando todos os sistemas estiverem prontos
-- [ ] Rebirth
+- [x] Renda de 5x por região mantida; o ritmo foi ajustado pelos preços
+- [ ] Rever o ritmo depois do rebirth
+- [ ] Rebirth: quantos, preços e criaturas que não cabem nos slots
 - [x] Ganho offline: 10% da renda, por até 8 horas
 - [x] Chefe: Medusa Colossal, até 3 minutos, vida pela força dos inscritos
 - [ ] Benefícios do VIP e conteúdo do pacote inicial

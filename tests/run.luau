@@ -285,7 +285,7 @@ end)
 
 test("esteira: tempo entre regiões com o nível de cada uma", function()
 	local requirements = { 5, 200, 1000, 5000, 25000, 120000, 600000 } -- GDD, seção 6
-	local minutes = { [3] = { 3, 6 }, [4] = { 7, 12 }, [5] = { 17, 25 }, [6] = { 33, 45 }, [7] = { 50, 70 } }
+	local minutes = { [3] = { 3, 6 }, [4] = { 7, 12 }, [5] = { 17, 25 }, [6] = { 40, 50 }, [7] = { 70, 90 } }
 	for regionId, range in minutes do
 		local gain = SpeedConfig.treadmillLevels[regionId].gainPerSecond
 		local time = (requirements[regionId] - requirements[regionId - 1]) / gain / 60
@@ -338,11 +338,11 @@ end)
 
 -- Com os slots que se pode ter naquela região, todos com uma criatura Incomum dela.
 test("cada slot custa alguns minutos da renda da sua região", function()
-	for regionId = 1, 4 do
-		local upgrade = EconomyConfig.slotUpgrades[regionId + 1]
+	for index, regionId in { 1, 2, 3, 5 } do
+		local upgrade = EconomyConfig.slotUpgrades[index + 1]
 		local income = Formulas.incomePerSecond(regionId, "Incomum", "Nenhum", "Normal") * (upgrade.slots - 1)
 		local minutes = upgrade.price / income / 60
-		assert(minutes >= 2 and minutes <= 8, `slot {upgrade.slots}: {minutes} min`)
+		assert(minutes >= 2 and minutes <= 15, `slot {upgrade.slots}: {minutes} min`)
 	end
 end)
 
