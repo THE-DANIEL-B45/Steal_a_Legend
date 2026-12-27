@@ -204,6 +204,16 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Fugir do Oni no celular.
 - [ ] [2+] Ver de fora outro jogador fugindo do Oni.
 
+## Janelas novas e aviso dos eventos (27/12/2026)
+- [x] [Claude] Loja, Rebirth, Índice, Diário, Recompensas, Criaturas, Chances, Vender, Amuletos, Fusão e "Você voltou!" abrem sem erro.
+- [x] [Claude] Resgatar o Diário, comprar amuleto, equipar melhores, fundir, vender e renascer pelos botões novos.
+- [x] [Claude] "Resgatar tudo" do Índice paga as criaturas e a região completa de uma vez, e só uma vez.
+- [x] [Claude] O aviso da Fúria e o do Eclipse aparecem por cima das janelas; o lembrete fica no topo.
+- [ ] [Você] Ler e tocar em tudo no celular.
+- [ ] [Você] Ver os preços na Loja quando os passes e pacotes estiverem à venda no Creator Hub.
+- [ ] [Você] O som do aviso dos eventos.
+- [ ] [2+] A janela de troca com o visual novo.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.

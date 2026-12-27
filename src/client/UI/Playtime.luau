@@ -8,6 +8,7 @@ local Formulas = require(Shared.Formulas)
 local PlaytimeConfig = require(Shared.Config.PlaytimeConfig)
 local Types = require(Shared.Types)
 
+local Icons = require(script.Parent:WaitForChild("Icons"))
 local PrizeWindow = require(script.Parent.PrizeWindow)
 
 local Playtime = {}
@@ -17,11 +18,15 @@ Playtime.title = "Recompensas"
 function Playtime.create(): PrizeWindow.PrizeWindow
 	return PrizeWindow.create({
 		title = Playtime.title,
-		note = "Jogue para liberar. Resgate no mesmo dia: recomeçam à meia-noite (horário de Brasília).",
+		icon = Icons.playtime,
+		theme = "purple",
+		note = function(now)
+			return `Recomeça em {Format.duration(Formulas.secondsToNextDay(now))}`
+		end,
 		remote = "ClaimPlaytime",
 		prizes = PlaytimeConfig.prizes :: { Types.Prize },
 		getName = function(index)
-			return `{PlaytimeConfig.prizes[index].minutes} min de jogo`
+			return `{PlaytimeConfig.prizes[index].minutes} min`
 		end,
 		getKey = function(index)
 			return PlaytimeConfig.prizes[index].minutes

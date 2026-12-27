@@ -22,6 +22,8 @@ local FUNCTIONS = {
 	"SwingBat", -- CombatService ()
 	"Parry", -- CombatService ()
 	"ClaimDiscovery", -- IndexService (creatureId: string)
+	"ClaimRegion", -- IndexService (regionId: number)
+	"ClaimAllDiscoveries", -- IndexService ()
 	"ClaimPlaytime", -- PlaytimeService (minutes: number)
 	"ClaimDaily", -- DailyService ()
 	"ClaimOffline", -- OfflineService ()

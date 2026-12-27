@@ -7,24 +7,31 @@ local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
+local NameTagConfig = require(Shared.Config.NameTagConfig)
 local Types = require(Shared.Types)
 
+local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
+local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
+local itemTile = require(script.Parent:WaitForChild("itemTile"))
 local listCreatures = require(script.Parent.listCreatures)
 local request = require(script.Parent.request)
 
-local CONFIRM_SECONDS = 3
-local TAB_HEIGHT = 48
+local SIZE = Vector2.new(900, 610)
+local COLUMNS = 4
+local GAP = 14
+local CARD = Vector2.new(206, 328)
 
 type Kind = "creature" | "egg"
-local TABS: { { kind: Kind, text: string, empty: string } } = {
-	{ kind = "creature", text = "Criaturas", empty = "Nenhuma criatura na mochila." },
-	{ kind = "egg", text = "Ovos", empty = "Nenhum ovo na mochila." },
+local TABS: { { kind: Kind, text: string, icon: string, empty: string } } = {
+	{ kind = "creature", text = "Criaturas", icon = MenuKit.icons.paw, empty = "Nenhuma criatura na mochila." },
+	{ kind = "egg", text = "Ovos", icon = MenuKit.icons.egg, empty = "Nenhum ovo na mochila." },
 }
 
 local Shop = {}
 
 local window: Kit.Window
+local tabButtons: { MenuKit.Button } = {}
 local state: Types.PlayerState?
 local selected = TABS[1]
 local drawn = ""
@@ -52,29 +59,41 @@ local function listItems(current: Types.PlayerState): { Types.Item }
 	return items
 end
 
-local function drawItem(item: Types.Item)
-	local text = `Vender ${Format.number(Formulas.itemSellValue(item))}`
-	local confirming = false
-	Kit.row(window.body, ItemText.title(item), ItemText.details(item), {
-		{
-			text = text,
-			color = Kit.colors.button,
-			-- A venda não tem volta: pede um segundo toque.
-			onActivated = function(button: TextButton)
-				if confirming then
-					request("SellItem", item.id)
-					return
-				end
-				confirming = true
-				button.Text = "Confirmar?"
-				button.BackgroundColor3 = Kit.colors.danger
-				task.delay(CONFIRM_SECONDS, function()
-					confirming = false
-					button.Text = text
-					button.BackgroundColor3 = Kit.colors.button
-				end)
-			end,
-		},
+local function drawItem(page: Frame, item: Types.Item, at: Vector2)
+	local card = MenuKit.plate(page, { size = CARD, at = at, theme = "slate" })
+	itemTile(card, item, CARD.X - 20, Vector2.new(10, 10))
+	MenuKit.text(card, ItemText.title(item), {
+		size = Vector2.new(CARD.X - 12, 34),
+		at = Vector2.new(6, CARD.X - 6),
+		max = 26,
+		colors = NameTagConfig.rarities[item.rarity],
+	})
+	local modifier = NameTagConfig.modifiers[item.modifier]
+	local details = {}
+	if modifier then
+		table.insert(details, item.modifier)
+	end
+	if item.kind == "creature" then
+		table.insert(details, item.quality)
+	end
+	MenuKit.text(card, table.concat(details, " · "), {
+		size = Vector2.new(CARD.X - 12, 26),
+		at = Vector2.new(6, CARD.X + 28),
+		max = 20,
+		colors = if modifier then modifier.colors else nil,
+	})
+	-- A venda não tem volta.
+	MenuKit.confirmButton(card, {
+		name = "Sell",
+		size = Vector2.new(CARD.X - 20, 54),
+		at = Vector2.new(10, CARD.Y - 64),
+		theme = "green",
+		text = `${Format.number(Formulas.itemSellValue(item))}`,
+		icon = MenuKit.icons.money,
+		max = 28,
+		onActivated = function()
+			request("SellItem", item.id)
+		end,
 	})
 end
 
@@ -95,25 +114,42 @@ local function draw(force: boolean)
 	drawn = description
 
 	Kit.clear(window.body)
-	local tabs = Kit.grid(window.body, #TABS, TAB_HEIGHT)
-	for _, tab in TABS do
-		local color = if tab == selected then Kit.colors.button else Kit.colors.row
-		Kit.button(tabs, tab.text, UDim2.new(), color, function()
-			selected = tab
-			draw(false)
-		end)
+	for index, tab in TABS do
+		tabButtons[index].set(tab.text, if tab == selected then "orange" else "slate", tab ~= selected, tab.icon)
 	end
-	Kit.text(window.body, "Só dá para vender o que está na mochila.", Kit.textSize.small)
+	local page, width = Kit.page(window, math.max(math.ceil(#items / COLUMNS) * (CARD.Y + GAP), 200))
 	if #items == 0 then
-		Kit.text(window.body, selected.empty, Kit.textSize.normal)
+		MenuKit.text(page, selected.empty, { size = Vector2.new(width, 60), at = Vector2.new(0, 80), max = 36 })
 	end
-	for _, item in items do
-		drawItem(item)
+	for index, item in items do
+		local column, line = (index - 1) % COLUMNS, (index - 1) // COLUMNS
+		drawItem(page, item, Vector2.new(4 + column * (CARD.X + GAP), 2 + line * (CARD.Y + GAP)))
 	end
 end
 
 function Shop.start()
-	window = Kit.window("Loja: vender")
+	window = Kit.window("Vender", {
+		maxSize = SIZE,
+		icon = Icons.money,
+		theme = "green",
+		drawn = true,
+		scroll = true,
+	})
+	for index, tab in TABS do
+		tabButtons[index] = MenuKit.button(window.header, {
+			name = tab.text,
+			size = Vector2.new(200, 56),
+			at = Vector2.new(SIZE.X - 94 - (#TABS - index + 1) * 210, 13),
+			theme = "slate",
+			text = tab.text,
+			icon = tab.icon,
+			max = 28,
+			onActivated = function()
+				selected = tab
+				draw(false)
+			end,
+		})
+	end
 	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)
 		if prompt.Name == "ShopPrompt" then
 			window.open()

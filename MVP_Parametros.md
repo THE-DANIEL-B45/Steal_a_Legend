@@ -382,6 +382,8 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 |---|---|---|
 | Renda mínima considerada no cálculo | 10/s | Provisório |
 | Índice: prêmio por criatura nova | 15 s de renda (mínimo $150) | GDD |
+| Índice: prêmio por completar a região, da 1 à 7 | 25, 50, 90, 150, 220, 300 e 400 diamantes, uma vez cada | [TESTAR] |
+| Aviso de começo da Fúria e do Eclipse | 7 s na tela; depois, um lembrete no topo até o fim | [TESTAR] |
 | Bônus temporário | 2x dinheiro e Velocidade | GDD |
 | Virada do dia dos prêmios | 03:00 UTC (meia-noite em Brasília) | Provisório |
 

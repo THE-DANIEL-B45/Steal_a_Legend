@@ -8,6 +8,7 @@ local Types = require(ReplicatedStorage.Shared.Types)
 
 local Format = require(ReplicatedStorage.Shared.Format)
 local ItemText = require(ReplicatedStorage.Shared.ItemText)
+local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
 
 local HatchPopup = {}
@@ -15,7 +16,7 @@ local HatchPopup = {}
 local window: Kit.Window
 
 function HatchPopup.start()
-	window = Kit.window("Você ganhou uma criatura!")
+	window = Kit.window("Nova criatura!", { icon = Icons.creatures, theme = "orange" })
 end
 
 function HatchPopup.show(creature: Types.Creature, isNew: boolean)

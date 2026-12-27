@@ -323,6 +323,22 @@ test("prêmio do Índice só para criatura descoberta e uma vez", function()
 	assert(not Formulas.canClaimDiscovery(data, "fada"))
 end)
 
+test("prêmio da região só com todas as criaturas dela descobertas, e uma vez", function()
+	local data = { discovered = {}, indexClaimed = {} }
+	for _, creature in CreatureConfig do
+		if creature.regionId == 1 and not creature.exclusiveQuality then
+			assert(not Formulas.canClaimRegion(data, 1), "faltava " .. creature.id)
+			data.discovered[creature.id] = true
+		end
+	end
+	assert(Formulas.canClaimRegion(data, 1))
+	assert(not Formulas.canClaimRegion(data, 2))
+	assert(not Formulas.canClaimRegion(data, 99))
+	data.indexClaimed[Formulas.regionPrizeKey(1)] = true
+	assert(not Formulas.canClaimRegion(data, 1))
+	assert(#RewardConfig.regionDiamonds == #RegionConfig, "uma quantidade por região")
+end)
+
 test("o dia dos prêmios vira à meia-noite de Brasília", function()
 	local midnight = 1_798_254_000 -- 26/12/2026 03:00 UTC
 	near(Formulas.dayNumber(midnight) - Formulas.dayNumber(midnight - 1), 1)

@@ -217,6 +217,24 @@ function Formulas.canClaimDiscovery(data: Types.PlayerData, creatureId: string):
 	return data.discovered[creatureId] == true and not data.indexClaimed[creatureId]
 end
 
+-- Onde `indexClaimed` guarda o prêmio de uma região completa, junto com os das criaturas.
+function Formulas.regionPrizeKey(regionId: number): string
+	return `region{regionId}`
+end
+
+-- Prêmio por descobrir todas as criaturas de uma região; as exclusivas da loja não contam.
+function Formulas.canClaimRegion(data: Types.PlayerData, regionId: number): boolean
+	if not RewardConfig.regionDiamonds[regionId] or data.indexClaimed[Formulas.regionPrizeKey(regionId)] then
+		return false
+	end
+	for _, creature in CreatureConfig do
+		if creature.regionId == regionId and not creature.exclusiveQuality and not data.discovered[creature.id] then
+			return false
+		end
+	end
+	return true
+end
+
 -- Dia dos prêmios, contado em dias corridos. `time` em segundos unix.
 function Formulas.dayNumber(time: number): number
 	return math.floor((time - RewardConfig.dayStartsAtUtcHour * 3600) / 86400)

@@ -305,6 +305,8 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - O jogo sorteia um evento, espera o tempo dele e só então ele acontece: Medusa 15 min, Fúria 4 min e Eclipse 6 min **[TESTAR]**. Quando acaba, sorteia outro e mostra o tempo dele.
 - O HUD mostra o próximo evento e quanto falta. Eventos podem acontecer junto com a noite.
 
+- **Aviso de começo:** quando a Fúria ou o Eclipse começa, um aviso grande mostra o nome, o que mudou nos ovos e do que fugir. Depois, um lembrete fica no topo até o evento acabar.
+
 ### Fúria dos Deuses
 - Dura **1 minuto** **[TESTAR]**. Caem raios em pontos sorteados do corredor inteiro, um de cada vez em cada região, com 0,5 a 1,8 s entre um e outro **[TESTAR]**. Um círculo no chão mostra cada ponto 1,5 segundo antes **[TESTAR]**, e sempre sobra chão livre entre os círculos para desviar.
 - Um raio vale como um golpe de guardião: derruba e solta o ovo, e o **segundo golpe devolve o ovo ao ninho**, somando raios e guardião. Quem está caído, acabou de se levantar (2 s) ou está no tutorial não é atingido.
@@ -421,6 +423,9 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 - **Índice:** criaturas por região. Descobertas aparecem com foto, as demais como silhuetas pretas. Modificadores não formam uma coleção separada.
   - **Prêmio:** cada criatura nova vale **15 segundos da renda** **[TESTAR]** do jogador, com mínimo de $150 para quem está começando. O valor usa a renda do momento do resgate.
   - **Resgate manual:** o jogador abre o Índice e toca em "Resgatar" em cada criatura. O botão do Índice mostra quantos prêmios esperam.
+  - **Resgatar tudo:** um botão no topo resgata de uma vez todos os prêmios que esperam.
+  - **Região completa:** descobrir as 6 criaturas de uma região dá diamantes, uma vez: 25 na primeira, até 400 na sétima **[TESTAR]**. As exclusivas da loja não contam.
+  - **Total:** embaixo, quantas criaturas do jogo todo o jogador já descobriu.
   - Criaturas não descobertas mostram silhueta, "???" e a raridade.
   - O resgate só é liberado depois do tutorial.
 - **Recompensas por tempo jogado:** contam o tempo do dia, somando todas as entradas. O jogador resgata cada uma na tela, no mesmo dia; à meia-noite (horário de Brasília) todas recomeçam.
