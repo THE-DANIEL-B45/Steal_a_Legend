@@ -107,6 +107,14 @@ function EconomyService.reset(player: Player)
 	end
 end
 
+function EconomyService.getMultiplier(player: Player): number
+	local multiplier = services.RebirthService.getMultipliers(player)
+	if services.StoreService.ownsPass(player, "doubleMoney") then
+		multiplier *= StoreConfig.moneyMultiplier
+	end
+	return multiplier
+end
+
 -- Renda das criaturas, com o rebirth e o passe 2x, sem o bônus temporário.
 function EconomyService.getIncome(player: Player): number
 	local data = services.DataService.get(player)
@@ -118,11 +126,7 @@ function EconomyService.getIncome(player: Player): number
 			end
 		end
 	end
-	local multiplier = services.RebirthService.getMultipliers(player)
-	if services.StoreService.ownsPass(player, "doubleMoney") then
-		multiplier *= StoreConfig.moneyMultiplier
-	end
-	return total * multiplier
+	return total * EconomyService.getMultiplier(player)
 end
 
 return EconomyService

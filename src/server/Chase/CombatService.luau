@@ -15,6 +15,7 @@ local CombatService = {}
 local services: Contracts.Services
 -- O personagem que caiu: quem renasce não continua caído.
 local down: { [Player]: Model } = {}
+local protectedUntil: { [Player]: number } = {} -- os.clock(); só contra o bastão
 local swungAt: { [Player]: number } = {} -- os.clock()
 local held: { [Player]: { character: Model, release: () -> () } } = {}
 
@@ -24,6 +25,7 @@ end
 
 function CombatService.playerRemoving(player: Player)
 	down[player] = nil
+	protectedUntil[player] = nil
 	swungAt[player] = nil
 	held[player] = nil
 end
@@ -138,6 +140,7 @@ function CombatService.knockDown(player: Player, direction: Vector3, seconds: nu
 		down[player] = nil
 		if player.Character == character then
 			humanoid.PlatformStand = false
+			protectedUntil[player] = os.clock() + CombatConfig.standUpProtectionSeconds
 			services.SpeedService.refreshWalkSpeed(player)
 		end
 	end)
@@ -166,6 +169,7 @@ local function findTarget(attacker: Player, root: BasePart): (Player?, Vector3)
 		if
 			living
 			and not CombatService.isDown(player)
+			and os.clock() >= (protectedUntil[player] or 0)
 			and not services.TutorialService.isActive(player)
 			and not services.WorldService.isInSafeZone(living.root.Position)
 		then

@@ -337,24 +337,28 @@ local function isNearShop(player: Player): boolean
 	return distance <= EconomyConfig.shopDistance + EconomyConfig.shopTolerance
 end
 
-local function sellCreature(player: Player, itemId: any): Types.Result
+local function sellItem(player: Player, itemId: any): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
 		return fail("Seu progresso ainda está carregando.")
 	end
 	local item = if type(itemId) == "string" then data.items[itemId] else nil
-	if not item or item.kind ~= "creature" or item.slot then
-		return fail("Só dá para vender criaturas que estão na mochila.")
+	if not item or item.slot then
+		return fail("Só dá para vender o que está na mochila.")
 	end
-	if Formulas.isExclusive(item.creatureId) then
+	if item.kind == "creature" and Formulas.isExclusive(item.creatureId) then
 		return fail("Uma criatura exclusiva não pode ser vendida.")
+	end
+	-- O dinheiro da venda pularia passos do tutorial.
+	if services.TutorialService.isActive(player) then
+		return fail("Termine o tutorial para vender.")
 	end
 	if not isNearShop(player) then
 		return fail("Chegue mais perto da loja.")
 	end
 	data.items[item.id] = nil
 	syncTools(player, data)
-	services.EconomyService.addMoney(player, Formulas.sellValue(getIncome(item)))
+	services.EconomyService.addMoney(player, Formulas.itemSellValue(item))
 	return { ok = true }
 end
 
@@ -390,7 +394,7 @@ function TempleService.start()
 	bindRemote("SetFollower", setFollower)
 	bindRemote("StoreCreature", storeCreature)
 	bindRemote("EquipBest", equipBest)
-	bindRemote("SellCreature", sellCreature)
+	bindRemote("SellItem", sellItem)
 	bindRemote("BuySlots", buySlots)
 	task.spawn(function()
 		while true do

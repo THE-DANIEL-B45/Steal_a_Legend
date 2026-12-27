@@ -80,26 +80,28 @@ Com 7 regiões de 90 studs e multiplicador 2,2, ir e voltar pelo corredor inteir
 Na simulação, o ritmo até a região 7 não mudou: cerca de 3 horas (minuto 175).
 
 ### Modificador
-| Modificador | Bônus (GDD [TESTAR]) | Chance (GDD [TESTAR]) | Tempo de choque (Provisório) |
+| Modificador | Multiplicador (GDD [TESTAR]) | Chance (GDD [TESTAR]) | Tempo de choque (Provisório) |
 |---|---|---|---|
-| Nenhum | +0 | cerca de 94,17% (restante) | × 1 |
-| Secreto | +0,5 | 1 em 25 | × 1,25 |
-| Diamante | +1 | 1 em 75 | × 1,5 |
-| Cósmico | +3 | 1 em 250 | × 2 |
-| Divino | +4 | 1 em 1.000 | × 3 |
+| Nenhum | 1x | cerca de 94,17% (restante) | × 1 |
+| Secreto | 2x | 1 em 25 | × 1,25 |
+| Diamante | 3x | 1 em 75 | × 1,5 |
+| Cósmico | 5x | 1 em 250 | × 2 |
+| Divino | 10x | 1 em 1.000 | × 3 |
 
 O tempo com modificador nunca passa do máximo da região.
 
 Cada ovo recebe no máximo um modificador (Provisório).
 
 ### Qualidade (GDD [TESTAR])
-| Qualidade | Bônus | Chance |
+| Qualidade | Multiplicador | Chance |
 |---|---|---|
-| Normal | +0 | 60% |
-| Bom | +0,25 | 25% |
-| Ótimo | +0,5 | 10% |
-| Perfeito | +1 | 4% |
-| Imaculado | +2 | 1% |
+| Normal | 1x | 60% |
+| Bom | 1,25x | 25% |
+| Ótimo | 1,5x | 10% |
+| Perfeito | 2x | 4% |
+| Imaculado | 4x | 1% |
+
+Renda = base da região × raridade × modificador × qualidade. Na simulação, já com os caixotes por região, um jogador ativo chega à região 7 em cerca de 2 h 50 min (minuto 170).
 
 ### Outros
 | Parâmetro | Valor | Origem |
@@ -281,7 +283,7 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Tempo segurando o botão para substituir | 1,5 s | Provisório |
 | Distância para usar um slot do templo | 12 | Provisório |
 | Folga do servidor nessa distância | 4 | Provisório |
-| Valor de venda | 5× a renda por segundo, arredondado | GDD |
+| Valor de venda | 5× a renda por segundo, arredondado; ovo conta como qualidade Normal | GDD |
 | Distância para vender na loja | 14, com folga de 4 no servidor | Provisório |
 | Ganho offline | Ver seção 12 | GDD |
 
@@ -317,6 +319,7 @@ O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 che
 | Recarga | 3 s | GDD |
 | Alcance | 7, só à frente | Provisório |
 | Tempo do alvo caído | 1,5 s | Provisório |
+| Proteção contra o bastão ao se levantar | 2 s | GDD [TESTAR] |
 | Empurrão: velocidade horizontal / vertical | 18 / 14 studs/s, desloca cerca de 7 studs | Provisório |
 | Empurrão: duração | 0,2 s | Provisório |
 | Empurrão: giro do corpo | 5 rad/s | Provisório |
@@ -428,7 +431,9 @@ Minutos até a região 7 na simulação: 174 sem comprar; 150 com 2x Dinheiro; 1
 | Intervalo entre quedas, por região | 60 a 90 s | GDD [TESTAR] |
 | Dano por segundo | 10% da renda da criatura | GDD [TESTAR] |
 | Tempo de uma Comum da região, sozinha | 15 s (vida: 15, 75 e 375 nas regiões 1, 2 e 3) | GDD [TESTAR] |
-| Prêmio | 60 s de renda (50%) ou de esteira (50%) | GDD [TESTAR] |
+| Prêmio | 60 s de renda (50%) ou de esteira (50%) de um jogador típico da região, vezes o rebirth e os passes de quem ganha | GDD [TESTAR] |
+| Renda típica (`typicalCommons`) | 8 Comuns da região: $4.800 na região 1, $24 mil na 2, $120 mil na 3, $600 mil na 4, $3 mi na 5, $15 mi na 6 e $75 mi na 7 | GDD [TESTAR] |
+| Esteira típica | o nível de mesmo número da região: 60, 120, 180, 300, 480, 840 e 1.800 de Velocidade | GDD [TESTAR] |
 | Participação mínima para ganhar | 15% do dano | GDD [TESTAR] |
 | Distância para escolher "Atacar" | 14 | Provisório |
 | Distância em que o ataque para | 25 | Provisório |

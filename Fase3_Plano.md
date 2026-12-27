@@ -7,7 +7,7 @@ São 14 itens: os 13 da lista (havia dois números 11) e a renda multiplicada. F
 | Etapa | Conteúdo | Estado |
 |---|---|---|
 | 0 | Documentos: GDD e plano de testes | Feito |
-| 1 | Renda multiplicada e correções rápidas | A fazer |
+| 1 | Renda multiplicada e correções rápidas | Feito, aguardando feedback |
 | 2 | Parry | A fazer |
 | 3 | Spawn e noite | A fazer |
 | 4 | Diamantes e amuletos | A fazer |
@@ -29,7 +29,7 @@ No começo de cada etapa: resumo do que será feito e perguntas. No fim: testes,
 - **Exemplos na região 1:** Raro Diamante Ótimo vai de $35/s para $90/s. Mítico Divino Perfeito vai de $130/s para $1.600/s. A Fênix Celestial continua em $500/s.
 - **Ritmo:** simulei valores bem próximos destes, e a região 7 fica em cerca de 2 h 50 min (hoje, 2 h 54 min). A conta ainda não inclui fusão, amuletos nem eventos; refaço quando eles entrarem.
 - Vale também para as criaturas que os jogadores já têm. Nenhuma passa a render menos.
-- **Caixotes:** o prêmio passa a depender da região do caixote: 60 s da renda, ou da esteira, de um jogador típico dali. Em dinheiro, a região 5 paga 625x a região 1. O rebirth de cada um continua multiplicando.
+- **Caixotes:** o prêmio passa a depender da região do caixote: 60 s da renda, ou da esteira, de um jogador típico dali (8 criaturas Comuns da região). Em dinheiro, a região 5 paga 625x a região 1. O rebirth de cada um continua multiplicando.
 - **Loja do spawn:** abas "Criaturas" e "Ovos". Ovo vale 5 s da renda da criatura com qualidade Normal, com confirmação.
 - **Slots:** **E** = seguir ou parar de seguir (e chocar, se o ovo está pronto). **F** = colocar, substituir ou, com a mão vazia, guardar. Substituir continua sendo segurar o botão.
 - **Bastão em quem está caído:** o código já impede. O provável problema é apanhar logo ao levantar: dou 2 s de proteção e testo com 2 jogadores.

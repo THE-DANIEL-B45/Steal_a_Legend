@@ -68,7 +68,7 @@ O comprimento do corredor e os multiplicadores de movimento devem ser calibrados
 - Durante a fuga, o jogador carrega **um ovo roubado por vez**, na mão.
 - Ao entrar na zona segura, o ovo vai para o **inventário padrão do Roblox** (a mochila com a hotbar 1, 2, 3...). Não existe uma tela de inventário própria.
 - Para usar um ovo ou uma criatura do inventário, o jogador o equipa na mão e chega perto de um slot do templo. Aparece a opção de **colocar**, se o slot estiver vazio, ou de **substituir**, se houver uma criatura nele. Colocar é um toque; substituir exige **segurar o botão**. Um ovo que ainda está chocando não pode ser substituído.
-- **Teclas no slot [FASE 3]:** cada tecla faz sempre a mesma coisa, porque muitas crianças não leem o aviso. **E** = seguir ou parar de seguir, e chocar quando o ovo está pronto. **F** = colocar, substituir ou, com a mão vazia, guardar a criatura na mochila.
+- **Teclas no slot:** cada tecla faz sempre a mesma coisa, porque muitas crianças não leem o aviso. **E** = seguir ou parar de seguir, e chocar quando o ovo está pronto. **F** = colocar, substituir ou, com a mão vazia, guardar a criatura na mochila.
 - Os ovos só reaparecem quando cai a noite.
 
 ### Raridades
@@ -97,7 +97,7 @@ Depende da região e da raridade: rápido no começo, para o jogador novo não d
 Os modificadores aumentam o tempo, mas nunca além do máximo da região. O choque continua com o jogador fora.
 
 ### Modificadores
-Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **multiplicam** a renda **[FASE 3]** e alteram o tempo de choque.
+Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **multiplicam** a renda e alteram o tempo de choque.
 
 | Modificador | Multiplicador da renda **[TESTAR]** | Chance **[TESTAR]** |
 | ----------- | ------------------------- | ------------------- |
@@ -123,7 +123,7 @@ Sorteada quando o ovo racha.
 | Imaculado | 4x                        | 1%                  |
 
 ### Cálculo da renda
-Tudo **se multiplica** **[FASE 3]**, porque modificadores e qualidades são difíceis de conseguir e precisam valer a pena:
+Tudo **se multiplica**, porque modificadores e qualidades são difíceis de conseguir e precisam valer a pena:
 
 > Renda por segundo = Base do bioma × raridade × modificador × qualidade
 
@@ -226,7 +226,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - O atacante pode pegar o ovo. O guardião passa a persegui-lo e chega rapidamente.
 - Proibido na zona segura. Templos nunca podem ser roubados.
 - Recarga de 3 s no bastão, para evitar que alguém fique sendo derrubado sem parar.
-- Quem está caído não pode ser golpeado. Ao se levantar, fica protegido por **2 s** **[TESTAR]** **[FASE 3]**.
+- Quem está caído não pode ser golpeado. Ao se levantar, fica protegido do bastão por **2 s** **[TESTAR]**.
 
 ### Parry [FASE 3]
 - Com o bastão na mão, o **botão direito** defende, mesmo carregando um ovo. O esquerdo continua batendo. No celular, há um botão "Parry".
@@ -255,14 +255,14 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - Criaturas em slots animam e geram dinheiro por segundo.
 - O dinheiro é coletado no botão verde da base.
 - Criaturas no inventário não geram dinheiro e podem ser vendidas na loja do spawn por 5x o valor que ela gera por segundo.
-- **[FASE 3]** A loja do spawn tem as abas **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação.
+- A loja do spawn tem as abas **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação.
 
 ### Substituição
 Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior para o inventário. Se ela estiver seguindo o jogador, deixa de seguir.
 
 ### Seguidor
 - Só **uma** criatura segue o jogador por vez.
-- O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **F** (**E** a partir da **[FASE 3]**).
+- O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **E**.
 - Ela continua no slot, marcada como "Seguindo", e continua gerando dinheiro.
 - Aplica o multiplicador de movimento, quebra caixotes e luta no evento de chefe.
 - Anda solto do jogador, sempre no chão: demora um instante para segui-lo e passeia em volta quando ele para. O giro e o empurrão do jogador não o afetam.
@@ -331,16 +331,15 @@ Depois das serpentes, a sequência recomeça.
 - O jogador chega perto, escolhe "Atacar", e o seguidor vai até o caixote. Se o jogador se afastar, trocar de seguidor ou escolher outro caixote, o ataque é interrompido. O caixote guarda o dano já sofrido.
 - O dano é proporcional à renda da criatura: 1.000/s causa 100 de dano por segundo **[TESTAR]**.
 - **Vida:** uma criatura Comum da região, sem bônus, leva cerca de **15 segundos** **[TESTAR]** sozinha. As mais fortes quebram mais rápido.
-- **Recompensa:** **1 minuto** **[TESTAR]** de renda ou de esteira, sorteado meio a meio.
-- **[FASE 3]** O prêmio depende da **região do caixote**: 1 minuto da renda, ou da esteira, de um jogador típico dali. O rebirth e os outros multiplicadores de cada jogador continuam valendo. Antes, todas as regiões pagavam igual, e ninguém tinha motivo para avançar. Em dinheiro, a região 5 paga 625 vezes a região 1.
+- **Recompensa:** dinheiro ou Velocidade, sorteado meio a meio. O prêmio depende da **região do caixote**: **1 minuto** **[TESTAR]** da renda, ou da esteira, de um jogador típico dali (a renda de 8 criaturas Comuns da região). O rebirth e os outros multiplicadores de cada jogador continuam valendo. Antes, todas as regiões pagavam igual, e ninguém tinha motivo para avançar. Em dinheiro, a região 5 paga 625 vezes a região 1.
 - **[FASE 3]** Também há **20%** **[TESTAR]** de chance de vir 2 diamantes.
-- **Vários jogadores:** quem causou pelo menos **15% do dano** **[TESTAR]** ganha o prêmio inteiro, cada um pelo próprio ganho, sem dividir. Quem ficou abaixo recebe um aviso. Se ninguém chegar a 15%, por haver muita gente no mesmo caixote, todos que ajudaram ganham.
+- **Vários jogadores:** quem causou pelo menos **15% do dano** **[TESTAR]** ganha o prêmio inteiro, sem dividir. Quem ficou abaixo recebe um aviso. Se ninguém chegar a 15%, por haver muita gente no mesmo caixote, todos que ajudaram ganham.
 - Bloqueado durante o tutorial. Os caixotes continuam no lugar depois da noite.
 
 ## 12. Economia e progressão
 
 ### Regra das recompensas
-Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** do jogador, nunca pelo saldo. Os caixotes também, mas a partir da **[FASE 3]** pelo ganho típico da região deles (seção 11). Gastar antes de um prêmio não prejudica ninguém.
+Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** do jogador, nunca pelo saldo. Os caixotes usam o ganho típico da região em que caem (seção 11). Gastar antes de um prêmio não prejudica ninguém.
 
 - Dinheiro: baseado no dinheiro gerado por segundo.
 - Velocidade: baseada no ganho por segundo da esteira.

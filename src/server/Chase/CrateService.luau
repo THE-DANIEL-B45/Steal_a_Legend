@@ -126,7 +126,7 @@ local function breakCrate(crate: Crate)
 			stopAttack(player)
 		end
 	end
-	-- Um sorteio por caixote. Cada um recebe pelo próprio ganho, sem dividir.
+	-- Um sorteio por caixote. O prêmio é o da região dele, com os multiplicadores de cada um, sem dividir.
 	local prize: Types.Prize = if random:NextNumber() < CrateConfig.moneyChance
 		then { moneySeconds = CrateConfig.rewardSeconds }
 		else { velocidadeSeconds = CrateConfig.rewardSeconds }
@@ -135,7 +135,7 @@ local function breakCrate(crate: Crate)
 		if player.Parent ~= Players then
 			continue
 		elseif winners[player] then
-			services.RewardService.givePrize(player, prize)
+			services.RewardService.givePrize(player, prize, crate.regionId)
 		else
 			notify(player, `Cause pelo menos {Format.percent(CrateConfig.minDamageShare)} do dano para ganhar o prêmio.`)
 		end

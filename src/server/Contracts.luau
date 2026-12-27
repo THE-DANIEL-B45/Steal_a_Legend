@@ -55,6 +55,7 @@ export type EconomyService = Service & {
 	addMoney: (player: Player, amount: number) -> (),
 	trySpend: (player: Player, amount: number) -> boolean,
 	getIncome: (player: Player) -> number, -- com o rebirth e os passes, sem o bônus temporário
+	getMultiplier: (player: Player) -> number, -- só a parte do rebirth e dos passes
 	reset: (player: Player) -> (), -- só para o rebirth, como os outros `reset`
 }
 
@@ -78,6 +79,7 @@ export type SpeedService = Service & {
 	getVelocidade: (player: Player) -> number,
 	addVelocidade: (player: Player, amount: number) -> (),
 	getGainPerSecond: (player: Player) -> number, -- com o rebirth e os passes, sem os bônus temporários
+	getMultiplier: (player: Player) -> number, -- só a parte do rebirth e dos passes
 	reset: (player: Player) -> (), -- Velocidade e nível da esteira
 	getBubbleBonusEndsAt: (player: Player) -> number?,
 	getWalkSpeed: (player: Player) -> number,
@@ -129,7 +131,8 @@ export type RewardService = Service & {
 	getVelocidade: (player: Player, seconds: number) -> number,
 	giveMoney: (player: Player, seconds: number) -> number,
 	giveVelocidade: (player: Player, seconds: number) -> number,
-	givePrize: (player: Player, prize: Types.Prize) -> string, -- entrega e avisa, sem conferir nada; devolve o texto
+	-- Entrega e avisa, sem conferir nada; devolve o texto. Com `crateRegion`, os segundos são do ganho típico daquela região.
+	givePrize: (player: Player, prize: Types.Prize, crateRegion: number?) -> string,
 	-- Resgate pelo jogador: confere tutorial e espaço, e entrega tudo ou nada. `markClaimed` roda antes da entrega, para nunca pagar duas vezes.
 	claimPrize: (player: Player, prize: Types.Prize, markClaimed: () -> ()) -> Types.Result,
 }

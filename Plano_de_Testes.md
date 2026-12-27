@@ -17,31 +17,31 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 
 ## Etapa 1: renda multiplicada e correções
 **Renda**
-- [ ] [Claude] Raro + Diamante + Ótimo na região 1 rende $90/s.
-- [ ] [Claude] Nenhuma combinação rende menos que antes.
-- [ ] [Claude] A Fênix Celestial continua em $500/s.
-- [ ] [Claude] O ritmo simulado até a região 7 continua perto de 3 horas.
+- [x] [Claude] Raro + Diamante + Ótimo na região 1 rende $90/s.
+- [x] [Claude] Nenhuma combinação rende menos que antes.
+- [x] [Claude] A Fênix Celestial continua em $500/s.
+- [x] [Claude] O ritmo simulado até a região 7 continua perto de 3 horas.
 - [ ] [Você] A tela Chances mostra os multiplicadores (2x, 3x...).
 
 **Caixotes**
-- [ ] [Claude] O prêmio muda com a região do caixote e não com a renda do jogador.
-- [ ] [Claude] O rebirth multiplica o prêmio.
+- [x] [Claude] O prêmio muda com a região do caixote e não com a renda do jogador.
+- [x] [Claude] O rebirth multiplica o prêmio.
 - [ ] [Você] Um caixote de uma região nova parece valer a viagem.
 
 **Venda de ovos**
-- [ ] [Claude] O ovo sai da mochila e paga o valor mostrado, uma vez só.
-- [ ] [Claude] Não dá para vender um ovo que está no slot, nem longe da loja.
+- [x] [Claude] O ovo sai da mochila e paga o valor mostrado, uma vez só.
+- [x] [Claude] Não dá para vender um ovo que está no slot, nem longe da loja.
 - [ ] [Você] As abas "Criaturas" e "Ovos" são fáceis de entender. Cancelar mantém o ovo.
 
 **Teclas nos slots**
-- [ ] [Claude] E segue e para de seguir; F coloca, substitui e guarda.
-- [ ] [Claude] Com ovo pronto, E choca. Ovo chocando não é substituído.
-- [ ] [Claude] Com a mochila cheia, F com a mão vazia avisa e não perde a criatura.
+- [x] [Claude] E segue e para de seguir; F coloca, substitui e guarda.
+- [x] [Claude] Com ovo pronto, E choca. Ovo chocando não é substituído.
+- [x] [Claude] Com a mochila cheia, F com a mão vazia avisa e não perde a criatura.
 - [ ] [Você] Os botões na tela funcionam no celular.
 
 **Bastão em quem está caído**
-- [ ] [Claude] Quem está caído, ou levantou há menos de 2 s, não é golpeado.
-- [ ] [Claude] Depois dos 2 s, volta a poder ser golpeado.
+- [x] [Claude] Quem está caído, ou levantou há menos de 2 s, não é golpeado.
+- [x] [Claude] Depois dos 2 s, volta a poder ser golpeado.
 - [ ] [2+] Dois jogadores batendo no mesmo não conseguem prendê-lo no chão.
 
 ## Etapa 2: parry

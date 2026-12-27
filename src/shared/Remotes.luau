@@ -11,7 +11,7 @@ local FUNCTIONS = {
 	"SetFollower", -- TempleService (itemId: string?) nil = nenhum
 	"StoreCreature", -- TempleService (itemId: string) tira do slot e devolve à mochila
 	"EquipBest", -- TempleService () maiores rendas nos slots
-	"SellCreature", -- TempleService (itemId: string)
+	"SellItem", -- TempleService (itemId: string) ovo ou criatura da mochila
 	"BuySlots", -- TempleService ()
 	"BuyTreadmill", -- SpeedService ()
 	"Rebirth", -- RebirthService ()

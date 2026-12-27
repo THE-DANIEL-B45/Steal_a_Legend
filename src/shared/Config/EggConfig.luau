@@ -2,8 +2,8 @@
 -- Chances entre 0 e 1. Em cada lista a soma precisa ser 1 (conferido em tests/run.luau).
 export type Rarity = { id: string, multiplier: number, chance: number }
 -- `hatchScale` multiplica o tempo de choque, sem passar do máximo da região.
-export type Modifier = { id: string, bonus: number, chance: number, hatchScale: number }
-export type Quality = { id: string, bonus: number, chance: number }
+export type Modifier = { id: string, multiplier: number, chance: number, hatchScale: number }
+export type Quality = { id: string, multiplier: number, chance: number }
 
 -- [TESTAR]
 local rarities: { Rarity } = {
@@ -17,20 +17,20 @@ local rarities: { Rarity } = {
 
 -- [TESTAR] "Nenhum" fica com o que sobra das outras chances.
 local modifiers: { Modifier } = {
-	{ id = "Nenhum", bonus = 0, chance = 1 - (1 / 25 + 1 / 75 + 1 / 250 + 1 / 1000), hatchScale = 1 },
-	{ id = "Secreto", bonus = 0.5, chance = 1 / 25, hatchScale = 1.25 },
-	{ id = "Diamante", bonus = 1, chance = 1 / 75, hatchScale = 1.5 },
-	{ id = "Cósmico", bonus = 3, chance = 1 / 250, hatchScale = 2 },
-	{ id = "Divino", bonus = 4, chance = 1 / 1000, hatchScale = 3 },
+	{ id = "Nenhum", multiplier = 1, chance = 1 - (1 / 25 + 1 / 75 + 1 / 250 + 1 / 1000), hatchScale = 1 },
+	{ id = "Secreto", multiplier = 2, chance = 1 / 25, hatchScale = 1.25 },
+	{ id = "Diamante", multiplier = 3, chance = 1 / 75, hatchScale = 1.5 },
+	{ id = "Cósmico", multiplier = 5, chance = 1 / 250, hatchScale = 2 },
+	{ id = "Divino", multiplier = 10, chance = 1 / 1000, hatchScale = 3 },
 }
 
 -- [TESTAR]
 local qualities: { Quality } = {
-	{ id = "Normal", bonus = 0, chance = 0.6 },
-	{ id = "Bom", bonus = 0.25, chance = 0.25 },
-	{ id = "Ótimo", bonus = 0.5, chance = 0.1 },
-	{ id = "Perfeito", bonus = 1, chance = 0.04 },
-	{ id = "Imaculado", bonus = 2, chance = 0.01 },
+	{ id = "Normal", multiplier = 1, chance = 0.6 },
+	{ id = "Bom", multiplier = 1.25, chance = 0.25 },
+	{ id = "Ótimo", multiplier = 1.5, chance = 0.1 },
+	{ id = "Perfeito", multiplier = 2, chance = 0.04 },
+	{ id = "Imaculado", multiplier = 4, chance = 0.01 },
 }
 
 local MINUTE, HOUR = 60, 3600

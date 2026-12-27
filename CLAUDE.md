@@ -34,7 +34,7 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - `src/server/DevTools.luau` creates `ServerStorage.Dev` in Studio only (the owner's guide is `Comandos_de_Teste.md`; keep it in step): `Dev:Invoke("hatchNow", player)`, `("hatchSlot", player, slot)`, `("giveMoney", player, n)`, `("giveVelocidade", player, n)`, `("setVelocidade", player, n)`, `("addCreature", player, id, quality)`, `("nightIn", seconds)`, `("setData", player, field, value)`, `("bossIn", seconds)`, `("resetData", player)`, `("setPass", player, key, owned)`, `("buyProduct", player, key, purchaseId?)`, `("call", "Service", "fn", ...)`. It returns copies: changing a returned table changes nothing in the game.
 - To test as a new player without touching the owner's save, set the attribute `TestData = true` on `ServerStorage` in Edit mode before Play: data stays in memory. Remove it afterwards.
 - `TutorialService` deduces the step from the player's state (`Formulas.nextTutorialStep`), so it never needs events from other services. While `isActive`, the bat works neither for nor against the player, who can only take their own tutorial egg; the guardian hits them normally. That egg has the `OnlyFor` attribute (UserId), and `EggPrompts` (client) removes it for everyone else.
-- Prizes go through `RewardService`, sized in seconds of income or treadmill gain. Never compute one from the balance.
+- Prizes go through `RewardService`, sized in seconds of income or treadmill gain. A permanent multiplier belongs in `EconomyService.getMultiplier` or `SpeedService.getMultiplier`, so income, prizes and crates all get it. Never compute one from the balance.
 - A `Prize` (Types) is plain config: `RewardService.claimPrize` delivers any of them, `PrizeText` describes them and `PrizeWindow` (client) lists them. Reuse these for new prizes. Eggs and creatures come from `Formulas.farthestRegion`.
 - `BoostService` owns the timed 2x. `getIncome` and `getGainPerSecond` stay without it, so it never inflates prizes. Reward days change at midnight in Brasília (`Formulas.dayNumber`).
 - `RebirthService` owns `rebirths`. A rebirth never touches the temple (slots, creatures, hatching eggs), by the owner's decision. Its multipliers are already inside `getIncome` and `getGainPerSecond`, so prizes scale with them; a single creature's income (`Formulas.incomePerSecond`) never includes them. Slot and treadmill prices assume the rebirths: after changing any of them, check the pace again.
@@ -59,7 +59,7 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - Studio falls back to in-memory data when DataStore API access is off, with a warning.
 - Rojo can miss a file replaced by `perl -i` or `sed -i`. If a script is missing or old in Studio, rewrite the file.
 - An item exists once in `PlayerData.items`; its `slot` field says where it is. `slot` nil means the **Roblox Backpack**: `InventoryTools` mirrors those items as Tools. There is no custom inventory screen, by the owner's decision.
-- `SlotPrompts` (client) shows place, replace or hatch near the player's own slots (E) and follow (F); `TempleService` validates again using the Tool in hand.
+- `SlotPrompts` (client) keeps one meaning per key near the player's own slots, because many children don't read the prompt: E follows, unfollows or hatches; F places, replaces or stores. `TempleService` validates again using the Tool in hand.
 - Upgrades are bought on signs in the base (`UpgradeSigns`), never in a menu, by the owner's decision. Server parts, client-side `SurfaceGui` with `Adornee`.
 - Money, income and Velocidade are always shown as whole numbers, through `shared/Format`.
 - Subagents edit only their own area (see `MVP_Plano.md`); the coordinator owns `src/shared`, `Main` and `Contracts`.
@@ -80,9 +80,9 @@ Steal an egg from a region in the corridor, which wakes its guardian; escape to 
 
 - **Two separate speed values.** *Velocidade* is an attribute (treadmill, rewards) that can grow huge and only decides whether a guardian can catch the player. *Multiplicador de movimento* comes from the following creature and is the only one that changes actual walking speed. Never feed Velocidade into `WalkSpeed`.
 - **Guardian speed is relative** to the chased player's current movement speed. At or above the region's Velocidade requirement, it runs slightly slower than the player, so it never catches someone who keeps running but does hit anyone who stops; below it, it closes in faster the larger the gap. The movement multiplier must not change a chase's outcome.
-- **Income multipliers add, not multiply:** `income/s = biome base × (rarity + modifier bonus + quality bonus)`.
+- **Income multipliers multiply:** `income/s = biome base × rarity × modifier × quality`.
 - **Three separate rolls:** rarity and modifier are rolled when eggs renew at night; quality is rolled when the egg cracks. Egg appearance shows biome and rarity, never the creature.
-- **Rewards scale with income per second** (or treadmill gain per second for Velocidade), never with the current balance. This covers crates, boss, Índice and other rewards.
+- **Rewards scale with income per second** (or treadmill gain per second for Velocidade), never with the current balance. This covers boss, Índice and other rewards. Crates use the typical gain of their own region (`Formulas.crateGains`) times the player's permanent multipliers.
 - **Guardian hits:** both hits push and knock the player down. The first drops the egg with a 10 s timer and frees the guardian (next thief or back to the nest; it returns if the egg is recovered); the second returns the egg to the nest. The count resets when the egg returns to the nest or changes owner. Bat hits don't count.
 - **A follower stays in its slot** and keeps earning; replacing it in the slot stops it following.
 - **Night (every 5 min)** is the only time eggs respawn. It returns everyone to base, and carried stolen eggs are lost.

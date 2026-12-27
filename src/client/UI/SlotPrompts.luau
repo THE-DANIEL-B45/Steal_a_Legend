@@ -1,6 +1,7 @@
 --!strict
 -- Opções que aparecem ao chegar perto de um slot do próprio templo.
--- E: chocar, colocar ou substituir. F: pedir para a criatura seguir ou parar de seguir.
+-- Cada tecla faz sempre a mesma coisa, porque muita gente não lê o aviso:
+-- E: seguir ou parar de seguir, e chocar o ovo pronto. F: colocar, substituir ou guardar.
 -- Ficam no cliente para os outros jogadores não as verem; o servidor confere tudo de novo.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -17,14 +18,14 @@ local request = require(script.Parent.request)
 type Action = { text: string, object: string, holdSeconds: number, run: () -> () }
 type SlotPrompt = { prompt: ProximityPrompt, action: Action? }
 
-local FOLLOW_OFFSET = Vector2.new(0, -80) -- acima da opção do E, para as duas caberem
+local ITEM_OFFSET = Vector2.new(0, -80) -- acima da opção do E, para as duas caberem
 
 local SlotPrompts = {}
 
 local player = Players.LocalPlayer
 local state: Types.PlayerState?
-local itemPrompts: { [number]: SlotPrompt } = {}
-local followPrompts: { [number]: SlotPrompt } = {}
+local creaturePrompts: { [number]: SlotPrompt } = {} -- E
+local itemPrompts: { [number]: SlotPrompt } = {} -- F
 local waiting = false -- pedido em andamento
 
 local function getHeldItem(current: Types.PlayerState): Types.Item?
@@ -35,8 +36,11 @@ local function getHeldItem(current: Types.PlayerState): Types.Item?
 	return if item and not item.slot then item else nil
 end
 
-local function getItemAction(slot: number, occupant: Types.Item?, held: Types.Item?): Action?
-	if occupant and occupant.kind == "egg" then
+local function getCreatureAction(slot: number, occupant: Types.Item?, followerId: string?): Action?
+	if not occupant then
+		return nil
+	end
+	if occupant.kind == "egg" then
 		-- hatchAt vem do relógio do servidor, não do aparelho do jogador.
 		if not occupant.hatchAt or occupant.hatchAt > Workspace:GetServerTimeNow() then
 			return nil
@@ -50,8 +54,33 @@ local function getItemAction(slot: number, occupant: Types.Item?, held: Types.It
 			end,
 		}
 	end
-	if not held then
+	local following = followerId == occupant.id
+	return {
+		text = if following then "Parar de seguir" else "Seguir",
+		object = ItemText.title(occupant),
+		holdSeconds = 0,
+		run = function()
+			request("SetFollower", if following then nil else occupant.id)
+		end,
+	}
+end
+
+local function getItemAction(slot: number, occupant: Types.Item?, held: Types.Item?): Action?
+	if occupant and occupant.kind == "egg" then
 		return nil
+	end
+	if not held then
+		if not occupant then
+			return nil
+		end
+		return {
+			text = "Guardar na mochila",
+			object = ItemText.title(occupant),
+			holdSeconds = 0,
+			run = function()
+				request("StoreCreature", occupant.id)
+			end,
+		}
 	end
 	return {
 		text = if occupant
@@ -62,21 +91,6 @@ local function getItemAction(slot: number, occupant: Types.Item?, held: Types.It
 		holdSeconds = if occupant then EconomyConfig.slotReplaceHoldSeconds else 0,
 		run = function()
 			request("PlaceItem", slot)
-		end,
-	}
-end
-
-local function getFollowAction(occupant: Types.Item?, followerId: string?): Action?
-	if not occupant or occupant.kind ~= "creature" then
-		return nil
-	end
-	local following = followerId == occupant.id
-	return {
-		text = if following then "Parar de seguir" else "Seguir",
-		object = ItemText.title(occupant),
-		holdSeconds = 0,
-		run = function()
-			request("SetFollower", if following then nil else occupant.id)
 		end,
 	}
 end
@@ -109,10 +123,10 @@ local function getPrompt(list: { [number]: SlotPrompt }, slot: number, pad: Inst
 		entry.prompt:Destroy()
 	end
 	entry = createPrompt(pad)
-	if list == followPrompts then
+	if list == itemPrompts then
 		entry.prompt.KeyboardKeyCode = Enum.KeyCode.F
 		entry.prompt.GamepadKeyCode = Enum.KeyCode.ButtonY
-		entry.prompt.UIOffset = FOLLOW_OFFSET
+		entry.prompt.UIOffset = ITEM_OFFSET
 	end
 	list[slot] = entry
 	return entry
@@ -149,8 +163,8 @@ function SlotPrompts.tick()
 	for slot = 1, current.slotCount + current.extraSlots do
 		local pad = base:FindFirstChild(`Slot{slot}`)
 		if pad then
+			show(getPrompt(creaturePrompts, slot, pad), getCreatureAction(slot, bySlot[slot], current.followerId))
 			show(getPrompt(itemPrompts, slot, pad), getItemAction(slot, bySlot[slot], held))
-			show(getPrompt(followPrompts, slot, pad), getFollowAction(bySlot[slot], current.followerId))
 		end
 	end
 end

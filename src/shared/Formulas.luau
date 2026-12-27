@@ -11,6 +11,7 @@ local PlayerConfig = require("./Config/PlayerConfig")
 local RebirthConfig = require("./Config/RebirthConfig")
 local RegionConfig = require("./Config/RegionConfig")
 local RewardConfig = require("./Config/RewardConfig")
+local SpeedConfig = require("./Config/SpeedConfig")
 local TutorialConfig = require("./Config/TutorialConfig")
 local Types = require("./Types")
 
@@ -74,12 +75,17 @@ function Formulas.rollCreature(regionId: number, rarity: string, roll: number): 
 	return options[math.min(math.floor(roll * #options) + 1, #options)]
 end
 
--- Os bônus se somam; não se multiplicam.
 function Formulas.incomePerSecond(regionId: number, rarity: string, modifier: string, quality: string): number
-	local total = find(EggConfig.rarities :: any, rarity).multiplier
-		+ find(EggConfig.modifiers :: any, modifier).bonus
-		+ find(EggConfig.qualities :: any, quality).bonus
-	return RegionConfig[regionId].baseIncome * total
+	return RegionConfig[regionId].baseIncome
+		* find(EggConfig.rarities :: any, rarity).multiplier
+		* find(EggConfig.modifiers :: any, modifier).multiplier
+		* find(EggConfig.qualities :: any, quality).multiplier
+end
+
+-- Um ovo vale como se a criatura dele saísse com a qualidade mais comum.
+function Formulas.itemSellValue(item: Types.Item): number
+	local quality = if item.kind == "creature" then item.quality else EggConfig.qualities[1].id
+	return Formulas.sellValue(Formulas.incomePerSecond(item.regionId, item.rarity, item.modifier, quality))
 end
 
 function Formulas.sellValue(incomePerSecond: number): number
@@ -136,6 +142,13 @@ end
 -- O que uma criatura Comum da região, sem bônus, tira em `breakSeconds`.
 function Formulas.crateHealth(regionId: number): number
 	return Formulas.crateDamage(RegionConfig[regionId].baseIncome) * CrateConfig.breakSeconds
+end
+
+-- Renda e ganho da esteira de um jogador típico da região, sem multiplicadores: a base do prêmio.
+function Formulas.crateGains(regionId: number): (number, number)
+	local levels = SpeedConfig.treadmillLevels
+	return RegionConfig[regionId].baseIncome * CrateConfig.typicalCommons,
+		levels[math.min(regionId, #levels)].gainPerSecond
 end
 
 -- Quem causou dano suficiente para o prêmio. Se ninguém chegou ao mínimo (muita gente no mesmo

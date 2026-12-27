@@ -172,7 +172,7 @@ local function buildPlaza(parent: Instance)
 	-- O cliente abre a janela de venda ao acionar este botão.
 	local shopPrompt = Instance.new("ProximityPrompt")
 	shopPrompt.Name = "ShopPrompt"
-	shopPrompt.ActionText = "Vender criaturas"
+	shopPrompt.ActionText = "Vender"
 	shopPrompt.ObjectText = "Loja"
 	shopPrompt.MaxActivationDistance = EconomyConfig.shopDistance
 	shopPrompt.RequiresLineOfSight = false

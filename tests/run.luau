@@ -33,7 +33,26 @@ local function near(actual, expected, tolerance)
 end
 
 test("renda do exemplo do GDD", function()
-	near(Formulas.incomePerSecond(1, "Raro", "Diamante", "Ótimo"), 35)
+	near(Formulas.incomePerSecond(1, "Raro", "Diamante", "Ótimo"), 90)
+	near(Formulas.incomePerSecond(1, "Mítico", "Divino", "Perfeito"), 1600)
+end)
+
+test("multiplicar nunca rende menos do que a soma antiga", function()
+	local modifiers = { Nenhum = 0, Secreto = 0.5, Diamante = 1, ["Cósmico"] = 3, Divino = 4 }
+	local qualities = { Normal = 0, Bom = 0.25, ["Ótimo"] = 0.5, Perfeito = 1, Imaculado = 2 }
+	for _, rarity in EggConfig.rarities do
+		for modifier, a in modifiers do
+			for quality, b in qualities do
+				local old = 10 * (rarity.multiplier + a + b)
+				assert(Formulas.incomePerSecond(1, rarity.id, modifier, quality) >= old, `{rarity.id} {modifier} {quality}`)
+			end
+		end
+	end
+end)
+
+test("ovo é vendido como a criatura dele com qualidade Normal", function()
+	near(Formulas.itemSellValue({ kind = "egg", id = "a", regionId = 1, rarity = "Raro", modifier = "Diamante" }), 300)
+	near(Formulas.itemSellValue({ kind = "creature", id = "a", creatureId = "x", regionId = 1, rarity = "Raro", modifier = "Diamante", quality = "Ótimo" } :: any), 450)
 end)
 
 test("venda vale 5x a renda", function()
@@ -184,6 +203,16 @@ test("caixote: Comum da região leva 15 s; mais forte, menos", function()
 		assert(health / Formulas.crateDamage(Formulas.incomePerSecond(regionId, "Mítico", "Nenhum", "Normal")) < 2)
 	end
 	near(Formulas.crateDamage(1000), 100)
+end)
+
+test("prêmio do caixote cresce com a região", function()
+	local previousMoney, previousGain = 0, 0
+	for regionId in RegionConfig do
+		local money, gain = Formulas.crateGains(regionId)
+		assert(money > previousMoney and gain > previousGain, `região {regionId}`)
+		previousMoney, previousGain = money, gain
+	end
+	near(Formulas.crateGains(5) / Formulas.crateGains(1), 625)
 end)
 
 test("prêmio do caixote exige 15% do dano", function()

@@ -53,19 +53,24 @@ function RewardService.claimPrize(player: Player, prize: Types.Prize, markClaime
 	return { ok = true }
 end
 
-function RewardService.givePrize(player: Player, prize: Types.Prize): string
+function RewardService.givePrize(player: Player, prize: Types.Prize, crateRegion: number?): string
 	local data = services.DataService.get(player)
 	if not data then
 		return ""
 	end
 	local regionId = Formulas.farthestRegion(data.items)
-	local income = services.EconomyService.getIncome(player)
-	local text = PrizeText.describe(prize, income, services.SpeedService.getGainPerSecond(player), regionId)
+	local economy, speed = services.EconomyService, services.SpeedService
+	local income, gain = economy.getIncome(player), speed.getGainPerSecond(player)
+	if crateRegion then
+		local typicalIncome, typicalGain = Formulas.crateGains(crateRegion)
+		income, gain = typicalIncome * economy.getMultiplier(player), typicalGain * speed.getMultiplier(player)
+	end
+	local text = PrizeText.describe(prize, income, gain, regionId)
 	if prize.moneySeconds then
-		RewardService.giveMoney(player, prize.moneySeconds)
+		economy.addMoney(player, Formulas.moneyReward(income, prize.moneySeconds))
 	end
 	if prize.velocidadeSeconds then
-		RewardService.giveVelocidade(player, prize.velocidadeSeconds)
+		speed.addVelocidade(player, Formulas.velocidadeReward(gain, prize.velocidadeSeconds))
 	end
 	if prize.boostSeconds then
 		services.BoostService.add(player, prize.boostSeconds)
