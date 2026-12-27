@@ -68,8 +68,8 @@
       "name": "esteira4",
       "className": "SurfaceAppearance",
       "properties": {
-        "ColorMap": "rbxassetid://75393924951639",
-        "EmissiveMaskContent": "rbxassetid://75393924951639",
+        "ColorMap": "rbxassetid://105488780839290",
+        "EmissiveMaskContent": "rbxassetid://105488780839290",
         "EmissiveStrength": 0
       }
     },

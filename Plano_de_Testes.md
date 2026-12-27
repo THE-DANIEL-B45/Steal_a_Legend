@@ -170,6 +170,7 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Nascer no círculo, subir a escada e andar até o fundo do último templo.
 - [x] [Claude] As 7 esteiras, a compra em cima da esteira e a volta ao nível 1 no rebirth.
 - [x] [Claude] Subir na esteira ao chegar perto, ficar nela com uma tecla de andar apertada, sair com o pulo e soltar no teleporte.
+- [x] [Claude] A lona rola para trás de quem corre, e as 7 esteiras têm as cores e o brilho do arquivo (lava acesa na 4ª).
 - [ ] [Você] A grama, as paredes e as pedras da zona segura estão como no molde.
 - [ ] [Você] A distância em que a esteira puxa o jogador está boa, sem puxar quem só queria passar.
 - [ ] [Você] Entrar na esteira e pular dela no celular.

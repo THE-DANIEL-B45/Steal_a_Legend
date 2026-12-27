@@ -81,8 +81,8 @@ def shader(material):
     return next(n for n in material.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
 
 
-def image_of(material):
-    link = shader(material).inputs["Base Color"].links
+def image_of(material, channel="Base Color"):
+    link = shader(material).inputs[channel].links
     node = link[0].from_node if link else None
     while node and node.type != "TEX_IMAGE":
         node = next((s.links[0].from_node for s in node.inputs if s.links), None)
@@ -103,13 +103,41 @@ def srgb(value):
     return value * 12.92 if value <= 0.0031308 else 1.055 * value ** (1 / 2.4) - 0.055
 
 
+# Em alguns materiais que brilham (lava, brasas), a cor comum é preta e a de verdade está só na emissão.
+def color_of(material):
+    channel = "Emission Color" if kind(material) == "Glow" else "Base Color"
+    return shader(material).inputs[channel].default_value[:3]
+
+
+# A imagem do material já somada à do brilho dela: no jogo só existe uma.
+def lit_image(material):
+    image, glow = image_of(material), image_of(material, "Emission Color")
+    strength = shader(material).inputs["Emission Strength"].default_value
+    if not glow or strength <= 0:
+        return image
+    def linear(source):
+        pixels = numpy.array(source.pixels[:]).reshape(source.size[1], source.size[0], 4)[:, :, :3]
+        return numpy.where(pixels <= 0.04045, pixels / 12.92, ((pixels + 0.055) / 1.055) ** 2.4)
+    base, light = linear(image), linear(glow)
+    if base.shape != light.shape:
+        rows = numpy.arange(base.shape[0]) * light.shape[0] // base.shape[0]
+        columns = numpy.arange(base.shape[1]) * light.shape[1] // base.shape[1]
+        light = light[rows][:, columns]
+    total = numpy.clip(base + light * strength, 0, 1)
+    total = numpy.where(total <= 0.0031308, total * 12.92, 1.055 * total ** (1 / 2.4) - 0.055)
+    lit = bpy.data.images.new(material.name + "_lit", image.size[0], image.size[1])
+    lit.pixels = numpy.dstack([total, numpy.ones(total.shape[:2])]).astype(numpy.float32).ravel()
+    lit.pack()
+    return lit
+
+
 # Lista de cores do modelo; cada uma vira um quadrado da textura.
 class Palette:
     def __init__(self, name):
         self.name, self.colors = name, []
 
     def uv(self, material):
-        color = tuple(round(srgb(max(0, c)), 3) for c in shader(material).inputs["Base Color"].default_value[:3])
+        color = tuple(round(srgb(max(0, c)), 3) for c in color_of(material))
         if color not in self.colors:
             self.colors.append(color)
         index = self.colors.index(color)
@@ -253,7 +281,7 @@ def export(name, parts, palette, extra):
             data.to_mesh(joined)
             data.free()
             joined.materials.clear()
-            image = image_of(chosen[0].materials[0]) if group == "Belt" or group.startswith("Image") else None
+            image = lit_image(chosen[0].materials[0]) if group == "Belt" or group.startswith("Image") else None
             joined.materials.append(textured(group, image) if image else base)
             joined.polygons.foreach_set("material_index", [0] * len(joined.polygons))
             low, high = bounds(joined)

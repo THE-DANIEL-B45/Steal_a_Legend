@@ -150,7 +150,7 @@ local function moveBelts(deltaTime: number)
 			local belt = base:GetAttribute("OwnerUserId") == owner.UserId and base:FindFirstChild("Treadmill")
 			if belt and root and isOver(belt, root, 0) then
 				for _, texture in base:QueryDescendants("Texture") do
-					texture.OffsetStudsV = (texture.OffsetStudsV + SceneryConfig.beltSpeed * deltaTime) % texture.StudsPerTileV
+					texture.OffsetStudsV = (texture.OffsetStudsV - SceneryConfig.beltSpeed * deltaTime) % texture.StudsPerTileV
 				end
 			end
 		end
