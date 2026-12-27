@@ -1,0 +1,104 @@
+{
+  "className": "Folder",
+  "children": [
+    {
+      "name": "loja",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://89915955184149",
+        "EmissiveMaskContent": "rbxassetid://89915955184149",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "amuletos",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://81114449090662",
+        "EmissiveMaskContent": "rbxassetid://81114449090662",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "fusao",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://98282757924984",
+        "EmissiveMaskContent": "rbxassetid://98282757924984",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "slots",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://86243966934397",
+        "EmissiveMaskContent": "rbxassetid://86243966934397",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "templo5",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://97840175392625",
+        "EmissiveMaskContent": "rbxassetid://97840175392625",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "templo6",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://75925201901065",
+        "EmissiveMaskContent": "rbxassetid://75925201901065",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "esteira3",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://133622973754249",
+        "EmissiveMaskContent": "rbxassetid://133622973754249",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "esteira4",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://75393924951639",
+        "EmissiveMaskContent": "rbxassetid://75393924951639",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "esteira5",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://124423071344715",
+        "EmissiveMaskContent": "rbxassetid://124423071344715",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "esteira6",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://80063204994829",
+        "EmissiveMaskContent": "rbxassetid://80063204994829",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "esteira7",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://84978310371272",
+        "EmissiveMaskContent": "rbxassetid://84978310371272",
+        "EmissiveStrength": 0
+      }
+    }
+  ]
+}

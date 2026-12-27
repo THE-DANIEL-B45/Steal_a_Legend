@@ -3,9 +3,9 @@
 return table.freeze({
 	baseCount = 8,
 	plazaWidth = 264, -- lado a lado das bases
-	plazaDepth = 104, -- do fundo das bases até a linha segura
+	plazaDepth = 116, -- da linha segura até a parede do fundo; o maior templo termina 2 studs antes
+	baseCenterZ = 72,
 	baseWidth = 26,
-	baseDepth = 64,
 	baseSpacing = 32, -- entre os centros de bases vizinhas
 	corridorWidth = 80,
 	regionLength = 90,

@@ -13,7 +13,7 @@ local Kit = require(script.Parent.Kit)
 local findBase = require(script.Parent.findBase)
 local request = require(script.Parent.request)
 
-local PIXELS_PER_STUD = 45
+local PIXELS_PER_STUD = 66
 local MAX_DISTANCE = 45
 
 type Sign = { gui: SurfaceGui, title: TextLabel, details: TextLabel, button: TextButton }

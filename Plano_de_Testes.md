@@ -163,6 +163,20 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Cada modificador parece mais especial que o anterior.
 - [ ] [Você] No celular, com várias bases cheias, sem travar.
 
+## Lojas, templos e esteiras da artista
+- [x] [Claude] As três lojas no lugar, sem a placa "Vender" e com a máquina de fusão em inglês.
+- [x] [Claude] Os 6 templos, comprando um a um; as criaturas vão junto quando os slots mudam de lugar.
+- [x] [Claude] Os slots do passe cabem em todos os templos (regra testada nos 6; vistos no jogo no 1º, no 4º e no 6º).
+- [x] [Claude] Nascer no círculo, subir a escada e andar até o fundo do último templo.
+- [x] [Claude] As 7 esteiras, a compra em cima da esteira e a volta ao nível 1 no rebirth.
+- [x] [Claude] Subir na esteira ao chegar perto, ficar nela com uma tecla de andar apertada, sair com o pulo e soltar no teleporte.
+- [ ] [Você] A distância em que a esteira puxa o jogador está boa, sem puxar quem só queria passar.
+- [ ] [Você] Entrar na esteira e pular dela no celular.
+- [ ] [Você] Abrir as três lojas, vender e fundir em uma partida normal.
+- [ ] [2+] Ver outro jogador correndo na esteira dele.
+- [ ] [2+] Várias bases com o último templo, no celular, sem travar.
+- [ ] [Você] Aparece tudo certo no jogo publicado.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.

@@ -100,6 +100,7 @@ local function buyTreadmill(player: Player): Types.Result
 		return { ok = false, message = "Dinheiro insuficiente." }
 	end
 	data.treadmillLevel += 1
+	services.WorldService.setTreadmillLevel(player, data.treadmillLevel)
 	services.DataService.markChanged(player)
 	return { ok = true }
 end
@@ -132,6 +133,10 @@ function SpeedService.playerReady(player: Player)
 			SpeedService.refreshWalkSpeed(player)
 		end),
 	}
+	local data = services.DataService.get(player)
+	if data then
+		services.WorldService.setTreadmillLevel(player, data.treadmillLevel)
+	end
 	SpeedService.refreshWalkSpeed(player)
 end
 
@@ -164,6 +169,7 @@ function SpeedService.reset(player: Player)
 	if data then
 		data.velocidade = PlayerConfig.startVelocidade
 		data.treadmillLevel = 1
+		services.WorldService.setTreadmillLevel(player, 1)
 		services.DataService.markChanged(player)
 	end
 end

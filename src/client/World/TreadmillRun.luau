@@ -1,0 +1,168 @@
+--!strict
+-- Quem chega perto da própria esteira sobe nela e corre no lugar, de frente para o painel, até pular.
+-- Só mexe no personagem local; o servidor confere sozinho quem está em cima da esteira.
+-- Também faz andar a lona das esteiras em uso, de qualquer jogador.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+
+local SceneryConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("SceneryConfig"))
+local findBase = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("findBase"))
+
+local MAX_HEIGHT = 7 -- da lona ao centro do corpo
+local MAX_PULL = 7 -- mais longe que isso, alguém levou o jogador embora (noite, chefe): solta
+local EXIT_SECONDS = 0.7 -- pulo para fora
+local AFTER_CONTROLS = Enum.RenderPriority.Character.Value + 1
+
+type Run = { humanoid: Humanoid, root: BasePart, target: CFrame, track: AnimationTrack? }
+
+local TreadmillRun = {}
+
+local player = Players.LocalPlayer
+local run: Run?
+local armed = true -- depois de sair, só sobe de novo se antes se afastar
+local exitUntil = 0
+local exitDirection = Vector3.zero
+
+local function getBody(owner: Player): (Humanoid?, BasePart?)
+	local character = owner.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if humanoid and humanoid.Health > 0 and root and root:IsA("BasePart") then
+		return humanoid, root
+	end
+	return nil, nil
+end
+
+local function isOver(belt: BasePart, root: BasePart, margin: number): boolean
+	local offset = belt.CFrame:PointToObjectSpace(root.Position)
+	return math.abs(offset.X) <= belt.Size.X / 2 + margin
+		and math.abs(offset.Z) <= belt.Size.Z / 2 + margin
+		and offset.Y > 0
+		and offset.Y < MAX_HEIGHT
+end
+
+local function playRun(humanoid: Humanoid): AnimationTrack?
+	local character = humanoid.Parent
+	local animate = character and character:FindFirstChild("Animate")
+	local folder = animate and animate:FindFirstChild("run")
+	local animation = folder and folder:FindFirstChildWhichIsA("Animation")
+	local animator = humanoid:FindFirstChildOfClass("Animator")
+	if not animation or not animator then
+		return nil
+	end
+	local track = animator:LoadAnimation(animation)
+	track.Looped = true
+	track.Priority = Enum.AnimationPriority.Movement
+	track:Play(0.15, 1, SceneryConfig.runAnimationSpeed)
+	return track
+end
+
+local function stop()
+	local current = run
+	run = nil
+	armed = false
+	if current then
+		if current.track then
+			current.track:Stop(0.15)
+			current.track:Destroy()
+		end
+		current.humanoid.AutoRotate = true
+	end
+end
+
+local function start(belt: BasePart, humanoid: Humanoid, root: BasePart)
+	-- A esteira olha para o templo, que fica no +Z da base.
+	local height = belt.Size.Y / 2 + humanoid.HipHeight + root.Size.Y / 2
+	if humanoid.RigType == Enum.HumanoidRigType.R6 then
+		height += 2 -- no R6, HipHeight não conta as pernas
+	end
+	humanoid.AutoRotate = false
+	run = {
+		humanoid = humanoid,
+		root = root,
+		target = belt.CFrame * CFrame.new(0, height, 0) * CFrame.Angles(0, math.pi, 0),
+		track = playRun(humanoid),
+	}
+end
+
+local function jumpOff()
+	local current = run
+	stop()
+	if current then
+		-- Para o lado do círculo, onde o caminho está livre.
+		exitDirection = -current.target.RightVector
+		exitUntil = os.clock() + EXIT_SECONDS
+	end
+end
+
+local function update()
+	local humanoid, root = getBody(player)
+	local base = findBase()
+	local belt = base and base:FindFirstChild("Treadmill")
+	if not humanoid or not root or not belt or not belt:IsA("BasePart") then
+		stop()
+		return
+	end
+	local current = run
+	if not current then
+		if not isOver(belt, root, SceneryConfig.runMargin) then
+			armed = true
+		elseif armed and humanoid.WalkSpeed > 0 and not root.Anchored then
+			start(belt, humanoid, root)
+		end
+		return
+	end
+	if current.humanoid ~= humanoid or (root.Position - current.target.Position).Magnitude > MAX_PULL then
+		stop()
+		return
+	end
+	if humanoid.Jump or humanoid:GetState() == Enum.HumanoidStateType.Jumping then
+		jumpOff()
+		return
+	end
+	root.CFrame = root.CFrame:Lerp(current.target, 0.35)
+	root.AssemblyLinearVelocity = Vector3.zero
+	root.AssemblyAngularVelocity = Vector3.zero
+end
+
+-- Depois dos controles, para as teclas de andar não tirarem o jogador da esteira.
+local function control()
+	local humanoid = getBody(player)
+	if not humanoid then
+		return
+	elseif run then
+		humanoid:Move(Vector3.zero)
+	elseif os.clock() < exitUntil and humanoid.MoveDirection.Magnitude < 0.1 then
+		humanoid:Move(exitDirection)
+	end
+end
+
+local function moveBelts(deltaTime: number)
+	local map = Workspace:FindFirstChild("Map")
+	if not map then
+		return
+	end
+	for _, owner in Players:GetPlayers() do
+		local _, root = getBody(owner)
+		for _, base in if root then map:GetChildren() else {} do
+			local belt = base:GetAttribute("OwnerUserId") == owner.UserId and base:FindFirstChild("Treadmill")
+			if belt and root and isOver(belt, root, 0) then
+				for _, texture in base:QueryDescendants("Texture") do
+					texture.OffsetStudsV = (texture.OffsetStudsV + SceneryConfig.beltSpeed * deltaTime) % texture.StudsPerTileV
+				end
+			end
+		end
+	end
+end
+
+function TreadmillRun.start()
+	RunService:BindToRenderStep("TreadmillRun", AFTER_CONTROLS, function(deltaTime)
+		control()
+		moveBelts(deltaTime)
+	end)
+	RunService.PreSimulation:Connect(update)
+end
+
+return TreadmillRun

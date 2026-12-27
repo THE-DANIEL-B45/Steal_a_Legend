@@ -1,0 +1,469 @@
+# Exporta o cenário da artista (lojas, templos, slots e esteiras), sem salvar nada no .blend:
+#   blender -b --disable-autoexec <arquivo.blend> --python tools/exportar_cenario.py -- <raiz do projeto> <lojas|templos|esteiras>
+# Gera build/fada/<id>.glb (a pasta é a liberada no Studio para envio) e src/server/World/Scenery/<id>.luau
+# (lugar e tamanho de cada peça, e as caixas de colisão).
+#
+# Cada modelo vira poucas malhas, com uma textura só, a paleta. O nome da malha diz o que ela é:
+# Solid (comum), Glow (brilha), Clear34 (vidro com 34% de opacidade), Image (tem imagem própria),
+# Belt (lona da esteira) e os grupos de GROUPS.
+import math
+import os
+import re
+import sys
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+ROOT, FILE = sys.argv[-2:]
+MAX_TRIANGLES = 12000  # por malha; o Roblox recusa acima de 20 mil
+GLOW = 0.6  # emissão a partir da qual o material brilha no jogo
+FONT = "C:/Windows/Fonts/ariblk.ttf"  # a mesma dos letreiros da artista
+TILE = 8  # pixels de cada cor na paleta
+
+SHOPS = {
+    "loja": ["Stall", "Decor", "Medieval_Items"],
+    "amuletos": ["2_Loja_Rituais"],
+    "fusao": ["3_Loja_Fusao"],
+}
+# Nada de texto em português dentro do modelo: ele não pode ser traduzido.
+SKIP = r"^Sign_Loja_Counter$"
+# objeto, material, área (x mínimo, x máximo, z mínimo, z máximo) e o texto novo.
+TEXTS = [
+    ("Fusion_Panel_Front", "Fus_Txt_Cyan", (0.35, 1.6, 5.69, 6.0), "INSERT"),
+    ("Fusion_Panel_Front", "Fus_Txt_Cyan", (0.35, 1.6, 5.4, 5.69), "2 ITEMS"),
+    ("Fusion_Panel_Front", "Fus_Txt_Green", (2.2, 4.0, 5.5, 5.9), "READY!"),
+    ("Fusion_Panel_Front", "Fus_Txt_Cyan", (0.8, 3.4, 4.45, 4.9), "FUSION 100%!"),
+    ("Fusion_Core", "Fus_Txt_Cyan", (-1, 1, 7.9, 8.4), "CORE"),
+    ("Fusion_Output", "Fus_Brown", (0.2, 3.4, 3.2, 3.6), "FINAL PRODUCT"),
+]
+# Partes do templo que o jogo move ou trata à parte.
+GROUPS = {
+    "SignTreadmill": r"Upgrade_Sign_R$",
+    # Com colisão, para a câmera não ficar em cima do telhado.
+    "Roof": r"(Roof|Roof_Crest|Pediments|Pediment_Relief|Palmette|Pegasus|Victory_..|Griffin_..)$",
+}
+TEMPLE_SKIP = r"(Conveyor|Slot_\d+)$"  # a esteira e os slots são modelos à parte
+TEMPLE_BOXES = r"(Column_\w+|Fallen_Column_[1-4]|Sign_Post_[LR]|Wall_\w+|Pedestal_[LR]|Fountain_\w+|Brazier_[LR]|Upgrade_Sign_L)$"
+
+scene = bpy.context.scene
+objects = bpy.data.objects
+# Blender (frente -Y, cima Z) para Roblox (frente -Z, cima Y).
+AXES = Matrix(((-1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+TURN = Matrix.Rotation(math.pi, 4, "Z")  # o exportador glTF já troca os eixos; falta virar a frente
+
+
+def reveal(layer):
+    layer.exclude = layer.hide_viewport = layer.collection.hide_viewport = False
+    for child in layer.children:
+        reveal(child)
+
+
+reveal(bpy.context.view_layer.layer_collection)
+for o in objects:
+    o.hide_viewport = False
+scene.frame_set(1)
+bpy.context.view_layer.update()
+graph = bpy.context.evaluated_depsgraph_get()
+
+
+def fmt(value):
+    text = f"{value:.3f}".rstrip("0").rstrip(".")
+    return "0" if text in ("-0", "") else text
+
+
+def row(values):
+    return "{ " + ", ".join(fmt(v) for v in values) + " }"
+
+
+def shader(material):
+    return next(n for n in material.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+
+
+def image_of(material):
+    link = shader(material).inputs["Base Color"].links
+    node = link[0].from_node if link else None
+    while node and node.type != "TEX_IMAGE":
+        node = next((s.links[0].from_node for s in node.inputs if s.links), None)
+    return node and node.image
+
+
+def kind(material):
+    if image_of(material):
+        return "Belt" if material.name.startswith("Belt_Tile") else "Image_" + material.name
+    node = shader(material)
+    alpha = node.inputs["Alpha"].default_value
+    if alpha < 1:
+        return f"Clear{round(alpha * 100)}"
+    return "Glow" if node.inputs["Emission Strength"].default_value >= GLOW else "Solid"
+
+
+def srgb(value):
+    return value * 12.92 if value <= 0.0031308 else 1.055 * value ** (1 / 2.4) - 0.055
+
+
+# Lista de cores do modelo; cada uma vira um quadrado da textura.
+class Palette:
+    def __init__(self, name):
+        self.name, self.colors = name, []
+
+    def uv(self, material):
+        color = tuple(round(srgb(max(0, c)), 3) for c in shader(material).inputs["Base Color"].default_value[:3])
+        if color not in self.colors:
+            self.colors.append(color)
+        index = self.colors.index(color)
+        return ((index % 16 + 0.5) / 16, (index // 16 + 0.5) / 16)
+
+    def material(self):
+        assert len(self.colors) <= 256
+        size = 16 * TILE
+        image = bpy.data.images.new(self.name + "_palette", size, size)
+        pixels = []
+        for y in range(size):
+            for x in range(size):
+                index = y // TILE * 16 + x // TILE
+                pixels += (*(self.colors[index] if index < len(self.colors) else (1, 1, 1)), 1)
+        image.pixels = pixels
+        image.pack()
+        return textured(self.name, image)
+
+
+def textured(name, image):
+    material = bpy.data.materials.new(name + "_game")
+    material.use_nodes = True
+    texture = material.node_tree.nodes.new("ShaderNodeTexImage")
+    texture.image = image
+    material.node_tree.links.new(texture.outputs["Color"], shader(material).inputs["Base Color"])
+    return material
+
+
+def world_mesh(source):
+    mesh = bpy.data.meshes.new_from_object(source.evaluated_get(graph), depsgraph=graph)
+    mesh.transform(source.matrix_world)
+    if source.matrix_world.determinant() < 0:
+        mesh.flip_normals()
+    return mesh
+
+
+def bounds(mesh):
+    points = [AXES @ v.co for v in mesh.vertices]
+    return [min(p[i] for p in points) for i in range(3)], [max(p[i] for p in points) for i in range(3)]
+
+
+def triangles(mesh):
+    return sum(len(p.vertices) - 2 for p in mesh.polygons)
+
+
+# Só as faces escolhidas por `keep(face)`; None se não sobrar nenhuma.
+def part_of(mesh, keep):
+    data = bmesh.new()
+    data.from_mesh(mesh)
+    bmesh.ops.delete(data, geom=[f for f in data.faces if not keep(f)], context="FACES")
+    if not data.faces:
+        data.free()
+        return None
+    copy = mesh.copy()
+    data.to_mesh(copy)
+    data.free()
+    return copy
+
+
+def replace_text(mesh, name):
+    for owner, material_name, (x0, x1, z0, z1), text in TEXTS:
+        if owner != name:
+            continue
+        slot = mesh.materials.find(material_name)
+        old = [
+            p for p in mesh.polygons
+            if p.material_index == slot and x0 <= p.center.x <= x1 and z0 <= p.center.z <= z1
+        ]
+        assert old, text
+        # A frente do letreiro é a direção com mais área.
+        areas = {}
+        for p in old:
+            key = tuple(round(c, 1) for c in p.normal)
+            areas[key] = areas.get(key, 0) + p.area
+        front = max((k for k in areas if k[1] < 0), key=areas.get)
+        front = next(p.normal.copy() for p in old if tuple(round(c, 1) for c in p.normal) == front)
+        right = Vector((1, 0, 0))
+        up = front.cross(right).normalized()
+        if up.z < 0:
+            up = -up
+        points = [mesh.vertices[i].co for p in old for i in p.vertices]
+        span = [(min(p.dot(a) for p in points), max(p.dot(a) for p in points)) for a in (right, up, front)]
+        # A altura da primeira letra: o til e o acento aumentariam a do conjunto.
+        first = [p for p in points if p.dot(right) < span[0][0] + 0.12]
+        bottom = min(p.dot(up) for p in first)
+        height = max(p.dot(up) for p in first) - bottom
+
+        curve = bpy.data.curves.new("Text", "FONT")
+        curve.font = bpy.data.fonts.load(FONT, check_existing=True)
+        curve.body = text
+        curve.resolution_u = 2
+        curve.extrude = 0.1
+        maker = objects.new("Text", curve)
+        scene.collection.objects.link(maker)
+        bpy.context.view_layer.update()
+        letters = bpy.data.meshes.new_from_object(maker.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        low = [min(v.co[i] for v in letters.vertices) for i in range(3)]
+        high = [max(v.co[i] for v in letters.vertices) for i in range(3)]
+        cap = high[1] - low[1]
+        width = min((high[0] - low[0]) * height / cap, (span[0][1] - span[0][0]) * 1.06)
+        middle = (span[0][0] + span[0][1]) / 2
+        for v in letters.vertices:
+            x = middle + ((v.co.x - low[0]) / (high[0] - low[0]) - 0.5) * width
+            y = bottom + (v.co.y - low[1]) / cap * height
+            z = span[2][0] + (v.co.z - low[2]) / (high[2] - low[2]) * (span[2][1] - span[2][0])
+            v.co = right * x + up * y + front * z
+        letters.materials.clear()
+        for m in mesh.materials:
+            letters.materials.append(m)
+        letters.polygons.foreach_set("material_index", [slot] * len(letters.polygons))
+        print("TEXT", text, "altura", round(height, 2), "largura", round(width, 2))
+
+        gone = {p.index for p in old}
+        data = bmesh.new()
+        data.from_mesh(mesh)
+        data.faces.ensure_lookup_table()
+        bmesh.ops.delete(data, geom=[data.faces[i] for i in gone], context="FACES")
+        data.from_mesh(letters)
+        data.to_mesh(mesh)
+        data.free()
+
+
+# parts: { grupo: [malhas no lugar] }. Junta cada grupo em malhas de até MAX_TRIANGLES e grava os arquivos.
+def export(name, parts, palette, extra):
+    base = palette.material()
+    exported, pieces = [], []
+    for group in sorted(parts):
+        meshes = sorted(parts[group], key=lambda m: sum(v.co.y for v in m.vertices) / len(m.vertices))
+        bins, total = [[]], 0
+        for mesh in meshes:
+            if bins[-1] and total + triangles(mesh) > MAX_TRIANGLES:
+                bins.append([])
+                total = 0
+            bins[-1].append(mesh)
+            total += triangles(mesh)
+        for index, chosen in enumerate(bins):
+            data = bmesh.new()
+            for mesh in chosen:
+                data.from_mesh(mesh)
+            joined = bpy.data.meshes.new(group)
+            data.to_mesh(joined)
+            data.free()
+            joined.materials.clear()
+            image = image_of(chosen[0].materials[0]) if group == "Belt" or group.startswith("Image") else None
+            joined.materials.append(textured(group, image) if image else base)
+            joined.polygons.foreach_set("material_index", [0] * len(joined.polygons))
+            low, high = bounds(joined)
+            piece = f"{group}_{index + 1}" if len(bins) > 1 else group
+            for used in (objects.get(piece), bpy.data.meshes.get(piece)):
+                if used:
+                    used.name = piece + "_artista"
+            joined.name = piece
+            holder = objects.new(piece, joined)
+            holder.matrix_world = TURN
+            scene.collection.objects.link(holder)
+            exported.append(holder)
+            center, size = [(a + b) / 2 for a, b in zip(low, high)], [max(0.05, b - a) for a, b in zip(low, high)]
+            pieces.append(f'\t\t{{ name = "{piece}", center = {row(center)}, size = {row(size)} }},')
+            print("PIECE", name, piece, triangles(joined), [round(s, 1) for s in size])
+
+    bpy.context.view_layer.update()
+    for o in scene.objects:
+        o.select_set(False)
+    for o in exported:
+        o.select_set(True)
+    os.makedirs(f"{ROOT}/build/fada", exist_ok=True)
+    bpy.ops.export_scene.gltf(filepath=f"{ROOT}/build/fada/{name}.glb", export_format="GLB", use_selection=True,
+                              export_animations=False, export_yup=True, export_apply=False, export_morph=False)
+    lines = [
+        "--!strict",
+        "-- Gerado por tools/exportar_cenario.py a partir do .blend da artista; não edite à mão.",
+        "-- Em studs, nos eixos do Roblox, com a frente em -Z e a origem do arquivo da artista.",
+        "return {",
+        "\tpieces = {",
+        *pieces,
+        "\t},",
+        *extra,
+        "}",
+        "",
+    ]
+    os.makedirs(f"{ROOT}/src/server/World/Scenery", exist_ok=True)
+    with open(f"{ROOT}/src/server/World/Scenery/{name}.luau", "w", encoding="utf-8", newline="\n") as file:
+        file.write("\n".join(lines))
+    for o in exported:
+        objects.remove(o)
+
+
+def add(parts, palette, mesh, group=None):
+    kinds = {}
+    for index, material in enumerate(mesh.materials):
+        kinds.setdefault(kind(material), set()).add(index)
+    for name, indices in kinds.items():
+        piece = part_of(mesh, lambda f: f.material_index in indices)
+        if not piece:
+            continue
+        if name != "Belt" and not name.startswith("Image"):
+            layer = piece.uv_layers.active or piece.uv_layers.new(name="UVMap")
+            for polygon in piece.polygons:
+                uv = palette.uv(mesh.materials[polygon.material_index])
+                for loop in polygon.loop_indices:
+                    layer.data[loop].uv = uv
+            while len(piece.uv_layers) > 1:
+                piece.uv_layers.remove(next(l for l in piece.uv_layers if l != piece.uv_layers.active))
+            piece.uv_layers[0].name = "UVMap"
+        else:
+            used = next(iter(indices))
+            for m in list(piece.materials):
+                pass
+            keep = piece.materials[used]
+            piece.materials.clear()
+            piece.materials.append(keep)
+        parts.setdefault(group if group and name == "Solid" else name, []).append(piece)
+
+
+def meshes_in(collection):
+    for o in sorted(collection.objects, key=lambda o: o.name):
+        # Escala zero: raios que só aparecem durante a prévia.
+        if o.type == "MESH" and o.matrix_world.to_scale().length > 0.01:
+            yield o
+
+
+def box_line(low, high, shrink=0):
+    size = [b - a - (shrink if i != 1 else 0) for i, (a, b) in enumerate(zip(low, high))]
+    return f"\t\t{{ center = {row([(a + b) / 2 for a, b in zip(low, high)])}, size = {row(size)} }},"
+
+
+def export_shops():
+    for name, collections in SHOPS.items():
+        parts, palette = {}, Palette(name)
+        for collection in collections:
+            for o in meshes_in(bpy.data.collections[collection]):
+                if not re.search(SKIP, o.name):
+                    mesh = world_mesh(o)
+                    replace_text(mesh, o.name)
+                    add(parts, palette, mesh)
+        export(name, parts, palette, [])
+
+
+def export_treadmills():
+    for collection in bpy.data.collections:
+        found = re.match(r"(\d)_Esteira", collection.name)
+        if not found:
+            continue
+        name = f"esteira{found[1]}"
+        parts, palette, extra = {}, Palette(name), []
+        for o in meshes_in(collection):
+            mesh = world_mesh(o)
+            add(parts, palette, mesh)
+            if o.name.endswith("Belt_Surface"):
+                tile = next(p for p in mesh.polygons if kind(mesh.materials[p.material_index]) == "Belt")
+                uv = [mesh.uv_layers.active.data[i].uv for i in tile.loop_indices]
+                at = [mesh.vertices[i].co for i in tile.vertices]
+                studs = []
+                for axis, side in ((0, 0), (1, 1)):
+                    distance = max(p[side] for p in at) - min(p[side] for p in at)
+                    turns = max(p[axis] for p in uv) - min(p[axis] for p in uv)
+                    studs.append(distance / turns if turns else 0)
+                extra = [f"\tbeltTile = {row(studs)}, -- studs de cada repetição da imagem, na largura e no comprimento"]
+        export(name, parts, palette, extra)
+
+
+def export_temples():
+    stages = sorted((c for c in bpy.data.collections if re.match(r"\d_Templo", c.name)), key=lambda c: c.name)
+    slot_parts, slot_palette = {}, Palette("slots")
+    for collection in stages:
+        stage = int(collection.name[0])
+        name = f"templo{stage}"
+        parts, palette = {}, Palette(name)
+        boxes, slots = [], {}
+        depth = 0
+        for o in meshes_in(collection):
+            mesh = world_mesh(o)
+            low, high = bounds(mesh)
+            slot = re.search(r"Slot_(\d+)$", o.name)
+            if slot:
+                slots[int(slot[1])] = [(a + b) / 2 for a, b in zip(low, high)]
+                if int(slot[1]) == 1 or stage == len(stages):
+                    export_slot(slot_parts, slot_palette, mesh, stage, int(slot[1]))
+            if re.search(TEMPLE_SKIP, o.name):
+                continue
+            if re.search(TEMPLE_BOXES, o.name):
+                boxes.append(box_line(low, high, 0.3))
+            if re.search(r"Temple_Foundation$", o.name):
+                depth = high[2]
+            group = next((g for g, pattern in GROUPS.items() if re.search(pattern, o.name)), None)
+            add(parts, palette, mesh, group)
+        extra = [f"\tbackZ = {fmt(depth)}, -- fundo do templo", "\tslots = { -- centro de cada um, no chão do templo"]
+        extra += [f"\t\t{row((slots[i][0], 3, slots[i][2]))}," for i in sorted(slots)]
+        extra += ["\t},", "\tboxes = { -- colisão", *boxes, "\t},"]
+        export(name, parts, palette, extra)
+    # Do 13º e do 14º slot, que são os do passe: o 1 do "12" com o 3 e o 4, no tamanho do 2.
+    one, two = split_digits(slot_parts["Number12"][0])
+    for number, source in ((13, 3), (14, 4)):
+        digit = slot_parts[f"Number{source}"][0].copy()
+        fit(digit, two)
+        slot_parts[f"Number{number}"] = [one.copy(), digit]
+    export("slots", slot_parts, slot_palette, [])
+
+
+# Um slot vira a moldura do estágio e, no último estágio, também o número.
+def export_slot(parts, palette, mesh, stage, number):
+    low, high = bounds(mesh)
+    center = Vector((-(low[0] + high[0]) / 2, (low[2] + high[2]) / 2, low[1]))
+    mesh.transform(Matrix.Translation(-center))
+    light = mesh.materials.find("Slot_Light")
+    data = bmesh.new()
+    data.from_mesh(mesh)
+    digits, seen = set(), set()
+    for face in data.faces:
+        if face in seen or face.material_index != light:
+            continue
+        stack, island = [face], []
+        seen.add(face)
+        while stack:
+            current = stack.pop()
+            island.append(current)
+            for near in (f for v in current.verts for f in v.link_faces if f.material_index == light and f not in seen):
+                if near not in seen:
+                    seen.add(near)
+                    stack.append(near)
+        reach = max(math.hypot(v.co.x, v.co.y) for f in island for v in f.verts)
+        if reach < 1.6:
+            digits.update(f.index for f in island)
+    data.free()
+    assert digits, number
+    if number == 1:
+        add({}, palette, mesh)
+        frame = {}
+        add(frame, palette, part_of(mesh, lambda f: f.index not in digits))
+        parts[f"Frame{stage}"] = [m for group in frame.values() for m in group]
+    if stage == 6:
+        text = {}
+        add(text, palette, part_of(mesh, lambda f: f.index in digits))
+        parts[f"Number{number}"] = [m for group in text.values() for m in group]
+
+
+def split_digits(mesh):
+    middle = (min(v.co.x for v in mesh.vertices) + max(v.co.x for v in mesh.vertices)) / 2
+    # O 1 é bem mais estreito que o 2: procura o vão entre os dois.
+    xs = sorted({round(v.co.x, 3) for v in mesh.vertices})
+    gap = max(range(len(xs) - 1), key=lambda i: (xs[i + 1] - xs[i]) if abs(xs[i] - middle) < 0.4 else 0)
+    cut = (xs[gap] + xs[gap + 1]) / 2
+    return (part_of(mesh, lambda f: f.calc_center_median().x < cut),
+            part_of(mesh, lambda f: f.calc_center_median().x > cut))
+
+
+def fit(mesh, target):
+    def box(m):
+        return [(min(v.co[i] for v in m.vertices), max(v.co[i] for v in m.vertices)) for i in range(2)]
+
+    own, wanted = box(mesh), box(target)
+    scale = (wanted[1][1] - wanted[1][0]) / (own[1][1] - own[1][0])
+    for v in mesh.vertices:
+        for i in range(2):
+            v.co[i] = (wanted[i][0] + wanted[i][1]) / 2 + (v.co[i] - (own[i][0] + own[i][1]) / 2) * scale
+
+
+{"lojas": export_shops, "templos": export_temples, "esteiras": export_treadmills}[FILE]()

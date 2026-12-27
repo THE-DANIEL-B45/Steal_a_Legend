@@ -24,8 +24,9 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Praça (largura × profundidade) | 264 × 104 | Provisório |
-| Base de cada jogador (largura × profundidade) | 26 × 64 | Provisório |
+| Praça (largura × profundidade) | 264 × 116 | O maior templo termina 2 studs antes da parede |
+| Largura da base de cada jogador | 26 | Arquivo da artista |
+| Centro das bases | 72 da linha segura | Provisório |
 | Largura do corredor | 80 | Provisório |
 | Comprimento de cada região | 90 | Provisório |
 | Espaço entre bases vizinhas, de centro a centro | 32 | Provisório |
@@ -553,6 +554,19 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Centauro no slot do templo | 1,35x: 6,7 studs de altura | Pedido da artista [TESTAR] |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
+
+## Cenário da artista (`SceneryConfig`)
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Lojas, slots, 6 templos e 7 esteiras | 17 modelos; os números estão em `SceneryConfig.assets` | Enviados em 27/12/2026 |
+| Tamanho | 1 unidade do Blender = 1 stud | Arquivo da artista |
+| Lugar dos slots | o do arquivo, por estágio | Arquivo da artista |
+| Espaço mínimo entre slots com o passe | 6,2 de centro a centro | Provisório |
+| Brilho de chamas, cristais e luzes | 1 | [TESTAR] |
+| Distância da lona para subir na esteira | 1,2 stud | [TESTAR] |
+| Velocidade da lona | 14 studs/s | [TESTAR] |
+| Velocidade da animação de corrida | 1,1x | [TESTAR] |
 
 ## 14. Pontos para observar no teste
 

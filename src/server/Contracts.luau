@@ -18,7 +18,8 @@ export type Service = {
 export type WorldService = Service & {
 	getBase: (player: Player) -> Model?,
 	getSlotCFrame: (player: Player, slot: number) -> CFrame?,
-	setOpenSlots: (player: Player, count: number) -> (), -- só a cor dos slots
+	setTemple: (player: Player, slotCount: number, openSlots: number) -> (), -- estágio pelos slots comprados; os do passe só entram no segundo. Muda os slots de lugar
+	setTreadmillLevel: (player: Player, level: number) -> (), -- só o visual
 	getTreadmill: (player: Player) -> BasePart?,
 	getCollectButton: (player: Player) -> BasePart?,
 	getShopCounter: () -> BasePart,

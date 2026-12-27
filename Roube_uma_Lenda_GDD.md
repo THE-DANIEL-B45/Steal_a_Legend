@@ -33,10 +33,12 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 
 ### Spawn (zona segura)
 - Praça retangular com **8 templos** lado a lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
-- Cada base tem templo, slots, esteira e botão verde de coleta.
-- Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão**.
+- Cada base tem templo, slots, esteira e botão verde de coleta. O jogador nasce no círculo do pátio, entre a esteira e o botão.
+- **O templo muda de aparência a cada upgrade de slots:** são 6, de ruína a templo grego de mármore.
+- Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão**. A loja é uma barraca medieval; a de amuletos, uma barraca de rituais.
+- **Nenhum modelo 3D tem texto em português:** ele não pode ser traduzido. O que é essencial está em inglês (máquina de fusão, nome do templo), e o nome de cada loja é um texto do jogo, acima dela.
 - Do outro lado da entrada ficam o quadro de Velocidade e, na frente dele, o pódio dos três maiores velocistas (seção 12).
-- A foto e o nome do dono ficam na fachada da base ocupada, para todos verem. Sem dono, a placa diz "Base livre".
+- A foto e o nome do dono ficam na fachada da base ocupada, para todos verem. Sem dono, não aparece nada.
 - Uma linha no chão separa o spawn do corredor.
 - Ninguém pode roubar nada de ninguém aqui, e os templos nunca podem ser roubados.
 
@@ -220,7 +222,9 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ### Esteira
 - Cada base tem uma. Em cima dela, o jogador ganha Velocidade por segundo.
+- **Quem chega perto sobe sozinho** e corre no lugar, de frente para o templo, sem parar. As teclas de andar não o tiram dali; **pular sai da esteira**, para o lado do círculo.
 - Pode ser usada AFK.
+- Cada um dos 7 níveis tem o próprio modelo: madeira, ouro, diamante, vulcânica, arco-íris, dragão de jade e galáxia.
 - Bolhas **2x** aparecem de tempos em tempos. Clicar dá ganho dobrado, premiando quem está ativo. Duração do bônus: 10s
 - Upgrades aumentam o ganho por segundo. São comprados em uma **placa com botão ao lado da esteira**.
 - Tempo de esteira até cada região, com o nível feito para ela e sem bolhas **[TESTAR]**: 3 min até a região 3, 8 min até a 4, 22 min até a 5, 40 min até a 6 e 1 h até a 7.
@@ -257,7 +261,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ### Slots
 - O templo começa com **2 slots** e tem **5 upgrades**, de 2 em 2: **4, 6, 8, 10 e 12**. São comprados em uma **placa com botão ao lado dele**. Não existe um menu de upgrades.
-- Um passe de Robux dá mais 2 slots, até 14. Do segundo em diante, cada upgrade custa alguns minutos da renda das regiões 1, 3, 4 e 6, nessa ordem e já com os rebirths, para o templo acompanhar o avanço no corredor.
+- Um passe de Robux dá mais 2 slots, até 14. Eles não mudam o templo: as fileiras se apertam para caber mais uma. Do segundo em diante, cada upgrade custa alguns minutos da renda das regiões 1, 3, 4 e 6, nessa ordem e já com os rebirths, para o templo acompanhar o avanço no corredor.
 
   | Upgrade | Slots | Preço **[TESTAR]** |
   |---|---|---|

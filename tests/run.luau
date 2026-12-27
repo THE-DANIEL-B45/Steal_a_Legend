@@ -21,6 +21,8 @@ local StoreConfig = require("../src/shared/Config/StoreConfig")
 local TradeConfig = require("../src/shared/Config/TradeConfig")
 local TradeRules = require("../src/shared/TradeRules")
 local WorldConfig = require("../src/shared/Config/WorldConfig")
+local SceneryConfig = require("../src/shared/Config/SceneryConfig")
+local slotLayout = require("../src/server/World/slotLayout")
 
 local passed, failed = 0, 0
 local function test(name, callback)
@@ -35,6 +37,31 @@ end
 local function near(actual, expected, tolerance)
 	assert(math.abs(actual - expected) <= (tolerance or 1e-9), `esperado {expected}, veio {actual}`)
 end
+
+test("cada compra de slots tem um templo, e os slots do passe cabem sem se sobrepor", function()
+	for stage = 1, #EconomyConfig.slotUpgrades + 1 do
+		local data = (require :: any)(`../src/server/World/Scenery/templo{stage}`)
+		local bought = if stage == 1 then EconomyConfig.startSlots else EconomyConfig.slotUpgrades[stage - 1].slots
+		assert(#data.slots == bought and SceneryConfig.assets[`templo{stage}`], `templo{stage}`)
+		for _, count in { bought, bought + StoreConfig.extraSlots } do
+			local places = slotLayout(data.slots, count, SceneryConfig.minSlotSpacing)
+			assert(#places == count)
+			for a, one in places do
+				assert(one[3] - 3 > -9 and one[3] + 3 < data.backZ, `templo{stage}: slot {a} fora do chão`)
+				for b = a + 1, count do
+					local two = places[b]
+					assert(math.abs(one[1] - two[1]) >= 6 or math.abs(one[3] - two[3]) >= 6, `templo{stage}: {a} e {b}`)
+				end
+			end
+		end
+	end
+end)
+
+test("cada nível de esteira tem um modelo", function()
+	for level = 1, #SpeedConfig.treadmillLevels do
+		assert(SceneryConfig.assets[`esteira{level}`], `esteira{level}`)
+	end
+end)
 
 test("renda do exemplo do GDD", function()
 	near(Formulas.incomePerSecond(1, "Raro", "Diamante", "Ótimo"), 90)

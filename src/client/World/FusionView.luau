@@ -1,5 +1,5 @@
 --!strict
--- As duas criaturas se juntam em um clarão em cima da máquina de fusão. Só quem fundiu vê.
+-- As duas criaturas se juntam em um clarão na frente da máquina de fusão. Só quem fundiu vê.
 local Debris = game:GetService("Debris")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -14,7 +14,7 @@ local JOIN_SECONDS = 0.8
 local FLASH_SECONDS = 0.5
 local SHOW_SECONDS = 1.5
 local SIDE = 5
-local HEIGHT = 7
+local OFFSET = Vector3.new(0, 4, 8) -- na frente da máquina, acima de quem está diante dela
 local FLASH_COLOR = Color3.fromRGB(255, 240, 170)
 
 local FusionView = {}
@@ -23,7 +23,7 @@ function FusionView.play(creatureId: string, modifier: string, newModifier: stri
 	local counter = Workspace:WaitForChild("Map"):FindFirstChild("FusionCounter", true) :: BasePart
 	local source = ReplicatedStorage:WaitForChild("CreatureModels"):WaitForChild(creatureId) :: Model
 	-- De frente para a praça; a frente dos modelos é -Z.
-	local center = CFrame.new(counter.Position + Vector3.yAxis * HEIGHT) * CFrame.Angles(0, math.pi, 0)
+	local center = CFrame.new(counter.Position + OFFSET) * CFrame.Angles(0, math.pi, 0)
 	local folder = Instance.new("Folder")
 	folder.Name = "Fusion"
 	folder.Parent = Workspace

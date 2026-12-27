@@ -42,8 +42,15 @@ local function getOpenSlots(player: Player, data: Types.PlayerData): number
 	return data.slotCount + services.StoreService.getExtraSlots(player)
 end
 
-local function showOpenSlots(player: Player, data: Types.PlayerData)
-	services.WorldService.setOpenSlots(player, getOpenSlots(player, data))
+-- Os slots mudam de lugar conforme o templo e o passe, e o que está neles vai junto.
+local function showTemple(player: Player, data: Types.PlayerData)
+	services.WorldService.setTemple(player, data.slotCount, getOpenSlots(player, data))
+	for slot, display in displays[player] or {} do
+		local cframe = services.WorldService.getSlotCFrame(player, slot)
+		if cframe then
+			display.model:PivotTo(cframe)
+		end
+	end
 end
 
 local function findInSlot(data: Types.PlayerData, slot: number): Types.Item?
@@ -401,7 +408,7 @@ local function buySlots(player: Player): Types.Result
 		return fail("Dinheiro insuficiente.")
 	end
 	data.slotCount = upgrade.slots
-	showOpenSlots(player, data)
+	showTemple(player, data)
 	services.DataService.markChanged(player)
 	return { ok = true }
 end
@@ -447,7 +454,7 @@ function TempleService.playerReady(player: Player)
 		return
 	end
 	displays[player] = {}
-	showOpenSlots(player, data)
+	showTemple(player, data)
 	for _, item in data.items do
 		showItem(player, item)
 	end
@@ -567,7 +574,7 @@ function TempleService.refreshSlots(player: Player)
 			end
 		end
 	end
-	showOpenSlots(player, data)
+	showTemple(player, data)
 	syncTools(player, data)
 end
 
