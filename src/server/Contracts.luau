@@ -22,7 +22,8 @@ export type WorldService = Service & {
 	getTreadmill: (player: Player) -> BasePart?,
 	getCollectButton: (player: Player) -> BasePart?,
 	getShopCounter: () -> BasePart,
-	getBoard: (name: "Income" | "Velocidade") -> BasePart, -- placar; a face Back é a frente
+	getBoard: () -> BasePart, -- placar de Velocidade; a face Back é a frente
+	getPodium: () -> { BasePart }, -- degraus do 1º, do 2º e do 3º
 	getEggCFrames: (regionId: number) -> { CFrame },
 	getTutorialEggCFrame: (regionId: number) -> CFrame,
 	getGuardianCFrame: (regionId: number) -> CFrame,
@@ -160,6 +161,13 @@ export type StoreService = Service & {
 	buyForTest: (player: Player, key: string, purchaseId: string) -> string,
 }
 
+-- Bônus por ter um amigo no servidor. Já está nos multiplicadores de renda e de esteira.
+export type FriendService = Service & {
+	hasFriend: (player: Player) -> boolean,
+	getMultiplier: (player: Player) -> number,
+	setFriendsForTest: (a: Player, b: Player, value: boolean) -> (),
+}
+
 export type PlaytimeService = Service & {
 	getStartedAt: (player: Player) -> number?,
 }
@@ -198,6 +206,7 @@ export type Services = {
 	IndexService: IndexService,
 	BoostService: BoostService,
 	RebirthService: RebirthService,
+	FriendService: FriendService,
 	StoreService: StoreService,
 	PlaytimeService: PlaytimeService,
 	DailyService: DailyService,

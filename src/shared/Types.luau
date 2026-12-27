@@ -70,6 +70,7 @@ export type PlayerState = PlayerData & {
 	bubbleBonusEndsAt: number?, -- workspace:GetServerTimeNow()
 	passes: { [string]: boolean }, -- StoreConfig.passes que o jogador tem
 	extraSlots: number, -- somados a slotCount
+	hasFriend: boolean, -- há um amigo no servidor: FriendConfig
 }
 
 -- Evento do chefe. Horários em workspace:GetServerTimeNow().

@@ -196,6 +196,20 @@ test("região dos prêmios é a mais distante entre as criaturas", function()
 	near(Formulas.farthestRegion({ a = { kind = "creature", regionId = 2 }, b = { kind = "creature", regionId = 1 } }), 2)
 end)
 
+test("céu escurece no aviso, fica escuro na noite e amanhece", function()
+	local function darkness(isNight, left)
+		return (Formulas.nightDarkness(isNight, left))
+	end
+	near(darkness(false, 300), 1) -- acabou de reabrir
+	near(darkness(false, 297), 0.5)
+	near(darkness(false, 294), 0)
+	near(darkness(false, 30), 0)
+	near(darkness(false, 15), 0.5)
+	near(darkness(false, 0), 1)
+	near(darkness(true, 10), 1)
+	assert(select(2, Formulas.nightDarkness(false, 297)) and not select(2, Formulas.nightDarkness(false, 15)))
+end)
+
 test("caixote: Comum da região leva 15 s; mais forte, menos", function()
 	for regionId in RegionConfig do
 		local health = Formulas.crateHealth(regionId)

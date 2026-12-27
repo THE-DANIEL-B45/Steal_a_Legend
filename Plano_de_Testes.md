@@ -62,13 +62,15 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] O botão "Parry" no celular é fácil de alcançar.
 
 ## Etapa 3: spawn e noite
-- [ ] [Claude] Foto e nome aparecem na base ocupada e somem quando o dono sai.
-- [ ] [Claude] O pódio troca quando a ordem muda e funciona com 1, 2 ou nenhum jogador.
-- [ ] [Claude] O quadro de renda não existe mais.
-- [ ] [2+] Um amigo no servidor dá +10%; dois amigos também dão +10%; sem amigo, some.
+- [x] [Claude] Foto e nome aparecem na base ocupada e somem quando o dono sai.
+- [x] [Claude] O pódio troca quando a ordem muda e funciona com 1, 2 ou nenhum jogador.
+- [x] [Claude] O quadro de renda não existe mais.
+- [x] [Claude] O bônus é 10% com 1 ou 2 amigos, some quando eles saem e multiplica com o rebirth (amizade simulada).
+- [ ] [2+] Um amigo de verdade no servidor dá +10%; dois amigos também dão +10%; sem amigo, some.
 - [ ] [Você] O botão "Convidar" abre a tela de convite do Roblox.
+- [ ] [2+] Os avatares do pódio são os dos jogadores certos.
 - [ ] [Você] A noite fica escura de verdade, mas ainda dá para enxergar a praça.
-- [ ] [Claude] A luz volta ao normal depois da noite, também para quem entra durante ela.
+- [x] [Claude] A luz volta ao normal depois da noite, também para quem entra durante ela.
 
 ## Etapa 4: diamantes e amuletos
 - [ ] [Claude] O save da versão anterior abre com 0 diamantes e o resto igual.

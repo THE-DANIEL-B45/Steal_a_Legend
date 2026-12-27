@@ -9,7 +9,7 @@ São 14 itens: os 13 da lista (havia dois números 11) e a renda multiplicada. F
 | 0 | Documentos: GDD e plano de testes | Feito |
 | 1 | Renda multiplicada e correções rápidas | Feito, aguardando feedback |
 | 2 | Parry | Feito, aguardando feedback |
-| 3 | Spawn e noite | A fazer |
+| 3 | Spawn e noite | Feito, aguardando feedback |
 | 4 | Diamantes e amuletos | A fazer |
 | 5 | Máquina de fusão | A fazer |
 | 6 | Eventos sorteados | A fazer |

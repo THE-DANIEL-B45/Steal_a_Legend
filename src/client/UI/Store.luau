@@ -113,7 +113,7 @@ local function createShortcut()
 	shortcut = Kit.button(screen, "2x Dinheiro", UDim2.fromOffset(190, 44), Kit.colors.buy, function()
 		Store.open()
 	end)
-	shortcut.Position = UDim2.fromOffset(Kit.gap, 112) -- logo abaixo do painel de dinheiro
+	shortcut.Position = UDim2.fromOffset(Kit.gap, 156) -- abaixo do botão de amigos
 	shortcut.Visible = false
 end
 

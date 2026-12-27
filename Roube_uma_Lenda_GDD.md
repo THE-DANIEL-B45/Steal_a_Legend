@@ -35,8 +35,8 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 - Praça retangular com **8 templos** lado a lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
 - Cada base tem templo, slots, esteira e botão verde de coleta.
 - Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão** **[FASE 3]**.
-- Do outro lado da entrada ficam os dois quadros de placar. **[FASE 3]** O de renda sai, e na frente do de Velocidade entra o pódio "Maiores velocistas" (seção 12).
-- **[FASE 3]** A foto e o nome do dono flutuam em cima de cada base ocupada.
+- Do outro lado da entrada ficam o quadro de Velocidade e, na frente dele, o pódio dos três maiores velocistas (seção 12).
+- A foto e o nome do dono flutuam em cima de cada base ocupada.
 - Uma linha no chão separa o spawn do corredor.
 - Ninguém pode roubar nada de ninguém aqui, e os templos nunca podem ser roubados.
 
@@ -244,7 +244,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - Todos os ovos são renovados, com raridades e modificadores sorteados.
 - A noite pode coincidir com o evento de chefe sem problema: quem está na arena continua na luta.
 - Mostrar um contador no HUD e avisar nos últimos 30 segundos.
-- **[FASE 3]** Escurece de verdade: o céu escurece aos poucos nos 30 segundos de aviso, fica escuro com o corredor fechado e depois amanhece.
+- Escurece de verdade: o céu escurece aos poucos nos 30 segundos de aviso, fica escuro com o corredor fechado e amanhece em 6 segundos **[TESTAR]**.
 
 ## 9. Criaturas e templo
 
@@ -381,9 +381,9 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 - **Multiplicam** com o rebirth e os passes: 8x de rebirth com um amuleto de 2x dá 16x.
 - O rebirth não tira diamantes nem amuletos.
 
-### Bônus de amigo [FASE 3]
-- **+10%** **[TESTAR]** de dinheiro e de esteira enquanto houver um amigo do Roblox no mesmo servidor. Não acumula por amigo.
-- Um botão "Convidar" na tela chama os amigos.
+### Bônus de amigo
+- **+10%** **[TESTAR]** de dinheiro e de esteira enquanto houver um amigo do Roblox no mesmo servidor. Vale para os dois, multiplica com o resto e não acumula por amigo.
+- Um botão abaixo do dinheiro convida amigos e mostra se o bônus está ativo.
 
 ### Trocas entre jogadores [FASE 3]
 - Só na zona segura e depois do tutorial. Perto de outro jogador, **E** envia o pedido, e ele aceita ou recusa.
@@ -426,10 +426,9 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 - **Bônus de 2x:** o tempo só corre com o jogador no jogo. Soma com a bolha da esteira (as duas juntas dão 3x) e não aumenta o valor dos outros prêmios.
 - Com a mochila cheia, prêmios com ovo ou criatura esperam o jogador liberar espaço. O Ovo Épico do chefe é a exceção. Nenhum prêmio é resgatado durante o tutorial.
 - **Placares:** para os jogadores verem até onde podem chegar.
-  - **Dois quadros no mapa**, na parede da entrada do corredor: maiores rendas e maiores Velocidades. Mostram **somente os jogadores daquele servidor**, do maior para o menor.
+  - **Quadro no mapa**, na parede da entrada do corredor: maiores Velocidades. Mostra **somente os jogadores daquele servidor**, do maior para o menor.
+  - **Pódio**, na frente do quadro: os avatares do 1º, 2º e 3º do servidor, com a aparência que estão usando.
   - **Lista de jogadores do Roblox:** só a Velocidade. A aba do servidor mostra quem está nele; as abas Amigos e Global comparam o jogo inteiro.
-  - A renda dos quadros não conta o bônus temporário de 2x.
-  - **[FASE 3]** O quadro de renda sai. Na frente do de Velocidade fica o pódio **"Maiores velocistas"**, com os avatares do 1º, 2º e 3º do servidor.
 - **Ganho offline:** com o jogador fora, suas criaturas geram **10% da renda normal, por até 8 horas**. Com o VIP, 20% por até 12 horas.
   - Ao entrar, uma janela mostra o valor, com o botão "Resgatar". Só conta a partir de 5 minutos fora.
   - Quem fechar sem resgatar não perde: o valor fica guardado, soma com o da próxima ausência, e a janela volta na visita seguinte.
@@ -506,7 +505,7 @@ Dinheiro, Velocidade, contador da noite, contador do chefe e alerta de persegui�
 | Rebirth | Preço, o que se ganha, o que se perde e o que se mantém. O botão fica amarelo quando dá para fazer. |
 | Loja | Itens pagos com Robux (seção 13). |
 
-O atalho "2x Dinheiro" fica à esquerda, abaixo do dinheiro. Abre a Loja, e só aparece com o passe à venda e para quem ainda não o tem.
+O botão "Convidar amigo" fica à esquerda, abaixo do dinheiro, depois do tutorial. O atalho "2x Dinheiro" vem logo abaixo dele. Abre a Loja, e só aparece com o passe à venda e para quem ainda não o tem.
 
 ### Outras telas
 Loja do spawn (venda), revelação do ovo, ganho offline, popup de inscrição do chefe, tela de quem morreu na luta (mostra a quem está assistindo) e popup "Fim da luta", com o que o jogador ganhou.

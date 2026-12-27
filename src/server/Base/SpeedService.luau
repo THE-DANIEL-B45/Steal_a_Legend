@@ -171,6 +171,7 @@ end
 -- Ganho do nível da esteira, com o rebirth e o VIP, sem os bônus temporários.
 function SpeedService.getMultiplier(player: Player): number
 	local _, multiplier = services.RebirthService.getMultipliers(player)
+	multiplier *= services.FriendService.getMultiplier(player)
 	if services.StoreService.ownsPass(player, "vip") then
 		multiplier *= StoreConfig.vipTreadmillMultiplier
 	end

@@ -109,6 +109,7 @@ end
 
 function EconomyService.getMultiplier(player: Player): number
 	local multiplier = services.RebirthService.getMultipliers(player)
+	multiplier *= services.FriendService.getMultiplier(player)
 	if services.StoreService.ownsPass(player, "doubleMoney") then
 		multiplier *= StoreConfig.moneyMultiplier
 	end

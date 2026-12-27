@@ -336,7 +336,8 @@ O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 che
 |---|---|---|
 | Intervalo | 5 min | GDD |
 | Duração do paredão | 10 s | GDD |
-| Aviso no HUD | Últimos 30 s | GDD |
+| Aviso no HUD, e tempo que o céu leva para escurecer | Últimos 30 s | GDD |
+| Tempo para amanhecer | 6 s | GDD [TESTAR] |
 
 ## 11. Salvamento (`DataConfig`)
 
@@ -469,7 +470,8 @@ Minutos até a região 7 na simulação: 174 sem comprar; 150 com 2x Dinheiro; 1
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Atualização dos quadros e da lista | 1 s | Provisório |
+| Bônus com um amigo no servidor (`FriendConfig`) | 1,1x em dinheiro e esteira, sem acumular | GDD [TESTAR] |
+| Atualização do quadro, do pódio e da lista | 1 s | Provisório |
 | Gravação do placar global | A cada 120 s, na entrada e na saída | Provisório |
 | Nome do placar global no Creator Hub | `GlobalVelocidade` | Definido |
 

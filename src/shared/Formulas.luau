@@ -6,6 +6,7 @@ local CreatureConfig = require("./Config/CreatureConfig")
 local EconomyConfig = require("./Config/EconomyConfig")
 local EggConfig = require("./Config/EggConfig")
 local GuardianConfig = require("./Config/GuardianConfig")
+local NightConfig = require("./Config/NightConfig")
 local OfflineConfig = require("./Config/OfflineConfig")
 local PlayerConfig = require("./Config/PlayerConfig")
 local RebirthConfig = require("./Config/RebirthConfig")
@@ -272,6 +273,16 @@ function Formulas.hatchSeconds(regionId: number, rarity: string, modifier: strin
 	local times = EggConfig.hatchSeconds[regionId]
 	local seconds = times[rarity] * find(EggConfig.modifiers :: any, modifier).hatchScale
 	return math.ceil(math.min(seconds, times["Mítico"]))
+end
+
+-- Escuridão do céu, de 0 (dia) a 1 (noite), e se está amanhecendo. `left`: segundos até a próxima troca.
+function Formulas.nightDarkness(isNight: boolean, left: number): (number, boolean)
+	if isNight then
+		return 1, false
+	end
+	local dusk = math.clamp(1 - left / NightConfig.warningSeconds, 0, 1)
+	local dawn = math.clamp(1 - (NightConfig.intervalSeconds - left) / NightConfig.dawnSeconds, 0, 1)
+	return math.max(dusk, dawn), dawn > dusk
 end
 
 -- Movimento real do personagem. A Velocidade (atributo) nunca entra aqui.

@@ -65,12 +65,16 @@ local SIGN_OFFSETS = {
 	TreadmillSign = Vector3.new(-9, 0, -19),
 	TempleSign = Vector3.new(9, 0, -19),
 }
--- Quadros de placar, na parede da frente, à esquerda da entrada do corredor.
+-- Placar de Velocidade, na parede da frente, à esquerda da entrada do corredor, e o pódio diante dele.
 local BOARD_SIZE = Vector3.new(24, 18, 1)
-local BOARD_POSITIONS = {
-	Income = Vector3.new(-88, 5, 0.5),
-	Velocidade = Vector3.new(-61, 5, 0.5),
+local BOARD_POSITION = Vector3.new(-61, 11, 0.5) -- acima da cabeça de quem está no pódio
+local PODIUM_Z = 6
+local PODIUM_STEPS = { -- 1º, 2º e 3º
+	{ x = 0, height = 3 },
+	{ x = -7, height = 2 },
+	{ x = 7, height = 1.2 },
 }
+local PODIUM_WIDTH = 6
 local SPAWN_OFFSET = Vector3.new(0, 0, -38)
 
 type Base = {
@@ -81,6 +85,7 @@ type Base = {
 	collectButton: BasePart,
 	spawnLocation: SpawnLocation,
 	sign: TextLabel,
+	photo: BillboardGui,
 	owner: Player?,
 }
 
@@ -91,7 +96,8 @@ local rng = Random.new()
 local bases: { Base } = {}
 local nightWall: BasePart
 local shopCounter: BasePart
-local boards: { [string]: BasePart } = {}
+local board: BasePart
+local podium: { BasePart } = {}
 
 -- `cframe` é o centro da face de baixo, para tudo ficar apoiado no chão.
 local function block(parent: Instance, name: string, size: Vector3, cframe: CFrame, color: Color3): Part
@@ -178,8 +184,16 @@ local function buildPlaza(parent: Instance)
 	shopPrompt.RequiresLineOfSight = false
 	shopPrompt.Parent = shopCounter
 
-	for name, position in BOARD_POSITIONS do
-		boards[name] = block(parent, `Board{name}`, BOARD_SIZE, CFrame.new(position), COLORS.board)
+	board = block(parent, "BoardVelocidade", BOARD_SIZE, CFrame.new(BOARD_POSITION), COLORS.board)
+	for place, step in PODIUM_STEPS do
+		podium[place] = block(
+			parent,
+			`PodiumStep{place}`,
+			Vector3.new(PODIUM_WIDTH, step.height, PODIUM_WIDTH),
+			CFrame.new(BOARD_POSITION.X + step.x, 0, PODIUM_Z),
+			COLORS.board
+		)
+		label(podium[place], Enum.NormalId.Back, `{place}º`)
 	end
 end
 
@@ -247,6 +261,50 @@ local function buildCorridor(parent: Instance)
 		CFrame.new(0, 0, -WALL_THICKNESS / 2),
 		COLORS.night
 	)
+end
+
+-- Foto e nome do dono, flutuando acima do telhado.
+local function createPhoto(model: Model): BillboardGui
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "OwnerPhoto"
+	gui.Adornee = model.PrimaryPart
+	gui.Size = UDim2.fromScale(9, 11)
+	gui.StudsOffsetWorldSpace = Vector3.yAxis * (BARN.wallHeight + BARN.roofRise + 8)
+	gui.LightInfluence = 0
+	gui.MaxDistance = 250
+	gui.Enabled = false
+	local image = Instance.new("ImageLabel")
+	image.Name = "Photo"
+	image.Size = UDim2.fromScale(1, 9 / 11)
+	image.BackgroundColor3 = COLORS.board
+	image.Parent = gui
+	local round = Instance.new("UICorner")
+	round.CornerRadius = UDim.new(1, 0)
+	round.Parent = image
+	local border = Instance.new("UIStroke")
+	border.Color = Color3.new(1, 1, 1)
+	border.Thickness = 3
+	border.Parent = image
+	local name = Instance.new("TextLabel")
+	name.Name = "OwnerName"
+	name.Position = UDim2.fromScale(0, 9 / 11)
+	name.Size = UDim2.fromScale(1, 2 / 11)
+	name.BackgroundTransparency = 1
+	name.TextScaled = true
+	name.Font = Enum.Font.GothamBold
+	name.TextColor3 = Color3.new(1, 1, 1)
+	name.TextStrokeTransparency = 0
+	name.Parent = gui
+	gui.Parent = model
+	return gui
+end
+
+local function showPhoto(base: Base, owner: Player?)
+	base.photo.Enabled = owner ~= nil
+	if owner then
+		(base.photo :: any).Photo.Image = `rbxthumb://type=AvatarHeadShot&id={owner.UserId}&w=150&h=150`;
+		(base.photo :: any).OwnerName.Text = owner.DisplayName
+	end
 end
 
 -- Paredes nos lados e no fundo, frente aberta e telhado de duas águas.
@@ -372,6 +430,7 @@ local function buildBase(parent: Instance, index: number): Base
 		),
 		spawnLocation = spawnLocation,
 		sign = label(signPart, Enum.NormalId.Front, "Base livre"),
+		photo = createPhoto(model),
 		owner = nil,
 	}
 	model.Parent = parent
@@ -411,6 +470,7 @@ function WorldService.playerReady(player: Player)
 			base.owner = player
 			base.model:SetAttribute("OwnerUserId", player.UserId)
 			base.sign.Text = player.DisplayName
+			showPhoto(base, player)
 			player.RespawnLocation = base.spawnLocation
 			showOpenSlots(base, EconomyConfig.startSlots)
 			WorldService.sendToBase(player)
@@ -426,6 +486,7 @@ function WorldService.playerRemoving(player: Player)
 		base.owner = nil
 		base.model:SetAttribute("OwnerUserId", nil)
 		base.sign.Text = "Base livre"
+		showPhoto(base, nil)
 		showOpenSlots(base, 0)
 	end
 end
@@ -501,8 +562,12 @@ function WorldService.isInSafeZone(position: Vector3): boolean
 	return position.Z >= 0
 end
 
-function WorldService.getBoard(name: "Income" | "Velocidade"): BasePart
-	return boards[name]
+function WorldService.getBoard(): BasePart
+	return board
+end
+
+function WorldService.getPodium(): { BasePart }
+	return podium
 end
 
 function WorldService.setWallClosed(closed: boolean)

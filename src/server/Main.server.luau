@@ -27,6 +27,7 @@ local SERVICES = {
 	{ "Progress", "BoostService" },
 	{ "Progress", "RebirthService" },
 	{ "Progress", "StoreService" },
+	{ "Progress", "FriendService" },
 	{ "Progress", "PlaytimeService" },
 	{ "Progress", "DailyService" },
 	{ "Progress", "OfflineService" },

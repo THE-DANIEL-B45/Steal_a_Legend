@@ -9,6 +9,7 @@ local Contracts = require(script.Parent.Parent.Contracts)
 local Format = require(Shared.Format)
 local LeaderboardConfig = require(Shared.Config.LeaderboardConfig)
 local Board = require(script.Parent.Board)
+local Podium = require(script.Parent.Podium)
 
 type State = {
 	stat: IntValue, -- lista de jogadores do Roblox
@@ -20,26 +21,25 @@ local LeaderboardService = {}
 
 local services: Contracts.Services
 local states: { [Player]: State } = {}
-local drawIncome: (entries: { Board.Entry }) -> ()
-local drawVelocidade: (entries: { Board.Entry }) -> ()
-
-local function rank(getValue: (player: Player) -> number): { Board.Entry }
-	local entries: { Board.Entry } = {}
-	for player in states do
-		table.insert(entries, { name = player.DisplayName, value = getValue(player) })
-	end
-	table.sort(entries, function(a, b)
-		return if a.value == b.value then a.name < b.name else a.value > b.value
-	end)
-	return entries
-end
+local drawBoard: (entries: { Board.Entry }) -> ()
+local drawPodium: (ranked: { Player }) -> ()
 
 local function refresh()
-	drawIncome(rank(services.EconomyService.getIncome))
-	drawVelocidade(rank(services.SpeedService.getVelocidade))
+	local ranked: { Player } = {}
 	for player, state in states do
 		state.stat.Value = math.floor(services.SpeedService.getVelocidade(player))
+		table.insert(ranked, player)
 	end
+	table.sort(ranked, function(a, b)
+		local valueA, valueB = states[a].stat.Value, states[b].stat.Value
+		return if valueA == valueB then a.UserId < b.UserId else valueA > valueB
+	end)
+	local entries: { Board.Entry } = {}
+	for index, player in ranked do
+		entries[index] = { name = player.DisplayName, value = states[player].stat.Value }
+	end
+	drawBoard(entries)
+	drawPodium(ranked)
 end
 
 -- Uma falha só atrasa o placar: a próxima gravação tenta de novo.
@@ -69,10 +69,8 @@ function LeaderboardService.init(given: Contracts.Services)
 end
 
 function LeaderboardService.start()
-	drawIncome = Board.create(services.WorldService.getBoard("Income"), "MAIORES RENDAS", function(value)
-		return `${Format.number(value)}/s`
-	end)
-	drawVelocidade = Board.create(services.WorldService.getBoard("Velocidade"), "MAIORES VELOCIDADES", Format.number)
+	drawBoard = Board.create(services.WorldService.getBoard(), "MAIORES VELOCISTAS", Format.number)
+	drawPodium = Podium.create(services.WorldService.getPodium())
 	task.spawn(function()
 		while true do
 			task.wait(LeaderboardConfig.refreshSeconds)
