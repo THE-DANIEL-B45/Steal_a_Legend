@@ -44,6 +44,12 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Depois dos 2 s, volta a poder ser golpeado.
 - [ ] [2+] Dois jogadores batendo no mesmo não conseguem prendê-lo no chão.
 
+**Upgrades do templo (4, 6, 8, 10 e 12 slots)**
+- [x] [Claude] Os 5 upgrades são comprados em ordem, com o preço da placa.
+- [x] [Claude] Os 14 slots cabem no celeiro, sem encostar nas paredes, na esteira nem no botão verde.
+- [x] [Claude] Dá para usar o último par de slots, e ele continua ocupado depois de sair e voltar.
+- [ ] [Você] O celeiro mais comprido continua agradável de percorrer.
+
 ## Etapa 2: parry
 - [ ] [Claude] Golpe dentro da janela de 0,5 s: quem bateu cai, e o alvo não.
 - [ ] [Claude] Golpe fora da janela: o alvo cai normalmente.

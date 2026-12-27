@@ -247,8 +247,17 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 ## 9. Criaturas e templo
 
 ### Slots
-- O templo começa com **2 slots**. O primeiro upgrade leva a **4**. Os upgrades do templo são comprados em uma **placa com botão ao lado dele**. Não existe um menu de upgrades.
-- Mais slots podem ser comprados com dinheiro, até 8. Um passe de Robux dá mais 2. Do 5º ao 8º, cada um custa alguns minutos da renda das regiões 1, 2, 4 e 6, nessa ordem e já com os rebirths, para o templo acompanhar o avanço no corredor. **[TESTAR]**
+- O templo começa com **2 slots** e tem **5 upgrades**, de 2 em 2: **4, 6, 8, 10 e 12**. São comprados em uma **placa com botão ao lado dele**. Não existe um menu de upgrades.
+- Um passe de Robux dá mais 2 slots, até 14. Do segundo em diante, cada upgrade custa alguns minutos da renda das regiões 1, 3, 4 e 6, nessa ordem e já com os rebirths, para o templo acompanhar o avanço no corredor.
+
+  | Upgrade | Slots | Preço **[TESTAR]** |
+  |---|---|---|
+  | 1 | 2 → 4 | $300 |
+  | 2 | 4 → 6 | $25.000 |
+  | 3 | 6 → 8 | $1.000.000 |
+  | 4 | 8 → 10 | $40.000.000 |
+  | 5 | 10 → 12 | $3.000.000.000 |
+
 - Cada upgrade deixa o templo mais bonito e místico.
 
 ### Renda e coleta
@@ -353,7 +362,7 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 ### Diamantes e amuletos [FASE 3]
 **Diamantes**
 - Cada criatura em um slot tem **10% de chance por minuto** de gerar 1 diamante **[TESTAR]**, só com o jogador no jogo. São coletados no botão verde, junto com o dinheiro.
-- Caixotes têm 20% de chance de dar 2. Com 8 slots, são cerca de 50 por hora.
+- Caixotes têm 20% de chance de dar 2. Com 8 slots, são cerca de 50 por hora; com 12, cerca de 75.
 - Também são vendidos em pacotes por Robux (seção 13).
 
 **Amuletos:** comprados e equipados na loja "Amuletos", no spawn. Há 5 de dinheiro e 5 de velocidade (ganho da esteira).
@@ -446,7 +455,7 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 |---|---|---|---|
 | 2x Dinheiro | Passe | 149 | Dobra a renda para sempre. Multiplica junto com o rebirth (8x vira 16x). |
 | VIP | Passe | 199 | Nome dourado com etiqueta VIP, também no chat; +20% na esteira; ganho offline de 20% da renda por até 12 horas. |
-| +2 Slots | Passe | 149 | Dois slots além dos 8. |
+| +2 Slots | Passe | 149 | Dois slots além dos comprados com dinheiro. |
 | Pacote Inicial | Uma vez por jogador | 99 | Fênix Celestial, 5 minutos de renda em dinheiro e 10 minutos de 2x. |
 | Dinheiro | Pacotes | 49 / 99 / 199 | 30 minutos, 1 hora ou 3 horas da renda do jogador. |
 | 2x por 30 minutos | Pacote | 39 | Dobra dinheiro e Velocidade. Só corre com o jogador no jogo. |

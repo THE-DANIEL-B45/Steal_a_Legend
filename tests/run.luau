@@ -71,7 +71,7 @@ test("compras de slots seguem a ordem", function()
 		table.insert(bought, slots)
 		upgrade = Formulas.nextSlotUpgrade(slots)
 	end
-	assert(table.concat(bought, ",") == "4,5,6,7,8", table.concat(bought, ","))
+	assert(table.concat(bought, ",") == "4,6,8,10,12", table.concat(bought, ","))
 end)
 
 test("tempo de choque depende da região, da raridade e do modificador", function()
@@ -425,11 +425,11 @@ test("pancada do Oni: alcança quem corre reto e deixa espaço entre os rastros"
 end)
 
 -- Com os slots que se pode ter naquela região, todos com uma criatura Incomum dela.
-test("cada slot custa alguns minutos da renda da sua região", function()
-	for index, regionId in { 1, 2, 4, 6 } do
-		local multiplier = Formulas.rebirthMultipliers(index - 2)
+test("cada upgrade de slots custa alguns minutos da renda da sua região", function()
+	for index, regionId in { 1, 3, 4, 6 } do
+		local multiplier = Formulas.rebirthMultipliers(index - 1)
 		local upgrade = EconomyConfig.slotUpgrades[index + 1]
-		local income = Formulas.incomePerSecond(regionId, "Incomum", "Nenhum", "Normal") * (upgrade.slots - 1) * multiplier
+		local income = Formulas.incomePerSecond(regionId, "Incomum", "Nenhum", "Normal") * (upgrade.slots - 2) * multiplier
 		local minutes = upgrade.price / income / 60
 		assert(minutes >= 2 and minutes <= 15, `slot {upgrade.slots}: {minutes} min`)
 	end

@@ -46,7 +46,7 @@ No começo de cada etapa: resumo do que será feito e perguntas. No fim: testes,
 
 ## Etapa 4: diamantes e amuletos (save novo)
 - Cada criatura em slot tem 10% de chance por minuto de dar 1 diamante, só com o jogador online; coleta no botão verde. Caixote: 20% de chance de dar 2.
-- Com 8 slots são uns 50 por hora: o primeiro amuleto (120) leva cerca de 2 h 30 min.
+- Com 8 slots são uns 50 por hora (com 12, uns 75): o primeiro amuleto (120) leva cerca de 2 h 30 min.
 - 5 amuletos de dinheiro e 5 de velocidade: 1,2x / 1,4x / 1,6x / 1,8x / 2x, por 120 / 300 / 700 / 1.500 / 3.000. Um de cada tipo equipado por vez. **Multiplicam** com rebirth e passes: 8x com amuleto de 2x dá 16x.
 - Loja "Amuletos" no spawn, onde se compra e equipa. Rebirth não tira diamantes nem amuletos.
 - **Pacotes de Robux, criados fora de venda:** 120 diamantes por 49, 300 por 99 e 750 por 199. Depois de criar, mando a lista com nome, preço e id de cada um.

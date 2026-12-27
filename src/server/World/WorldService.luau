@@ -47,7 +47,7 @@ local COLORS = {
 -- Medidas dentro da base: X para a direita, Z negativo para a frente (corredor).
 -- O celeiro ocupa o fundo; a esteira e o botão ficam na frente dele.
 local BARN = {
-	depth = 36,
+	depth = 50,
 	centerZ = 7,
 	wallHeight = 10,
 	roofRise = 8,
@@ -55,15 +55,15 @@ local BARN = {
 }
 -- Slots em pares, um de cada lado, começando pela entrada.
 local SLOT_SIDE_X = 8.5
-local SLOT_FIRST_Z = -6.5
+local SLOT_FIRST_Z = -13.5
 local SLOT_SPACING_Z = 6.8
-local TREADMILL_OFFSET = Vector3.new(-9, 0, -18)
-local COLLECT_OFFSET = Vector3.new(9, 0, -18)
+local TREADMILL_OFFSET = Vector3.new(-9, 0, -25)
+local COLLECT_OFFSET = Vector3.new(9, 0, -25)
 -- Placas de upgrade, na entrada do celeiro: uma atrás da esteira, outra atrás do botão de coleta.
 local SIGN_SIZE = Vector3.new(6, 4.5, 0.5)
 local SIGN_OFFSETS = {
-	TreadmillSign = Vector3.new(-9, 0, -12),
-	TempleSign = Vector3.new(9, 0, -12),
+	TreadmillSign = Vector3.new(-9, 0, -19),
+	TempleSign = Vector3.new(9, 0, -19),
 }
 -- Quadros de placar, na parede da frente, à esquerda da entrada do corredor.
 local BOARD_SIZE = Vector3.new(24, 18, 1)
@@ -71,7 +71,7 @@ local BOARD_POSITIONS = {
 	Income = Vector3.new(-88, 5, 0.5),
 	Velocidade = Vector3.new(-61, 5, 0.5),
 }
-local SPAWN_OFFSET = Vector3.new(0, 0, -31)
+local SPAWN_OFFSET = Vector3.new(0, 0, -38)
 
 type Base = {
 	model: Model,

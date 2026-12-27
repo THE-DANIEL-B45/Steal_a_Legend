@@ -24,7 +24,7 @@ local passes: { Pass } = {
 		key = "extraSlots",
 		id = 2133994681, -- 149 Robux
 		name = "+2 Slots",
-		text = "Dois slots a mais no templo, além dos 8.",
+		text = "Dois slots a mais no templo, além dos que você compra.",
 	},
 }
 

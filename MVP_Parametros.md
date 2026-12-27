@@ -24,8 +24,8 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Praça (largura × profundidade) | 264 × 90 | Provisório |
-| Base de cada jogador (largura × profundidade) | 26 × 50 | Provisório |
+| Praça (largura × profundidade) | 264 × 104 | Provisório |
+| Base de cada jogador (largura × profundidade) | 26 × 64 | Provisório |
 | Largura do corredor | 80 | Provisório |
 | Comprimento de cada região | 90 | Provisório |
 | Espaço entre bases vizinhas, de centro a centro | 32 | Provisório |
@@ -275,11 +275,12 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Slots iniciais | 2 | GDD |
 | Primeiro upgrade | 4 slots | GDD |
 | Preço do primeiro upgrade | 300 | Provisório |
-| Preço do 5º slot | 10.000 | Provisório |
-| Preço do 6º slot | 100.000 | Provisório |
-| Preço do 7º slot | 10.000.000 | Provisório |
-| Preço do 8º slot | 1.000.000.000 | Provisório |
-| Máximo de slots | 8, mais 2 com o passe | GDD |
+| Preço de 4 para 6 slots | 25.000 | GDD [TESTAR] |
+| Preço de 6 para 8 slots | 1.000.000 | GDD [TESTAR] |
+| Preço de 8 para 10 slots | 40.000.000 | GDD [TESTAR] |
+| Preço de 10 para 12 slots | 3.000.000.000 | GDD [TESTAR] |
+| Máximo de slots | 12, mais 2 com o passe | GDD |
+| Minuto de cada compra na simulação (6, 8, 10 e 12 slots) | 5, 16, 45 e 123; a região 7 chega no minuto 169 | Medido |
 | Tempo segurando o botão para substituir | 1,5 s | Provisório |
 | Distância para usar um slot do templo | 12 | Provisório |
 | Folga do servidor nessa distância | 4 | Provisório |
@@ -377,7 +378,7 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | 6 | 600 s de renda |
 | 7 | Ovo Mítico + 1.200 s de renda + 600 s de esteira |
 
-**Rebalanceamento de 26/12/2026.** Os prêmios de dinheiro caíram e os slots 5 a 8 subiram, porque dava para comprar todos os slots em cerca de 5 minutos. Minuto de cada compra em uma simulação de jogador ativo (mediana de 60 partidas; é uma estimativa, não um teste com jogadores):
+**Rebalanceamento de 26/12/2026** (histórico: os upgrades de slots agora são de 2 em 2, seção 8). Os prêmios de dinheiro caíram e os slots 5 a 8 subiram, porque dava para comprar todos os slots em cerca de 5 minutos. Minuto de cada compra em uma simulação de jogador ativo (mediana de 60 partidas; é uma estimativa, não um teste com jogadores):
 
 | Slot | Antes | Agora | Antes, sem nenhum prêmio |
 |---|---|---|---|
