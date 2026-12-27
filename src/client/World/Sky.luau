@@ -7,21 +7,24 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local EventConfig = require(ReplicatedStorage.Shared.Config.EventConfig)
+local LightingConfig = require(ReplicatedStorage.Shared.Config:WaitForChild("LightingConfig"))
 local Formulas = require(ReplicatedStorage.Shared.Formulas)
 
 type Light = {
 	Brightness: number,
 	Ambient: Color3,
 	OutdoorAmbient: Color3,
+	ColorShift_Top: Color3,
 	ExposureCompensation: number,
 }
 
 local NIGHT_CLOCK = 24
 local NIGHT: Light = {
-	Brightness = 0.5,
-	Ambient = Color3.fromRGB(28, 32, 62),
-	OutdoorAmbient = Color3.fromRGB(28, 32, 62),
-	ExposureCompensation = -0.3,
+	Brightness = 0.6,
+	Ambient = Color3.fromRGB(48, 56, 108),
+	OutdoorAmbient = Color3.fromRGB(48, 56, 108),
+	ColorShift_Top = Color3.new(),
+	ExposureCompensation = 0,
 }
 
 local ECLIPSE: Light = {
@@ -29,6 +32,7 @@ local ECLIPSE: Light = {
 	-- Claro de perto: quem esconde o resto é a neblina.
 	Ambient = Color3.fromRGB(105, 120, 165),
 	OutdoorAmbient = Color3.fromRGB(105, 120, 165),
+	ColorShift_Top = Color3.new(),
 	ExposureCompensation = 0.3,
 }
 local FOG_COLOR = Color3.fromRGB(3, 4, 10)
@@ -36,8 +40,8 @@ local CLEAR_DISTANCE = 600 -- da neblina, no começo e no fim do Eclipse
 
 local Sky = {}
 
-local dayClock = 0
-local day: Light
+local dayClock = LightingConfig.clockTime
+local day: Light = LightingConfig.day
 local isNight = false
 local changesAt: number?
 local eclipse: { startsAt: number, endsAt: number }?
@@ -45,12 +49,14 @@ local shown = ""
 local blind = false
 local atmosphere: Atmosphere?
 local stars = 0
+local correction: ColorCorrectionEffect
 
 local function mix(from: Light, to: Light, amount: number): Light
 	return {
 		Brightness = from.Brightness + (to.Brightness - from.Brightness) * amount,
 		Ambient = from.Ambient:Lerp(to.Ambient, amount),
 		OutdoorAmbient = from.OutdoorAmbient:Lerp(to.OutdoorAmbient, amount),
+		ColorShift_Top = from.ColorShift_Top:Lerp(to.ColorShift_Top, amount),
 		ExposureCompensation = from.ExposureCompensation
 			+ (to.ExposureCompensation - from.ExposureCompensation) * amount,
 	}
@@ -68,7 +74,10 @@ local function draw(darkness: number, dawning: boolean, covered: number)
 	Lighting.Brightness = light.Brightness
 	Lighting.Ambient = light.Ambient
 	Lighting.OutdoorAmbient = light.OutdoorAmbient
+	Lighting.ColorShift_Top = light.ColorShift_Top
 	Lighting.ExposureCompensation = light.ExposureCompensation
+	-- No escuro, o contraste apagaria o que ainda se vê.
+	correction.Contrast = LightingConfig.colorCorrection.Contrast * (1 - math.max(darkness, covered))
 end
 
 -- Com uma Atmosphere, o Roblox ignora a neblina comum: ela sai durante o Eclipse.
@@ -107,14 +116,23 @@ local function drawFog(covered: number)
 	Lighting.FogEnd = toCharacter + vision * (CLEAR_DISTANCE / vision) ^ (1 - covered)
 end
 
+-- Ajusta o efeito que o lugar já tem, ou cria um.
+local function setEffect(className: string, properties: { [string]: any }): any
+	local effect: any = Lighting:FindFirstChildOfClass(className) or Instance.new(className)
+	for name, value in properties do
+		effect[name] = value
+	end
+	effect.Parent = Lighting
+	return effect
+end
+
 function Sky.start()
-	dayClock = Lighting.ClockTime
-	day = {
-		Brightness = Lighting.Brightness,
-		Ambient = Lighting.Ambient,
-		OutdoorAmbient = Lighting.OutdoorAmbient,
-		ExposureCompensation = Lighting.ExposureCompensation,
-	}
+	Lighting.GeographicLatitude = LightingConfig.geographicLatitude
+	setEffect("Atmosphere", LightingConfig.atmosphere)
+	setEffect("BloomEffect", LightingConfig.bloom)
+	setEffect("SunRaysEffect", LightingConfig.sunRays)
+	correction = setEffect("ColorCorrectionEffect", LightingConfig.colorCorrection)
+	draw(0, false, 0)
 	RunService.PreRender:Connect(function()
 		if changesAt then
 			local now = Workspace:GetServerTimeNow()

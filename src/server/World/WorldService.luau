@@ -25,7 +25,7 @@ local WALL_THICKNESS = 4
 local MAX_SLOTS = EconomyConfig.slotUpgrades[#EconomyConfig.slotUpgrades].slots + StoreConfig.extraSlots
 
 local COLORS = {
-	plaza = Color3.fromRGB(112, 175, 28), -- a cor média da grama
+	plaza = Color3.fromRGB(84, 151, 34), -- a cor média da grama
 	safeWall = Color3.fromRGB(150, 100, 60), -- a cor média dos azulejos
 	wall = Color3.fromRGB(99, 95, 98),
 	temple = Color3.fromRGB(235, 226, 200),

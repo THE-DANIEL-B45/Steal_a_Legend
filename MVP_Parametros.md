@@ -340,6 +340,8 @@ O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 che
 | Aviso no HUD, e tempo que o céu leva para escurecer | Últimos 30 s | GDD |
 | Tempo para amanhecer | 6 s | GDD [TESTAR] |
 
+Luz do dia (sol, sombras azuladas, céu, brilho e saturação das cores): tudo em `LightingConfig` [TESTAR]. A cor da noite e a do Eclipse ficam em `client/World/Sky`. A grama é ajustada por `grassTint`, em `SceneryConfig`.
+
 ## 11. Salvamento (`DataConfig`)
 
 | Parâmetro | Valor | Origem |
