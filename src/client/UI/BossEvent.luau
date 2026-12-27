@@ -1,5 +1,5 @@
 --!strict
--- Telas do evento do chefe: contagem, inscrição, vida da Medusa e resultado.
+-- Evento do chefe na tela: contagem, convite no topo, vida da Medusa e resultado.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -9,61 +9,138 @@ local Format = require(Shared.Format)
 local Types = require(Shared.Types)
 
 local Hud = require(script.Parent.Hud)
+local HudKit = require(script.Parent:WaitForChild("HudKit"))
+local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
+local StudUI = require(script.Parent:WaitForChild("StudUI"))
 local Toast = require(script.Parent.Toast)
 local request = require(script.Parent.request)
 
 local EMOJI = "🐍"
+local INVITE_SIZE = Vector2.new(620, 182)
+local LATE_MIN_SCALE = 0.62
 local WARNINGS = {
 	tail = "A cauda vem aí: pule quando ela passar!",
 	gaze = "Olhar de pedra: esconda-se atrás de uma rocha!",
 	snakes = "Serpentes! Use o estilingue: 2 tiros em cada.",
 }
 
-local BossEvent = { title = "Chefe" }
+local BossEvent = {}
 
-local window: Kit.Window
-local statusLabel: TextLabel
-local joinButton: TextButton
+local invite: HudKit.Card
+local timeLabel: TextLabel
+local lateHolder: Frame
+local lateButton: ImageButton
 local resultWindow: Kit.Window
 local resultLabel: TextLabel
 local prizeLabel: TextLabel
 local status: Types.BossStatus?
 local fight: Types.BossFight?
 local tutorialDone = false
-local offered = false -- a janela já abriu sozinha nestas inscrições
+local answered = false -- o convite destas inscrições já saiu da tela
+local invitedAt = 0
 local busy = false
 
-local function offer()
-	if status and status.phase == "signup" and tutorialDone and not offered then
-		offered = true
-		window.open()
+local function join(wants: boolean)
+	if busy then
+		return
 	end
+	busy = true
+	if request("JoinBoss", wants) then
+		answered = true
+		Toast.show(if wants then "Inscrição feita! Você será levado à arena." else "Inscrição cancelada.")
+		BossEvent.tick()
+	end
+	busy = false
 end
 
-function BossEvent.start()
-	window = Kit.window(BossConfig.name)
-	statusLabel = Kit.text(window.body, "", Kit.textSize.normal)
-	Kit.text(
-		window.body,
-		"Entre na arena com sua melhor criatura e um estilingue. Quanto mais vida o grupo tirar, maior o prêmio: "
-			.. `dinheiro e Velocidade, e um Ovo {BossConfig.prizeEgg} se ela for derrotada.`,
-		Kit.textSize.small
-	)
-	Kit.text(window.body, "Um ovo roubado na mão volta ao ninho quando a luta começa.", Kit.textSize.small)
-	joinButton = Kit.button(window.body, "", UDim2.new(1, 0, 0, 52), Kit.colors.buy, function()
-		if busy or not status or status.phase ~= "signup" then
-			return
-		end
-		busy = true
-		local wants = not status.joined
-		if request("JoinBoss", wants) and wants then
-			window.close()
-			Toast.show("Inscrição feita! Você será levado à arena.")
-		end
-		busy = false
-	end)
+-- Mostra o convite ou, depois da resposta, o botão pequeno.
+local function showSignup(left: string)
+	local open = tutorialDone and status ~= nil and status.phase == "signup"
+	local joined = status ~= nil and status.joined
+	if open and invite.frame.Visible and os.clock() - invitedAt >= BossConfig.inviteSeconds then
+		answered = true
+	end
+	local inviting = open and not answered and not joined
+	if inviting and not invite.frame.Visible then
+		invitedAt = os.clock()
+	end
+	invite.setVisible(inviting)
+	timeLabel.Text = `A luta começa em {left}. Quer participar?`
 
+	lateHolder.Visible = open and not inviting
+	local theme = if joined then "gray" else "green"
+	if lateButton:GetAttribute("Theme") ~= theme then
+		StudUI.Recolor(lateButton, theme)
+	end
+	StudUI.SetButtonText(lateButton, if joined then "Cancelar inscrição" else `Lutar com a Medusa: {left}`)
+end
+
+local function addButton(parent: Instance, text: string, theme: string, size: Vector2, x: number, y: number, action: () -> ())
+	local button = StudUI.Button(parent, {
+		Name = text,
+		Text = text,
+		Theme = theme,
+		Size = size,
+		TextSize = 30,
+		Font = "Heavy",
+		Position = UDim2.fromOffset(x, y),
+	})
+	button.Activated:Connect(action)
+	HudKit.bounce(button, button)
+	return button
+end
+
+local function createInvite()
+	invite = HudKit.card("BossInvite", INVITE_SIZE, "violet")
+	local panel = invite.panel
+	panel.Active = true -- toques no convite não chegam ao jogo
+	StudUI.Image(panel, Icons.boss, {
+		Size = UDim2.fromOffset(136, 136),
+		Position = UDim2.fromOffset(56, 70),
+		Rotation = -10,
+	})
+	local function addLine(text: string, size: number, y: number, color: Color3?): TextLabel
+		return StudUI.Text(panel, text, {
+			TextSize = size,
+			Size = UDim2.fromOffset(470, size + 4),
+			Position = UDim2.fromOffset(134, y),
+			AnchorPoint = Vector2.new(0, 0.5),
+			AlignX = Enum.TextXAlignment.Left,
+			Stroke = Color3.fromRGB(40, 0, 60),
+			Color = color,
+		})
+	end
+	addLine(BossConfig.name, 34, 30)
+	timeLabel = addLine("", 21, 60)
+	addLine(`Prêmio: dinheiro, Velocidade e Ovo {BossConfig.prizeEgg}`, 19, 86, StudUI.Colors.Highlight)
+	addButton(panel, "Participar", "green", Vector2.new(250, 66), 259, 138, function()
+		join(true)
+	end)
+	addButton(panel, "Recusar", "red", Vector2.new(200, 66), 498, 138, function()
+		answered = true
+		BossEvent.tick()
+	end)
+	Hud.addToTop(invite.frame)
+
+	-- Quem ajusta à tela é o suporte: a escala do botão é da animação de apertar.
+	lateHolder = Instance.new("Frame")
+	lateHolder.Name = "BossLate"
+	lateHolder.BackgroundTransparency = 1
+	lateHolder.Size = UDim2.fromOffset(330, 58)
+	HudKit.scale(lateHolder, LATE_MIN_SCALE)
+	lateButton = addButton(lateHolder, "Late", "green", Vector2.new(330, 58), 165, 29, function()
+		if status then
+			join(not status.joined)
+		end
+	end)
+	lateHolder.Visible = false
+	Hud.addToTop(lateHolder)
+end
+
+-- Depois de Hud.start, que tem o lugar do convite.
+function BossEvent.start()
+	createInvite()
 	resultWindow = Kit.window("Fim da luta")
 	resultLabel = Kit.text(resultWindow.body, "", Kit.textSize.large)
 	prizeLabel = Kit.text(resultWindow.body, "", Kit.textSize.normal)
@@ -71,24 +148,15 @@ function BossEvent.start()
 	Kit.button(resultWindow.body, "Continuar", UDim2.new(1, 0, 0, 52), Kit.colors.buy, resultWindow.close)
 end
 
-BossEvent.open = function()
-	window.open()
-end
-
 function BossEvent.update(state: Types.PlayerState)
 	tutorialDone = state.tutorialStep == "done"
-	offer()
 end
 
 function BossEvent.setStatus(new: Types.BossStatus)
 	status = new
 	if new.phase ~= "signup" then
-		offered = false
+		answered = false
 	end
-	if new.phase == "fight" then
-		window.close()
-	end
-	offer()
 	BossEvent.tick()
 end
 
@@ -126,28 +194,17 @@ function BossEvent.tick()
 	if not status then
 		return
 	end
-	if status.phase == "idle" then
-		-- O contador é de EventBanner.
-		statusLabel.Text = "O próximo evento é outro. Veja qual no topo da tela."
-		joinButton.Visible = false
-		return
-	end
 	local left = Format.duration(math.max(0, status.startsAt - now))
-	local signup = status.phase == "signup"
-	local people = if status.count == 1 then "1 inscrito" else `{status.count} inscritos`
-	if status.phase == "fight" then
-		statusLabel.Text = "A luta já começou. Espere a próxima."
+	showSignup(left)
+	if status.phase == "idle" then
+		return -- o contador é de EventBanner
+	elseif status.phase == "fight" then
 		Hud.setEvent(EMOJI, `{BossConfig.name}: luta em andamento`, false)
-	elseif signup then
-		statusLabel.Text = `A luta começa em {left}. {people}.`
-		Hud.setEvent(EMOJI, `{BossConfig.name} em {left}: {if status.joined then "inscrito" else "inscreva-se!"}`, true)
+	elseif status.joined then
+		Hud.setEvent(EMOJI, `{BossConfig.name} em {left}: você está inscrito`, true)
 	else
-		statusLabel.Text = `Próxima luta em {left}. As inscrições abrem {BossConfig.signupSeconds // 60} minutos antes.`
-		Hud.setEvent(EMOJI, `{BossConfig.name} começa em {left}`, false)
+		Hud.setEvent(EMOJI, `{BossConfig.name} começa em {left}`, status.phase == "signup")
 	end
-	joinButton.Visible = signup
-	joinButton.Text = if status.joined then "Cancelar inscrição" else "Participar"
-	joinButton.BackgroundColor3 = if status.joined then Kit.colors.danger else Kit.colors.buy
 end
 
 return BossEvent

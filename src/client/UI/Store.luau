@@ -116,7 +116,7 @@ end
 local function createShortcut()
 	shortcut = Instance.new("TextButton")
 	shortcut.Name = "StoreShortcut"
-	shortcut.Size = UDim2.fromOffset(224, 80)
+	shortcut.Size = UDim2.fromOffset(224, 62)
 	shortcut.BackgroundColor3 = Color3.new(1, 1, 1)
 	shortcut.Text = ""
 	shortcut.Visible = false
@@ -135,10 +135,10 @@ local function createShortcut()
 	border.Parent = shortcut
 
 	local title = HudKit.text(shortcut, "2x Dinheiro", 28, HudKit.colors.white)
-	title.Position = UDim2.fromOffset(10, 8)
+	title.Position = UDim2.fromOffset(10, 3)
 	shortcutPrice = HudKit.text(shortcut, "", 20, HudKit.colors.bonus)
-	shortcutPrice.Position = UDim2.fromOffset(10, 45)
-	local icon = HudKit.icon(shortcut, Icons.money, 70)
+	shortcutPrice.Position = UDim2.fromOffset(10, 35)
+	local icon = HudKit.icon(shortcut, Icons.money, 62)
 	icon.AnchorPoint = Vector2.new(1, 0.5)
 	icon.Position = UDim2.new(1, 6, 0.5, 0)
 	icon.ZIndex = 0

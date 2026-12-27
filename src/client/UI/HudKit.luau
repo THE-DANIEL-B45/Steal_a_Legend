@@ -7,17 +7,33 @@ local Workspace = game:GetService("Workspace")
 
 local TextStyle = require(ReplicatedStorage.Shared:WaitForChild("TextStyle"))
 
+local StudUI = require(script.Parent:WaitForChild("StudUI"))
+
 local DESIGN_SIZE = Vector2.new(1000, 980)
 local MIN_SCALE, MAX_SCALE = 0.5, 1.2 -- abaixo disso, os botões ficam pequenos para o dedo
 local CELL = Vector2.new(112, 126)
 local ICON_PIXELS = 92
 local BADGE_PIXELS = 40
+local CARD_MIN_SCALE = 0.62 -- menor que isso, os botões e as letras ficam pequenos no celular
+local ALERT_SIZE = Vector2.new(560, 72)
+local OPEN = TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 local PRESS = TweenInfo.new(0.12, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 
 local rgb = Color3.fromRGB
 
 export type IconButton = {
 	setBadge: (text: string?) -> (), -- nil esconde
+}
+
+-- Cartão colorido do topo da tela, que aparece com um salto.
+export type Card = {
+	frame: Frame, -- o que se posiciona
+	panel: Frame, -- onde vai o conteúdo
+	setVisible: (visible: boolean) -> (),
+}
+export type Alert = {
+	frame: Frame,
+	set: (text: string?) -> (), -- nil esconde
 }
 
 local HudKit = {}
@@ -48,11 +64,17 @@ function HudKit.onResize(callback: () -> ())
 	end
 end
 
-function HudKit.scale(object: GuiObject)
+-- `minimum`: para o que não pode encolher tanto. `width`: nunca passa da largura da tela.
+function HudKit.scale(object: GuiObject, minimum: number?, width: number?)
 	local scale = Instance.new("UIScale")
 	scale.Parent = object
 	HudKit.onResize(function()
-		scale.Scale = HudKit.getScale()
+		local value = math.max(HudKit.getScale(), minimum or 0)
+		local camera = Workspace.CurrentCamera
+		if width and camera then
+			value = math.min(value, (camera.ViewportSize.X - 20) / width)
+		end
+		scale.Scale = value
 	end)
 end
 
@@ -96,7 +118,7 @@ end
 
 -- Cresce com o mouse em cima e afunda ao apertar.
 function HudKit.bounce(button: GuiButton, target: GuiObject)
-	local scale = Instance.new("UIScale")
+	local scale = target:FindFirstChildOfClass("UIScale") or Instance.new("UIScale")
 	scale.Parent = target
 	local function to(value: number)
 		return function()
@@ -109,13 +131,12 @@ function HudKit.bounce(button: GuiButton, target: GuiObject)
 	button.MouseButton1Up:Connect(to(1))
 end
 
--- Duas colunas de botões.
-function HudKit.menu(parent: Instance, name: string): Frame
+function HudKit.menu(parent: Instance, name: string, columns: number): Frame
 	local menu = Instance.new("Frame")
 	menu.Name = name
 	menu.BackgroundTransparency = 1
 	menu.AutomaticSize = Enum.AutomaticSize.Y
-	menu.Size = UDim2.fromOffset(CELL.X * 2, 0)
+	menu.Size = UDim2.fromOffset(CELL.X * columns, 0)
 	local grid = Instance.new("UIGridLayout")
 	grid.CellSize = UDim2.fromOffset(CELL.X, CELL.Y)
 	grid.CellPadding = UDim2.new()
@@ -165,6 +186,62 @@ function HudKit.iconButton(parent: Instance, image: string, text: string, onActi
 		setBadge = function(value: string?)
 			badge.Visible = value ~= nil
 			count.Text = value or ""
+		end,
+	}
+end
+
+-- `gradient`: nome de StudUI.PanelThemes ou um ColorSequence.
+function HudKit.card(name: string, size: Vector2, gradient: string | ColorSequence): Card
+	local frame = Instance.new("Frame")
+	frame.Name = name
+	frame.BackgroundTransparency = 1
+	frame.Size = UDim2.fromOffset(size.X, size.Y)
+	frame.Visible = false
+	HudKit.scale(frame, CARD_MIN_SCALE, size.X)
+	local panel: Frame = StudUI.StudPanel(frame, {
+		Size = UDim2.fromScale(1, 1),
+		Position = UDim2.fromScale(0.5, 0.5),
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Gradient = gradient,
+	})
+	local scale = Instance.new("UIScale")
+	scale.Parent = panel
+	return {
+		frame = frame,
+		panel = panel,
+		setVisible = function(visible: boolean)
+			if visible and not frame.Visible then
+				scale.Scale = 0.8
+				TweenService:Create(scale, OPEN, { Scale = 1 }):Play()
+			end
+			frame.Visible = visible
+		end,
+	}
+end
+
+-- Aviso de uma ou duas linhas, com o ícone saindo pela esquerda. `outline` é um tom escuro da cor do fundo.
+function HudKit.alert(name: string, icon: string, gradient: string | ColorSequence, outline: Color3): Alert
+	local card = HudKit.card(name, ALERT_SIZE, gradient)
+	StudUI.Image(card.panel, icon, {
+		Size = UDim2.fromOffset(86, 86),
+		Position = UDim2.fromOffset(34, 34),
+		Rotation = -10,
+	})
+	local label = StudUI.Text(card.panel, "", {
+		Max = 26, -- encolhe para o texto caber
+		Size = UDim2.fromOffset(ALERT_SIZE.X - 104, ALERT_SIZE.Y - 12),
+		Position = UDim2.fromOffset(86, ALERT_SIZE.Y / 2),
+		AnchorPoint = Vector2.new(0, 0.5),
+		Stroke = outline,
+		Thickness = 3,
+	})
+	return {
+		frame = card.frame,
+		set = function(text: string?)
+			if text then
+				label.Text = text
+			end
+			card.setVisible(text ~= nil)
 		end,
 	}
 end

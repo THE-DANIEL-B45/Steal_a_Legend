@@ -40,6 +40,7 @@ local Icons = require(UI:WaitForChild("Icons"))
 local HatchPopup = require(UI.HatchPopup)
 local Hud = require(UI.Hud)
 local Index = require(UI.Index)
+local Leaderboard = require(UI:WaitForChild("Leaderboard"))
 local OfflinePopup = require(UI.OfflinePopup)
 local Odds = require(UI.Odds)
 local Playtime = require(UI.Playtime)
@@ -63,7 +64,6 @@ Bubble.start()
 Creatures.start()
 Shop.start()
 Index.start()
-BossEvent.start()
 Rebirth.start()
 Amulets.start(Store.open)
 Fusion.start()
@@ -79,7 +79,6 @@ Hud.start({
 	{ text = Index.title, icon = Icons.index, open = Index.open },
 	{ text = daily.title, icon = Icons.daily, open = daily.open },
 }, {
-	{ text = BossEvent.title, icon = Icons.boss, open = BossEvent.open },
 	{ text = playtime.title, icon = Icons.playtime, open = playtime.open },
 	{ text = "Criaturas", icon = Icons.creatures, open = Creatures.open },
 	{ text = "Chances", icon = Icons.odds, open = Odds.open },
@@ -87,6 +86,8 @@ Hud.start({
 -- Põem botões na tela principal, então vêm depois dela.
 Store.start()
 Friends.start()
+BossEvent.start()
+Leaderboard.start()
 Announcements.start()
 Bat.start()
 Parry.start()
@@ -182,6 +183,7 @@ while true do
 	playtime.tick()
 	daily.tick()
 	BossEvent.tick()
+	Leaderboard.tick()
 	EventBanner.tick()
 	Announcements.tick()
 	Spectate.tick()

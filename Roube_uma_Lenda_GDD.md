@@ -309,10 +309,10 @@ Se a noite renovar os ovos no meio de um desses dois eventos, os novos também s
 ### Chefe
 
 **Agenda**
-- Acontece **15 minutos** depois de ser sorteada. Faltando 3 minutos, um popup abre as inscrições. A participação é opcional.
+- Acontece **15 minutos** depois de ser sorteada. Faltando 3 minutos, um convite aparece no topo da tela, com "Participar" e "Recusar". Quem recusa, ou não responde em 20 segundos **[TESTAR]**, fica com um botão pequeno no mesmo lugar para entrar depois.
 - Quem se inscreveu recebe um aviso faltando 30 segundos.
 - Quem está no tutorial ou não tem criatura não pode se inscrever, e uma mensagem explica o motivo. Não é preciso ter uma criatura seguindo.
-- Dá para cancelar a inscrição até a luta começar. Sem nenhum inscrito, a luta é pulada e outro evento é sorteado.
+- Dá para cancelar a inscrição até a luta começar, no mesmo botão pequeno. Sem nenhum inscrito, a luta é pulada e outro evento é sorteado.
 - Um ovo roubado que o jogador esteja carregando volta ao ninho na hora do teleporte, e outro jogador pode pegá-lo.
 - As criaturas nos slots continuam gerando dinheiro durante a luta.
 
@@ -440,7 +440,7 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 - **Placares:** para os jogadores verem até onde podem chegar.
   - **Quadro no mapa**, na parede da entrada do corredor: maiores Velocidades. Mostra **somente os jogadores daquele servidor**, do maior para o menor.
   - **Pódio**, na frente do quadro: os avatares do 1º, 2º e 3º do servidor, com a aparência que estão usando.
-  - **Lista de jogadores do Roblox:** só a Velocidade. A aba do servidor mostra quem está nele; as abas Amigos e Global comparam o jogo inteiro.
+  - **Placar na tela**, no canto de cima à direita, no lugar da lista de jogadores do Roblox: dinheiro por segundo, Velocidade e rebirths de quem está no servidor. Primeiro quem fez mais rebirths; no empate, quem tem mais Velocidade. O nome do próprio jogador fica em amarelo, e os ícones mudam de cor conforme o valor **[TESTAR]**. O troféu do topo e a tecla Tab mostram e escondem; no celular, começa escondido.
 - **Ganho offline:** com o jogador fora, suas criaturas geram **10% da renda normal, por até 8 horas**. Com o VIP, 20% por até 12 horas.
   - Ao entrar, uma janela mostra o valor, com o botão "Resgatar". Só conta a partir de 5 minutos fora.
   - Quem fechar sem resgatar não perde: o valor fica guardado, soma com o da próxima ausência, e a janela volta na visita seguinte.
@@ -493,7 +493,7 @@ O jogador começa com **5 de Velocidade** e **0 de dinheiro**. Uma seta guia cad
 8. Fim do tutorial. Jogo livre, com possível popup do pacote inicial **[DECIDIR]**.
 
 Proteções do tutorial:
-- não dá para se inscrever no chefe, e a janela de inscrição não abre sozinha;
+- não dá para se inscrever no chefe, e o convite não aparece;
 - cada novato tem o próprio ovo do tutorial, **sempre Comum**, além dos 6 da região. Só ele vê esse ovo, e é o único que ele pode pegar até terminar o tutorial. Os outros jogadores não veem nada;
 - esse ovo choca em até 5 s **[TESTAR]**;
 - **bastão desligado:** outros jogadores não podem derrubar o novato, e ele não pode usar o bastão;
@@ -505,13 +505,13 @@ Proteções do tutorial:
 ### HUD
 Textos com contorno e ícones, soltos sobre o jogo, sem painéis. As medidas encolhem junto com a tela.
 - **Embaixo à esquerda:** bônus de amigo com o botão de convidar (depois do tutorial), diamantes, Velocidade e dinheiro. Ao lado do dinheiro, a renda por segundo e o tempo do bônus de 2x; embaixo, quanto há a coletar.
-- **Embaixo à direita:** uma lua e o tempo até a noite. No celular fica no canto de cima, porque o de baixo é do botão de pular.
-- **No topo, no centro:** o próximo evento e quanto falta, pequeno. Abaixo, só o que exige atenção: noite caindo, perseguição, passo do tutorial.
+- **Embaixo à direita:** uma lua e o tempo até a noite. No celular fica no topo, ao lado do troféu, porque o de baixo é do botão de pular.
+- **No topo, no centro:** o próximo evento e quanto falta, pequeno. Abaixo, só o que exige atenção: noite caindo (laranja), perseguição (vermelho) e passo do tutorial (azul), cada um em um cartão com ícone.
 
 Ao entrar em uma região, uma faixa mostra o nome dela e um emoji por 3 segundos **[TESTAR]**. Na luta, o contador do chefe vira a barra de vida dele, com o tempo restante. No celular, aparece o botão "Atirar".
 
 ### Botões
-Cada um é um ícone com o nome embaixo. Um círculo verde mostra quantos prêmios esperam nele, ou "!" quando dá para fazer o rebirth. À **esquerda**: Rebirth, Loja, Índice e Diário. À **direita**: Chefe, Recompensas, Criaturas e Chances.
+Cada um é um ícone com o nome embaixo. Um círculo verde mostra quantos prêmios esperam nele, ou "!" quando dá para fazer o rebirth. À **esquerda**: Rebirth, Loja, Índice e Diário. À **direita**, de cima para baixo: Recompensas, Criaturas e Chances. O chefe não tem botão: usa o convite no topo.
 
 | Botão | Função |
 |---|---|
@@ -520,14 +520,13 @@ Cada um é um ícone com o nome embaixo. Um círculo verde mostra quantos prêmi
 | Índice | Coleção por região, com botão para resgatar o prêmio de cada descoberta. |
 | Diário | Os 7 prêmios do ciclo, com botão de resgatar o do dia. |
 | Chances | Tela com todas as probabilidades. |
-| Chefe | Janela da Medusa Colossal: tempo que falta, número de inscritos e botão para participar ou cancelar. |
 | Rebirth | Preço, o que se ganha, o que se perde e o que se mantém. O botão ganha um "!" quando dá para fazer. |
 | Loja | Itens pagos com Robux (seção 13). |
 
 O atalho "2x Dinheiro" fica abaixo dos botões da direita, com o preço. Abre a Loja, e só aparece com o passe à venda e para quem ainda não o tem.
 
 ### Outras telas
-Loja do spawn (venda), revelação do ovo, ganho offline, popup de inscrição do chefe, tela de quem morreu na luta (mostra a quem está assistindo) e popup "Fim da luta", com o que o jogador ganhou.
+Loja do spawn (venda), revelação do ovo, ganho offline, convite do chefe, tela de quem morreu na luta (mostra a quem está assistindo) e popup "Fim da luta", com o que o jogador ganhou.
 
 ### Diretrizes
 - Dinheiro, renda e Velocidade aparecem abreviados em inglês, com até 3 algarismos: 950, 1.23K, 405K, 3.45M, 54B. As porcentagens também usam ponto (2.5%).

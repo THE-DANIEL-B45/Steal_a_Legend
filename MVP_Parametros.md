@@ -496,6 +496,7 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Inscrição / aviso | 3 min / 30 s antes | GDD |
+| Convite na tela | 20 s; depois vira o botão pequeno | Provisório |
 | Duração máxima | 180 s | GDD |
 | Vida | o que o grupo causa em 120 s sem parar | GDD |
 | Divisão do dano | 25% pet, 75% estilingue | Provisório |
@@ -518,7 +519,9 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Bônus com um amigo no servidor (`FriendConfig`) | 1,1x em dinheiro e esteira, sem acumular | GDD [TESTAR] |
-| Atualização do quadro, do pódio e da lista | 1 s | Provisório |
+| Atualização do quadro, do pódio e do placar da tela | 1 s | Provisório |
+| Placar da tela: cores do dinheiro/s | mudam em 10K, 1M e 1B | Provisório |
+| Placar da tela: cores da Velocidade | mudam em 25K e 600K (regiões 5 e 7) | Provisório |
 | Gravação do placar global | A cada 120 s, na entrada e na saída | Provisório |
 | Nome do placar global no Creator Hub | `GlobalVelocidade` | Definido |
 

@@ -17,16 +17,20 @@ local Format = require(ReplicatedStorage.Shared.Format)
 local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
+local StudUI = require(script.Parent:WaitForChild("StudUI"))
 
 local EDGE = 10 -- da borda da tela, em pixels
 local NARROW = 600 -- telas mais estreitas não têm espaço para o evento entre os botões do Roblox
 local EVENT_SIZE = 32
+local NIGHT_SPACE = 44 -- em pixels, para o tempo até a noite
+local JUMP_SPACE = 90 -- e para o botão de pular, no celular
 
 export type MenuEntry = { text: string, icon: string, open: () -> () }
 
 local Hud = {}
 
-local alerts: Frame
+local top: Frame
+local topRight: Frame
 local leftColumn: Frame
 local rightColumn: Frame
 local moneyLabel: TextLabel
@@ -36,24 +40,37 @@ local velocidadeLabel: TextLabel
 local diamondLabel: TextLabel
 local pendingDiamondLabel: TextLabel
 local boostLabel: TextLabel
-local chaseLabel: TextLabel
-local nightAlert: TextLabel
+local chaseAlert: HudKit.Alert
+local nightAlert: HudKit.Alert
 local nightGroup: Frame
 local nightLabel: TextLabel
-local objectiveLabel: TextLabel
+local objectiveAlert: HudKit.Alert
 local eventGroup: Frame
 local eventEmoji: TextLabel
 local eventLabel: TextLabel
 local bossBar: Frame
-local bossFill: Frame
-local bossText: TextLabel
 local boostEndsAt: number?
 local menuButtons: { [string]: HudKit.IconButton } = {}
 local nightChangesAt: number?
 local isNight = false
+local rightTop = 0
 
-local function addMenu(column: Frame, name: string, entries: { MenuEntry })
-	local menu = HudKit.menu(column, name)
+local function isTouch(): boolean
+	return UserInputService.PreferredInput == Enum.PreferredInput.Touch
+end
+
+-- Perto do meio, mas abaixo do placar e acima do que fica no canto de baixo.
+local function placeRightColumn()
+	local screenHeight = (rightColumn.Parent :: ScreenGui).AbsoluteSize.Y
+	local height = rightColumn.AbsoluteSize.Y
+	local lowest = screenHeight - height - (if isTouch() then JUMP_SPACE else NIGHT_SPACE)
+	local y = math.max(screenHeight * 0.44 - height / 2, rightTop)
+	rightColumn.Position = UDim2.new(1, -EDGE, 0, math.max(4, math.min(y, lowest)))
+	rightColumn.Visible = lowest >= rightTop -- sem espaço, o placar aberto fica no lugar dela
+end
+
+local function addMenu(column: Frame, name: string, columns: number, entries: { MenuEntry })
+	local menu = HudKit.menu(column, name, columns)
 	menu.LayoutOrder = 1
 	for index, entry in entries do
 		menuButtons[entry.text] = HudKit.iconButton(menu, entry.icon, entry.text, entry.open)
@@ -75,7 +92,7 @@ local function createColumns(screen: ScreenGui, left: { MenuEntry }, right: { Me
 	leftColumn.AnchorPoint = Vector2.new(0, 1)
 	leftColumn.Position = UDim2.new(0, EDGE, 1, -EDGE)
 	HudKit.scale(leftColumn)
-	addMenu(leftColumn, "Menu", left)
+	addMenu(leftColumn, "Menu", 2, left)
 	local space = Instance.new("Frame")
 	space.BackgroundTransparency = 1
 	space.Size = UDim2.fromOffset(0, 50)
@@ -95,14 +112,10 @@ local function createColumns(screen: ScreenGui, left: { MenuEntry }, right: { Me
 	pendingLabel.LayoutOrder = 7
 
 	rightColumn = HudKit.group(screen, "Right", Enum.FillDirection.Vertical, 10)
-	rightColumn.AnchorPoint = Vector2.new(1, 0.5)
-	rightColumn.Position = UDim2.new(1, -EDGE, 0.44, 0)
+	rightColumn.AnchorPoint = Vector2.new(1, 0);
+	(rightColumn:FindFirstChildOfClass("UIListLayout") :: UIListLayout).HorizontalAlignment = Enum.HorizontalAlignment.Right
 	HudKit.scale(rightColumn)
-	addMenu(rightColumn, "Menu", right)
-end
-
-local function isTouch(): boolean
-	return UserInputService.PreferredInput == Enum.PreferredInput.Touch
+	addMenu(rightColumn, "Menu", 1, right)
 end
 
 local function createNight(screen: ScreenGui)
@@ -113,9 +126,10 @@ local function createNight(screen: ScreenGui)
 	nightLabel = HudKit.text(nightGroup, "", 34, HudKit.colors.night)
 	local function place()
 		-- No celular, o canto de baixo é do botão de pular.
-		local touch = isTouch()
-		nightGroup.AnchorPoint = Vector2.new(1, if touch then 0 else 1)
-		nightGroup.Position = UDim2.new(1, -EDGE, if touch then 0 else 1, if touch then EDGE else -EDGE)
+		nightGroup.Parent = if isTouch() then topRight else screen
+		nightGroup.AnchorPoint = Vector2.new(1, 1)
+		nightGroup.Position = UDim2.new(1, -EDGE, 1, -EDGE)
+		placeRightColumn()
 	end
 	place()
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(place)
@@ -125,6 +139,14 @@ end
 local function createEvent()
 	local screen = Kit.screen("HudTop", 0)
 	screen.IgnoreGuiInset = true
+	topRight = HudKit.group(screen, "TopRight", Enum.FillDirection.Horizontal, 8)
+	topRight.AnchorPoint = Vector2.new(1, 0.5)
+	local function placeTopRight()
+		local bar = GuiService.TopbarInset
+		topRight.Position = UDim2.new(0, bar.Max.X - EDGE, 0, GuiService:GetGuiInset().Y / 2)
+	end
+	placeTopRight()
+	GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(placeTopRight)
 	eventGroup = HudKit.group(screen, "Event", Enum.FillDirection.Horizontal, 8)
 	eventGroup.AnchorPoint = Vector2.new(0.5, 0.5)
 	eventGroup.Visible = false
@@ -137,46 +159,67 @@ local function createEvent()
 		local narrow = camera ~= nil and camera.ViewportSize.X < NARROW
 		local bar = GuiService:GetGuiInset().Y
 		eventGroup.Position = UDim2.new(0.5, 0, 0, if narrow then bar + 14 else bar / 2)
-		alerts.Position = UDim2.new(0.5, 0, 0, if narrow then 34 else 4)
+		top.Position = UDim2.fromOffset(0, if narrow then 34 else 4)
 	end)
 end
 
 function Hud.start(left: { MenuEntry }, right: { MenuEntry })
 	local screen = Kit.screen("Hud", 0)
 
-	-- Só o que exige atenção agora.
-	alerts = Instance.new("Frame")
-	alerts.Name = "Alerts"
-	alerts.BackgroundTransparency = 1
-	alerts.AnchorPoint = Vector2.new(0.5, 0)
-	alerts.Size = UDim2.fromScale(0.5, 0)
-	alerts.AutomaticSize = Enum.AutomaticSize.Y
-	local limit = Instance.new("UISizeConstraint")
-	limit.MaxSize = Vector2.new(320, math.huge)
-	limit.Parent = alerts
-	Kit.stack(alerts, 4)
-	alerts.Parent = screen
-	nightAlert = Kit.banner(alerts, "", Kit.colors.bonus)
-	nightAlert.Visible = false
-	chaseLabel = Kit.banner(alerts, "", Kit.colors.danger)
-	chaseLabel.Visible = false
-	objectiveLabel = Kit.banner(alerts, "", Kit.colors.button)
-	objectiveLabel.Visible = false
+	top = Instance.new("Frame")
+	top.Name = "Top"
+	top.BackgroundTransparency = 1
+	top.Size = UDim2.fromScale(1, 0)
+	top.AutomaticSize = Enum.AutomaticSize.Y
+	Kit.stack(top, 6)
+	top.Parent = screen
 
-	bossBar = Kit.panel(alerts, UDim2.new(1, 0, 0, 34))
-	bossBar.Name = "BossBar"
-	bossBar.ClipsDescendants = true
+	-- Só o que exige atenção agora.
+	local rgb = Color3.fromRGB
+	nightAlert = HudKit.alert("Night", Icons.warning, "amber", rgb(75, 30, 0))
+	chaseAlert = HudKit.alert("Chase", Icons.danger, StudUI.seq(rgb(255, 70, 100), rgb(200, 10, 40)), rgb(65, 0, 15))
+	objectiveAlert = HudKit.alert("Objective", Icons.objective, "blue", rgb(5, 25, 75))
+	Hud.addToTop(nightAlert.frame)
+	Hud.addToTop(chaseAlert.frame)
+	Hud.addToTop(objectiveAlert.frame)
+
+	bossBar = StudUI.ProgressBar(nil, {
+		Name = "BossBar",
+		Size = UDim2.fromOffset(560, 46),
+		Progress = 1,
+		Fill = StudUI.seq(rgb(255, 80, 110), rgb(205, 10, 45)),
+		Max = 25,
+	})
 	bossBar.Visible = false
-	bossFill = Kit.panel(bossBar, UDim2.fromScale(1, 1))
-	bossFill.BackgroundColor3 = Kit.colors.danger
-	bossText = Kit.text(bossBar, "", Kit.textSize.normal)
-	bossText.AutomaticSize = Enum.AutomaticSize.None
-	bossText.Size = UDim2.fromScale(1, 1)
-	bossText.ZIndex = 2
+	HudKit.scale(bossBar, 0.62, 560)
+	Hud.addToTop(bossBar)
 
 	createEvent()
 	createColumns(screen, left, right)
 	createNight(screen)
+	placeRightColumn()
+	screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeRightColumn)
+	rightColumn:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeRightColumn)
+end
+
+-- Abaixo dos avisos do topo, na ordem em que chegam.
+function Hud.addToTop(object: GuiObject)
+	object.LayoutOrder = #top:GetChildren()
+	object.Parent = top
+end
+
+-- Na barra do Roblox, à direita.
+function Hud.addToTopRight(object: GuiObject)
+	object.LayoutOrder = 2
+	object.Parent = topRight
+end
+
+-- Os botões da direita ficam abaixo desta altura, em pixels: é onde o placar acaba.
+function Hud.setRightTop(y: number)
+	if y ~= rightTop then
+		rightTop = y
+		placeRightColumn()
+	end
 end
 
 -- Acima dos recursos.
@@ -205,14 +248,11 @@ end
 
 -- Fim dos avisos do topo, em pixels.
 function Hud.getAlertsBottom(): number
-	return alerts.AbsolutePosition.Y + alerts.AbsoluteSize.Y
+	return top.AbsolutePosition.Y + top.AbsoluteSize.Y
 end
 
 function Hud.setChase(regionId: number?)
-	chaseLabel.Visible = regionId ~= nil
-	if regionId then
-		chaseLabel.Text = `{RegionConfig[regionId].guardian} está atrás de você!`
-	end
+	chaseAlert.set(if regionId then `{RegionConfig[regionId].guardian} está atrás de você!` else nil)
 end
 
 -- Mostra em um botão do menu quantos prêmios esperam nele.
@@ -227,8 +267,7 @@ end
 
 -- Passo do tutorial; nil esconde.
 function Hud.setObjective(text: string?)
-	objectiveLabel.Visible = text ~= nil
-	objectiveLabel.Text = text or ""
+	objectiveAlert.set(text)
 end
 
 function Hud.hideEvent()
@@ -246,8 +285,11 @@ end
 -- Vida do chefe, de 0 a 1; nil esconde.
 function Hud.setBossHealth(fraction: number?, text: string)
 	bossBar.Visible = fraction ~= nil
-	bossFill.Size = UDim2.fromScale(fraction or 0, 1)
-	bossText.Text = text
+	-- Nomes do kit: a parte cheia e o texto.
+	local fill = bossBar:FindFirstChild("Remplissage") :: Frame
+	fill.Size = UDim2.fromScale(fraction or 0, 1)
+	local label = bossBar:FindFirstChild("Valeur") :: TextLabel
+	label.Text = text
 end
 
 function Hud.setNight(night: boolean, changesAt: number)
@@ -270,8 +312,7 @@ function Hud.tick()
 		local warning = not isNight and seconds <= NightConfig.warningSeconds
 		nightLabel.Text = if isNight then `acaba em {left}` else `em {left}`
 		TextStyle.setColors(nightLabel, if warning then HudKit.colors.warning else HudKit.colors.night)
-		nightAlert.Visible = warning
-		nightAlert.Text = "A noite está caindo! Volte com seu ovo."
+		nightAlert.set(if warning then "A noite está caindo! Volte com seu ovo." else nil)
 	end
 end
 
