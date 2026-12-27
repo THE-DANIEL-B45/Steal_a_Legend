@@ -11,6 +11,7 @@ local CreatureMeshConfig = require(Shared.Config.CreatureMeshConfig)
 local EconomyConfig = require(Shared.Config.EconomyConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
+local NameTagConfig = require(Shared.Config.NameTagConfig)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
 local Remotes = require(Shared.Remotes)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
@@ -19,6 +20,7 @@ local bindRemote = require(script.Parent.bindRemote)
 local FollowerModel = require(script.Parent.FollowerModel)
 local InventoryTools = require(script.Parent.InventoryTools)
 local isNear = require(script.Parent.isNear)
+local NameTag = require(script.Parent.NameTag)
 
 -- O que está desenhado em um slot. Só ovos têm timer.
 type Display = { itemId: string, model: Model, timer: TextLabel? }
@@ -122,6 +124,8 @@ local function showItem(player: Player, item: Types.Item)
 	if item.kind == "egg" then
 		display.timer = createTimer(model)
 		refreshEgg(display, item)
+	else
+		NameTag.add(model, item, 1)
 	end
 	model.Parent = folder
 end
@@ -129,7 +133,11 @@ end
 local function showFollower(player: Player, data: Types.PlayerData)
 	local item: Types.Item? = fighters[player] or (data.followerId and data.items[data.followerId]) or nil
 	if item then
-		FollowerModel.show(player, createModel(item))
+		local model = createModel(item)
+		FollowerModel.show(player, model)
+		if item.kind == "creature" then
+			NameTag.add(model, item, NameTagConfig.followerScale) -- depois de mudar o tamanho do modelo
+		end
 	else
 		FollowerModel.clear(player)
 	end

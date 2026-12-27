@@ -97,7 +97,7 @@ Depende da região e da raridade: rápido no começo, para o jogador novo não d
 Os modificadores aumentam o tempo, mas nunca além do máximo da região. O choque continua com o jogador fora.
 
 ### Modificadores
-Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **multiplicam** a renda e alteram o tempo de choque. Cada um deixa a criatura mais especial que o anterior **[TESTAR]**, e o nome dela fica na cor do modificador:
+Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **multiplicam** a renda e alteram o tempo de choque. Cada um deixa a criatura mais especial que o anterior **[TESTAR]**:
 - **Secreto:** tom azul-noite, fumaça escura e pequenas faíscas.
 - **Diamante:** azul-gelo brilhante, com contorno, luz fraca e faíscas.
 - **Cósmico:** contorno, brilho e luz que mudam entre roxo, rosa e azul, com faíscas e névoa coloridas.
@@ -522,7 +522,9 @@ O botão "Convidar amigo" fica à esquerda, abaixo do dinheiro, depois do tutori
 Loja do spawn (venda), revelação do ovo, ganho offline, popup de inscrição do chefe, tela de quem morreu na luta (mostra a quem está assistindo) e popup "Fim da luta", com o que o jogador ganhou.
 
 ### Diretrizes
-- Dinheiro, renda e Velocidade aparecem sempre como números inteiros, arredondados. A partir de 1 milhão, são abreviados (3,4 mi).
+- Dinheiro, renda e Velocidade aparecem abreviados em inglês, com até 3 algarismos: 950, 1.23K, 405K, 3.45M, 54B. As porcentagens também usam ponto (2.5%).
+- **Texto em cima das criaturas** (no templo e na que segue o jogador), em letra arredondada com contorno escuro: o nome, em um degradê da cor da raridade; a renda, em verde; e a qualidade com a chance, na cor da qualidade ("Ótimo · 1 em 6,250").
+- **Chance da criatura:** a de um ovo da região dela dar aquela criatura, com aquele modificador e aquela qualidade. São sorteios separados, então as chances se multiplicam. Uma criatura da loja mostra "Exclusiva".
 - Criar a interface como um **kit único** de botões, janelas, fontes e cores.
 - **Tela de carregamento:** ao entrar, cobre o jogo até o mapa, o progresso salvo do jogador e os modelos das criaturas chegarem. Mostra a etapa atual, uma barra e uma dica. Só abre depois que o progresso chegou; se demorar mais de 20 s, avisa.
 - Priorizar o celular: botões grandes e telas com poucos toques.

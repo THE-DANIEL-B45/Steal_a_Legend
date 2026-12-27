@@ -74,7 +74,8 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - An item exists once in `PlayerData.items`; its `slot` field says where it is. `slot` nil means the **Roblox Backpack**: `InventoryTools` mirrors those items as Tools. There is no custom inventory screen, by the owner's decision.
 - `SlotPrompts` (client) keeps one meaning per key near the player's own slots, because many children don't read the prompt: E follows, unfollows or hatches; F places, replaces or stores. `TempleService` validates again using the Tool in hand.
 - Upgrades are bought on signs in the base (`UpgradeSigns`), never in a menu, by the owner's decision. Server parts, client-side `SurfaceGui` with `Adornee`.
-- Money, income and Velocidade are always shown as whole numbers, through `shared/Format`.
+- Money, income and Velocidade always go through `Format.number`: English abbreviations with up to 3 digits (`1.23K`, `405K`, `3.45M`), rounded down. `Format.full` writes a number out (`26,000,000`). Decimals use a point everywhere.
+- The text above a creature is `Base/NameTag` (name in the rarity's gradient, income, quality with the odds from `Formulas.creatureChance`), set in `NameTagConfig`. `TempleService` adds it after the model has its final size; `createCreature` adds none.
 - Subagents edit only their own area (see `MVP_Plano.md`); the coordinator owns `src/shared`, `Main` and `Contracts`.
 
 ## GDD markers

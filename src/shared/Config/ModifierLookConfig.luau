@@ -13,7 +13,6 @@ export type Particles = {
 }
 export type Look = {
 	eggColor: Color3, -- a faixa do ovo
-	nameColor: Color3,
 	blockTint: Color3, -- criaturas de blocos: mistura com a cor de cada peça
 	blockStrength: number, -- 0 = cor original, 1 = só blockTint
 	reflectance: number, -- idem: reflexo do céu
@@ -34,7 +33,6 @@ local rgb = Color3.fromRGB
 return {
 	["Secreto"] = {
 		eggColor = rgb(25, 25, 30),
-		nameColor = rgb(200, 205, 225),
 		blockTint = rgb(95, 105, 175),
 		blockStrength = 0.5,
 		reflectance = 0.04,
@@ -48,7 +46,6 @@ return {
 	},
 	["Diamante"] = {
 		eggColor = rgb(130, 240, 255),
-		nameColor = rgb(130, 240, 255),
 		blockTint = rgb(40, 200, 255),
 		blockStrength = 0.5,
 		reflectance = 0.12,
@@ -63,7 +60,6 @@ return {
 	},
 	["Cósmico"] = {
 		eggColor = rgb(85, 40, 200),
-		nameColor = rgb(200, 150, 255),
 		blockTint = rgb(110, 30, 230),
 		blockStrength = 0.5,
 		reflectance = 0.04,
@@ -81,7 +77,6 @@ return {
 	},
 	["Divino"] = {
 		eggColor = rgb(255, 245, 170),
-		nameColor = rgb(255, 225, 90),
 		blockTint = rgb(255, 175, 20),
 		blockStrength = 0.65,
 		reflectance = 0.05,

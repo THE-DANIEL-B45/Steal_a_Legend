@@ -133,11 +133,6 @@ function ModifierLook.paint(model: Model, modifier: string?)
 			object.Reflectance = look.reflectance
 		end
 	end
-	local tag = model:FindFirstChild("NameTag", true)
-	local label = tag and tag:FindFirstChildOfClass("TextLabel")
-	if label then
-		label.TextColor3 = look.nameColor
-	end
 end
 
 function ModifierLook.apply(model: Model, modifier: string?)

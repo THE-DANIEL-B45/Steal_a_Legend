@@ -13,8 +13,6 @@ local CreatureMeshes = require(script.Parent.CreatureMeshes)
 local ModelShapes = require(script.Parent.ModelShapes)
 local ModifierLook = require(ReplicatedStorage.Shared.ModifierLook)
 
-local NAME_MAX_DISTANCE = 60
-
 local ModelService = {}
 
 -- Um modelo de cada criatura, para o cliente montar as fotos do Índice.
@@ -86,28 +84,6 @@ local function build(name: string, shape: ModelShapes.Shape, scale: number): Mod
 	return model
 end
 
-local function addNameTag(model: Model, text: string)
-	local primary = model.PrimaryPart :: BasePart
-	local boxCFrame, boxSize = model:GetBoundingBox()
-	local top = boxCFrame.Y + boxSize.Y / 2
-
-	local gui = Instance.new("BillboardGui")
-	gui.Name = "NameTag"
-	gui.Size = UDim2.fromScale(5, 1)
-	gui.StudsOffsetWorldSpace = Vector3.new(0, top - primary.Position.Y + 0.7, 0)
-	gui.MaxDistance = NAME_MAX_DISTANCE
-	local label = Instance.new("TextLabel")
-	label.Size = UDim2.fromScale(1, 1)
-	label.BackgroundTransparency = 1
-	label.TextScaled = true
-	label.Font = Enum.Font.GothamBold
-	label.TextColor3 = Color3.new(1, 1, 1)
-	label.TextStrokeTransparency = 0
-	label.Text = text
-	label.Parent = gui
-	gui.Parent = primary
-end
-
 function ModelService.createEgg(regionId: number, rarity: string, modifier: string): Model
 	local egg = ModelShapes.egg
 	local look = ModifierLookConfig[modifier]
@@ -133,7 +109,6 @@ function ModelService.createCreature(creatureId: string, modifier: string?): Mod
 	model:SetAttribute("FireTrail", shape.fireTrail) -- client/World/Followers
 	for _, creature in CreatureConfig do
 		if creature.id == creatureId then
-			addNameTag(model, creature.name)
 			model:SetAttribute("Flies", creature.flies) -- client/World/Followers
 			break
 		end
