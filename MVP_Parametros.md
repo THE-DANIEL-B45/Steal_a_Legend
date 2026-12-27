@@ -31,7 +31,7 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Largura do corredor | 80 | Provisório |
 | Comprimento de cada região | 90 | Provisório |
 | Espaço entre bases vizinhas, de centro a centro | 40 | Provisório |
-| Altura das paredes | 30 | Provisório |
+| Altura da parede da noite e das faixas das regiões | 30 | Provisório |
 | Distância do meio do corredor ao guardião | 20 | Provisório |
 | Distância do começo da região ao guardião | 58 | Provisório |
 | Distância do guardião a cada ovo | 14, em arco de 200° na frente e nos lados | Provisório |
@@ -568,8 +568,8 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Lugar dos slots | o do arquivo × 1,25, por estágio | Arquivo da artista |
 | Espaço mínimo entre slots com o passe | 6,2 de centro a centro | Provisório |
 | Imagem da grama da zona segura | 105130767125228, repetida a cada 40 studs | Molde da artista [TESTAR] |
-| Imagem dos azulejos da parede | 115267007556518, 8 azulejos na altura de 30 studs | Molde da artista |
-| Borda de grama da parede | 1,2 de altura, 0,6 para fora | Molde da artista |
+| Penhascos (degraus, cores e plantas de cada lugar) | `CliffConfig`: topos em 13, 29 e 41 studs, recuos de 0, 6 e 13, para fora do mapa | Pedido do dono [TESTAR] |
+| Cascatas da praça | X = -118 e 134, 10 studs de largura | [TESTAR] |
 | Pedras da praça | 46 grupos, 5x o tamanho do molde | [TESTAR] |
 | Brilho de chamas, cristais e luzes | 1 | [TESTAR] |
 | Distância da lona para subir na esteira | 1,2 stud | [TESTAR] |

@@ -40,7 +40,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 - **Nenhum modelo 3D tem texto em português:** ele não pode ser traduzido. O que é essencial está em inglês (máquina de fusão, nome do templo), e o nome de cada loja é um texto do jogo, acima dela.
 - Do outro lado da entrada ficam o quadro de Velocidade e, na frente dele, o pódio dos três maiores velocistas (seção 12).
 - A foto e o nome do dono ficam na fachada da base ocupada, para todos verem. Sem dono, não aparece nada.
-- O chão é de grama com flores e pedras azuis, e as paredes são de azulejos marrons com uma borda de grama em cima, conforme o molde da artista.
+- O chão é de grama com flores e pedras azuis, conforme o molde da artista. As paredes são penhascos de terra em três degraus, com grama pendurada, árvores, arbustos, pedras e duas cascatas. No corredor, cada região tem os seus penhascos, com cores e plantas próprias.
 - Uma linha no chão separa o spawn do corredor.
 - Ninguém pode roubar nada de ninguém aqui, e os templos nunca podem ser roubados.
 

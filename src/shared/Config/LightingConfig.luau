@@ -10,7 +10,7 @@ return table.freeze({
 		Brightness = 2.4, -- força do sol: alto demais, o mármore vira um branco só
 		-- Cor do que está na sombra: clara e azulada. Cinza e escura, o jogo parece sem vida.
 		Ambient = rgb(118, 116, 132),
-		OutdoorAmbient = rgb(132, 136, 158),
+		OutdoorAmbient = rgb(146, 150, 168),
 		ColorShift_Top = rgb(60, 40, 10), -- sol levemente dourado
 		ExposureCompensation = 0,
 	},
@@ -24,7 +24,7 @@ return table.freeze({
 	sunRays = { Intensity = 0.06, Spread = 0.5 },
 	-- As cores da imagem final. Saturation é o ajuste do "vibrante".
 	colorCorrection = {
-		Saturation = 0.15,
+		Saturation = 0.22,
 		Contrast = 0.1,
 		TintColor = rgb(255, 251, 243),
 	},

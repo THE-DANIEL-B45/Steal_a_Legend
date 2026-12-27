@@ -27,8 +27,6 @@ return table.freeze({
 	grassTexture = "rbxassetid://105130767125228",
 	grassTile = 40, -- [TESTAR] studs de cada repetição
 	grassTint = { 150, 182, 255 }, -- [TESTAR] tira o amarelo da imagem, que ficava quase neon
-	wallTexture = "rbxassetid://115267007556518", -- 16 x 8 azulejos; os 8 ocupam a altura da parede
-	grassCap = { height = 1.2, overhang = 0.6 }, -- borda de grama em cima da parede
 	rockScale = 5, -- [TESTAR] as pedras do molde têm menos de 1 stud
 	rockGroups = 46, -- [TESTAR]
 	glow = 1, -- [TESTAR] força do brilho de chamas, cristais e luzes

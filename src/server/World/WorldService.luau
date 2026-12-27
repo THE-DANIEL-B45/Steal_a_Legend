@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Config = ReplicatedStorage.Shared.Config
+local CliffConfig = require(Config.CliffConfig)
 local DiamondConfig = require(Config.DiamondConfig)
 local EconomyConfig = require(Config.EconomyConfig)
 local RegionConfig = require(Config.RegionConfig)
@@ -17,6 +18,7 @@ local StoreConfig = require(Config.StoreConfig)
 local TextStyle = require(ReplicatedStorage.Shared.TextStyle)
 local WorldConfig = require(Config.WorldConfig)
 
+local Cliffs = require(script.Parent.Cliffs)
 local Scenery = require(script.Parent.Scenery)
 local slotLayout = require(script.Parent.slotLayout)
 
@@ -27,8 +29,6 @@ local MAX_SLOTS = EconomyConfig.slotUpgrades[#EconomyConfig.slotUpgrades].slots 
 
 local COLORS = {
 	plaza = Color3.fromRGB(84, 151, 34), -- a cor média da grama
-	safeWall = Color3.fromRGB(150, 100, 60), -- a cor média dos azulejos
-	wall = Color3.fromRGB(99, 95, 98),
 	temple = Color3.fromRGB(235, 226, 200),
 	slot = Color3.fromRGB(120, 170, 220),
 	treadmill = Color3.fromRGB(50, 50, 55),
@@ -82,6 +82,7 @@ local OWNER_Z = -12 * SCALE
 -- Placar de Velocidade, na parede da frente, à esquerda da entrada do corredor, e o pódio diante dele.
 local BOARD_SIZE = Vector3.new(24, 18, 1)
 local BOARD_POSITION = Vector3.new(-61, 11, 0.5) -- acima da cabeça de quem está no pódio
+local BOARD_POST = 1.6
 local PODIUM_Z = 6
 local PODIUM_STEPS = { -- 1º, 2º e 3º
 	{ x = 0, height = 3 },
@@ -260,18 +261,6 @@ local function addGrass(part: BasePart)
 	texture.Color3 = Color3.fromRGB(tint[1], tint[2], tint[3])
 end
 
--- Parede de azulejos com borda de grama em cima.
-local function buildSafeWall(parent: Instance, name: string, size: Vector3, cframe: CFrame)
-	local wall = block(parent, name, size, cframe, COLORS.safeWall)
-	for _, face in { Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right } do
-		addTexture(wall, face, SceneryConfig.wallTexture, size.Y * 2, size.Y)
-	end
-	local cap = SceneryConfig.grassCap
-	local extra = Vector3.new(cap.overhang * 2, cap.height - size.Y, cap.overhang * 2)
-	local grass = block(parent, "WallGrass", size + extra, cframe * CFrame.new(0, size.Y, 0), COLORS.plaza)
-	addGrass(grass)
-end
-
 local function buildRocks(parent: Instance)
 	local folder = Instance.new("Folder")
 	folder.Name = "Rocks"
@@ -306,30 +295,39 @@ end
 local function buildPlaza(parent: Instance)
 	local width, depth = WorldConfig.plazaWidth, WorldConfig.plazaDepth
 	local half = width / 2
-	local height, corridorHalf = WorldConfig.wallHeight, WorldConfig.corridorWidth / 2
+	local corridorHalf = WorldConfig.corridorWidth / 2
 
 	local floorSize = Vector3.new(width, FLOOR_THICKNESS, depth)
 	local floor = block(parent, "Floor", floorSize, CFrame.new(0, -FLOOR_THICKNESS, depth / 2), COLORS.plaza)
 	addGrass(floor)
 	buildRocks(parent)
 
-	local outer = half + WALL_THICKNESS / 2
-	local sideSize = Vector3.new(WALL_THICKNESS, height, depth)
-	buildSafeWall(parent, "WallLeft", sideSize, CFrame.new(-outer, 0, depth / 2))
-	buildSafeWall(parent, "WallRight", sideSize, CFrame.new(outer, 0, depth / 2))
-	local backSize = Vector3.new(width + WALL_THICKNESS * 2, height, WALL_THICKNESS)
-	buildSafeWall(parent, "WallBack", backSize, CFrame.new(0, 0, depth + WALL_THICKNESS / 2))
-	-- Frente: duas paredes, com a entrada do corredor no meio. Cobrem a ponta das paredes do corredor;
-	-- a folga evita duas faces no mesmo lugar.
-	local gap = 0.05
-	local frontWidth = half + WALL_THICKNESS - corridorHalf + gap
+	local clear: { Cliffs.Clear } = { { position = Vector3.new(BOARD_POSITION.X, 0, 0), radius = 16 } }
+	for _, shop in SHOPS do
+		table.insert(clear, { position = Vector3.new(shop.x, 0, 0), radius = 9 })
+	end
+	for _, x in CliffConfig.waterfalls do
+		table.insert(clear, { position = Vector3.new(x, 0, 0), radius = 14 })
+	end
+	local theme, cliffDepth = CliffConfig.safe, CliffConfig.depth
+	-- `position` é o pé do penhasco e `inward`, a direção da praça.
+	local function cliff(name: string, position: Vector3, inward: Vector3, length: number)
+		Cliffs.build(parent, name, CFrame.lookAt(position, position + inward), length, theme, clear)
+	end
+	-- Os degraus de cima recuam: sem passar do canto, sobraria uma fresta.
+	local sideLength = depth + cliffDepth * 2
+	cliff("CliffLeft", Vector3.new(-half, 0, depth / 2), Vector3.xAxis, sideLength)
+	cliff("CliffRight", Vector3.new(half, 0, depth / 2), -Vector3.xAxis, sideLength)
+	cliff("CliffBack", Vector3.new(0, 0, depth), -Vector3.zAxis, width + cliffDepth * 2)
+	-- Frente: dois penhascos, com a entrada do corredor no meio.
+	local frontWidth = half + cliffDepth - corridorHalf
 	for _, side in { -1, 1 } do
-		buildSafeWall(
-			parent,
-			"WallFront",
-			Vector3.new(frontWidth, height, WALL_THICKNESS),
-			CFrame.new(side * (corridorHalf - gap + frontWidth / 2), 0, gap - WALL_THICKNESS / 2)
-		)
+		local foot = Vector3.new(side * (corridorHalf + frontWidth / 2), 0, 0)
+		local frame = CFrame.lookAt(foot, foot + Vector3.zAxis)
+		Cliffs.build(parent, "CliffFront", frame, frontWidth, theme, clear, { side = side, gap = 0.5 })
+	end
+	for _, x in CliffConfig.waterfalls do
+		Cliffs.buildWaterfall(parent, CFrame.new(x, 0, 0) * CFrame.Angles(0, math.pi, 0), theme)
 	end
 
 	local line = block(
@@ -347,6 +345,12 @@ local function buildPlaza(parent: Instance)
 	end
 
 	board = block(parent, "BoardVelocidade", BOARD_SIZE, CFrame.new(BOARD_POSITION), COLORS.board)
+	-- O penhasco recua em cima: postes seguram o placar.
+	for _, side in { -1, 1 } do
+		local x = BOARD_POSITION.X + side * (BOARD_SIZE.X + BOARD_POST) / 2
+		local size = Vector3.new(BOARD_POST, BOARD_POSITION.Y + BOARD_SIZE.Y + 1, BOARD_POST)
+		block(parent, "BoardPost", size, CFrame.new(x, 0, BOARD_POSITION.Z), COLORS.sign)
+	end
 	for place, step in PODIUM_STEPS do
 		podium[place] = block(
 			parent,
@@ -359,9 +363,24 @@ local function buildPlaza(parent: Instance)
 	end
 end
 
+-- Manchas rasas mais claras e mais escuras, para o chão não ser uma cor só. Cada tom tem a sua altura, para não piscarem.
+local function buildFloorPatches(parent: Instance, centerZ: number, color: Color3, seed: number)
+	local random = Random.new(seed)
+	for index = 1, CliffConfig.floorPatches do
+		local light = index % 2 == 0
+		local size = Vector3.new(random:NextNumber(5, 14), if light then 0.05 else 0.09, random:NextNumber(4, 10))
+		local x = random:NextNumber(-1, 1) * (WorldConfig.corridorWidth - size.X) / 2
+		local z = centerZ + random:NextNumber(-1, 1) * (WorldConfig.regionLength - size.Z) / 2
+		local shade = color:Lerp(if light then Color3.new(1, 1, 1) else Color3.new(), 0.08)
+		local patch = block(parent, "FloorPatch", size, CFrame.new(x, 0, z), shade)
+		patch.CanCollide, patch.CanTouch, patch.CanQuery, patch.CastShadow = false, false, false, false
+	end
+end
+
 local function buildCorridor(parent: Instance)
 	local width, length = WorldConfig.corridorWidth, WorldConfig.regionLength
 	local height = WorldConfig.wallHeight
+	local bannerWidth = width + (CliffConfig.tiers[2].setback + 3) * 2 -- as pontas entram no penhasco
 
 	for regionId, region in RegionConfig do
 		local folder = Instance.new("Folder")
@@ -371,26 +390,33 @@ local function buildCorridor(parent: Instance)
 		local startZ = -(regionId - 1) * length
 		local centerZ = startZ - length / 2
 		local color = COLORS.regions[regionId] or COLORS.plaza
-		block(
+		local floor = block(
 			folder,
 			"Floor",
 			Vector3.new(width, FLOOR_THICKNESS, length),
 			CFrame.new(0, -FLOOR_THICKNESS, centerZ),
 			color
 		)
+		if regionId == 1 then
+			addGrass(floor)
+		else
+			buildFloorPatches(folder, centerZ, color, regionId)
+		end
 		for _, side in { -1, 1 } do
-			block(
-				folder,
-				"Wall",
-				Vector3.new(WALL_THICKNESS, height, length),
-				CFrame.new(side * (width + WALL_THICKNESS) / 2, 0, centerZ),
-				color:Lerp(Color3.new(), 0.35)
-			)
+			-- Na última, passa do canto com o penhasco do fundo, para não sobrar uma fresta.
+			local extra = if regionId == #RegionConfig then CliffConfig.depth else 0
+			local foot = Vector3.new(side * width / 2, 0, centerZ - extra / 2)
+			local frame = CFrame.lookAt(foot, foot - Vector3.xAxis * side)
+			-- Na primeira região, a quina com a praça.
+			local corner = if regionId == 1 then { side = -side, gap = 3.5 } else nil
+			Cliffs.build(folder, "Cliff", frame, length + extra, CliffConfig.regions[regionId] or CliffConfig.safe, nil, corner)
 		end
 
 		-- Faixa alta com o nome, na entrada da região. Não bloqueia a passagem.
+		-- Na primeira, mais para dentro: a quina com a praça é recuada.
+		local bannerZ = startZ - (if regionId == 1 then 13 else 5)
 		local banner =
-			block(folder, "Banner", Vector3.new(width, 8, 1), CFrame.new(0, height - 8, startZ - 5), COLORS.wall)
+			block(folder, "Banner", Vector3.new(bannerWidth, 8, 1), CFrame.new(0, height - 8, bannerZ), color:Lerp(Color3.new(), 0.6))
 		label(banner, Enum.NormalId.Back, `{regionId}. {region.name}`)
 
 		for index, cframe in WorldService.getEggCFrames(regionId) do
@@ -408,12 +434,12 @@ local function buildCorridor(parent: Instance)
 	end
 
 	local endZ = -#RegionConfig * length
-	block(
+	Cliffs.build(
 		parent,
-		"EndWall",
-		Vector3.new(width + WALL_THICKNESS * 2, height, WALL_THICKNESS),
-		CFrame.new(0, 0, endZ - WALL_THICKNESS / 2),
-		COLORS.wall
+		"CliffEnd",
+		CFrame.lookAt(Vector3.new(0, 0, endZ), Vector3.zero),
+		width + CliffConfig.depth * 2,
+		CliffConfig.regions[#RegionConfig] or CliffConfig.safe
 	)
 
 	nightWall = block(
