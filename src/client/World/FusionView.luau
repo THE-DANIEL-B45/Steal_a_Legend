@@ -8,6 +8,7 @@ local Workspace = game:GetService("Workspace")
 
 local ModifierLook = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("ModifierLook"))
 
+local GameSounds = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("GameSounds"))
 local EffectParts = require(script.Parent.EffectParts)
 
 local JOIN_SECONDS = 0.8
@@ -57,6 +58,7 @@ function FusionView.play(creatureId: string, modifier: string, newModifier: stri
 		left:Destroy()
 		right:Destroy()
 		add(newModifier):PivotTo(center)
+		GameSounds.play("fuse")
 		local flash = EffectParts.new(FLASH_COLOR, Enum.Material.Neon, folder)
 		flash.Shape = Enum.PartType.Ball
 		flash.Size = Vector3.one * 2

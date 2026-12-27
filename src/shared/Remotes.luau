@@ -55,6 +55,7 @@ local EVENTS = {
 	"EggHatched", -- (creature: Types.Creature, isNew: boolean)
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)
+	"Purchased", -- () compra com Robux entregue; só para o som
 	"EventChanged", -- (status: Types.EventStatus)
 	"LightningFalling", -- (landsAt: number, spot: Vector3) um raio da Fúria dos Deuses
 	"BatsMoved", -- (bats: { BatMath.Bat }) todos os morcegos do Eclipse; vazia = acabou

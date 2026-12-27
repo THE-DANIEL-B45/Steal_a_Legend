@@ -17,7 +17,7 @@ local NameTagConfig = require(Shared.Config.NameTagConfig)
 local TextStyle = require(Shared:WaitForChild("TextStyle"))
 local Types = require(Shared.Types)
 
-local HatchSounds = require(script.Parent:WaitForChild("HatchSounds"))
+local GameSounds = require(script.Parent:WaitForChild("GameSounds"))
 local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local Kit = require(script.Parent.Kit)
 local StudUI = require(script.Parent:WaitForChild("StudUI"))
@@ -328,8 +328,6 @@ function QualityReel.start()
 	createInfo()
 	HudKit.onResize(place)
 
-	HatchSounds.start()
-
 	-- Baixa as ilustrações antes do primeiro ovo.
 	task.spawn(function()
 		local images: { any } = {}
@@ -527,7 +525,7 @@ local function land(creature: Types.Creature, isNew: boolean)
 	pop(panelScale, 1.05)
 	flash.BackgroundTransparency = 0
 	TweenService:Create(flash, TweenInfo.new(0.4), { BackgroundTransparency = 1 }):Play()
-	HatchSounds.play("result", nil, result.volume)
+	GameSounds.play("hatchResult", nil, result.volume)
 	burst(colors, result)
 
 	cheerTop.Text = result.cheer
@@ -575,7 +573,7 @@ function QualityReel.spin(isNew: boolean, isCancelled: () -> boolean)
 			setMultiplier(strips[middle].quality)
 			selectorScale.Scale = 1.03
 			TweenService:Create(selectorScale, POP, { Scale = 1 }):Play()
-			HatchSounds.play("reel", progress)
+			GameSounds.play("hatchReel", progress)
 		end
 	end
 	draw(goal)

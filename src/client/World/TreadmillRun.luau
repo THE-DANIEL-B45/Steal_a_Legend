@@ -7,7 +7,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
-local SceneryConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("SceneryConfig"))
+local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
+local SceneryConfig = require(Config:WaitForChild("SceneryConfig"))
+local SoundConfig = require(Config:WaitForChild("SoundConfig"))
+local GameSounds = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("GameSounds"))
 local TreadmillMotion = require(script.Parent:WaitForChild("TreadmillMotion"))
 local findBase = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("findBase"))
 
@@ -25,6 +28,8 @@ local run: Run?
 local armed = true -- depois de sair, só sobe de novo se antes se afastar
 local ownInUse = false
 local exitUntil = 0
+local nextStepAt = 0
+local random = Random.new()
 local exitDirection = Vector3.zero
 local othersTracks: { [Humanoid]: AnimationTrack } = {}
 
@@ -134,6 +139,14 @@ local function update()
 	root.AssemblyAngularVelocity = Vector3.zero
 end
 
+-- Passos, só para quem corre.
+local function step()
+	if run and os.clock() >= nextStepAt then
+		nextStepAt = os.clock() + SoundConfig.stepSeconds
+		GameSounds.play("step", random:NextNumber())
+	end
+end
+
 -- Depois dos controles, para as teclas de andar não tirarem o jogador da esteira.
 local function control()
 	local humanoid = getBody(player)
@@ -213,6 +226,7 @@ end
 function TreadmillRun.start()
 	RunService:BindToRenderStep("TreadmillRun", AFTER_CONTROLS, function(deltaTime)
 		control()
+		step()
 		animate(deltaTime)
 	end)
 	RunService.PreSimulation:Connect(update)

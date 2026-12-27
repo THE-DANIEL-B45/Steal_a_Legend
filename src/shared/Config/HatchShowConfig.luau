@@ -7,14 +7,6 @@ export type Result = {
 	punch: number, -- quanto a câmera avança no impacto, em graus de abertura
 	volume: number, -- multiplica o volume do som do resultado
 }
-export type SoundSettings = {
-	id: string,
-	volume: number,
-	speed: number, -- tom no começo
-	endSpeed: number, -- tom no fim, nos que sobem
-	skip: number, -- segundos pulados no começo do arquivo
-	interval: number, -- tempo mínimo entre dois toques, em segundos
-}
 
 return table.freeze({
 	maxDistance = 45, -- studs até o slot; mais longe, mostra só a janela
@@ -42,16 +34,6 @@ return table.freeze({
 	reelLaps = 6, -- vezes que a lista passa inteira
 	skipSeconds = 0.35, -- o que resta do giro depois de apertar Pular
 	resultSeconds = 2.8, -- resultado na tela antes de fechar sozinha
-
-	-- Sons, escolhidos pelo dono. Da biblioteca oficial, menos `result`, que é de outro usuário (Agrur1i) e pode sair do ar.
-	sounds = {
-		appear = { id = "rbxassetid://9125635426", volume = 0.7, speed = 1, endSpeed = 1, skip = 0.15, interval = 0 }, -- a criatura salta
-		count = { id = "rbxassetid://15675032796", volume = 1.2, speed = 1, endSpeed = 1.6, skip = 0, interval = 0.085 }, -- a chance sobe
-		rarity = { id = "rbxassetid://9117019900", volume = 2, speed = 1.2, endSpeed = 1.2, skip = 0, interval = 0 }, -- a cor muda de raridade
-		countEnd = { id = "rbxassetid://9114302017", volume = 1.2, speed = 1, endSpeed = 1, skip = 0.15, interval = 0 }, -- número final
-		reel = { id = "rbxassetid://9117029050", volume = 1, speed = 0.95, endSpeed = 1.15, skip = 0.01, interval = 0.045 }, -- cada faixa
-		result = { id = "rbxassetid://96659579913194", volume = 0.5, speed = 1, endSpeed = 1, skip = 0, interval = 0 }, -- a moldura fecha
-	} :: { [string]: SoundSettings },
 
 	-- Imagens da roleta, desenhadas por tools/desenhar_roleta.mjs. O anel e o brilho são brancos: o jogo pinta.
 	strips = {

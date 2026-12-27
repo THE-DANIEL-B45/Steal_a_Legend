@@ -19,8 +19,8 @@ local TextStyle = require(Shared:WaitForChild("TextStyle"))
 local Types = require(Shared.Types)
 
 local UI = script.Parent.Parent:WaitForChild("UI")
+local GameSounds = require(UI:WaitForChild("GameSounds"))
 local HatchPopup = require(UI:WaitForChild("HatchPopup"))
-local HatchSounds = require(UI:WaitForChild("HatchSounds"))
 local QualityReel = require(UI:WaitForChild("QualityReel"))
 local StudUI = require(UI:WaitForChild("StudUI"))
 local findBase = require(UI:WaitForChild("findBase"))
@@ -222,7 +222,7 @@ local function revealChance(current: Show): boolean
 	end
 
 	emit(current, 30)
-	HatchSounds.play("appear")
+	GameSounds.play("hatchAppear")
 	if not animate(current, popSeconds, function(progress)
 		current.size = HatchShowConfig.startScale + (1 - HatchShowConfig.startScale) * backOut(progress)
 		current.lift = HatchShowConfig.lift * (1 - (1 - progress) ^ 3)
@@ -242,14 +242,14 @@ local function revealChance(current: Show): boolean
 			shown = value
 			label.Text = `1 em {Format.full(value)}`
 			scale.Scale = 0.83 + 0.25 * progress
-			HatchSounds.play("count", progress)
+			GameSounds.play("hatchCount", progress)
 		end
 		local step = math.clamp(math.ceil(progress * #steps), 1, #steps)
 		if step ~= shownStep then
 			shownStep = step
 			TextStyle.setColors(label, steps[step])
 			emit(current, 10)
-			HatchSounds.play("rarity")
+			GameSounds.play("hatchRarity")
 		end
 	end) then
 		return false
@@ -257,7 +257,7 @@ local function revealChance(current: Show): boolean
 
 	-- Bateu no número final.
 	emit(current, 45)
-	HatchSounds.play("countEnd")
+	GameSounds.play("hatchCountEnd")
 	if not animate(current, HatchShowConfig.countHoldSeconds, function(progress)
 		scale.Scale = 1 + 0.45 * (1 - progress) ^ 3
 	end) then
@@ -371,7 +371,7 @@ end
 local function finish(current: Show)
 	show = nil
 	if current.cancelled then
-		HatchSounds.stop()
+		GameSounds.stopHatch()
 	end
 	if current.model.Parent then
 		current.size, current.lift, current.yaw = 1, 0, 0

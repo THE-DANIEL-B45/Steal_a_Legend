@@ -43,6 +43,7 @@ local function rebirth(player: Player): Types.Result
 	services.SpeedService.reset(player)
 	services.DataService.markChanged(player)
 	services.CombatService.giveBat(player)
+	services.WorldService.sendToBase(player)
 	local bat = CombatConfig.bats[data.rebirths + 1]
 	Remotes.event("Notify"):FireClient(
 		player,

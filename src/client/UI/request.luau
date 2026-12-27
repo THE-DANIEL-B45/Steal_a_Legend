@@ -1,11 +1,27 @@
 --!strict
--- Faz um pedido ao servidor e mostra o motivo quando ele é recusado.
+-- Faz um pedido ao servidor: toca o som dele quando dá certo e mostra o motivo quando é recusado.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Types = require(ReplicatedStorage.Shared.Types)
 
+local GameSounds = require(script.Parent:WaitForChild("GameSounds"))
 local Toast = require(script.Parent.Toast)
+
+-- SoundConfig.sounds. A fusão toca o dela em FusionView, no clarão.
+local SOUNDS: { [string]: string } = {
+	ClaimOffline = "offline",
+	ClaimDaily = "claim",
+	ClaimPlaytime = "claim",
+	ClaimDiscovery = "claim",
+	ClaimRegion = "claim",
+	ClaimAllDiscoveries = "claim",
+	BuyAmulet = "purchase",
+	BuySlots = "upgrade",
+	BuyTreadmill = "upgrade",
+	SellItem = "sell",
+	Rebirth = "rebirth",
+}
 
 local function request(name: string, ...: any): boolean
 	local ok, result = pcall(function(...): Types.Result
@@ -17,6 +33,9 @@ local function request(name: string, ...: any): boolean
 	end
 	if not result.ok and result.message then
 		Toast.show(result.message)
+	end
+	if result.ok and SOUNDS[name] then
+		GameSounds.play(SOUNDS[name])
 	end
 	return result.ok
 end

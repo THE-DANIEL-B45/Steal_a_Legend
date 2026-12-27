@@ -17,6 +17,8 @@ local Types = require(Shared.Types)
 local getLiving = require(script.Parent.getLiving)
 
 local TICK_SECONDS = 0.25
+local EMPTY = 1e-6 -- vida; folga para a soma de frações não deixar um resto invisível
+local BREAK_SECONDS = 0.1 -- até sumir, para os clientes receberem a vida zerada e tocarem o som
 local FOLLOWER_DISTANCE = 4 -- do centro do caixote à criatura que o ataca
 
 type Crate = {
@@ -77,6 +79,7 @@ local function createHealthBar(model: Model): (Frame, TextLabel)
 end
 
 local function showHealth(crate: Crate)
+	crate.model:SetAttribute("HealthLeft", if crate.health <= EMPTY then 0 else crate.health) -- para os sons (CrateSounds)
 	crate.bar.Size = UDim2.fromScale(math.clamp(crate.health / crate.maxHealth, 0, 1), 1)
 	-- Para cima: nunca mostra 0 com o caixote inteiro.
 	crate.label.Text = `{Format.number(math.ceil(crate.health))} / {Format.number(math.ceil(crate.maxHealth))}`
@@ -121,7 +124,7 @@ end
 local function breakCrate(crate: Crate)
 	crate.broken = true
 	table.remove(crates, table.find(crates, crate))
-	crate.model:Destroy()
+	task.delay(BREAK_SECONDS, crate.model.Destroy, crate.model)
 	for player, attack in attacks do
 		if attack.crate == crate then
 			stopAttack(player)
@@ -171,8 +174,7 @@ local function stepAttack(player: Player, attack: Attack)
 	crate.health -= damage
 	crate.damage[player] = (crate.damage[player] or 0) + damage
 	showHealth(crate)
-	-- Folga para a soma de frações não deixar um resto invisível.
-	if crate.health <= 1e-6 then
+	if crate.health <= EMPTY then
 		breakCrate(crate)
 	end
 end
