@@ -8,6 +8,7 @@ local CreatureConfig = require(Config.CreatureConfig)
 local GuardianConfig = require(Config.GuardianConfig)
 local RegionConfig = require(Config.RegionConfig)
 
+local CreatureMeshes = require(script.Parent.CreatureMeshes)
 local ModelShapes = require(script.Parent.ModelShapes)
 local ModifierTint = require(ReplicatedStorage.Shared.ModifierTint)
 
@@ -17,6 +18,7 @@ local ModelService = {}
 
 -- Um modelo de cada criatura, para o cliente montar as fotos do Índice.
 function ModelService.start()
+	CreatureMeshes.load()
 	local folder = Instance.new("Folder")
 	folder.Name = "CreatureModels"
 	for _, creature in CreatureConfig do
@@ -126,7 +128,11 @@ end
 function ModelService.createCreature(creatureId: string, modifier: string?): Model
 	local shape = ModelShapes.creatures[creatureId]
 	assert(shape, `criatura sem modelo: {creatureId}`)
-	local model = build(creatureId, shape, 1, modifier)
+	local mesh = CreatureMeshes.clone(creatureId)
+	if mesh then
+		ModifierTint.paint(mesh, modifier)
+	end
+	local model = mesh or build(creatureId, shape, 1, modifier)
 	model:SetAttribute("FireTrail", shape.fireTrail) -- client/World/Followers
 	for _, creature in CreatureConfig do
 		if creature.id == creatureId then

@@ -24,11 +24,7 @@ local function createPhoto(parent: Instance, creatureId: string, height: number,
 		local source = ReplicatedStorage:WaitForChild("CreatureModels"):WaitForChild(creatureId) :: Model
 		local model = source:Clone()
 		if modifier then
-			for _, part in model:GetDescendants() do
-				if part:IsA("BasePart") then
-					part.Color = ModifierTint.apply(part.Color, modifier)
-				end
-			end
+			ModifierTint.paint(model, modifier)
 		end
 		local center, size = model:GetBoundingBox()
 		local camera = Instance.new("Camera")

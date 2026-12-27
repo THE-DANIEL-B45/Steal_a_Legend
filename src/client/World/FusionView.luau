@@ -35,9 +35,9 @@ function FusionView.play(creatureId: string, modifier: string, newModifier: stri
 			if part:IsA("BasePart") then
 				part.Anchored = true
 				part.CanCollide = false
-				part.Color = ModifierTint.apply(part.Color, shown)
 			end
 		end
+		ModifierTint.paint(model, shown)
 		model.Parent = folder
 		return model
 	end

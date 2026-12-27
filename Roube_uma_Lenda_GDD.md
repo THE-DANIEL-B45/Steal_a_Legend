@@ -538,6 +538,12 @@ Os prompts de criaturas e mapas seguem o arquivo `Guia_Gerador_de_Prompts_3D.md`
 
 **Thumbnail e ícone:** chamativos, com várias versões para testar. São prioridade, pois atraem novos jogadores.
 
+**Modelos da artista no jogo:** a **Fada** já usa o modelo 3D e as três animações dela; as outras criaturas ainda são de blocos.
+- **Parada:** no slot do templo e quando segue o jogador e ele está parado.
+- **Voando ou andando:** quando a criatura se move.
+- **Atacando:** uma vez por segundo, junto com cada golpe no caixote ou no chefe.
+- O modificador tinge a textura do modelo. Se o modelo não carregar, aparece a versão de blocos.
+
 ## 17. Som e feedback
 
 Toda ação precisa de uma reação visual e sonora.

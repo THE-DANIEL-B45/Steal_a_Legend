@@ -139,6 +139,16 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] No celular, o texto cabe e nada é apertado por baixo dela.
 - [ ] [Você] No jogo publicado, com o seu progresso de verdade.
 
+## Fada da artista
+- [x] [Claude] Parada no slot, batendo as asas.
+- [x] [Claude] Seguindo: voa inclinada quando se move e volta à animação parada quando para.
+- [x] [Claude] Ataque com a bola de magia, uma vez por segundo.
+- [x] [Claude] Na mão, nas fotos e com os quatro modificadores.
+- [ ] [Você] Atacando um caixote e a Medusa em uma partida normal.
+- [ ] [Você] O tamanho dela e a força das cores dos modificadores estão bons.
+- [ ] [Você] No celular, sem travar com várias fadas na base.
+- [ ] [Você] Aparece certa no jogo publicado.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.

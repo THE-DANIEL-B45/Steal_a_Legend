@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
+local CreatureAnimator = require(script.Parent:WaitForChild("CreatureAnimator"))
 local EffectParts = require(script.Parent.EffectParts)
 
 -- Distâncias em studs, velocidades em studs/s. [TESTAR]
@@ -146,6 +147,7 @@ local function walk(follower: Follower, position: Vector3, goal: Vector3, speed:
 		place(follower, position, 0, dt)
 		return true
 	end
+	CreatureAnimator.play(follower.model, "move")
 	turnTo(follower, offset, dt)
 	follower.walked += step
 	local hop = math.abs(math.sin(follower.walked / HOP_LENGTH * math.pi)) * HOP_HEIGHT
@@ -160,8 +162,10 @@ local function attack(follower: Follower, position: Vector3, from: CFrame, dt: n
 		walk(follower, position, from.Position, ATTACK_SPEED, dt)
 		return
 	end
+	CreatureAnimator.play(follower.model, "attack")
 	turnTo(follower, flat(from.LookVector), dt)
-	local lunge = math.max(0, math.sin(os.clock() * 2 * math.pi)) * LUNGE
+	-- Quem tem animação de ataque não precisa da investida.
+	local lunge = if follower.model:GetAttribute("Rig") then 0 else math.max(0, math.sin(os.clock() * 2 * math.pi)) * LUNGE
 	pose(follower, position + flat(from.LookVector) * lunge, 0, dt)
 end
 
@@ -176,6 +180,7 @@ local function follow(follower: Follower, position: Vector3, root: BasePart, dt:
 		follower.reactAt = reactAt
 		follower.following = now >= reactAt
 	end
+	-- Quem alcança o dono em movimento continua em "move": só para quando ele para.
 	if follower.following then
 		follower.reactAt = nil
 		follower.wanderGoal = nil
@@ -203,6 +208,7 @@ local function follow(follower: Follower, position: Vector3, root: BasePart, dt:
 		local radius = random:NextNumber(WANDER_MIN, WANDER_MAX)
 		follower.wanderGoal = root.Position + Vector3.new(math.cos(angle), 0, math.sin(angle)) * radius
 	end
+	CreatureAnimator.play(follower.model, "idle")
 	place(follower, position, 0, dt)
 end
 

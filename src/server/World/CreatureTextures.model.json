@@ -1,0 +1,10 @@
+{
+  "className": "Folder",
+  "children": [
+    {
+      "name": "fada",
+      "className": "SurfaceAppearance",
+      "properties": { "ColorMap": "rbxassetid://113701078148640" }
+    }
+  ]
+}

@@ -535,6 +535,15 @@ Filtro dos modificadores (`ModifierTint`): metade da cor original, metade da cor
 | Espera máxima pelos modelos das criaturas | 15 s (o progresso não tem limite) | Provisório |
 | Aviso de demora | 20 s | Provisório |
 
+## Modelos 3D da artista (`CreatureMeshConfig`)
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Modelo da Fada | asset 133535091303237, textura 113701078148640 | Enviado em 27/12/2026 |
+| Tamanho da Fada | 2,8 studs por unidade do Blender, 4,3 de altura | [TESTAR] |
+| Transparência das asas | 0,1 | Arquivo da artista |
+| Força da cor do modificador na textura (`ModifierTint`) | 0,75 | [TESTAR] |
+
 ## 14. Pontos para observar no teste
 
 1. **O Ent só alcança quem para ou erra o caminho.** Todos começam com 5 de Velocidade, que já é o requisito da região 1. Isso garante a primeira fuga para quem continua correndo.
