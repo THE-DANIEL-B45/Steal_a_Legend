@@ -1,8 +1,8 @@
 # Roube uma Lenda — Game Design Document
 
-**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as 7 regiões, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline, chefe, rebirth e compras com Robux; próximos sistemas em `Fase2_Plano.md`
+**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as 7 regiões, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline, chefe, rebirth e compras com Robux; próximos sistemas em `Fase3_Plano.md`
 
-**Legenda:** texto sem marca é decisão fechada · **[TESTAR]** valor de exemplo, precisa de balanceamento · **[PROPOSTA]** sugestão ainda não aprovada · **[DECIDIR]** em aberto
+**Legenda:** texto sem marca é decisão fechada · **[TESTAR]** valor de exemplo, precisa de balanceamento · **[PROPOSTA]** sugestão ainda não aprovada · **[DECIDIR]** em aberto · **[FASE 3]** decidido, mas ainda não está no jogo (etapas em `Fase3_Plano.md`)
 
 ---
 
@@ -34,8 +34,9 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 ### Spawn (zona segura)
 - Praça retangular com **8 templos** lado a lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
 - Cada base tem templo, slots, esteira e botão verde de coleta.
-- Perto da entrada do corredor fica a loja do spawn.
-- Do outro lado da entrada ficam os dois quadros de placar.
+- Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão** **[FASE 3]**.
+- Do outro lado da entrada ficam os dois quadros de placar. **[FASE 3]** O de renda sai, e na frente do de Velocidade entra o pódio "Maiores velocistas" (seção 12).
+- **[FASE 3]** A foto e o nome do dono flutuam em cima de cada base ocupada.
 - Uma linha no chão separa o spawn do corredor.
 - Ninguém pode roubar nada de ninguém aqui, e os templos nunca podem ser roubados.
 
@@ -67,6 +68,7 @@ O comprimento do corredor e os multiplicadores de movimento devem ser calibrados
 - Durante a fuga, o jogador carrega **um ovo roubado por vez**, na mão.
 - Ao entrar na zona segura, o ovo vai para o **inventário padrão do Roblox** (a mochila com a hotbar 1, 2, 3...). Não existe uma tela de inventário própria.
 - Para usar um ovo ou uma criatura do inventário, o jogador o equipa na mão e chega perto de um slot do templo. Aparece a opção de **colocar**, se o slot estiver vazio, ou de **substituir**, se houver uma criatura nele. Colocar é um toque; substituir exige **segurar o botão**. Um ovo que ainda está chocando não pode ser substituído.
+- **Teclas no slot [FASE 3]:** cada tecla faz sempre a mesma coisa, porque muitas crianças não leem o aviso. **E** = seguir ou parar de seguir, e chocar quando o ovo está pronto. **F** = colocar, substituir ou, com a mão vazia, guardar a criatura na mochila.
 - Os ovos só reaparecem quando cai a noite.
 
 ### Raridades
@@ -95,34 +97,50 @@ Depende da região e da raridade: rápido no começo, para o jogador novo não d
 Os modificadores aumentam o tempo, mas nunca além do máximo da região. O choque continua com o jogador fora.
 
 ### Modificadores
-Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: somam um bônus à renda e alteram o tempo de choque.
+Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **multiplicam** a renda **[FASE 3]** e alteram o tempo de choque.
 
-| Modificador | Bônus somado **[TESTAR]** | Chance **[TESTAR]** |
+| Modificador | Multiplicador da renda **[TESTAR]** | Chance **[TESTAR]** |
 | ----------- | ------------------------- | ------------------- |
-| Secreto     | +0,5                      | 1 em 25             |
-| Diamante    | +1                        | 1 em 75             |
-| Cósmico     | +3                        | 1 em 250            |
-| Divino      | +4                        | 1 em 1.000          |
+| Secreto     | 2x                        | 1 em 25             |
+| Diamante    | 3x                        | 1 em 75             |
+| Cósmico     | 5x                        | 1 em 250            |
+| Divino      | 10x                       | 1 em 1.000          |
+
+**Máquina de fusão [FASE 3]:** fica ao lado da loja de amuletos.
+- Duas criaturas iguais, com o mesmo modificador, viram uma com o próximo: Nenhum → Secreto → Diamante → Cósmico → Divino. Um Divino custa 16 criaturas iguais sem modificador.
+- Só valem as da mochila. É de graça, e a nova fica com a melhor qualidade das duas.
+- A janela mostra o resultado antes de confirmar. A Fênix Celestial não pode ser fundida.
 
 ### Qualidade
 Sorteada quando o ovo racha.
 
-| Qualidade | Bônus somado **[TESTAR]** | Chance **[TESTAR]** |
+| Qualidade | Multiplicador da renda **[TESTAR]** | Chance **[TESTAR]** |
 | --------- | ------------------------- | ------------------- |
-| Normal    | +0                        | 60%                 |
-| Bom       | +0,25                     | 25%                 |
-| Ótimo     | +0,5                      | 10%                 |
-| Perfeito  | +1                        | 4%                  |
-| Imaculado | +2                        | 1%                  |
+| Normal    | 1x                        | 60%                 |
+| Bom       | 1,25x                     | 25%                 |
+| Ótimo     | 1,5x                      | 10%                 |
+| Perfeito  | 2x                        | 4%                  |
+| Imaculado | 4x                        | 1%                  |
 
 ### Cálculo da renda
-Os multiplicadores **se somam**:
+Tudo **se multiplica** **[FASE 3]**, porque modificadores e qualidades são difíceis de conseguir e precisam valer a pena:
 
-> Renda por segundo = Base do bioma × (raridade + bônus do modificador + bônus da qualidade)
+> Renda por segundo = Base do bioma × raridade × modificador × qualidade
 
-Exemplo: base 10/s, Raro (2) + Diamante (+1) + Ótimo (+0,5) = 10 × 3,5 = **35/s**.
+Exemplo: base 10/s, Raro (2x), Diamante (3x) e Ótimo (1,5x) = 10 × 2 × 3 × 1,5 = **90/s**.
 
-A base de cada bioma é **5 vezes** a do anterior, começando em 10/s **[TESTAR]**. Os valores de raridade e os bônus são os mesmos em todos.
+Renda na região 1, com qualidade Normal (multiplicar pela qualidade, e por 5 a cada região seguinte):
+
+| Raridade | Nenhum | Secreto | Diamante | Cósmico | Divino |
+|---|---|---|---|---|---|
+| Comum | 10 | 20 | 30 | 50 | 100 |
+| Incomum | 15 | 30 | 45 | 75 | 150 |
+| Raro | 20 | 40 | 60 | 100 | 200 |
+| Épico | 35 | 70 | 105 | 175 | 350 |
+| Lendário | 50 | 100 | 150 | 250 | 500 |
+| Mítico | 80 | 160 | 240 | 400 | 800 |
+
+A base de cada bioma é **5 vezes** a do anterior, começando em 10/s **[TESTAR]**. Os multiplicadores são os mesmos em todos.
 
 ### Chocar
 1. O ovo fica no slot durante o tempo de choque.
@@ -208,6 +226,13 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - O atacante pode pegar o ovo. O guardião passa a persegui-lo e chega rapidamente.
 - Proibido na zona segura. Templos nunca podem ser roubados.
 - Recarga de 3 s no bastão, para evitar que alguém fique sendo derrubado sem parar.
+- Quem está caído não pode ser golpeado. Ao se levantar, fica protegido por **2 s** **[TESTAR]** **[FASE 3]**.
+
+### Parry [FASE 3]
+- Com o bastão na mão, o **botão direito** defende, mesmo carregando um ovo. O esquerdo continua batendo. No celular, há um botão "Parry".
+- A defesa dura **0,5 s** e tem recarga própria de **3 s** **[TESTAR]**, com efeito visual e som.
+- Quem bater nesse instante é derrubado no lugar do alvo e solta o ovo, se tiver um.
+- Só vale contra jogadores. Não defende do guardião nem do chefe.
 
 ## 8. Noite
 
@@ -217,6 +242,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - Todos os ovos são renovados, com raridades e modificadores sorteados.
 - A noite pode coincidir com o evento de chefe sem problema: quem está na arena continua na luta.
 - Mostrar um contador no HUD e avisar nos últimos 30 segundos.
+- **[FASE 3]** Escurece de verdade: o céu escurece aos poucos nos 30 segundos de aviso, fica escuro com o corredor fechado e depois amanhece.
 
 ## 9. Criaturas e templo
 
@@ -229,18 +255,37 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - Criaturas em slots animam e geram dinheiro por segundo.
 - O dinheiro é coletado no botão verde da base.
 - Criaturas no inventário não geram dinheiro e podem ser vendidas na loja do spawn por 5x o valor que ela gera por segundo.
+- **[FASE 3]** A loja do spawn tem as abas **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação.
 
 ### Substituição
 Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior para o inventário. Se ela estiver seguindo o jogador, deixa de seguir.
 
 ### Seguidor
 - Só **uma** criatura segue o jogador por vez.
-- O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **F**.
+- O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **F** (**E** a partir da **[FASE 3]**).
 - Ela continua no slot, marcada como "Seguindo", e continua gerando dinheiro.
 - Aplica o multiplicador de movimento, quebra caixotes e luta no evento de chefe.
 - Anda solto do jogador, sempre no chão: demora um instante para segui-lo e passeia em volta quando ele para. O giro e o empurrão do jogador não o afetam.
 
-## 10. Evento de chefe
+## 10. Eventos
+
+### Sorteio dos eventos [FASE 3]
+- Existem três eventos: **Medusa Colossal**, **Fúria dos Deuses** e **Eclipse**. Quando um termina, o jogo sorteia o próximo, que **nunca é igual ao anterior**.
+- Cada evento tem a própria espera, contada a partir do fim do anterior: Medusa 15 min, Fúria 4 min e Eclipse 6 min **[TESTAR]**. Com isso, a Medusa deixa de ser a cada 15 minutos fixos.
+- O HUD mostra o próximo evento e quanto falta. Eventos podem acontecer junto com a noite.
+
+### Fúria dos Deuses [FASE 3]
+- Dura **1 minuto** **[TESTAR]**. Caem raios em todo o corredor, com aviso no chão antes de cada um.
+- Um raio acerta como um golpe de guardião: derruba e solta o ovo.
+- No começo, todos os ovos nos ninhos sobem **1 raridade** e continuam assim depois do evento. Mítico não sobe.
+
+### Eclipse [FASE 3]
+- Dura **1 minuto** **[TESTAR]**. Tudo fica escuro e azulado, e cada jogador ganha uma lanterna que não ocupa a mão.
+- No começo, todos os ovos nos ninhos sobem **1 modificador** e continuam assim depois do evento. Divino não sobe.
+
+Se a noite renovar os ovos no meio de um desses dois eventos, os novos também sobem.
+
+### Chefe
 
 **Agenda**
 - Acontece a cada **15 minutos**. Faltando 3 minutos, um popup abre as inscrições. A participação é opcional.
@@ -287,13 +332,15 @@ Depois das serpentes, a sequência recomeça.
 - O dano é proporcional à renda da criatura: 1.000/s causa 100 de dano por segundo **[TESTAR]**.
 - **Vida:** uma criatura Comum da região, sem bônus, leva cerca de **15 segundos** **[TESTAR]** sozinha. As mais fortes quebram mais rápido.
 - **Recompensa:** **1 minuto** **[TESTAR]** de renda ou de esteira, sorteado meio a meio.
+- **[FASE 3]** O prêmio depende da **região do caixote**: 1 minuto da renda, ou da esteira, de um jogador típico dali. O rebirth e os outros multiplicadores de cada jogador continuam valendo. Antes, todas as regiões pagavam igual, e ninguém tinha motivo para avançar. Em dinheiro, a região 5 paga 625 vezes a região 1.
+- **[FASE 3]** Também há **20%** **[TESTAR]** de chance de vir 2 diamantes.
 - **Vários jogadores:** quem causou pelo menos **15% do dano** **[TESTAR]** ganha o prêmio inteiro, cada um pelo próprio ganho, sem dividir. Quem ficou abaixo recebe um aviso. Se ninguém chegar a 15%, por haver muita gente no mesmo caixote, todos que ajudaram ganham.
 - Bloqueado durante o tutorial. Os caixotes continuam no lugar depois da noite.
 
 ## 12. Economia e progressão
 
 ### Regra das recompensas
-Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** do jogador, nunca pelo saldo. Gastar antes de um prêmio não prejudica ninguém.
+Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** do jogador, nunca pelo saldo. Os caixotes também, mas a partir da **[FASE 3]** pelo ganho típico da região deles (seção 11). Gastar antes de um prêmio não prejudica ninguém.
 
 - Dinheiro: baseado no dinheiro gerado por segundo.
 - Velocidade: baseada no ganho por segundo da esteira.
@@ -303,6 +350,38 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
 | ------------------------------------------------------------------- | ---------------------- |
 | Criaturas, caixotes, chefe, Índice, venda de criaturas, recompensas | Slots, templo, esteira |
 
+
+### Diamantes e amuletos [FASE 3]
+**Diamantes**
+- Cada criatura em um slot tem **10% de chance por minuto** de gerar 1 diamante **[TESTAR]**, só com o jogador no jogo. São coletados no botão verde, junto com o dinheiro.
+- Caixotes têm 20% de chance de dar 2. Com 8 slots, são cerca de 50 por hora.
+- Também são vendidos em pacotes por Robux (seção 13).
+
+**Amuletos:** comprados e equipados na loja "Amuletos", no spawn. Há 5 de dinheiro e 5 de velocidade (ganho da esteira).
+
+| Amuleto | Multiplicador **[TESTAR]** | Diamantes **[TESTAR]** |
+|---|---|---|
+| 1 | 1,2x | 120 |
+| 2 | 1,4x | 300 |
+| 3 | 1,6x | 700 |
+| 4 | 1,8x | 1.500 |
+| 5 | 2x | 3.000 |
+
+- Um de cada tipo equipado por vez.
+- **Multiplicam** com o rebirth e os passes: 8x de rebirth com um amuleto de 2x dá 16x.
+- O rebirth não tira diamantes nem amuletos.
+
+### Bônus de amigo [FASE 3]
+- **+10%** **[TESTAR]** de dinheiro e de esteira enquanto houver um amigo do Roblox no mesmo servidor. Não acumula por amigo.
+- Um botão "Convidar" na tela chama os amigos.
+
+### Trocas entre jogadores [FASE 3]
+- Só na zona segura e depois do tutorial. Perto de outro jogador, **E** envia o pedido, e ele aceita ou recusa.
+- A tela mostra os dois nomes, 6 espaços de cada lado e todas as criaturas do jogador, da base e da mochila.
+- Os dois confirmam. Começa uma contagem de **10 segundos** com o aviso "Cuidado: a troca é irreversível" e um botão de cancelar. Qualquer mudança na oferta desfaz as confirmações.
+- **Limite de região:** só dá para receber criaturas de até **1 região à frente** da mais distante que o jogador já alcançou, mesmo que tenha feito rebirth depois.
+- Ficam fora: ovos, diamantes e a Fênix Celestial. Uma criatura recebida em troca não dá o prêmio do Índice.
+- O servidor confere tudo de novo no fim e salva os dois jogadores juntos.
 
 ### Longo prazo
 - **Índice:** criaturas por região. Descobertas aparecem com foto, as demais como silhuetas pretas. Modificadores não formam uma coleção separada.
@@ -340,6 +419,7 @@ Caixotes, chefe, Índice e outras recompensas são calculados pelo **ganho por s
   - **Dois quadros no mapa**, na parede da entrada do corredor: maiores rendas e maiores Velocidades. Mostram **somente os jogadores daquele servidor**, do maior para o menor.
   - **Lista de jogadores do Roblox:** só a Velocidade. A aba do servidor mostra quem está nele; as abas Amigos e Global comparam o jogo inteiro.
   - A renda dos quadros não conta o bônus temporário de 2x.
+  - **[FASE 3]** O quadro de renda sai. Na frente do de Velocidade fica o pódio **"Maiores velocistas"**, com os avatares do 1º, 2º e 3º do servidor.
 - **Ganho offline:** com o jogador fora, suas criaturas geram **10% da renda normal, por até 8 horas**. Com o VIP, 20% por até 12 horas.
   - Ao entrar, uma janela mostra o valor, com o botão "Resgatar". Só conta a partir de 5 minutos fora.
   - Quem fechar sem resgatar não perde: o valor fica guardado, soma com o da próxima ausência, e a janela volta na visita seguinte.
@@ -371,6 +451,7 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 | Pacote Inicial | Uma vez por jogador | 99 | Fênix Celestial, 5 minutos de renda em dinheiro e 10 minutos de 2x. |
 | Dinheiro | Pacotes | 49 / 99 / 199 | 30 minutos, 1 hora ou 3 horas da renda do jogador. |
 | 2x por 30 minutos | Pacote | 39 | Dobra dinheiro e Velocidade. Só corre com o jogador no jogo. |
+| Diamantes **[FASE 3]** | Pacotes | 49 / 99 / 199 | 120, 300 ou 750 diamantes. |
 
 - **Fênix Celestial:** exclusiva do Pacote Inicial. Branca e dourada, com asas brilhantes e uma coroa de luz, e deixa um rastro de fogo por onde passa. Vem sempre Perfeita e rende **$500/s**, tudo mostrado antes da compra. Não sai de ovos, não pode ser vendida, não conta para a "região mais distante" dos prêmios e tem uma seção própria no Índice.
 - A loja fica em um botão na tela. Mostra o preço que o Roblox cobra daquele jogador e avisa que o rebirth zera o dinheiro. Só vende depois do tutorial.
@@ -453,6 +534,9 @@ Toda ação precisa de uma reação visual e sonora.
 | Chocar | Rachaduras, explosão de partículas e roleta |
 | Coletar dinheiro | Moedas voando e número na tela |
 | Noite | Sino, escurecimento e paredão |
+| Parry **[FASE 3]** | Brilho em volta do jogador; ao defender, som de metal e faíscas |
+| Raio da Fúria dos Deuses **[FASE 3]** | Círculo no chão, clarão e trovão |
+| Fusão **[FASE 3]** | As duas criaturas se juntam em um clarão |
 
 A biblioteca de áudio gratuita do Roblox pode ser usada.
 

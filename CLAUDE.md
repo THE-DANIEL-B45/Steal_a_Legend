@@ -4,12 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. The MVP loop of `MVP_Plano.md` works, plus the tutorial, the reward calculation, the Índice, the playtime rewards, the Diário, the leaderboards, the crates, the offline income, the boss, the 7 regions, the rebirth and the Robux store. The phase plan is in `Fase2_Plano.md`. The code is on GitHub (private, remote `origin`). `WorldService` builds the map at server start, so it is only visible during Play.
+"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. The MVP loop of `MVP_Plano.md` works, plus the tutorial, the reward calculation, the Índice, the playtime rewards, the Diário, the leaderboards, the crates, the offline income, the boss, the 7 regions, the rebirth and the Robux store. The current phase is in `Fase3_Plano.md`. The code is on GitHub (private, remote `origin`). `WorldService` builds the map at server start, so it is only visible during Play.
 
 - `Roube_uma_Lenda_GDD.md`: the game design document and source of truth. Read the relevant section before implementing a system.
 - `MVP_Plano.md`: MVP scope, architecture, agent areas, stages and test checklist.
 - `MVP_Parametros.md`: every configured value and where it came from. Update it whenever a config value changes.
-- `Fase2_Plano.md`: the current phase, one topic at a time with the owner's feedback between topics. Check its status table before starting work.
+- `Fase3_Plano.md`: the current phase, one stage at a time with the owner's feedback between stages. Check its status table before starting work. Start each stage by reminding the owner what it covers and asking any open question; end it with a commit and push.
+- `Plano_de_Testes.md`: what to check in each stage and who checks it. Tick items only after they pass.
+- `Fase2_Plano.md`: the previous phase, finished.
 - `Dica.txt`: the owner's tips for working with AI; the ones that affect how you work are under "Working rules".
 - The GDD references `Guia_Gerador_de_Prompts_3D.md` (3D prompt guide), which is not in this folder.
 
@@ -67,6 +69,7 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - Unmarked text: closed decision; don't change it.
 - **[TESTAR]**: placeholder number that needs balancing; keep it easy to tune.
 - **[PROPOSTA]**: suggestion, not approved.
+- **[FASE 3]**: approved but not in the game yet. Remove the mark when its stage is done.
 - **[DECIDIR]**: open; ask rather than invent. Section 21 lists most pending items. The first release has all 7 regions (section 20), after the art and a new list of items.
 
 ## Core loop
