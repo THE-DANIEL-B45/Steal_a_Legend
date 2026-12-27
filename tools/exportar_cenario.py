@@ -1,7 +1,7 @@
 # Exporta o cenário da artista (lojas, templos, slots e esteiras), sem salvar nada no .blend:
-#   blender -b --disable-autoexec <arquivo.blend> --python tools/exportar_cenario.py -- <raiz do projeto> <lojas|templos|esteiras>
+#   blender -b --disable-autoexec <arquivo.blend> --python tools/exportar_cenario.py -- <raiz do projeto> <lojas|templos|esteiras|mapa>
 # Gera build/fada/<id>.glb (a pasta é a liberada no Studio para envio) e src/server/World/Scenery/<id>.luau
-# (lugar e tamanho de cada peça, e as caixas de colisão).
+# (lugar e tamanho de cada peça, e as caixas de colisão). O mapa também gera as imagens da grama e da parede.
 #
 # Cada modelo vira poucas malhas, com uma textura só, a paleta. O nome da malha diz o que ela é:
 # Solid (comum), Glow (brilha), Clear34 (vidro com 34% de opacidade), Image (tem imagem própria),
@@ -13,6 +13,7 @@ import sys
 
 import bmesh
 import bpy
+import numpy
 from mathutils import Matrix, Vector
 
 ROOT, FILE = sys.argv[-2:]
@@ -466,4 +467,93 @@ def fit(mesh, target):
             v.co[i] = (wanted[i][0] + wanted[i][1]) / 2 + (v.co[i] - (own[i][0] + own[i][1]) / 2) * scale
 
 
-{"lojas": export_shops, "templos": export_temples, "esteiras": export_treadmills}[FILE]()
+def save_image(name, pixels):
+    height, width = pixels.shape[:2]
+    image = bpy.data.images.new(name, width, height)
+    image.pixels = numpy.dstack([pixels, numpy.ones((height, width))]).astype(numpy.float32).ravel()
+    image.filepath_raw = f"{ROOT}/build/fada/{name}.png"
+    image.file_format = "PNG"
+    image.save()
+
+
+# As faces de cada peça solta de uma malha.
+def islands(mesh):
+    data = bmesh.new()
+    data.from_mesh(mesh)
+    seen, found = set(), []
+    for face in data.faces:
+        if face in seen:
+            continue
+        stack, island = [face], []
+        seen.add(face)
+        while stack:
+            current = stack.pop()
+            island.append(current.index)
+            for near in (f for e in current.edges for f in e.link_faces):
+                if near not in seen:
+                    seen.add(near)
+                    stack.append(near)
+        found.append(island)
+    data.free()
+    return found
+
+
+# O molde da zona segura: grama, parede de azulejos e pedras. O tamanho do mapa é o do jogo, não o do arquivo.
+def export_map():
+    grass = bpy.data.images["Textura_Grama_Flores"]
+    pixels = numpy.array(grass.pixels[:]).reshape(grass.size[1], grass.size[0], 4)[:, :, :3]
+    rows = numpy.linspace(0, pixels.shape[0] - 1, 1024).round().astype(int)
+    columns = numpy.linspace(0, pixels.shape[1] - 1, 1024).round().astype(int)
+    save_image("chao_grama", pixels[rows][:, columns])
+
+    # 16 x 8 azulejos copiados da parede do fundo: um número par nas duas direções mantém o xadrez ao repetir.
+    wall = world_mesh(bpy.data.objects["Parede_Fundo"])
+    tiles = []
+    for island in islands(wall):
+        points = [wall.vertices[i].co for f in island for i in wall.polygons[f].vertices]
+        low, high = (Vector([pick(p[i] for p in points) for i in range(3)]) for pick in (min, max))
+        if high.x - low.x < 1 and low.y < 10 - 0.001:  # só o lado de dentro
+            tiles.append((low, high, wall.materials[wall.polygons[island[0]].material_index]))
+    tiles.sort(key=lambda t: (round(t[0].z, 1), t[0].x))
+    per_row = len(tiles) // 8
+    size = 64
+    grout = [srgb(c) for c in shader(bpy.data.materials["Rejunte"]).inputs["Base Color"].default_value[:3]]
+    picture = numpy.zeros((8 * size, 16 * size, 3)) + grout
+    for row_index in range(8):
+        for column in range(16):
+            color = shader(tiles[row_index * per_row + column][2]).inputs["Base Color"].default_value
+            square = numpy.zeros((size - 4, size - 4, 3)) + [srgb(c) for c in color[:3]]
+            # O chanfro do azulejo: claro em cima e à esquerda, escuro embaixo e à direita.
+            square[-3:, :] *= 1.18
+            square[:, :3] *= 1.1
+            square[:3, :] *= 0.75
+            square[:, -3:] *= 0.82
+            y, x = row_index * size + 2, column * size + 2
+            picture[y:y + size - 4, x:x + size - 4] = square
+    save_image("parede_azulejos", numpy.clip(picture, 0, 1))
+    print("WALL", len(tiles), "azulejos,", per_row, "por fileira")
+
+    # Pedras próximas viram um grupo só, com a base no chão e no centro.
+    stones = world_mesh(bpy.data.objects["Pedras"])
+    groups = []
+    for island in islands(stones):
+        points = [stones.vertices[i].co for f in island for i in stones.polygons[f].vertices]
+        center = sum(points, Vector()) / len(points)
+        near = [g for g in groups if any((center - c).length < 0.9 for c in g[1])]
+        merged = (list(island), [center])
+        for g in near:
+            merged[0].extend(g[0])
+            merged[1].extend(g[1])
+            groups.remove(g)
+        groups.append(merged)
+    parts, palette = {}, Palette("pedras")
+    for index, (faces, centers) in enumerate(groups):
+        chosen = set(faces)
+        mesh = part_of(stones, lambda f: f.index in chosen)
+        middle = sum(centers, Vector()) / len(centers)
+        mesh.transform(Matrix.Translation((-middle.x, -middle.y, 0)))
+        add(parts, palette, mesh, f"Rock{index + 1}")
+    export("pedras", parts, palette, [])
+
+
+{"mapa": export_map, "lojas": export_shops, "templos": export_temples, "esteiras": export_treadmills}[FILE]()

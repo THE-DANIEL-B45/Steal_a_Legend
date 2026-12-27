@@ -73,7 +73,7 @@ local function stop()
 end
 
 local function start(belt: BasePart, humanoid: Humanoid, root: BasePart)
-	-- A esteira olha para o templo, que fica no +Z da base.
+	-- O painel fica no +Z da esteira.
 	local height = belt.Size.Y / 2 + humanoid.HipHeight + root.Size.Y / 2
 	if humanoid.RigType == Enum.HumanoidRigType.R6 then
 		height += 2 -- no R6, HipHeight não conta as pernas
@@ -92,7 +92,7 @@ local function jumpOff()
 	stop()
 	if current then
 		-- Para o lado do círculo, onde o caminho está livre.
-		exitDirection = -current.target.RightVector
+		exitDirection = current.target.RightVector
 		exitUntil = os.clock() + EXIT_SECONDS
 	end
 end

@@ -39,6 +39,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 - **Nenhum modelo 3D tem texto em português:** ele não pode ser traduzido. O que é essencial está em inglês (máquina de fusão, nome do templo), e o nome de cada loja é um texto do jogo, acima dela.
 - Do outro lado da entrada ficam o quadro de Velocidade e, na frente dele, o pódio dos três maiores velocistas (seção 12).
 - A foto e o nome do dono ficam na fachada da base ocupada, para todos verem. Sem dono, não aparece nada.
+- O chão é de grama com flores e pedras azuis, e as paredes são de azulejos marrons com uma borda de grama em cima, conforme o molde da artista.
 - Uma linha no chão separa o spawn do corredor.
 - Ninguém pode roubar nada de ninguém aqui, e os templos nunca podem ser roubados.
 
@@ -222,7 +223,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ### Esteira
 - Cada base tem uma. Em cima dela, o jogador ganha Velocidade por segundo.
-- **Quem chega perto sobe sozinho** e corre no lugar, de frente para o templo, sem parar. As teclas de andar não o tiram dali; **pular sai da esteira**, para o lado do círculo.
+- **Quem chega perto sobe sozinho** e corre no lugar, de frente para o corredor, sem parar. As teclas de andar não o tiram dali; **pular sai da esteira**, para o lado do círculo.
 - Pode ser usada AFK.
 - Cada um dos 7 níveis tem o próprio modelo: madeira, ouro, diamante, vulcânica, arco-íris, dragão de jade e galáxia.
 - Bolhas **2x** aparecem de tempos em tempos. Clicar dá ganho dobrado, premiando quem está ativo. Duração do bônus: 10s

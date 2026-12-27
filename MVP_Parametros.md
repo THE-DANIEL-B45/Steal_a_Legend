@@ -563,6 +563,10 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Tamanho | 1 unidade do Blender = 1 stud | Arquivo da artista |
 | Lugar dos slots | o do arquivo, por estágio | Arquivo da artista |
 | Espaço mínimo entre slots com o passe | 6,2 de centro a centro | Provisório |
+| Imagem da grama da zona segura | 105130767125228, repetida a cada 40 studs | Molde da artista [TESTAR] |
+| Imagem dos azulejos da parede | 115267007556518, 8 azulejos na altura de 30 studs | Molde da artista |
+| Borda de grama da parede | 1,2 de altura, 0,6 para fora | Molde da artista |
+| Pedras da praça | 36 grupos, 5x o tamanho do molde | [TESTAR] |
 | Brilho de chamas, cristais e luzes | 1 | [TESTAR] |
 | Distância da lona para subir na esteira | 1,2 stud | [TESTAR] |
 | Velocidade da lona | 14 studs/s | [TESTAR] |

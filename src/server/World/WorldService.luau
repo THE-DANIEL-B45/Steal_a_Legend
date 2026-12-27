@@ -25,7 +25,8 @@ local WALL_THICKNESS = 4
 local MAX_SLOTS = EconomyConfig.slotUpgrades[#EconomyConfig.slotUpgrades].slots + StoreConfig.extraSlots
 
 local COLORS = {
-	plaza = Color3.fromRGB(163, 162, 165),
+	plaza = Color3.fromRGB(112, 175, 28), -- a cor média da grama
+	safeWall = Color3.fromRGB(150, 100, 60), -- a cor média dos azulejos
 	wall = Color3.fromRGB(99, 95, 98),
 	temple = Color3.fromRGB(235, 226, 200),
 	slot = Color3.fromRGB(120, 170, 220),
@@ -56,17 +57,17 @@ local YARD_FRONT_Z = -25
 local TEMPLE_FRONT_Z = -11
 local STAIRS = { width = 8.2, frontZ = -14, backZ = -9 }
 local TEMPLE_HEIGHT = 3
-local TREADMILL_OFFSET = CFrame.new(-9, 0, -18)
+local TREADMILL_OFFSET = CFrame.new(-9, 0, -18) * CFrame.Angles(0, math.pi, 0) -- painel para o corredor
 local BELT = { center = Vector3.new(0, 0, -0.3), size = Vector3.new(5, 0.7, 8.8) }
 local CONSOLE = { center = Vector3.new(0, 0, 4.8), size = Vector3.new(6, 5, 1.4) }
 local COLLECT_OFFSET = CFrame.new(9, 0, -18)
 -- No meio do círculo, entre a esteira e o botão de coleta.
 local SPAWN_OFFSET = CFrame.new(0, 0.4, -20)
 -- Placas de upgrade da artista. A da esteira ficava atrás dela, que agora é alta: foi para o lado de fora,
--- virada para o círculo. O dono vê o botão de compra na frente do quadro.
+-- virada para o círculo e atrás do painel. O dono vê o botão de compra na frente do quadro.
 local SIGN_BOARD = { size = Vector3.new(5.2, 3.2, 0.1), height = 1.25, front = -0.45 }
 local SIGN_OFFSETS = {
-	TreadmillSign = CFrame.new(-14, 0, -20) * CFrame.Angles(0, -math.pi / 2, 0),
+	TreadmillSign = CFrame.new(-14, 0, -15.5) * CFrame.Angles(0, -math.pi / 2, 0),
 	TempleSign = CFrame.new(9, 0, -11.94),
 }
 local TREADMILL_SIGN_ART = CFrame.new(-9, 0, -11.94) -- onde ela está no modelo
@@ -124,6 +125,9 @@ local SHOPS: { Shop } = {
 		distance = EconomyConfig.shopDistance,
 	},
 }
+-- Pedras da praça: sorteadas sempre iguais, longe do caminho do corredor, das lojas e do pódio.
+local ROCK_SEED = 7
+local ROCK_AREA = { minZ = 15, maxZ = 37, clearHalfWidth = 36, wallMargin = 4, spacing = 9 }
 local SHOP_Z = 5
 local SHOP_SIZE = Vector3.new(10.5, 9, 7.5) -- colisão; a borda do estrado fica de fora
 local SHOP_TITLE_HEIGHT = 14.5
@@ -237,33 +241,90 @@ local function buildShop(parent: Instance, shop: Shop)
 	counters[shop.name] = counter
 end
 
+local function addTexture(part: BasePart, face: Enum.NormalId, image: string, tileU: number, tileV: number): Texture
+	local texture = Instance.new("Texture")
+	texture.Face = face
+	texture.Texture = image
+	texture.StudsPerTileU, texture.StudsPerTileV = tileU, tileV
+	texture.Parent = part
+	return texture
+end
+
+local function addGrass(part: BasePart)
+	local tile, tint = SceneryConfig.grassTile, SceneryConfig.grassTint
+	local texture = addTexture(part, Enum.NormalId.Top, SceneryConfig.grassTexture, tile, tile)
+	texture.Color3 = Color3.fromRGB(tint[1], tint[2], tint[3])
+end
+
+-- Parede de azulejos com borda de grama em cima.
+local function buildSafeWall(parent: Instance, name: string, size: Vector3, cframe: CFrame)
+	local wall = block(parent, name, size, cframe, COLORS.safeWall)
+	for _, face in { Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right } do
+		addTexture(wall, face, SceneryConfig.wallTexture, size.Y * 2, size.Y)
+	end
+	local cap = SceneryConfig.grassCap
+	local extra = Vector3.new(cap.overhang * 2, cap.height - size.Y, cap.overhang * 2)
+	local grass = block(parent, "WallGrass", size + extra, cframe * CFrame.new(0, size.Y, 0), COLORS.plaza)
+	addGrass(grass)
+end
+
+local function buildRocks(parent: Instance)
+	local folder = Instance.new("Folder")
+	folder.Name = "Rocks"
+	folder.Parent = parent
+	local random = Random.new(ROCK_SEED)
+	local kinds = #Scenery.getData("pedras").pieces
+	local maxX = WorldConfig.plazaWidth / 2 - ROCK_AREA.wallMargin
+	local placed: { Vector3 } = {}
+	for _ = 1, SceneryConfig.rockGroups * 20 do
+		if #placed == SceneryConfig.rockGroups then
+			break
+		end
+		local side = if random:NextNumber() < 0.5 then -1 else 1
+		local position = Vector3.new(
+			side * random:NextNumber(ROCK_AREA.clearHalfWidth, maxX),
+			0,
+			random:NextNumber(ROCK_AREA.minZ, ROCK_AREA.maxZ)
+		)
+		local free = true
+		for _, other in placed do
+			free = free and (other - position).Magnitude >= ROCK_AREA.spacing
+		end
+		if free then
+			table.insert(placed, position)
+			local cframe = CFrame.new(position) * CFrame.Angles(0, random:NextNumber(0, math.pi * 2), 0)
+			local piece = `Rock{(#placed - 1) % kinds + 1}`
+			Scenery.placePiece("pedras", piece, cframe, folder, SceneryConfig.rockScale)
+		end
+	end
+end
+
 local function buildPlaza(parent: Instance)
 	local width, depth = WorldConfig.plazaWidth, WorldConfig.plazaDepth
 	local half = width / 2
 	local height, corridorHalf = WorldConfig.wallHeight, WorldConfig.corridorWidth / 2
 
-	block(parent, "Floor", Vector3.new(width, FLOOR_THICKNESS, depth), CFrame.new(0, -FLOOR_THICKNESS, depth / 2), COLORS.plaza)
+	local floorSize = Vector3.new(width, FLOOR_THICKNESS, depth)
+	local floor = block(parent, "Floor", floorSize, CFrame.new(0, -FLOOR_THICKNESS, depth / 2), COLORS.plaza)
+	addGrass(floor)
+	buildRocks(parent)
 
 	local outer = half + WALL_THICKNESS / 2
-	block(parent, "WallLeft", Vector3.new(WALL_THICKNESS, height, depth), CFrame.new(-outer, 0, depth / 2), COLORS.wall)
-	block(parent, "WallRight", Vector3.new(WALL_THICKNESS, height, depth), CFrame.new(outer, 0, depth / 2), COLORS.wall)
-	block(
-		parent,
-		"WallBack",
-		Vector3.new(width, height, WALL_THICKNESS),
-		CFrame.new(0, 0, depth + WALL_THICKNESS / 2),
-		COLORS.wall
-	)
-	-- Frente: duas paredes, com a entrada do corredor no meio.
-	local corridorOuter = corridorHalf + WALL_THICKNESS
-	local frontWidth = half - corridorOuter
+	local sideSize = Vector3.new(WALL_THICKNESS, height, depth)
+	buildSafeWall(parent, "WallLeft", sideSize, CFrame.new(-outer, 0, depth / 2))
+	buildSafeWall(parent, "WallRight", sideSize, CFrame.new(outer, 0, depth / 2))
+	local backSize = Vector3.new(width + WALL_THICKNESS * 2, height, WALL_THICKNESS)
+	buildSafeWall(parent, "WallBack", backSize, CFrame.new(0, 0, depth + WALL_THICKNESS / 2))
+	-- Frente: duas paredes, com a entrada do corredor no meio. Cobrem a ponta das paredes do corredor;
+	-- a folga evita duas faces no mesmo lugar.
+	local gap = 0.05
+	local frontWidth = half + WALL_THICKNESS - corridorHalf + gap
 	for _, side in { -1, 1 } do
-		block(
+		buildSafeWall(
 			parent,
 			"WallFront",
 			Vector3.new(frontWidth, height, WALL_THICKNESS),
-			CFrame.new(side * (corridorOuter + frontWidth / 2), 0, -WALL_THICKNESS / 2),
-			COLORS.wall
+			CFrame.new(side * (corridorHalf - gap + frontWidth / 2), 0, gap - WALL_THICKNESS / 2)
 		)
 	end
 

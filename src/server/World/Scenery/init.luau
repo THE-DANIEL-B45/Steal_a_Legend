@@ -127,12 +127,14 @@ function Scenery.place(name: string, cframe: CFrame, parent: Instance): Model?
 	return model
 end
 
-function Scenery.placePiece(name: string, piece: string, cframe: CFrame, parent: Instance)
+function Scenery.placePiece(name: string, piece: string, cframe: CFrame, parent: Instance, scale: number?)
 	local template = templates[name]
 	local source = template and template:FindFirstChild(piece)
 	if source and source:IsA("BasePart") then
 		local part = source:Clone()
-		part.CFrame = cframe * source.CFrame
+		local factor = scale or 1
+		part.Size *= factor
+		part.CFrame = cframe * (source.CFrame - source.Position + source.Position * factor)
 		part.Parent = parent
 	end
 end
