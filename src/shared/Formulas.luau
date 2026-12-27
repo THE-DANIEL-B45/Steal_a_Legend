@@ -93,9 +93,10 @@ local function indexOf(list: { { id: string } }, id: string): number
 	error(`id desconhecido: {id}`)
 end
 
--- A criatura que sai da máquina de fusão, ainda com o id da primeira, ou nil se as duas não podem ser fundidas.
+-- A criatura que sai da máquina de fusão, ou nil se as duas não podem ser fundidas.
+-- Traz o id da primeira, e o slot dela ou, na falta, o da segunda.
 function Formulas.fuse(a: Types.Item, b: Types.Item): Types.Creature?
-	if a.kind ~= "creature" or b.kind ~= "creature" or a.id == b.id or a.slot or b.slot then
+	if a.kind ~= "creature" or b.kind ~= "creature" or a.id == b.id then
 		return nil
 	elseif a.creatureId ~= b.creatureId or a.modifier ~= b.modifier or exclusives[a.creatureId] then
 		return nil
@@ -113,6 +114,7 @@ function Formulas.fuse(a: Types.Item, b: Types.Item): Types.Creature?
 		rarity = a.rarity,
 		modifier = nextModifier.id,
 		quality = if indexOf(qualities, a.quality) >= indexOf(qualities, b.quality) then a.quality else b.quality,
+		slot = a.slot or b.slot,
 	}
 end
 

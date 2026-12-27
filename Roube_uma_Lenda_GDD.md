@@ -36,7 +36,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 - Cada base tem templo, slots, esteira e botão verde de coleta.
 - Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão**.
 - Do outro lado da entrada ficam o quadro de Velocidade e, na frente dele, o pódio dos três maiores velocistas (seção 12).
-- A foto e o nome do dono flutuam em cima de cada base ocupada.
+- A foto e o nome do dono ficam na fachada da base ocupada, para todos verem. Sem dono, a placa diz "Base livre".
 - Uma linha no chão separa o spawn do corredor.
 - Ninguém pode roubar nada de ninguém aqui, e os templos nunca podem ser roubados.
 
@@ -108,7 +108,8 @@ Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **m
 
 **Máquina de fusão:** fica ao lado da loja de amuletos.
 - Duas criaturas iguais, com o mesmo modificador, viram uma com o próximo: Nenhum → Secreto → Diamante → Cósmico → Divino. Um Divino custa 16 criaturas iguais sem modificador.
-- Só valem as da mochila. É de graça, e a nova fica com a melhor qualidade das duas.
+- Valem as da mochila e as dos slots. É de graça, e a nova fica com a melhor qualidade das duas.
+- Se uma das duas está em um slot, a nova fica nele. Se uma delas seguia o jogador, a nova segue.
 - A janela junta as criaturas iguais, propõe a de melhor com a de pior qualidade e mostra o resultado e as rendas antes de confirmar. A Fênix Celestial não pode ser fundida.
 - Fundir é uma escolha. Por slot sempre rende mais, mas as duas somadas às vezes rendiam mais: dois Secretos somam 4x e viram um Diamante de 3x.
 

@@ -9,17 +9,21 @@ local PLACE_COLORS = {
 }
 local IDLE_ANIMATION = "rbxassetid://507766666"
 
+local MAX_NAME_HEIGHT = 8 -- do degrau até o nome: acessórios enormes não o levam para cima do quadro
+
 type Place = { step: BasePart, player: Player?, model: Model? }
 
 local Podium = {}
 
-local function addName(model: Model, place: number, name: string)
+-- Preso ao degrau, que não se mexe, e não ao avatar animado.
+local function addName(model: Model, step: BasePart, place: number, name: string)
+	local bounds, size = model:GetBoundingBox()
+	local top = bounds.Position.Y + size.Y / 2 - (step.Position.Y + step.Size.Y / 2)
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "PodiumName"
-	-- Pela cabeça: chapéus e asas mudam muito o tamanho do modelo.
-	gui.Adornee = model:FindFirstChild("Head") :: BasePart
+	gui.Adornee = step
 	gui.Size = UDim2.fromScale(6, 1)
-	gui.StudsOffsetWorldSpace = Vector3.new(0, 1.8, 2) -- à frente dos acessórios
+	gui.StudsOffsetWorldSpace = Vector3.new(0, step.Size.Y / 2 + math.min(top, MAX_NAME_HEIGHT) + 0.8, 2)
 	gui.MaxDistance = 120
 	gui.LightInfluence = 0
 	local label = Instance.new("TextLabel")
@@ -93,7 +97,7 @@ local function show(entry: Place, place: number, player: Player)
 	end
 	model.Name = `Podium{place}`
 	stand(model, entry.step)
-	addName(model, place, player.DisplayName)
+	addName(model, entry.step, place, player.DisplayName)
 	model.Parent = entry.step
 	animate(model)
 	entry.model = model

@@ -1,5 +1,5 @@
 --!strict
--- Máquina de fusão, aberta no balcão dela no spawn. Uma linha por grupo de criaturas iguais da mochila.
+-- Máquina de fusão, aberta no balcão dela no spawn. Uma linha por grupo de criaturas iguais, da mochila e dos slots.
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -17,7 +17,7 @@ local request = require(script.Parent.request)
 local CONFIRM_SECONDS = 3
 
 -- `best` e `worst` são a maior e a menor qualidade do grupo: juntá-las não gasta duas boas.
-type Pair = { best: Types.Creature, worst: Types.Creature, result: Types.Creature, count: number }
+type Pair = { best: Types.Creature, worst: Types.Creature, result: Types.Creature, count: number, inTemple: number }
 
 local Fusion = {}
 
@@ -36,14 +36,12 @@ local function listPairs(current: Types.PlayerState): { Pair }
 	local order: { string } = {}
 	-- Já vêm da maior renda para a menor, que dentro de um grupo é a ordem da qualidade.
 	for _, creature in listCreatures(current) do
-		if not creature.slot then
-			local key = `{creature.creatureId}|{creature.modifier}`
-			if not groups[key] then
-				groups[key] = {}
-				table.insert(order, key)
-			end
-			table.insert(groups[key], creature)
+		local key = `{creature.creatureId}|{creature.modifier}`
+		if not groups[key] then
+			groups[key] = {}
+			table.insert(order, key)
 		end
+		table.insert(groups[key], creature)
 	end
 	local pairsFound: { Pair } = {}
 	for _, key in order do
@@ -51,7 +49,14 @@ local function listPairs(current: Types.PlayerState): { Pair }
 		local best, worst = group[1], group[#group]
 		local result = Formulas.fuse(best, worst)
 		if result then
-			table.insert(pairsFound, { best = best, worst = worst, result = result, count = #group })
+			local inTemple = 0
+			for _, creature in group do
+				inTemple += if creature.slot then 1 else 0
+			end
+			table.insert(
+				pairsFound,
+				{ best = best, worst = worst, result = result, count = #group, inTemple = inTemple }
+			)
 		end
 	end
 	return pairsFound
@@ -75,12 +80,13 @@ local function fuse(pair: Pair)
 end
 
 local function describe(creature: Types.Creature): string
-	return if creature.modifier == "Nenhum" then creature.quality else `{creature.modifier} {creature.quality}`
+	local text = if creature.modifier == "Nenhum" then creature.quality else `{creature.modifier} {creature.quality}`
+	return if creature.slot then `{text} (slot {creature.slot})` else text
 end
 
 local function drawPair(pair: Pair)
 	local best, worst, result = pair.best, pair.worst, pair.result
-	local details = `{pair.count} iguais na mochila\n`
+	local details = `{pair.count} iguais, {pair.inTemple} no templo\n`
 		.. `{describe(best)} + {describe(worst)}\nvira {describe(result)}\n`
 		.. `${Format.number(getIncome(best))}/s + ${Format.number(getIncome(worst))}/s → ${Format.number(getIncome(result))}/s`
 	local confirming = false
@@ -115,7 +121,7 @@ function draw()
 	local found = listPairs(current)
 	local ids = { "aberta" }
 	for _, pair in found do
-		table.insert(ids, `{pair.best.id}+{pair.worst.id}+{pair.count}`)
+		table.insert(ids, `{pair.best.id}+{pair.worst.id}+{pair.count}+{pair.inTemple}+{pair.result.slot}`)
 	end
 	local description = table.concat(ids, "|")
 	if description == drawn then
@@ -135,11 +141,12 @@ function draw()
 	Kit.text(
 		window.body,
 		"Duas criaturas iguais viram uma com o próximo modificador e a melhor qualidade das duas.\n"
-			.. "Nenhum → Secreto → Diamante → Cósmico → Divino. É de graça, e só com as da mochila.",
+			.. "Nenhum → Secreto → Diamante → Cósmico → Divino. É de graça.\n"
+			.. "Valem as da mochila e as dos slots. Se uma está em um slot, a nova fica nele.",
 		Kit.textSize.small
 	)
 	if #found == 0 then
-		Kit.text(window.body, "Nenhum par igual na mochila.", Kit.textSize.normal)
+		Kit.text(window.body, "Nenhum par igual na mochila nem no templo.", Kit.textSize.normal)
 	end
 	for _, pair in found do
 		drawPair(pair)

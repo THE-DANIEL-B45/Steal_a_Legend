@@ -56,6 +56,7 @@ local BARN = {
 	roofRise = 8,
 	roofOverhang = 1.5,
 }
+local PHOTO_SIZE = 7
 -- Slots em pares, um de cada lado, começando pela entrada.
 local SLOT_SIDE_X = 8.5
 local SLOT_FIRST_Z = -13.5
@@ -284,19 +285,19 @@ local function buildCorridor(parent: Instance)
 	)
 end
 
--- Foto e nome do dono, flutuando acima do telhado.
-local function createPhoto(model: Model): BillboardGui
+-- Foto do dono na fachada, acima da placa com o nome. Sobre o telhado, o HUD e as telhas a escondiam de perto.
+local function createPhoto(model: Model, sign: BasePart): BillboardGui
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "OwnerPhoto"
-	gui.Adornee = model.PrimaryPart
-	gui.Size = UDim2.fromScale(9, 11)
-	gui.StudsOffsetWorldSpace = Vector3.yAxis * (BARN.wallHeight + BARN.roofRise + 8)
+	gui.Adornee = sign
+	gui.Size = UDim2.fromScale(PHOTO_SIZE, PHOTO_SIZE)
+	gui.StudsOffsetWorldSpace = Vector3.new(0, (sign.Size.Y + PHOTO_SIZE) / 2 + 0.2, -2)
 	gui.LightInfluence = 0
 	gui.MaxDistance = 250
 	gui.Enabled = false
 	local image = Instance.new("ImageLabel")
 	image.Name = "Photo"
-	image.Size = UDim2.fromScale(1, 9 / 11)
+	image.Size = UDim2.fromScale(1, 1)
 	image.BackgroundColor3 = COLORS.board
 	image.Parent = gui
 	local round = Instance.new("UICorner")
@@ -306,16 +307,6 @@ local function createPhoto(model: Model): BillboardGui
 	border.Color = Color3.new(1, 1, 1)
 	border.Thickness = 3
 	border.Parent = image
-	local name = Instance.new("TextLabel")
-	name.Name = "OwnerName"
-	name.Position = UDim2.fromScale(0, 9 / 11)
-	name.Size = UDim2.fromScale(1, 2 / 11)
-	name.BackgroundTransparency = 1
-	name.TextScaled = true
-	name.Font = Enum.Font.GothamBold
-	name.TextColor3 = Color3.new(1, 1, 1)
-	name.TextStrokeTransparency = 0
-	name.Parent = gui
 	gui.Parent = model
 	return gui
 end
@@ -323,8 +314,7 @@ end
 local function showPhoto(base: Base, owner: Player?)
 	base.photo.Enabled = owner ~= nil
 	if owner then
-		(base.photo :: any).Photo.Image = `rbxthumb://type=AvatarHeadShot&id={owner.UserId}&w=150&h=150`;
-		(base.photo :: any).OwnerName.Text = owner.DisplayName
+		(base.photo :: any).Photo.Image = `rbxthumb://type=AvatarHeadShot&id={owner.UserId}&w=150&h=150`
 	end
 end
 
@@ -397,7 +387,7 @@ local function buildBase(parent: Instance, index: number): Base
 		model,
 		"Sign",
 		Vector3.new(14, 3, 0.5),
-		center * CFrame.new(0, BARN.wallHeight + 0.5, BARN.centerZ - BARN.depth / 2 - 0.25),
+		center * CFrame.new(0, BARN.wallHeight - 2, BARN.centerZ - BARN.depth / 2 - 0.25),
 		COLORS.wall
 	)
 
@@ -451,7 +441,7 @@ local function buildBase(parent: Instance, index: number): Base
 		),
 		spawnLocation = spawnLocation,
 		sign = label(signPart, Enum.NormalId.Front, "Base livre"),
-		photo = createPhoto(model),
+		photo = createPhoto(model, signPart),
 		owner = nil,
 	}
 	model.Parent = parent

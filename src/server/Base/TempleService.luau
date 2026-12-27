@@ -351,7 +351,7 @@ local function sellItem(player: Player, itemId: any): Types.Result
 	return { ok = true }
 end
 
--- Duas iguais da mochila viram uma, sem yield: o save nunca pega uma fusão pela metade.
+-- Duas iguais, da mochila ou dos slots, viram uma, sem yield: o save nunca pega uma fusão pela metade.
 local function fuseCreatures(player: Player, firstId: any, secondId: any): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
@@ -359,6 +359,10 @@ local function fuseCreatures(player: Player, firstId: any, secondId: any): Types
 	end
 	local first = if type(firstId) == "string" then data.items[firstId] else nil
 	local second = if type(secondId) == "string" then data.items[secondId] else nil
+	local wasFollowing = data.followerId ~= nil and (data.followerId == firstId or data.followerId == secondId)
+	if wasFollowing and data.followerId == secondId then
+		first, second = second, first -- a nova fica no slot da seguidora
+	end
 	local result = if first and second then Formulas.fuse(first, second) else nil
 	if not first or not second or not result then
 		return fail("Essas duas não podem ser fundidas.")
@@ -371,9 +375,15 @@ local function fuseCreatures(player: Player, firstId: any, secondId: any): Types
 	end
 	-- Id novo: a mochila troca as duas Tools por outra.
 	result.id = HttpService:GenerateGUID(false)
+	removeFromSlot(player, data, first)
+	removeFromSlot(player, data, second)
 	data.items[first.id] = nil
 	data.items[second.id] = nil
 	data.items[result.id] = result
+	showItem(player, result)
+	if wasFollowing then
+		changeFollower(player, data, result.id)
+	end
 	services.DataService.markChanged(player)
 	syncTools(player, data)
 	return { ok = true }

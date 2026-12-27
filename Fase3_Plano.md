@@ -55,7 +55,7 @@ No começo de cada etapa: resumo do que será feito e perguntas. No fim: testes,
 
 ## Etapa 5: máquina de fusão, ao lado dos amuletos
 - 2 criaturas iguais, com o mesmo modificador, viram 1 com o próximo: Nenhum → Secreto → Diamante → Cósmico → Divino. Um Divino custa 16 criaturas comuns iguais.
-- Só as da mochila, de graça, ficando com a melhor qualidade das duas. A janela mostra o resultado antes de confirmar.
+- As da mochila e as dos slots, de graça, ficando com a melhor qualidade das duas. A janela mostra o resultado antes de confirmar.
 
 ## Etapa 6: eventos sorteados
 - Um sorteador escolhe o próximo evento, nunca igual ao anterior. A espera é a do evento sorteado e começa quando o anterior termina: Medusa 15 min, Fúria 4 min, Eclipse 6 min. A Medusa fica mais rara que hoje.
