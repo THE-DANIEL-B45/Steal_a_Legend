@@ -20,13 +20,13 @@ local EventBanner = {}
 
 local status: Types.EventStatus?
 
-local function getName(id: string): string
+local function find(id: string): EventConfig.Event?
 	for _, event in EventConfig.events do
 		if event.id == id then
-			return event.name
+			return event
 		end
 	end
-	return id
+	return nil
 end
 
 function EventBanner.set(new: Types.EventStatus)
@@ -41,13 +41,16 @@ function EventBanner.tick()
 	if not status or status.id == "medusa" then
 		return
 	end
+	local event = find(status.id)
+	if not event then
+		return
+	end
 	local now = Workspace:GetServerTimeNow()
 	local left = math.max(0, (status.endsAt or status.startsAt) - now)
-	local name = getName(status.id)
 	if status.active then
-		Hud.setEvent(`{name}: {Format.duration(left)}`, true)
+		Hud.setEvent(event.emoji, `{event.name}: {Format.duration(left)}`, true)
 	else
-		Hud.setEvent(`{name} em {Format.duration(left)}`, left <= EventConfig.warningSeconds)
+		Hud.setEvent(event.emoji, `{event.name} começa em {Format.duration(left)}`, left <= EventConfig.warningSeconds)
 	end
 end
 

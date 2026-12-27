@@ -38,6 +38,7 @@ local FUNCTIONS = {
 local EVENTS = {
 	"StateChanged", -- (state: Types.PlayerState)
 	"NightChanged", -- (isNight: boolean, changesAt: number)
+	"EggsRenewed", -- (eggs: { Types.NestEgg }) o corredor reabriu; só os ovos com modificador
 	"ChaseChanged", -- (regionId: number?) nil = ninguém perseguindo
 	"RocksFalling", -- (landsAt: number, spots: { Vector3 }) pedras do Ciclope
 	"TentaclesRising", -- (risesAt: number, spots: { Vector3 }) tentáculos do Kraken

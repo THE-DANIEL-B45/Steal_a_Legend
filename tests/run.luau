@@ -187,11 +187,71 @@ test("com duas criaturas da mesma raridade, o sorteio divide meio a meio", funct
 	near(counts.teste / rolls, 0.5, 0.01)
 end)
 
-test("números sem casas decimais até um milhão", function()
-	for value, expected in { [0] = "0", [12.5] = "13", [999.4] = "999", [1234.5] = "1.235", [999999] = "999.999", [3450000] = "3,4 mi" } do
+test("números abreviados em inglês", function()
+	for value, expected in { [0] = "0", [12.5] = "13", [999.4] = "999", [999.6] = "1K", [1234.5] = "1.23K", [405000] = "405K", [999999] = "999K", [3450000] = "3.45M", [25e6] = "25M", [54.05e9] = "54B", [1e12] = "1T" } do
 		local text = Format.number(value)
 		assert(text == expected, `{value}: esperado {expected}, veio {text}`)
 	end
+end)
+
+test("números por extenso e porcentagens em inglês", function()
+	for value, expected in { [3] = "3", [999] = "999", [1000] = "1,000", [123456] = "123,456", [26e9] = "26,000,000,000" } do
+		assert(Format.full(value) == expected, `esperado {expected}, veio {Format.full(value)}`)
+	end
+	for value, expected in { [0] = "0 segundos", [1] = "1 segundo", [60] = "1 minuto", [203.2] = "3 minutos 24 segundos" } do
+		assert(Format.longDuration(value) == expected, `esperado {expected}, veio {Format.longDuration(value)}`)
+	end
+	for value, expected in { [0.025] = "2.5%", [0.1] = "10%", [1] = "100%", [0] = "0%" } do
+		assert(Format.percent(value) == expected, `esperado {expected}, veio {Format.percent(value)}`)
+	end
+end)
+
+test("chance da criatura multiplica raridade, modificador e qualidade", function()
+	local creature: any =
+		{ kind = "creature", id = "a", creatureId = "unicornio", regionId = 1, rarity = "Mítico", modifier = "Divino", quality = "Imaculado" }
+	near(1 / Formulas.creatureChance(creature) :: number, 20_000_000, 1)
+	creature.creatureId = "fenix_celestial"
+	assert(Formulas.creatureChance(creature) == nil)
+
+	-- Somando tudo o que os ovos de uma região podem dar, chega a 100%.
+	local total = 0
+	for _, entry in CreatureConfig do
+		if entry.regionId == 3 then
+			for _, modifier in EggConfig.modifiers do
+				for _, quality in EggConfig.qualities do
+					total += Formulas.creatureChance({
+						kind = "creature",
+						id = "a",
+						creatureId = entry.id,
+						regionId = 3,
+						rarity = entry.rarity,
+						modifier = modifier.id,
+						quality = quality.id,
+					}) or 0
+				end
+			end
+		end
+	end
+	near(total, 1)
+end)
+
+test("ovos anunciados: os mais especiais primeiro, até o limite", function()
+	local eggs = {
+		{ regionId = 1, rarity = "Mítico", modifier = "Secreto" },
+		{ regionId = 2, rarity = "Comum", modifier = "Divino" },
+		{ regionId = 3, rarity = "Raro", modifier = "Secreto" },
+	}
+	local best = Formulas.rarestEggs(eggs, 2)
+	assert(#best == 2 and best[1].regionId == 2 and best[2].regionId == 1)
+	assert(#Formulas.rarestEggs(eggs, 5) == 3 and #Formulas.rarestEggs({}, 5) == 0)
+	assert(eggs[1].regionId == 1, "não pode mudar a lista recebida")
+end)
+
+test("região pela distância da linha segura", function()
+	for depth, expected in { [0] = 1, [89] = 1, [90] = 2, [629] = 7 } do
+		assert(Formulas.regionAt(depth) == expected, tostring(depth))
+	end
+	assert(Formulas.regionAt(-1) == nil and Formulas.regionAt(630) == nil and Formulas.regionAt(-1000) == nil)
 end)
 
 test("ids de criatura não se repetem", function()
@@ -341,7 +401,7 @@ test("loja: chaves e ids não se repetem, e todo produto tem conteúdo", functio
 		end
 	end
 	local starter = PrizeText.describe(StoreConfig.products[1].prize, 0, 1, 1)
-	assert(starter == "Fênix Celestial (exclusiva, Perfeito, $500/s) + $3.000 + 2x dinheiro e Velocidade por 10 min", starter)
+	assert(starter == "Fênix Celestial (exclusiva, Perfeito, $500/s) + $3K + 2x dinheiro e Velocidade por 10 min", starter)
 end)
 
 test("todo prêmio tem texto e raridade válida", function()

@@ -6,7 +6,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
-local ModifierTint = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("ModifierTint"))
+local ModifierLook = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("ModifierLook"))
 
 local EffectParts = require(script.Parent.EffectParts)
 
@@ -37,7 +37,7 @@ function FusionView.play(creatureId: string, modifier: string, newModifier: stri
 				part.CanCollide = false
 			end
 		end
-		ModifierTint.paint(model, shown)
+		ModifierLook.apply(model, shown)
 		model.Parent = folder
 		return model
 	end

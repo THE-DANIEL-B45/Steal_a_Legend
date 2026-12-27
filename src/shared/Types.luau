@@ -36,6 +36,9 @@ export type Prize = {
 	exclusive: string?, -- creatureId de uma criatura exclusiva da loja
 }
 
+-- Ovo em um ninho, como o servidor o anuncia.
+export type NestEgg = { regionId: number, rarity: string, modifier: string }
+
 -- `day` e `claimedOn` são Formulas.dayNumber. As chaves de `claimed` são os minutos, como texto.
 export type Playtime = { day: number, seconds: number, claimed: { [string]: boolean } }
 export type Daily = { nextStep: number, claimedOn: number }

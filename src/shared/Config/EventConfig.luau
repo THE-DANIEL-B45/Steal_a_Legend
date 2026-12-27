@@ -1,12 +1,12 @@
 --!strict
 -- Eventos sorteados. A luta da Medusa fica no BossConfig.
-export type Event = { id: string, name: string, waitSeconds: number }
+export type Event = { id: string, name: string, emoji: string, waitSeconds: number }
 
 -- `waitSeconds`: do sorteio, no fim do evento anterior, até ele começar. Decidido.
 local events: { Event } = {
-	{ id = "medusa", name = "Medusa Colossal", waitSeconds = 15 * 60 },
-	{ id = "fury", name = "Fúria dos Deuses", waitSeconds = 4 * 60 },
-	{ id = "eclipse", name = "Eclipse", waitSeconds = 6 * 60 },
+	{ id = "medusa", name = "Medusa Colossal", emoji = "🐍", waitSeconds = 15 * 60 },
+	{ id = "fury", name = "Fúria dos Deuses", emoji = "⚡", waitSeconds = 4 * 60 },
+	{ id = "eclipse", name = "Eclipse", emoji = "🌑", waitSeconds = 6 * 60 },
 }
 
 return table.freeze({

@@ -4,6 +4,7 @@
 export type CreatureMesh = {
 	assetId: number, -- modelo enviado ao Roblox
 	scale: number, -- studs por unidade do Blender
+	slotScale: number?, -- vezes maior só no slot do templo (6 x 6 studs); não muda quem segue nem a mão
 	attackEffect: "HoofStomp" | "MagicOrb", -- módulo em client/World/AttackEffects
 	transparency: { [string]: number }?, -- por peça
 }
@@ -18,6 +19,7 @@ return {
 	centauro = {
 		assetId = 121865049482454,
 		scale = 0.7, -- [TESTAR] uns 5 studs de altura
+		slotScale = 1.35, -- [TESTAR] 6,7 studs na base: um pouco maior que o jogador
 		attackEffect = "HoofStomp",
 	},
 } :: { [string]: CreatureMesh }

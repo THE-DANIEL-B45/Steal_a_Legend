@@ -56,6 +56,9 @@ function NightService.start()
 			task.wait(TICK_SECONDS)
 			if Workspace:GetServerTimeNow() >= changesAt then
 				setNight(not night)
+				if not night then
+					Remotes.event("EggsRenewed"):FireAllClients(services.EggService.getModifiedEggs())
+				end
 			end
 			if night then
 				clearCorridor()

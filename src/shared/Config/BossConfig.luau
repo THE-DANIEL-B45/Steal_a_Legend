@@ -6,6 +6,7 @@ return table.freeze({
 
 	-- Agenda
 	signupSeconds = 180, -- decidido: inscrições abertas antes do começo
+	inviteSeconds = 20, -- o convite fica na tela; depois vira o botão pequeno
 	warningSeconds = 30, -- decidido: aviso para os inscritos
 	endPauseSeconds = 3, -- do fim da luta até voltar à base
 

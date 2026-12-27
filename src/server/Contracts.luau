@@ -99,6 +99,7 @@ export type EggService = Service & {
 	returnEgg: (player: Player) -> (), -- volta ao ninho
 	renewAll: () -> (), -- só a noite chama
 	setRaise: (kind: "rarity" | "modifier" | nil) -> (), -- sobe já os ovos dos ninhos e os que nascerem até voltar a nil
+	getModifiedEggs: () -> { Types.NestEgg }, -- os dos ninhos que têm modificador
 	getEggState: (player: Player) -> string?, -- "carried", "dropped" ou nil
 	getTutorialEgg: (player: Player) -> Vector3, -- ovo que só esse jogador vê; cria se faltar
 }

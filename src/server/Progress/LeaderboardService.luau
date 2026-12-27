@@ -1,6 +1,6 @@
 --!strict
--- Placares. No mapa e na lista de jogadores: só este servidor. Nas abas Amigos e Global do Roblox:
--- o jogo inteiro, lido por ele do OrderedDataStore gravado aqui e cadastrado no Creator Hub.
+-- Placares. No mapa e na tela: só este servidor. O do jogo inteiro é o OrderedDataStore gravado aqui e
+-- cadastrado no Creator Hub.
 local DataStoreService = game:GetService("DataStoreService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -12,7 +12,7 @@ local Board = require(script.Parent.Board)
 local Podium = require(script.Parent.Podium)
 
 type State = {
-	stat: IntValue, -- lista de jogadores do Roblox
+	velocidade: number,
 	savedVelocidade: number?, -- último valor no placar global
 	saving: boolean,
 }
@@ -24,19 +24,31 @@ local states: { [Player]: State } = {}
 local drawBoard: (entries: { Board.Entry }) -> ()
 local drawPodium: (ranked: { Player }) -> ()
 
+-- O placar da tela (client/UI/Leaderboard) lê estes atributos.
+local function publish(player: Player, state: State)
+	local data = services.DataService.get(player)
+	if not data then
+		return
+	end
+	state.velocidade = math.floor(services.SpeedService.getVelocidade(player))
+	player:SetAttribute("Velocidade", state.velocidade)
+	player:SetAttribute("Income", services.EconomyService.getIncome(player))
+	player:SetAttribute("Rebirths", data.rebirths)
+end
+
 local function refresh()
 	local ranked: { Player } = {}
 	for player, state in states do
-		state.stat.Value = math.floor(services.SpeedService.getVelocidade(player))
+		publish(player, state)
 		table.insert(ranked, player)
 	end
 	table.sort(ranked, function(a, b)
-		local valueA, valueB = states[a].stat.Value, states[b].stat.Value
+		local valueA, valueB = states[a].velocidade, states[b].velocidade
 		return if valueA == valueB then a.UserId < b.UserId else valueA > valueB
 	end)
 	local entries: { Board.Entry } = {}
 	for index, player in ranked do
-		entries[index] = { name = player.DisplayName, value = states[player].stat.Value }
+		entries[index] = { name = player.DisplayName, value = states[player].velocidade }
 	end
 	drawBoard(entries)
 	drawPodium(ranked)
@@ -88,15 +100,8 @@ function LeaderboardService.start()
 end
 
 function LeaderboardService.playerReady(player: Player)
-	local leaderstats = Instance.new("Folder")
-	leaderstats.Name = "leaderstats" -- nome exigido pelo Roblox
-	local stat = Instance.new("IntValue")
-	stat.Name = "Velocidade"
-	stat.Value = math.floor(services.SpeedService.getVelocidade(player))
-	stat.Parent = leaderstats
-	leaderstats.Parent = player
-
-	local state: State = { stat = stat, saving = false }
+	local state: State = { velocidade = 0, saving = false }
+	publish(player, state)
 	states[player] = state
 	task.spawn(saveGlobal, player, state)
 end

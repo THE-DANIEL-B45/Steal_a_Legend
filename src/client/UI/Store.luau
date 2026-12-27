@@ -10,6 +10,9 @@ local PrizeText = require(Shared.PrizeText)
 local StoreConfig = require(Shared.Config.StoreConfig)
 local Types = require(Shared.Types)
 
+local Hud = require(script.Parent.Hud)
+local HudKit = require(script.Parent:WaitForChild("HudKit"))
+local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
 
 local LOAD_ATTEMPTS = 3
@@ -31,6 +34,7 @@ Store.title = "Loja"
 local player = Players.LocalPlayer
 local window: Kit.Window
 local shortcut: TextButton
+local shortcutPrice: TextLabel
 local rows: { [string]: Row } = {}
 local current: Types.PlayerState?
 
@@ -42,6 +46,7 @@ local function draw()
 	local inTutorial = state.tutorialStep ~= "done"
 	local shortcutRow = rows[SHORTCUT_KEY]
 	shortcut.Visible = shortcutRow.price ~= nil and not inTutorial and not shortcutRow.isOwned(state)
+	shortcutPrice.Text = `Só {shortcutRow.price or 0} Robux`
 	if not window.isOpen() then
 		return
 	end
@@ -109,12 +114,36 @@ local function addRow(
 end
 
 local function createShortcut()
-	local screen = Kit.screen("StoreShortcut", 0)
-	shortcut = Kit.button(screen, "2x Dinheiro", UDim2.fromOffset(190, 44), Kit.colors.buy, function()
-		Store.open()
-	end)
-	shortcut.Position = UDim2.fromOffset(Kit.gap, 174) -- abaixo do botão de amigos
+	shortcut = Instance.new("TextButton")
+	shortcut.Name = "StoreShortcut"
+	shortcut.Size = UDim2.fromOffset(224, 62)
+	shortcut.BackgroundColor3 = Color3.new(1, 1, 1)
+	shortcut.Text = ""
 	shortcut.Visible = false
+	shortcut.Activated:Connect(Store.open)
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 8)
+	corner.Parent = shortcut
+	local fill = Instance.new("UIGradient")
+	fill.Color = ColorSequence.new(Color3.fromRGB(120, 235, 70), Color3.fromRGB(25, 160, 50))
+	fill.Rotation = 90
+	fill.Parent = shortcut
+	local border = Instance.new("UIStroke")
+	border.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	border.Color = Color3.fromRGB(15, 50, 20)
+	border.Thickness = 3
+	border.Parent = shortcut
+
+	local title = HudKit.text(shortcut, "2x Dinheiro", 28, HudKit.colors.white)
+	title.Position = UDim2.fromOffset(10, 3)
+	shortcutPrice = HudKit.text(shortcut, "", 20, HudKit.colors.bonus)
+	shortcutPrice.Position = UDim2.fromOffset(10, 35)
+	local icon = HudKit.icon(shortcut, Icons.money, 62)
+	icon.AnchorPoint = Vector2.new(1, 0.5)
+	icon.Position = UDim2.new(1, 6, 0.5, 0)
+	icon.ZIndex = 0
+	HudKit.bounce(shortcut, icon)
+	Hud.addToRightMenu(shortcut)
 end
 
 function Store.start()

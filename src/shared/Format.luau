@@ -1,32 +1,42 @@
 --!strict
 -- Números e tempos no formato mostrado ao jogador. Sem serviços do Roblox, para rodar nos testes.
-local UNITS = { " mi", " bi", " tri", " quatri", " quinti" }
+local UNITS = { "K", "M", "B", "T", "Qa", "Qi" }
 
 local Format = {}
 
--- Sempre inteiro até 999.999; a partir daí, abreviado: 3450000 -> "3,4 mi".
+-- Inteiro até 999; a partir daí, abreviado com até 3 algarismos: 3450000 -> "3.45M".
 function Format.number(value: number): string
 	local rounded = math.round(value)
-	if rounded < 1_000_000 then
-		local text = string.format("%.0f", rounded)
-		return if rounded >= 1000 then `{string.sub(text, 1, -4)}.{string.sub(text, -3)}` else text
+	if rounded < 1000 then
+		return string.format("%.0f", rounded)
 	end
 	local unit = 1
-	value /= 1_000_000
-	while value >= 1000 and unit < #UNITS do
-		value /= 1000
+	local short = rounded / 1000
+	while short >= 1000 and unit < #UNITS do
+		short /= 1000
 		unit += 1
 	end
+	local decimals = if short < 10 then 2 elseif short < 100 then 1 else 0
 	-- Para baixo, para nunca mostrar mais do que existe.
-	local tenths = math.floor(value * 10 + 1e-6) / 10
-	local text = string.format(if tenths % 1 == 0 then "%.0f" else "%.1f", tenths)
-	return string.gsub(text, "%.", ",") .. UNITS[unit]
+	local scale = 10 ^ decimals
+	local text = string.format("%." .. decimals .. "f", math.floor(short * scale + 1e-6) / scale)
+	if decimals > 0 then
+		text = string.gsub(text, "%.?0+$", "")
+	end
+	return text .. UNITS[unit]
 end
 
--- 0.025 -> "2,5%"
+-- Por extenso: 26000000 -> "26,000,000".
+function Format.full(value: number): string
+	local digits = string.format("%.0f", math.round(value))
+	local text = string.gsub(string.reverse(digits), "(%d%d%d)", "%1,")
+	text = string.gsub(string.reverse(text), "^,", "")
+	return text
+end
+
+-- 0.025 -> "2.5%"
 function Format.percent(chance: number): string
-	local text = string.gsub(string.format("%.2f", chance * 100), "%.?0+$", "")
-	return string.gsub(text, "%.", ",") .. "%"
+	return string.gsub(string.format("%.2f", chance * 100), "%.?0+$", "") .. "%"
 end
 
 -- 125 -> "2:05"; 3725 -> "1:02:05"
@@ -36,6 +46,22 @@ function Format.duration(seconds: number): string
 		return string.format("%d:%02d:%02d", total // 3600, total // 60 % 60, total % 60)
 	end
 	return string.format("%d:%02d", total // 60, total % 60)
+end
+
+local function count(value: number, unit: string): string
+	return if value == 1 then `1 {unit}` else `{value} {unit}s`
+end
+
+-- 204 -> "3 minutos 24 segundos"; 60 -> "1 minuto"
+function Format.longDuration(seconds: number): string
+	local total = math.max(0, math.ceil(seconds))
+	local minutes, rest = total // 60, total % 60
+	if minutes == 0 then
+		return count(rest, "segundo")
+	elseif rest == 0 then
+		return count(minutes, "minuto")
+	end
+	return `{count(minutes, "minuto")} {count(rest, "segundo")}`
 end
 
 return Format

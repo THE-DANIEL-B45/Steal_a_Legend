@@ -15,7 +15,7 @@ local templates: { [string]: Model } = {}
 
 local function build(creatureId: string, config: CreatureMeshConfig.CreatureMesh): Model
 	local asset = AssetService:LoadAssetAsync(config.assetId)
-	-- A cor da peça não aparece sobre a textura; a da SurfaceAppearance, sim (ModifierTint). Um script
+	-- A cor da peça não aparece sobre a textura; a da SurfaceAppearance, sim (ModifierLook). Um script
 	-- não pode criá-la com imagem, por isso ela vem pronta de CreatureTextures.model.json.
 	local texture = script.Parent.CreatureTextures[creatureId]
 	local rig = CreatureRig.get(creatureId) :: CreatureRig.Rig

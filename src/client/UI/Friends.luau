@@ -8,14 +8,17 @@ local Shared = ReplicatedStorage.Shared
 local FriendConfig = require(Shared.Config.FriendConfig)
 local Types = require(Shared.Types)
 
-local Kit = require(script.Parent.Kit)
+local Hud = require(script.Parent.Hud)
+local HudKit = require(script.Parent:WaitForChild("HudKit"))
+local Icons = require(script.Parent:WaitForChild("Icons"))
 local Toast = require(script.Parent.Toast)
 
-local BONUS = `+{math.round((FriendConfig.multiplier - 1) * 100)}%`
+local BONUS = math.round((FriendConfig.multiplier - 1) * 100)
 
 local Friends = {}
 
 local button: TextButton
+local label: TextLabel
 local asking = false
 
 local function invite()
@@ -32,16 +35,22 @@ local function invite()
 end
 
 function Friends.start()
-	button = Kit.button(Kit.screen("Friends", 0), "", UDim2.fromOffset(190, 36), Kit.colors.button, invite)
-	button.Position = UDim2.fromOffset(Kit.gap, 130) -- logo abaixo do painel de dinheiro
-	button.TextSize = Kit.textSize.small
+	button = Instance.new("TextButton")
+	button.Name = "Friends"
+	button.BackgroundTransparency = 1
+	button.Text = ""
+	button.AutomaticSize = Enum.AutomaticSize.XY
 	button.Visible = false
+	button.Activated:Connect(invite)
+	local row = HudKit.group(button, "Row", Enum.FillDirection.Horizontal, 8)
+	label = HudKit.text(row, "", 28, HudKit.colors.white)
+	HudKit.bounce(button, HudKit.icon(row, Icons.plus, 38))
+	Hud.addToResources(button)
 end
 
 function Friends.update(state: Types.PlayerState)
 	button.Visible = state.tutorialStep == "done"
-	button.Text = if state.hasFriend then `Amigo aqui: {BONUS} de ganho` else `Convidar amigo: {BONUS}`
-	button.BackgroundColor3 = if state.hasFriend then Kit.colors.buy else Kit.colors.button
+	label.Text = `Bônus de amigo: +{if state.hasFriend then BONUS else 0}%`
 end
 
 return Friends

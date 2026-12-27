@@ -51,10 +51,6 @@ local function createTool(item: Types.Item, model: Model): Tool
 	handle.Massless = true
 	handle.Parent = tool
 
-	local tag = model:FindFirstChild("NameTag", true)
-	if tag then
-		tag:Destroy()
-	end
 	if item.kind == "creature" then
 		model:ScaleTo(HAND_SCALE)
 	end

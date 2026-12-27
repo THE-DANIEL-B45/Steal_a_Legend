@@ -17,6 +17,7 @@ local RewardConfig = require("./Config/RewardConfig")
 local SpeedConfig = require("./Config/SpeedConfig")
 local TutorialConfig = require("./Config/TutorialConfig")
 local Types = require("./Types")
+local WorldConfig = require("./Config/WorldConfig")
 
 local Formulas = {}
 
@@ -66,8 +67,8 @@ function Formulas.rollQuality(roll: number): string
 	return Formulas.pick(EggConfig.qualities :: any, roll)
 end
 
--- Qualquer criatura da região com aquela raridade, com chances iguais.
-function Formulas.rollCreature(regionId: number, rarity: string, roll: number): string
+-- As criaturas que um ovo da região com aquela raridade pode dar.
+local function eggCreatures(regionId: number, rarity: string): { string }
 	local options = {}
 	for _, creature in CreatureConfig do
 		if creature.regionId == regionId and creature.rarity == rarity and not exclusives[creature.id] then
@@ -75,6 +76,12 @@ function Formulas.rollCreature(regionId: number, rarity: string, roll: number): 
 		end
 	end
 	assert(#options > 0, `nenhuma criatura {rarity} na região {regionId}`)
+	return options
+end
+
+-- Qualquer criatura da região com aquela raridade, com chances iguais.
+function Formulas.rollCreature(regionId: number, rarity: string, roll: number): string
+	local options = eggCreatures(regionId, rarity)
 	return options[math.min(math.floor(roll * #options) + 1, #options)]
 end
 
@@ -83,6 +90,18 @@ function Formulas.incomePerSecond(regionId: number, rarity: string, modifier: st
 		* find(EggConfig.rarities :: any, rarity).multiplier
 		* find(EggConfig.modifiers :: any, modifier).multiplier
 		* find(EggConfig.qualities :: any, quality).multiplier
+end
+
+-- Chance de um ovo da região dar exatamente esta criatura, com o modificador e a qualidade dela.
+-- São sorteios separados, então as chances se multiplicam. nil = não sai de ovos.
+function Formulas.creatureChance(creature: Types.Creature): number?
+	if exclusives[creature.creatureId] then
+		return nil
+	end
+	return find(EggConfig.rarities :: any, creature.rarity).chance
+		* find(EggConfig.modifiers :: any, creature.modifier).chance
+		* find(EggConfig.qualities :: any, creature.quality).chance
+		/ #eggCreatures(creature.regionId, creature.rarity)
 end
 
 local function indexOf(list: { { id: string } }, id: string): number
@@ -106,6 +125,31 @@ end
 
 function Formulas.raiseModifier(modifier: string): string
 	return nextId(EggConfig.modifiers :: any, modifier)
+end
+
+-- Os `limit` ovos mais especiais: por modificador, depois raridade, depois região.
+function Formulas.rarestEggs(eggs: { Types.NestEgg }, limit: number): { Types.NestEgg }
+	local sorted = table.clone(eggs)
+	table.sort(sorted, function(a, b)
+		local modifierA = indexOf(EggConfig.modifiers :: any, a.modifier)
+		local modifierB = indexOf(EggConfig.modifiers :: any, b.modifier)
+		if modifierA ~= modifierB then
+			return modifierA > modifierB
+		end
+		local rarityA = indexOf(EggConfig.rarities :: any, a.rarity)
+		local rarityB = indexOf(EggConfig.rarities :: any, b.rarity)
+		if rarityA ~= rarityB then
+			return rarityA > rarityB
+		end
+		return a.regionId > b.regionId
+	end)
+	return table.move(sorted, 1, math.min(limit, #sorted), 1, {})
+end
+
+-- Região a `depth` studs da linha segura, corredor adentro. nil = fora do corredor.
+function Formulas.regionAt(depth: number): number?
+	local regionId = math.floor(depth / WorldConfig.regionLength) + 1
+	return if RegionConfig[regionId] then regionId else nil
 end
 
 -- Próximo evento, com chances iguais e nunca igual ao anterior. `roll` em [0, 1).

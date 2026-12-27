@@ -485,13 +485,18 @@ Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amulet
 | Morcego: velocidade / visão / acerto | 8 studs por segundo / 24 / 3 studs | Provisório |
 | Morcego: nasce longe dos jogadores | 40 studs, quando dá | Provisório |
 
-Filtro dos modificadores (`ModifierTint`): metade da cor original, metade da cor do modificador [TESTAR].
+Avisos grandes na tela (`AnnouncementConfig`) [TESTAR]: até 5 ovos com modificador depois da noite, por 7 s; faixa da região por 3 s; emoji e cores de cada região.
+
+Textos em cima das criaturas e dos ovos (letra, tamanhos, contorno e os degradês de cada raridade, qualidade e modificador): tudo em `NameTagConfig` [TESTAR].
+
+Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréola): tudo em `ModifierLookConfig` [TESTAR]. As luzes são fracas porque se somam com os 12 slots cheios.
 
 **Chefe (`BossConfig`)**
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Inscrição / aviso | 3 min / 30 s antes | GDD |
+| Convite na tela | 20 s; depois vira o botão pequeno | Provisório |
 | Duração máxima | 180 s | GDD |
 | Vida | o que o grupo causa em 120 s sem parar | GDD |
 | Divisão do dano | 25% pet, 75% estilingue | Provisório |
@@ -514,7 +519,9 @@ Filtro dos modificadores (`ModifierTint`): metade da cor original, metade da cor
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Bônus com um amigo no servidor (`FriendConfig`) | 1,1x em dinheiro e esteira, sem acumular | GDD [TESTAR] |
-| Atualização do quadro, do pódio e da lista | 1 s | Provisório |
+| Atualização do quadro, do pódio e do placar da tela | 1 s | Provisório |
+| Placar da tela: cores do dinheiro/s | mudam em 10K, 1M e 1B | Provisório |
+| Placar da tela: cores da Velocidade | mudam em 25K e 600K (regiões 5 e 7) | Provisório |
 | Gravação do placar global | A cada 120 s, na entrada e na saída | Provisório |
 | Nome do placar global no Creator Hub | `GlobalVelocidade` | Definido |
 
@@ -543,8 +550,9 @@ Filtro dos modificadores (`ModifierTint`): metade da cor original, metade da cor
 | Tamanho da Fada | 2,8 studs por unidade do Blender, 4,3 de altura | [TESTAR] |
 | Modelo do Centauro | asset 121865049482454, textura 91359792235875 | Enviado em 27/12/2026 |
 | Tamanho do Centauro | 0,7 stud por unidade do Blender, 5 de altura | [TESTAR] |
+| Centauro no slot do templo | 1,35x: 6,7 studs de altura | Pedido da artista [TESTAR] |
 | Transparência das asas | 0,1 | Arquivo da artista |
-| Força da cor do modificador na textura (`ModifierTint`) | 0,75 | [TESTAR] |
+| Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 
 ## 14. Pontos para observar no teste
 

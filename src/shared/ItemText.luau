@@ -26,6 +26,12 @@ function ItemText.rarity(creatureId: string, rarity: string): string
 	return if Formulas.isExclusive(creatureId) then "Exclusiva" else rarity
 end
 
+-- "Bom · 1 em 57,000"
+function ItemText.odds(creature: Types.Creature): string
+	local chance = Formulas.creatureChance(creature)
+	return creature.quality .. SEPARATOR .. (if chance then `1 em {Format.full(1 / chance)}` else "Exclusiva")
+end
+
 function ItemText.title(item: Types.Item): string
 	if item.kind == "egg" then
 		return `Ovo {item.rarity}`
