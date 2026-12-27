@@ -448,6 +448,7 @@ Preços e "à venda" ficam no Creator Hub, não no código. Todos foram criados 
 | 2x Dinheiro | 149 | 2x, multiplicado pelo rebirth | 2133731177 |
 | VIP | 199 | esteira 1,2x | 2134008620 |
 | +2 Slots | 149 | 2 | 2133994681 |
+| Coleta Automática | 49 [TESTAR] | coleta a cada 1 s | 2134021403 |
 | Pacote Inicial | 99 | 300 s de renda + 10 min de 2x + Fênix Celestial | 3753159555 |
 | 2x por 30 minutos | 39 | 1.800 s | 3753159573 |
 | Dinheiro | 49 / 99 / 199 | 1.800 / 3.600 / 10.800 s de renda | 3753159558 / 3753159563 / 3753159568 |

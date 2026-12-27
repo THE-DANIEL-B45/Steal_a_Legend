@@ -214,6 +214,14 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] O som do aviso dos eventos.
 - [ ] [2+] A janela de troca com o visual novo.
 
+## Coleta automática, nome do seguidor e dia na arena (27/12/2026)
+- [x] [Claude] O nome do Ifrit fica em cima dele, seguindo o jogador e no templo.
+- [x] [Claude] Com noite no mapa, a arena continua de dia; quem sai da luta volta a ver a noite.
+- [x] [Claude] O texto em cima do botão mostra dinheiro, multiplicador e diamantes, no 1º e no 6º templo.
+- [x] [Claude] Com o passe, tudo é coletado sozinho e o botão fica azul; sem ele, volta ao verde com a plaquinha.
+- [ ] [Você] Comprar pela plaquinha e pela Loja, quando o passe estiver à venda.
+- [ ] [2+] Um jogador na luta (dia) e outro no mapa (noite) ao mesmo tempo.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.

@@ -41,8 +41,9 @@ local function add(model: Model, lines: { Line }, scale: number): BillboardGui
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "NameTag"
 	gui.Size = UDim2.fromScale(NameTagConfig.width * scale, total * scale)
-	gui.StudsOffsetWorldSpace =
-		Vector3.new(0, modelTop - primary.Position.Y + NameTagConfig.gap + total * scale / 2, 0)
+	-- Apesar do nome, a distância segue os eixos da peça, e a principal pode estar deitada (os cilindros).
+	local height = modelTop - primary.Position.Y + NameTagConfig.gap + total * scale / 2
+	gui.StudsOffsetWorldSpace = primary.CFrame:VectorToObjectSpace(Vector3.yAxis * height)
 	gui.MaxDistance = NameTagConfig.maxDistance
 	gui.LightInfluence = 0 -- as cores não escurecem à noite
 
@@ -120,7 +121,7 @@ end
 -- No ninho ou no chão. Devolve a altura do topo do texto, em studs acima do centro da peça principal.
 function NameTag.addToEgg(model: Model, rarity: string, modifier: string): number
 	local gui = add(model, eggLines(rarity, modifier), 1)
-	return gui.StudsOffsetWorldSpace.Y + gui.Size.Y.Scale / 2
+	return gui.StudsOffsetWorldSpace.Magnitude + gui.Size.Y.Scale / 2
 end
 
 -- No templo. Devolve a linha do tempo, para quem chamou preencher.

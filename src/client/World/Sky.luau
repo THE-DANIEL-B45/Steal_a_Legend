@@ -9,6 +9,7 @@ local Workspace = game:GetService("Workspace")
 local EventConfig = require(ReplicatedStorage.Shared.Config.EventConfig)
 local LightingConfig = require(ReplicatedStorage.Shared.Config:WaitForChild("LightingConfig"))
 local Formulas = require(ReplicatedStorage.Shared.Formulas)
+local Types = require(ReplicatedStorage.Shared.Types)
 
 type Light = {
 	Brightness: number,
@@ -44,6 +45,7 @@ local dayClock = LightingConfig.clockTime
 local day: Light = LightingConfig.day
 local isNight = false
 local changesAt: number?
+local fighting = false
 local eclipse: { startsAt: number, endsAt: number }?
 local shown = ""
 local blind = false
@@ -140,6 +142,9 @@ function Sky.start()
 			local covered = if eclipse
 				then math.clamp(math.min(now - eclipse.startsAt, eclipse.endsAt - now) / EventConfig.eclipse.fadeSeconds, 0, 1)
 				else 0
+			if fighting then
+				darkness, dawning, covered = 0, false, 0 -- na arena é sempre dia
+			end
 			local description = `{darkness}|{covered}`
 			if description ~= shown then
 				shown = description
@@ -155,6 +160,11 @@ end
 
 function Sky.setNight(night: boolean, at: number)
 	isNight, changesAt = night, at
+end
+
+-- Na luta com o chefe, inclusive assistindo. nil = fora dela.
+function Sky.setFight(fight: Types.BossFight?)
+	fighting = fight ~= nil
 end
 
 -- nil = sem eclipse.

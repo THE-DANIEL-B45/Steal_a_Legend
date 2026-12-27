@@ -22,15 +22,19 @@ local fillPhoto = require(script.Parent:WaitForChild("fillPhoto"))
 local LOAD_ATTEMPTS = 3
 local SHORTCUT_KEY = "doubleMoney"
 local GAP = 14
-local CARD_WIDTH = 281 -- três por linha
+local CARDS = 3 -- por linha
+local CARD_WIDTH = 281
 local ICONS = MenuKit.icons
 local PASS_LOOKS: { [string]: { icon: string, theme: string } } = {
 	doubleMoney = { icon = ICONS.money, theme = "green" },
 	vip = { icon = ICONS.vip, theme = "orange" },
 	extraSlots = { icon = ICONS.house, theme = "purple" },
+	autoCollect = { icon = Icons.moneyBlue, theme = "blue" },
 }
 
 type Offer = {
+	id: number,
+	infoType: Enum.InfoType,
 	button: MenuKit.Button,
 	price: number?, -- nil = ainda não carregado ou fora de venda
 	loaded: boolean,
@@ -81,9 +85,9 @@ local function draw()
 	end
 end
 
-local function load(offer: Offer, id: number, infoType: Enum.InfoType)
+local function load(offer: Offer)
 	for attempt = 1, LOAD_ATTEMPTS do
-		local ok, info = pcall(MarketplaceService.GetProductInfoAsync, MarketplaceService, id, infoType)
+		local ok, info = pcall(MarketplaceService.GetProductInfoAsync, MarketplaceService, offer.id, offer.infoType)
 		if ok then
 			offer.price = if info.IsForSale then info.PriceInRobux else nil
 			break
@@ -102,7 +106,6 @@ local function addOffer(
 	infoType: Enum.InfoType,
 	isOwned: (state: Types.PlayerState) -> boolean
 )
-	local offer: Offer
 	local button = MenuKit.button(parent, {
 		name = "Buy",
 		size = place.size,
@@ -111,19 +114,12 @@ local function addOffer(
 		text = "...",
 		max = 36,
 		onActivated = function()
-			local state = current
-			if not state or not offer.price or offer.isOwned(state) or state.tutorialStep ~= "done" then
-				return
-			elseif infoType == Enum.InfoType.GamePass then
-				MarketplaceService:PromptGamePassPurchase(player, id)
-			else
-				MarketplaceService:PromptProductPurchase(player, id)
-			end
+			Store.buy(key)
 		end,
 	})
-	offer = { button = button, price = nil, loaded = false, isOwned = isOwned }
+	local offer: Offer = { id = id, infoType = infoType, button = button, price = nil, loaded = false, isOwned = isOwned }
 	offers[key] = offer
-	task.spawn(load, offer, id, infoType)
+	task.spawn(load, offer)
 end
 
 local function addProduct(parent: Instance, place: MenuKit.Place, product: StoreConfig.Product)
@@ -221,10 +217,39 @@ local function addStarter(product: StoreConfig.Product)
 	offers[product.key].button.setPulse(true)
 end
 
+local function addPass(parent: Instance, place: MenuKit.Place, pass: StoreConfig.Pass)
+	addOffer(parent, place, pass.key, pass.id, Enum.InfoType.GamePass, function(state)
+		return state.passes[pass.key] == true
+	end)
+end
+
+-- Faixa da largura da loja, com a imagem à esquerda e o botão à direita.
+local function addBanner(icon: string, theme: string, title: string, details: string): (Frame, MenuKit.Place)
+	local page, width = Kit.page(window, 124)
+	local banner = MenuKit.plate(page, { size = Vector2.new(width, 124), theme = theme, rays = true })
+	MenuKit.image(banner, icon, { size = Vector2.new(124, 124), at = Vector2.new(4, -4), rotation = -8 })
+	MenuKit.text(banner, title, {
+		size = Vector2.new(480, 58),
+		at = Vector2.new(134, 10),
+		max = 44,
+		align = Enum.TextXAlignment.Left,
+	})
+	MenuKit.text(banner, details, {
+		size = Vector2.new(490, 34),
+		at = Vector2.new(134, 70),
+		max = 22,
+		align = Enum.TextXAlignment.Left,
+	})
+	return banner, { size = Vector2.new(214, 76), at = Vector2.new(width - 230, 24) }
+end
+
 local function addPasses()
 	addTitle("PARA SEMPRE", ICONS.crown, MenuKit.colors.gold)
 	local page = Kit.page(window, 330)
 	for index, pass in StoreConfig.passes do
+		if index > CARDS then
+			break
+		end
 		local look = PASS_LOOKS[pass.key]
 		local card = MenuKit.plate(page, {
 			name = pass.key,
@@ -249,37 +274,22 @@ local function addPasses()
 				outline = 2.5,
 			})
 		end
-		addOffer(
-			card,
-			{ size = Vector2.new(CARD_WIDTH - 32, 58), at = Vector2.new(16, 260) },
-			pass.key,
-			pass.id,
-			Enum.InfoType.GamePass,
-			function(state)
-				return state.passes[pass.key] == true
-			end
-		)
+		addPass(card, { size = Vector2.new(CARD_WIDTH - 32, 58), at = Vector2.new(16, 260) }, pass)
+	end
+	-- Os que não cabem na linha.
+	for index = CARDS + 1, #StoreConfig.passes do
+		local pass = StoreConfig.passes[index]
+		local look = PASS_LOOKS[pass.key]
+		local banner, place = addBanner(look.icon, look.theme, pass.name, table.concat(pass.perks, ". "))
+		addPass(banner, place, pass)
 	end
 end
 
 local function addBoost(product: StoreConfig.Product)
 	local minutes = (product.prize.boostSeconds or 0) // 60
-	local page, width = Kit.page(window, 124)
-	local banner = MenuKit.plate(page, { size = Vector2.new(width, 124), theme = "orange", rays = true })
-	MenuKit.image(banner, ICONS.boost, { size = Vector2.new(124, 124), at = Vector2.new(4, -4), rotation = -8 })
-	MenuKit.text(banner, `{RewardConfig.boostMultiplier}x TUDO POR {minutes} MIN`, {
-		size = Vector2.new(480, 58),
-		at = Vector2.new(134, 10),
-		max = 44,
-		align = Enum.TextXAlignment.Left,
-	})
-	MenuKit.text(banner, "Dinheiro e Velocidade. Só conta enquanto você joga.", {
-		size = Vector2.new(490, 34),
-		at = Vector2.new(134, 70),
-		max = 22,
-		align = Enum.TextXAlignment.Left,
-	})
-	addProduct(banner, { size = Vector2.new(214, 76), at = Vector2.new(width - 230, 24) }, product)
+	local title = `{RewardConfig.boostMultiplier}x TUDO POR {minutes} MIN`
+	local banner, place = addBanner(ICONS.boost, "orange", title, "Dinheiro e Velocidade. Só conta enquanto você joga.")
+	addProduct(banner, place, product)
 end
 
 -- Três pacotes do mesmo tipo, do menor para o maior, com a pilha de ícones crescendo.
@@ -389,6 +399,22 @@ function Store.start()
 	addPacks(diamonds, ICONS.diamond, "blue")
 	addTitle("DINHEIRO", ICONS.money, MenuKit.colors.money, "O rebirth zera o dinheiro!")
 	addPacks(money, ICONS.money, "green")
+end
+
+function Store.buy(key: string)
+	local offer, state = offers[key], current
+	if not state or not offer.price or offer.isOwned(state) or state.tutorialStep ~= "done" then
+		return
+	elseif offer.infoType == Enum.InfoType.GamePass then
+		MarketplaceService:PromptGamePassPurchase(player, offer.id)
+	else
+		MarketplaceService:PromptProductPurchase(player, offer.id)
+	end
+end
+
+-- O preço, nil fora de venda, e se o Roblox já respondeu.
+function Store.getPrice(key: string): (number?, boolean)
+	return offers[key].price, offers[key].loaded
 end
 
 function Store.open()

@@ -22,6 +22,7 @@ export type WorldService = Service & {
 	setTreadmillLevel: (player: Player, level: number) -> (), -- só o visual
 	getTreadmill: (player: Player) -> BasePart?,
 	getCollectButton: (player: Player) -> BasePart?,
+	setAutoCollect: (player: Player, on: boolean) -> (), -- só o visual: o botão de coletar fica azul
 	getShopCounter: () -> BasePart,
 	getBoard: () -> BasePart, -- placar de Velocidade; a face Back é a frente
 	getAmuletCounter: () -> BasePart,

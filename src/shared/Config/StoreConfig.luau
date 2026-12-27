@@ -26,6 +26,12 @@ local passes: { Pass } = {
 		name = "+2 Slots",
 		perks = { "2 slots a mais no templo" },
 	},
+	{
+		key = "autoCollect",
+		id = 2134021403, -- 49 Robux
+		name = "Coleta Automática",
+		perks = { "Dinheiro e diamantes direto para você" },
+	},
 }
 
 local products: { Product } = {

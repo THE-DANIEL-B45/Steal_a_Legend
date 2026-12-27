@@ -63,7 +63,7 @@ game.ServerStorage.Dev:Invoke("buyProduct", game.Players:GetPlayers()[1], "start
 ```
 
 ### Ligar ou desligar um passe
-Nomes: `doubleMoney`, `vip` e `extraSlots`. Vale só até sair. Você é o criador, então o Roblox já lhe dá todos os passes: para jogar sem eles, use o modo sem save abaixo, em que todo mundo entra sem passes.
+Nomes: `doubleMoney`, `vip`, `extraSlots` e `autoCollect`. Vale só até sair. Você é o criador, então o Roblox já lhe dá todos os passes: para jogar sem eles, use o modo sem save abaixo, em que todo mundo entra sem passes.
 ```lua
 game.ServerStorage.Dev:Invoke("setPass", game.Players:GetPlayers()[1], "vip", true)
 ```

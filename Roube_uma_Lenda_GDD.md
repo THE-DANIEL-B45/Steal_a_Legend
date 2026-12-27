@@ -283,7 +283,8 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ### Renda e coleta
 - Criaturas em slots animam e geram dinheiro por segundo.
-- O dinheiro é coletado no botão verde da base.
+- O dinheiro é coletado no botão verde da base. Em cima dele, o dono vê o dinheiro, o multiplicador e os diamantes que esperam.
+- **Coleta Automática:** com esse passe, dinheiro e diamantes vão direto para o jogador, onde ele estiver. O botão fica azul e mostra a renda. Quem não tem o passe vê uma plaquinha de compra ao lado do botão. Só vale depois do tutorial.
 - Criaturas no inventário não geram dinheiro e podem ser vendidas na loja do spawn por 5x o valor que ela gera por segundo.
 - A loja do spawn tem as abas **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação.
 
@@ -337,6 +338,7 @@ Se a noite renovar os ovos no meio de um desses dois eventos, os novos também s
 
 **Jogador**
 - Todos têm 100 de vida, perdem 15 por golpe e recuperam 1 por segundo, em qualquer nível.
+- Na arena é sempre dia, mesmo com noite no mapa.
 - Cada um recebe um **estilingue**, que atira de longe. O bastão não afeta a Medusa.
 - A criatura que mais causa dano entra sozinha na luta e ataca assim que o jogador sai do spawn.
 - Quem morre para de causar dano, junto com a criatura, e assiste aos outros até o fim.
@@ -486,6 +488,7 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 | 2x Dinheiro | Passe | 149 | Dobra a renda para sempre. Multiplica junto com o rebirth (8x vira 16x). |
 | VIP | Passe | 199 | Nome dourado com etiqueta VIP, também no chat; +20% na esteira; ganho offline de 20% da renda por até 12 horas. |
 | +2 Slots | Passe | 149 | Dois slots além dos comprados com dinheiro. |
+| Coleta Automática | Passe | 49 **[TESTAR]** | Dinheiro e diamantes coletados sozinhos. Também à venda na plaquinha ao lado do botão. |
 | Pacote Inicial | Uma vez por jogador | 99 | Fênix Celestial, 5 minutos de renda em dinheiro e 10 minutos de 2x. |
 | Dinheiro | Pacotes | 49 / 99 / 199 | 30 minutos, 1 hora ou 3 horas da renda do jogador. |
 | 2x por 30 minutos | Pacote | 39 | Dobra dinheiro e Velocidade. Só corre com o jogador no jogo. |

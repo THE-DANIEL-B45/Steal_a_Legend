@@ -33,6 +33,11 @@ local COLORS = {
 	slot = Color3.fromRGB(120, 170, 220),
 	treadmill = Color3.fromRGB(50, 50, 55),
 	collect = Color3.fromRGB(60, 200, 80),
+	autoCollect = { -- de baixo para cima
+		Color3.fromRGB(150, 215, 255),
+		Color3.fromRGB(20, 90, 190),
+		Color3.fromRGB(45, 150, 255),
+	},
 	sign = Color3.fromRGB(120, 82, 48),
 	board = Color3.fromRGB(35, 38, 48),
 	line = Color3.fromRGB(80, 255, 120),
@@ -65,6 +70,9 @@ local BELT = { center = Vector3.new(0, 0, -0.3), size = Vector3.new(5, 0.7, 8.8)
 local CONSOLE = { center = Vector3.new(0, 0, 4.8), size = Vector3.new(6, 5, 1.4) }
 local COLLECT_OFFSET = CFrame.new(9 * SCALE, 0, -18 * SCALE)
 local COLLECT_SIZE = Vector3.new(6, 0.55, 6) * SCALE
+-- Camadas que cobrem o botão verde da artista, de quem tem a Coleta Automática. Lado e altura.
+local AUTO_COLLECT_LAYERS = { Vector2.new(6.9, 0.2) * SCALE, Vector2.new(6.3, 0.6) * SCALE, Vector2.new(5.5, 0.64) * SCALE }
+local AUTO_COLLECT_IMAGE = "rbxassetid://104524954351557" -- dinheiro azul
 -- No meio do círculo, entre a esteira e o botão de coleta.
 local SPAWN_OFFSET = CFrame.new(0, 0.4 * SCALE, -20 * SCALE)
 -- Placas de upgrade da artista. A da esteira ficava atrás dela, que agora é alta: foi para o lado de fora,
@@ -147,6 +155,7 @@ type Base = {
 	treadmill: BasePart,
 	treadmillArt: Model?,
 	collectButton: BasePart,
+	autoCollect: Model?,
 	spawnLocation: SpawnLocation,
 	ownerSign: BillboardGui,
 	owner: Player?,
@@ -581,6 +590,31 @@ local function showTreadmill(base: Base, level: number)
 	base.treadmill.Transparency = if base.treadmillArt then 1 else 0
 end
 
+local function showAutoCollect(base: Base, on: boolean)
+	if on == (base.autoCollect ~= nil) then
+		return
+	elseif base.autoCollect then
+		base.autoCollect:Destroy()
+		base.autoCollect = nil
+		return
+	end
+	local model = Instance.new("Model")
+	model.Name = "AutoCollect"
+	for index, layer in AUTO_COLLECT_LAYERS do
+		local size = Vector3.new(layer.X, layer.Y, layer.X)
+		local part = block(model, "Layer", size, base.templeCenter * COLLECT_OFFSET, COLORS.autoCollect[index])
+		part.CanCollide = false
+		if index == #AUTO_COLLECT_LAYERS then
+			local image = Instance.new("Decal")
+			image.Face = Enum.NormalId.Top
+			image.Texture = AUTO_COLLECT_IMAGE
+			image.Parent = part
+		end
+	end
+	model.Parent = base.model
+	base.autoCollect = model
+end
+
 local function buildBase(parent: Instance, index: number): Base
 	-- Lado a lado, de frente para o corredor. As primeiras ficam no meio,
 	-- ímpares para a esquerda e pares para a direita.
@@ -706,6 +740,7 @@ function WorldService.playerRemoving(player: Player)
 		showOwner(base, nil)
 		showTreadmill(base, 1)
 		showTemple(base, EconomyConfig.startSlots, 0)
+		showAutoCollect(base, false)
 	end
 end
 
@@ -743,6 +778,13 @@ end
 function WorldService.getCollectButton(player: Player): BasePart?
 	local base = findBase(player)
 	return base and base.collectButton
+end
+
+function WorldService.setAutoCollect(player: Player, on: boolean)
+	local base = findBase(player)
+	if base then
+		showAutoCollect(base, on)
+	end
 end
 
 function WorldService.getShopCounter(): BasePart

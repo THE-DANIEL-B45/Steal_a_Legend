@@ -243,6 +243,7 @@ function Hud.update(state: Types.PlayerState)
 	boostEndsAt = state.boostEndsAt
 	local multiplier = if boostEndsAt then RewardConfig.boostMultiplier else 1
 	incomeLabel.Text = `+${Format.number(state.incomePerSecond * multiplier)}/s`
+	pendingLabel.Visible = not state.passes.autoCollect
 	pendingLabel.Text = `A coletar: ${Format.number(math.floor(state.pendingMoney))}`
 	velocidadeLabel.Text = Format.number(state.velocidade)
 	local follower = if state.followerId then state.items[state.followerId] else nil
