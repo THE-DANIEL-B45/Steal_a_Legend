@@ -5,9 +5,17 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
-local CreatureRig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CreatureRig"))
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local CreatureMeshConfig = require(Shared:WaitForChild("Config"):WaitForChild("CreatureMeshConfig"))
+local CreatureRig = require(Shared:WaitForChild("CreatureRig"))
 
-local MagicOrb = require(script.Parent:WaitForChild("MagicOrb"))
+local AttackEffects = script.Parent:WaitForChild("AttackEffects")
+
+-- Um módulo com create, update e destroy para cada attackEffect de CreatureMeshConfig.
+local EFFECTS: { [string]: any } = {
+	HoofStomp = require(AttackEffects:WaitForChild("HoofStomp")),
+	MagicOrb = require(AttackEffects:WaitForChild("MagicOrb")),
+}
 
 local BLEND_SECONDS = 0.2
 local ATTACK_PERIOD = 1 -- um golpe por segundo, como o dano
@@ -20,17 +28,18 @@ type State = {
 	startedAt: number,
 	pose: CreatureRig.Pose?, -- a última mostrada
 	blendFrom: CreatureRig.Pose?,
-	orb: MagicOrb.Orb?,
+	effects: any, -- módulo em AttackEffects
+	effect: any?, -- o que ele criou, só durante o ataque
 }
 
 local CreatureAnimator = {}
 
 local states: { [Model]: State } = {}
 
-local function removeOrb(state: State)
-	if state.orb then
-		MagicOrb.destroy(state.orb)
-		state.orb = nil
+local function removeEffect(state: State)
+	if state.effect then
+		state.effects.destroy(state.effect)
+		state.effect = nil
 	end
 end
 
@@ -43,6 +52,7 @@ local function watch(folder: Instance)
 				model = model,
 				rig = rig,
 				animation = "idle",
+				effects = EFFECTS[CreatureMeshConfig[id :: string].attackEffect],
 				-- Para as da mesma base não girarem juntas.
 				startedAt = os.clock() - math.random() * rig.animations.idle.seconds,
 			}
@@ -52,7 +62,7 @@ local function watch(folder: Instance)
 	folder.ChildRemoved:Connect(function(model: Instance)
 		local state = states[model :: Model]
 		if state then
-			removeOrb(state)
+			removeEffect(state)
 			states[model :: Model] = nil
 		end
 	end)
@@ -64,7 +74,7 @@ end
 local function update(state: State, cameraPosition: Vector3)
 	local model = state.model
 	if not model.PrimaryPart or (model:GetPivot().Position - cameraPosition).Magnitude > MAX_DISTANCE then
-		removeOrb(state)
+		removeEffect(state)
 		return
 	end
 	local elapsed = os.clock() - state.startedAt
@@ -78,11 +88,11 @@ local function update(state: State, cameraPosition: Vector3)
 	CreatureRig.apply(state.rig, model, pose)
 
 	if attacking then
-		local orb = state.orb or MagicOrb.create()
-		state.orb = orb
-		MagicOrb.update(orb, state.rig, model, time)
+		local effect = state.effect or state.effects.create()
+		state.effect = effect
+		state.effects.update(effect, state.rig, model, time)
 	else
-		removeOrb(state)
+		removeEffect(state)
 	end
 end
 

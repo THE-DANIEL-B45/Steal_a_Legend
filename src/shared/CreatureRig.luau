@@ -3,17 +3,15 @@
 -- O servidor usa na montagem do modelo; o cliente, a cada quadro (client/World/CreatureAnimator).
 local CreatureMeshConfig = require(script.Parent.Config.CreatureMeshConfig)
 
-type Piece = { parent: string?, center: { number }, size: { number } }
-type Source = { looped: boolean, tracks: { [string]: { { number } } }, orb: { { number } }?, wave: { { number } }? }
-type Animation = { looped: boolean, seconds: number, tracks: { [string]: { CFrame } } }
+type Piece = { name: string, parent: string?, center: { number }, size: { number } }
+type Source = { looped: boolean, sampleRate: number, tracks: { [string]: { { number } } } }
+type Animation = { looped: boolean, seconds: number, sampleRate: number, tracks: { [string]: { CFrame } } }
 export type Pose = { [string]: CFrame } -- cada pivô em relação ao pivô pai, na unidade do Blender
 export type Rig = {
 	scale: number,
-	sampleRate: number,
-	pieces: { [string]: { parent: string?, offset: CFrame } },
-	order: { string }, -- pais antes dos filhos
+	pieces: { { name: string, parent: string?, offset: CFrame } }, -- pais antes dos filhos
 	animations: { [string]: Animation },
-	effects: { [string]: { { number } } },
+	effects: { [string]: { { number } } }, -- do ataque: x, y, z e escala
 }
 
 -- As malhas chegam ao Roblox viradas para trás em relação ao modelo.
@@ -27,17 +25,17 @@ local function load(creatureId: string): Rig
 	local data = (require :: any)(script.Parent.Animations:WaitForChild(creatureId))
 	local rig: Rig = {
 		scale = CreatureMeshConfig[creatureId].scale,
-		sampleRate = data.sampleRate,
 		pieces = {},
-		order = {},
 		animations = {},
-		effects = { orb = data.attack.orb, wave = data.attack.wave },
+		effects = data.attack.effects,
 	}
-	for name, piece: Piece in data.pieces do
+	for index, piece: Piece in data.pieces do
 		local center = piece.center
-		rig.pieces[name] =
-			{ parent = piece.parent, offset = CFrame.new(center[1], center[2], center[3]) * TURN }
-		table.insert(rig.order, if piece.parent then #rig.order + 1 else 1, name)
+		rig.pieces[index] = {
+			name = piece.name,
+			parent = piece.parent,
+			offset = CFrame.new(center[1], center[2], center[3]) * TURN,
+		}
 	end
 	for _, name in { "idle", "move", "attack" } do
 		local source: Source = data[name]
@@ -53,7 +51,8 @@ local function load(creatureId: string): Rig
 		end
 		rig.animations[name] = {
 			looped = source.looped,
-			seconds = (if source.looped then count else count - 1) / data.sampleRate,
+			seconds = (if source.looped then count else count - 1) / source.sampleRate,
+			sampleRate = source.sampleRate,
 			tracks = tracks,
 		}
 	end
@@ -73,7 +72,7 @@ end
 function CreatureRig.pose(rig: Rig, name: string, seconds: number): Pose
 	local animation = rig.animations[name]
 	local time = if animation.looped then seconds % animation.seconds else math.min(seconds, animation.seconds)
-	local position = time * rig.sampleRate
+	local position = time * animation.sampleRate
 	local index = math.floor(position)
 	local pose: Pose = {}
 	for piece, frames in animation.tracks do
@@ -84,6 +83,17 @@ function CreatureRig.pose(rig: Rig, name: string, seconds: number): Pose
 			else from:Lerp(to, position - index)
 	end
 	return pose
+end
+
+-- Posição e escala de um efeito do ataque, na unidade do Blender.
+function CreatureRig.effect(rig: Rig, name: string, seconds: number): (Vector3, number)
+	local samples = rig.effects[name]
+	local position = seconds * rig.animations.attack.sampleRate
+	local index = math.min(math.floor(position) + 1, #samples)
+	local from, to = samples[index], samples[math.min(index + 1, #samples)]
+	local alpha = position % 1
+	return Vector3.new(from[1], from[2], from[3]):Lerp(Vector3.new(to[1], to[2], to[3]), alpha),
+		from[4] + (to[4] - from[4]) * alpha
 end
 
 function CreatureRig.blend(from: Pose, to: Pose, alpha: number): Pose
@@ -107,15 +117,19 @@ function CreatureRig.apply(rig: Rig, model: Model, pose: Pose)
 	local origin = model:GetPivot()
 	local scale = CreatureRig.getScale(rig, model)
 	local pivots: { [string]: CFrame } = {}
-	for _, name in rig.order do
-		local piece = rig.pieces[name]
+	for _, piece in rig.pieces do
+		local name = piece.name
 		local parent = if piece.parent then pivots[piece.parent] else origin
 		local pivot = parent * scaled(pose[name], scale)
 		pivots[name] = pivot
 		-- Longe do jogador, uma peça pode ainda não ter chegado.
 		local part = model:FindFirstChild(name)
 		if part and part:IsA("BasePart") then
-			part.CFrame = pivot * scaled(piece.offset, scale)
+			local goal = pivot * scaled(piece.offset, scale)
+			-- Peça parada não custa nada: numa base cheia, quase todas estão assim.
+			if not part.CFrame:FuzzyEq(goal, 1e-4) then
+				part.CFrame = goal
+			end
 		end
 	end
 end

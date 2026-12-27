@@ -1,0 +1,265 @@
+# Exporta uma criatura da artista para o jogo, sem salvar nada no .blend:
+#   blender -b --disable-autoexec <arquivo.blend> --python tools/exportar_criatura.py -- <raiz do projeto> <id>
+# Gera build/fada/<id>.glb (uma malha por pivô; a pasta é a liberada no Studio para envio) e
+# src/shared/Animations/<id>.luau (movimento dos pivôs).
+import os
+import sys
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+ROOT, CREATURE = sys.argv[-2:]
+
+
+def horse_leg(code, name):
+    return {
+        f"Pivo_Quadril_{code}": (f"Leg{name}", "Body"),
+        f"Pivo_Joelho_{code}": (f"Shin{name}", f"Leg{name}"),
+        f"Pivo_Casco_{code}": (f"Hoof{name}", f"Shin{name}"),
+    }
+
+
+# pivots: pivô no Blender -> (nome no jogo, pivô pai no jogo), com os pais antes dos filhos.
+# actions: ação -> (nome no jogo, repete, quadros entre amostras).
+# effects: objeto do ataque -> nome no jogo. Só a posição e a escala; o cliente desenha.
+# elbows: pivô do cotovelo -> pivô do ombro. A malha do braço, que dobra, é cortada na altura do cotovelo.
+CREATURES = {
+    "fada": {
+        "pivots": {
+            "Anim_Corpo": ("Body", None),
+            "Pivo_Cabeca": ("Head", "Body"),
+            "Pivo_Braco_PosX": ("ArmLeft", "Body"),
+            "Pivo_Braco_NegX": ("ArmRight", "Body"),
+            "Pivo_Asa_PosX": ("WingLeft", "Body"),
+            "Pivo_Asa_NegX": ("WingRight", "Body"),
+        },
+        "actions": {
+            "1_Parada_Giradinha": ("idle", True, 2),
+            "2_Voando": ("move", True, 2),
+            "3_Ataque": ("attack", False, 2),
+        },
+        "effects": {"Orbe_Brilho": "orb", "Onda_Choque": "wave"},
+        "elbows": {},
+    },
+    "centauro": {
+        "pivots": {
+            "Anim_Corpo": ("Body", None),
+            "Anim_TorsoSuperior": ("Torso", "Body"),
+            "Pivo_Cabeca": ("Head", "Torso"),
+            "Pivo_Cabelo": ("Hair", "Head"),
+            "Pivo_Orelha_L": ("EarLeft", "Head"),
+            "Pivo_Orelha_R": ("EarRight", "Head"),
+            "Pivo_Ombro_L": ("ArmLeft", "Torso"),
+            "Pivo_Cotovelo_L": ("ForearmLeft", "ArmLeft"),
+            "Pivo_Ombro_R": ("ArmRight", "Torso"),
+            "Pivo_Cotovelo_R": ("ForearmRight", "ArmRight"),
+            "Pivo_Cauda": ("Tail", "Body"),
+            "Pivo_Crina": ("Mane", "Body"),
+            **horse_leg("FL", "FrontLeft"),
+            **horse_leg("FR", "FrontRight"),
+            **horse_leg("RL", "RearLeft"),
+            **horse_leg("RR", "RearRight"),
+        },
+        "actions": {
+            "1_Parada": ("idle", True, 4),
+            "3_Correndo": ("move", True, 1),
+            "4_Ataque": ("attack", False, 1),
+        },
+        "effects": {"Onda_Impacto": "wave", **{f"Poeira_{i}": f"dust{i}" for i in range(1, 13)}},
+        "elbows": {"Pivo_Cotovelo_L": "Pivo_Ombro_L", "Pivo_Cotovelo_R": "Pivo_Ombro_R"},
+    },
+}
+CONFIG = CREATURES[CREATURE]
+PIVOTS = CONFIG["pivots"]
+BLENDER_NAME = {game: pivot for pivot, (game, _) in PIVOTS.items()}
+# Blender (frente -Y, cima Z) para Roblox (frente -Z, cima Y).
+AXES = Matrix(((-1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
+# O exportador glTF já troca os eixos; falta só virar a frente.
+TURN = Matrix.Rotation(3.141592653589793, 4, "Z")
+
+scene = bpy.context.scene
+objects = bpy.data.objects
+
+
+def use_action(name):
+    action = bpy.data.actions[name]
+    slots = {(s.target_id_type, s.name_display): s for s in action.slots}
+    for owner in objects:
+        slot = slots.get((owner.id_type, owner.name))
+        if slot:
+            data = owner.animation_data or owner.animation_data_create()
+            data.action = action
+            data.action_slot = slot
+    return int(action.frame_range[1])
+
+
+def local(name):
+    pivot = objects[name]
+    parent = PIVOTS[name][1]
+    if parent is None:
+        return pivot.matrix_world.copy()
+    return objects[BLENDER_NAME[parent]].matrix_world.inverted() @ pivot.matrix_world
+
+
+def fmt(value):
+    text = f"{value:.4f}".rstrip("0").rstrip(".")
+    return "0" if text in ("-0", "") else text
+
+
+def row(values):
+    return "{ " + ", ".join(fmt(v) for v in values) + " }"
+
+
+lines = []
+for action_name, (name, looped, step) in CONFIG["actions"].items():
+    last = use_action(action_name)
+    tracks = {game: [] for game, _ in PIVOTS.values()}
+    effects = {game: [] for game in CONFIG["effects"].values()} if name == "attack" else {}
+    for frame in range(1, last + 1, step):
+        scene.frame_set(frame)
+        for pivot, (game, _) in PIVOTS.items():
+            at, rotation, scale = (AXES @ local(pivot) @ AXES.inverted()).decompose()
+            assert (scale - Vector((1, 1, 1))).length < 1e-3, pivot
+            tracks[game].append((*at, rotation.x, rotation.y, rotation.z, rotation.w))
+        for source, game in CONFIG["effects"].items() if effects else ():
+            matrix = objects[source].matrix_world
+            effects[game].append((*(AXES @ matrix.translation), matrix.to_scale().x))
+    lines.append(f"\t{name} = {{\n\t\tlooped = {str(looped).lower()},")
+    lines.append(f"\t\tsampleRate = {fmt(scene.render.fps / step)},\n\t\ttracks = {{")
+    for game, samples in tracks.items():
+        # Um pivô parado guarda uma amostra só.
+        still = all(max(abs(a - b) for a, b in zip(s, samples[0])) < 1e-4 for s in samples)
+        lines.append(f"\t\t\t{game} = {{")
+        lines += [f"\t\t\t\t{row(s)}," for s in (samples[:1] if still else samples)]
+        lines.append("\t\t\t},")
+    lines.append("\t\t},")
+    if effects:
+        lines.append("\t\teffects = { -- x, y, z, escala")
+        for game, samples in effects.items():
+            lines.append(f"\t\t\t{game} = {{")
+            lines += [f"\t\t\t\t{row(s)}," for s in samples]
+            lines.append("\t\t\t},")
+        lines.append("\t\t},")
+    lines.append("\t},")
+
+# As malhas saem da ação parada, no primeiro quadro.
+use_action(next(iter(CONFIG["actions"])))
+scene.frame_set(1)
+graph = bpy.context.evaluated_depsgraph_get()
+
+# Pose de repouso: cada pivô no lugar, sem rotação.
+rest = {}
+for pivot, (game, parent) in PIVOTS.items():
+    rest[game] = local(pivot).translation + (rest[parent] if parent else Vector())
+
+
+def copy_mesh(source, pivot):
+    mesh = bpy.data.meshes.new_from_object(source.evaluated_get(graph), depsgraph=graph)
+    mesh.transform(objects[pivot].matrix_world.inverted() @ source.matrix_world)
+    return mesh
+
+
+def cut(mesh, height, keep_below):
+    data = bmesh.new()
+    data.from_mesh(mesh)
+    away = [f for f in data.faces if (f.calc_center_median().z < height) != keep_below]
+    bmesh.ops.delete(data, geom=away, context="FACES")
+    data.to_mesh(mesh)
+    data.free()
+    return mesh
+
+
+# Bola na junta do cotovelo, com a cor da pele, para o corte não aparecer quando o braço dobra.
+def joint(mesh, center):
+    ring = [v.co - center for v in mesh.vertices if abs(v.co.z - center.z) < 0.12]
+    middle = sum(ring, Vector()) / len(ring)
+    size = [max(abs(v[i] - middle[i]) for v in ring) for i in range(2)]
+    color = mesh.uv_layers[0].data[0].uv.copy()
+    data = bmesh.new()
+    bmesh.ops.create_icosphere(data, subdivisions=2, radius=1)
+    ball = bpy.data.meshes.new("Joint")
+    data.to_mesh(ball)
+    data.free()
+    ball.transform(Matrix.Translation(center + middle * 0.5) @ Matrix.Diagonal((size[0], size[1], min(size), 1)))
+    layer = ball.uv_layers.new(name=mesh.uv_layers[0].name)
+    for loop in layer.data:
+        loop.uv = color
+    ball.materials.append(mesh.materials[0])
+    return ball
+
+
+def add_piece(pieces, mesh):
+    if len(mesh.polygons) > 0:
+        piece = objects.new("Export", mesh)
+        scene.collection.objects.link(piece)
+        pieces.append(piece)
+
+
+meshes = {pivot: [] for pivot in PIVOTS}
+for source in list(objects):
+    owner = source.parent
+    while owner and owner.name not in PIVOTS:
+        owner = owner.parent
+    # Escala zero: efeitos que só aparecem durante a animação.
+    if source.type != "MESH" or source.hide_render or not owner or source.matrix_world.to_scale().x < 0.5:
+        continue
+    elbow = next((e for e, shoulder in CONFIG["elbows"].items() if shoulder == owner.name), None)
+    if not elbow:
+        add_piece(meshes[owner.name], copy_mesh(source, owner.name))
+        continue
+    center = objects[owner.name].matrix_world.inverted() @ objects[elbow].matrix_world.translation
+    upper = copy_mesh(source, owner.name)
+    if any(v.co.z < center.z - 0.2 for v in upper.vertices):
+        add_piece(meshes[owner.name], joint(upper, center))
+    add_piece(meshes[owner.name], cut(upper, center.z, False))
+    add_piece(meshes[elbow], cut(copy_mesh(source, elbow), 0, True))
+
+centers, exported = {}, []
+for pivot, (game, _) in PIVOTS.items():
+    pieces = meshes[pivot]
+    with bpy.context.temp_override(active_object=pieces[0], selected_editable_objects=pieces, selected_objects=pieces):
+        bpy.ops.object.join()
+    joined = pieces[0]
+    # Todos os materiais usam a mesma paleta; com um só, cada pivô vira uma única MeshPart.
+    images = {n.image.name for m in joined.data.materials for n in m.node_tree.nodes if n.type == "TEX_IMAGE"}
+    assert len(images) == 1, images
+    joined.data.polygons.foreach_set("material_index", [0] * len(joined.data.polygons))
+    while len(joined.data.materials) > 1:
+        joined.data.materials.pop()
+    for used in (objects.get(game), bpy.data.meshes.get(game)):
+        if used:
+            used.name = game + "_artista"
+    joined.name = joined.data.name = game
+    points = [AXES @ v.co for v in joined.data.vertices]
+    low = [min(p[i] for p in points) for i in range(3)]
+    high = [max(p[i] for p in points) for i in range(3)]
+    centers[game] = ([(a + b) / 2 for a, b in zip(low, high)], [b - a for a, b in zip(low, high)])
+    joined.matrix_world = TURN @ Matrix.Translation(rest[game])
+    triangles = sum(len(p.vertices) - 2 for p in joined.data.polygons)
+    print("PIECE", game, "triangles", triangles, "size", [round(v, 3) for v in centers[game][1]], images)
+    exported.append(joined)
+
+for o in scene.objects:
+    o.select_set(False)
+for o in exported:
+    o.hide_set(False)
+    o.select_set(True)
+os.makedirs(f"{ROOT}/build/fada", exist_ok=True)
+bpy.ops.export_scene.gltf(filepath=f"{ROOT}/build/fada/{CREATURE}.glb", export_format="GLB", use_selection=True,
+                          export_animations=False, export_yup=True, export_apply=False, export_morph=False)
+
+header = [
+    "--!strict",
+    "-- Gerado por tools/exportar_criatura.py a partir do .blend da artista; não edite à mão.",
+    "-- Unidades do Blender, já nos eixos do Roblox. Cada amostra: x, y, z e quaternion, em relação ao pivô pai.",
+    "return {",
+    "\tpieces = { -- centro da malha em relação ao pivô, e tamanho dela; pais antes dos filhos",
+]
+for game, parent in PIVOTS.values():
+    center, size = centers[game]
+    link = f'parent = "{parent}", ' if parent else ""
+    header.append(f'\t\t{{ name = "{game}", {link}center = {row(center)}, size = {row(size)} }},')
+header += ["\t},", *lines, "}", ""]
+with open(f"{ROOT}/src/shared/Animations/{CREATURE}.luau", "w", encoding="utf-8", newline="\n") as file:
+    file.write("\n".join(header))
