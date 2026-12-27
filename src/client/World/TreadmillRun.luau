@@ -1,7 +1,7 @@
 --!strict
 -- Quem chega perto da própria esteira sobe nela e corre no lugar, de frente para o painel, até pular.
 -- Só mexe no personagem local; o servidor confere sozinho quem está em cima da esteira.
--- Também faz andar a lona das esteiras em uso, de qualquer jogador.
+-- Também faz andar a lona das esteiras em uso, de qualquer jogador, e garante que os outros apareçam correndo.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -24,6 +24,7 @@ local run: Run?
 local armed = true -- depois de sair, só sobe de novo se antes se afastar
 local exitUntil = 0
 local exitDirection = Vector3.zero
+local othersTracks: { [Humanoid]: AnimationTrack } = {}
 
 local function getBody(owner: Player): (Humanoid?, BasePart?)
 	local character = owner.Character
@@ -43,11 +44,15 @@ local function isOver(belt: BasePart, root: BasePart, margin: number): boolean
 		and offset.Y < MAX_HEIGHT
 end
 
-local function playRun(humanoid: Humanoid): AnimationTrack?
+local function getRunAnimation(humanoid: Humanoid): Animation?
 	local character = humanoid.Parent
 	local animate = character and character:FindFirstChild("Animate")
 	local folder = animate and animate:FindFirstChild("run")
-	local animation = folder and folder:FindFirstChildWhichIsA("Animation")
+	return folder and folder:FindFirstChildWhichIsA("Animation")
+end
+
+local function playRun(humanoid: Humanoid): AnimationTrack?
+	local animation = getRunAnimation(humanoid)
 	local animator = humanoid:FindFirstChildOfClass("Animator")
 	if not animation or not animator then
 		return nil
@@ -139,22 +144,60 @@ local function control()
 	end
 end
 
+-- Quem chega andando já toca esta mesma animação pelo script Animate. Quando ele a para, o Roblox a para
+-- nos outros aparelhos junto com a de playRun, e o jogador ficaria parado. Então ela toca aqui, só neste aparelho.
+local function showOthersRunning(running: { [Humanoid]: boolean })
+	for humanoid, track in othersTracks do
+		if not running[humanoid] then
+			track:Stop(0.15)
+			track:Destroy()
+			othersTracks[humanoid] = nil
+		end
+	end
+	for humanoid in running do
+		local animation = getRunAnimation(humanoid)
+		local animator = humanoid:FindFirstChildOfClass("Animator")
+		if animation and animator then
+			local own = othersTracks[humanoid]
+			local received = false
+			for _, track in animator:GetPlayingAnimationTracks() do
+				local playing = track.Animation
+				if track ~= own and playing and playing.AnimationId == animation.AnimationId then
+					received = true
+				end
+			end
+			if received and own then
+				own:Stop(0.15)
+				own:Destroy()
+				othersTracks[humanoid] = nil
+			elseif not received and not own then
+				othersTracks[humanoid] = playRun(humanoid)
+			end
+		end
+	end
+end
+
 local function moveBelts(deltaTime: number)
+	local running: { [Humanoid]: boolean } = {}
 	local map = Workspace:FindFirstChild("Map")
 	if not map then
 		return
 	end
 	for _, owner in Players:GetPlayers() do
-		local _, root = getBody(owner)
+		local humanoid, root = getBody(owner)
 		for _, base in if root then map:GetChildren() else {} do
 			local belt = base:GetAttribute("OwnerUserId") == owner.UserId and base:FindFirstChild("Treadmill")
-			if belt and root and isOver(belt, root, 0) then
+			if belt and humanoid and root and isOver(belt, root, 0) then
+				if owner ~= player then
+					running[humanoid] = true
+				end
 				for _, texture in base:QueryDescendants("Texture") do
 					texture.OffsetStudsV = (texture.OffsetStudsV - SceneryConfig.beltSpeed * deltaTime) % texture.StudsPerTileV
 				end
 			end
 		end
 	end
+	showOthersRunning(running)
 end
 
 function TreadmillRun.start()

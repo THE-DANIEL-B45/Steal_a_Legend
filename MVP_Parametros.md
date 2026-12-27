@@ -24,12 +24,13 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Praça (largura × profundidade) | 264 × 116 | O maior templo termina 2 studs antes da parede |
-| Largura da base de cada jogador | 26 | Arquivo da artista |
-| Centro das bases | 72 da linha segura | Provisório |
+| Praça (largura × profundidade) | 328 × 135 | O maior templo termina uns 3 studs antes da parede |
+| Tamanho do templo e do pátio (`templeScale`) | 1,25x o arquivo da artista; slots e esteira ficam em 1x | Pedido dos jogadores [TESTAR] |
+| Largura da base de cada jogador | 32,5 | 26 do arquivo × 1,25 |
+| Centro das bases | 78,25 da linha segura, com o pátio começando em 40 | Provisório |
 | Largura do corredor | 80 | Provisório |
 | Comprimento de cada região | 90 | Provisório |
-| Espaço entre bases vizinhas, de centro a centro | 32 | Provisório |
+| Espaço entre bases vizinhas, de centro a centro | 40 | Provisório |
 | Altura das paredes | 30 | Provisório |
 | Distância do meio do corredor ao guardião | 20 | Provisório |
 | Distância do começo da região ao guardião | 58 | Provisório |
@@ -282,7 +283,7 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Preço de 10 para 12 slots | 3.000.000.000 | GDD [TESTAR] |
 | Máximo de slots | 12, mais 2 com o passe | GDD |
 | Minuto de cada compra na simulação (6, 8, 10 e 12 slots) | 5, 16, 45 e 123; a região 7 chega no minuto 169 | Medido |
-| Tempo segurando o botão para substituir | 1,5 s | Provisório |
+| Tempo segurando o botão para substituir ou guardar | 1,5 s | Provisório |
 | Distância para usar um slot do templo | 12 | Provisório |
 | Folga do servidor nessa distância | 4 | Provisório |
 | Valor de venda | 5× a renda por segundo, arredondado; ovo conta como qualidade Normal | GDD |
@@ -501,10 +502,10 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Inscrição / aviso | 3 min / 30 s antes | GDD |
 | Convite na tela | 20 s; depois vira o botão pequeno | Provisório |
 | Duração máxima | 180 s | GDD |
-| Vida | o que o grupo causa em 120 s sem parar | GDD |
+| Vida | o que o grupo causa em 60 s sem parar | GDD; era 120 s, os jogadores acharam muito |
 | Divisão do dano | 25% pet, 75% estilingue | Provisório |
 | Dano do pet | 10% da renda da criatura por segundo, como nos caixotes | Provisório |
-| Tempo mínimo atirando para vencer | uns 56% da luta toda | Resultado dos valores acima |
+| Tempo mínimo atirando para vencer | uns 11% da luta toda | Resultado dos valores acima |
 | Entre tiros | 0,5 s | Provisório |
 | Dano por golpe / vida do jogador | 15 / 100, com 1 por segundo de recuperação (padrão do Roblox) | GDD |
 | Cauda | aviso de 1,5 s, volta em 6 s, 3 studs de altura | Provisório |
@@ -563,12 +564,13 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 |---|---|---|
 | Lojas, slots, 6 templos e 7 esteiras | 17 modelos; os números estão em `SceneryConfig.assets` | Enviados em 27/12/2026 |
 | Tamanho | 1 unidade do Blender = 1 stud | Arquivo da artista |
-| Lugar dos slots | o do arquivo, por estágio | Arquivo da artista |
+| Lado do templo que tapa a câmera | 80% transparente, em 0,2 s | [TESTAR] |
+| Lugar dos slots | o do arquivo × 1,25, por estágio | Arquivo da artista |
 | Espaço mínimo entre slots com o passe | 6,2 de centro a centro | Provisório |
 | Imagem da grama da zona segura | 105130767125228, repetida a cada 40 studs | Molde da artista [TESTAR] |
 | Imagem dos azulejos da parede | 115267007556518, 8 azulejos na altura de 30 studs | Molde da artista |
 | Borda de grama da parede | 1,2 de altura, 0,6 para fora | Molde da artista |
-| Pedras da praça | 36 grupos, 5x o tamanho do molde | [TESTAR] |
+| Pedras da praça | 46 grupos, 5x o tamanho do molde | [TESTAR] |
 | Brilho de chamas, cristais e luzes | 1 | [TESTAR] |
 | Distância da lona para subir na esteira | 1,2 stud | [TESTAR] |
 | Velocidade da lona | 14 studs/s | [TESTAR] |

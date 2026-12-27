@@ -164,7 +164,7 @@ function Formulas.pickEvent(previous: string?, roll: number): EventConfig.Event
 end
 
 -- A criatura que sai da máquina de fusão, ou nil se as duas não podem ser fundidas.
--- Traz o id da primeira, e o slot dela ou, na falta, o da segunda.
+-- Traz o id da primeira. Nunca está em um slot: vai para a mão do jogador.
 function Formulas.fuse(a: Types.Item, b: Types.Item): Types.Creature?
 	if a.kind ~= "creature" or b.kind ~= "creature" or a.id == b.id then
 		return nil
@@ -184,7 +184,6 @@ function Formulas.fuse(a: Types.Item, b: Types.Item): Types.Creature?
 		rarity = a.rarity,
 		modifier = nextModifier.id,
 		quality = if indexOf(qualities, a.quality) >= indexOf(qualities, b.quality) then a.quality else b.quality,
-		slot = a.slot or b.slot,
 	}
 end
 

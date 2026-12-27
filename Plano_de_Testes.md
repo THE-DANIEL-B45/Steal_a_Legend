@@ -91,7 +91,7 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] As duas originais somem, e um pedido duplo só funde uma vez.
 - [ ] [Claude] Nada se perde se o jogador sair no meio (conferido só no código: a troca não tem pausa).
 - [x] [Claude] Recusa: criaturas diferentes, modificadores diferentes, Divino, Fênix, a mesma criatura duas vezes.
-- [x] [Claude] Com uma ou duas em slots, a nova fica no slot; se uma seguia, a nova segue.
+- [x] [Claude] Com nenhuma, uma ou duas em slots, a nova vai para a mão, somem só as duas usadas e nada é duplicado.
 - [x] [Claude] A criatura fundida rende mais que cada uma das duas usadas. Somar menos que as duas é aceito: decisão do dono.
 - [ ] [Você] A janela deixa claro o que se perde e o que se ganha.
 
@@ -175,9 +175,18 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] A distância em que a esteira puxa o jogador está boa, sem puxar quem só queria passar.
 - [ ] [Você] Entrar na esteira e pular dela no celular.
 - [ ] [Você] Abrir as três lojas, vender e fundir em uma partida normal.
-- [ ] [2+] Ver outro jogador correndo na esteira dele.
+- [x] [Claude] Ver outro jogador correndo na esteira dele, chegando andando (2 jogadores no Studio).
 - [ ] [2+] Várias bases com o último templo, no celular, sem travar.
 - [ ] [Você] Aparece tudo certo no jogo publicado.
+
+## Correções do teste com amigos (27/12/2026)
+- [x] [Claude] Templo 25% maior: subir a escada, andar até o fundo e subir na esteira no lugar novo.
+- [x] [Claude] A câmera a 30 studs não bate em nada dentro do último templo, e só o lado que a tapa some.
+- [x] [Claude] Slots do passe roxos e no fundo, nos 6 templos; sem o passe, não aparecem.
+- [x] [Claude] E coloca com um toque e só guarda segurando; F faz seguir.
+- [ ] [Você] Substituir segurando E, e as teclas no celular e no controle.
+- [ ] [2+] Uma luta inteira contra a Medusa com metade da vida (só a regra foi testada).
+- [ ] [Você] O tamanho do templo e a transparência estão bons jogando.
 
 ## Antes do lançamento
 Ficou pendente das fases anteriores:

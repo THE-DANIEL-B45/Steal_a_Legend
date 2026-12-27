@@ -5,7 +5,8 @@
 #
 # Cada modelo vira poucas malhas, com uma textura só, a paleta. O nome da malha diz o que ela é:
 # Solid (comum), Glow (brilha), Clear34 (vidro com 34% de opacidade), Image (tem imagem própria),
-# Belt (lona da esteira) e os grupos de GROUPS.
+# Belt (lona da esteira), os grupos de GROUPS e WallLeft, WallRight, WallFront e WallBack (ver SEE_THROUGH).
+import colorsys
 import math
 import os
 import re
@@ -41,9 +42,10 @@ TEXTS = [
 # Partes do templo que o jogo move ou trata à parte.
 GROUPS = {
     "SignTreadmill": r"Upgrade_Sign_R$",
-    # Com colisão, para a câmera não ficar em cima do telhado.
     "Roof": r"(Roof|Roof_Crest|Pediments|Pediment_Relief|Palmette|Pegasus|Victory_..|Griffin_..)$",
 }
+# Do piso para cima. Separadas por lado: no jogo, o lado que tapa a câmera fica transparente (client/World/TempleFade).
+SEE_THROUGH = r"^(?!Fallen).*(Column|Wall|Entablature|Curtains|Drapes|Banner|Banners|Main_Sign|Sign_Post|Gold_Trims)(_|$)"
 TEMPLE_SKIP = r"(Conveyor|Slot_\d+)$"  # a esteira e os slots são modelos à parte
 TEMPLE_BOXES = r"(Column_\w+|Fallen_Column_[1-4]|Sign_Post_[LR]|Wall_\w+|Pedestal_[LR]|Fountain_\w+|Brazier_[LR]|Upgrade_Sign_L)$"
 
@@ -137,11 +139,25 @@ class Palette:
         self.name, self.colors = name, []
 
     def uv(self, material):
-        color = tuple(round(srgb(max(0, c)), 3) for c in color_of(material))
+        return self.place(tuple(round(srgb(max(0, c)), 3) for c in color_of(material)))
+
+    def place(self, color):
         if color not in self.colors:
             self.colors.append(color)
         index = self.colors.index(color)
         return ((index % 16 + 0.5) / 16, (index // 16 + 0.5) / 16)
+
+    # Uma cópia da malha com os azuis trocados por roxo claro.
+    def purple(self, mesh):
+        copy = mesh.copy()
+        layer = copy.uv_layers[0]
+        for loop in layer.data:
+            color = self.colors[int(loop.uv.x * 16) + int(loop.uv.y * 16) * 16]
+            hue, saturation, value = colorsys.rgb_to_hsv(*color)
+            if saturation > 0.12 and 0.45 < hue < 0.72:
+                color = tuple(round(c, 3) for c in colorsys.hsv_to_rgb(0.76, saturation * 0.6, min(1, value * 1.3)))
+                loop.uv = self.place(color)
+        return copy
 
     def material(self):
         assert len(self.colors) <= 256
@@ -406,7 +422,7 @@ def export_temples():
         stage = int(collection.name[0])
         name = f"templo{stage}"
         parts, palette = {}, Palette(name)
-        boxes, slots = [], {}
+        boxes, slots, walls = [], {}, []
         depth = 0
         for o in meshes_in(collection):
             mesh = world_mesh(o)
@@ -423,7 +439,13 @@ def export_temples():
             if re.search(r"Temple_Foundation$", o.name):
                 depth = high[2]
             group = next((g for g, pattern in GROUPS.items() if re.search(pattern, o.name)), None)
-            add(parts, palette, mesh, group)
+            if group or not re.search(SEE_THROUGH, o.name):
+                add(parts, palette, mesh, group)
+            else:
+                walls.append(mesh)
+        for mesh in walls:
+            for side, piece in split_sides(mesh, depth).items():
+                add(parts, palette, piece, side)
         extra = [f"\tbackZ = {fmt(depth)}, -- fundo do templo", "\tslots = { -- centro de cada um, no chão do templo"]
         extra += [f"\t\t{row((slots[i][0], 3, slots[i][2]))}," for i in sorted(slots)]
         extra += ["\t},", "\tboxes = { -- colisão", *boxes, "\t},"]
@@ -434,7 +456,37 @@ def export_temples():
         digit = slot_parts[f"Number{source}"][0].copy()
         fit(digit, two)
         slot_parts[f"Number{number}"] = [one.copy(), digit]
+    # Os do passe são roxos. São sempre os últimos, então o primeiro deles é o 3.
+    for name in [n for n in slot_parts if n not in ("Number1", "Number2")]:
+        slot_parts["Pass" + name] = [slot_palette.purple(m) for m in slot_parts[name]]
     export("slots", slot_parts, slot_palette, [])
+
+
+# { lado: malha }. Uma peça pequena, como uma coluna, vai inteira para um lado; as compridas são cortadas.
+def split_sides(mesh, depth):
+    def side(point):
+        if point.y < -5:
+            return "WallFront"
+        if point.y > depth - 6:
+            return "WallBack"
+        return "WallRight" if point.x < 0 else "WallLeft"
+
+    low, high = ([pick(v.co[i] for v in mesh.vertices) for i in range(3)] for pick in (min, max))
+    if high[0] - low[0] < 4 and high[1] - low[1] < 4:
+        return {side((Vector(low) + Vector(high)) / 2): mesh}
+
+    def place(face):
+        center = face.calc_center_bounds()
+        if center.z < 3.05:
+            return "Solid"
+        return "Roof" if center.z > 14 else side(center)
+
+    found = {}
+    for name in ("Solid", "Roof", "WallFront", "WallBack", "WallLeft", "WallRight"):
+        piece = part_of(mesh, lambda f: place(f) == name)
+        if piece:
+            found[name] = piece
+    return found
 
 
 # Um slot vira a moldura do estágio e, no último estágio, também o número.

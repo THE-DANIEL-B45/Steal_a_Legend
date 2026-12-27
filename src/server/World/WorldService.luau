@@ -21,6 +21,7 @@ local Scenery = require(script.Parent.Scenery)
 local slotLayout = require(script.Parent.slotLayout)
 
 local FLOOR_THICKNESS = 2
+local SCALE = WorldConfig.templeScale
 local WALL_THICKNESS = 4
 local MAX_SLOTS = EconomyConfig.slotUpgrades[#EconomyConfig.slotUpgrades].slots + StoreConfig.extraSlots
 
@@ -50,31 +51,34 @@ local COLORS = {
 }
 
 -- Medidas dentro da base: X para a direita, Z negativo para a frente (corredor).
+-- As que têm SCALE estão no tamanho do arquivo da artista.
 -- O templo é um pouco mais alto que a praça, para os dois chãos não piscarem.
 local TEMPLE_OFFSET = CFrame.new(0, 0.2, -7)
 -- Dentro do templo, com a origem do arquivo da artista. O pátio vai até a escada; atrás dela fica o templo.
-local YARD_FRONT_Z = -25
-local TEMPLE_FRONT_Z = -11
-local STAIRS = { width = 8.2, frontZ = -14, backZ = -9 }
-local TEMPLE_HEIGHT = 3
-local TREADMILL_OFFSET = CFrame.new(-9, 0, -18) * CFrame.Angles(0, math.pi, 0) -- painel para o corredor
+local YARD_FRONT_Z = -25 * SCALE
+local TEMPLE_FRONT_Z = -11 * SCALE
+local STAIRS = { width = 8.2 * SCALE, frontZ = -14 * SCALE, backZ = -9 * SCALE }
+local TEMPLE_HEIGHT = 3 * SCALE
+-- Painel para o corredor. Sobram uns 5 studs entre a esteira e o templo.
+local TREADMILL_OFFSET = CFrame.new(-10, 0, -24.2) * CFrame.Angles(0, math.pi, 0)
 local BELT = { center = Vector3.new(0, 0, -0.3), size = Vector3.new(5, 0.7, 8.8) }
 local CONSOLE = { center = Vector3.new(0, 0, 4.8), size = Vector3.new(6, 5, 1.4) }
-local COLLECT_OFFSET = CFrame.new(9, 0, -18)
+local COLLECT_OFFSET = CFrame.new(9 * SCALE, 0, -18 * SCALE)
+local COLLECT_SIZE = Vector3.new(6, 0.55, 6) * SCALE
 -- No meio do círculo, entre a esteira e o botão de coleta.
-local SPAWN_OFFSET = CFrame.new(0, 0.4, -20)
+local SPAWN_OFFSET = CFrame.new(0, 0.4 * SCALE, -20 * SCALE)
 -- Placas de upgrade da artista. A da esteira ficava atrás dela, que agora é alta: foi para o lado de fora,
 -- virada para o círculo e atrás do painel. O dono vê o botão de compra na frente do quadro.
-local SIGN_BOARD = { size = Vector3.new(5.2, 3.2, 0.1), height = 1.25, front = -0.45 }
+local SIGN_BOARD = { size = Vector3.new(5.2 * SCALE, 3.2 * SCALE, 0.1), height = 1.25 * SCALE, front = -0.45 * SCALE }
 local SIGN_OFFSETS = {
-	TreadmillSign = CFrame.new(-14, 0, -15.5) * CFrame.Angles(0, -math.pi / 2, 0),
-	TempleSign = CFrame.new(9, 0, -11.94),
+	TreadmillSign = CFrame.new(-15, 0, -17.6) * CFrame.Angles(0, -math.pi / 2, 0),
+	TempleSign = CFrame.new(9 * SCALE, 0, -11.94 * SCALE),
 }
-local TREADMILL_SIGN_ART = CFrame.new(-9, 0, -11.94) -- onde ela está no modelo
+local TREADMILL_SIGN_ART = CFrame.new(-9 * SCALE, 0, -11.94 * SCALE) -- onde ela está no modelo
 -- Foto e nome do dono acima da entrada, por estágio do templo.
-local OWNER_SIZE = Vector2.new(10, 6.5)
+local OWNER_SIZE = Vector2.new(10, 6.5) * SCALE
 local OWNER_HEIGHTS = { 16, 16, 18, 17.5, 17.5, 17.5 }
-local OWNER_Z = -12
+local OWNER_Z = -12 * SCALE
 -- Placar de Velocidade, na parede da frente, à esquerda da entrada do corredor, e o pódio diante dele.
 local BOARD_SIZE = Vector3.new(24, 18, 1)
 local BOARD_POSITION = Vector3.new(-61, 11, 0.5) -- acima da cabeça de quem está no pódio
@@ -467,7 +471,7 @@ local function buildTempleColliders(parent: Instance, center: CFrame, data: Scen
 		collider(parent, name, size, center * CFrame.new(x, 0, (frontZ + backZ) / 2), COLORS.temple, hidden)
 	end
 	local width = WorldConfig.baseWidth
-	box("TempleFloor", width, TEMPLE_HEIGHT, 0, STAIRS.backZ, data.backZ or 25)
+	box("TempleFloor", width, TEMPLE_HEIGHT, 0, STAIRS.backZ, (data.backZ or 25) * SCALE)
 	local sideWidth = (width - STAIRS.width) / 2
 	for _, side in { -1, 1 } do
 		box("TempleFloor", sideWidth, TEMPLE_HEIGHT, side * (width - sideWidth) / 2, TEMPLE_FRONT_Z, STAIRS.backZ)
@@ -481,8 +485,8 @@ local function buildTempleColliders(parent: Instance, center: CFrame, data: Scen
 	ramp.Transparency = if hidden then 1 else 0
 	ramp.Parent = parent
 	for _, item in data.boxes or {} do
-		local size = Scenery.vector(item.size)
-		local bottom = Scenery.vector(item.center) - Vector3.yAxis * size.Y / 2
+		local size = Scenery.vector(item.size) * SCALE
+		local bottom = Scenery.vector(item.center) * SCALE - Vector3.yAxis * size.Y / 2
 		collider(parent, "TempleWall", size, center * CFrame.new(bottom), COLORS.temple, hidden)
 	end
 end
@@ -508,7 +512,7 @@ local function showTemple(base: Base, slotCount: number, openSlots: number)
 	local center = base.templeCenter
 	local folder = Instance.new("Folder")
 	folder.Name = "Temple"
-	local art = Scenery.place(name, center, folder)
+	local art = Scenery.place(name, center, folder, SCALE)
 	local sign = art and art:FindFirstChild("SignTreadmill")
 	if sign and sign:IsA("BasePart") then
 		sign.CFrame = center
@@ -518,7 +522,7 @@ local function showTemple(base: Base, slotCount: number, openSlots: number)
 	end
 	buildTempleColliders(folder, center, data, art ~= nil)
 
-	local places = slotLayout(data.slots or {}, openSlots, SceneryConfig.minSlotSpacing)
+	local places = slotLayout(data.slots or {}, openSlots, SceneryConfig.minSlotSpacing, SCALE)
 	for slot, pad in base.slots do
 		local place = places[slot]
 		pad.Parent = if place then base.model else nil
@@ -528,11 +532,13 @@ local function showTemple(base: Base, slotCount: number, openSlots: number)
 			local side = math.sign(place[1])
 			pad.CFrame = position * CFrame.new(0, pad.Size.Y / 2, 0) * CFrame.Angles(0, side * math.pi / 2, 0)
 			pad.Transparency = if art then 1 else 0
-			Scenery.placePiece("slots", `Frame{stage}`, position, folder)
-			Scenery.placePiece("slots", `Number{slot}`, position, folder)
+			-- Os do passe, sempre os últimos, são roxos.
+			local kind = if slot > slotCount then "Pass" else ""
+			Scenery.placePiece("slots", `{kind}Frame{stage}`, position, folder)
+			Scenery.placePiece("slots", `{kind}Number{slot}`, position, folder)
 		end
 	end
-	base.ownerSign.StudsOffsetWorldSpace = Vector3.new(0, OWNER_HEIGHTS[stage], OWNER_Z - (YARD_FRONT_Z + TEMPLE_FRONT_Z) / 2)
+	base.ownerSign.StudsOffsetWorldSpace = Vector3.new(0, OWNER_HEIGHTS[stage] * SCALE, OWNER_Z - (YARD_FRONT_Z + TEMPLE_FRONT_Z) / 2)
 	folder.Parent = base.model
 	base.temple = folder
 end
@@ -615,7 +621,7 @@ local function buildBase(parent: Instance, index: number): Base
 		collectButton = block(
 			model,
 			"CollectButton",
-			Vector3.new(6, 0.55, 6),
+			COLLECT_SIZE,
 			templeCenter * COLLECT_OFFSET,
 			COLORS.collect
 		),

@@ -114,6 +114,16 @@ function InventoryTools.clear(player: Player)
 	tools[player] = nil
 end
 
+-- Põe o item na mão, no lugar do que estiver nela.
+function InventoryTools.equip(player: Player, id: string)
+	local tool = tools[player] and tools[player][id]
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if tool and humanoid then
+		humanoid:EquipTool(tool)
+	end
+end
+
 -- Id do item equipado na mão.
 function InventoryTools.getHeldId(player: Player): string?
 	local character = player.Character

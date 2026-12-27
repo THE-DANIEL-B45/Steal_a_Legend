@@ -8,12 +8,13 @@ local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local SpeedConfig = require(Shared.Config.SpeedConfig)
 local Types = require(Shared.Types)
+local WorldConfig = require(Shared.Config.WorldConfig)
 
 local Kit = require(script.Parent.Kit)
 local findBase = require(script.Parent.findBase)
 local request = require(script.Parent.request)
 
-local PIXELS_PER_STUD = 66
+local PIXELS_PER_STUD = 66 / WorldConfig.templeScale -- a placa cresce com o templo, e o texto junto
 local MAX_DISTANCE = 45
 
 type Sign = { gui: SurfaceGui, title: TextLabel, details: TextLabel, button: TextButton }

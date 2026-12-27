@@ -35,6 +35,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 - Praça retangular com **8 templos** lado a lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
 - Cada base tem templo, slots, esteira e botão verde de coleta. O jogador nasce no círculo do pátio, entre a esteira e o botão.
 - **O templo muda de aparência a cada upgrade de slots:** são 6, de ruína a templo grego de mármore.
+- **O templo nunca segura a câmera:** o lado que fica entre ela e o jogador (colunas, paredes ou telhado) fica transparente.
 - Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão**. A loja é uma barraca medieval; a de amuletos, uma barraca de rituais.
 - **Nenhum modelo 3D tem texto em português:** ele não pode ser traduzido. O que é essencial está em inglês (máquina de fusão, nome do templo), e o nome de cada loja é um texto do jogo, acima dela.
 - Do outro lado da entrada ficam o quadro de Velocidade e, na frente dele, o pódio dos três maiores velocistas (seção 12).
@@ -70,8 +71,8 @@ O comprimento do corredor e os multiplicadores de movimento devem ser calibrados
 - Para pegar um ovo, no ninho ou caído no chão, o jogador segura o botão por **1,5 s**.
 - Durante a fuga, o jogador carrega **um ovo roubado por vez**, na mão.
 - Ao entrar na zona segura, o ovo vai para o **inventário padrão do Roblox** (a mochila com a hotbar 1, 2, 3...). Não existe uma tela de inventário própria.
-- Para usar um ovo ou uma criatura do inventário, o jogador o equipa na mão e chega perto de um slot do templo. Aparece a opção de **colocar**, se o slot estiver vazio, ou de **substituir**, se houver uma criatura nele. Colocar é um toque; substituir exige **segurar o botão**. Um ovo que ainda está chocando não pode ser substituído.
-- **Teclas no slot:** cada tecla faz sempre a mesma coisa, porque muitas crianças não leem o aviso. **E** = seguir ou parar de seguir, e chocar quando o ovo está pronto. **F** = colocar, substituir ou, com a mão vazia, guardar a criatura na mochila.
+- Para usar um ovo ou uma criatura do inventário, o jogador o equipa na mão e chega perto de um slot do templo. Aparece a opção de **colocar**, se o slot estiver vazio, ou de **substituir**, se houver uma criatura nele. Colocar é um toque; substituir e guardar exigem **segurar o botão**. Um ovo que ainda está chocando não pode ser substituído.
+- **Teclas no slot:** cada tecla faz sempre a mesma coisa, porque muitas crianças não leem o aviso. **E** = colocar, substituir ou, com a mão vazia, guardar a criatura na mochila. **F** = seguir ou parar de seguir, e chocar quando o ovo está pronto.
 - Os ovos só reaparecem quando cai a noite.
 
 ### Raridades
@@ -116,7 +117,7 @@ Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **m
 **Máquina de fusão:** fica ao lado da loja de amuletos.
 - Duas criaturas iguais, com o mesmo modificador, viram uma com o próximo: Nenhum → Secreto → Diamante → Cósmico → Divino. Um Divino custa 16 criaturas iguais sem modificador.
 - Valem as da mochila e as dos slots. É de graça, e a nova fica com a melhor qualidade das duas.
-- Se uma das duas está em um slot, a nova fica nele. Se uma delas seguia o jogador, a nova segue.
+- A nova vai sempre para a **mão do jogador**, mesmo que as duas estivessem em slots, que ficam vazios. Se uma delas seguia o jogador, deixa de seguir. Com as duas em slots e a mochila cheia, a fusão é recusada.
 - A janela junta as criaturas iguais, propõe a de melhor com a de pior qualidade e mostra o resultado e as rendas antes de confirmar. A Fênix Celestial não pode ser fundida.
 - Fundir é uma escolha. Por slot sempre rende mais, mas as duas somadas às vezes rendiam mais: dois Secretos somam 4x e viram um Diamante de 3x.
 
@@ -262,7 +263,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ### Slots
 - O templo começa com **2 slots** e tem **5 upgrades**, de 2 em 2: **4, 6, 8, 10 e 12**. São comprados em uma **placa com botão ao lado dele**. Não existe um menu de upgrades.
-- Um passe de Robux dá mais 2 slots, até 14. Eles não mudam o templo: as fileiras se apertam para caber mais uma. Do segundo em diante, cada upgrade custa alguns minutos da renda das regiões 1, 3, 4 e 6, nessa ordem e já com os rebirths, para o templo acompanhar o avanço no corredor.
+- Um passe de Robux dá mais 2 slots, até 14. Eles não mudam o templo: são **roxo claro**, ficam no fundo, e as fileiras se apertam para caber mais uma. Do segundo em diante, cada upgrade custa alguns minutos da renda das regiões 1, 3, 4 e 6, nessa ordem e já com os rebirths, para o templo acompanhar o avanço no corredor.
 
   | Upgrade | Slots | Preço **[TESTAR]** |
   |---|---|---|
@@ -285,7 +286,7 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 
 ### Seguidor
 - Só **uma** criatura segue o jogador por vez.
-- O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **E**.
+- O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **F**.
 - Ela continua no slot, marcada como "Seguindo", e continua gerando dinheiro.
 - Aplica o multiplicador de movimento, quebra caixotes e luta no evento de chefe.
 - Anda solto do jogador, no chão ou voando: demora um instante para segui-lo e passeia em volta quando ele para. O giro e o empurrão do jogador não o afetam.
@@ -324,7 +325,7 @@ Se a noite renovar os ovos no meio de um desses dois eventos, os novos também s
 **Arena e chefe**
 - O chefe é a **Medusa Colossal**, maior e diferente da criatura Medusa. Tem a altura de 10 personagens e fica no centro de uma arena quadrada.
 - Os spawns ficam nas bordas, a uns 5 segundos andando dela.
-- A luta dura no máximo **3 minutos**. A vida dela soma a força dos inscritos: o grupo vence em cerca de 2 minutos se não parar de atirar.
+- A luta dura no máximo **3 minutos**. A vida dela soma a força dos inscritos: o grupo vence em cerca de 1 minuto se não parar de atirar.
 
 **Jogador**
 - Todos têm 100 de vida, perdem 15 por golpe e recuperam 1 por segundo, em qualquer nível.

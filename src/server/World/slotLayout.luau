@@ -1,10 +1,20 @@
 --!strict
 -- Onde fica cada slot aberto no chão do templo, nos eixos dele. Sem APIs do Roblox, para os testes.
--- `slots` são os lugares da artista, em pares. Os slots do passe não têm lugar próprio: as fileiras se
--- apertam entre a primeira e a última e, se faltar espaço, crescem para os dois lados.
+-- `slots` são os lugares da artista, em pares, e `scale` é o tamanho do templo em relação ao modelo dela.
+-- Os slots do passe não têm lugar próprio: ficam no fundo, e as fileiras se apertam entre a primeira e a
+-- última. Se faltar espaço, crescem para os dois lados.
 local STAGE_ONE_SHIFT = 2 -- no templo inicial, escapa das colunas caídas na entrada
 
-local function slotLayout(slots: { { number } }, count: number, minSpacing: number): { { number } }
+local function slotLayout(
+	artistSlots: { { number } },
+	count: number,
+	minSpacing: number,
+	scale: number
+): { { number } }
+	local slots = {}
+	for index, place in artistSlots do
+		slots[index] = { place[1] * scale, place[2] * scale, place[3] * scale }
+	end
 	if count <= #slots then
 		return table.move(slots, 1, count, 1, {})
 	end

@@ -5,12 +5,12 @@ return {
 	pieces = {
 		{ name = "Roof", center = { 0, 16.217, 9.1 }, size = { 25.012, 5.388, 38.4 } },
 		{ name = "SignTreadmill", center = { -9, 2.245, -11.935 }, size = { 5.3, 4.511, 0.77 } },
-		{ name = "Solid_1", center = { 0, 6.808, 0.257 }, size = { 25.97, 14.085, 50.485 } },
-		{ name = "Solid_2", center = { 0, 5.3, 2.1 }, size = { 26, 12.6, 54.2 } },
-		{ name = "Solid_3", center = { 0, 8.244, 9.1 }, size = { 23.96, 11.112, 38.3 } },
-		{ name = "Solid_4", center = { -0.002, 5.391, 9.089 }, size = { 25.935, 10.818, 40.111 } },
-		{ name = "Solid_5", center = { -0.008, 6.525, 19.237 }, size = { 25.871, 10.15, 17.706 } },
-		{ name = "Solid_6", center = { 0.043, 6.525, 27.568 }, size = { 24.11, 10.15, 3.115 } },
+		{ name = "Solid_1", center = { 0, 3.322, 2.1 }, size = { 26, 8.645, 54.2 } },
+		{ name = "Solid_2", center = { -0.002, 1.598, 9.089 }, size = { 25.935, 3.232, 40.111 } },
+		{ name = "WallBack", center = { 0, 8.4, 25.622 }, size = { 23.56, 10.8, 5.256 } },
+		{ name = "WallFront", center = { 0, 8.425, -7.908 }, size = { 23.56, 10.85, 5.844 } },
+		{ name = "WallLeft", center = { -10.5, 8.4, 9.1 }, size = { 2.4, 10.8, 34.22 } },
+		{ name = "WallRight", center = { 10.5, 8.4, 9.1 }, size = { 2.4, 10.8, 34.22 } },
 	},
 	backZ = 29.145, -- fundo do templo
 	slots = { -- centro de cada um, no chão do templo

@@ -362,10 +362,6 @@ local function fuseCreatures(player: Player, firstId: any, secondId: any): Types
 	end
 	local first = if type(firstId) == "string" then data.items[firstId] else nil
 	local second = if type(secondId) == "string" then data.items[secondId] else nil
-	local wasFollowing = data.followerId ~= nil and (data.followerId == firstId or data.followerId == secondId)
-	if wasFollowing and data.followerId == secondId then
-		first, second = second, first -- a nova fica no slot da seguidora
-	end
 	local result = if first and second then Formulas.fuse(first, second) else nil
 	if not first or not second or not result then
 		return fail("Essas duas não podem ser fundidas.")
@@ -379,6 +375,10 @@ local function fuseCreatures(player: Player, firstId: any, secondId: any): Types
 	if not isNearCounter(player, services.WorldService.getFusionCounter()) then
 		return fail("Chegue mais perto da máquina de fusão.")
 	end
+	-- Só ocupa um lugar novo se as duas estavam em slots.
+	if first.slot and second.slot and not TempleService.hasInventorySpace(player) then
+		return fail("Sua mochila está cheia.")
+	end
 	-- Id novo: a mochila troca as duas Tools por outra.
 	result.id = HttpService:GenerateGUID(false)
 	removeFromSlot(player, data, first)
@@ -386,12 +386,9 @@ local function fuseCreatures(player: Player, firstId: any, secondId: any): Types
 	data.items[first.id] = nil
 	data.items[second.id] = nil
 	data.items[result.id] = result
-	showItem(player, result)
-	if wasFollowing then
-		changeFollower(player, data, result.id)
-	end
 	services.DataService.markChanged(player)
 	syncTools(player, data)
+	InventoryTools.equip(player, result.id)
 	return { ok = true }
 end
 

@@ -32,8 +32,8 @@
       "name": "slots",
       "className": "SurfaceAppearance",
       "properties": {
-        "ColorMap": "rbxassetid://86243966934397",
-        "EmissiveMaskContent": "rbxassetid://86243966934397",
+        "ColorMap": "rbxassetid://126988420974615",
+        "EmissiveMaskContent": "rbxassetid://126988420974615",
         "EmissiveStrength": 0
       }
     },
@@ -41,8 +41,8 @@
       "name": "templo5",
       "className": "SurfaceAppearance",
       "properties": {
-        "ColorMap": "rbxassetid://97840175392625",
-        "EmissiveMaskContent": "rbxassetid://97840175392625",
+        "ColorMap": "rbxassetid://94176265880035",
+        "EmissiveMaskContent": "rbxassetid://94176265880035",
         "EmissiveStrength": 0
       }
     },
@@ -50,8 +50,8 @@
       "name": "templo6",
       "className": "SurfaceAppearance",
       "properties": {
-        "ColorMap": "rbxassetid://75925201901065",
-        "EmissiveMaskContent": "rbxassetid://75925201901065",
+        "ColorMap": "rbxassetid://86259140917338",
+        "EmissiveMaskContent": "rbxassetid://86259140917338",
         "EmissiveStrength": 0
       }
     },

@@ -4,11 +4,12 @@
 return {
 	pieces = {
 		{ name = "SignTreadmill", center = { -9, 2.245, -11.935 }, size = { 5.3, 4.511, 0.77 } },
-		{ name = "Solid_1", center = { 0, 6.808, -15.773 }, size = { 25.97, 14.085, 18.425 } },
-		{ name = "Solid_2", center = { 0, 5.3, 0 }, size = { 26, 12.6, 50 } },
-		{ name = "Solid_3", center = { 0, 6.891, 6.994 }, size = { 25.941, 13.818, 35.913 } },
-		{ name = "Solid_4", center = { 0.12, 7.3, 15.537 }, size = { 23.32, 8.6, 15.006 } },
-		{ name = "Solid_5", center = { -10.5, 7.3, 22 }, size = { 2.56, 8.6, 2.08 } },
+		{ name = "Solid_1", center = { 0, 3.322, 0 }, size = { 26, 8.645, 50 } },
+		{ name = "Solid_2", center = { 0, 1.49, 6.994 }, size = { 25.941, 3.016, 35.913 } },
+		{ name = "WallBack", center = { 0, 8.4, 21.08 }, size = { 23.56, 10.8, 4.241 } },
+		{ name = "WallFront", center = { 0, 8.425, -7.63 }, size = { 23.56, 10.85, 3.899 } },
+		{ name = "WallLeft", center = { -10.5, 8.4, 7.2 }, size = { 2.4, 10.8, 27.92 } },
+		{ name = "WallRight", center = { 10.5, 8.4, 7.2 }, size = { 2.4, 10.8, 27.92 } },
 	},
 	backZ = 24.95, -- fundo do templo
 	slots = { -- centro de cada um, no chão do templo

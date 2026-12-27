@@ -3,10 +3,14 @@
 -- Em studs, nos eixos do Roblox, com a frente em -Z e a origem do arquivo da artista.
 return {
 	pieces = {
+		{ name = "Roof", center = { 9.601, 14.939, 6.618 }, size = { 2.224, 2.081, 27.556 } },
 		{ name = "SignTreadmill", center = { -9, 2.245, -11.935 }, size = { 5.3, 4.511, 0.77 } },
-		{ name = "Solid_1", center = { 0, 6.891, 0 }, size = { 26, 15.783, 50 } },
-		{ name = "Solid_2", center = { 0.016, 3.895, 0.143 }, size = { 25.965, 8.011, 49.636 } },
-		{ name = "Solid_3", center = { 0.007, 8.731, 15.051 }, size = { 25.834, 14.496, 13.938 } },
+		{ name = "Solid_1", center = { 0, 3.322, 0 }, size = { 26, 8.645, 50 } },
+		{ name = "Solid_2", center = { 0.002, 2.282, 7.001 }, size = { 25.937, 4.601, 35.921 } },
+		{ name = "WallBack", center = { 0.021, 9.203, 19.849 }, size = { 23.414, 12.44, 4.341 } },
+		{ name = "WallFront", center = { 0.005, 8.516, -6.169 }, size = { 21.37, 11.066, 2.539 } },
+		{ name = "WallLeft", center = { -7.879, 7.627, 8.242 }, size = { 7.67, 9.306, 22.955 } },
+		{ name = "WallRight", center = { 8.082, 8.572, 6.477 }, size = { 7.332, 11.188, 27.604 } },
 	},
 	backZ = 24.961, -- fundo do templo
 	slots = { -- centro de cada um, no chão do templo

@@ -62,7 +62,7 @@ local function build(name: string, assetId: number): Model
 		local part: BasePart = mesh :: MeshPart
 		if data.beltTile and piece.name == "Belt" then
 			part = createBelt(mesh :: MeshPart, Scenery.vector(piece.size), data.beltTile)
-		elseif glow and (piece.name == "Glow" or string.find(piece.name, "^Number")) then
+		elseif glow and (piece.name == "Glow" or string.find(piece.name, "Number")) then
 			local surface = glow:Clone() :: any
 			surface.EmissiveStrength = SceneryConfig.glow
 			surface.Parent = part
@@ -75,9 +75,10 @@ local function build(name: string, assetId: number): Model
 		part.Name = piece.name
 		part.Material = Enum.Material.SmoothPlastic
 		part.Anchored = true
-		part.CanCollide = string.find(piece.name, "^Roof") ~= nil -- o resto usa caixas invisíveis
+		-- A colisão são caixas invisíveis, que a câmera atravessa.
+		part.CanCollide = false
 		part.CanTouch = false
-		part.CanQuery = part.CanCollide
+		part.CanQuery = false
 		part.CFrame = CFrame.new(Scenery.vector(piece.center)) * (if part:IsA("MeshPart") then MESH_TURN else CFrame.identity)
 		part.Parent = model
 	end
@@ -115,13 +116,14 @@ function Scenery.load()
 	folder.Parent = ReplicatedStorage
 end
 
--- Com a origem do modelo em `cframe`. nil se ele não carregou: WorldService mostra as caixas de colisão.
-function Scenery.place(name: string, cframe: CFrame, parent: Instance): Model?
+-- Com a origem do modelo em `cframe`, a partir da qual ele cresce com `scale`. nil se ele não carregou: WorldService mostra as caixas de colisão.
+function Scenery.place(name: string, cframe: CFrame, parent: Instance, scale: number?): Model?
 	local template = templates[name]
 	if not template then
 		return nil
 	end
 	local model = template:Clone()
+	model:ScaleTo(scale or 1)
 	model:PivotTo(cframe)
 	model.Parent = parent
 	return model

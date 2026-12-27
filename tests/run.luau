@@ -44,10 +44,22 @@ test("cada compra de slots tem um templo, e os slots do passe cabem sem se sobre
 		local bought = if stage == 1 then EconomyConfig.startSlots else EconomyConfig.slotUpgrades[stage - 1].slots
 		assert(#data.slots == bought and SceneryConfig.assets[`templo{stage}`], `templo{stage}`)
 		for _, count in { bought, bought + StoreConfig.extraSlots } do
-			local places = slotLayout(data.slots, count, SceneryConfig.minSlotSpacing)
+			local scale = WorldConfig.templeScale
+			local places = slotLayout(data.slots, count, SceneryConfig.minSlotSpacing, scale)
 			assert(#places == count)
 			for a, one in places do
-				assert(one[3] - 3 > -9 and one[3] + 3 < data.backZ, `templo{stage}: slot {a} fora do chão`)
+				assert(one[3] - 3 > -9 * scale and one[3] + 3 < data.backZ * scale, `templo{stage}: slot {a} fora do chão`)
+				for _, box in data.boxes do
+					local apart = false
+					for _, axis in { 1, 3 } do
+						local distance = math.abs(one[axis] - box.center[axis] * scale)
+						apart = apart or distance >= 3 + box.size[axis] * scale / 2
+					end
+					assert(apart, `templo{stage} com {count}: slot {a} dentro de uma coluna ou parede`)
+				end
+				if a > bought then
+					assert(one[3] >= places[bought][3], `templo{stage}: o slot {a}, do passe, não está no fundo`)
+				end
 				for b = a + 1, count do
 					local two = places[b]
 					assert(math.abs(one[1] - two[1]) >= 6 or math.abs(one[3] - two[3]) >= 6, `templo{stage}: {a} e {b}`)
@@ -123,8 +135,7 @@ test("fusão: duas iguais viram uma com o próximo modificador e a melhor qualid
 	assert(not Formulas.fuse(a, a), "a mesma")
 	assert(not Formulas.fuse(a, make("b", "Secreto", "Normal")), "modificador diferente")
 	assert(not Formulas.fuse(a, make("b", "Nenhum", "Normal", "outra")), "criatura diferente")
-	near((Formulas.fuse(a, make("b", "Nenhum", "Normal", nil, 3)) :: any).slot, 3)
-	near((Formulas.fuse(make("a", "Nenhum", "Normal", nil, 2), make("b", "Nenhum", "Normal", nil, 3)) :: any).slot, 2)
+	assert((Formulas.fuse(a, make("b", "Nenhum", "Normal", nil, 3)) :: any).slot == nil, "fica no slot")
 	assert(not Formulas.fuse(make("a", "Divino", "Normal"), make("b", "Divino", "Normal")), "Divino")
 	assert(not Formulas.fuse(make("a", "Nenhum", "Perfeito", "fenix_celestial"), make("b", "Nenhum", "Perfeito", "fenix_celestial")), "Fênix")
 	assert(not Formulas.fuse(a, { kind = "egg", id = "b", regionId = 1, rarity = "Raro", modifier = "Nenhum" }), "ovo")
@@ -640,12 +651,12 @@ test("seguidor quase não muda a fuga", function()
 	near(fast, slow, 10)
 end)
 
-test("chefe: vence em 2 min sem parar; 80% do tempo atirando basta", function()
+test("chefe: vence em 1 min sem parar; metade do tempo atirando basta", function()
 	local pet, slingshot = Formulas.bossDamage(35)
 	local health = Formulas.bossHealth({ 35 })
 	near(health / (pet + slingshot), BossConfig.parSeconds, 1e-6)
-	assert(health / (pet + slingshot * 0.8) < BossConfig.fightSeconds, "80% não basta")
-	assert(health / (pet + slingshot * 0.5) > BossConfig.fightSeconds, "50% bastaria")
+	near(BossConfig.parSeconds, 60)
+	assert(health / (pet + slingshot * 0.5) < BossConfig.fightSeconds, "50% não basta")
 	assert(health / pet > BossConfig.fightSeconds, "só o pet venceria")
 end)
 

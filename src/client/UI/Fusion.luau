@@ -121,7 +121,7 @@ function draw()
 	local found = listPairs(current)
 	local ids = { "aberta" }
 	for _, pair in found do
-		table.insert(ids, `{pair.best.id}+{pair.worst.id}+{pair.count}+{pair.inTemple}+{pair.result.slot}`)
+		table.insert(ids, `{pair.best.id}+{pair.worst.id}+{pair.count}+{pair.inTemple}`)
 	end
 	local description = table.concat(ids, "|")
 	if description == drawn then
@@ -142,7 +142,7 @@ function draw()
 		window.body,
 		"Duas criaturas iguais viram uma com o próximo modificador e a melhor qualidade das duas.\n"
 			.. "Nenhum → Secreto → Diamante → Cósmico → Divino. É de graça.\n"
-			.. "Valem as da mochila e as dos slots. Se uma está em um slot, a nova fica nele.",
+			.. "Valem as da mochila e as dos slots. A nova vai para a sua mão.",
 		Kit.textSize.small
 	)
 	if #found == 0 then
