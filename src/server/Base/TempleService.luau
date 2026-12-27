@@ -21,7 +21,7 @@ local InventoryTools = require(script.Parent.InventoryTools)
 local isNear = require(script.Parent.isNear)
 local NameTag = require(script.Parent.Parent.World.NameTag)
 
--- O que está desenhado em um slot. Só ovos têm timer.
+-- O que está desenhado em um slot. Só ovos que ainda não estão prontos têm timer.
 type Display = { itemId: string, model: Model, timer: TextLabel? }
 
 local TempleService = {}
@@ -77,7 +77,12 @@ local function refreshEgg(display: Display, egg: Types.Egg)
 		return
 	end
 	local remaining = math.max(0, math.ceil(egg.hatchAt - os.time()))
-	timer.Text = if remaining > 0 then Format.duration(remaining) else "Pronto!"
+	if remaining > 0 then
+		timer.Text = Format.duration(remaining)
+	else
+		display.timer = nil
+		NameTag.setReady(display.model, egg.rarity, egg.modifier)
+	end
 end
 
 local function createModel(item: Types.Item): Model
@@ -105,6 +110,7 @@ local function showItem(player: Player, item: Types.Item)
 		model:ScaleTo(mesh.slotScale)
 	end
 	model:PivotTo(cframe)
+	model:SetAttribute("ItemId", item.id) -- client/World/HatchShow
 	local display: Display = { itemId = item.id, model = model }
 	slots[slot] = display
 

@@ -2,6 +2,7 @@
 -- Textos em cima das criaturas e dos ovos.
 -- Criatura no templo: o modificador, se houver, nome, renda e chance. A que segue o jogador: só o nome.
 -- Ovo: o modificador, se houver, e o nome; no templo, também o tempo que falta.
+local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
@@ -132,6 +133,23 @@ function NameTag.addToHatchingEgg(model: Model, rarity: string, modifier: string
 		height = NameTagConfig.timerHeight,
 	})
 	return (add(model, lines, 1) :: any).HatchTimer
+end
+
+-- Troca o texto do ovo no templo quando ele já pode ser chocado. O cliente faz o "Pronto!" pulsar (World/ReadyEggs).
+function NameTag.setReady(model: Model, rarity: string, modifier: string)
+	local primary = model.PrimaryPart :: BasePart
+	local old = primary:FindFirstChild("NameTag")
+	if old then
+		old:Destroy()
+	end
+	local lines = eggLines(rarity, modifier)
+	table.insert(lines, {
+		name = "Ready",
+		text = "Pronto!",
+		colors = NameTagConfig.ready,
+		height = NameTagConfig.readyHeight,
+	})
+	CollectionService:AddTag((add(model, lines, 1) :: any).Ready, "EggReady")
 end
 
 return NameTag

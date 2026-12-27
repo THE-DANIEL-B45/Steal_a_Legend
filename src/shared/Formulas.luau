@@ -104,6 +104,12 @@ function Formulas.creatureChance(creature: Types.Creature): number?
 		/ #eggCreatures(creature.regionId, creature.rarity)
 end
 
+-- A mesma chance, sem a qualidade: a do que se sabe antes da roleta.
+function Formulas.chanceBeforeQuality(creature: Types.Creature): number?
+	local chance = Formulas.creatureChance(creature)
+	return if chance then chance / find(EggConfig.qualities :: any, creature.quality).chance else nil
+end
+
 local function indexOf(list: { { id: string } }, id: string): number
 	for index, entry in list do
 		if entry.id == id then

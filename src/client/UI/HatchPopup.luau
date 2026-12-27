@@ -1,5 +1,6 @@
 --!strict
--- Mostra a criatura que acabou de nascer.
+-- Janela com a criatura ganha: prêmios, que vão para a mochila, e quem nasce longe do jogador.
+-- As que nascem em um slot perto dele têm a revelação (World/HatchShow).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Formulas = require(ReplicatedStorage.Shared.Formulas)

@@ -255,8 +255,10 @@ test("chance da criatura multiplica raridade, modificador e qualidade", function
 	local creature: any =
 		{ kind = "creature", id = "a", creatureId = "unicornio", regionId = 1, rarity = "Mítico", modifier = "Divino", quality = "Imaculado" }
 	near(1 / Formulas.creatureChance(creature) :: number, 20_000_000, 1)
+	near(1 / Formulas.chanceBeforeQuality(creature) :: number, 200_000, 1)
 	creature.creatureId = "fenix_celestial"
 	assert(Formulas.creatureChance(creature) == nil)
+	assert(Formulas.chanceBeforeQuality(creature) == nil)
 
 	-- Somando tudo o que os ovos de uma região podem dar, chega a 100%.
 	local total = 0

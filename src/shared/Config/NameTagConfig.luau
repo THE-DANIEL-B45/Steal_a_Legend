@@ -17,6 +17,7 @@ return {
 	oddsHeight = 0.65,
 	modifierHeight = 0.75,
 	timerHeight = 0.8,
+	readyHeight = 1.4, -- "Pronto!", maior que o nome
 
 	rarities = {
 		["Comum"] = { rgb(255, 255, 255), rgb(190, 200, 215) },
@@ -28,6 +29,7 @@ return {
 		["Exclusiva"] = { rgb(120, 255, 240), rgb(170, 140, 255), rgb(255, 120, 200) },
 	} :: { [string]: { Color3 } },
 	income = { rgb(165, 255, 130), rgb(45, 205, 80) },
+	ready = { rgb(215, 255, 120), rgb(60, 215, 70) },
 	timer = { rgb(255, 255, 255), rgb(215, 220, 235) }, -- tempo que falta para o ovo chocar
 	-- Acima do nome, nos ovos e nas criaturas do templo.
 	modifiers = {

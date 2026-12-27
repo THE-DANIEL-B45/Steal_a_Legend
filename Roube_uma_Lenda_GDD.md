@@ -154,9 +154,11 @@ A base de cada bioma é **5 vezes** a do anterior, começando em 10/s **[TESTAR]
 
 ### Chocar
 1. O ovo fica no slot durante o tempo de choque.
-2. Quando pronto, o jogador precisa ir até ele e interagir.
-3. A câmera dá zoom na criatura e uma **roleta de qualidade** aparece ao lado.
-4. Se for nova, a criatura entra no Índice e libera uma recompensa, resgatada na tela do Índice.
+2. Quando pronto, um **"Pronto!"** grande pulsa em cima dele, e o jogador precisa ir até ele e interagir.
+3. A criatura salta do slot e gira, enquanto a **chance dela** sobe de "1 em 1" até o valor real, ainda sem a qualidade.
+4. A câmera dá zoom na criatura e uma **roleta de qualidade** aparece ao lado, com a chance de cada qualidade e o multiplicador da renda. Dá para pular. O resultado tem anéis, confetes e um elogio, maiores nas qualidades raras.
+5. A criatura volta para o slot. Só quem chocou vê a revelação.
+6. Se for nova, a criatura entra no Índice e libera uma recompensa, resgatada na tela do Índice.
 
 Todas as chances (raridade, modificador e qualidade) ficam visíveis em uma tela de probabilidades.
 
