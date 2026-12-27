@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
 local Contracts = require(script.Parent.Parent.Contracts)
+local CombatConfig = require(Shared.Config.CombatConfig)
 local Formulas = require(Shared.Formulas)
 local RebirthConfig = require(Shared.Config.RebirthConfig)
 local Remotes = require(Shared.Remotes)
@@ -41,9 +42,11 @@ local function rebirth(player: Player): Types.Result
 	services.EconomyService.reset(player)
 	services.SpeedService.reset(player)
 	services.DataService.markChanged(player)
+	services.CombatService.giveBat(player)
+	local bat = CombatConfig.bats[data.rebirths + 1]
 	Remotes.event("Notify"):FireClient(
 		player,
-		`Rebirth {data.rebirths}! {nextRebirth.money}x dinheiro e {nextRebirth.treadmill}x esteira`
+		`Rebirth {data.rebirths}! {nextRebirth.money}x dinheiro, {nextRebirth.treadmill}x esteira e {bat.name}`
 	)
 	return { ok = true }
 end

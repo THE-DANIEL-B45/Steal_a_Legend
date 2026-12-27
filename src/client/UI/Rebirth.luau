@@ -3,6 +3,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
+local CombatConfig = require(Shared.Config.CombatConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local RebirthConfig = require(Shared.Config.RebirthConfig)
@@ -13,15 +14,17 @@ local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 local request = require(script.Parent.request)
+local toolPhoto = require(script.Parent:WaitForChild("toolPhoto"))
 
 local CONFIRM_SECONDS = 4
-local SIZE = Vector2.new(760, 616)
+local SIZE = Vector2.new(760, 670)
 local ICONS = MenuKit.icons
-local CARD = Vector2.new(306, 100)
+local CARD = Vector2.new(306, 84)
 local LEFT = 20
 local RIGHT = SIZE.X - 20 - CARD.X
 
 type Comparison = { now: TextLabel, after: TextLabel }
+type BatCard = { photo: ViewportFrame, name: TextLabel }
 
 local Rebirth = {}
 
@@ -33,6 +36,9 @@ local comparison: Frame -- tudo o que some depois do último rebirth
 local finished: TextLabel
 local money: Comparison
 local treadmill: Comparison
+local batNow: BatCard
+local batAfter: BatCard
+local drawnBat: number? -- rebirths dos bastões que estão nas fotos
 local setProgress: (number, string) -> ()
 local button: MenuKit.Button
 local current: Types.PlayerState?
@@ -41,6 +47,12 @@ local sending = false
 
 local function getNext(): RebirthConfig.Rebirth?
 	return current and RebirthConfig.rebirths[current.rebirths + 1]
+end
+
+local function showBat(card: BatCard, level: number)
+	card.name.Text = CombatConfig.bats[level].short
+	card.photo:ClearAllChildren()
+	toolPhoto(card.photo, ReplicatedStorage:WaitForChild("Bats"):WaitForChild(tostring(level)), true)
 end
 
 local function draw()
@@ -62,13 +74,18 @@ local function draw()
 	comparison.Visible = nextRebirth ~= nil
 	finished.Visible = nextRebirth == nil
 	if not nextRebirth then
-		finished.Text = `Todos os {total} rebirths feitos!\n{moneyNow}x dinheiro\n{treadmillNow}x esteira`
+		finished.Text = `Todos os {total} rebirths feitos!\n{moneyNow}x dinheiro\n{treadmillNow}x esteira\n{CombatConfig.bats[state.rebirths + 1].name}`
 		return
 	end
 	money.now.Text = `{moneyNow}x`
 	money.after.Text = `{nextRebirth.money}x`
 	treadmill.now.Text = `{treadmillNow}x`
 	treadmill.after.Text = `{nextRebirth.treadmill}x`
+	if drawnBat ~= state.rebirths then
+		drawnBat = state.rebirths
+		showBat(batNow, state.rebirths + 1)
+		showBat(batAfter, state.rebirths + 2)
+	end
 
 	setProgress(
 		state.money / nextRebirth.price,
@@ -106,22 +123,40 @@ local function press()
 	draw()
 end
 
-local function addCard(x: number, y: number, theme: string, icon: string, label: string, rays: boolean): TextLabel
+local function addCard(x: number, y: number, theme: string, label: string, rays: boolean): (Frame, TextLabel)
 	local card = MenuKit.plate(comparison, { size = CARD, at = Vector2.new(x, y), theme = theme, rays = rays })
-	MenuKit.image(card, icon, { size = Vector2.new(92, 92), at = Vector2.new(8, 2), rotation = -8 })
-	MenuKit.text(card, label, { size = Vector2.new(CARD.X - 116, 28), at = Vector2.new(106, 6), max = 24 })
-	return MenuKit.text(card, "", { size = Vector2.new(CARD.X - 116, 62), at = Vector2.new(106, 32), max = 58 })
+	MenuKit.text(card, label, { size = Vector2.new(CARD.X - 116, 24), at = Vector2.new(106, 5), max = 22 })
+	return card, MenuKit.text(card, "", { size = Vector2.new(CARD.X - 116, 52), at = Vector2.new(106, 28), max = 50 })
+end
+
+-- Os dois cartões de uma linha, com a seta no meio.
+local function addRow(y: number, label: string): (Frame, TextLabel, Frame, TextLabel)
+	local now, nowText = addCard(LEFT, y, "gray", label, false)
+	local after, afterText = addCard(RIGHT, y, "orange", label, true)
+	MenuKit.image(comparison, ICONS.arrow, { size = Vector2.new(76, 76), at = Vector2.new(SIZE.X / 2 - 38, y + 4) })
+	return now, nowText, after, afterText
 end
 
 local function addComparison(y: number, icon: string, label: string): Comparison
-	local now = addCard(LEFT, y, "gray", icon, label, false)
-	local after = addCard(RIGHT, y, "orange", icon, label, true)
-	MenuKit.image(comparison, ICONS.arrow, { size = Vector2.new(76, 76), at = Vector2.new(SIZE.X / 2 - 38, y + 12) })
-	return { now = now, after = after }
+	local now, nowText, after, afterText = addRow(y, label)
+	for _, card in { now, after } do
+		MenuKit.image(card, icon, { size = Vector2.new(78, 78), at = Vector2.new(14, 2), rotation = -8 })
+	end
+	return { now = nowText, after = afterText }
+end
+
+local function addPhoto(card: Frame): ViewportFrame
+	local photo = Instance.new("ViewportFrame")
+	photo.BackgroundTransparency = 1
+	photo.Position = UDim2.fromOffset(6, 0)
+	photo.Size = UDim2.fromOffset(94, 84)
+	photo.ZIndex = 4
+	photo.Parent = card
+	return photo
 end
 
 local function addList(x: number, title: string, theme: string, entries: { { icon: string, text: string } })
-	local plate = MenuKit.plate(comparison, { size = Vector2.new(350, 118), at = Vector2.new(x, 270), theme = theme })
+	local plate = MenuKit.plate(comparison, { size = Vector2.new(350, 118), at = Vector2.new(x, 324), theme = theme })
 	MenuKit.text(plate, title, { size = Vector2.new(330, 32), at = Vector2.new(10, 4), max = 26 })
 	local width = 340 / #entries
 	for index, entry in entries do
@@ -158,7 +193,10 @@ function Rebirth.start()
 		color = MenuKit.colors.gold,
 	})
 	money = addComparison(44, ICONS.money, "Dinheiro")
-	treadmill = addComparison(156, ICONS.velocidade, "Esteira")
+	treadmill = addComparison(136, ICONS.velocidade, "Esteira")
+	local now, nowText, after, afterText = addRow(228, "Bastão")
+	batNow = { photo = addPhoto(now), name = nowText }
+	batAfter = { photo = addPhoto(after), name = afterText }
 	addList(20, "ZERA", "red", {
 		{ icon = ICONS.money, text = "Dinheiro" },
 		{ icon = ICONS.velocidade, text = "Velocidade" },
@@ -172,13 +210,13 @@ function Rebirth.start()
 	})
 	setProgress = MenuKit.progress(comparison, {
 		size = Vector2.new(SIZE.X - 40, 44),
-		at = Vector2.new(20, 400),
+		at = Vector2.new(20, 454),
 		theme = "green",
 		icon = ICONS.money,
 	})
 	button = MenuKit.button(comparison, {
 		size = Vector2.new(400, 66),
-		at = Vector2.new(SIZE.X / 2 - 200, 454),
+		at = Vector2.new(SIZE.X / 2 - 200, 508),
 		theme = "gray",
 		text = "",
 		max = 38,

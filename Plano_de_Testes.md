@@ -226,6 +226,19 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] As 7 placas mostram o requisito e mudam de cor com a Velocidade e com a criatura que segue.
 - [ ] [Você] Ler as placas no celular.
 
+## Barra de itens com fotos, bastão e estilingue (27/12/2026)
+- [x] [Claude] Fotos de criaturas, ovos, bastão e estilingue; toque e teclas põem e tiram da mão; a grade do "+N" troca o item para a barra.
+- [x] [Claude] A barra volta depois de renascer e some com uma janela aberta.
+- [x] [Claude] Com 2 jogadores, o golpe e o acerto do bastão aparecem nas duas telas.
+- [x] [Claude] O estilingue atira na luta e tira vida da Medusa.
+- [ ] [Você] A barra no celular: tamanho dos slots e se não atrapalha o botão de pular.
+- [ ] [Você] Os sons do bastão e do estilingue.
+
+## Um bastão por rebirth (27/12/2026)
+- [x] [Claude] O rebirth troca o bastão na hora, também na mão, e o novo continua depois de renascer.
+- [x] [Claude] Os 4 bastões, a recarga de cada um e a janela de Rebirth com as fotos.
+- [ ] [Você] Bater com cada bastão e ver se a recarga está boa.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.

@@ -121,6 +121,7 @@ export type CombatService = Service & {
 	isDown: (player: Player) -> boolean,
 	isProtected: (player: Player) -> boolean, -- acabou de se levantar
 	equipBat: (player: Player) -> (), -- troca o que estiver na mão pelo bastão
+	giveBat: (player: Player) -> (), -- o do rebirth atual, no lugar do antigo
 }
 
 -- Caixotes nas regiões. Só avisa os outros serviços.

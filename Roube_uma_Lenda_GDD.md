@@ -70,7 +70,8 @@ O comprimento do corredor e o movimento de cada Velocidade devem ser calibrados 
 - Um ovo gera qualquer criatura da sua raridade naquele bioma.
 - Para pegar um ovo, no ninho ou caído no chão, o jogador segura o botão por **1,5 s**.
 - Durante a fuga, o jogador carrega **um ovo roubado por vez**, na mão.
-- Ao entrar na zona segura, o ovo vai para o **inventário padrão do Roblox** (a mochila com a hotbar 1, 2, 3...). Não existe uma tela de inventário própria.
+- Ao entrar na zona segura, o ovo vai para o **inventário padrão do Roblox** (a mochila). Não existe uma tela de inventário própria.
+- **Barra de itens:** fica embaixo, no lugar da do Roblox. Cada item mostra a sua foto na cor da raridade, e o nome aparece ao pegá-lo na mão. O que não cabe fica em uma grade, aberta pelo botão "+N".
 - Para usar um ovo ou uma criatura do inventário, o jogador o equipa na mão e chega perto de um slot do templo. Aparece a opção de **colocar**, se o slot estiver vazio, ou de **substituir**, se houver uma criatura nele. Colocar é um toque; substituir e guardar exigem **segurar o botão**. Um ovo que ainda está chocando não pode ser substituído.
 - **Teclas no slot:** cada tecla faz sempre a mesma coisa, porque muitas crianças não leem o aviso. **E** = colocar, substituir ou, com a mão vazia, guardar a criatura na mochila. **F** = seguir ou parar de seguir, e chocar quando o ovo está pronto.
 - Os ovos só reaparecem quando cai a noite.
@@ -240,11 +241,21 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ## 7. Disputa entre jogadores
 
-- O jogador tem um **bastão** para derrubar quem estiver perto durante a fuga. **[PROPOSTA]** Ele fica na tecla 1 da hotbar.
+- O jogador tem um **bastão** para derrubar quem estiver perto durante a fuga. Ele fica sempre na tecla 1 da barra de itens.
+- **Um bastão por rebirth:** cada rebirth troca o bastão por um melhor, que bate mais rápido:
+
+  | Rebirths | Bastão | Recarga |
+  |---|---|---|
+  | 0 | Madeira | 3 s |
+  | 1 | Prata, com pedras azuis | 2,5 s **[TESTAR]** |
+  | 2 | Ouro, com rubis acesos e coroa | 2 s **[TESTAR]** |
+  | 3 | Divino: mármore e ouro, com auréola, asas e runas de luz | 1,5 s **[TESTAR]** |
+
+  O Divino é sempre o último. O golpe deixa um arco de luz, e o acerto, uma explosão, nas cores do bastão.
 - O alvo sofre o mesmo knockback do guardião, fica caído por um instante e solta o ovo. ovos caidos voltam ao ninho após 10 s.
 - O atacante pode pegar o ovo. O guardião passa a persegui-lo e chega rapidamente.
 - Proibido na zona segura. Templos nunca podem ser roubados.
-- Recarga de 3 s no bastão, para evitar que alguém fique sendo derrubado sem parar.
+- A recarga do bastão existe para evitar que alguém fique sendo derrubado sem parar.
 - Quem está caído não pode ser golpeado. Ao se levantar, fica protegido do bastão por **2 s** **[TESTAR]**.
 
 ### Parry
@@ -340,7 +351,7 @@ Se a noite renovar os ovos no meio de um desses dois eventos, os novos também s
 **Jogador**
 - Todos têm 100 de vida, perdem 15 por golpe e recuperam 1 por segundo, em qualquer nível.
 - Na arena é sempre dia, mesmo com noite no mapa.
-- Cada um recebe um **estilingue**, que atira de longe. O bastão não afeta a Medusa.
+- Cada um recebe um **estilingue** de ouro e mármore, que atira esferas de energia de longe. O bastão não afeta a Medusa.
 - A criatura que mais causa dano entra sozinha na luta e ataca assim que o jogador sai do spawn.
 - Quem morre para de causar dano, junto com a criatura, e assiste aos outros até o fim.
 
@@ -473,6 +484,7 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
   | 2 | $15.000.000 **[TESTAR]** | 4x **[TESTAR]** |
   | 3 | $400.000.000 **[TESTAR]** | 8x **[TESTAR]** |
 
+  - Cada rebirth dá também um **bastão novo**, no lugar do antigo (ver a tabela dos bastões).
   - Os multiplicadores são permanentes, e cada um substitui o anterior. O de dinheiro vale para a renda das criaturas e para tudo que é medido nela: prêmios e ganho offline. O valor de venda não muda.
   - **Perde:** todo o dinheiro (inclusive o não coletado e o offline não resgatado), a Velocidade e o nível da esteira.
   - **Mantém:** o templo inteiro (slots, criaturas e ovos, que continuam chocando sem perder tempo), a mochila, o Índice, as recompensas e as compras com Robux.

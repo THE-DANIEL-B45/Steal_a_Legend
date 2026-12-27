@@ -13,6 +13,7 @@ local ParadeMath = require("../src/shared/ParadeMath")
 local PlayerConfig = require("../src/shared/Config/PlayerConfig")
 local PlaytimeConfig = require("../src/shared/Config/PlaytimeConfig")
 local PrizeText = require("../src/shared/PrizeText")
+local CombatConfig = require("../src/shared/Config/CombatConfig")
 local RebirthConfig = require("../src/shared/Config/RebirthConfig")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
 local RewardConfig = require("../src/shared/Config/RewardConfig")
@@ -67,6 +68,13 @@ test("cada compra de slots tem um templo, e os slots do passe cabem sem se sobre
 				end
 			end
 		end
+	end
+end)
+
+test("cada rebirth dá um bastão novo, mais rápido que o anterior", function()
+	assert(#CombatConfig.bats == #RebirthConfig.rebirths + 1)
+	for index = 2, #CombatConfig.bats do
+		assert(CombatConfig.bats[index].cooldownSeconds < CombatConfig.bats[index - 1].cooldownSeconds)
 	end
 end)
 

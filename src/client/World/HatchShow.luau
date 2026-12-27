@@ -6,7 +6,6 @@ local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local StarterGui = game:GetService("StarterGui")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
@@ -28,7 +27,7 @@ local findBase = require(UI:WaitForChild("findBase"))
 local MODEL_WAIT = 3 -- segundos até o modelo chegar do servidor
 local AFTER_CONTROLS = Enum.RenderPriority.Character.Value + 1
 local AFTER_CAMERA = Enum.RenderPriority.Camera.Value + 1
-local HIDDEN_SCREENS = { "Hud", "HudTop", "Leaderboard", "Bubble", "Announcements", "Spectate" }
+local HIDDEN_SCREENS = { "Hud", "HudTop", "Hotbar", "Leaderboard", "Bubble", "Announcements", "Spectate" }
 
 type Show = {
 	creature: Types.Creature,
@@ -297,13 +296,10 @@ local function hideScreens(): () -> ()
 			end
 		end
 	end
-	local hadBackpack = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Backpack)
-	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
 	return function()
 		for _, screen in hidden do
 			screen.Enabled = true
 		end
-		StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, hadBackpack)
 	end
 end
 

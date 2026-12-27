@@ -341,7 +341,7 @@ O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 che
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Recarga | 3 s | GDD |
+| Recarga: Madeira / Prata / Ouro / Divino (0 a 3 rebirths) | 3 / 2,5 / 2 / 1,5 s | GDD [TESTAR] |
 | Alcance | 7, só à frente | Provisório |
 | Tempo do alvo caído | 1,5 s | Provisório |
 | Proteção contra o bastão ao se levantar | 2 s | GDD [TESTAR] |

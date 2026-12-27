@@ -1,9 +1,9 @@
 --!strict
 -- Janelas e listas simples. As telas mais desenhadas montam o conteúdo com o MenuKit.
 local Players = game:GetService("Players")
-local StarterGui = game:GetService("StarterGui")
 local TweenService = game:GetService("TweenService")
 
+local Hotbar = require(script.Parent:WaitForChild("Hotbar"))
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 local StudUI = require(script.Parent:WaitForChild("StudUI"))
 
@@ -230,13 +230,12 @@ function Kit.clear(container: GuiObject)
 	end
 end
 
--- Com uma janela aberta, escurece o jogo e esconde a barra de itens do Roblox, que fica por cima
--- de tudo e pegaria os toques nos botões de baixo.
+-- Com uma janela aberta, escurece o jogo e esconde a barra de itens.
 local function setBackdrop(visible: boolean)
 	if shadeOf then
 		shadeOf.Enabled = visible
 	end
-	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, not visible)
+	Hotbar.setVisible(not visible)
 end
 
 -- A tela das janelas, com um fundo escuro atrás de todas elas.

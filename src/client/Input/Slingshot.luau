@@ -11,10 +11,14 @@ local Shared = ReplicatedStorage.Shared
 local BossConfig = require(Shared.Config.BossConfig)
 local Types = require(Shared.Types)
 
+local EffectParts = require(script.Parent.Parent:WaitForChild("World"):WaitForChild("EffectParts"))
 local Kit = require(script.Parent.Parent.UI.Kit)
 local request = require(script.Parent.Parent.UI.request)
 
-local PEBBLE_SPEED = 260
+local SHOT_SPEED = 260
+local ENERGY = Color3.fromRGB(70, 215, 255)
+local GOLD = Color3.fromRGB(255, 200, 70)
+local SHOT_SOUND = "rbxasset://sounds/electronicpingshort.wav"
 local SNAKE_AIM_DISTANCE = 45
 
 local Slingshot = {}
@@ -69,27 +73,45 @@ end
 
 -- Só visual: quem decide o acerto é o servidor.
 function Slingshot.showShot(from: Vector3, to: Vector3)
-	local pebble = Instance.new("Part")
-	pebble.Shape = Enum.PartType.Ball
-	pebble.Size = Vector3.one * 0.7
-	pebble.Color = Color3.fromRGB(90, 90, 95)
-	pebble.Anchored = true
-	pebble.CanCollide = false
-	pebble.CanQuery = false
-	pebble.CanTouch = false
-	pebble.Position = from
-	pebble.Parent = Workspace
-	local duration = math.max((to - from).Magnitude / PEBBLE_SPEED, 0.05)
+	local orb = EffectParts.new(ENERGY, Enum.Material.Neon, Workspace)
+	orb.Name = "Shot"
+	orb.Shape = Enum.PartType.Ball
+	orb.CastShadow = false
+	orb.Size = Vector3.one * 0.8
+	orb.Position = from
+	local top, bottom = Instance.new("Attachment"), Instance.new("Attachment")
+	top.Position, bottom.Position = Vector3.yAxis * 0.4, Vector3.yAxis * -0.4
+	top.Parent, bottom.Parent = orb, orb
+	local trail = Instance.new("Trail")
+	trail.Attachment0, trail.Attachment1 = top, bottom
+	trail.Color = ColorSequence.new(ENERGY, GOLD)
+	trail.LightEmission = 1
+	trail.Transparency = NumberSequence.new(0.2, 1)
+	trail.WidthScale = NumberSequence.new(1, 0)
+	trail.Lifetime = 0.18
+	trail.FaceCamera = true
+	trail.Parent = orb
+	EffectParts.sound(from, SHOT_SOUND, 0.25, 1.3)
+	local duration = math.max((to - from).Magnitude / SHOT_SPEED, 0.05)
 	local elapsed = 0
 	local connection: RBXScriptConnection
 	connection = RunService.Heartbeat:Connect(function(dt: number)
 		elapsed += dt
-		pebble.Position = from:Lerp(to, math.min(elapsed / duration, 1))
+		orb.Position = from:Lerp(to, math.min(elapsed / duration, 1))
 		if elapsed >= duration then
 			connection:Disconnect()
-			pebble:Destroy()
+			orb:Destroy()
+			EffectParts.burst(to, GOLD, 10, 4)
 		end
 	end)
+end
+
+-- No desenho, sai da esfera do estilingue.
+local function getMuzzle(root: BasePart): Vector3
+	local character = root.Parent
+	local tool = character and character:FindFirstChildOfClass("Tool")
+	local orb = tool and tool:FindFirstChild("Orb")
+	return if orb and orb:IsA("BasePart") then orb.Position else root.Position + Vector3.yAxis * 1.5
 end
 
 local function shoot()
@@ -101,7 +123,7 @@ local function shoot()
 		then aimWithMouse(arena)
 		else aimAlone(arena, root.Position)
 	if target then
-		Slingshot.showShot(root.Position + Vector3.yAxis * 1.5, target)
+		Slingshot.showShot(getMuzzle(root), target)
 		task.spawn(request, "ShootSlingshot", target)
 	end
 end

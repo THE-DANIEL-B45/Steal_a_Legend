@@ -1,6 +1,16 @@
 --!strict
+-- Um bastão por rebirth: o primeiro é o de quem ainda não fez nenhum. A aparência fica em server/Chase/createBat.
+export type Bat = { name: string, short: string, cooldownSeconds: number }
+
+local bats: { Bat } = {
+	{ name = "Bastão de Madeira", short = "Madeira", cooldownSeconds = 3 },
+	{ name = "Bastão de Prata", short = "Prata", cooldownSeconds = 2.5 }, -- [TESTAR]
+	{ name = "Bastão de Ouro", short = "Ouro", cooldownSeconds = 2 }, -- [TESTAR]
+	{ name = "Bastão Divino", short = "Divino", cooldownSeconds = 1.5 }, -- [TESTAR]
+}
+
 return table.freeze({
-	batCooldownSeconds = 3,
+	bats = bats,
 	batRange = 7, -- [TESTAR]
 	knockdownSeconds = 1.5, -- [TESTAR] vale para bastão e guardião
 
