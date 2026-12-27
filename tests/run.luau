@@ -482,10 +482,17 @@ test("tutorial avança e volta conforme o estado do jogador", function()
 	expect("done")
 end)
 
--- Fuga em linha reta, sem desviar da investida. Devolve true se o jogador chegou à zona segura.
+-- O que a criatura seguidora de quem chega a cada região costuma dar.
+local PETS = { 1 }
+for regionId = 2, #RegionConfig do
+	PETS[regionId] = Formulas.followerMultiplier({ regionId = regionId - 1, rarity = "Incomum" })
+end
+
+-- `velocidade` é a do jogador. Fuga em linha reta, sem desviar da investida. Devolve true se o jogador chegou à zona segura.
 local function escapes(regionId, velocidade, walkSpeed)
 	local dt = 1 / 60
 	-- Ovo da frente do arco, o mais perto da saída.
+	velocidade *= PETS[regionId] -- com uma criatura Incomum da região anterior
 	local remaining = (regionId - 1) * WorldConfig.regionLength
 		+ WorldConfig.guardianOffsetInRegion
 		- WorldConfig.eggRadius
@@ -513,22 +520,20 @@ local function escapes(regionId, velocidade, walkSpeed)
 	return true
 end
 
-test("no requisito escapa; muito abaixo é alcançado", function()
-	assert(escapes(1, 5, 16), "região 1 com 5")
-	assert(escapes(2, 200, 16), "região 2 com 200")
-	assert(not escapes(2, 5, 16), "região 2 com 5")
-	assert(not escapes(2, 120, 16), "região 2 com 120")
-	assert(escapes(3, 1000, 16), "região 3 com 1000")
-	assert(not escapes(3, 200, 16), "região 3 com 200")
-	assert(not escapes(3, 600, 16), "região 3 com 600")
-	assert(escapes(4, 5000, 16), "região 4 com 5000")
-	assert(not escapes(4, 1000, 16), "região 4 com 1000")
-	assert(escapes(5, 25000, 16), "região 5 com 25000")
-	assert(not escapes(5, 5000, 16), "região 5 com 5000")
-	assert(escapes(6, 120000, 16), "região 6 com 120000")
-	assert(not escapes(6, 25000, 16), "região 6 com 25000")
-	assert(escapes(7, 600000, 16), "região 7 com 600000")
-	assert(not escapes(7, 120000, 16), "região 7 com 120000")
+-- A Velocidade do jogador, sem a criatura, com que ele chega ao requisito.
+local function baseRequirement(regionId)
+	return RegionConfig[regionId].requirement / PETS[regionId]
+end
+
+test("no requisito escapa; com o que bastava na região anterior é alcançado", function()
+	for regionId = 1, #RegionConfig do
+		local needed = baseRequirement(regionId)
+		assert(escapes(regionId, needed, Formulas.walkSpeed(needed)), `região {regionId}`)
+		if regionId > 1 then
+			local before = baseRequirement(regionId - 1)
+			assert(not escapes(regionId, before, Formulas.walkSpeed(before)), `região {regionId} com {before}`)
+		end
+	end
 end)
 
 test("no requisito o guardião é um pouco mais lento, mas não para", function()
@@ -546,14 +551,14 @@ end)
 -- Com o rebirth que o jogador costuma ter ao treinar para cada região.
 test("esteira: tempo entre regiões com o nível e o rebirth de cada uma", function()
 	local rebirths = { [3] = 0, [4] = 1, [5] = 2, [6] = 2, [7] = 3 }
-	local minutes = { [3] = { 3, 6 }, [4] = { 5, 10 }, [5] = { 8, 14 }, [6] = { 22, 35 }, [7] = { 28, 40 } }
+	local minutes = { [3] = { 3, 6 }, [4] = { 5, 10 }, [5] = { 8, 14 }, [6] = { 22, 37 }, [7] = { 28, 40 } }
 	for regionId, range in minutes do
 		local _, multiplier = Formulas.rebirthMultipliers(rebirths[regionId])
-		local distance = RegionConfig[regionId].requirement - RegionConfig[regionId - 1].requirement
+		local distance = baseRequirement(regionId) - baseRequirement(regionId - 1)
 		local time = distance / SpeedConfig.treadmillLevels[regionId].gainPerSecond / multiplier / 60
 		assert(time >= range[1] and time <= range[2], `região {regionId}: {time} min`)
 	end
-	local last = RegionConfig[7].requirement - RegionConfig[6].requirement
+	local last = baseRequirement(7) - baseRequirement(6)
 	assert(last / SpeedConfig.treadmillLevels[7].gainPerSecond / 3600 > 4, "dá para dispensar o rebirth")
 end)
 
@@ -605,6 +610,10 @@ test("pancada do Oni: alcança quem corre reto e deixa espaço entre os rastros"
 	local quake = GuardianConfig.quake
 	local reach = quake.speedScale / (quake.speedScale - 1) -- x a distância na hora da pancada
 	assert(quake.lengthScale > reach, "acaba antes de alcançar")
+	-- Quem sai correndo do ninho no movimento máximo, com o Oni 1 s atrás, também é alcançado.
+	local speed = Formulas.walkSpeed(math.huge)
+	local lead = WorldConfig.eggRadius + speed * GuardianConfig.wakeSeconds
+	assert(speed * quake.speedScale * quake.maxSeconds > lead * reach, "acaba antes de alcançar quem corre a 5x")
 	local angle = math.rad(quake.sideDegrees)
 	local half = quake.width / 2 + quake.hitMargin
 	local nearest = 10 * reach -- jogador a 10 studs do Oni
@@ -632,23 +641,64 @@ test("prêmios de dinheiro rápidos não passam de alguns minutos de renda", fun
 	assert(early <= 180, `{early} s de renda nos primeiros 5 min`)
 end)
 
-test("Velocidade não altera o movimento; seguidor altera", function()
-	near(Formulas.walkSpeed(nil), 16)
-	near(Formulas.walkSpeed(2), 19.2)
+test("movimento cresce com a Velocidade, de 1x a 5x", function()
+	near(Formulas.walkMultiplier(0), 1)
+	near(Formulas.walkMultiplier(5), 1)
+	near(Formulas.walkMultiplier(200), 1.5)
+	near(Formulas.walkMultiplier(600_000), 5)
+	near(Formulas.walkMultiplier(1e12), 5)
+	near(Formulas.walkSpeed(600_000), 80)
+	local last = 1
+	for exponent = 1, 60 do
+		local multiplier = Formulas.walkMultiplier(5 * 1.22 ^ exponent)
+		assert(multiplier >= last, `caiu em {exponent}`)
+		last = multiplier
+	end
 end)
 
-local function minimumToEscape(walkSpeed)
-	for velocidade = 0, 200 do
-		if escapes(2, velocidade, walkSpeed) then
-			return velocidade
+test("criatura seguidora: x10 é só a melhor, e cresce com a raridade e a região", function()
+	near(Formulas.followerMultiplier(nil), 1)
+	local best = 0
+	for _, creature in CreatureConfig do
+		local multiplier = Formulas.followerMultiplier(creature)
+		assert(multiplier > 1 and (multiplier < 10 or creature.id == "kitsune"), creature.id)
+		best = math.max(best, multiplier)
+	end
+	near(best, 10)
+	for regionId = 1, #RegionConfig do
+		local previous = 0
+		for _, rarity in EggConfig.rarities do
+			local multiplier = Formulas.followerMultiplier({ regionId = regionId, rarity = rarity.id })
+			assert(multiplier > previous, `{regionId} {rarity.id}`)
+			previous = multiplier
+			if regionId > 1 then
+				assert(multiplier > Formulas.followerMultiplier({ regionId = regionId - 1, rarity = rarity.id }))
+			end
 		end
 	end
-	return nil
-end
-local slow, fast = minimumToEscape(16), minimumToEscape(19.2)
-print(`Região 2: escapa a partir de {slow} (sem seguidor) e {fast} (seguidor 1,2x)`)
-test("seguidor quase não muda a fuga", function()
-	near(fast, slow, 10)
+end)
+
+test("nem a melhor criatura de uma região deixa pular a seguinte", function()
+	for regionId = 2, #RegionConfig - 1 do
+		local best = Formulas.followerMultiplier({ regionId = regionId - 1, rarity = "Mítico" })
+		local base = RegionConfig[regionId].requirement / best
+		assert(base * best < RegionConfig[regionId + 1].requirement / 3, `região {regionId}`)
+	end
+end)
+
+-- Correndo mais, a fuga dura menos e o guardião tem menos tempo para chegar.
+test("bem abaixo do requisito é alcançado, com o movimento que o jogador tem", function()
+	local parts = {}
+	for regionId = 2, #RegionConfig do
+		local needed = baseRequirement(regionId)
+		local fraction = 0
+		while not escapes(regionId, needed * fraction, Formulas.walkSpeed(needed * fraction)) do
+			fraction += 0.01
+		end
+		table.insert(parts, string.format("%d: %.0f%%", regionId, fraction * 100))
+		assert(fraction >= 0.7 and fraction <= 1, `região {regionId}: {fraction}`)
+	end
+	print(`Escapa em linha reta a partir desta parte do requisito: {table.concat(parts, ", ")}`)
 end)
 
 test("chefe: vence em 1 min sem parar; metade do tempo atirando basta", function()

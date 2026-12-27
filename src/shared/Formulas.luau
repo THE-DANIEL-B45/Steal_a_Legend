@@ -416,14 +416,41 @@ function Formulas.nightDarkness(isNight: boolean, left: number): (number, boolea
 	return math.max(dusk, dawn), dawn > dusk
 end
 
--- Movimento real do personagem. A Velocidade (atributo) nunca entra aqui.
-function Formulas.walkSpeed(followerRegionId: number?): number
-	local multiplier = if followerRegionId then RegionConfig[followerRegionId].moveMultiplier else 1
-	return PlayerConfig.baseWalkSpeed * multiplier
+-- Quanto a criatura seguidora multiplica a Velocidade, com uma casa decimal. Só vale contra os guardiões.
+function Formulas.followerMultiplier(follower: { regionId: number, rarity: string }?): number
+	if not follower then
+		return 1
+	end
+	local scale = find(EggConfig.rarities :: any, follower.rarity).velocidadeScale
+	return math.round(RegionConfig[follower.regionId].velocidadeMultiplier * scale * 10) / 10
+end
+
+-- Movimento em relação ao inicial. `velocidade` é a do jogador, sem a criatura seguidora.
+function Formulas.walkMultiplier(velocidade: number): number
+	local points = SpeedConfig.walkPoints
+	local previous = points[1]
+	if velocidade <= previous.velocidade then
+		return previous.multiplier
+	end
+	for index = 2, #points do
+		local point = points[index]
+		if velocidade < point.velocidade then
+			-- Em escala logarítmica, porque a Velocidade cresce em múltiplos.
+			local progress = math.log(velocidade / previous.velocidade) / math.log(point.velocidade / previous.velocidade)
+			return previous.multiplier + (point.multiplier - previous.multiplier) * progress
+		end
+		previous = point
+	end
+	return previous.multiplier
+end
+
+-- Movimento real do personagem, em studs/s.
+function Formulas.walkSpeed(velocidade: number): number
+	return PlayerConfig.baseWalkSpeed * Formulas.walkMultiplier(velocidade)
 end
 
 -- Velocidade do guardião em studs/s. `walkSpeed` é a do perseguido correndo, mesmo que ele esteja parado:
--- assim quem para é alcançado.
+-- assim quem para é alcançado. `velocidade` já vem com o multiplicador da criatura seguidora.
 function Formulas.guardianSpeed(walkSpeed: number, velocidade: number, requirement: number): number
 	if velocidade >= requirement then
 		return walkSpeed * GuardianConfig.reachedSpeedScale

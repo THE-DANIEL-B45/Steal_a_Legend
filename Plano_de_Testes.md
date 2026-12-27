@@ -188,6 +188,15 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [2+] Uma luta inteira contra a Medusa com metade da vida (só a regra foi testada).
 - [ ] [Você] O tamanho do templo e a transparência estão bons jogando.
 
+## Velocidade muda o andar (27/12/2026)
+- [x] [Claude] O andar sobe com a Velocidade, de 16 a 80 studs/s, e a criatura não o muda.
+- [x] [Claude] A tela mostra o multiplicador da criatura ("600K x10").
+- [x] [Claude] Regiões 3 a 7, com a Velocidade típica: com uma criatura Incomum da região anterior escapa; sem ela é alcançado.
+- [x] [Claude] Pedras, tentáculos, veneno, portais e pancada continuam desviáveis nas velocidades novas.
+- [x] [Claude] Dentro do templo (escada incluída) o andar fica em 1x, e volta a 5x ao sair.
+- [ ] [Você] Controlar o personagem a 5x, no corredor e na praça, no computador e no celular.
+- [ ] [2+] Ver outro jogador andando a 5x, com a criatura atrás dele.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.

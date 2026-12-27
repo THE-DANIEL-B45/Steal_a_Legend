@@ -133,7 +133,6 @@ end
 -- `id` nil = nenhum seguidor.
 local function changeFollower(player: Player, data: Types.PlayerData, id: string?)
 	data.followerId = id
-	services.SpeedService.refreshWalkSpeed(player)
 	showFollower(player, data)
 end
 
@@ -637,11 +636,6 @@ function TempleService.setFighter(player: Player, creature: Types.Creature?)
 		fighters[player] = creature
 		showFollower(player, data)
 	end
-end
-
-function TempleService.getFollowerRegion(player: Player): number?
-	local follower = TempleService.getFollower(player)
-	return follower and follower.regionId
 end
 
 return TempleService

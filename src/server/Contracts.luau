@@ -69,7 +69,6 @@ export type TempleService = Service & {
 	-- `ignoreLimit`: prêmios que o jogador não escolhe quando receber entram mesmo com a mochila cheia.
 	addEgg: (player: Player, regionId: number, rarity: string, modifier: string, ignoreLimit: boolean?) -> boolean,
 	hasInventorySpace: (player: Player) -> boolean,
-	getFollowerRegion: (player: Player) -> number?,
 	getFollower: (player: Player) -> Types.Creature?,
 	sendFollower: (player: Player, target: CFrame) -> (), -- deixa o jogador e vai até lá
 	recallFollower: (player: Player) -> (), -- volta para trás do jogador
@@ -83,15 +82,16 @@ export type TempleService = Service & {
 }
 
 export type SpeedService = Service & {
-	getVelocidade: (player: Player) -> number,
+	getVelocidade: (player: Player) -> number, -- sem a criatura seguidora
+	getChaseVelocidade: (player: Player) -> number, -- com ela; é a que os guardiões comparam
 	addVelocidade: (player: Player, amount: number) -> (),
 	getGainPerSecond: (player: Player) -> number, -- com o rebirth e os passes, sem os bônus temporários
 	getMultiplier: (player: Player) -> number, -- só a parte do rebirth e dos passes
 	reset: (player: Player) -> (), -- Velocidade e nível da esteira
 	getBubbleBonusEndsAt: (player: Player) -> number?,
 	getWalkSpeed: (player: Player) -> number,
-	refreshWalkSpeed: (player: Player) -> (), -- após trocar seguidor, nascer ou levantar
-	setFixedWalkSpeed: (player: Player, speed: number?) -> (), -- ignora o seguidor; nil = volta ao normal
+	refreshWalkSpeed: (player: Player) -> (), -- após nascer, cair ou levantar
+	setFixedWalkSpeed: (player: Player, speed: number?) -> (), -- ignora a Velocidade; nil = volta ao normal
 }
 
 export type EggService = Service & {

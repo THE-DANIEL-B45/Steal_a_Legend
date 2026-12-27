@@ -7,7 +7,6 @@ local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
-local RegionConfig = require(Shared.Config.RegionConfig)
 local StoreConfig = require(Shared.Config.StoreConfig)
 local Types = require(Shared.Types)
 
@@ -34,8 +33,7 @@ local function describe(current: Types.PlayerState): string
 end
 
 local function describeCreature(creature: Types.Creature): string
-	local move = string.gsub(tostring(RegionConfig[creature.regionId].moveMultiplier), "%.", ",")
-	return `{ItemText.details(creature)}\nMovimento {move}x`
+	return `{ItemText.details(creature)}\nVelocidade x{Formulas.followerMultiplier(creature)} ao seguir você`
 end
 
 local function describeEgg(egg: Types.Egg): string

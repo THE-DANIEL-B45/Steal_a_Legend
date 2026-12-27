@@ -46,7 +46,9 @@ function Quake.start(player: Player, root: BasePart, guardianPosition: Vector3, 
 	local ahead = corridor.clamp(target + root.AssemblyLinearVelocity * flat * config.warningSeconds, 1)
 	local offset = ahead - origin
 	local forward = if offset.Magnitude > 0.1 then offset.Unit else Vector3.zAxis
-	local length = math.clamp(offset.Magnitude * config.lengthScale, config.minLength, config.maxLength)
+	local speed = walkSpeed * config.speedScale
+	local maxLength = math.max(config.minLength, speed * config.maxSeconds)
+	local length = math.clamp(offset.Magnitude * config.lengthScale, config.minLength, maxLength)
 
 	local trails: { Trail } = {}
 	for _, degrees in { 0, -config.sideDegrees, config.sideDegrees } do
@@ -57,7 +59,7 @@ function Quake.start(player: Player, root: BasePart, guardianPosition: Vector3, 
 		strikesAt = Workspace:GetServerTimeNow() + config.warningSeconds,
 		origin = origin,
 		trails = trails,
-		speed = walkSpeed * config.speedScale,
+		speed = speed,
 	}
 	Remotes.event("QuakeStruck"):FireAllClients(player.UserId, volley.strikesAt, origin, trails, volley.speed)
 	return volley

@@ -12,7 +12,7 @@ return table.freeze({
 	minExtraSpeed = 0.05,
 
 	hitDistance = 5, -- [TESTAR]
-	recoverDistance = 20, -- [TESTAR] distância atrás do ladrão ao alcançá-lo de longe
+	recoverSeconds = 1.25, -- [TESTAR] ao alcançar um ladrão de longe, fica a este tempo de corrida atrás dele
 	rushSpeed = 150, -- [TESTAR] studs/s ao voltar ao ninho ou se aproximar de um ladrão distante
 	-- Do centro do guardião às bordas do corredor. Precisa ser menor que hitDistance, senão quem
 	-- corre encostado na parede nunca é atingido. [TESTAR]
@@ -107,6 +107,6 @@ return table.freeze({
 		depth = 4, -- da frente do rastro para trás, ainda acerta
 		lengthScale = 2.6, -- x a distância até o jogador na hora da pancada
 		minLength = 40,
-		maxLength = 90,
+		maxSeconds = 2.6, -- comprimento máximo, em segundos do rastro andando com o movimento do jogador
 	}),
 })

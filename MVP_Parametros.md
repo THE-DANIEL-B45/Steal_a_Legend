@@ -44,17 +44,21 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Distância da linha segura aos ovos da região 6 | 495 a 510, lado direito | Provisório |
 | Distância da linha segura aos ovos da região 7 | 585 a 600, lado esquerdo | Provisório |
 
-Com 7 regiões de 90 studs e multiplicador 2,2, ir e voltar pelo corredor inteiro leva cerca de 35 s, abaixo da meta de 1 minuto do GDD, que está marcada como [TESTAR].
+Com 7 regiões de 90 studs e movimento de 5x, ir e voltar pelo corredor inteiro leva cerca de 16 s, abaixo da meta de 1 minuto do GDD, que está marcada como [TESTAR].
 
 ## 3. Regiões (`RegionConfig`)
 
 | Parâmetro | Região 1 | Região 2 | Região 3 | Região 4 | Região 5 | Região 6 | Região 7 | Origem |
 |---|---|---|---|---|---|---|---|---|
 | Guardião | Ent Ancestral | Minotauro | Ciclope | Kraken | Jörmungandr | Esfinge | Oni | GDD |
-| Requisito de Velocidade | 5 | 200 | 1.000 | 5.000 | 25.000 | 120.000 | 600.000 | GDD [TESTAR] |
-| Multiplicador de movimento da criatura | 1,0 | 1,2 | 1,4 | 1,6 | 1,8 | 2,0 | 2,2 | GDD [TESTAR] |
+| Requisito de Velocidade, já com a criatura | 5 | 300 | 1.800 | 12.500 | 90.000 | 550.000 | 3.500.000 | GDD [TESTAR] |
+| Multiplicador de Velocidade da criatura Comum | 1,2 | 1,5 | 2 | 2,6 | 3,4 | 4,5 | 6 | GDD [TESTAR] |
 | Renda base por segundo (5x a cada região) | 10 | 50 | 250 | 1.250 | 6.250 | 31.250 | 156.250 | GDD [TESTAR] |
 | Ovos | 6 | 6 | 6 | 6 | 6 | 6 | 6 | GDD |
+
+O multiplicador da criatura cresce com a raridade (`velocidadeScale` em `EggConfig`): Comum 1, Incomum 1,1, Raro 1,2, Épico 1,3, Lendário 1,45 e Mítico 1,667. O resultado é arredondado para uma casa; só a Kitsune chega a x10. Qualidade e modificador não contam.
+
+Os requisitos subiram junto (eram 200, 1.000, 5.000, 25.000, 120.000 e 600.000), para o jogo não acelerar. Na simulação, a região 7 chega no minuto 167; antes da mudança, na mesma simulação, 169.
 
 ## 4. Ovos (`EggConfig`)
 
@@ -140,7 +144,7 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 | Alcance do golpe | 5 | Provisório |
 | Velocidade extra máxima abaixo do requisito | 120% | Provisório |
 | Velocidade extra mínima abaixo do requisito | 5% | Provisório |
-| Distância atrás do ladrão ao alcançá-lo de longe | 20 | Provisório |
+| Distância atrás do ladrão ao alcançá-lo de longe | 1,25 s do movimento dele (20 studs a 1x, 100 a 5x) | Provisório |
 | Velocidade ao voltar ao ninho ou alcançar um ladrão distante | 150 studs/s | Provisório |
 | Distância do guardião até as paredes | 3 | Provisório |
 | Tempo do jogador caído | 1,5 s | Provisório |
@@ -149,7 +153,7 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 **Fórmula provisória, abaixo do requisito:**
 velocidade do guardião = movimento do jogador × (1 + maior valor entre 5% e 120% × (1 − Velocidade ÷ requisito))
 
-Na conta, dá para escapar da região 2 em linha reta a partir de 168 de Velocidade, segundo a simulação em `tests/run.luau`, se o jogador correr no instante em que pega o ovo. No teste no Studio, com 200, um pequeno atraso já bastou para a investida acertar quem corre reto; quem desvia escapa.
+A Velocidade da fórmula já vem multiplicada pela criatura. Na conta, dá para escapar em linha reta com 92% do requisito na região 2 e de 83% a 86% nas outras, segundo a simulação em `tests/run.luau`, se o jogador correr no instante em que pega o ovo. No teste no Studio, com o requisito exato da região 2, um pequeno atraso já bastou para a investida acertar quem corre reto; quem desvia escapa.
 
 ### Investida do Minotauro
 | Parâmetro | Valor | Origem |
@@ -234,11 +238,20 @@ Não há outro aviso no chão: os próprios portais aparecem 2 s antes. Eles nã
 | Velocidade dos rastros | 2,2× o movimento do jogador | Provisório |
 | Largura | 6, com 0,5 de folga para cada lado | Provisório |
 | Parte do rastro que ainda acerta, atrás da frente | 4 | Provisório |
-| Comprimento | 2,6× a distância até o jogador, de 40 a 90 | Provisório |
+| Comprimento | 2,6× a distância até o jogador, de 40 studs a 2,6 s de rastro | Provisório |
 
 O rastro do meio mira onde o jogador vai estar se continuar reto. Os rastros param na parede e na linha segura.
 
 ## 7. Velocidade e esteira (`SpeedConfig`)
+
+Movimento conforme a Velocidade do jogador, sem a criatura (`walkPoints`); entre dois pontos, sobe aos poucos. Tudo [TESTAR]:
+
+| Velocidade | 5 | 200 | 1.000 | 5.000 | 25.000 | 120.000 | 600.000 ou mais |
+|---|---|---|---|---|---|---|---|
+| Movimento | 1x | 1,5x | 2x | 2,7x | 3,4x | 4,2x | 5x |
+| Studs por segundo | 16 | 24 | 32 | 43 | 54 | 67 | 80 |
+
+Dentro de qualquer templo, da escada ao fundo, o máximo é 1x (`templeWalkMultiplier`), por decisão do dono do jogo.
 
 | Nível | Ganho por segundo | Preço |
 |---|---|---|
@@ -429,7 +442,7 @@ Preços e "à venda" ficam no Creator Hub, não no código. Todos foram criados 
 | Dinheiro | 49 / 99 / 199 | 1.800 / 3.600 / 10.800 s de renda | 3753159558 / 3753159563 / 3753159568 |
 | Diamantes | 49 / 99 / 199 | 120 / 300 / 750 diamantes | 3753235242 / 3753235246 / 3753235250 |
 
-A Fênix Celestial é, no `CreatureConfig`, uma Comum Perfeita da região 3, só para render $500/s e dar 1,4x de movimento. Recibos guardados no save: os 100 últimos.
+A Fênix Celestial é, no `CreatureConfig`, uma Comum Perfeita da região 3, só para render $500/s e dar x2 de Velocidade. Recibos guardados no save: os 100 últimos.
 
 Minutos até a região 7 na simulação: 174 sem comprar; 150 com 2x Dinheiro; 157 com o VIP; 174 com os slots; 135 com os três passes; 158 com um pacote de 3 horas.
 

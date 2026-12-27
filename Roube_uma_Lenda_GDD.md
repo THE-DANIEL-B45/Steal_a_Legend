@@ -57,10 +57,10 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 ### Tempo de percurso
 | Meta                                               | Valor                          |
 | -------------------------------------------------- | ------------------------------ |
-| Ida e volta à última região, com criatura adequada | cerca de 1 minuto **[TESTAR]** |
+| Ida e volta à última região, com a Velocidade adequada     | cerca de 20 segundos **[TESTAR]** |
 | Limite máximo aceitável                            | 2 minutos **[TESTAR]**         |
 
-O comprimento do corredor e os multiplicadores de movimento devem ser calibrados juntos para cumprir essa meta.
+O comprimento do corredor e o movimento de cada Velocidade devem ser calibrados juntos para cumprir essa meta.
 
 ## 4. Ovos
 
@@ -195,32 +195,34 @@ Toda habilidade deve ter um aviso visual e sonoro antes de acertar, para o erro 
 
 ## 6. Velocidade
 
-Existem dois valores independentes:
+A **Velocidade** vem da esteira e das recompensas e faz duas coisas:
 
-| Valor | De onde vem | Para que serve |
+| Efeito | De onde vem | Para que serve |
 |---|---|---|
-| **Velocidade** (atributo) | Esteira e recompensas | Define se o guardião é mais rápido ou mais lento que o jogador na fuga. |
-| **Multiplicador de movimento** | Criatura que está seguindo | Faz o personagem andar de fato mais rápido. Não altera o atributo. |
+| **Movimento** | Só a Velocidade do jogador | Quanto o personagem anda de verdade: de 1x no começo a 5x na última região, que é o máximo. |
+| **Velocidade contra os guardiões** | Velocidade do jogador × criatura que está seguindo | Define se o guardião é mais rápido ou mais lento que o jogador na fuga. |
 
-O atributo pode chegar a números enormes, mas o movimento na tela nunca fica absurdo.
+**Dentro dos templos**, da escada ao fundo, todos andam a 1x, para ninguém ficar desenfreado lá.
+
+A criatura seguidora **não** muda o andar. O multiplicador dela aparece ao lado da Velocidade na tela ("600K x10"). Ele depende da região e da raridade: vai de x1.2 (Fada) a x10 (Kitsune, a melhor do jogo).
 
 ### Regra da perseguição
-- O guardião não tem uma velocidade fixa: cada um exige um **requisito de Velocidade**.
+- O guardião não tem uma velocidade fixa: cada um exige um **requisito de Velocidade**, comparado com a Velocidade já multiplicada pela criatura.
 - **Atingiu o requisito:** o guardião corre um pouco mais devagar que o jogador. Não alcança quem continua fugindo, mas alcança e golpeia quem para ou perde tempo.
 - **Abaixo do requisito:** o guardião se aproxima, e quanto maior a diferença, mais rápido ele chega.
 
-Calcular a velocidade do guardião em relação à velocidade de movimento atual do jogador. Assim o multiplicador da criatura encurta o percurso sem mudar o resultado da perseguição.
+Calcular a velocidade do guardião em relação à velocidade de movimento atual do jogador. Assim andar mais rápido encurta o percurso, e quem decide a perseguição continua sendo o requisito.
 
 ### Valores de referência **[TESTAR]**
-| Região | Requisito de Velocidade | Multiplicador de movimento da criatura |
-|---|---|---|
-| 1 | 5 | 1,0 |
-| 2 | 200 | 1,2 |
-| 3 | 1.000 | 1,4 |
-| 4 | 5.000 | 1,6 |
-| 5 | 25.000 | 1,8 |
-| 6 | 120.000 | 2,0 |
-| 7 | 600.000 | 2,2 |
+| Região | Requisito | Velocidade do jogador ao chegar (com uma criatura Incomum da região anterior) | Movimento | Criatura da região: Comum a Mítica |
+|---|---|---|---|---|
+| 1 | 5 | 5 | 1x | x1.2 a x2 |
+| 2 | 300 | 230 | 1,5x | x1.5 a x2.5 |
+| 3 | 1.800 | 1.060 | 2x | x2 a x3.3 |
+| 4 | 12.500 | 5.700 | 2,8x | x2.6 a x4.3 |
+| 5 | 90.000 | 31.000 | 3,5x | x3.4 a x5.7 |
+| 6 | 550.000 | 149.000 | 4,3x | x4.5 a x7.5 |
+| 7 | 3.500.000 | 700.000 | 5x | x6 a x10 |
 
 ### Esteira
 - Cada base tem uma. Em cima dela, o jogador ganha Velocidade por segundo.
@@ -289,7 +291,7 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - Só **uma** criatura segue o jogador por vez.
 - O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **F**.
 - Ela continua no slot, marcada como "Seguindo", e continua gerando dinheiro.
-- Aplica o multiplicador de movimento, quebra caixotes e luta no evento de chefe.
+- Multiplica a Velocidade contra os guardiões (seção 6), quebra caixotes e luta no evento de chefe.
 - Anda solto do jogador, no chão ou voando: demora um instante para segui-lo e passeia em volta quando ele para. O giro e o empurrão do jogador não o afetam.
 - **Voam** as criaturas com asas e o Djinn: Fada, Grifo, Pégaso, Harpia, Fênix, Dragão de Fogo, Dragão de Gelo, Valquíria, Tengu e Fênix Celestial. Ficam a uns 3 studs do chão **[TESTAR]**, também ao atacar um caixote ou o chefe. É só visual: não muda a velocidade nem o dano.
 

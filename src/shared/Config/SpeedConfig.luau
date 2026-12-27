@@ -14,7 +14,22 @@ local treadmillLevels: { TreadmillLevel } = {
 	{ gainPerSecond = 30, price = 50_000_000_000 },
 }
 
+-- Movimento conforme a Velocidade do jogador, sem a criatura; entre dois pontos, sobe aos poucos.
+-- Cada ponto é a Velocidade que ele costuma ter ao chegar a uma região. O último é o máximo. [TESTAR]
+export type WalkPoint = { velocidade: number, multiplier: number }
+local walkPoints: { WalkPoint } = {
+	{ velocidade = 5, multiplier = 1 },
+	{ velocidade = 200, multiplier = 1.5 },
+	{ velocidade = 1_000, multiplier = 2 },
+	{ velocidade = 5_000, multiplier = 2.7 },
+	{ velocidade = 25_000, multiplier = 3.4 },
+	{ velocidade = 120_000, multiplier = 4.2 },
+	{ velocidade = 600_000, multiplier = 5 },
+}
+
 return table.freeze({
+	walkPoints = walkPoints,
+	templeWalkMultiplier = 1, -- movimento máximo dentro dos templos, decidido
 	treadmillLevels = treadmillLevels,
 	bubbleMultiplier = 2,
 	bubbleBonusSeconds = 10,
