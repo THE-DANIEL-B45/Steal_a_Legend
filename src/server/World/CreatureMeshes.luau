@@ -30,7 +30,8 @@ local function build(creatureId: string, config: CreatureMeshConfig.CreatureMesh
 	root.Parent = model
 	model.PrimaryPart = root
 
-	for name in rig.pieces do
+	for _, piece in rig.pieces do
+		local name = piece.name
 		local part = asset:FindFirstChild(name, true)
 		while part and not part:IsA("MeshPart") do
 			part = part:FindFirstChildWhichIsA("MeshPart", true)
@@ -60,17 +61,30 @@ local function build(creatureId: string, config: CreatureMeshConfig.CreatureMesh
 	return model
 end
 
-function CreatureMeshes.load()
-	for creatureId, config in CreatureMeshConfig do
-		for attempt = 1, LOAD_ATTEMPTS do
-			local ok, result = pcall(build, creatureId, config)
-			if ok then
-				templates[creatureId] = result
-				break
-			end
-			warn(`[CreatureMeshes] {creatureId}, tentativa {attempt}: {result}`)
-			task.wait(attempt)
+local function load(creatureId: string, config: CreatureMeshConfig.CreatureMesh)
+	for attempt = 1, LOAD_ATTEMPTS do
+		local ok, result = pcall(build, creatureId, config)
+		if ok then
+			templates[creatureId] = result
+			return
 		end
+		warn(`[CreatureMeshes] {creatureId}, tentativa {attempt}: {result}`)
+		task.wait(1)
+	end
+end
+
+-- Todas ao mesmo tempo; só volta quando a última terminar.
+function CreatureMeshes.load()
+	local pending = 0
+	for creatureId, config in CreatureMeshConfig do
+		pending += 1
+		task.spawn(function()
+			load(creatureId, config)
+			pending -= 1
+		end)
+	end
+	while pending > 0 do
+		task.wait()
 	end
 end
 

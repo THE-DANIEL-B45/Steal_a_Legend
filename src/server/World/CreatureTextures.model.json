@@ -5,6 +5,11 @@
       "name": "fada",
       "className": "SurfaceAppearance",
       "properties": { "ColorMap": "rbxassetid://113701078148640" }
+    },
+    {
+      "name": "centauro",
+      "className": "SurfaceAppearance",
+      "properties": { "ColorMap": "rbxassetid://91359792235875" }
     }
   ]
 }

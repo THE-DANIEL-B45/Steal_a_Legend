@@ -5,7 +5,7 @@ local Workspace = game:GetService("Workspace")
 
 local CreatureRig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CreatureRig"))
 
-local EffectParts = require(script.Parent:WaitForChild("EffectParts"))
+local EffectParts = require(script.Parent.Parent:WaitForChild("EffectParts"))
 
 -- Diâmetros na unidade do Blender, como no arquivo da artista.
 local BALLS = {
@@ -23,11 +23,11 @@ local WAVE_THICKNESS = 0.01
 local WAVE_COLOR = Color3.fromRGB(255, 120, 235)
 local HIDDEN = 0.01 -- escala abaixo da qual o efeito some
 
-export type Orb = { folder: Folder, balls: { Part }, sparks: { Part }, wave: Part }
+export type Effect = { folder: Folder, balls: { Part }, sparks: { Part }, wave: Part }
 
 local MagicOrb = {}
 
-function MagicOrb.create(): Orb
+function MagicOrb.create(): Effect
 	local folder = Instance.new("Folder")
 	folder.Name = "MagicOrb"
 	folder.Parent = Workspace
@@ -37,7 +37,7 @@ function MagicOrb.create(): Orb
 		part.Transparency = 1
 		return part
 	end
-	local orb: Orb = { folder = folder, balls = {}, sparks = {}, wave = add(WAVE_COLOR) }
+	local orb: Effect = { folder = folder, balls = {}, sparks = {}, wave = add(WAVE_COLOR) }
 	orb.wave.Shape = Enum.PartType.Cylinder
 	for index, ball in BALLS do
 		orb.balls[index] = add(ball.color)
@@ -49,22 +49,11 @@ function MagicOrb.create(): Orb
 	return orb
 end
 
--- Posição e escala no instante `time`.
-local function sample(rig: CreatureRig.Rig, name: string, time: number): (Vector3, number)
-	local samples = rig.effects[name]
-	local position = time * rig.sampleRate
-	local index = math.min(math.floor(position) + 1, #samples)
-	local from, to = samples[index], samples[math.min(index + 1, #samples)]
-	local alpha = position % 1
-	return Vector3.new(from[1], from[2], from[3]):Lerp(Vector3.new(to[1], to[2], to[3]), alpha),
-		from[4] + (to[4] - from[4]) * alpha
-end
-
-function MagicOrb.update(orb: Orb, rig: CreatureRig.Rig, model: Model, time: number)
+function MagicOrb.update(orb: Effect, rig: CreatureRig.Rig, model: Model, time: number)
 	local origin = model:GetPivot()
 	local unit = CreatureRig.getScale(rig, model)
 
-	local at, size = sample(rig, "orb", time)
+	local at, size = CreatureRig.effect(rig, "orb", time)
 	local center = origin * CFrame.new(at * unit)
 	local visible = size > HIDDEN
 	for index, ball in BALLS do
@@ -83,7 +72,7 @@ function MagicOrb.update(orb: Orb, rig: CreatureRig.Rig, model: Model, time: num
 			* CFrame.Angles(turn, turn, 0)
 	end
 
-	local waveAt, waveSize = sample(rig, "wave", time)
+	local waveAt, waveSize = CreatureRig.effect(rig, "wave", time)
 	local diameter = math.max(0.05, WAVE_SIZE * waveSize * unit)
 	-- Some conforme cresce. O cilindro do Roblox tem o eixo em X; aqui ele aponta para a frente.
 	orb.wave.Transparency = if waveSize > HIDDEN then math.min(1, 0.6 + waveSize * 0.1) else 1
@@ -91,7 +80,7 @@ function MagicOrb.update(orb: Orb, rig: CreatureRig.Rig, model: Model, time: num
 	orb.wave.CFrame = origin * CFrame.new(waveAt * unit) * CFrame.Angles(0, math.pi / 2, 0)
 end
 
-function MagicOrb.destroy(orb: Orb)
+function MagicOrb.destroy(orb: Effect)
 	orb.folder:Destroy()
 end
 

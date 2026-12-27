@@ -150,7 +150,10 @@ local function walk(follower: Follower, position: Vector3, goal: Vector3, speed:
 	CreatureAnimator.play(follower.model, "move")
 	turnTo(follower, offset, dt)
 	follower.walked += step
-	local hop = math.abs(math.sin(follower.walked / HOP_LENGTH * math.pi)) * HOP_HEIGHT
+	-- Quem tem animação de andar não precisa do pulinho.
+	local hop = if follower.model:GetAttribute("Rig")
+		then 0
+		else math.abs(math.sin(follower.walked / HOP_LENGTH * math.pi)) * HOP_HEIGHT
 	place(follower, position + offset.Unit * step, hop, dt)
 	return false
 end

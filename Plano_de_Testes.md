@@ -149,6 +149,13 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] No celular, sem travar com várias fadas na base.
 - [ ] [Você] Aparece certa no jogo publicado.
 
+## Centauro da artista
+- [x] [Claude] Parado no slot, galopando ao seguir e atacando um caixote de verdade.
+- [x] [Claude] Pisão com anel e terra no chão; cotovelos dobram sem buraco.
+- [x] [Claude] Com os quatro modificadores; a Fada continua igual.
+- [ ] [Você] Tamanho e ataque em uma partida normal, e contra a Medusa.
+- [ ] [Você] No celular, sem travar com várias criaturas da artista na base.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.
