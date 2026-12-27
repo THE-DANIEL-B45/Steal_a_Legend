@@ -8,6 +8,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage.Shared
 local Contracts = require(script.Parent.Parent.Contracts)
 local CrateConfig = require(Shared.Config.CrateConfig)
+local DiamondConfig = require(Shared.Config.DiamondConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local RegionConfig = require(Shared.Config.RegionConfig)
@@ -130,6 +131,9 @@ local function breakCrate(crate: Crate)
 	local prize: Types.Prize = if random:NextNumber() < CrateConfig.moneyChance
 		then { moneySeconds = CrateConfig.rewardSeconds }
 		else { velocidadeSeconds = CrateConfig.rewardSeconds }
+	if random:NextNumber() < DiamondConfig.crateChance then
+		prize.diamonds = DiamondConfig.crateDiamonds
+	end
 	local winners = Formulas.crateWinners(crate.damage, crate.maxHealth)
 	for player in crate.damage do
 		if player.Parent ~= Players then

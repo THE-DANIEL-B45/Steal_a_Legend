@@ -23,6 +23,7 @@ export type WorldService = Service & {
 	getCollectButton: (player: Player) -> BasePart?,
 	getShopCounter: () -> BasePart,
 	getBoard: () -> BasePart, -- placar de Velocidade; a face Back é a frente
+	getAmuletCounter: () -> BasePart,
 	getPodium: () -> { BasePart }, -- degraus do 1º, do 2º e do 3º
 	getEggCFrames: (regionId: number) -> { CFrame },
 	getTutorialEggCFrame: (regionId: number) -> CFrame,
@@ -168,6 +169,17 @@ export type FriendService = Service & {
 	setFriendsForTest: (a: Player, b: Player, value: boolean) -> (),
 }
 
+-- Moeda dos amuletos. O rebirth não mexe nela.
+export type DiamondService = Service & {
+	add: (player: Player, amount: number) -> (),
+	trySpend: (player: Player, amount: number) -> boolean,
+	collect: (player: Player) -> (), -- o que as criaturas encontraram; chamado no botão verde
+}
+
+export type AmuletService = Service & {
+	getMultiplier: (player: Player, kind: "money" | "treadmill") -> number, -- 1 sem amuleto
+}
+
 export type PlaytimeService = Service & {
 	getStartedAt: (player: Player) -> number?,
 }
@@ -207,6 +219,8 @@ export type Services = {
 	BoostService: BoostService,
 	RebirthService: RebirthService,
 	FriendService: FriendService,
+	DiamondService: DiamondService,
+	AmuletService: AmuletService,
 	StoreService: StoreService,
 	PlaytimeService: PlaytimeService,
 	DailyService: DailyService,

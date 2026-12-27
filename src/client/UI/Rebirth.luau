@@ -111,7 +111,7 @@ function Rebirth.start()
 		"Você mantém",
 		Kit.colors.text,
 		"O templo inteiro: slots, criaturas e ovos, que continuam chocando.\n"
-			.. "Também a mochila, o Índice, as recompensas e as compras com Robux."
+			.. "Também a mochila, os diamantes, os amuletos, o Índice, as recompensas e as compras com Robux."
 	)
 	button = Kit.button(window.body, "", UDim2.new(1, 0, 0, 52), Kit.colors.buy, press)
 end

@@ -15,6 +15,8 @@ local FUNCTIONS = {
 	"BuySlots", -- TempleService ()
 	"BuyTreadmill", -- SpeedService ()
 	"Rebirth", -- RebirthService ()
+	"BuyAmulet", -- AmuletService (id: string) AmuletConfig
+	"EquipAmulet", -- AmuletService (id: string) o que já está equipado é tirado
 	"ClickBubble", -- SpeedService (bubbleId: number)
 	"SwingBat", -- CombatService ()
 	"Parry", -- CombatService ()

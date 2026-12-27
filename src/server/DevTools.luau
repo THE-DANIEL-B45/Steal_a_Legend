@@ -50,6 +50,10 @@ function DevTools.create(services: { [string]: any })
 		services.EconomyService.addMoney(player, amount)
 	end
 
+	function commands.giveDiamonds(player: Player, amount: number)
+		services.DiamondService.add(player, amount)
+	end
+
 	function commands.giveVelocidade(player: Player, amount: number)
 		services.SpeedService.addVelocidade(player, amount)
 	end

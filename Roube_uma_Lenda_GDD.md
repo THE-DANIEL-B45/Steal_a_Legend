@@ -34,7 +34,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 ### Spawn (zona segura)
 - Praça retangular com **8 templos** lado a lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
 - Cada base tem templo, slots, esteira e botão verde de coleta.
-- Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão** **[FASE 3]**.
+- Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e, depois, a **máquina de fusão** **[FASE 3]**.
 - Do outro lado da entrada ficam o quadro de Velocidade e, na frente dele, o pódio dos três maiores velocistas (seção 12).
 - A foto e o nome do dono flutuam em cima de cada base ocupada.
 - Uma linha no chão separa o spawn do corredor.
@@ -343,7 +343,7 @@ Depois das serpentes, a sequência recomeça.
 - O dano é proporcional à renda da criatura: 1.000/s causa 100 de dano por segundo **[TESTAR]**.
 - **Vida:** uma criatura Comum da região, sem bônus, leva cerca de **15 segundos** **[TESTAR]** sozinha. As mais fortes quebram mais rápido.
 - **Recompensa:** dinheiro ou Velocidade, sorteado meio a meio. O prêmio depende da **região do caixote**: **1 minuto** **[TESTAR]** da renda, ou da esteira, de um jogador típico dali (a renda de 8 criaturas Comuns da região). O rebirth e os outros multiplicadores de cada jogador continuam valendo. Antes, todas as regiões pagavam igual, e ninguém tinha motivo para avançar. Em dinheiro, a região 5 paga 625 vezes a região 1.
-- **[FASE 3]** Também há **20%** **[TESTAR]** de chance de vir 2 diamantes.
+- Também há **20%** **[TESTAR]** de chance de vir 2 diamantes.
 - **Vários jogadores:** quem causou pelo menos **15% do dano** **[TESTAR]** ganha o prêmio inteiro, sem dividir. Quem ficou abaixo recebe um aviso. Se ninguém chegar a 15%, por haver muita gente no mesmo caixote, todos que ajudaram ganham.
 - Bloqueado durante o tutorial. Os caixotes continuam no lugar depois da noite.
 
@@ -361,7 +361,7 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 | Criaturas, caixotes, chefe, Índice, venda de criaturas, recompensas | Slots, templo, esteira |
 
 
-### Diamantes e amuletos [FASE 3]
+### Diamantes e amuletos
 **Diamantes**
 - Cada criatura em um slot tem **10% de chance por minuto** de gerar 1 diamante **[TESTAR]**, só com o jogador no jogo. São coletados no botão verde, junto com o dinheiro.
 - Caixotes têm 20% de chance de dar 2. Com 8 slots, são cerca de 50 por hora; com 12, cerca de 75.
@@ -371,13 +371,13 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 
 | Amuleto | Multiplicador **[TESTAR]** | Diamantes **[TESTAR]** |
 |---|---|---|
-| 1 | 1,2x | 120 |
-| 2 | 1,4x | 300 |
-| 3 | 1,6x | 700 |
-| 4 | 1,8x | 1.500 |
-| 5 | 2x | 3.000 |
+| 1 | 1,2x | 75 |
+| 2 | 1,4x | 190 |
+| 3 | 1,6x | 450 |
+| 4 | 1,8x | 950 |
+| 5 | 2x | 1.900 |
 
-- Um de cada tipo equipado por vez.
+- Um de cada tipo equipado por vez. Ao comprar um melhor que o atual, ele já entra equipado. Pode-se comprar em qualquer ordem.
 - **Multiplicam** com o rebirth e os passes: 8x de rebirth com um amuleto de 2x dá 16x.
 - O rebirth não tira diamantes nem amuletos.
 
@@ -460,7 +460,7 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 | Pacote Inicial | Uma vez por jogador | 99 | Fênix Celestial, 5 minutos de renda em dinheiro e 10 minutos de 2x. |
 | Dinheiro | Pacotes | 49 / 99 / 199 | 30 minutos, 1 hora ou 3 horas da renda do jogador. |
 | 2x por 30 minutos | Pacote | 39 | Dobra dinheiro e Velocidade. Só corre com o jogador no jogo. |
-| Diamantes **[FASE 3]** | Pacotes | 49 / 99 / 199 | 120, 300 ou 750 diamantes. |
+| Diamantes | Pacotes | 49 / 99 / 199 | 120, 300 ou 750 diamantes. |
 
 - **Fênix Celestial:** exclusiva do Pacote Inicial. Branca e dourada, com asas brilhantes e uma coroa de luz, e deixa um rastro de fogo por onde passa. Vem sempre Perfeita e rende **$500/s**, tudo mostrado antes da compra. Não sai de ovos, não pode ser vendida, não conta para a "região mais distante" dos prêmios e tem uma seção própria no Índice.
 - A loja fica em um botão na tela. Mostra o preço que o Roblox cobra daquele jogador e avisa que o rebirth zera o dinheiro. Só vende depois do tutorial.

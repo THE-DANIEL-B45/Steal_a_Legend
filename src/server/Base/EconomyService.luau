@@ -35,13 +35,14 @@ local function step(player: Player, state: State)
 	local income = EconomyService.getIncome(player)
 	data.pendingMoney += income * services.BoostService.getMultiplier(player) * seconds
 
+	local collecting = now - state.collectedAt >= UPDATE_SECONDS
+		and isStandingOn(player, services.WorldService.getCollectButton(player))
+	if collecting then
+		services.DiamondService.collect(player)
+	end
 	-- Só reais inteiros vão para o saldo; a fração continua pendente.
 	local amount = math.floor(data.pendingMoney)
-	if
-		amount > 0
-		and now - state.collectedAt >= UPDATE_SECONDS
-		and isStandingOn(player, services.WorldService.getCollectButton(player))
-	then
+	if collecting and amount > 0 then
 		data.pendingMoney -= amount
 		state.collectedAt = now
 		state.sentAt = now
@@ -110,6 +111,7 @@ end
 function EconomyService.getMultiplier(player: Player): number
 	local multiplier = services.RebirthService.getMultipliers(player)
 	multiplier *= services.FriendService.getMultiplier(player)
+	multiplier *= services.AmuletService.getMultiplier(player, "money")
 	if services.StoreService.ownsPass(player, "doubleMoney") then
 		multiplier *= StoreConfig.moneyMultiplier
 	end

@@ -17,6 +17,7 @@ local Types = require(Shared.Types)
 local bindRemote = require(script.Parent.bindRemote)
 local FollowerModel = require(script.Parent.FollowerModel)
 local InventoryTools = require(script.Parent.InventoryTools)
+local isNear = require(script.Parent.isNear)
 
 -- O que está desenhado em um slot. Só ovos têm timer.
 type Display = { itemId: string, model: Model, timer: TextLabel? }
@@ -151,15 +152,9 @@ local function getIncome(creature: Types.Creature): number
 	return Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
 end
 
--- Perto o bastante do slot? Conferido pela posição no servidor.
 local function isNearSlot(player: Player, slot: number): boolean
-	local character = player.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local cframe = services.WorldService.getSlotCFrame(player, slot)
-	if not cframe or not root or not root:IsA("BasePart") then
-		return false
-	end
-	return (root.Position - cframe.Position).Magnitude <= EconomyConfig.slotDistance + EconomyConfig.slotTolerance
+	return cframe ~= nil and isNear(player, cframe.Position, EconomyConfig.slotDistance + EconomyConfig.slotTolerance)
 end
 
 -- Dados do jogador, se ele puder usar esse slot agora; senão, o motivo.
@@ -328,13 +323,8 @@ local function equipBest(player: Player): Types.Result
 end
 
 local function isNearShop(player: Player): boolean
-	local character = player.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if not root or not root:IsA("BasePart") then
-		return false
-	end
-	local distance = (root.Position - services.WorldService.getShopCounter().Position).Magnitude
-	return distance <= EconomyConfig.shopDistance + EconomyConfig.shopTolerance
+	local counter = services.WorldService.getShopCounter().Position
+	return isNear(player, counter, EconomyConfig.shopDistance + EconomyConfig.shopTolerance)
 end
 
 local function sellItem(player: Player, itemId: any): Types.Result

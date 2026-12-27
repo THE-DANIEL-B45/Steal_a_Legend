@@ -72,6 +72,9 @@ function RewardService.givePrize(player: Player, prize: Types.Prize, crateRegion
 	if prize.velocidadeSeconds then
 		speed.addVelocidade(player, Formulas.velocidadeReward(gain, prize.velocidadeSeconds))
 	end
+	if prize.diamonds then
+		services.DiamondService.add(player, prize.diamonds)
+	end
 	if prize.boostSeconds then
 		services.BoostService.add(player, prize.boostSeconds)
 	end

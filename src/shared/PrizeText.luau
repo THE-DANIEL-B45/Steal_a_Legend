@@ -36,6 +36,9 @@ function PrizeText.describe(prize: Types.Prize, incomePerSecond: number, gainPer
 		local amount = Formulas.velocidadeReward(gainPerSecond, prize.velocidadeSeconds)
 		table.insert(parts, `{Format.number(amount)} de Velocidade`)
 	end
+	if prize.diamonds then
+		table.insert(parts, `{Format.number(prize.diamonds)} diamantes`)
+	end
 	if prize.boostSeconds then
 		table.insert(
 			parts,

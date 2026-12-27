@@ -4,6 +4,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
+local AmuletConfig = require(Shared.Config.AmuletConfig)
 local CreatureConfig = require(Shared.Config.CreatureConfig)
 local DailyConfig = require(Shared.Config.DailyConfig)
 local DataConfig = require(Shared.Config.DataConfig)
@@ -62,6 +63,13 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 		data.receipts = {}
 		data.starterPack = false
 	end,
+	-- 8: diamantes e amuletos.
+	[7] = function(data)
+		data.diamonds = 0
+		data.pendingDiamonds = 0
+		data.amulets = {}
+		data.equippedAmulets = {}
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -99,6 +107,10 @@ function Profile.new(): Types.PlayerData
 		lastSeenAt = nil,
 		receipts = {},
 		starterPack = false,
+		diamonds = 0,
+		pendingDiamonds = 0,
+		amulets = {},
+		equippedAmulets = {},
 		items = {},
 	}
 end
@@ -199,6 +211,15 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 		table.insert(data.receipts, tostring(id))
 	end
 	data.starterPack = raw.starterPack == true
+	data.diamonds = amountOr(raw.diamonds, 0)
+	data.pendingDiamonds = amountOr(raw.pendingDiamonds, 0)
+	data.amulets = readSet(raw.amulets)
+	local equipped = if type(raw.equippedAmulets) == "table" then raw.equippedAmulets else {}
+	for _, amulet in AmuletConfig.amulets do
+		if equipped[amulet.kind] == amulet.id and data.amulets[amulet.id] then
+			data.equippedAmulets[amulet.kind] = amulet.id
+		end
+	end
 
 	-- Com os slots extras; se o jogador não tiver mais o passe, o TempleService esvazia os que sobrarem.
 	local maxSlot = data.slotCount + StoreConfig.extraSlots

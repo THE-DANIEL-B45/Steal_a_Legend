@@ -9,8 +9,8 @@ São 14 itens: os 13 da lista (havia dois números 11) e a renda multiplicada. F
 | 0 | Documentos: GDD e plano de testes | Feito |
 | 1 | Renda multiplicada e correções rápidas | Feito, aguardando feedback |
 | 2 | Parry | Feito, aguardando feedback |
-| 3 | Spawn e noite | Feito, aguardando feedback |
-| 4 | Diamantes e amuletos | A fazer |
+| 3 | Spawn e noite | Feito |
+| 4 | Diamantes e amuletos | Feito, aguardando feedback |
 | 5 | Máquina de fusão | A fazer |
 | 6 | Eventos sorteados | A fazer |
 | 7 | Trocas | A fazer |
@@ -47,8 +47,8 @@ No começo de cada etapa: resumo do que será feito e perguntas. No fim: testes,
 
 ## Etapa 4: diamantes e amuletos (save novo)
 - Cada criatura em slot tem 10% de chance por minuto de dar 1 diamante, só com o jogador online; coleta no botão verde. Caixote: 20% de chance de dar 2.
-- Com 8 slots são uns 50 por hora (com 12, uns 75): o primeiro amuleto (120) leva cerca de 2 h 30 min.
-- 5 amuletos de dinheiro e 5 de velocidade: 1,2x / 1,4x / 1,6x / 1,8x / 2x, por 120 / 300 / 700 / 1.500 / 3.000. Um de cada tipo equipado por vez. **Multiplicam** com rebirth e passes: 8x com amuleto de 2x dá 16x.
+- Com 8 slots são uns 50 por hora (com 12, uns 75): o primeiro amuleto (75) sai por volta de 1 h 20 min de jogo.
+- 5 amuletos de dinheiro e 5 de velocidade: 1,2x / 1,4x / 1,6x / 1,8x / 2x, por 75 / 190 / 450 / 950 / 1.900. Um de cada tipo equipado por vez. **Multiplicam** com rebirth e passes: 8x com amuleto de 2x dá 16x.
 - Loja "Amuletos" no spawn, onde se compra e equipa. Rebirth não tira diamantes nem amuletos.
 - **Pacotes de Robux, criados fora de venda:** 120 diamantes por 49, 300 por 99 e 750 por 199. Depois de criar, mando a lista com nome, preço e id de cada um.
 - Refaço a simulação de ritmo antes de fechar os preços dos amuletos.

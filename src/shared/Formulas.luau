@@ -3,6 +3,7 @@
 local BossConfig = require("./Config/BossConfig")
 local CrateConfig = require("./Config/CrateConfig")
 local CreatureConfig = require("./Config/CreatureConfig")
+local DiamondConfig = require("./Config/DiamondConfig")
 local EconomyConfig = require("./Config/EconomyConfig")
 local EggConfig = require("./Config/EggConfig")
 local GuardianConfig = require("./Config/GuardianConfig")
@@ -150,6 +151,17 @@ function Formulas.crateGains(regionId: number): (number, number)
 	local levels = SpeedConfig.treadmillLevels
 	return RegionConfig[regionId].baseIncome * CrateConfig.typicalCommons,
 		levels[math.min(regionId, #levels)].gainPerSecond
+end
+
+-- Diamantes que as criaturas nos slots encontram em um minuto. `random` devolve [0, 1).
+function Formulas.rollDiamonds(creatures: number, random: () -> number): number
+	local found = 0
+	for _ = 1, creatures do
+		if random() < DiamondConfig.chancePerMinute then
+			found += 1
+		end
+	end
+	return found
 end
 
 -- Quem causou dano suficiente para o prêmio. Se ninguém chegou ao mínimo (muita gente no mesmo

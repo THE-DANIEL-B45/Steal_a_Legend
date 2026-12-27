@@ -1,4 +1,5 @@
 -- Testes das regras puras, fora do Studio. Uso: luau tests/run.luau
+local AmuletConfig = require("../src/shared/Config/AmuletConfig")
 local BossConfig = require("../src/shared/Config/BossConfig")
 local BossMath = require("../src/shared/BossMath")
 local CreatureConfig = require("../src/shared/Config/CreatureConfig")
@@ -194,6 +195,33 @@ test("região dos prêmios é a mais distante entre as criaturas", function()
 	near(Formulas.farthestRegion({}), 1)
 	near(Formulas.farthestRegion({ a = { kind = "egg", regionId = 2 } }), 1)
 	near(Formulas.farthestRegion({ a = { kind = "creature", regionId = 2 }, b = { kind = "creature", regionId = 1 } }), 2)
+end)
+
+test("diamantes: 10% por criatura a cada minuto", function()
+	near(Formulas.rollDiamonds(12, function() return 0.0999 end), 12)
+	near(Formulas.rollDiamonds(12, function() return 0.1 end), 0)
+	local found = 0
+	for _ = 1, 20000 do
+		found += Formulas.rollDiamonds(10, math.random)
+	end
+	near(found / 20000, 1, 0.05)
+end)
+
+test("amuletos: 5 de cada tipo, de 1,2x a 2x, cada vez mais caros", function()
+	assert(#AmuletConfig.amulets == 10)
+	local ids, previous = {}, nil
+	for _, amulet in AmuletConfig.amulets do
+		assert(not ids[amulet.id])
+		ids[amulet.id] = true
+		if previous and previous.kind == amulet.kind then
+			assert(amulet.price > previous.price and amulet.multiplier > previous.multiplier, amulet.id)
+		else
+			near(amulet.multiplier, 1.2)
+			near(amulet.price, 75)
+		end
+		previous = amulet
+	end
+	near((previous :: any).multiplier, 2)
 end)
 
 test("céu escurece no aviso, fica escuro na noite e amanhece", function()

@@ -33,7 +33,7 @@ end
 
 function Friends.start()
 	button = Kit.button(Kit.screen("Friends", 0), "", UDim2.fromOffset(190, 36), Kit.colors.button, invite)
-	button.Position = UDim2.fromOffset(Kit.gap, 112) -- logo abaixo do painel de dinheiro
+	button.Position = UDim2.fromOffset(Kit.gap, 130) -- logo abaixo do painel de dinheiro
 	button.TextSize = Kit.textSize.small
 	button.Visible = false
 end

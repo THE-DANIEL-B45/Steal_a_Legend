@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Config = ReplicatedStorage.Shared.Config
+local DiamondConfig = require(Config.DiamondConfig)
 local EconomyConfig = require(Config.EconomyConfig)
 local RegionConfig = require(Config.RegionConfig)
 local StoreConfig = require(Config.StoreConfig)
@@ -27,6 +28,7 @@ local COLORS = {
 	treadmill = Color3.fromRGB(50, 50, 55),
 	collect = Color3.fromRGB(60, 200, 80),
 	shop = Color3.fromRGB(196, 120, 60),
+	amulets = Color3.fromRGB(60, 150, 190),
 	sign = Color3.fromRGB(120, 82, 48),
 	board = Color3.fromRGB(35, 38, 48),
 	line = Color3.fromRGB(80, 255, 120),
@@ -96,6 +98,7 @@ local rng = Random.new()
 local bases: { Base } = {}
 local nightWall: BasePart
 local shopCounter: BasePart
+local amuletCounter: BasePart
 local board: BasePart
 local podium: { BasePart } = {}
 
@@ -130,6 +133,29 @@ local function label(part: BasePart, face: Enum.NormalId, text: string): TextLab
 	textLabel.Text = text
 	textLabel.Parent = gui
 	return textLabel
+end
+
+-- Balcão com letreiro na parede da frente. O cliente abre a janela ao ver o botão `{name}Prompt`.
+local function buildCounter(
+	parent: Instance,
+	name: string,
+	x: number,
+	color: Color3,
+	title: string,
+	action: string,
+	distance: number
+): BasePart
+	local counter = block(parent, `{name}Counter`, Vector3.new(14, 4, 4), CFrame.new(x, 0, 8), color)
+	local sign = block(parent, `{name}Sign`, Vector3.new(14, 4, 1), CFrame.new(x, 10, 4), color)
+	label(sign, Enum.NormalId.Back, title)
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = `{name}Prompt`
+	prompt.ActionText = action
+	prompt.ObjectText = title
+	prompt.MaxActivationDistance = distance
+	prompt.RequiresLineOfSight = false
+	prompt.Parent = counter
+	return counter
 end
 
 local function buildPlaza(parent: Instance)
@@ -172,17 +198,9 @@ local function buildPlaza(parent: Instance)
 	line.Material = Enum.Material.Neon
 	line.CanCollide = false
 
-	shopCounter = block(parent, "ShopCounter", Vector3.new(14, 4, 4), CFrame.new(54, 0, 8), COLORS.shop)
-	local shopSign = block(parent, "ShopSign", Vector3.new(14, 4, 1), CFrame.new(54, 10, 4), COLORS.shop)
-	label(shopSign, Enum.NormalId.Back, "LOJA")
-	-- O cliente abre a janela de venda ao acionar este botão.
-	local shopPrompt = Instance.new("ProximityPrompt")
-	shopPrompt.Name = "ShopPrompt"
-	shopPrompt.ActionText = "Vender"
-	shopPrompt.ObjectText = "Loja"
-	shopPrompt.MaxActivationDistance = EconomyConfig.shopDistance
-	shopPrompt.RequiresLineOfSight = false
-	shopPrompt.Parent = shopCounter
+	shopCounter = buildCounter(parent, "Shop", 54, COLORS.shop, "LOJA", "Vender", EconomyConfig.shopDistance)
+	amuletCounter =
+		buildCounter(parent, "Amulet", 78, COLORS.amulets, "AMULETOS", "Ver amuletos", DiamondConfig.shopDistance)
 
 	board = block(parent, "BoardVelocidade", BOARD_SIZE, CFrame.new(BOARD_POSITION), COLORS.board)
 	for place, step in PODIUM_STEPS do
@@ -522,6 +540,10 @@ end
 
 function WorldService.getShopCounter(): BasePart
 	return shopCounter
+end
+
+function WorldService.getAmuletCounter(): BasePart
+	return amuletCounter
 end
 
 -- No chão, virado para a saída, com espaço livre atrás.

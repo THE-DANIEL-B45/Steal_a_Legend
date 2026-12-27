@@ -73,16 +73,17 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] A luz volta ao normal depois da noite, também para quem entra durante ela.
 
 ## Etapa 4: diamantes e amuletos
-- [ ] [Claude] O save da versão anterior abre com 0 diamantes e o resto igual.
-- [ ] [Claude] Em muitos sorteios, sai cerca de 1 diamante a cada 10 minutos por criatura.
-- [ ] [Claude] Com o jogador fora não gera diamante.
-- [ ] [Claude] O botão verde entrega os diamantes uma vez só.
-- [ ] [Claude] Caixote dá 2 diamantes em cerca de 20% das vezes.
-- [ ] [Claude] Sem diamantes suficientes, a compra é recusada. Um amuleto não é comprado duas vezes.
-- [ ] [Claude] Só um amuleto de cada tipo fica equipado, e o multiplicador entra certo com rebirth e passes.
-- [ ] [Claude] O rebirth mantém diamantes e amuletos.
-- [ ] [Claude] Pacotes de Robux: entregues uma vez e só confirmados depois de salvos.
-- [ ] [Claude] Ritmo refeito com os amuletos.
+- [x] [Claude] O save da versão anterior abre com 0 diamantes e o resto igual.
+- [x] [Claude] Em muitos sorteios, sai cerca de 1 diamante a cada 10 minutos por criatura.
+- [ ] [Claude] Com o jogador fora não gera diamante (conferido só no código).
+- [x] [Claude] O botão verde entrega os diamantes uma vez só.
+- [x] [Claude] Caixote dá 2 diamantes em cerca de 20% das vezes.
+- [x] [Claude] Sem diamantes suficientes, a compra é recusada. Um amuleto não é comprado duas vezes.
+- [x] [Claude] Só um amuleto de cada tipo fica equipado, e o multiplicador entra certo com rebirth e passes.
+- [x] [Claude] O rebirth mantém diamantes e amuletos.
+- [x] [Claude] Pacotes de Robux: entregues uma vez e só confirmados depois de salvos.
+- [x] [Claude] Ritmo refeito com os amuletos.
+- [ ] [Você] A loja de amuletos no celular.
 - [ ] [Você] Uma compra real de um pacote, quando estiverem à venda.
 
 ## Etapa 5: máquina de fusão

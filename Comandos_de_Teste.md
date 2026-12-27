@@ -24,6 +24,12 @@ Soma ao que você já tem. Escreva o número sem pontos.
 game.ServerStorage.Dev:Invoke("giveMoney", game.Players:GetPlayers()[1], 1000000)
 ```
 
+### Ganhar diamantes
+Soma aos que você já tem.
+```lua
+game.ServerStorage.Dev:Invoke("giveDiamonds", game.Players:GetPlayers()[1], 500)
+```
+
 ### Ganhar Velocidade
 Soma à que você já tem.
 ```lua
@@ -45,7 +51,7 @@ game.ServerStorage.Dev:Invoke("setData", game.Players:GetPlayers()[1], "rebirths
 De 0 a 3. Só muda o multiplicador: não zera nada. Para testar o rebirth completo, ganhe dinheiro e use o botão **Rebirth** na tela.
 
 ### Receber um item da loja sem pagar
-Nomes: `starter` (Pacote Inicial), `boost`, `money30`, `money60` e `money180`.
+Nomes: `starter` (Pacote Inicial), `boost`, `money30`, `money60`, `money180`, `diamonds120`, `diamonds300` e `diamonds750`.
 ```lua
 game.ServerStorage.Dev:Invoke("buyProduct", game.Players:GetPlayers()[1], "starter")
 ```

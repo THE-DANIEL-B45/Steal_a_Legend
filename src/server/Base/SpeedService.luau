@@ -172,6 +172,7 @@ end
 function SpeedService.getMultiplier(player: Player): number
 	local _, multiplier = services.RebirthService.getMultipliers(player)
 	multiplier *= services.FriendService.getMultiplier(player)
+	multiplier *= services.AmuletService.getMultiplier(player, "treadmill")
 	if services.StoreService.ownsPass(player, "vip") then
 		multiplier *= StoreConfig.vipTreadmillMultiplier
 	end

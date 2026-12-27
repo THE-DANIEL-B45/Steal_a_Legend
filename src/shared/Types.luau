@@ -31,6 +31,7 @@ export type Prize = {
 	velocidadeSeconds: number?,
 	egg: string?, -- raridade; da região mais distante das criaturas do jogador
 	creature: string?, -- raridade; já chocada, da mesma região
+	diamonds: number?, -- quantidade exata
 	boostSeconds: number?, -- duração do bônus de dinheiro e Velocidade
 	exclusive: string?, -- creatureId de uma criatura exclusiva da loja
 }
@@ -58,6 +59,10 @@ export type PlayerData = {
 	lastSeenAt: number?, -- os.time() do último salvamento da visita anterior; nil na primeira
 	receipts: { string }, -- compras com Robux já entregues, da mais antiga para a mais nova
 	starterPack: boolean, -- já comprou o Pacote Inicial
+	diamonds: number,
+	pendingDiamonds: number, -- encontrados pelas criaturas e ainda não coletados
+	amulets: { [string]: boolean }, -- ids de AmuletConfig já comprados
+	equippedAmulets: { [string]: string }, -- tipo -> id
 	items: { [string]: Item },
 }
 

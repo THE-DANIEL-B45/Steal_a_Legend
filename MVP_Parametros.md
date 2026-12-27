@@ -346,7 +346,7 @@ O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 che
 | Salvamento automático | 60 s, e ao sair | Provisório |
 | Tentativas em caso de falha | 5, com espera crescente | Provisório |
 | Validade da trava de sessão | 180 s sem renovação | Provisório |
-| Versão do formato | 5 | Provisório |
+| Versão do formato | 8 | Provisório |
 
 ## 12. Prêmios (`RewardConfig`)
 
@@ -423,10 +423,23 @@ Preços e "à venda" ficam no Creator Hub, não no código. Todos foram criados 
 | Pacote Inicial | 99 | 300 s de renda + 10 min de 2x + Fênix Celestial | 3753159555 |
 | 2x por 30 minutos | 39 | 1.800 s | 3753159573 |
 | Dinheiro | 49 / 99 / 199 | 1.800 / 3.600 / 10.800 s de renda | 3753159558 / 3753159563 / 3753159568 |
+| Diamantes | 49 / 99 / 199 | 120 / 300 / 750 diamantes | 3753235242 / 3753235246 / 3753235250 |
 
 A Fênix Celestial é, no `CreatureConfig`, uma Comum Perfeita da região 3, só para render $500/s e dar 1,4x de movimento. Recibos guardados no save: os 100 últimos.
 
 Minutos até a região 7 na simulação: 174 sem comprar; 150 com 2x Dinheiro; 157 com o VIP; 174 com os slots; 135 com os três passes; 158 com um pacote de 3 horas.
+
+**Diamantes (`DiamondConfig`) e amuletos (`AmuletConfig`)**
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Chance por criatura em slot, por minuto | 10% de 1 diamante | GDD [TESTAR] |
+| Caixote | 20% de 2 diamantes | GDD [TESTAR] |
+| Distância para usar a loja de amuletos | 14 studs, folga de 4 no servidor | Provisório |
+| Amuletos, iguais para dinheiro e esteira | 1,2x / 1,4x / 1,6x / 1,8x / 2x | GDD [TESTAR] |
+| Preço em diamantes | 75 / 190 / 450 / 950 / 1.900 | Dono [TESTAR] |
+
+Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amuleto aos 78 min, 2º aos 137, 3º em 4 h 37 min e 4º em 7 h. A região 7 vem aos 164 min com amuletos e aos 169 sem. Os 5 de um tipo somam 3.565 diamantes, cerca de 48 h com 12 slots.
 
 **Caixotes (`CrateConfig`)**
 

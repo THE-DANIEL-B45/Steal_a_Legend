@@ -64,6 +64,27 @@ local products: { Product } = {
 		text = "3 horas da sua renda.",
 		prize = { moneySeconds = 3 * 60 * 60 },
 	},
+	{
+		key = "diamonds120",
+		id = 3753235242, -- 49 Robux
+		name = "120 Diamantes",
+		text = "Para comprar amuletos no spawn. O rebirth não tira.",
+		prize = { diamonds = 120 },
+	},
+	{
+		key = "diamonds300",
+		id = 3753235246, -- 99 Robux
+		name = "300 Diamantes",
+		text = "Para comprar amuletos no spawn. O rebirth não tira.",
+		prize = { diamonds = 300 },
+	},
+	{
+		key = "diamonds750",
+		id = 3753235250, -- 199 Robux
+		name = "750 Diamantes",
+		text = "Para comprar amuletos no spawn. O rebirth não tira.",
+		prize = { diamonds = 750 },
+	},
 }
 
 return table.freeze({
