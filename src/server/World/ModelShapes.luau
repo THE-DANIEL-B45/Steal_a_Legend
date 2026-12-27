@@ -14,6 +14,8 @@ export type Piece = {
 export type Shape = {
 	palette: { [string]: Color3 },
 	groups: { { Piece } }, -- grupos permitem reaproveitar corpos parecidos
+	glow: { [string]: boolean }?, -- cores da paleta que brilham
+	fireTrail: boolean?, -- deixa fogo no chão por onde passa
 }
 export type GuardianShape = Shape & { height: number } -- altura em que as peças foram desenhadas
 
@@ -413,6 +415,52 @@ local creatures: { [string]: Shape } = {
 				{ size = v3(0.2, 1.4, 0.2), at = v3(0.35, 0.7, 0), mirror = true, color = "beak" },
 				{ size = v3(0.4, 0.2, 2.2), at = v3(0, 1.9, 2), angles = v3(-20, 0, 0), color = "wings" },
 				{ size = v3(0.4, 0.2, 1.9), at = v3(0.5, 1.9, 1.8), angles = v3(-20, 15, 0), mirror = true, color = "tips" },
+			},
+		},
+	},
+
+	fenix_celestial = {
+		palette = {
+			body = rgb(250, 248, 240),
+			gold = rgb(235, 165, 40),
+			-- O Neon clareia muito: estas viram dourado pálido.
+			feathers = rgb(180, 145, 100),
+			light = rgb(190, 160, 110),
+			eyes = rgb(60, 45, 30),
+		},
+		glow = { feathers = true, light = true },
+		fireTrail = true,
+		groups = {
+			{
+				{ shape = "Sphere", size = v3(1.6, 1.9, 2.1), at = v3(0, 2.15, 0), color = "body" },
+				{ size = v3(0.8, 0.8, 0.3), at = v3(0, 2.15, -0.9), angles = v3(15, 0, 45), color = "gold" },
+				{ size = v3(0.75, 1.1, 0.75), at = v3(0, 2.95, -0.55), angles = v3(15, 0, 0), color = "body" },
+				{ shape = "Sphere", size = v3(1, 1, 1), at = v3(0, 3.7, -0.75), color = "body" },
+				{ size = v3(0.3, 0.3, 0.6), at = v3(0, 3.6, -1.35), angles = v3(-10, 0, 0), color = "gold" },
+				{ size = v3(0.12, 0.2, 0.2), at = v3(0.44, 3.8, -1), mirror = true, color = "eyes" },
+				-- Asas erguidas: ossos brancos e dourados, penas de luz.
+				{ size = v3(1.5, 0.35, 0.9), at = v3(1.15, 3.05, 0.1), angles = v3(0, 0, 45), mirror = true, color = "body" },
+				{ size = v3(1.2, 0.28, 0.7), at = v3(1.85, 4.05, 0.1), angles = v3(0, 0, 65), mirror = true, color = "gold" },
+				{ size = v3(0.36, 1.1, 0.18), at = v3(0.95, 2.35, 0.4), angles = v3(0, 0, 10), mirror = true, color = "feathers" },
+				{ size = v3(0.36, 1.4, 0.18), at = v3(1.35, 2.6, 0.4), angles = v3(0, 0, 16), mirror = true, color = "feathers" },
+				{ size = v3(0.36, 1.6, 0.18), at = v3(1.75, 3.05, 0.4), angles = v3(0, 0, 22), mirror = true, color = "feathers" },
+				{ size = v3(0.36, 1.4, 0.18), at = v3(2.05, 3.85, 0.4), angles = v3(0, 0, 18), mirror = true, color = "feathers" },
+				-- Cauda.
+				{ size = v3(0.45, 0.2, 1.9), at = v3(0, 1.75, 1.65), angles = v3(-15, 0, 0), color = "body" },
+				{ size = v3(0.36, 0.2, 1.7), at = v3(0.45, 1.75, 1.5), angles = v3(-15, 18, 0), mirror = true, color = "gold" },
+				{ size = v3(0.55, 0.2, 0.55), at = v3(0, 2.05, 2.6), angles = v3(-15, 45, 0), color = "feathers" },
+				{ size = v3(0.45, 0.2, 0.45), at = v3(0.75, 2, 2.35), angles = v3(-15, 45, 0), mirror = true, color = "feathers" },
+				{ size = v3(0.2, 1.4, 0.2), at = v3(0.4, 0.7, 0), mirror = true, color = "gold" },
+				{ size = v3(0.45, 0.15, 0.6), at = v3(0.4, 0.08, -0.15), mirror = true, color = "gold" },
+				-- Coroa de luz, solta acima da cabeça.
+				{ size = v3(0.46, 0.12, 0.1), at = v3(0, 4.45, -1.3), angles = v3(0, 0, 0), color = "light" },
+				{ size = v3(0.46, 0.12, 0.1), at = v3(0.39, 4.45, -1.14), angles = v3(0, -45, 0), mirror = true, color = "light" },
+				{ size = v3(0.46, 0.12, 0.1), at = v3(0.55, 4.45, -0.75), angles = v3(0, -90, 0), mirror = true, color = "light" },
+				{ size = v3(0.46, 0.12, 0.1), at = v3(0.39, 4.45, -0.36), angles = v3(0, -135, 0), mirror = true, color = "light" },
+				{ size = v3(0.46, 0.12, 0.1), at = v3(0, 4.45, -0.2), angles = v3(0, -180, 0), color = "light" },
+				{ size = v3(0.14, 0.55, 0.1), at = v3(0, 4.78, -1.3), angles = v3(0, 0, 0), color = "light" },
+				{ size = v3(0.14, 0.4, 0.1), at = v3(0.52, 4.7, -0.92), angles = v3(0, -72, 0), mirror = true, color = "light" },
+				{ size = v3(0.14, 0.4, 0.1), at = v3(0.32, 4.7, -0.31), angles = v3(0, -144, 0), mirror = true, color = "light" },
 			},
 		},
 	},

@@ -11,11 +11,16 @@ local FUNCTIONS = {
 	"SetFollower", -- TempleService (itemId: string?) nil = nenhum
 	"StoreCreature", -- TempleService (itemId: string) tira do slot e devolve à mochila
 	"EquipBest", -- TempleService () maiores rendas nos slots
-	"SellCreature", -- TempleService (itemId: string)
+	"SellItem", -- TempleService (itemId: string) ovo ou criatura da mochila
+	"FuseCreatures", -- TempleService (firstId: string, secondId: string) da mochila ou dos slots
 	"BuySlots", -- TempleService ()
 	"BuyTreadmill", -- SpeedService ()
+	"Rebirth", -- RebirthService ()
+	"BuyAmulet", -- AmuletService (id: string) AmuletConfig
+	"EquipAmulet", -- AmuletService (id: string) o que já está equipado é tirado
 	"ClickBubble", -- SpeedService (bubbleId: number)
 	"SwingBat", -- CombatService ()
+	"Parry", -- CombatService ()
 	"ClaimDiscovery", -- IndexService (creatureId: string)
 	"ClaimPlaytime", -- PlaytimeService (minutes: number)
 	"ClaimDaily", -- DailyService ()
@@ -35,6 +40,7 @@ local EVENTS = {
 	"VenomSpat", -- (targetId: number, from: Vector3, landsAt: number, spots: { Vector3 }) veneno de Jörmungandr
 	"PortalsOpened", -- (targetId: number, closesAt: number, spots: { Vector3 }, safeIndex: number) portais da Esfinge
 	"QuakeStruck", -- (targetId: number, strikesAt: number, origin: Vector3, trails: { { direction: Vector3, length: number } }, speed: number) pancada do Oni
+	"Parried", -- (userId: number, blocked: boolean) levantou a defesa, ou defendeu um golpe
 	"EggHatched", -- (creature: Types.Creature, isNew: boolean)
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)

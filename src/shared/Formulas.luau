@@ -3,17 +3,33 @@
 local BossConfig = require("./Config/BossConfig")
 local CrateConfig = require("./Config/CrateConfig")
 local CreatureConfig = require("./Config/CreatureConfig")
+local DiamondConfig = require("./Config/DiamondConfig")
 local EconomyConfig = require("./Config/EconomyConfig")
 local EggConfig = require("./Config/EggConfig")
 local GuardianConfig = require("./Config/GuardianConfig")
+local NightConfig = require("./Config/NightConfig")
 local OfflineConfig = require("./Config/OfflineConfig")
 local PlayerConfig = require("./Config/PlayerConfig")
+local RebirthConfig = require("./Config/RebirthConfig")
 local RegionConfig = require("./Config/RegionConfig")
 local RewardConfig = require("./Config/RewardConfig")
+local SpeedConfig = require("./Config/SpeedConfig")
 local TutorialConfig = require("./Config/TutorialConfig")
 local Types = require("./Types")
 
 local Formulas = {}
+
+local exclusives: { [string]: boolean } = {}
+for _, creature in CreatureConfig do
+	if creature.exclusiveQuality then
+		exclusives[creature.id] = true
+	end
+end
+
+-- Vem da loja de Robux: fora dos sorteios, da venda e da região dos prêmios.
+function Formulas.isExclusive(creatureId: string): boolean
+	return exclusives[creatureId] == true
+end
 
 local function find<T>(list: { T & { id: string } }, id: string): T
 	for _, entry in list do
@@ -53,7 +69,7 @@ end
 function Formulas.rollCreature(regionId: number, rarity: string, roll: number): string
 	local options = {}
 	for _, creature in CreatureConfig do
-		if creature.regionId == regionId and creature.rarity == rarity then
+		if creature.regionId == regionId and creature.rarity == rarity and not exclusives[creature.id] then
 			table.insert(options, creature.id)
 		end
 	end
@@ -61,12 +77,51 @@ function Formulas.rollCreature(regionId: number, rarity: string, roll: number): 
 	return options[math.min(math.floor(roll * #options) + 1, #options)]
 end
 
--- Os bônus se somam; não se multiplicam.
 function Formulas.incomePerSecond(regionId: number, rarity: string, modifier: string, quality: string): number
-	local total = find(EggConfig.rarities :: any, rarity).multiplier
-		+ find(EggConfig.modifiers :: any, modifier).bonus
-		+ find(EggConfig.qualities :: any, quality).bonus
-	return RegionConfig[regionId].baseIncome * total
+	return RegionConfig[regionId].baseIncome
+		* find(EggConfig.rarities :: any, rarity).multiplier
+		* find(EggConfig.modifiers :: any, modifier).multiplier
+		* find(EggConfig.qualities :: any, quality).multiplier
+end
+
+local function indexOf(list: { { id: string } }, id: string): number
+	for index, entry in list do
+		if entry.id == id then
+			return index
+		end
+	end
+	error(`id desconhecido: {id}`)
+end
+
+-- A criatura que sai da máquina de fusão, ou nil se as duas não podem ser fundidas.
+-- Traz o id da primeira, e o slot dela ou, na falta, o da segunda.
+function Formulas.fuse(a: Types.Item, b: Types.Item): Types.Creature?
+	if a.kind ~= "creature" or b.kind ~= "creature" or a.id == b.id then
+		return nil
+	elseif a.creatureId ~= b.creatureId or a.modifier ~= b.modifier or exclusives[a.creatureId] then
+		return nil
+	end
+	local nextModifier = EggConfig.modifiers[indexOf(EggConfig.modifiers :: any, a.modifier) + 1]
+	if not nextModifier then
+		return nil
+	end
+	local qualities = EggConfig.qualities :: any
+	return {
+		kind = "creature",
+		id = a.id,
+		creatureId = a.creatureId,
+		regionId = a.regionId,
+		rarity = a.rarity,
+		modifier = nextModifier.id,
+		quality = if indexOf(qualities, a.quality) >= indexOf(qualities, b.quality) then a.quality else b.quality,
+		slot = a.slot or b.slot,
+	}
+end
+
+-- Um ovo vale como se a criatura dele saísse com a qualidade mais comum.
+function Formulas.itemSellValue(item: Types.Item): number
+	local quality = if item.kind == "creature" then item.quality else EggConfig.qualities[1].id
+	return Formulas.sellValue(Formulas.incomePerSecond(item.regionId, item.rarity, item.modifier, quality))
 end
 
 function Formulas.sellValue(incomePerSecond: number): number
@@ -108,7 +163,7 @@ end
 function Formulas.farthestRegion(items: { [string]: Types.Item }): number
 	local farthest = 1
 	for _, item in items do
-		if item.kind == "creature" then
+		if item.kind == "creature" and not exclusives[item.creatureId] then
 			farthest = math.max(farthest, item.regionId)
 		end
 	end
@@ -123,6 +178,24 @@ end
 -- O que uma criatura Comum da região, sem bônus, tira em `breakSeconds`.
 function Formulas.crateHealth(regionId: number): number
 	return Formulas.crateDamage(RegionConfig[regionId].baseIncome) * CrateConfig.breakSeconds
+end
+
+-- Renda e ganho da esteira de um jogador típico da região, sem multiplicadores: a base do prêmio.
+function Formulas.crateGains(regionId: number): (number, number)
+	local levels = SpeedConfig.treadmillLevels
+	return RegionConfig[regionId].baseIncome * CrateConfig.typicalCommons,
+		levels[math.min(regionId, #levels)].gainPerSecond
+end
+
+-- Diamantes que as criaturas nos slots encontram em um minuto. `random` devolve [0, 1).
+function Formulas.rollDiamonds(creatures: number, random: () -> number): number
+	local found = 0
+	for _ = 1, creatures do
+		if random() < DiamondConfig.chancePerMinute then
+			found += 1
+		end
+	end
+	return found
 end
 
 -- Quem causou dano suficiente para o prêmio. Se ninguém chegou ao mínimo (muita gente no mesmo
@@ -175,12 +248,21 @@ function Formulas.bossPrize(damage: number, maxHealth: number): Types.Prize?
 	}
 end
 
+-- Parte da renda e tempo máximo.
+function Formulas.offlineTerms(isVip: boolean): (number, number)
+	if isVip then
+		return OfflineConfig.vipIncomeShare, OfflineConfig.vipMaxSeconds
+	end
+	return OfflineConfig.incomeShare, OfflineConfig.maxSeconds
+end
+
 -- Dinheiro gerado com o jogador fora, sempre inteiro.
-function Formulas.offlineMoney(incomePerSecond: number, awaySeconds: number): number
+function Formulas.offlineMoney(incomePerSecond: number, awaySeconds: number, isVip: boolean): number
 	if awaySeconds < OfflineConfig.minAwaySeconds then
 		return 0
 	end
-	return math.floor(incomePerSecond * OfflineConfig.incomeShare * math.min(awaySeconds, OfflineConfig.maxSeconds))
+	local share, maxSeconds = Formulas.offlineTerms(isVip)
+	return math.floor(incomePerSecond * share * math.min(awaySeconds, maxSeconds))
 end
 
 -- `eggState` é o do ovo roubado por ele: "carried", "dropped" ou nil.
@@ -214,6 +296,15 @@ function Formulas.nextTutorialStep(data: Types.PlayerData, eggState: string?, tr
 	return if eggState == "carried" then "escape" elseif eggState == "dropped" then "recover" else "steal"
 end
 
+-- Dinheiro e esteira, conforme quantos rebirths o jogador fez.
+function Formulas.rebirthMultipliers(rebirths: number): (number, number)
+	local rebirth = RebirthConfig.rebirths[rebirths]
+	if not rebirth then
+		return 1, 1
+	end
+	return rebirth.money, rebirth.treadmill
+end
+
 -- Próxima compra de slots; nil quando o templo está completo.
 function Formulas.nextSlotUpgrade(slotCount: number): EconomyConfig.SlotUpgrade?
 	for _, upgrade in EconomyConfig.slotUpgrades do
@@ -224,8 +315,20 @@ function Formulas.nextSlotUpgrade(slotCount: number): EconomyConfig.SlotUpgrade?
 	return nil
 end
 
-function Formulas.hatchSeconds(rarity: string, modifier: string): number
-	return find(EggConfig.rarities :: any, rarity).hatchSeconds * find(EggConfig.modifiers :: any, modifier).hatchScale
+function Formulas.hatchSeconds(regionId: number, rarity: string, modifier: string): number
+	local times = EggConfig.hatchSeconds[regionId]
+	local seconds = times[rarity] * find(EggConfig.modifiers :: any, modifier).hatchScale
+	return math.ceil(math.min(seconds, times["Mítico"]))
+end
+
+-- Escuridão do céu, de 0 (dia) a 1 (noite), e se está amanhecendo. `left`: segundos até a próxima troca.
+function Formulas.nightDarkness(isNight: boolean, left: number): (number, boolean)
+	if isNight then
+		return 1, false
+	end
+	local dusk = math.clamp(1 - left / NightConfig.warningSeconds, 0, 1)
+	local dawn = math.clamp(1 - (NightConfig.intervalSeconds - left) / NightConfig.dawnSeconds, 0, 1)
+	return math.max(dusk, dawn), dawn > dusk
 end
 
 -- Movimento real do personagem. A Velocidade (atributo) nunca entra aqui.

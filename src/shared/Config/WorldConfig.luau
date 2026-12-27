@@ -3,9 +3,9 @@
 return table.freeze({
 	baseCount = 8,
 	plazaWidth = 264, -- lado a lado das bases
-	plazaDepth = 90, -- do fundo das bases até a linha segura
+	plazaDepth = 104, -- do fundo das bases até a linha segura
 	baseWidth = 26,
-	baseDepth = 50,
+	baseDepth = 64,
 	baseSpacing = 32, -- entre os centros de bases vizinhas
 	corridorWidth = 80,
 	regionLength = 90,

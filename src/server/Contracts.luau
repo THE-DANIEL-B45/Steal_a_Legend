@@ -22,7 +22,10 @@ export type WorldService = Service & {
 	getTreadmill: (player: Player) -> BasePart?,
 	getCollectButton: (player: Player) -> BasePart?,
 	getShopCounter: () -> BasePart,
-	getBoard: (name: "Income" | "Velocidade") -> BasePart, -- placar; a face Back é a frente
+	getBoard: () -> BasePart, -- placar de Velocidade; a face Back é a frente
+	getAmuletCounter: () -> BasePart,
+	getFusionCounter: () -> BasePart,
+	getPodium: () -> { BasePart }, -- degraus do 1º, do 2º e do 3º
 	getEggCFrames: (regionId: number) -> { CFrame },
 	getTutorialEggCFrame: (regionId: number) -> CFrame,
 	getGuardianCFrame: (regionId: number) -> CFrame,
@@ -47,13 +50,16 @@ export type DataService = Service & {
 	release: (player: Player) -> (), -- salva e solta a trava
 	get: (player: Player) -> Types.PlayerData?,
 	isPersistent: () -> boolean, -- false = dados de teste, só na memória
+	save: (player: Player) -> boolean, -- grava agora; true só com a gravação confirmada
 	markChanged: (player: Player) -> (), -- reenvia StateChanged, juntando chamadas próximas
 }
 
 export type EconomyService = Service & {
 	addMoney: (player: Player, amount: number) -> (),
 	trySpend: (player: Player, amount: number) -> boolean,
-	getIncome: (player: Player) -> number,
+	getIncome: (player: Player) -> number, -- com o rebirth e os passes, sem o bônus temporário
+	getMultiplier: (player: Player) -> number, -- só a parte do rebirth e dos passes
+	reset: (player: Player) -> (), -- só para o rebirth, como os outros `reset`
 }
 
 export type TempleService = Service & {
@@ -67,13 +73,17 @@ export type TempleService = Service & {
 	getBestCreature: (player: Player) -> Types.Creature?, -- maior renda, no templo ou na mochila
 	setFighter: (player: Player, creature: Types.Creature?) -> (), -- aparece no lugar da seguidora; nil = volta a ela
 	addCreature: (player: Player, regionId: number, rarity: string) -> boolean, -- sorteada, já chocada, na mochila
+	addExclusive: (player: Player, creatureId: string) -> (), -- comprada na loja; entra mesmo com a mochila cheia
+	refreshSlots: (player: Player) -> (), -- após mudar o passe de slots; o que não cabe vai para a mochila
 	hatchReady: (player: Player, slot: number?) -> (), -- choca os ovos prontos, ou só o do slot, sem o jogador interagir
 }
 
 export type SpeedService = Service & {
 	getVelocidade: (player: Player) -> number,
 	addVelocidade: (player: Player, amount: number) -> (),
-	getGainPerSecond: (player: Player) -> number,
+	getGainPerSecond: (player: Player) -> number, -- com o rebirth e os passes, sem os bônus temporários
+	getMultiplier: (player: Player) -> number, -- só a parte do rebirth e dos passes
+	reset: (player: Player) -> (), -- Velocidade e nível da esteira
 	getBubbleBonusEndsAt: (player: Player) -> number?,
 	getWalkSpeed: (player: Player) -> number,
 	refreshWalkSpeed: (player: Player) -> (), -- após trocar seguidor, nascer ou levantar
@@ -101,6 +111,7 @@ export type CombatService = Service & {
 	releaseHold: (player: Player) -> (),
 	knockDown: (player: Player, direction: Vector3, seconds: number?) -> (),
 	isDown: (player: Player) -> boolean,
+	equipBat: (player: Player) -> (), -- troca o que estiver na mão pelo bastão
 }
 
 -- Caixotes nas regiões. Só avisa os outros serviços.
@@ -124,7 +135,8 @@ export type RewardService = Service & {
 	getVelocidade: (player: Player, seconds: number) -> number,
 	giveMoney: (player: Player, seconds: number) -> number,
 	giveVelocidade: (player: Player, seconds: number) -> number,
-	givePrize: (player: Player, prize: Types.Prize) -> string, -- entrega e avisa, sem conferir nada; devolve o texto
+	-- Entrega e avisa, sem conferir nada; devolve o texto. Com `crateRegion`, os segundos são do ganho típico daquela região.
+	givePrize: (player: Player, prize: Types.Prize, crateRegion: number?) -> string,
 	-- Resgate pelo jogador: confere tutorial e espaço, e entrega tudo ou nada. `markClaimed` roda antes da entrega, para nunca pagar duas vezes.
 	claimPrize: (player: Player, prize: Types.Prize, markClaimed: () -> ()) -> Types.Result,
 }
@@ -134,6 +146,39 @@ export type BoostService = Service & {
 	add: (player: Player, seconds: number) -> (),
 	getEndsAt: (player: Player) -> number?,
 	getMultiplier: (player: Player) -> number, -- 1 sem bônus
+}
+
+-- Reinício em troca de multiplicadores permanentes, pedido pelo jogador.
+export type RebirthService = Service & {
+	getMultipliers: (player: Player) -> (number, number), -- dinheiro, esteira
+}
+
+-- Compras com Robux: passes e produtos.
+export type StoreService = Service & {
+	ownsPass: (player: Player, key: string) -> boolean, -- StoreConfig.passes
+	getPasses: (player: Player) -> { [string]: boolean },
+	getExtraSlots: (player: Player) -> number,
+	waitForPasses: (player: Player) -> (), -- espera a resposta do Roblox, por até alguns segundos
+	setPassForTest: (player: Player, key: string, owned: boolean) -> (),
+	buyForTest: (player: Player, key: string, purchaseId: string) -> string,
+}
+
+-- Bônus por ter um amigo no servidor. Já está nos multiplicadores de renda e de esteira.
+export type FriendService = Service & {
+	hasFriend: (player: Player) -> boolean,
+	getMultiplier: (player: Player) -> number,
+	setFriendsForTest: (a: Player, b: Player, value: boolean) -> (),
+}
+
+-- Moeda dos amuletos. O rebirth não mexe nela.
+export type DiamondService = Service & {
+	add: (player: Player, amount: number) -> (),
+	trySpend: (player: Player, amount: number) -> boolean,
+	collect: (player: Player) -> (), -- o que as criaturas encontraram; chamado no botão verde
+}
+
+export type AmuletService = Service & {
+	getMultiplier: (player: Player, kind: "money" | "treadmill") -> number, -- 1 sem amuleto
 }
 
 export type PlaytimeService = Service & {
@@ -173,6 +218,11 @@ export type Services = {
 	TutorialService: TutorialService,
 	IndexService: IndexService,
 	BoostService: BoostService,
+	RebirthService: RebirthService,
+	FriendService: FriendService,
+	DiamondService: DiamondService,
+	AmuletService: AmuletService,
+	StoreService: StoreService,
 	PlaytimeService: PlaytimeService,
 	DailyService: DailyService,
 	OfflineService: OfflineService,

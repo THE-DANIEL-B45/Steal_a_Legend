@@ -14,7 +14,8 @@ return table.freeze({
 	attackDistance = 25, -- [TESTAR] mais longe que isso, o ataque para
 
 	minDamageShare = 0.15, -- [TESTAR] parte da vida do caixote que o jogador precisa tirar para ganhar o prêmio
-	rewardSeconds = 60, -- [TESTAR] de renda ou de esteira
+	rewardSeconds = 60, -- [TESTAR] da renda ou da esteira de um jogador típico da região do caixote
+	typicalCommons = 8, -- [TESTAR] a renda típica é a de tantas criaturas Comuns da região
 	moneyChance = 0.5, -- o resto é Velocidade
 
 	guardianDistance = 28, -- [TESTAR] do guardião ao caixote, para não cair sobre os ovos

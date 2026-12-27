@@ -24,8 +24,8 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Praça (largura × profundidade) | 264 × 90 | Provisório |
-| Base de cada jogador (largura × profundidade) | 26 × 50 | Provisório |
+| Praça (largura × profundidade) | 264 × 104 | Provisório |
+| Base de cada jogador (largura × profundidade) | 26 × 64 | Provisório |
 | Largura do corredor | 80 | Provisório |
 | Comprimento de cada região | 90 | Provisório |
 | Espaço entre bases vizinhas, de centro a centro | 32 | Provisório |
@@ -57,34 +57,51 @@ Com 7 regiões de 90 studs e multiplicador 2,2, ir e voltar pelo corredor inteir
 ## 4. Ovos (`EggConfig`)
 
 ### Raridade (GDD [TESTAR])
-| Raridade | Multiplicador | Chance | Tempo para chocar |
-|---|---|---|---|
-| Comum | 1 | 55% | 30 s |
-| Incomum | 1,5 | 25% | 1 min |
-| Raro | 2 | 12% | 3 min |
-| Épico | 3,5 | 5% | 8 min |
-| Lendário | 5 | 2,5% | 20 min |
-| Mítico | 8 | 0,5% | 45 min |
+| Raridade | Multiplicador | Chance |
+|---|---|---|
+| Comum | 1 | 55% |
+| Incomum | 1,5 | 25% |
+| Raro | 2 | 12% |
+| Épico | 3,5 | 5% |
+| Lendário | 5 | 2,5% |
+| Mítico | 8 | 0,5% |
+
+### Tempo para chocar (`EggConfig.hatchSeconds`, GDD [TESTAR])
+| Região | Comum | Incomum | Raro | Épico | Lendário | Mítico (máximo) |
+|---|---|---|---|---|---|---|
+| 1 | 10 s | 15 s | 20 s | 30 s | 45 s | 1 min |
+| 2 | 15 s | 30 s | 45 s | 1 min 30 s | 2 min | 3 min |
+| 3 | 30 s | 1 min | 2 min | 4 min | 5 min | 8 min |
+| 4 | 1 min | 2 min | 4 min | 8 min | 12 min | 20 min |
+| 5 | 2 min | 4 min | 8 min | 15 min | 30 min | 45 min |
+| 6 | 3 min | 6 min | 15 min | 30 min | 1 h | 1 h 30 min |
+| 7 | 5 min | 10 min | 30 min | 1 h | 2 h | 3 h |
+
+Na simulação, o ritmo até a região 7 não mudou: cerca de 3 horas (minuto 175).
 
 ### Modificador
-| Modificador | Bônus (GDD [TESTAR]) | Chance (GDD [TESTAR]) | Tempo de choque (Provisório) |
+| Modificador | Multiplicador (GDD [TESTAR]) | Chance (GDD [TESTAR]) | Tempo de choque (Provisório) |
 |---|---|---|---|
-| Nenhum | +0 | cerca de 94,17% (restante) | × 1 |
-| Secreto | +0,5 | 1 em 25 | × 1,25 |
-| Diamante | +1 | 1 em 75 | × 1,5 |
-| Cósmico | +3 | 1 em 250 | × 2 |
-| Divino | +4 | 1 em 1.000 | × 3 |
+| Nenhum | 1x | cerca de 94,17% (restante) | × 1 |
+| Secreto | 2x | 1 em 25 | × 1,25 |
+| Diamante | 3x | 1 em 75 | × 1,5 |
+| Cósmico | 5x | 1 em 250 | × 2 |
+| Divino | 10x | 1 em 1.000 | × 3 |
+
+O tempo com modificador nunca passa do máximo da região.
 
 Cada ovo recebe no máximo um modificador (Provisório).
 
 ### Qualidade (GDD [TESTAR])
-| Qualidade | Bônus | Chance |
+| Qualidade | Multiplicador | Chance |
 |---|---|---|
-| Normal | +0 | 60% |
-| Bom | +0,25 | 25% |
-| Ótimo | +0,5 | 10% |
-| Perfeito | +1 | 4% |
-| Imaculado | +2 | 1% |
+| Normal | 1x | 60% |
+| Bom | 1,25x | 25% |
+| Ótimo | 1,5x | 10% |
+| Perfeito | 2x | 4% |
+| Imaculado | 4x | 1% |
+
+Renda = base da região × raridade × modificador × qualidade. Na simulação, já com os caixotes por região, um jogador ativo chega à região 7 em cerca de 2 h 50 min (minuto 170).
 
 ### Outros
 | Parâmetro | Valor | Origem |
@@ -225,21 +242,23 @@ O rastro do meio mira onde o jogador vai estar se continuar reto. Os rastros par
 |---|---|---|
 | 1 | 1 | Grátis |
 | 2 | 2 | 500 |
-| 3 | 4 | 2.500 |
-| 4 | 8 | 250.000 |
-| 5 | 15 | 1.200.000 |
-| 6 | 40 | 6.000.000 |
-| 7 | 130 | 30.000.000 |
+| 3 | 3 | 5.000 |
+| 4 | 5 | 2.000.000 |
+| 5 | 8 | 60.000.000 |
+| 6 | 14 | 2.000.000.000 |
+| 7 | 30 | 50.000.000.000 |
 
-Todos os níveis são provisórios. Do 3 em diante, cada nível serve para treinar até o requisito da região de mesmo número, e o preço sobe 5x junto com a renda. Os níveis 4 e 5 custavam 10.000 e 40.000: na região 2 já dava para comprar os dois e chegar à região 3 em menos de 1 minuto de esteira.
+O ganho é multiplicado pelo rebirth (seção 8.1).
 
-| Até a região | Nível | Tempo, sem bolhas |
-|---|---|---|
-| 3 | 3 | 3 min |
-| 4 | 4 | 8 min |
-| 5 | 5 | 22 min |
-| 6 | 6 | 40 min |
-| 7 | 7 | 62 min |
+Todos os níveis são provisórios. Do 3 em diante, cada nível serve para treinar até o requisito da região de mesmo número, e o preço sobe junto com a renda, já com os rebirths.
+
+| Até a região | Nível | Rebirths feitos | Tempo, sem bolhas |
+|---|---|---|---|
+| 3 | 3 | 0 | 4 min |
+| 4 | 4 | 1 | 7 min |
+| 5 | 5 | 2 | 10 min |
+| 6 | 6 | 2 | 28 min |
+| 7 | 7 | 3 | 33 min |
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
@@ -256,17 +275,43 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Slots iniciais | 2 | GDD |
 | Primeiro upgrade | 4 slots | GDD |
 | Preço do primeiro upgrade | 300 | Provisório |
-| Preço do 5º slot | 10.000 | Provisório |
-| Preço do 6º slot | 75.000 | Provisório |
-| Preço do 7º slot | 600.000 | Provisório |
-| Preço do 8º slot | 4.000.000 | Provisório |
-| Máximo de slots | 8 | Provisório |
+| Preço de 4 para 6 slots | 25.000 | GDD [TESTAR] |
+| Preço de 6 para 8 slots | 1.000.000 | GDD [TESTAR] |
+| Preço de 8 para 10 slots | 40.000.000 | GDD [TESTAR] |
+| Preço de 10 para 12 slots | 3.000.000.000 | GDD [TESTAR] |
+| Máximo de slots | 12, mais 2 com o passe | GDD |
+| Minuto de cada compra na simulação (6, 8, 10 e 12 slots) | 5, 16, 45 e 123; a região 7 chega no minuto 169 | Medido |
 | Tempo segurando o botão para substituir | 1,5 s | Provisório |
 | Distância para usar um slot do templo | 12 | Provisório |
 | Folga do servidor nessa distância | 4 | Provisório |
-| Valor de venda | 5× a renda por segundo, arredondado | GDD |
+| Valor de venda | 5× a renda por segundo, arredondado; ovo conta como qualidade Normal | GDD |
 | Distância para vender na loja | 14, com folga de 4 no servidor | Provisório |
 | Ganho offline | Ver seção 12 | GDD |
+
+### 8.1 Rebirth (`RebirthConfig`)
+
+| Rebirth | Preço | Dinheiro | Esteira |
+|---|---|---|---|
+| 1 | 500.000 | 2x | 2x |
+| 2 | 15.000.000 | 4x | 4x |
+| 3 | 400.000.000 | 8x | 8x |
+
+Quantidade: GDD. Preços e multiplicadores: provisórios.
+
+**Ritmo em uma simulação de jogador ativo** (mediana de 21 partidas; estimativa, não teste com jogadores). Ele rouba ou treina o tempo todo, acerta 80% das fugas e compra sempre o mais barato:
+
+| Chega à região | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|
+| Com os rebirths, no minuto | 3 | 10 | 27 | 60 | 106 | 172 |
+| Sem nenhum rebirth, no minuto | 3 | 10 | 29 | 83 | 238 | mais de 600 |
+
+| Rebirth | Feito no minuto | Recupera a Velocidade que tinha em |
+|---|---|---|
+| 1 | 15 | 7 min |
+| 2 | 45 | 12 min |
+| 3 | 83 | 13 min |
+
+O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 chegava no minuto 174: a diferença é pequena.
 
 ## 9. Bastão (`CombatConfig`)
 
@@ -275,11 +320,15 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Recarga | 3 s | GDD |
 | Alcance | 7, só à frente | Provisório |
 | Tempo do alvo caído | 1,5 s | Provisório |
+| Proteção contra o bastão ao se levantar | 2 s | GDD [TESTAR] |
 | Empurrão: velocidade horizontal / vertical | 18 / 14 studs/s, desloca cerca de 7 studs | Provisório |
 | Empurrão: duração | 0,2 s | Provisório |
 | Empurrão: giro do corpo | 5 rad/s | Provisório |
 | Empurrão: aceleração máxima | 2.000 studs/s², para não vencer uma parede | Provisório |
 | Uso na zona segura | Proibido | GDD |
+| Parry: duração da defesa | 0,5 s | GDD [TESTAR] |
+| Parry: recarga, separada da do golpe | 3 s | GDD [TESTAR] |
+| Parry: clique direito mais longo gira só a câmera | 0,25 s | Provisório |
 
 ## 10. Noite (`NightConfig`)
 
@@ -287,7 +336,8 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 |---|---|---|
 | Intervalo | 5 min | GDD |
 | Duração do paredão | 10 s | GDD |
-| Aviso no HUD | Últimos 30 s | GDD |
+| Aviso no HUD, e tempo que o céu leva para escurecer | Últimos 30 s | GDD |
+| Tempo para amanhecer | 6 s | GDD [TESTAR] |
 
 ## 11. Salvamento (`DataConfig`)
 
@@ -296,7 +346,7 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Salvamento automático | 60 s, e ao sair | Provisório |
 | Tentativas em caso de falha | 5, com espera crescente | Provisório |
 | Validade da trava de sessão | 180 s sem renovação | Provisório |
-| Versão do formato | 5 | Provisório |
+| Versão do formato | 8 | Provisório |
 
 ## 12. Prêmios (`RewardConfig`)
 
@@ -332,7 +382,7 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | 6 | 600 s de renda |
 | 7 | Ovo Mítico + 1.200 s de renda + 600 s de esteira |
 
-**Rebalanceamento de 26/12/2026.** Os prêmios de dinheiro caíram e os slots 5 a 8 subiram, porque dava para comprar todos os slots em cerca de 5 minutos. Minuto de cada compra em uma simulação de jogador ativo (mediana de 60 partidas; é uma estimativa, não um teste com jogadores):
+**Rebalanceamento de 26/12/2026** (histórico: os upgrades de slots agora são de 2 em 2, seção 8). Os prêmios de dinheiro caíram e os slots 5 a 8 subiram, porque dava para comprar todos os slots em cerca de 5 minutos. Minuto de cada compra em uma simulação de jogador ativo (mediana de 60 partidas; é uma estimativa, não um teste com jogadores):
 
 | Slot | Antes | Agora | Antes, sem nenhum prêmio |
 |---|---|---|---|
@@ -343,6 +393,15 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 
 A última coluna mostra que só cortar os prêmios não resolveria: os preços também eram baixos.
 
+**Segundo ajuste, no mesmo dia.** Meta do dono do jogo: 3 horas de jogo ativo até a região 7, sem contar o rebirth. Subiram os slots 7 e 8 e os níveis 5 a 7 da esteira, e os níveis 6 e 7 passaram a dar menos Velocidade. Mesma simulação:
+
+| Chega à região | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|
+| Antes, no minuto | 3 | 9 | 19 | 38 | 58 | 110 |
+| Agora, no minuto | 3 | 9 | 19 | 43 | 91 | 180 |
+
+A última compra (nível 7 da esteira) passou do minuto 46 para o 130. A simulação supõe que o jogador rouba ou treina o tempo todo e acerta 80% das fugas. Estes valores já foram trocados pelos da seção 8.1, com o rebirth.
+
 **Ganho offline (`OfflineConfig`)**
 
 | Parâmetro | Valor | Origem |
@@ -350,6 +409,39 @@ A última coluna mostra que só cortar os prêmios não resolveria: os preços t
 | Parte da renda gerada | 10% | GDD |
 | Limite | 8 horas | GDD |
 | Tempo mínimo fora | 5 minutos | GDD |
+| Com o VIP | 20%, por até 12 horas | GDD |
+
+**Compras com Robux (`StoreConfig`)**
+
+Preços e "à venda" ficam no Creator Hub, não no código. Todos foram criados fora de venda.
+
+| Produto | Robux | Valor no jogo | Id |
+|---|---|---|---|
+| 2x Dinheiro | 149 | 2x, multiplicado pelo rebirth | 2133731177 |
+| VIP | 199 | esteira 1,2x | 2134008620 |
+| +2 Slots | 149 | 2 | 2133994681 |
+| Pacote Inicial | 99 | 300 s de renda + 10 min de 2x + Fênix Celestial | 3753159555 |
+| 2x por 30 minutos | 39 | 1.800 s | 3753159573 |
+| Dinheiro | 49 / 99 / 199 | 1.800 / 3.600 / 10.800 s de renda | 3753159558 / 3753159563 / 3753159568 |
+| Diamantes | 49 / 99 / 199 | 120 / 300 / 750 diamantes | 3753235242 / 3753235246 / 3753235250 |
+
+A Fênix Celestial é, no `CreatureConfig`, uma Comum Perfeita da região 3, só para render $500/s e dar 1,4x de movimento. Recibos guardados no save: os 100 últimos.
+
+Minutos até a região 7 na simulação: 174 sem comprar; 150 com 2x Dinheiro; 157 com o VIP; 174 com os slots; 135 com os três passes; 158 com um pacote de 3 horas.
+
+**Diamantes (`DiamondConfig`) e amuletos (`AmuletConfig`)**
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Chance por criatura em slot, por minuto | 10% de 1 diamante | GDD [TESTAR] |
+| Caixote | 20% de 2 diamantes | GDD [TESTAR] |
+| Distância para usar a loja de amuletos | 14 studs, folga de 4 no servidor | Provisório |
+| Amuletos, iguais para dinheiro e esteira | 1,2x / 1,4x / 1,6x / 1,8x / 2x | GDD [TESTAR] |
+| Preço em diamantes | 75 / 190 / 450 / 950 / 1.900 | Dono [TESTAR] |
+
+Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amuleto aos 78 min, 2º aos 137, 3º em 4 h 37 min e 4º em 7 h. A região 7 vem aos 164 min com amuletos e aos 169 sem. Os 5 de um tipo somam 3.565 diamantes, cerca de 48 h com 12 slots.
+
+**Máquina de fusão:** sem valores próprios. Segue a ordem dos modificadores e das qualidades do `EggConfig` e usa a distância da loja do spawn (14 studs, folga de 4).
 
 **Caixotes (`CrateConfig`)**
 
@@ -359,7 +451,9 @@ A última coluna mostra que só cortar os prêmios não resolveria: os preços t
 | Intervalo entre quedas, por região | 60 a 90 s | GDD [TESTAR] |
 | Dano por segundo | 10% da renda da criatura | GDD [TESTAR] |
 | Tempo de uma Comum da região, sozinha | 15 s (vida: 15, 75 e 375 nas regiões 1, 2 e 3) | GDD [TESTAR] |
-| Prêmio | 60 s de renda (50%) ou de esteira (50%) | GDD [TESTAR] |
+| Prêmio | 60 s de renda (50%) ou de esteira (50%) de um jogador típico da região, vezes o rebirth e os passes de quem ganha | GDD [TESTAR] |
+| Renda típica (`typicalCommons`) | 8 Comuns da região: $4.800 na região 1, $24 mil na 2, $120 mil na 3, $600 mil na 4, $3 mi na 5, $15 mi na 6 e $75 mi na 7 | GDD [TESTAR] |
+| Esteira típica | o nível de mesmo número da região: 60, 120, 180, 300, 480, 840 e 1.800 de Velocidade | GDD [TESTAR] |
 | Participação mínima para ganhar | 15% do dano | GDD [TESTAR] |
 | Distância para escolher "Atacar" | 14 | Provisório |
 | Distância em que o ataque para | 25 | Provisório |
@@ -378,7 +472,7 @@ A última coluna mostra que só cortar os prêmios não resolveria: os preços t
 | Entre tiros | 0,5 s | Provisório |
 | Dano por golpe / vida do jogador | 15 / 100, com 1 por segundo de recuperação (padrão do Roblox) | GDD |
 | Cauda | aviso de 1,5 s, volta em 6 s, 3 studs de altura | Provisório |
-| Rochas | 5 a 8 (vivos + 2), de 8 x 5,5 x 4 studs, entre 42 e 72 do centro | Tamanho: GDD |
+| Rochas | 5 a 8 (vivos + 2), de 8 x 5,5 x 4 studs, em pontos sorteados da arena: a 32 ou mais do centro, 12 da parede e 20 uma da outra, com uma a no máximo 90 de qualquer lugar, menos os cantos | Tamanho: GDD |
 | Raio | 6,5 s depois do aviso; as rochas caem em 2 s | Provisório |
 | Pedra | 4 s | GDD |
 | Serpentes | 4 por jogador, 2 tiros cada | GDD |
@@ -391,7 +485,8 @@ A última coluna mostra que só cortar os prêmios não resolveria: os preços t
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Atualização dos quadros e da lista | 1 s | Provisório |
+| Bônus com um amigo no servidor (`FriendConfig`) | 1,1x em dinheiro e esteira, sem acumular | GDD [TESTAR] |
+| Atualização do quadro, do pódio e da lista | 1 s | Provisório |
 | Gravação do placar global | A cada 120 s, na entrada e na saída | Provisório |
 | Nome do placar global no Creator Hub | `GlobalVelocidade` | Definido |
 
@@ -408,4 +503,4 @@ A última coluna mostra que só cortar os prêmios não resolveria: os preços t
 ## 14. Pontos para observar no teste
 
 1. **O Ent só alcança quem para ou erra o caminho.** Todos começam com 5 de Velocidade, que já é o requisito da região 1. Isso garante a primeira fuga para quem continua correndo.
-2. **Lendário e Mítico demoram.** Com 20 e 45 minutos de choque, usarei um atalho só no Studio para testá-los.
+2. **Ovos das últimas regiões demoram.** Para testá-los no Studio, use `hatchSlot` (`Comandos_de_Teste.md`).

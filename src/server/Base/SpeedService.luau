@@ -10,6 +10,7 @@ local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
 local Remotes = require(Shared.Remotes)
 local SpeedConfig = require(Shared.Config.SpeedConfig)
+local StoreConfig = require(Shared.Config.StoreConfig)
 local Types = require(Shared.Types)
 local bindRemote = require(script.Parent.bindRemote)
 local isStandingOn = require(script.Parent.isStandingOn)
@@ -158,10 +159,30 @@ function SpeedService.addVelocidade(player: Player, amount: number)
 	end
 end
 
--- Ganho do nível da esteira, sem os bônus temporários.
+function SpeedService.reset(player: Player)
+	local data = services.DataService.get(player)
+	if data then
+		data.velocidade = PlayerConfig.startVelocidade
+		data.treadmillLevel = 1
+		services.DataService.markChanged(player)
+	end
+end
+
+-- Ganho do nível da esteira, com o rebirth e o VIP, sem os bônus temporários.
+function SpeedService.getMultiplier(player: Player): number
+	local _, multiplier = services.RebirthService.getMultipliers(player)
+	multiplier *= services.FriendService.getMultiplier(player)
+	multiplier *= services.AmuletService.getMultiplier(player, "treadmill")
+	if services.StoreService.ownsPass(player, "vip") then
+		multiplier *= StoreConfig.vipTreadmillMultiplier
+	end
+	return multiplier
+end
+
 function SpeedService.getGainPerSecond(player: Player): number
 	local data = services.DataService.get(player)
-	return SpeedConfig.treadmillLevels[if data then data.treadmillLevel else 1].gainPerSecond
+	local level = SpeedConfig.treadmillLevels[if data then data.treadmillLevel else 1]
+	return level.gainPerSecond * SpeedService.getMultiplier(player)
 end
 
 function SpeedService.getBubbleBonusEndsAt(player: Player): number?

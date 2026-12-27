@@ -22,9 +22,9 @@ Continua o `MVP_Plano.md`. Só sistema e código: sem arte final, SFX ou VFX.
 | 8 | Caixotes | Feito |
 | 9 | Ganho offline | Feito, aguardando feedback |
 | 10 | Chefe | Feito, aguardando feedback |
-| 11 | Regiões 3 a 7 | Todas feitas; 7 aguardando feedback; falta rever a dificuldade |
-| 12 | Compras com Robux | A conversar |
-| 13 | Rebirth | A conversar |
+| 11 | Regiões 3 a 7 | Feito, com o ritmo revisado |
+| 12 | Compras com Robux | Feito; falta pôr à venda e testar uma compra real |
+| 13 | Rebirth | Feito antes do 12, aguardando feedback |
 
 ## Tópicos
 
@@ -227,19 +227,43 @@ Uma de cada vez: criaturas, requisito, renda base e habilidade do guardião.
 - [ ] Vários jogadores na região 7 ao mesmo tempo.
 - [ ] Celular de verdade.
 
-**Falta neste tópico:** rever a dificuldade e a renda de 5x por região, agora que as 7 existem.
+**Ritmo revisado (26/12/2026):** meta de 3 horas de jogo ativo até a região 7. A renda de 5x por região ficou; subiram os preços dos últimos slots e níveis da esteira. Simulação em `MVP_Parametros.md`.
 
 **Rebalanceamento (26/12/2026):** prêmios de dinheiro menores (tempo jogado, Diário e Índice) e slots 5 a 8 mais caros. Valores e simulação em `MVP_Parametros.md`.
 
 ### 12. Compras com Robux
-2x Dinheiro, pacotes de dinheiro e slots, com recibo salvo para nunca cobrar sem entregar.
-**Decidir:** preços, benefícios do VIP e conteúdo do pacote inicial.
+**Decidido (26/12/2026):** 3 passes e 5 produtos, descritos na seção 13 do GDD. Criados no Creator Hub **fora de venda**. Save versão 7.
+
+**Testes no Studio, sem cobrança:**
+- [x] Compra durante o tutorial espera ele terminar.
+- [x] Recibo repetido não entrega de novo.
+- [x] Gravação que falha não confirma a compra; a segunda tentativa confirma sem duplicar.
+- [x] 2x Dinheiro com 3 rebirths dá 16x; VIP dá +20% na esteira, já com o rebirth.
+- [x] Offline de 20 h: 12 h a 20% com VIP, 8 h a 10% sem.
+- [x] +2 Slots: 10 slots no celeiro; sem o passe, as criaturas dos slots 9 e 10 voltam para a mochila.
+- [x] Rebirth mantém o Pacote Inicial e os 2 slots.
+- [x] Fora de venda, a loja mostra "Em breve".
+- [ ] Compra real no jogo publicado, com os produtos à venda.
+- [ ] Etiqueta VIP no chat, com outro jogador.
+- [ ] Celular de verdade.
 
 ### 13. Rebirth
-Por último, porque depende da economia completa.
-**Decidir:** o que reinicia, o que fica e qual o bônus.
+**Decidido (26/12/2026):** 3 rebirths durante a progressão, em um botão na tela que fica amarelo quando dá para fazer. Regras na seção 12 do GDD; preços e ritmo na seção 8.1 de `MVP_Parametros.md`. Save versão 6.
+
+**Mudado a pedido, em seguida:** o rebirth não reinicia mais o templo. Slots, criaturas e ovos chocando ficam como estão.
+
+**Testes:**
+- [x] Botão azul sem dinheiro e amarelo com dinheiro; janela com ganha, perde e mantém.
+- [x] Confirmação em dois toques, que expira em 4 s.
+- [x] Zera dinheiro (coletado, a coletar e offline), Velocidade e esteira.
+- [x] Slots, criaturas, seguidora e ovos chocando não mudam.
+- [x] 2x, 4x e 8x na renda; esteira multiplicada, também na placa.
+- [x] Recusas: tutorial, sem dinheiro, ovo roubado, luta do chefe e depois do terceiro.
+- [x] Save da versão 5 convertido sem perder nada.
+- [ ] Sair e voltar ao jogo publicado depois de um rebirth.
+- [ ] Celular de verdade.
 
 ## Decisões gerais em aberto
-- **Primeira versão:** lançar com as regiões 1 e 2 depois do tutorial? Sugestão: sim, incluindo o Índice.
+- **Primeira versão:** decidido, com as 7 regiões, depois das artes e de uma nova lista de itens.
 - **Bastão na tecla 1:** já funciona assim; o GDD ainda marca como proposta. Sugestão: fechar.
-- **Sorte comprada com dinheiro:** sugestão: cortar. Com pacotes de dinheiro em Robux, viraria item aleatório pago, que tem regras próprias no Roblox.
+- **Sorte comprada com dinheiro:** cortada. Com pacotes de dinheiro em Robux, viraria item aleatório pago, que tem regras próprias no Roblox.

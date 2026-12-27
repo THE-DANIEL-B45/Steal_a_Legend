@@ -4,6 +4,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
+local AmuletConfig = require(Shared.Config.AmuletConfig)
 local CreatureConfig = require(Shared.Config.CreatureConfig)
 local DailyConfig = require(Shared.Config.DailyConfig)
 local DataConfig = require(Shared.Config.DataConfig)
@@ -11,8 +12,10 @@ local EconomyConfig = require(Shared.Config.EconomyConfig)
 local EggConfig = require(Shared.Config.EggConfig)
 local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
+local RebirthConfig = require(Shared.Config.RebirthConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local SpeedConfig = require(Shared.Config.SpeedConfig)
+local StoreConfig = require(Shared.Config.StoreConfig)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
 local Types = require(Shared.Types)
 
@@ -51,6 +54,22 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 	[4] = function(data)
 		data.offlineMoney = 0
 	end,
+	-- 6: rebirth.
+	[5] = function(data)
+		data.rebirths = 0
+	end,
+	-- 7: compras com Robux.
+	[6] = function(data)
+		data.receipts = {}
+		data.starterPack = false
+	end,
+	-- 8: diamantes e amuletos.
+	[7] = function(data)
+		data.diamonds = 0
+		data.pendingDiamonds = 0
+		data.amulets = {}
+		data.equippedAmulets = {}
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -76,6 +95,7 @@ function Profile.new(): Types.PlayerData
 		velocidade = PlayerConfig.startVelocidade,
 		slotCount = EconomyConfig.startSlots,
 		treadmillLevel = 1,
+		rebirths = 0,
 		followerId = nil,
 		tutorialStep = FIRST_TUTORIAL_STEP,
 		discovered = {},
@@ -85,6 +105,12 @@ function Profile.new(): Types.PlayerData
 		boostSeconds = 0,
 		offlineMoney = 0,
 		lastSeenAt = nil,
+		receipts = {},
+		starterPack = false,
+		diamonds = 0,
+		pendingDiamonds = 0,
+		amulets = {},
+		equippedAmulets = {},
 		items = {},
 	}
 end
@@ -162,6 +188,7 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 	data.velocidade = amountOr(raw.velocidade, data.velocidade)
 	data.slotCount = integerOr(raw.slotCount, EconomyConfig.startSlots, MAX_SLOTS, data.slotCount)
 	data.treadmillLevel = integerOr(raw.treadmillLevel, 1, #SpeedConfig.treadmillLevels, data.treadmillLevel)
+	data.rebirths = integerOr(raw.rebirths, 0, #RebirthConfig.rebirths, 0)
 
 	-- Um passo desconhecido não pode prender um jogador antigo no tutorial.
 	data.tutorialStep = if TutorialConfig.texts[raw.tutorialStep] then raw.tutorialStep else "done"
@@ -180,6 +207,22 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 	data.boostSeconds = amountOr(raw.boostSeconds, 0)
 	data.offlineMoney = amountOr(raw.offlineMoney, 0)
 
+	for _, id in if type(raw.receipts) == "table" then raw.receipts else {} do
+		table.insert(data.receipts, tostring(id))
+	end
+	data.starterPack = raw.starterPack == true
+	data.diamonds = amountOr(raw.diamonds, 0)
+	data.pendingDiamonds = amountOr(raw.pendingDiamonds, 0)
+	data.amulets = readSet(raw.amulets)
+	local equipped = if type(raw.equippedAmulets) == "table" then raw.equippedAmulets else {}
+	for _, amulet in AmuletConfig.amulets do
+		if equipped[amulet.kind] == amulet.id and data.amulets[amulet.id] then
+			data.equippedAmulets[amulet.kind] = amulet.id
+		end
+	end
+
+	-- Com os slots extras; se o jogador não tiver mais o passe, o TempleService esvazia os que sobrarem.
+	local maxSlot = data.slotCount + StoreConfig.extraSlots
 	local unknown: { [string]: any } = {}
 	local usedSlots: { [number]: boolean } = {}
 	for _, source in { raw.items, rawUnknown } :: { any } do
@@ -193,7 +236,7 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 				continue
 			end
 			local slot = item.slot
-			if type(slot) ~= "number" or slot % 1 ~= 0 or slot < 1 or slot > data.slotCount or usedSlots[slot] then
+			if type(slot) ~= "number" or slot % 1 ~= 0 or slot < 1 or slot > maxSlot or usedSlots[slot] then
 				item.slot = nil
 			else
 				usedSlots[slot] = true
@@ -201,8 +244,10 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 			if item.kind == "egg" then
 				if not item.slot then
 					item.hatchAt = nil
-				elseif type(item.hatchAt) ~= "number" then
-					item.hatchAt = os.time() + Formulas.hatchSeconds(item.rarity, item.modifier)
+				else
+					-- Nunca falta mais que o tempo atual: se ele diminuir na configuração, vale para quem já esperava.
+					local latest = os.time() + Formulas.hatchSeconds(item.regionId, item.rarity, item.modifier)
+					item.hatchAt = if type(item.hatchAt) == "number" then math.min(item.hatchAt, latest) else latest
 				end
 			end
 			data.items[item.id] = item

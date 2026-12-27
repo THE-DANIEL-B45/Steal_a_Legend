@@ -1,0 +1,128 @@
+# Plano de testes da Fase 3
+
+O que conferir em cada etapa do `Fase3_Plano.md`. Cada item diz quem testa:
+
+- **[Claude]** teste automático ou no Studio, feito antes de entregar a etapa.
+- **[Você]** precisa de alguém jogando: sensação, visual, celular.
+- **[2+]** precisa de 2 ou mais jogadores no jogo publicado.
+
+Marque com `x` o que passou. Se algo falhar, escreva ao lado o que aconteceu.
+Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Comandos_de_Teste.md`.
+
+## Em toda etapa
+- [ ] [Claude] Os testes das regras passam e o projeto compila.
+- [ ] [Claude] Uma sessão no Studio sem erros no Output.
+- [ ] [Claude] O save antigo abre sem perder nada.
+- [ ] [Você] Os botões e textos novos cabem na tela do celular.
+
+## Etapa 1: renda multiplicada e correções
+**Renda**
+- [x] [Claude] Raro + Diamante + Ótimo na região 1 rende $90/s.
+- [x] [Claude] Nenhuma combinação rende menos que antes.
+- [x] [Claude] A Fênix Celestial continua em $500/s.
+- [x] [Claude] O ritmo simulado até a região 7 continua perto de 3 horas.
+- [ ] [Você] A tela Chances mostra os multiplicadores (2x, 3x...).
+
+**Caixotes**
+- [x] [Claude] O prêmio muda com a região do caixote e não com a renda do jogador.
+- [x] [Claude] O rebirth multiplica o prêmio.
+- [ ] [Você] Um caixote de uma região nova parece valer a viagem.
+
+**Venda de ovos**
+- [x] [Claude] O ovo sai da mochila e paga o valor mostrado, uma vez só.
+- [x] [Claude] Não dá para vender um ovo que está no slot, nem longe da loja.
+- [ ] [Você] As abas "Criaturas" e "Ovos" são fáceis de entender. Cancelar mantém o ovo.
+
+**Teclas nos slots**
+- [x] [Claude] E segue e para de seguir; F coloca, substitui e guarda.
+- [x] [Claude] Com ovo pronto, E choca. Ovo chocando não é substituído.
+- [x] [Claude] Com a mochila cheia, F com a mão vazia avisa e não perde a criatura.
+- [ ] [Você] Os botões na tela funcionam no celular.
+
+**Bastão em quem está caído**
+- [x] [Claude] Quem está caído, ou levantou há menos de 2 s, não é golpeado.
+- [x] [Claude] Depois dos 2 s, volta a poder ser golpeado.
+- [ ] [2+] Dois jogadores batendo no mesmo não conseguem prendê-lo no chão.
+
+**Upgrades do templo (4, 6, 8, 10 e 12 slots)**
+- [x] [Claude] Os 5 upgrades são comprados em ordem, com o preço da placa.
+- [x] [Claude] Os 14 slots cabem no celeiro, sem encostar nas paredes, na esteira nem no botão verde.
+- [x] [Claude] Dá para usar o último par de slots, e ele continua ocupado depois de sair e voltar.
+- [ ] [Você] O celeiro mais comprido continua agradável de percorrer.
+
+## Etapa 2: parry
+- [x] [Claude] Golpe dentro da janela de 0,5 s: quem bateu cai, e o alvo não.
+- [x] [Claude] Golpe fora da janela: o alvo cai normalmente.
+- [x] [Claude] Quem bateu carregando um ovo solta o ovo.
+- [x] [Claude] Funciona carregando um ovo; a recarga de 3 s é respeitada.
+- [x] [Claude] Não defende do guardião, e não funciona no tutorial nem na zona segura.
+- [x] [Claude] Pegar um ovo põe o bastão na mão, com o ovo na outra.
+- [x] [Claude] Segurar o botão direito gira a câmera sem gastar o parry.
+- [ ] [2+] A defesa é justa com a demora normal da internet.
+- [ ] [Você] O botão "Parry" no celular é fácil de alcançar.
+
+## Etapa 3: spawn e noite
+- [x] [Claude] Foto e nome aparecem na base ocupada e somem quando o dono sai.
+- [x] [Claude] O pódio troca quando a ordem muda e funciona com 1, 2 ou nenhum jogador.
+- [x] [Claude] O quadro de renda não existe mais.
+- [x] [Claude] O bônus é 10% com 1 ou 2 amigos, some quando eles saem e multiplica com o rebirth (amizade simulada).
+- [ ] [2+] Um amigo de verdade no servidor dá +10%; dois amigos também dão +10%; sem amigo, some.
+- [ ] [Você] O botão "Convidar" abre a tela de convite do Roblox.
+- [ ] [2+] Os avatares do pódio são os dos jogadores certos.
+- [ ] [Você] A noite fica escura de verdade, mas ainda dá para enxergar a praça.
+- [x] [Claude] A luz volta ao normal depois da noite, também para quem entra durante ela.
+
+## Etapa 4: diamantes e amuletos
+- [x] [Claude] O save da versão anterior abre com 0 diamantes e o resto igual.
+- [x] [Claude] Em muitos sorteios, sai cerca de 1 diamante a cada 10 minutos por criatura.
+- [ ] [Claude] Com o jogador fora não gera diamante (conferido só no código).
+- [x] [Claude] O botão verde entrega os diamantes uma vez só.
+- [x] [Claude] Caixote dá 2 diamantes em cerca de 20% das vezes.
+- [x] [Claude] Sem diamantes suficientes, a compra é recusada. Um amuleto não é comprado duas vezes.
+- [x] [Claude] Só um amuleto de cada tipo fica equipado, e o multiplicador entra certo com rebirth e passes.
+- [x] [Claude] O rebirth mantém diamantes e amuletos.
+- [x] [Claude] Pacotes de Robux: entregues uma vez e só confirmados depois de salvos.
+- [x] [Claude] Ritmo refeito com os amuletos.
+- [ ] [Você] A loja de amuletos no celular.
+- [ ] [Você] Uma compra real de um pacote, quando estiverem à venda.
+
+## Etapa 5: máquina de fusão
+- [x] [Claude] 2 iguais viram 1 com o próximo modificador e a melhor qualidade das duas.
+- [x] [Claude] As duas originais somem, e um pedido duplo só funde uma vez.
+- [ ] [Claude] Nada se perde se o jogador sair no meio (conferido só no código: a troca não tem pausa).
+- [x] [Claude] Recusa: criaturas diferentes, modificadores diferentes, Divino, Fênix, a mesma criatura duas vezes.
+- [x] [Claude] Com uma ou duas em slots, a nova fica no slot; se uma seguia, a nova segue.
+- [x] [Claude] A criatura fundida rende mais que cada uma das duas usadas. Somar menos que as duas é aceito: decisão do dono.
+- [ ] [Você] A janela deixa claro o que se perde e o que se ganha.
+
+## Etapa 6: eventos sorteados
+- [ ] [Claude] Em muitos sorteios, um evento nunca repete o anterior, e os três aparecem.
+- [ ] [Claude] A espera é a do evento sorteado e começa no fim do anterior.
+- [ ] [Claude] Fúria: os ovos nos ninhos sobem 1 raridade e continuam assim depois.
+- [ ] [Claude] Eclipse: os ovos nos ninhos sobem 1 modificador e continuam assim depois.
+- [ ] [Claude] Ovos carregados, caídos e do tutorial não mudam.
+- [ ] [Claude] Noite durante um evento: os ovos novos também sobem.
+- [ ] [Claude] O raio respeita o aviso no chão e conta como golpe de guardião.
+- [ ] [Você] Dá para fugir dos raios, e o Eclipse é escuro sem ser injogável.
+- [ ] [Você] A lanterna funciona no celular e não ocupa a mão.
+- [ ] [2+] O chefe continua funcionando com o novo sorteio.
+
+## Etapa 7: trocas
+- [ ] [Claude] As criaturas trocam de dono sem sumir nem duplicar.
+- [ ] [Claude] Se um dos dois sair em qualquer momento antes do fim, nada muda.
+- [ ] [Claude] Se o save falhar, nenhum dos dois perde nem duplica criaturas.
+- [ ] [Claude] Mudar a oferta desfaz as confirmações e a contagem.
+- [ ] [Claude] Cancelar durante os 10 segundos funciona para os dois.
+- [ ] [Claude] Recusa: mais de 6, ovos, Fênix, criatura de outro jogador, criatura vendida ou fundida no meio, mochila sem espaço.
+- [ ] [Claude] Criatura 2 ou mais regiões à frente é bloqueada, com o motivo na tela.
+- [ ] [Claude] Criatura recebida não dá o prêmio do Índice.
+- [ ] [2+] Uma troca completa entre duas contas reais; as duas saem, voltam e conferem.
+- [ ] [Você] Fica claro quem oferece o quê, e a contagem dá tempo de desistir.
+
+## Antes do lançamento
+Ficou pendente das fases anteriores:
+- [ ] [Você] Uma compra real de um passe e de um pacote.
+- [ ] [2+] A etiqueta VIP no chat, vista por outro jogador.
+- [ ] [Você] Uma sessão inteira no celular.
+- [ ] [2+] Um servidor com 8 jogadores.
+- [ ] [Você] Entrar no jogo publicado depois de um rebirth e conferir que está tudo lá.

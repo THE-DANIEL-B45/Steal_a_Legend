@@ -22,6 +22,7 @@ local moneyLabel: TextLabel
 local pendingLabel: TextLabel
 local incomeLabel: TextLabel
 local velocidadeLabel: TextLabel
+local diamondLabel: TextLabel
 local chaseLabel: TextLabel
 local nightLabel: TextLabel
 local objectiveLabel: TextLabel
@@ -49,7 +50,9 @@ function Hud.start(menu: { { text: string, open: () -> () } })
 	pendingLabel = Kit.text(stats, "", Kit.textSize.small)
 	incomeLabel = Kit.text(stats, "", Kit.textSize.small)
 	velocidadeLabel = Kit.text(stats, "", Kit.textSize.small)
-	for _, label in { moneyLabel, pendingLabel, incomeLabel, velocidadeLabel } do
+	diamondLabel = Kit.text(stats, "", Kit.textSize.small)
+	diamondLabel.TextColor3 = Kit.colors.diamond
+	for _, label in { moneyLabel, pendingLabel, incomeLabel, velocidadeLabel, diamondLabel } do
 		label.TextXAlignment = Enum.TextXAlignment.Left
 	end
 
@@ -108,6 +111,8 @@ function Hud.update(state: Types.PlayerState)
 	local multiplier = if boostEndsAt then RewardConfig.boostMultiplier else 1
 	incomeLabel.Text = `Renda: ${Format.number(state.incomePerSecond * multiplier)}/s`
 	velocidadeLabel.Text = `Velocidade: {Format.number(state.velocidade)}`
+	diamondLabel.Text = `Diamantes: {Format.number(state.diamonds)}`
+		.. (if state.pendingDiamonds > 0 then ` (+{Format.number(state.pendingDiamonds)})` else "")
 end
 
 function Hud.setChase(regionId: number?)
@@ -122,6 +127,13 @@ function Hud.setButtonCount(text: string, count: number)
 	local button = menuButtons[text]
 	button.Text = if count > 0 then `{text} ({count})` else text
 	button.BackgroundColor3 = if count > 0 then Kit.colors.bonus else Kit.colors.button
+end
+
+-- Amarelo quando a ação do botão está disponível.
+function Hud.setButtonReady(text: string, ready: boolean)
+	local button = menuButtons[text]
+	button.BackgroundColor3 = if ready then Kit.colors.ready else Kit.colors.button
+	button.TextColor3 = if ready then Kit.colors.darkText else Kit.colors.text
 end
 
 -- Passo do tutorial; nil esconde.

@@ -1,7 +1,14 @@
 --!strict
 -- As raridades são provisórias: o GDD ainda não as define. [TESTAR]
 -- `id` vai para o save: não renomear depois que houver jogadores.
-export type Creature = { id: string, name: string, regionId: number, rarity: string }
+-- `exclusiveQuality`: só vem da loja de Robux, com esta qualidade; nunca sai de ovos.
+export type Creature = {
+	id: string,
+	name: string,
+	regionId: number,
+	rarity: string,
+	exclusiveQuality: string?,
+}
 
 local creatures: { Creature } = {
 	{ id = "fada", name = "Fada", regionId = 1, rarity = "Comum" },
@@ -52,6 +59,15 @@ local creatures: { Creature } = {
 	{ id = "yuki_onna", name = "Yuki-onna", regionId = 7, rarity = "Épico" },
 	{ id = "kirin", name = "Kirin", regionId = 7, rarity = "Lendário" },
 	{ id = "kitsune", name = "Kitsune", regionId = 7, rarity = "Mítico" },
+
+	-- Região e raridade só definem a renda ($500/s) e o movimento.
+	{
+		id = "fenix_celestial",
+		name = "Fênix Celestial",
+		regionId = 3,
+		rarity = "Comum",
+		exclusiveQuality = "Perfeito",
+	},
 }
 
 return creatures

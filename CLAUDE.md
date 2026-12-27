@@ -4,12 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
-"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. The MVP loop of `MVP_Plano.md` works, plus the tutorial, the reward calculation, the Índice, the playtime rewards, the Diário, the leaderboards, the crates, the offline income and the boss. The next systems are in `Fase2_Plano.md`. The code is on GitHub (private, remote `origin`). `WorldService` builds the map at server start, so it is only visible during Play.
+"Roube uma Lenda" (Steal a Legend) is a Roblox game for 8-player servers, building its **MVP**. The MVP loop of `MVP_Plano.md` works, plus the tutorial, the reward calculation, the Índice, the playtime rewards, the Diário, the leaderboards, the crates, the offline income, the boss, the 7 regions, the rebirth and the Robux store. The current phase is in `Fase3_Plano.md`. The code is on GitHub (private, remote `origin`). `WorldService` builds the map at server start, so it is only visible during Play.
 
 - `Roube_uma_Lenda_GDD.md`: the game design document and source of truth. Read the relevant section before implementing a system.
 - `MVP_Plano.md`: MVP scope, architecture, agent areas, stages and test checklist.
 - `MVP_Parametros.md`: every configured value and where it came from. Update it whenever a config value changes.
-- `Fase2_Plano.md`: the current phase, one topic at a time with the owner's feedback between topics. Check its status table before starting work.
+- `Fase3_Plano.md`: the current phase, one stage at a time with the owner's feedback between stages. Check its status table before starting work. Start each stage by reminding the owner what it covers and asking any open question; end it with a commit and push.
+- `Plano_de_Testes.md`: what to check in each stage and who checks it. Tick items only after they pass.
+- `Fase2_Plano.md`: the previous phase, finished.
 - `Dica.txt`: the owner's tips for working with AI; the ones that affect how you work are under "Working rules".
 - The GDD references `Guia_Gerador_de_Prompts_3D.md` (3D prompt guide), which is not in this folder.
 
@@ -29,19 +31,29 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - `src/server/Main.server.luau` is the only server script. It loads the services in a fixed order, then calls `init`, `start`, `playerReady` and `playerRemoving` on them.
 - `src/server/Contracts.luau` defines what each service exposes. Services get each other through `init(services)`, never through `require`, and only the owner changes its own data.
 - `src/shared/Remotes.luau` lists all client/server communication. `Formulas.luau` must stay free of Roblox APIs so it runs in the tests.
-- `src/server/DevTools.luau` creates `ServerStorage.Dev` in Studio only (the owner's guide is `Comandos_de_Teste.md`; keep it in step): `Dev:Invoke("hatchNow", player)`, `("hatchSlot", player, slot)`, `("giveMoney", player, n)`, `("giveVelocidade", player, n)`, `("setVelocidade", player, n)`, `("addCreature", player, id, quality)`, `("nightIn", seconds)`, `("setData", player, field, value)`, `("bossIn", seconds)`, `("resetData", player)`, `("call", "Service", "fn", ...)`. It returns copies: changing a returned table changes nothing in the game.
+- `src/server/DevTools.luau` creates `ServerStorage.Dev` in Studio only (the owner's guide is `Comandos_de_Teste.md`; keep it in step): `Dev:Invoke("hatchNow", player)`, `("hatchSlot", player, slot)`, `("giveMoney", player, n)`, `("giveDiamonds", player, n)`, `("giveVelocidade", player, n)`, `("setVelocidade", player, n)`, `("addCreature", player, id, quality)`, `("nightIn", seconds)`, `("setData", player, field, value)`, `("bossIn", seconds)`, `("resetData", player)`, `("setPass", player, key, owned)`, `("buyProduct", player, key, purchaseId?)`, `("call", "Service", "fn", ...)`. It returns copies: changing a returned table changes nothing in the game.
 - To test as a new player without touching the owner's save, set the attribute `TestData = true` on `ServerStorage` in Edit mode before Play: data stays in memory. Remove it afterwards.
 - `TutorialService` deduces the step from the player's state (`Formulas.nextTutorialStep`), so it never needs events from other services. While `isActive`, the bat works neither for nor against the player, who can only take their own tutorial egg; the guardian hits them normally. That egg has the `OnlyFor` attribute (UserId), and `EggPrompts` (client) removes it for everyone else.
-- Prizes go through `RewardService`, sized in seconds of income or treadmill gain. Never compute one from the balance.
+- Prizes go through `RewardService`, sized in seconds of income or treadmill gain. A permanent multiplier belongs in `EconomyService.getMultiplier` or `SpeedService.getMultiplier`, so income, prizes and crates all get it. Never compute one from the balance.
 - A `Prize` (Types) is plain config: `RewardService.claimPrize` delivers any of them, `PrizeText` describes them and `PrizeWindow` (client) lists them. Reuse these for new prizes. Eggs and creatures come from `Formulas.farthestRegion`.
 - `BoostService` owns the timed 2x. `getIncome` and `getGainPerSecond` stay without it, so it never inflates prizes. Reward days change at midnight in Brasília (`Formulas.dayNumber`).
+- `RebirthService` owns `rebirths`. A rebirth never touches the temple (slots, creatures, hatching eggs), by the owner's decision. Its multipliers are already inside `getIncome` and `getGainPerSecond`, so prizes scale with them; a single creature's income (`Formulas.incomePerSecond`) never includes them. Slot and treadmill prices assume the rebirths: after changing any of them, check the pace again.
+- Robux: `StoreService` owns `receipts` and `starterPack`; `StoreConfig` lists passes and products. Prices and the for-sale state live in the Creator Hub, and the `Store` window reads them with `GetProductInfoAsync`. Products and passes can't be deleted, so list the existing ones before creating any.
+- A receipt is confirmed only after `DataService.save` returns true. Don't yield between giving the prize and recording the receipt.
+- Pass ownership is never saved. With `TestData` everyone starts without passes, because Roblox reports the owner as having all of them. Open slots = `slotCount` + `StoreService.getExtraSlots`; never use `slotCount` alone.
+- Exclusive creatures have `exclusiveQuality` in `CreatureConfig`: excluded from rolls, sales and `farthestRegion` (`Formulas.isExclusive`). `ModelShapes` has `glow` (Neon colors, which render much lighter than their RGB) and `fireTrail`.
 - Índice: `TempleService` marks `discovered` on hatch; `IndexService` owns `indexClaimed` and pays on `ClaimDiscovery`. The photos clone `ReplicatedStorage.CreatureModels`, built by `ModelService`, so new models show up there by themselves.
-- `LeaderboardService` only displays: map boards and `leaderstats` for this server, plus the `GlobalVelocidade` OrderedDataStore that Roblox reads for its Friends/Global tabs. It skips the global write when `DataService.isPersistent()` is false.
+- `LeaderboardService` only displays: the Velocidade board, the top-3 podium (`Podium`) and `leaderstats` for this server, plus the `GlobalVelocidade` OrderedDataStore that Roblox reads for its Friends/Global tabs. It skips the global write when `DataService.isPersistent()` is false.
+- `DiamondService` owns `diamonds` and `pendingDiamonds`: one roll per minute for the creatures in slots, only while online, collected by `EconomyService` on the green button. `AmuletService` owns `amulets` and `equippedAmulets`; its multipliers are inside both `getMultiplier`s. A rebirth touches none of them.
+- Fusion: `Formulas.fuse` holds the rules for both sides, and `TempleService` applies it. The result gets a new id, because `InventoryTools` builds one Tool per id.
+- `FriendService` gives the friend bonus, already inside both `getMultiplier`s. Fake test players have no friends: use `call FriendService setFriendsForTest(a, b, true)`.
+- Day and night light is client-side (`client/World/Sky`), from `Formulas.nightDarkness`. Only `Sky` writes to `Lighting`: any other light effect goes through it.
 - `CrateService` drives crates and attacks. The follower is not attached to its player: the server only sets its owner and `AttackFrom` attributes (`TempleService.sendFollower`/`recallFollower`), and each client moves it (`client/World/Followers`). Its server position means nothing.
 - Boss (`src/server/Boss`): `BossService` owns the schedule and prizes, `Fight` one fight, and `Tail`, `Gaze` and `Snakes` one attack each. The server sends an attack's start time and decides the hits; `client/World/BossView` draws it. Both use `shared/BossMath`, so change geometry there. The arena is at Z = 1000, so it counts as safe zone. Test with `Dev:Invoke("bossIn", seconds)`.
 - The server sees player movement about 0.2 s late. Any attack the player dodges must compensate with `Chase/getViewDelay`, as `Tail`, `Rocks`, `Tentacles` and `Venom` do.
 - A new region needs: `RegionConfig`, 6 creatures in `CreatureConfig` (one per rarity), their shapes, the guardian and the egg color in `ModelShapes`, and the floor color in `WorldService`. Map, eggs, crates, Índice and prizes follow the config.
-- Guardian abilities: settings in `GuardianConfig` with a `regionId`, one module each in `server/Chase`, called from `GuardianService.chase`. Abilities that run while the guardian keeps chasing (`Rocks`, `Tentacles`, `Venom`, `Portals`, `Quake`) go in `RUNNING_ABILITIES` with `start` and `update`; `Charge` replaces the chase. On the client, `EffectParts.chaseFolder` removes an attack's effects when its target's chase ends. Only the chased player can be hit. `CombatService.hold` traps a player without counting as a hit.
+- Hatch times are `EggConfig.hatchSeconds`, one row per region; a new region needs its row. Modifiers never exceed the region's Mítico time.
+- Guardian abilities: settings in `GuardianConfig` with a `regionId`, one module each in `server/Chase`, called from `GuardianService.chase`. Abilities that run while the guardian keeps chasing (`Rocks`, `Tentacles`, `Venom`, `Portals`, `Quake`) go in `RUNNING_ABILITIES` with `start` and `update`; `Charge` replaces the chase. On the client, `EffectParts.chaseFolder` removes an attack's effects when its target's chase ends. Only the chased player can be hit. A stolen egg is welded to the left hand, never a Tool, so picking one up also equips the bat (`CombatService.equipBat`). `CombatService.hold` traps a player without counting as a hit.
 - `OfflineService` adds to `offlineMoney` once per visit, from `lastSeenAt`, which keeps the previous visit's time during the whole session.
 - When `PlayerData` changes, raise `DataConfig.version` and add the migration in `Profile.luau`.
 - Studio playtests without `TestData` write to the owner's real save. Before testing with fake items, copy the profile (`call DataService get`, as JSON); afterwards, give it back with `resetData(player, saved)`.
@@ -51,7 +63,7 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - Studio falls back to in-memory data when DataStore API access is off, with a warning.
 - Rojo can miss a file replaced by `perl -i` or `sed -i`. If a script is missing or old in Studio, rewrite the file.
 - An item exists once in `PlayerData.items`; its `slot` field says where it is. `slot` nil means the **Roblox Backpack**: `InventoryTools` mirrors those items as Tools. There is no custom inventory screen, by the owner's decision.
-- `SlotPrompts` (client) shows place, replace or hatch near the player's own slots (E) and follow (F); `TempleService` validates again using the Tool in hand.
+- `SlotPrompts` (client) keeps one meaning per key near the player's own slots, because many children don't read the prompt: E follows, unfollows or hatches; F places, replaces or stores. `TempleService` validates again using the Tool in hand.
 - Upgrades are bought on signs in the base (`UpgradeSigns`), never in a menu, by the owner's decision. Server parts, client-side `SurfaceGui` with `Adornee`.
 - Money, income and Velocidade are always shown as whole numbers, through `shared/Format`.
 - Subagents edit only their own area (see `MVP_Plano.md`); the coordinator owns `src/shared`, `Main` and `Contracts`.
@@ -61,7 +73,8 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 - Unmarked text: closed decision; don't change it.
 - **[TESTAR]**: placeholder number that needs balancing; keep it easy to tune.
 - **[PROPOSTA]**: suggestion, not approved.
-- **[DECIDIR]**: open; ask rather than invent. Section 21 lists most pending items. The launch scope (section 20) is itself undecided; the proposal is regions 1 and 2 with the full core loop, tutorial, bat and saving.
+- **[FASE 3]**: approved but not in the game yet. Remove the mark when its stage is done.
+- **[DECIDIR]**: open; ask rather than invent. Section 21 lists most pending items. The first release has all 7 regions (section 20), after the art and a new list of items.
 
 ## Core loop
 
@@ -71,9 +84,9 @@ Steal an egg from a region in the corridor, which wakes its guardian; escape to 
 
 - **Two separate speed values.** *Velocidade* is an attribute (treadmill, rewards) that can grow huge and only decides whether a guardian can catch the player. *Multiplicador de movimento* comes from the following creature and is the only one that changes actual walking speed. Never feed Velocidade into `WalkSpeed`.
 - **Guardian speed is relative** to the chased player's current movement speed. At or above the region's Velocidade requirement, it runs slightly slower than the player, so it never catches someone who keeps running but does hit anyone who stops; below it, it closes in faster the larger the gap. The movement multiplier must not change a chase's outcome.
-- **Income multipliers add, not multiply:** `income/s = biome base × (rarity + modifier bonus + quality bonus)`.
+- **Income multipliers multiply:** `income/s = biome base × rarity × modifier × quality`.
 - **Three separate rolls:** rarity and modifier are rolled when eggs renew at night; quality is rolled when the egg cracks. Egg appearance shows biome and rarity, never the creature.
-- **Rewards scale with income per second** (or treadmill gain per second for Velocidade), never with the current balance. This covers crates, boss, Índice and other rewards.
+- **Rewards scale with income per second** (or treadmill gain per second for Velocidade), never with the current balance. This covers boss, Índice and other rewards. Crates use the typical gain of their own region (`Formulas.crateGains`) times the player's permanent multipliers.
 - **Guardian hits:** both hits push and knock the player down. The first drops the egg with a 10 s timer and frees the guardian (next thief or back to the nest; it returns if the egg is recovered); the second returns the egg to the nest. The count resets when the egg returns to the nest or changes owner. Bat hits don't count.
 - **A follower stays in its slot** and keeps earning; replacing it in the slot stops it following.
 - **Night (every 5 min)** is the only time eggs respawn. It returns everyone to base, and carried stolen eggs are lost.

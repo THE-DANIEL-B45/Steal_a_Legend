@@ -6,7 +6,9 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage.Shared
 local Contracts = require(script.Parent.Parent.Contracts)
+local CreatureConfig = require(Shared.Config.CreatureConfig)
 local EconomyConfig = require(Shared.Config.EconomyConfig)
+local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
 local Remotes = require(Shared.Remotes)
@@ -15,6 +17,7 @@ local Types = require(Shared.Types)
 local bindRemote = require(script.Parent.bindRemote)
 local FollowerModel = require(script.Parent.FollowerModel)
 local InventoryTools = require(script.Parent.InventoryTools)
+local isNear = require(script.Parent.isNear)
 
 -- O que está desenhado em um slot. Só ovos têm timer.
 type Display = { itemId: string, model: Model, timer: TextLabel? }
@@ -30,6 +33,15 @@ local rng = Random.new()
 
 local function fail(message: string): Types.Result
 	return { ok = false, message = message }
+end
+
+-- Comprados com dinheiro mais os do passe.
+local function getOpenSlots(player: Player, data: Types.PlayerData): number
+	return data.slotCount + services.StoreService.getExtraSlots(player)
+end
+
+local function showOpenSlots(player: Player, data: Types.PlayerData)
+	services.WorldService.setOpenSlots(player, getOpenSlots(player, data))
 end
 
 local function findInSlot(data: Types.PlayerData, slot: number): Types.Item?
@@ -56,9 +68,7 @@ local function refreshEgg(display: Display, egg: Types.Egg)
 		return
 	end
 	local remaining = math.max(0, math.ceil(egg.hatchAt - os.time()))
-	timer.Text = if remaining > 0
-		then string.format("%d:%02d", remaining // 60, remaining % 60)
-		else "Pronto!"
+	timer.Text = if remaining > 0 then Format.duration(remaining) else "Pronto!"
 end
 
 local function createTimer(model: Model): TextLabel
@@ -142,15 +152,9 @@ local function getIncome(creature: Types.Creature): number
 	return Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
 end
 
--- Perto o bastante do slot? Conferido pela posição no servidor.
 local function isNearSlot(player: Player, slot: number): boolean
-	local character = player.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local cframe = services.WorldService.getSlotCFrame(player, slot)
-	if not cframe or not root or not root:IsA("BasePart") then
-		return false
-	end
-	return (root.Position - cframe.Position).Magnitude <= EconomyConfig.slotDistance + EconomyConfig.slotTolerance
+	return cframe ~= nil and isNear(player, cframe.Position, EconomyConfig.slotDistance + EconomyConfig.slotTolerance)
 end
 
 -- Dados do jogador, se ele puder usar esse slot agora; senão, o motivo.
@@ -162,7 +166,7 @@ local function checkSlot(player: Player, slot: any): (Types.PlayerData?, Types.R
 	if type(slot) ~= "number" or slot % 1 ~= 0 then
 		return nil, fail("Pedido inválido.")
 	end
-	if slot < 1 or slot > data.slotCount then
+	if slot < 1 or slot > getOpenSlots(player, data) then
 		return nil, fail("Esse slot ainda não está liberado.")
 	end
 	if not isNearSlot(player, slot) then
@@ -229,7 +233,7 @@ local function placeItem(player: Player, slot: any): Types.Result
 	end
 	item.slot = slot
 	if item.kind == "egg" then
-		local seconds = Formulas.hatchSeconds(item.rarity, item.modifier)
+		local seconds = Formulas.hatchSeconds(item.regionId, item.rarity, item.modifier)
 		if services.TutorialService.isActive(player) then
 			seconds = math.min(seconds, TutorialConfig.hatchSeconds)
 		end
@@ -282,7 +286,7 @@ local function equipBest(player: Player): Types.Result
 		return fail("Seu progresso ainda está carregando.")
 	end
 	local creatures: { Types.Creature } = {}
-	local available = data.slotCount
+	local available = getOpenSlots(player, data)
 	for _, item in data.items do
 		if item.kind == "creature" then
 			table.insert(creatures, item)
@@ -318,31 +322,70 @@ local function equipBest(player: Player): Types.Result
 	return { ok = true }
 end
 
-local function isNearShop(player: Player): boolean
-	local character = player.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if not root or not root:IsA("BasePart") then
-		return false
-	end
-	local distance = (root.Position - services.WorldService.getShopCounter().Position).Magnitude
-	return distance <= EconomyConfig.shopDistance + EconomyConfig.shopTolerance
+local function isNearCounter(player: Player, counter: BasePart): boolean
+	return isNear(player, counter.Position, EconomyConfig.shopDistance + EconomyConfig.shopTolerance)
 end
 
-local function sellCreature(player: Player, itemId: any): Types.Result
+local function sellItem(player: Player, itemId: any): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
 		return fail("Seu progresso ainda está carregando.")
 	end
 	local item = if type(itemId) == "string" then data.items[itemId] else nil
-	if not item or item.kind ~= "creature" or item.slot then
-		return fail("Só dá para vender criaturas que estão na mochila.")
+	if not item or item.slot then
+		return fail("Só dá para vender o que está na mochila.")
 	end
-	if not isNearShop(player) then
+	if item.kind == "creature" and Formulas.isExclusive(item.creatureId) then
+		return fail("Uma criatura exclusiva não pode ser vendida.")
+	end
+	-- O dinheiro da venda pularia passos do tutorial.
+	if services.TutorialService.isActive(player) then
+		return fail("Termine o tutorial para vender.")
+	end
+	if not isNearCounter(player, services.WorldService.getShopCounter()) then
 		return fail("Chegue mais perto da loja.")
 	end
 	data.items[item.id] = nil
 	syncTools(player, data)
-	services.EconomyService.addMoney(player, Formulas.sellValue(getIncome(item)))
+	services.EconomyService.addMoney(player, Formulas.itemSellValue(item))
+	return { ok = true }
+end
+
+-- Duas iguais, da mochila ou dos slots, viram uma, sem yield: o save nunca pega uma fusão pela metade.
+local function fuseCreatures(player: Player, firstId: any, secondId: any): Types.Result
+	local data = services.DataService.get(player)
+	if not data then
+		return fail("Seu progresso ainda está carregando.")
+	end
+	local first = if type(firstId) == "string" then data.items[firstId] else nil
+	local second = if type(secondId) == "string" then data.items[secondId] else nil
+	local wasFollowing = data.followerId ~= nil and (data.followerId == firstId or data.followerId == secondId)
+	if wasFollowing and data.followerId == secondId then
+		first, second = second, first -- a nova fica no slot da seguidora
+	end
+	local result = if first and second then Formulas.fuse(first, second) else nil
+	if not first or not second or not result then
+		return fail("Essas duas não podem ser fundidas.")
+	end
+	if services.TutorialService.isActive(player) then
+		return fail("Termine o tutorial para fundir.")
+	end
+	if not isNearCounter(player, services.WorldService.getFusionCounter()) then
+		return fail("Chegue mais perto da máquina de fusão.")
+	end
+	-- Id novo: a mochila troca as duas Tools por outra.
+	result.id = HttpService:GenerateGUID(false)
+	removeFromSlot(player, data, first)
+	removeFromSlot(player, data, second)
+	data.items[first.id] = nil
+	data.items[second.id] = nil
+	data.items[result.id] = result
+	showItem(player, result)
+	if wasFollowing then
+		changeFollower(player, data, result.id)
+	end
+	services.DataService.markChanged(player)
+	syncTools(player, data)
 	return { ok = true }
 end
 
@@ -359,7 +402,7 @@ local function buySlots(player: Player): Types.Result
 		return fail("Dinheiro insuficiente.")
 	end
 	data.slotCount = upgrade.slots
-	services.WorldService.setOpenSlots(player, data.slotCount)
+	showOpenSlots(player, data)
 	services.DataService.markChanged(player)
 	return { ok = true }
 end
@@ -378,7 +421,8 @@ function TempleService.start()
 	bindRemote("SetFollower", setFollower)
 	bindRemote("StoreCreature", storeCreature)
 	bindRemote("EquipBest", equipBest)
-	bindRemote("SellCreature", sellCreature)
+	bindRemote("SellItem", sellItem)
+	bindRemote("FuseCreatures", fuseCreatures)
 	bindRemote("BuySlots", buySlots)
 	task.spawn(function()
 		while true do
@@ -404,7 +448,7 @@ function TempleService.playerReady(player: Player)
 		return
 	end
 	displays[player] = {}
-	services.WorldService.setOpenSlots(player, data.slotCount)
+	showOpenSlots(player, data)
 	for _, item in data.items do
 		showItem(player, item)
 	end
@@ -459,6 +503,47 @@ function TempleService.addCreature(player: Player, regionId: number, rarity: str
 	hatch(player, data, { kind = "egg", id = id, regionId = regionId, rarity = rarity, modifier = "Nenhum" })
 	syncTools(player, data)
 	return true
+end
+
+function TempleService.addExclusive(player: Player, creatureId: string)
+	local data = services.DataService.get(player)
+	for _, entry in CreatureConfig do
+		if data and entry.id == creatureId and entry.exclusiveQuality then
+			local creature: Types.Creature = {
+				kind = "creature",
+				id = HttpService:GenerateGUID(false),
+				creatureId = creatureId,
+				regionId = entry.regionId,
+				rarity = entry.rarity,
+				modifier = "Nenhum",
+				quality = entry.exclusiveQuality,
+			}
+			local isNew = not data.discovered[creatureId]
+			data.items[creature.id] = creature
+			data.discovered[creatureId] = true
+			services.DataService.markChanged(player)
+			Remotes.event("EggHatched"):FireClient(player, creature, isNew)
+			syncTools(player, data)
+		end
+	end
+end
+
+function TempleService.refreshSlots(player: Player)
+	local data = services.DataService.get(player)
+	if not data or not displays[player] then
+		return
+	end
+	local open = getOpenSlots(player, data)
+	for _, item in data.items do
+		if item.slot and item.slot > open then
+			removeFromSlot(player, data, item)
+			if item.kind == "egg" then
+				item.hatchAt = nil
+			end
+		end
+	end
+	showOpenSlots(player, data)
+	syncTools(player, data)
 end
 
 function TempleService.hatchReady(player: Player, slot: number?)

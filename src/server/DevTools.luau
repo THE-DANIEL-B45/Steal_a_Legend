@@ -50,6 +50,10 @@ function DevTools.create(services: { [string]: any })
 		services.EconomyService.addMoney(player, amount)
 	end
 
+	function commands.giveDiamonds(player: Player, amount: number)
+		services.DiamondService.add(player, amount)
+	end
+
 	function commands.giveVelocidade(player: Player, amount: number)
 		services.SpeedService.addVelocidade(player, amount)
 	end
@@ -96,6 +100,16 @@ function DevTools.create(services: { [string]: any })
 			data[key] = value
 		end
 		player:Kick("Progresso trocado pelo comando de teste. Entre de novo.")
+	end
+
+	-- Liga ou desliga um passe só nesta visita: ("setPass", player, "vip", true)
+	function commands.setPass(player: Player, key: string, owned: boolean)
+		services.StoreService.setPassForTest(player, key, owned)
+	end
+
+	-- Entrega um produto da loja sem cobrar. O mesmo `purchaseId` nunca é entregue duas vezes.
+	function commands.buyProduct(player: Player, key: string, purchaseId: string?)
+		return services.StoreService.buyForTest(player, key, purchaseId or HttpService:GenerateGUID(false))
 	end
 
 	-- Antecipa a próxima troca entre dia e noite.

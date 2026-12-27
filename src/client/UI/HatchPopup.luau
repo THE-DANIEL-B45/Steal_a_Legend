@@ -24,7 +24,7 @@ function HatchPopup.show(creature: Types.Creature, isNew: boolean)
 	if isNew then
 		Kit.text(window.body, "Nova no Índice!", Kit.textSize.normal).TextColor3 = Kit.colors.bonus
 	end
-	Kit.text(window.body, `Raridade: {creature.rarity}`, Kit.textSize.normal)
+	Kit.text(window.body, `Raridade: {ItemText.rarity(creature.creatureId, creature.rarity)}`, Kit.textSize.normal)
 	Kit.text(window.body, `Qualidade: {creature.quality}`, Kit.textSize.normal)
 	Kit.text(window.body, `Modificador: {creature.modifier}`, Kit.textSize.normal)
 	local incomeLabel = Kit.text(window.body, `Renda: ${Format.number(income)}/s`, Kit.textSize.normal)

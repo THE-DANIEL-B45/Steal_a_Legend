@@ -3,7 +3,7 @@
 local function createBat(): Tool
 	local tool = Instance.new("Tool")
 	tool.Name = "Bastão"
-	tool.ToolTip = "Derruba quem estiver perto, só no corredor"
+	tool.ToolTip = "Clique: bate. Botão direito: defende. Só no corredor"
 	tool.CanBeDropped = false
 	tool:SetAttribute("IsBat", true)
 

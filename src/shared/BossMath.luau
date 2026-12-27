@@ -35,6 +35,68 @@ function BossMath.sweptOver(from: number, to: number, angle: number): boolean
 	return (angle - from) % TAU <= to - from
 end
 
+local function distance(a: Point, b: Point): number
+	return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2)
+end
+
+-- Maior distância que alguém na arena teria de andar até a rocha mais próxima. Ignora os cantos:
+-- contar com eles obrigaria uma rocha perto de cada um, sempre no mesmo desenho.
+function BossMath.farthestFromRocks(rocks: { Point }, half: number): number
+	local farthest = 0
+	for x = -half, half, half / 7 do
+		for z = -half, half, half / 7 do
+			if x ^ 2 + z ^ 2 > half ^ 2 then
+				continue
+			end
+			local nearest = math.huge
+			for _, rock in rocks do
+				nearest = math.min(nearest, distance(rock, { x = x, z = z }))
+			end
+			farthest = math.max(farthest, nearest)
+		end
+	end
+	return farthest
+end
+
+export type ScatterRules = {
+	half: number, -- do centro à parede
+	wallMargin: number,
+	minDistance: number, -- do centro
+	minGap: number, -- entre duas rochas
+	maxWalk: number, -- de qualquer ponto, menos os cantos, até a rocha mais próxima
+}
+
+-- Rochas em pontos sorteados da arena. Sorteia tudo de novo enquanto alguém ficaria longe demais de todas.
+function BossMath.scatterRocks(count: number, rules: ScatterRules, random: () -> number): { Point }
+	local best: { Point } = {}
+	local bestWalk = math.huge
+	local reach = rules.half - rules.wallMargin
+	for _ = 1, 100 do
+		local rocks: { Point } = {}
+		for _ = 1, 200 do
+			local point = { x = (random() * 2 - 1) * reach, z = (random() * 2 - 1) * reach }
+			local fits = distance(point, { x = 0, z = 0 }) >= rules.minDistance
+			for _, rock in rocks do
+				fits = fits and distance(point, rock) >= rules.minGap
+			end
+			if fits then
+				table.insert(rocks, point)
+				if #rocks == count then
+					break
+				end
+			end
+		end
+		local walk = BossMath.farthestFromRocks(rocks, rules.half)
+		if walk < bestWalk then
+			best, bestWalk = rocks, walk
+		end
+		if walk <= rules.maxWalk then
+			break
+		end
+	end
+	return best
+end
+
 -- Sombra de uma rocha virada de frente para o centro.
 local function getShadow(rock: Point, width: number, depth: number): Shadow
 	local front = math.sqrt(rock.x ^ 2 + rock.z ^ 2) - depth / 2

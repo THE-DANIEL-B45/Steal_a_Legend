@@ -5,8 +5,10 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
+local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
 local RegionConfig = require(Shared.Config.RegionConfig)
+local StoreConfig = require(Shared.Config.StoreConfig)
 local Types = require(Shared.Types)
 
 local Kit = require(script.Parent.Kit)
@@ -28,7 +30,7 @@ local function describe(current: Types.PlayerState): string
 		end
 	end
 	table.sort(parts)
-	return `{current.followerId}|{current.slotCount}|{current.incomePerSecond}|{table.concat(parts, "|")}`
+	return `{current.followerId}|{current.slotCount}|{current.extraSlots}|{current.incomePerSecond}|{table.concat(parts, "|")}`
 end
 
 local function describeCreature(creature: Types.Creature): string
@@ -96,15 +98,22 @@ local function draw(force: boolean)
 			usedSlots += 1
 		end
 	end
+	-- As linhas de cada criatura mostram a renda sem os multiplicadores do jogador.
+	local multiplier = Formulas.rebirthMultipliers(current.rebirths)
+	if current.passes.doubleMoney then
+		multiplier *= StoreConfig.moneyMultiplier
+	end
+	local note = if multiplier > 1 then ` (já com {multiplier}x)` else ""
+	local openSlots = current.slotCount + current.extraSlots
 	Kit.text(
 		window.body,
-		`Slots: {usedSlots} de {current.slotCount} · Renda: ${Format.number(current.incomePerSecond)}/s`,
+		`Slots: {usedSlots} de {openSlots} · Renda: ${Format.number(current.incomePerSecond)}/s{note}`,
 		Kit.textSize.normal
 	)
 	Kit.button(window.body, "Equipar melhores", UDim2.new(1, 0, 0, 48), Kit.colors.button, function()
 		request("EquipBest")
 	end)
-	for slot = 1, current.slotCount do
+	for slot = 1, openSlots do
 		addSlot(slot, bySlot[slot], current.followerId)
 	end
 

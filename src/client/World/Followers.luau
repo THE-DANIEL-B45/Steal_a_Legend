@@ -4,7 +4,10 @@
 -- É só visual: cada cliente move a própria cópia, e nenhuma regra depende da posição.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
+
+local EffectParts = require(script.Parent.EffectParts)
 
 -- Distâncias em studs, velocidades em studs/s. [TESTAR]
 local FOLLOW_START = 9 -- mais longe que isso do dono, começa a segui-lo
@@ -20,6 +23,10 @@ local LUNGE = 1.5
 local TURN_SPEED = 9
 local HOP_HEIGHT = 0.35
 local HOP_LENGTH = 3
+-- Fogo de quem tem o atributo FireTrail
+local FLAME_SPACING = 1.1
+local FLAME_COLORS = { Color3.fromRGB(195, 140, 85), Color3.fromRGB(195, 110, 45), Color3.fromRGB(195, 85, 30) }
+local FLAME_TWEEN = TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 
 type Follower = {
 	model: Model,
@@ -30,6 +37,7 @@ type Follower = {
 	wanderGoal: Vector3?,
 	wanderAt: number,
 	walked: number,
+	flameAt: Vector3?, -- onde caiu a última chama
 }
 
 local Followers = {}
@@ -57,9 +65,43 @@ local function groundHeight(position: Vector3): number
 	return if hit then hit.Position.Y else position.Y
 end
 
+-- Chama facetada que sobe e some.
+local function dropFlame(ground: Vector3)
+	local flame = EffectParts.new(FLAME_COLORS[random:NextInteger(1, #FLAME_COLORS)], Enum.Material.Neon, Workspace)
+	flame.Name = "Flame"
+	flame.CastShadow = false
+	flame.Size = Vector3.one * random:NextNumber(0.45, 0.75)
+	local offset = Vector3.new(random:NextNumber(-0.4, 0.4), 0.35, random:NextNumber(-0.4, 0.4))
+	flame.CFrame = CFrame.new(ground + offset)
+		* CFrame.Angles(math.rad(45), random:NextNumber(0, math.pi), math.rad(35))
+	local tween = TweenService:Create(flame, FLAME_TWEEN, {
+		Size = Vector3.one * 0.05,
+		CFrame = flame.CFrame + Vector3.yAxis * 1.3,
+	})
+	tween.Completed:Once(function()
+		flame:Destroy()
+	end)
+	tween:Play()
+end
+
+local function leaveTrail(follower: Follower, ground: Vector3)
+	if not follower.model:GetAttribute("FireTrail") then
+		return
+	end
+	local last = follower.flameAt
+	local distance = if last then flat(ground - last).Magnitude else math.huge
+	if distance >= FLAME_SPACING then
+		follower.flameAt = ground
+		if distance < SNAP_DISTANCE then
+			dropFlame(ground)
+		end
+	end
+end
+
 local function place(follower: Follower, position: Vector3, hop: number)
 	local grounded = Vector3.new(position.X, groundHeight(position), position.Z)
 	follower.position = grounded
+	leaveTrail(follower, grounded)
 	follower.model:PivotTo(CFrame.new(grounded + Vector3.yAxis * hop) * CFrame.Angles(0, follower.yaw, 0))
 end
 
@@ -175,6 +217,7 @@ function Followers.start()
 				wanderGoal = nil,
 				wanderAt = 0,
 				walked = 0,
+				flameAt = nil,
 			}
 		end
 	end

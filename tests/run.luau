@@ -1,4 +1,5 @@
 -- Testes das regras puras, fora do Studio. Uso: luau tests/run.luau
+local AmuletConfig = require("../src/shared/Config/AmuletConfig")
 local BossConfig = require("../src/shared/Config/BossConfig")
 local BossMath = require("../src/shared/BossMath")
 local CreatureConfig = require("../src/shared/Config/CreatureConfig")
@@ -11,9 +12,11 @@ local DailyConfig = require("../src/shared/Config/DailyConfig")
 local PlayerConfig = require("../src/shared/Config/PlayerConfig")
 local PlaytimeConfig = require("../src/shared/Config/PlaytimeConfig")
 local PrizeText = require("../src/shared/PrizeText")
+local RebirthConfig = require("../src/shared/Config/RebirthConfig")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
 local RewardConfig = require("../src/shared/Config/RewardConfig")
 local SpeedConfig = require("../src/shared/Config/SpeedConfig")
+local StoreConfig = require("../src/shared/Config/StoreConfig")
 local WorldConfig = require("../src/shared/Config/WorldConfig")
 
 local passed, failed = 0, 0
@@ -31,7 +34,50 @@ local function near(actual, expected, tolerance)
 end
 
 test("renda do exemplo do GDD", function()
-	near(Formulas.incomePerSecond(1, "Raro", "Diamante", "Ótimo"), 35)
+	near(Formulas.incomePerSecond(1, "Raro", "Diamante", "Ótimo"), 90)
+	near(Formulas.incomePerSecond(1, "Mítico", "Divino", "Perfeito"), 1600)
+end)
+
+test("multiplicar nunca rende menos do que a soma antiga", function()
+	local modifiers = { Nenhum = 0, Secreto = 0.5, Diamante = 1, ["Cósmico"] = 3, Divino = 4 }
+	local qualities = { Normal = 0, Bom = 0.25, ["Ótimo"] = 0.5, Perfeito = 1, Imaculado = 2 }
+	for _, rarity in EggConfig.rarities do
+		for modifier, a in modifiers do
+			for quality, b in qualities do
+				local old = 10 * (rarity.multiplier + a + b)
+				assert(Formulas.incomePerSecond(1, rarity.id, modifier, quality) >= old, `{rarity.id} {modifier} {quality}`)
+			end
+		end
+	end
+end)
+
+test("ovo é vendido como a criatura dele com qualidade Normal", function()
+	near(Formulas.itemSellValue({ kind = "egg", id = "a", regionId = 1, rarity = "Raro", modifier = "Diamante" }), 300)
+	near(Formulas.itemSellValue({ kind = "creature", id = "a", creatureId = "x", regionId = 1, rarity = "Raro", modifier = "Diamante", quality = "Ótimo" } :: any), 450)
+end)
+
+test("fusão: duas iguais viram uma com o próximo modificador e a melhor qualidade", function()
+	local function make(id, modifier, quality, creatureId, slot): any
+		return { kind = "creature", id = id, creatureId = creatureId or "saci", regionId = 1, rarity = "Raro", modifier = modifier, quality = quality, slot = slot }
+	end
+	local list = EggConfig.modifiers
+	for index = 1, #list - 1 do
+		for _, order in { { "Normal", "Ótimo" }, { "Ótimo", "Normal" } } do
+			local a, b = make("a", list[index].id, order[1]), make("b", list[index].id, order[2])
+			local result = Formulas.fuse(a, b) :: any
+			assert(result.modifier == list[index + 1].id and result.quality == "Ótimo" and result.slot == nil)
+			assert(Formulas.itemSellValue(result) > math.max(Formulas.itemSellValue(a), Formulas.itemSellValue(b)))
+		end
+	end
+	local a = make("a", "Nenhum", "Normal")
+	assert(not Formulas.fuse(a, a), "a mesma")
+	assert(not Formulas.fuse(a, make("b", "Secreto", "Normal")), "modificador diferente")
+	assert(not Formulas.fuse(a, make("b", "Nenhum", "Normal", "outra")), "criatura diferente")
+	near((Formulas.fuse(a, make("b", "Nenhum", "Normal", nil, 3)) :: any).slot, 3)
+	near((Formulas.fuse(make("a", "Nenhum", "Normal", nil, 2), make("b", "Nenhum", "Normal", nil, 3)) :: any).slot, 2)
+	assert(not Formulas.fuse(make("a", "Divino", "Normal"), make("b", "Divino", "Normal")), "Divino")
+	assert(not Formulas.fuse(make("a", "Nenhum", "Perfeito", "fenix_celestial"), make("b", "Nenhum", "Perfeito", "fenix_celestial")), "Fênix")
+	assert(not Formulas.fuse(a, { kind = "egg", id = "b", regionId = 1, rarity = "Raro", modifier = "Nenhum" }), "ovo")
 end)
 
 test("venda vale 5x a renda", function()
@@ -50,12 +96,31 @@ test("compras de slots seguem a ordem", function()
 		table.insert(bought, slots)
 		upgrade = Formulas.nextSlotUpgrade(slots)
 	end
-	assert(table.concat(bought, ",") == "4,5,6,7,8", table.concat(bought, ","))
+	assert(table.concat(bought, ",") == "4,6,8,10,12", table.concat(bought, ","))
 end)
 
-test("modificador altera o tempo de choque", function()
-	near(Formulas.hatchSeconds("Comum", "Nenhum"), 30)
-	near(Formulas.hatchSeconds("Raro", "Diamante"), 270)
+test("tempo de choque depende da região, da raridade e do modificador", function()
+	near(Formulas.hatchSeconds(1, "Comum", "Nenhum"), 10)
+	near(Formulas.hatchSeconds(1, "Comum", "Secreto"), 13)
+	near(Formulas.hatchSeconds(3, "Raro", "Diamante"), 180)
+	near(Formulas.hatchSeconds(7, "Mítico", "Nenhum"), 3 * 3600)
+end)
+
+test("tempo de choque: sobe com a raridade e a região, e nunca passa do máximo", function()
+	assert(#EggConfig.hatchSeconds == #RegionConfig)
+	local limits = { 60, 180, 480, 1200, 2700, 5400, 10800 }
+	for regionId in RegionConfig do
+		local previous = 0
+		for _, rarity in EggConfig.rarities do
+			local seconds = Formulas.hatchSeconds(regionId, rarity.id, "Nenhum")
+			assert(seconds > previous, `{regionId} {rarity.id}`)
+			assert(regionId == 1 or seconds > Formulas.hatchSeconds(regionId - 1, rarity.id, "Nenhum"), `{regionId} {rarity.id}`)
+			previous = seconds
+			for _, modifier in EggConfig.modifiers do
+				assert(Formulas.hatchSeconds(regionId, rarity.id, modifier.id) <= limits[regionId])
+			end
+		end
+	end
 end)
 
 for name, list in { raridades = EggConfig.rarities, modificadores = EggConfig.modifiers, qualidades = EggConfig.qualities } do
@@ -156,6 +221,47 @@ test("região dos prêmios é a mais distante entre as criaturas", function()
 	near(Formulas.farthestRegion({ a = { kind = "creature", regionId = 2 }, b = { kind = "creature", regionId = 1 } }), 2)
 end)
 
+test("diamantes: 10% por criatura a cada minuto", function()
+	near(Formulas.rollDiamonds(12, function() return 0.0999 end), 12)
+	near(Formulas.rollDiamonds(12, function() return 0.1 end), 0)
+	local found = 0
+	for _ = 1, 20000 do
+		found += Formulas.rollDiamonds(10, math.random)
+	end
+	near(found / 20000, 1, 0.05)
+end)
+
+test("amuletos: 5 de cada tipo, de 1,2x a 2x, cada vez mais caros", function()
+	assert(#AmuletConfig.amulets == 10)
+	local ids, previous = {}, nil
+	for _, amulet in AmuletConfig.amulets do
+		assert(not ids[amulet.id])
+		ids[amulet.id] = true
+		if previous and previous.kind == amulet.kind then
+			assert(amulet.price > previous.price and amulet.multiplier > previous.multiplier, amulet.id)
+		else
+			near(amulet.multiplier, 1.2)
+			near(amulet.price, 75)
+		end
+		previous = amulet
+	end
+	near((previous :: any).multiplier, 2)
+end)
+
+test("céu escurece no aviso, fica escuro na noite e amanhece", function()
+	local function darkness(isNight, left)
+		return (Formulas.nightDarkness(isNight, left))
+	end
+	near(darkness(false, 300), 1) -- acabou de reabrir
+	near(darkness(false, 297), 0.5)
+	near(darkness(false, 294), 0)
+	near(darkness(false, 30), 0)
+	near(darkness(false, 15), 0.5)
+	near(darkness(false, 0), 1)
+	near(darkness(true, 10), 1)
+	assert(select(2, Formulas.nightDarkness(false, 297)) and not select(2, Formulas.nightDarkness(false, 15)))
+end)
+
 test("caixote: Comum da região leva 15 s; mais forte, menos", function()
 	for regionId in RegionConfig do
 		local health = Formulas.crateHealth(regionId)
@@ -163,6 +269,16 @@ test("caixote: Comum da região leva 15 s; mais forte, menos", function()
 		assert(health / Formulas.crateDamage(Formulas.incomePerSecond(regionId, "Mítico", "Nenhum", "Normal")) < 2)
 	end
 	near(Formulas.crateDamage(1000), 100)
+end)
+
+test("prêmio do caixote cresce com a região", function()
+	local previousMoney, previousGain = 0, 0
+	for regionId in RegionConfig do
+		local money, gain = Formulas.crateGains(regionId)
+		assert(money > previousMoney and gain > previousGain, `região {regionId}`)
+		previousMoney, previousGain = money, gain
+	end
+	near(Formulas.crateGains(5) / Formulas.crateGains(1), 625)
 end)
 
 test("prêmio do caixote exige 15% do dano", function()
@@ -173,13 +289,36 @@ test("prêmio do caixote exige 15% do dano", function()
 	assert(all.a and all.h)
 end)
 
-test("ganho offline: 10% da renda, de 5 min a 8 h", function()
-	near(Formulas.offlineMoney(50, 299), 0)
-	near(Formulas.offlineMoney(50, 300), 1500)
-	near(Formulas.offlineMoney(50, 8 * 3600), 144000)
-	near(Formulas.offlineMoney(50, 100 * 3600), 144000)
-	near(Formulas.offlineMoney(0, 3600), 0)
-	near(Formulas.offlineMoney(50, -100), 0)
+test("ganho offline: 10% por até 8 h; VIP, 20% por até 12 h", function()
+	near(Formulas.offlineMoney(50, 299, false), 0)
+	near(Formulas.offlineMoney(50, 300, false), 1500)
+	near(Formulas.offlineMoney(50, 100 * 3600, false), 144000)
+	near(Formulas.offlineMoney(50, 299, true), 0)
+	near(Formulas.offlineMoney(50, 8 * 3600, true), 288000)
+	near(Formulas.offlineMoney(50, 100 * 3600, true), 432000)
+	near(Formulas.offlineMoney(0, 3600, false), 0)
+	near(Formulas.offlineMoney(50, -100, false), 0)
+end)
+
+test("criatura exclusiva: fora dos sorteios e da região dos prêmios, e rende $500/s", function()
+	for step = 0, 99 do
+		assert(not Formulas.isExclusive(Formulas.rollCreature(3, "Comum", step / 100)))
+	end
+	near(Formulas.farthestRegion({ a = { kind = "creature", regionId = 3, creatureId = "fenix_celestial" } }), 1)
+	near(Formulas.incomePerSecond(3, "Comum", "Nenhum", "Perfeito"), 500)
+end)
+
+test("loja: chaves e ids não se repetem, e todo produto tem conteúdo", function()
+	local seen = {}
+	for _, list in { StoreConfig.passes, StoreConfig.products } do
+		for _, entry in list do
+			assert(entry.id > 0 and not seen[entry.id] and not seen[entry.key], entry.key)
+			seen[entry.id], seen[entry.key] = true, true
+			assert(not entry.prize or #PrizeText.describe(entry.prize, 0, 1, 1) > 0, entry.key)
+		end
+	end
+	local starter = PrizeText.describe(StoreConfig.products[1].prize, 0, 1, 1)
+	assert(starter == "Fênix Celestial (exclusiva, Perfeito, $500/s) + $3.000 + 2x dinheiro e Velocidade por 10 min", starter)
 end)
 
 test("todo prêmio tem texto e raridade válida", function()
@@ -283,13 +422,28 @@ test("cada região rende 5x a anterior e exige mais Velocidade", function()
 	end
 end)
 
-test("esteira: tempo entre regiões com o nível de cada uma", function()
-	local requirements = { 5, 200, 1000, 5000, 25000, 120000, 600000 } -- GDD, seção 6
-	local minutes = { [3] = { 3, 6 }, [4] = { 7, 12 }, [5] = { 17, 25 }, [6] = { 33, 45 }, [7] = { 50, 70 } }
+-- Com o rebirth que o jogador costuma ter ao treinar para cada região.
+test("esteira: tempo entre regiões com o nível e o rebirth de cada uma", function()
+	local rebirths = { [3] = 0, [4] = 1, [5] = 2, [6] = 2, [7] = 3 }
+	local minutes = { [3] = { 3, 6 }, [4] = { 5, 10 }, [5] = { 8, 14 }, [6] = { 22, 35 }, [7] = { 28, 40 } }
 	for regionId, range in minutes do
-		local gain = SpeedConfig.treadmillLevels[regionId].gainPerSecond
-		local time = (requirements[regionId] - requirements[regionId - 1]) / gain / 60
+		local _, multiplier = Formulas.rebirthMultipliers(rebirths[regionId])
+		local distance = RegionConfig[regionId].requirement - RegionConfig[regionId - 1].requirement
+		local time = distance / SpeedConfig.treadmillLevels[regionId].gainPerSecond / multiplier / 60
 		assert(time >= range[1] and time <= range[2], `região {regionId}: {time} min`)
+	end
+	local last = RegionConfig[7].requirement - RegionConfig[6].requirement
+	assert(last / SpeedConfig.treadmillLevels[7].gainPerSecond / 3600 > 4, "dá para dispensar o rebirth")
+end)
+
+test("rebirth: multiplicadores e preços crescem", function()
+	local money, treadmill = Formulas.rebirthMultipliers(0)
+	assert(money == 1 and treadmill == 1)
+	local price = 0
+	for index, rebirth in RebirthConfig.rebirths do
+		local nextMoney, nextTreadmill = Formulas.rebirthMultipliers(index)
+		assert(nextMoney > money and nextTreadmill > treadmill and rebirth.price > price, `rebirth {index}`)
+		money, treadmill, price = nextMoney, nextTreadmill, rebirth.price
 	end
 end)
 
@@ -337,12 +491,13 @@ test("pancada do Oni: alcança quem corre reto e deixa espaço entre os rastros"
 end)
 
 -- Com os slots que se pode ter naquela região, todos com uma criatura Incomum dela.
-test("cada slot custa alguns minutos da renda da sua região", function()
-	for regionId = 1, 4 do
-		local upgrade = EconomyConfig.slotUpgrades[regionId + 1]
-		local income = Formulas.incomePerSecond(regionId, "Incomum", "Nenhum", "Normal") * (upgrade.slots - 1)
+test("cada upgrade de slots custa alguns minutos da renda da sua região", function()
+	for index, regionId in { 1, 3, 4, 6 } do
+		local multiplier = Formulas.rebirthMultipliers(index - 1)
+		local upgrade = EconomyConfig.slotUpgrades[index + 1]
+		local income = Formulas.incomePerSecond(regionId, "Incomum", "Nenhum", "Normal") * (upgrade.slots - 2) * multiplier
 		local minutes = upgrade.price / income / 60
-		assert(minutes >= 2 and minutes <= 8, `slot {upgrade.slots}: {minutes} min`)
+		assert(minutes >= 2 and minutes <= 15, `slot {upgrade.slots}: {minutes} min`)
 	end
 end)
 
@@ -426,6 +581,29 @@ test("chefe: sem rochas o raio cobre a arena toda; com elas, sobra sombra", func
 	-- Rocha a 50 do centro, na direção -Z: sombra em trapézio da frente dela até a parede.
 	local shaded = 196 * 196 - area(BossMath.litTriangles({ { x = 0, z = -50 } }, 8, 4, 98))
 	near(shaded, 4 / 48 * (98 ^ 2 - 48 ^ 2), 1e-3)
+end)
+
+test("chefe: rochas em lugares sorteados, sempre com uma ao alcance", function()
+	local rules = { half = 98, wallMargin = 12, minDistance = 32, minGap = 20, maxWalk = 90 }
+	assert(rules.maxWalk == BossConfig.rockMaxWalk and rules.maxWalk / 16 < BossConfig.gazeSeconds, "não dá tempo de chegar")
+	local quadrants = {}
+	for round = 1, 200 do
+		local count = 5 + round % 4
+		local rocks = BossMath.scatterRocks(count, rules, math.random)
+		assert(#rocks == count, "faltou rocha")
+		assert(BossMath.farthestFromRocks(rocks, rules.half) <= rules.maxWalk, "rocha longe demais")
+		local inFirst = 0
+		for index, rock in rocks do
+			assert(math.max(math.abs(rock.x), math.abs(rock.z)) <= 86 and rock.x ^ 2 + rock.z ^ 2 >= 32 ^ 2)
+			for other = 1, index - 1 do
+				assert((rock.x - rocks[other].x) ^ 2 + (rock.z - rocks[other].z) ^ 2 >= 20 ^ 2)
+			end
+			inFirst += if rock.x > 0 and rock.z > 0 then 1 else 0
+		end
+		quadrants[inFirst] = true
+	end
+	-- Um quarto da arena às vezes fica vazio e às vezes junta várias.
+	assert(quadrants[0] and quadrants[1] and quadrants[3], "sempre o mesmo desenho")
 end)
 
 test("chefe: rocha atravessando o ângulo zero ou o canto", function()

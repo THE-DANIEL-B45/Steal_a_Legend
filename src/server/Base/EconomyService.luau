@@ -4,6 +4,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Contracts = require(script.Parent.Parent.Contracts)
 local Formulas = require(ReplicatedStorage.Shared.Formulas)
+local PlayerConfig = require(ReplicatedStorage.Shared.Config.PlayerConfig)
+local StoreConfig = require(ReplicatedStorage.Shared.Config.StoreConfig)
 local isStandingOn = require(script.Parent.isStandingOn)
 
 local TICK_SECONDS = 0.25
@@ -33,13 +35,14 @@ local function step(player: Player, state: State)
 	local income = EconomyService.getIncome(player)
 	data.pendingMoney += income * services.BoostService.getMultiplier(player) * seconds
 
+	local collecting = now - state.collectedAt >= UPDATE_SECONDS
+		and isStandingOn(player, services.WorldService.getCollectButton(player))
+	if collecting then
+		services.DiamondService.collect(player)
+	end
 	-- Só reais inteiros vão para o saldo; a fração continua pendente.
 	local amount = math.floor(data.pendingMoney)
-	if
-		amount > 0
-		and now - state.collectedAt >= UPDATE_SECONDS
-		and isStandingOn(player, services.WorldService.getCollectButton(player))
-	then
+	if collecting and amount > 0 then
 		data.pendingMoney -= amount
 		state.collectedAt = now
 		state.sentAt = now
@@ -95,7 +98,27 @@ function EconomyService.trySpend(player: Player, amount: number): boolean
 	return true
 end
 
--- Renda das criaturas, sem o bônus temporário.
+-- Com o que ainda não foi coletado.
+function EconomyService.reset(player: Player)
+	local data = services.DataService.get(player)
+	if data then
+		data.money = PlayerConfig.startMoney
+		data.pendingMoney = 0
+		services.DataService.markChanged(player)
+	end
+end
+
+function EconomyService.getMultiplier(player: Player): number
+	local multiplier = services.RebirthService.getMultipliers(player)
+	multiplier *= services.FriendService.getMultiplier(player)
+	multiplier *= services.AmuletService.getMultiplier(player, "money")
+	if services.StoreService.ownsPass(player, "doubleMoney") then
+		multiplier *= StoreConfig.moneyMultiplier
+	end
+	return multiplier
+end
+
+-- Renda das criaturas, com o rebirth e o passe 2x, sem o bônus temporário.
 function EconomyService.getIncome(player: Player): number
 	local data = services.DataService.get(player)
 	local total = 0
@@ -106,7 +129,7 @@ function EconomyService.getIncome(player: Player): number
 			end
 		end
 	end
-	return total
+	return total * EconomyService.getMultiplier(player)
 end
 
 return EconomyService

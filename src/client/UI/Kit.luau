@@ -24,7 +24,11 @@ Kit.colors = table.freeze({
 	buy = Color3.fromRGB(50, 160, 75),
 	danger = Color3.fromRGB(190, 55, 55),
 	bonus = Color3.fromRGB(235, 160, 40),
+	diamond = Color3.fromRGB(110, 215, 255),
+	ready = Color3.fromRGB(255, 215, 40), -- amarelo: pede letra escura
+	lose = Color3.fromRGB(255, 125, 115), -- texto do que se perde
 	text = Color3.new(1, 1, 1),
+	darkText = Color3.fromRGB(40, 35, 20),
 	money = Color3.fromRGB(120, 235, 130),
 })
 Kit.textSize = table.freeze({ small = 15, normal = 18, large = 24 })
