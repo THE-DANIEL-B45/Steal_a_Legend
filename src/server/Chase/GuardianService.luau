@@ -16,8 +16,8 @@ local Remotes = require(Shared.Remotes)
 local Contracts = require(script.Parent.Parent.Contracts)
 local getLiving = require(script.Parent.getLiving)
 local Charge = require(script.Parent.Charge)
+local Parade = require(script.Parent.Parade)
 local Portals = require(script.Parent.Portals)
-local Quake = require(script.Parent.Quake)
 local Rocks = require(script.Parent.Rocks)
 local Tentacles = require(script.Parent.Tentacles)
 local Venom = require(script.Parent.Venom)
@@ -29,7 +29,7 @@ local RUNNING_ABILITIES: { [number]: { module: any, config: any } } = {
 	[GuardianConfig.tentacles.regionId] = { module = Tentacles, config = GuardianConfig.tentacles },
 	[GuardianConfig.venom.regionId] = { module = Venom, config = GuardianConfig.venom },
 	[GuardianConfig.portals.regionId] = { module = Portals, config = GuardianConfig.portals },
-	[GuardianConfig.quake.regionId] = { module = Quake, config = GuardianConfig.quake },
+	[GuardianConfig.parade.regionId] = { module = Parade, config = GuardianConfig.parade },
 }
 
 type Run = {
@@ -164,7 +164,7 @@ local function updateAbility(guardian: Guardian, run: Run, root: BasePart): bool
 	end
 	local player = run.player
 	for index = #guardian.volleys, 1, -1 do
-		local outcome, vector = ability.module.update(guardian.volleys[index], player, root)
+		local outcome, vector = ability.module.update(guardian.volleys[index], player, root, guardian.position)
 		if outcome == "hit" then
 			table.clear(guardian.volleys)
 			hit(run, vector)

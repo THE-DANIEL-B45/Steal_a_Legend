@@ -189,7 +189,7 @@ A contagem de golpes zera quando o ovo volta ao ninho ou muda de dono. Golpes de
 | 4 | Kraken | Persegue enquanto 3 a 5 tentáculos por vez brotam do chão à frente do jogador, em lugares aleatórios. Círculos vermelhos avisam 1 s antes, e os tentáculos ficam 3 s. Encostar em um prende o jogador por 1,5 s, sem contar como golpe: o golpe só vem se o Kraken alcançar. |
 | 5 | Jörmungandr | A cada 4 s, cospe veneno, que forma uma linha de poças atravessando o caminho do jogador. Círculos vermelhos avisam 1 s antes, e as poças ficam 4 s. Cada linha tem uma abertura, e a posição das poças e da abertura é sempre aleatória. O jogador pula por cima da linha ou passa pela abertura. Pisar em uma poça conta como um golpe do guardião. |
 | 6 | Esfinge | A cada 5 s, três portais aparecem lado a lado na frente do jogador, no caminho da saída: um azul e dois vermelhos, com o azul em posição sorteada. Passar pelo azul é seguro. Passar por um vermelho causa knockback e conta como um golpe do guardião. Se ele não passar por nenhum, dando a volta ou demorando, a Esfinge salta sobre ele, o que também conta como golpe. |
-| 7 | Oni | A cada 4 s, bate no chão, e a terra sobe em três rastros: um para a frente, na direção do jogador, e dois meio para os lados. Eles são mais rápidos que o jogador e vão rachando o chão do golpe até o fim. Faixas vermelhas mostram 1 s antes onde vão pegar. Só dá para escapar indo para o lado; pular não adianta. Ser atingido conta como um golpe do guardião. |
+| 7 | Oni | **Desfile dos Cem Demônios:** invoca um exército de yokais (almas penadas, lanternas e guarda-chuvas assombrados), que repete dois ataques até o fim da fuga. **Círculo:** eles cercam o jogador e correm junto com ele por 1,5 s, sem acertar; então o círculo se solta dele, fica vermelho e fecha em 2 s, ainda avançando para a saída na metade da velocidade do jogador, para dar tempo de reagir. Só há uma abertura, sempre para um lado e marcada por uma faixa azul-clara no chão, e sair por qualquer outro ponto ou ficar dentro conta como um golpe. **Emboscada:** pouco depois, yokais brotam do chão em 4 ondas, com círculos vermelhos avisando 1,1 s antes; um deles sempre onde o jogador vai estar se correr reto. É de propósito o ataque mais difícil do jogo **[TESTAR]**. |
 
 Toda habilidade deve ter um aviso visual e sonoro antes de acertar, para o erro parecer justo. 
 
@@ -634,7 +634,7 @@ A primeira versão sai com as **7 regiões** e todos os sistemas já prontos. An
 - [x] Ent: sem habilidade, por ser a região de aprendizado
 - [x] Jörmungandr: linhas de poças de veneno, com abertura
 - [x] Esfinge: três portais, um azul e dois vermelhos
-- [x] Oni: pancada no chão com três rastros de terra
+- [x] Oni: exército de yokais, com o círculo que fecha e a emboscada
 - [ ] Raridade de cada criatura
 - [ ] Balanceamento: velocidade, esteira, renda, preços, chances, tempos e dificuldade do chefe
 - [x] Renda de 5x por região mantida; o ritmo foi ajustado pelos preços

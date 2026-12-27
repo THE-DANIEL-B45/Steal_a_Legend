@@ -228,19 +228,25 @@ A linha atravessa o corredor de parede a parede. A abertura fica a no máximo 40
 
 Não há outro aviso no chão: os próprios portais aparecem 2 s antes. Eles não têm colisão.
 
-### Pancada do Oni
-| Parâmetro | Valor | Origem |
-|---|---|---|
-| Do começo da perseguição até a primeira | 2 s | Provisório |
-| De uma até a próxima | 4 s | GDD |
-| Faixas vermelhas antes de os rastros partirem | 1 s | GDD |
-| Rastros | 3: um para a frente e dois a 35° | GDD; o ângulo é provisório |
-| Velocidade dos rastros | 2,2× o movimento do jogador | Provisório |
-| Largura | 6, com 0,5 de folga para cada lado | Provisório |
-| Parte do rastro que ainda acerta, atrás da frente | 4 | Provisório |
-| Comprimento | 2,6× a distância até o jogador, de 40 studs a 2,6 s de rastro | Provisório |
+### Desfile dos Cem Demônios, do Oni (`parade`)
+Tudo provisório [TESTAR]. O círculo e a emboscada se revezam até o fim da perseguição.
 
-O rastro do meio mira onde o jogador vai estar se continuar reto. Os rastros param na parede e na linha segura.
+| Parâmetro | Valor |
+|---|---|
+| Do começo da perseguição até o primeiro círculo | 0,5 s |
+| Pausa entre um ataque e o outro | 1 s |
+| Círculo: corre junto com o jogador, sem acertar | 1,5 s |
+| Círculo: solto, até fechar | 2 s, avançando para a saída a 50% do movimento do jogador |
+| Círculo: raio | 0,55 s de corrida, de 16 a 44 studs |
+| Círculo: abertura | 64°, de 45° a 65° da direção da saída quando trava; desliza 10° por segundo para longe dela |
+| Círculo: yokais | 22 |
+| Emboscada: ondas | 4, uma a cada 0,8 s, com 3 yokais cada |
+| Emboscada: aviso / tempo que acerta | 1,1 s / 0,25 s |
+| Emboscada: largura de cada um / espaço mínimo entre dois | 9, com 0,5 de folga / 10 |
+
+A primeira versão ficou difícil demais no teste do dono do jogo: a 5x, sobrava 0,42 s até bater no círculo. Agora são 0,75 s.
+
+A 5x, a fuga dura uns 8 s: cabem um círculo e uma emboscada inteira. Mais devagar, ou depois de um golpe, o ciclo se repete.
 
 ## 7. Velocidade e esteira (`SpeedConfig`)
 

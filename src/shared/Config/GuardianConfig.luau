@@ -94,19 +94,39 @@ return table.freeze({
 		exitMargin = 6, -- não abrem mais perto da linha segura que isto
 	}),
 
-	-- Pancada do Oni: três rastros de terra em leque. [TESTAR]
-	quake = table.freeze({
+	-- Desfile dos Cem Demônios, do Oni: o círculo e a emboscada se revezam até o fim da perseguição.
+	-- De propósito, o ataque mais difícil do jogo, mas com tempo de reagir a 5x. [TESTAR]
+	parade = table.freeze({
 		regionId = 7,
-		firstDelaySeconds = 2, -- do começo da perseguição até a primeira
-		intervalSeconds = 4, -- do aviso de uma até o da próxima
-		warningSeconds = 1, -- faixas vermelhas antes de os rastros partirem
-		speedScale = 2.2, -- x o movimento do jogador
-		sideDegrees = 35, -- dos rastros laterais em relação ao do meio
-		width = 6,
-		hitMargin = 0.5, -- além da borda
-		depth = 4, -- da frente do rastro para trás, ainda acerta
-		lengthScale = 2.6, -- x a distância até o jogador na hora da pancada
-		minLength = 40,
-		maxSeconds = 2.6, -- comprimento máximo, em segundos do rastro andando com o movimento do jogador
+		firstDelaySeconds = 0.5, -- do começo da perseguição até o primeiro círculo
+		intervalSeconds = math.huge, -- um só por perseguição: o próprio desfile se repete
+		restSeconds = 1, -- entre um ataque e o outro
+
+		ring = table.freeze({
+			warningSeconds = 1.5, -- corre junto com o jogador, sem acertar
+			closeSeconds = 2, -- até fechar
+			driftScale = 0.5, -- enquanto fecha, avança para a saída a esta parte do movimento do jogador
+			radiusSeconds = 0.55, -- raio, em segundos de corrida
+			maxRadius = 44,
+			endRadius = 5,
+			gapDegrees = 64, -- abertura
+			minGapDegrees = 45, -- da saída até o meio da abertura, na hora em que ele trava
+			maxGapDegrees = 65,
+			spinDegrees = 10, -- por segundo; a abertura desliza para longe da saída
+			centerWidth = 12, -- mais longe que isso do meio do corredor, a abertura fica do lado do meio
+			count = 22, -- yokais
+		}),
+
+		ambush = table.freeze({
+			waves = 4,
+			intervalSeconds = 0.8, -- de uma onda até a próxima
+			warningSeconds = 1.1, -- círculos no chão antes de brotarem
+			grabSeconds = 0.25, -- quanto tempo cada um acerta
+			count = 3, -- por onda; um deles sempre onde o jogador vai estar
+			width = 9,
+			hitMargin = 0.5, -- além da borda
+			gap = 10, -- espaço mínimo entre dois, para sempre dar para passar
+			spread = 28, -- raio em que brotam
+		}),
 	}),
 })

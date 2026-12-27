@@ -9,6 +9,7 @@ local Format = require("../src/shared/Format")
 local Formulas = require("../src/shared/Formulas")
 local GuardianConfig = require("../src/shared/Config/GuardianConfig")
 local DailyConfig = require("../src/shared/Config/DailyConfig")
+local ParadeMath = require("../src/shared/ParadeMath")
 local PlayerConfig = require("../src/shared/Config/PlayerConfig")
 local PlaytimeConfig = require("../src/shared/Config/PlaytimeConfig")
 local PrizeText = require("../src/shared/PrizeText")
@@ -612,18 +613,58 @@ test("portais da Esfinge: um grupo por vez, e o azul mais longe dá tempo", func
 	assert(seconds + 0.5 < portals.openSeconds, `{seconds} s até o azul`)
 end)
 
-test("pancada do Oni: alcança quem corre reto e deixa espaço entre os rastros", function()
-	local quake = GuardianConfig.quake
-	local reach = quake.speedScale / (quake.speedScale - 1) -- x a distância na hora da pancada
-	assert(quake.lengthScale > reach, "acaba antes de alcançar")
-	-- Quem sai correndo do ninho no movimento máximo, com o Oni 1 s atrás, também é alcançado.
-	local speed = Formulas.walkSpeed(math.huge)
-	local lead = WorldConfig.eggRadius + speed * GuardianConfig.wakeSeconds
-	assert(speed * quake.speedScale * quake.maxSeconds > lead * reach, "acaba antes de alcançar quem corre a 5x")
-	local angle = math.rad(quake.sideDegrees)
-	local half = quake.width / 2 + quake.hitMargin
-	local nearest = 10 * reach -- jogador a 10 studs do Oni
-	assert(nearest * math.tan(angle) - half - half / math.cos(angle) >= 4, "sem lugar entre dois rastros")
+-- Corre a partir do centro do círculo travado: `reaction` segundos reto e, se `turns`, depois para a abertura.
+local function leaveRing(walkSpeed, side, roll, reaction, turns)
+	local ring = ParadeMath.newRing(0, walkSpeed, side, roll)
+	local x, z, now = 0, 0, ring.locksAt
+	while true do
+		local angle = 0
+		if turns and now - ring.locksAt >= reaction then
+			local gap, radius = ParadeMath.gapAt(ring, now), ParadeMath.radiusAt(ring, now) + 5
+			angle = math.atan2(math.sin(gap) * radius - x, math.cos(gap) * radius + ParadeMath.driftAt(ring, now) - z)
+		end
+		x += math.sin(angle) * walkSpeed / 60
+		z += math.cos(angle) * walkSpeed / 60
+		now += 1 / 60
+		local outcome = ParadeMath.check(ring, now, x, z)
+		if outcome ~= "inside" then
+			return outcome, x, now - ring.locksAt
+		end
+	end
+end
+
+test("círculo do Oni: reto nunca sai, e dá tempo de reagir", function()
+	local fastest, slowestReaction = math.huge, math.huge
+	for _, walkSpeed in { 16, 40, 69, 80 } do
+		for _, side in { -1, 1 } do
+			for step = 0, 9 do
+				local label = `{walkSpeed} {side} {step}`
+				local straight, _, seconds = leaveRing(walkSpeed, side, step / 10, 0, false)
+				assert(straight == "hit", `reto escapa: {label}`)
+				fastest = math.min(fastest, seconds)
+				local reaction = 0
+				while reaction < 2 and leaveRing(walkSpeed, side, step / 10, reaction, true) == "escaped" do
+					reaction += 0.02
+				end
+				slowestReaction = math.min(slowestReaction, reaction)
+				assert(reaction >= 0.4, `só {reaction} s para reagir: {label}`)
+				local _, x = leaveRing(walkSpeed, side, step / 10, 0.4, true)
+				-- A abertura fica do lado do meio, então cabe no corredor.
+				assert(math.abs(x) < WorldConfig.corridorWidth / 2 - GuardianConfig.parade.ring.centerWidth, label)
+			end
+		end
+	end
+	print(string.format("Oni: reto bate no círculo em %.2f s; dá para reagir até %.2f s", fastest, slowestReaction))
+	local ring = ParadeMath.newRing(0, 80, 1, 0)
+	assert(ParadeMath.check(ring, ParadeMath.closesAt(ring), 0, ParadeMath.driftAt(ring, 99)) == "hit", "no meio até o fim")
+end)
+
+test("emboscada do Oni: acerta quem corre reto e deixa passagem", function()
+	local ambush = GuardianConfig.parade.ambush
+	assert(ambush.gap > 2 * ambush.hitMargin + 2, "sem passagem entre dois")
+	-- Dá para sair do círculo de lado antes de o yokai brotar, já contando 0,3 s de reação.
+	local seconds = ambush.warningSeconds - 0.3
+	assert(Formulas.walkSpeed(120_000) * seconds > ambush.width + 2 * ambush.hitMargin, "não dá tempo de sair")
 end)
 
 -- Com os slots que se pode ter naquela região, todos com uma criatura Incomum dela.

@@ -192,10 +192,17 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] O andar sobe com a Velocidade, de 16 a 80 studs/s, e a criatura não o muda.
 - [x] [Claude] A tela mostra o multiplicador da criatura ("600K x10").
 - [x] [Claude] Regiões 3 a 7, com a Velocidade típica: com uma criatura Incomum da região anterior escapa; sem ela é alcançado.
-- [x] [Claude] Pedras, tentáculos, veneno, portais e pancada continuam desviáveis nas velocidades novas.
+- [x] [Claude] Pedras, tentáculos, veneno, portais e a antiga pancada do Oni continuam desviáveis nas velocidades novas.
 - [x] [Claude] Dentro do templo (escada incluída) o andar fica em 1x, e volta a 5x ao sair.
 - [ ] [Você] Controlar o personagem a 5x, no corredor e na praça, no computador e no celular.
 - [ ] [2+] Ver outro jogador andando a 5x, com a criatura atrás dele.
+
+## Exército de yokais do Oni (27/12/2026)
+- [x] [Claude] Quem corre reto é pego pelo círculo; quem vai para a abertura sai.
+- [x] [Claude] O círculo e a emboscada se repetem, e nada sobra na tela quando a fuga acaba.
+- [x] [Você] A dificuldade está boa.
+- [ ] [Você] Fugir do Oni no celular.
+- [ ] [2+] Ver de fora outro jogador fugindo do Oni.
 
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
