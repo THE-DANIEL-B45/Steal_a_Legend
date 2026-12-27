@@ -224,6 +224,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ### Esteira
 - Cada base tem uma. Em cima dela, o jogador ganha Velocidade por segundo.
+- **As esteiras têm vida própria:** a lona rola devagar mesmo vazia, e cada modelo tem as suas animações (a gárgula e o unicórnio batem as asas, o dragão mexe a cabeça, o relógio e as engrenagens giram). Com alguém correndo, tudo acelera e saem partículas da lona.
 - **Quem chega perto sobe sozinho** e corre no lugar, de frente para o corredor, sem parar. As teclas de andar não o tiram dali; **pular sai da esteira**, para o lado do círculo.
 - Pode ser usada AFK.
 - Cada um dos 7 níveis tem o próprio modelo: madeira, ouro, diamante, vulcânica, arco-íris, dragão de jade e galáxia.

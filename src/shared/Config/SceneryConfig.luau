@@ -15,13 +15,13 @@ return table.freeze({
 		templo5 = 139384434221694,
 		templo6 = 128971686285150,
 		-- Uma esteira por nível de SpeedConfig.treadmillLevels.
-		esteira1 = 124010489996559,
-		esteira2 = 78500115382172,
-		esteira3 = 103426858339072,
-		esteira4 = 139966130150328,
-		esteira5 = 108815195872448,
-		esteira6 = 93538934998905,
-		esteira7 = 106192479375761,
+		esteira1 = 77900337745472,
+		esteira2 = 113685907592508,
+		esteira3 = 70758210120271,
+		esteira4 = 97602601957005,
+		esteira5 = 125272158903666,
+		esteira6 = 113097757598519,
+		esteira7 = 99088715078813,
 	} :: { [string]: number },
 	-- Zona segura, pelo molde da artista (Blender/map).
 	grassTexture = "rbxassetid://105130767125228",
@@ -33,7 +33,8 @@ return table.freeze({
 	minSlotSpacing = 6.2, -- entre os centros de dois slots de 6 studs, quando os do passe apertam o templo
 	fadeTransparency = 0.8, -- [TESTAR] do lado do templo que tapa a câmera
 	fadeSeconds = 0.2, -- [TESTAR]
-	beltSpeed = 14, -- [TESTAR] studs por segundo da lona da esteira
+	beltSpeed = 14, -- [TESTAR] studs por segundo da lona com alguém correndo
+	beltIdleSpeed = 3, -- [TESTAR] sem ninguém correndo
 	runMargin = 1.2, -- [TESTAR] distância da lona em que o jogador sobe na esteira
 	runAnimationSpeed = 1.1, -- [TESTAR]
 })

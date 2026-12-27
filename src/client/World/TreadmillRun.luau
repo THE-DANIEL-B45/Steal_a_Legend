@@ -1,13 +1,14 @@
 --!strict
 -- Quem chega perto da própria esteira sobe nela e corre no lugar, de frente para o painel, até pular.
 -- Só mexe no personagem local; o servidor confere sozinho quem está em cima da esteira.
--- Também faz andar a lona das esteiras em uso, de qualquer jogador, e garante que os outros apareçam correndo.
+-- Também diz a TreadmillMotion quais esteiras estão em uso, de qualquer jogador, e garante que os outros apareçam correndo.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local SceneryConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("SceneryConfig"))
+local TreadmillMotion = require(script.Parent:WaitForChild("TreadmillMotion"))
 local findBase = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("findBase"))
 
 local MAX_HEIGHT = 7 -- da lona ao centro do corpo
@@ -177,7 +178,8 @@ local function showOthersRunning(running: { [Humanoid]: boolean })
 	end
 end
 
-local function moveBelts(deltaTime: number)
+local function animate(deltaTime: number)
+	local inUse: { [Instance]: boolean } = {}
 	local running: { [Humanoid]: boolean } = {}
 	local map = Workspace:FindFirstChild("Map")
 	if not map then
@@ -191,19 +193,18 @@ local function moveBelts(deltaTime: number)
 				if owner ~= player then
 					running[humanoid] = true
 				end
-				for _, texture in base:QueryDescendants("Texture") do
-					texture.OffsetStudsV = (texture.OffsetStudsV - SceneryConfig.beltSpeed * deltaTime) % texture.StudsPerTileV
-				end
+				inUse[base] = true
 			end
 		end
 	end
 	showOthersRunning(running)
+	TreadmillMotion.update(map, inUse, deltaTime)
 end
 
 function TreadmillRun.start()
 	RunService:BindToRenderStep("TreadmillRun", AFTER_CONTROLS, function(deltaTime)
 		control()
-		moveBelts(deltaTime)
+		animate(deltaTime)
 	end)
 	RunService.PreSimulation:Connect(update)
 end

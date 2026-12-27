@@ -5,13 +5,14 @@ local AssetService = game:GetService("AssetService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local SceneryConfig = require(ReplicatedStorage.Shared.Config.SceneryConfig)
+local TreadmillMotionConfig = require(ReplicatedStorage.Shared.Config.TreadmillMotionConfig)
 
 local MESH_TURN = CFrame.Angles(0, math.pi, 0) -- o Roblox vira as malhas do GLB ao importar
 local LOAD_ATTEMPTS = 2 -- o servidor espera por eles antes de abrir
 
 export type Box = { center: { number }, size: { number } }
 export type Data = {
-	pieces: { { name: string, center: { number }, size: { number } } },
+	pieces: { { name: string, center: { number }, size: { number }, pivot: { number }?, travel: { number }? } },
 	beltTile: { number }?,
 	backZ: number?,
 	slots: { { number } }?,
@@ -60,9 +61,10 @@ local function build(name: string, assetId: number): Model
 		end
 		assert(mesh, `o modelo {name} não tem a peça {piece.name}`)
 		local part: BasePart = mesh :: MeshPart
+		local motion = TreadmillMotionConfig.find(name, piece.name)
 		if data.beltTile and piece.name == "Belt" then
 			part = createBelt(mesh :: MeshPart, Scenery.vector(piece.size), data.beltTile)
-		elseif glow and (piece.name == "Glow" or string.find(piece.name, "Number")) then
+		elseif glow and (string.find(piece.name, "^Glow") or string.find(piece.name, "Number") or (motion and motion.glow)) then
 			local surface = glow:Clone() :: any
 			surface.EmissiveStrength = SceneryConfig.glow
 			surface.Parent = part
@@ -80,6 +82,13 @@ local function build(name: string, assetId: number): Model
 		part.CanTouch = false
 		part.CanQuery = false
 		part.CFrame = CFrame.new(Scenery.vector(piece.center)) * (if part:IsA("MeshPart") then MESH_TURN else CFrame.identity)
+		if motion then
+			-- O cliente move a peça a partir daqui (client/World/TreadmillMotion).
+			part:SetAttribute("Rest", part.CFrame)
+			part:SetAttribute("Pivot", if piece.pivot then Scenery.vector(piece.pivot) else nil)
+			part:SetAttribute("Travel", if piece.travel then Scenery.vector(piece.travel) else nil)
+			part.CastShadow = not string.find(piece.name, "^Glow")
+		end
 		part.Parent = model
 	end
 	asset:Destroy()

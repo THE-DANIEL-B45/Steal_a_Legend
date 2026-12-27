@@ -5,7 +5,7 @@
 #
 # Cada modelo vira poucas malhas, com uma textura só, a paleta. O nome da malha diz o que ela é:
 # Solid (comum), Glow (brilha), Clear34 (vidro com 34% de opacidade), Image (tem imagem própria),
-# Belt (lona da esteira), os grupos de GROUPS e WallLeft, WallRight, WallFront e WallBack (ver SEE_THROUGH).
+# Belt (lona da esteira), as peças de MOVING (as que brilham começam com Glow), os grupos de GROUPS e WallLeft, WallRight, WallFront e WallBack (ver SEE_THROUGH).
 import colorsys
 import math
 import os
@@ -18,6 +18,7 @@ import numpy
 from mathutils import Matrix, Vector
 
 ROOT, FILE = sys.argv[-2:]
+FILE, _, ONLY = FILE.partition(":")  # "esteiras:4" exporta só a 4: dá para rodar várias ao mesmo tempo
 MAX_TRIANGLES = 12000  # por malha; o Roblox recusa acima de 20 mil
 GLOW = 0.6  # emissão a partir da qual o material brilha no jogo
 FONT = "C:/Windows/Fonts/ariblk.ttf"  # a mesma dos letreiros da artista
@@ -49,6 +50,65 @@ SEE_THROUGH = r"^(?!Fallen).*(Column|Wall|Entablature|Curtains|Drapes|Banner|Ban
 TEMPLE_SKIP = r"(Conveyor|Slot_\d+)$"  # a esteira e os slots são modelos à parte
 TEMPLE_BOXES = r"(Column_\w+|Fallen_Column_[1-4]|Sign_Post_[LR]|Wall_\w+|Pedestal_[LR]|Fountain_\w+|Brazier_[LR]|Upgrade_Sign_L)$"
 
+# Peças que se mexem nas esteiras: (grupo, objeto, teste da peça solta, eixo no arquivo da artista).
+# O teste recebe o centro, o canto baixo, o canto alto, o número de faces e o material; None pega o objeto inteiro.
+# Sem eixo, vale a origem do objeto. O movimento de cada grupo fica em src/shared/Config/TreadmillMotionConfig.luau.
+FEATHERS = ("Pearl", "Pearl_Blue", "Pearl_Pink", "Cloud")
+
+
+def is_needle(x):
+    return lambda c, low, high, faces, material: (
+        faces == 5 and material == "Gold_Light" and 3.7 < low.y and high.y < 3.81 and abs(c.x - x) < 0.3 and 7.5 < c.z < 8)
+
+
+def on_side(side):
+    return lambda c, *_: c.x * side > 0
+
+
+def is_gargoyle_wing(side):
+    return lambda c, low, high, faces, material: c.x * side > 0.3 and low.y > 4.6 and low.z > 8.2
+
+
+def is_wing_lava(side):
+    return lambda c, low, high, faces, material: c.x * side > 1.2 and low.y > 4.75 and low.z > 8.2
+
+
+def is_feather(near):
+    return lambda c, low, high, faces, material: (
+        faces in (9, 14) and material in FEATHERS and low.z > 9.4 and high.z > 9.95 and (c.y < 3.75) == near)
+
+
+MOVING = [
+    ("Handles", r"^Treadmill_Handles$", None, (0, 4.4, 1.9)),
+    *((f"Needle{i + 1}", r"^Treadmill2_Console$", is_needle(x), (x, 3.79, z))
+      for i, (x, z) in enumerate(((-0.92, 7.67), (0, 7.77), (0.92, 7.67)))),
+    ("PegasusRight", r"^Treadmill[23]_Pegasus$", on_side(-1), (-2.55, 1.2, 6.4)),
+    ("PegasusLeft", r"^Treadmill[23]_Pegasus$", on_side(1), (2.55, 1.2, 6.4)),
+    ("Bolt", r"^Treadmill3_Gods_Top$", lambda c, low, high, faces, material: material == "Bolt_Glow", None),
+    ("WingRight", r"^Treadmill4_Gargoyle$", is_gargoyle_wing(-1), (-0.45, 4.9, 9.4)),
+    ("WingLeft", r"^Treadmill4_Gargoyle$", is_gargoyle_wing(1), (0.45, 4.9, 9.4)),
+    ("WingRight", r"^Treadmill4_Lava$", is_wing_lava(-1), (-0.45, 4.9, 9.4)),
+    ("WingLeft", r"^Treadmill4_Lava$", is_wing_lava(1), (0.45, 4.9, 9.4)),
+    ("WingRight", r"^Treadmill5_Unicorn$", is_feather(True), (-0.05, 3.45, 9.9)),
+    ("WingLeft", r"^Treadmill5_Unicorn$", is_feather(False), (0.05, 4.45, 9.95)),
+    ("Unicorn", r"^Treadmill5_Unicorn$", None, (-1.1, 4.05, 6.8)),
+    ("FoalRight", r"^Treadmill5_Unicorns_Small$", on_side(-1), (-2.2, 4.2, 6.75)),
+    ("FoalLeft", r"^Treadmill5_Unicorns_Small$", on_side(1), (2.2, 4.2, 6.75)),
+    ("Rainbow", r"^Treadmill5_Rainbow$", None, None),
+    ("Head", r"^Treadmill6_Dragon$", lambda c, low, high, faces, material: low.z > 10.6 and faces < 600, (0.1, 2.6, 11.2)),
+    ("Orb", r"^Treadmill6_Orb$", None, None),
+    ("Mist", r"^Treadmill6_Clouds$", None, None),
+    *((f"Energy{i}", rf"^Treadmill6_Energy_{i}$", None, None) for i in range(1, 5)),
+    ("Hand", r"^Treadmill7_Clock_Hand$", None, None),
+    ("Pendulum", r"^Treadmill7_Pendulum$", None, None),
+    *((f"Gear{i}", rf"^Treadmill7_Gear_{i}$", None, None) for i in range(1, 9)),
+    *((f"NovaRing{i}", rf"^Treadmill7_Nova_Ring_{i}$", None, None) for i in (1, 2)),
+    *((f"Orbit{i}", rf"^Treadmill7_Orbit_{i}$", None, None) for i in (1, 2, 3)),
+]
+# Um grupo por chave de forma: as estrelas que piscam e as faíscas. As gotas de lava caem de alturas diferentes: uma peça cada.
+MOVING_KEYS = {r"_Sparkles$": "Sparkle", r"^Treadmill4_Sparks$": "Spark", r"^Treadmill4_Drops$": "Drop"}
+MOVING_SKIP = r"^Treadmill4_Smoke$"  # vira partículas no jogo
+
 scene = bpy.context.scene
 objects = bpy.data.objects
 # Blender (frente -Y, cima Z) para Roblox (frente -Z, cima Y).
@@ -65,6 +125,13 @@ def reveal(layer):
 reveal(bpy.context.view_layer.layer_collection)
 for o in objects:
     o.hide_viewport = False
+# As chaves de forma na posição inicial: quem as anima é o jogo.
+if FILE == "esteiras":
+    for o in objects:
+        if o.type == "MESH" and o.data.shape_keys:
+            o.data.shape_keys.animation_data_clear()
+            for key in o.data.shape_keys.key_blocks:
+                key.value = 0
 scene.frame_set(1)
 bpy.context.view_layer.update()
 graph = bpy.context.evaluated_depsgraph_get()
@@ -277,7 +344,8 @@ def replace_text(mesh, name):
 
 
 # parts: { grupo: [malhas no lugar] }. Junta cada grupo em malhas de até MAX_TRIANGLES e grava os arquivos.
-def export(name, parts, palette, extra):
+# `motion`: { grupo: (eixo, percurso) }, nos eixos do Roblox.
+def export(name, parts, palette, extra, motion={}):
     base = palette.material()
     exported, pieces = [], []
     for group in sorted(parts):
@@ -311,7 +379,10 @@ def export(name, parts, palette, extra):
             scene.collection.objects.link(holder)
             exported.append(holder)
             center, size = [(a + b) / 2 for a, b in zip(low, high)], [max(0.05, b - a) for a, b in zip(low, high)]
-            pieces.append(f'\t\t{{ name = "{piece}", center = {row(center)}, size = {row(size)} }},')
+            pivot, travel = motion.get(re.sub("^Glow(?=.)", "", group), (None, None))
+            moves = f", pivot = {row(pivot)}" if pivot else ""
+            moves += f", travel = {row(travel)}" if travel else ""
+            pieces.append(f'\t\t{{ name = "{piece}", center = {row(center)}, size = {row(size)}{moves} }},')
             print("PIECE", name, piece, triangles(joined), [round(s, 1) for s in size])
 
     bpy.context.view_layer.update()
@@ -341,7 +412,7 @@ def export(name, parts, palette, extra):
         objects.remove(o)
 
 
-def add(parts, palette, mesh, group=None):
+def add(parts, palette, mesh, group=None, glow_too=False):
     kinds = {}
     for index, material in enumerate(mesh.materials):
         kinds.setdefault(kind(material), set()).add(index)
@@ -365,7 +436,11 @@ def add(parts, palette, mesh, group=None):
             keep = piece.materials[used]
             piece.materials.clear()
             piece.materials.append(keep)
-        parts.setdefault(group if group and name == "Solid" else name, []).append(piece)
+        if group and name == "Glow" and glow_too:
+            name = "Glow" + group
+        elif group and name == "Solid":
+            name = group
+        parts.setdefault(name, []).append(piece)
 
 
 def meshes_in(collection):
@@ -392,16 +467,76 @@ def export_shops():
         export(name, parts, palette, [])
 
 
+def split_moving(o, mesh):
+    """Devolve [(grupo, malha, eixo, percurso)]; o grupo None é o que fica parado."""
+    keys = next((group for pattern, group in MOVING_KEYS.items() if re.search(pattern, o.name)), None)
+    found = {}
+    if keys:
+        blocks = o.data.shape_keys.key_blocks[1:]
+        for island in islands(mesh):
+            used = {i for f in island for i in mesh.polygons[f].vertices}
+            def shift(block):
+                return sum(((block.data[i].co - block.relative_key.data[i].co) for i in used), Vector()) / len(used)
+            def reach(block):
+                return max((block.data[i].co - block.relative_key.data[i].co).length for i in used)
+            # As chaves seguintes repetem o movimento das anteriores: vale a primeira que mexe na peça.
+            index = next(i for i in range(len(blocks)) if reach(blocks[i]) > 1e-4)
+            name = f"{keys}{index + 1}"
+            if keys == "Drop":
+                name += "abcdefgh"[sum(1 for n in found if n.startswith(name))]
+            faces, shifts = found.setdefault(name, ([], []))
+            faces.extend(island)
+            shifts.append(shift(blocks[index]))
+        result = []
+        for name, (faces, shifts) in found.items():
+            chosen = set(faces)
+            travel = None if keys == "Sparkle" else AXES @ (sum(shifts, Vector()) / len(shifts))
+            result.append((name, part_of(mesh, lambda f: f.index in chosen), None, travel))
+        return result
+
+    rules = [rule for rule in MOVING if re.search(rule[1], o.name)]
+    if not rules:
+        return [(None, mesh, None, None)]
+    for island in islands(mesh):
+        points = [mesh.vertices[i].co for f in island for i in mesh.polygons[f].vertices]
+        low, high = (Vector([pick(p[i] for p in points) for i in range(3)]) for pick in (min, max))
+        material = mesh.materials[mesh.polygons[island[0]].material_index].name
+        for index, (_, _, test, _) in enumerate(rules):
+            if test is None or test((low + high) / 2, low, high, len(island), material):
+                break
+        else:
+            index = None
+        found.setdefault(index, []).extend(island)
+    result = []
+    for index, faces in found.items():
+        chosen = set(faces)
+        piece = part_of(mesh, lambda f: f.index in chosen)
+        if index is None:
+            result.append((None, piece, None, None))
+        else:
+            pivot = rules[index][3] or o.evaluated_get(graph).matrix_world.translation
+            result.append((rules[index][0], piece, AXES @ Vector(pivot), None))
+    return result
+
+
 def export_treadmills():
     for collection in bpy.data.collections:
         found = re.match(r"(\d)_Esteira", collection.name)
-        if not found:
+        if not found or ONLY not in ("", found[1]):
             continue
         name = f"esteira{found[1]}"
-        parts, palette, extra = {}, Palette(name), []
+        parts, palette, extra, motion = {}, Palette(name), [], {}
         for o in meshes_in(collection):
             mesh = world_mesh(o)
-            add(parts, palette, mesh)
+            # O modelo inteiro primeiro: mantém a ordem das cores na paleta, já enviada ao Roblox.
+            add({}, palette, mesh)
+            if re.search(MOVING_SKIP, o.name):
+                print("SMOKE", bounds(mesh))
+                continue
+            for group, piece, pivot, travel in split_moving(o, mesh):
+                add(parts, palette, piece, group, glow_too=True)
+                if group:
+                    motion[group] = (pivot, travel)
             if o.name.endswith("Belt_Surface"):
                 tile = next(p for p in mesh.polygons if kind(mesh.materials[p.material_index]) == "Belt")
                 uv = [mesh.uv_layers.active.data[i].uv for i in tile.loop_indices]
@@ -412,7 +547,7 @@ def export_treadmills():
                     turns = max(p[axis] for p in uv) - min(p[axis] for p in uv)
                     studs.append(distance / turns if turns else 0)
                 extra = [f"\tbeltTile = {row(studs)}, -- studs de cada repetição da imagem, na largura e no comprimento"]
-        export(name, parts, palette, extra)
+        export(name, parts, palette, extra, motion)
 
 
 def export_temples():

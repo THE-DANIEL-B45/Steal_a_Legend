@@ -565,6 +565,8 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Lojas, slots, 6 templos e 7 esteiras | 17 modelos; os números estão em `SceneryConfig.assets` | Enviados em 27/12/2026 |
 | Tamanho | 1 unidade do Blender = 1 stud | Arquivo da artista |
 | Lado do templo que tapa a câmera | 80% transparente, em 0,2 s | [TESTAR] |
+| Lona da esteira | 3 studs/s vazia, 14 com alguém correndo | [TESTAR] |
+| Animações das esteiras (`TreadmillMotionConfig`) | ciclo de 2,5 s, o do arquivo da artista; 2x mais rápidas com alguém correndo; paradas a mais de 170 studs da câmera | [TESTAR] |
 | Lugar dos slots | o do arquivo × 1,25, por estágio | Arquivo da artista |
 | Espaço mínimo entre slots com o passe | 6,2 de centro a centro | Provisório |
 | Imagem da grama da zona segura | 105130767125228, repetida a cada 40 studs | Molde da artista [TESTAR] |
@@ -573,7 +575,6 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Pedras da praça | 46 grupos, 5x o tamanho do molde | [TESTAR] |
 | Brilho de chamas, cristais e luzes | 1 | [TESTAR] |
 | Distância da lona para subir na esteira | 1,2 stud | [TESTAR] |
-| Velocidade da lona | 14 studs/s | [TESTAR] |
 | Velocidade da animação de corrida | 1,1x | [TESTAR] |
 
 ## 14. Pontos para observar no teste
