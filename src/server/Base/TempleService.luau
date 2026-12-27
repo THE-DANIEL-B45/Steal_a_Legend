@@ -11,7 +11,6 @@ local CreatureMeshConfig = require(Shared.Config.CreatureMeshConfig)
 local EconomyConfig = require(Shared.Config.EconomyConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
-local NameTagConfig = require(Shared.Config.NameTagConfig)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
 local Remotes = require(Shared.Remotes)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
@@ -125,7 +124,7 @@ local function showItem(player: Player, item: Types.Item)
 		display.timer = createTimer(model)
 		refreshEgg(display, item)
 	else
-		NameTag.add(model, item, 1)
+		NameTag.addToSlot(model, item)
 	end
 	model.Parent = folder
 end
@@ -136,7 +135,7 @@ local function showFollower(player: Player, data: Types.PlayerData)
 		local model = createModel(item)
 		FollowerModel.show(player, model)
 		if item.kind == "creature" then
-			NameTag.add(model, item, NameTagConfig.followerScale) -- depois de mudar o tamanho do modelo
+			NameTag.addToFollower(model, item) -- depois de mudar o tamanho do modelo
 		end
 	else
 		FollowerModel.clear(player)

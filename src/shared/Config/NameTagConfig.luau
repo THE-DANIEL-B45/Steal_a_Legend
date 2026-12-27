@@ -7,7 +7,7 @@ return {
 	font = Enum.Font.FredokaOne,
 	maxDistance = 60, -- studs
 	width = 6.6, -- studs; os slots ficam a 6,8 um do outro
-	followerScale = 0.65, -- a que segue o jogador é menor, e o texto também
+	followerScale = 0.65, -- a que segue o jogador é menor, e o nome dela também
 	gap = 0.5, -- studs acima da criatura
 	outline = rgb(25, 18, 35),
 	outlineThickness = 0.09, -- parte da altura da letra

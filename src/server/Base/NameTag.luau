@@ -1,5 +1,6 @@
 --!strict
 -- Textos em cima de uma criatura do templo ou da que segue o jogador: nome, renda e chance.
+-- A que segue o jogador mostra só o nome.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
@@ -9,7 +10,7 @@ local ItemText = require(Shared.ItemText)
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 local Types = require(Shared.Types)
 
-local HEIGHT = NameTagConfig.nameHeight + NameTagConfig.incomeHeight + NameTagConfig.oddsHeight
+type Line = { name: string, text: string, colors: { Color3 }, height: number } -- altura em studs
 
 local NameTag = {}
 
@@ -21,20 +22,20 @@ local function gradient(colors: { Color3 }): ColorSequence
 	return ColorSequence.new(keys)
 end
 
--- `top` e `height` em studs, dentro do BillboardGui.
-local function addLine(gui: BillboardGui, name: string, text: string, colors: { Color3 }, top: number, height: number)
+-- `top` e `total` em studs: onde a linha começa e a altura de todas juntas.
+local function addLine(gui: BillboardGui, line: Line, top: number, total: number)
 	local label = Instance.new("TextLabel")
-	label.Name = name
-	label.Position = UDim2.fromScale(0, top / HEIGHT)
-	label.Size = UDim2.fromScale(1, height / HEIGHT)
+	label.Name = line.name
+	label.Position = UDim2.fromScale(0, top / total)
+	label.Size = UDim2.fromScale(1, line.height / total)
 	label.BackgroundTransparency = 1
 	label.Font = NameTagConfig.font
 	label.TextScaled = true
 	label.TextColor3 = Color3.new(1, 1, 1) -- o degradê multiplica esta cor
-	label.Text = text
+	label.Text = line.text
 
 	local fill = Instance.new("UIGradient")
-	fill.Color = gradient(colors)
+	fill.Color = gradient(line.colors)
 	fill.Rotation = 90
 	fill.Parent = label
 
@@ -48,33 +49,62 @@ local function addLine(gui: BillboardGui, name: string, text: string, colors: { 
 	label.Parent = gui
 end
 
--- O modelo já precisa estar no tamanho final. `scale` muda o tamanho do texto.
-function NameTag.add(model: Model, creature: Types.Creature, scale: number)
+local function add(model: Model, lines: { Line }, scale: number)
 	local primary = model.PrimaryPart :: BasePart
 	local boxCFrame, boxSize = model:GetBoundingBox()
-	local top = boxCFrame.Y + boxSize.Y / 2
+	local modelTop = boxCFrame.Y + boxSize.Y / 2
+	local total = 0
+	for _, line in lines do
+		total += line.height
+	end
 
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "NameTag"
-	gui.Size = UDim2.fromScale(NameTagConfig.width * scale, HEIGHT * scale)
-	gui.StudsOffsetWorldSpace = Vector3.new(0, top - primary.Position.Y + NameTagConfig.gap + HEIGHT * scale / 2, 0)
+	gui.Size = UDim2.fromScale(NameTagConfig.width * scale, total * scale)
+	gui.StudsOffsetWorldSpace =
+		Vector3.new(0, modelTop - primary.Position.Y + NameTagConfig.gap + total * scale / 2, 0)
 	gui.MaxDistance = NameTagConfig.maxDistance
 	gui.LightInfluence = 0 -- as cores não escurecem à noite
 
-	local rarity = ItemText.rarity(creature.creatureId, creature.rarity)
-	local income = Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
-	local nameHeight, incomeHeight = NameTagConfig.nameHeight, NameTagConfig.incomeHeight
-	addLine(gui, "CreatureName", ItemText.title(creature), NameTagConfig.rarities[rarity], 0, nameHeight)
-	addLine(gui, "Income", `${Format.number(income)}/s`, NameTagConfig.income, nameHeight, incomeHeight)
-	addLine(
-		gui,
-		"Odds",
-		ItemText.odds(creature),
-		NameTagConfig.qualities[creature.quality],
-		nameHeight + incomeHeight,
-		NameTagConfig.oddsHeight
-	)
+	local top = 0
+	for _, line in lines do
+		addLine(gui, line, top, total)
+		top += line.height
+	end
 	gui.Parent = primary
+end
+
+local function nameLine(creature: Types.Creature): Line
+	return {
+		name = "CreatureName",
+		text = ItemText.title(creature),
+		colors = NameTagConfig.rarities[ItemText.rarity(creature.creatureId, creature.rarity)],
+		height = NameTagConfig.nameHeight,
+	}
+end
+
+-- Nas duas funções, o modelo já precisa estar no tamanho final.
+function NameTag.addToSlot(model: Model, creature: Types.Creature)
+	local income = Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
+	add(model, {
+		nameLine(creature),
+		{
+			name = "Income",
+			text = `${Format.number(income)}/s`,
+			colors = NameTagConfig.income,
+			height = NameTagConfig.incomeHeight,
+		},
+		{
+			name = "Odds",
+			text = ItemText.odds(creature),
+			colors = NameTagConfig.qualities[creature.quality],
+			height = NameTagConfig.oddsHeight,
+		},
+	}, 1)
+end
+
+function NameTag.addToFollower(model: Model, creature: Types.Creature)
+	add(model, { nameLine(creature) }, NameTagConfig.followerScale)
 end
 
 return NameTag
