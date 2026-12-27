@@ -1,5 +1,5 @@
 --!strict
--- Textos em cima das criaturas: nome, renda e qualidade com a chance. Tudo aqui é [TESTAR].
+-- Textos em cima das criaturas (nome, renda, qualidade com a chance) e dos ovos (modificador, nome). Tudo aqui é [TESTAR].
 -- Cada lista de cores é um degradê, de cima para baixo.
 local rgb = Color3.fromRGB
 
@@ -8,13 +8,15 @@ return {
 	maxDistance = 60, -- studs
 	width = 6.6, -- studs; os slots ficam a 6,8 um do outro
 	followerScale = 0.65, -- a que segue o jogador é menor, e o nome dela também
-	gap = 0.5, -- studs acima da criatura
+	gap = 0.5, -- studs acima do modelo
 	outline = rgb(25, 18, 35),
 	outlineThickness = 0.09, -- parte da altura da letra
 	-- Altura de cada linha, em studs.
 	nameHeight = 1.05,
 	incomeHeight = 0.8,
 	oddsHeight = 0.65,
+	modifierHeight = 0.75,
+	timerHeight = 0.8,
 
 	rarities = {
 		["Comum"] = { rgb(255, 255, 255), rgb(190, 200, 215) },
@@ -26,6 +28,14 @@ return {
 		["Exclusiva"] = { rgb(120, 255, 240), rgb(170, 140, 255), rgb(255, 120, 200) },
 	} :: { [string]: { Color3 } },
 	income = { rgb(165, 255, 130), rgb(45, 205, 80) },
+	timer = { rgb(255, 255, 255), rgb(215, 220, 235) }, -- tempo que falta para o ovo chocar
+	-- Só nos ovos, acima do nome.
+	modifiers = {
+		["Secreto"] = { text = "SECRETO", colors = { rgb(190, 200, 255), rgb(95, 105, 190) } },
+		["Diamante"] = { text = "DIAMANTE", colors = { rgb(235, 255, 255), rgb(90, 205, 255) } },
+		["Cósmico"] = { text = "CÓSMICO", colors = { rgb(255, 130, 240), rgb(165, 90, 255), rgb(90, 150, 255) } },
+		["Divino"] = { text = "DIVINO", colors = { rgb(255, 255, 215), rgb(255, 205, 50) } },
+	} :: { [string]: { text: string, colors: { Color3 } } },
 	qualities = {
 		["Normal"] = { rgb(235, 235, 240), rgb(185, 190, 205) },
 		["Bom"] = { rgb(255, 205, 120), rgb(245, 145, 50) },

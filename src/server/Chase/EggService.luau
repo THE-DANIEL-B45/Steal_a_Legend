@@ -16,6 +16,7 @@ local WorldConfig = require(Shared.Config.WorldConfig)
 local Formulas = require(Shared.Formulas)
 local Remotes = require(Shared.Remotes)
 local Contracts = require(script.Parent.Parent.Contracts)
+local NameTag = require(script.Parent.Parent.World.NameTag)
 local getLiving = require(script.Parent.getLiving)
 
 type Egg = {
@@ -164,9 +165,11 @@ local function pickUp(player: Player, egg: Egg)
 	end
 end
 
-local function showOnGround(egg: Egg, cframe: CFrame): Model
+-- Devolve também a altura do topo do texto (NameTag.addToEgg).
+local function showOnGround(egg: Egg, cframe: CFrame): (Model, number)
 	local model = newModel(egg)
 	model:PivotTo(cframe)
+	local textTop = NameTag.addToEgg(model, egg.rarity, egg.modifier)
 
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.ActionText = "Pegar ovo"
@@ -180,14 +183,16 @@ local function showOnGround(egg: Egg, cframe: CFrame): Model
 	prompt.Parent = model.PrimaryPart
 
 	model.Parent = folder
-	return model
+	return model, textTop
 end
 
-local function addCountdown(egg: Egg, model: Model)
+-- Logo acima do nome do ovo.
+local function addCountdown(egg: Egg, model: Model, textTop: number)
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "Countdown"
 	gui.Size = UDim2.fromOffset(60, 60)
-	gui.StudsOffsetWorldSpace = Vector3.new(0, model:GetExtentsSize().Y, 0)
+	gui.StudsOffsetWorldSpace = Vector3.new(0, textTop, 0)
+	gui.SizeOffset = Vector2.new(0, 0.5) -- cresce para cima, sem cobrir o nome de longe
 	gui.AlwaysOnTop = true
 	gui.Adornee = model.PrimaryPart
 	local label = Instance.new("TextLabel")

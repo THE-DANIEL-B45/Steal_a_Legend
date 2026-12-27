@@ -19,7 +19,7 @@ local bindRemote = require(script.Parent.bindRemote)
 local FollowerModel = require(script.Parent.FollowerModel)
 local InventoryTools = require(script.Parent.InventoryTools)
 local isNear = require(script.Parent.isNear)
-local NameTag = require(script.Parent.NameTag)
+local NameTag = require(script.Parent.Parent.World.NameTag)
 
 -- O que está desenhado em um slot. Só ovos têm timer.
 type Display = { itemId: string, model: Model, timer: TextLabel? }
@@ -73,25 +73,6 @@ local function refreshEgg(display: Display, egg: Types.Egg)
 	timer.Text = if remaining > 0 then Format.duration(remaining) else "Pronto!"
 end
 
-local function createTimer(model: Model): TextLabel
-	local gui = Instance.new("BillboardGui")
-	gui.Name = "HatchTimer"
-	gui.Adornee = model.PrimaryPart
-	gui.Size = UDim2.fromScale(4, 1.2)
-	gui.StudsOffsetWorldSpace = Vector3.new(0, model:GetExtentsSize().Y / 2 + 1, 0)
-	gui.MaxDistance = 80
-	gui.Parent = model
-	local label = Instance.new("TextLabel")
-	label.Size = UDim2.fromScale(1, 1)
-	label.BackgroundTransparency = 1
-	label.TextScaled = true
-	label.Font = Enum.Font.GothamBold
-	label.TextColor3 = Color3.new(1, 1, 1)
-	label.TextStrokeTransparency = 0
-	label.Parent = gui
-	return label
-end
-
 local function createModel(item: Types.Item): Model
 	return if item.kind == "egg"
 		then services.ModelService.createEgg(item.regionId, item.rarity, item.modifier)
@@ -121,7 +102,7 @@ local function showItem(player: Player, item: Types.Item)
 	slots[slot] = display
 
 	if item.kind == "egg" then
-		display.timer = createTimer(model)
+		display.timer = NameTag.addToHatchingEgg(model, item.rarity, item.modifier)
 		refreshEgg(display, item)
 	else
 		NameTag.addToSlot(model, item)

@@ -1,6 +1,7 @@
 --!strict
--- Textos em cima de uma criatura do templo ou da que segue o jogador: nome, renda e chance.
--- A que segue o jogador mostra só o nome.
+-- Textos em cima das criaturas e dos ovos.
+-- Criatura no templo: nome, renda e chance. A que segue o jogador: só o nome.
+-- Ovo: o modificador, se houver, e o nome; no templo, também o tempo que falta.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
@@ -49,7 +50,7 @@ local function addLine(gui: BillboardGui, line: Line, top: number, total: number
 	label.Parent = gui
 end
 
-local function add(model: Model, lines: { Line }, scale: number)
+local function add(model: Model, lines: { Line }, scale: number): BillboardGui
 	local primary = model.PrimaryPart :: BasePart
 	local boxCFrame, boxSize = model:GetBoundingBox()
 	local modelTop = boxCFrame.Y + boxSize.Y / 2
@@ -72,22 +73,42 @@ local function add(model: Model, lines: { Line }, scale: number)
 		top += line.height
 	end
 	gui.Parent = primary
+	return gui
 end
 
-local function nameLine(creature: Types.Creature): Line
+local function nameLine(text: string, rarity: string): Line
 	return {
-		name = "CreatureName",
-		text = ItemText.title(creature),
-		colors = NameTagConfig.rarities[ItemText.rarity(creature.creatureId, creature.rarity)],
+		name = "ItemName",
+		text = text,
+		colors = NameTagConfig.rarities[rarity],
 		height = NameTagConfig.nameHeight,
 	}
 end
 
--- Nas duas funções, o modelo já precisa estar no tamanho final.
+local function creatureName(creature: Types.Creature): Line
+	return nameLine(ItemText.title(creature), ItemText.rarity(creature.creatureId, creature.rarity))
+end
+
+local function eggLines(rarity: string, modifier: string): { Line }
+	local lines = {}
+	local look = NameTagConfig.modifiers[modifier]
+	if look then
+		table.insert(lines, {
+			name = "Modifier",
+			text = look.text,
+			colors = look.colors,
+			height = NameTagConfig.modifierHeight,
+		})
+	end
+	table.insert(lines, nameLine(`Ovo {rarity}`, rarity))
+	return lines
+end
+
+-- Em todas as funções, o modelo já precisa estar no tamanho final.
 function NameTag.addToSlot(model: Model, creature: Types.Creature)
 	local income = Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
 	add(model, {
-		nameLine(creature),
+		creatureName(creature),
 		{
 			name = "Income",
 			text = `${Format.number(income)}/s`,
@@ -104,7 +125,25 @@ function NameTag.addToSlot(model: Model, creature: Types.Creature)
 end
 
 function NameTag.addToFollower(model: Model, creature: Types.Creature)
-	add(model, { nameLine(creature) }, NameTagConfig.followerScale)
+	add(model, { creatureName(creature) }, NameTagConfig.followerScale)
+end
+
+-- No ninho ou no chão. Devolve a altura do topo do texto, em studs acima do centro da peça principal.
+function NameTag.addToEgg(model: Model, rarity: string, modifier: string): number
+	local gui = add(model, eggLines(rarity, modifier), 1)
+	return gui.StudsOffsetWorldSpace.Y + gui.Size.Y.Scale / 2
+end
+
+-- No templo. Devolve a linha do tempo, para quem chamou preencher.
+function NameTag.addToHatchingEgg(model: Model, rarity: string, modifier: string): TextLabel
+	local lines = eggLines(rarity, modifier)
+	table.insert(lines, {
+		name = "HatchTimer",
+		text = "",
+		colors = NameTagConfig.timer,
+		height = NameTagConfig.timerHeight,
+	})
+	return (add(model, lines, 1) :: any).HatchTimer
 end
 
 return NameTag
