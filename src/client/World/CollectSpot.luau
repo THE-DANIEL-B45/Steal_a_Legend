@@ -13,11 +13,13 @@ local TextStyle = require(Shared:WaitForChild("TextStyle"))
 local Types = require(Shared.Types)
 
 local UI = script.Parent.Parent:WaitForChild("UI")
+local GameSounds = require(UI:WaitForChild("GameSounds"))
 local HudKit = require(UI:WaitForChild("HudKit"))
 local Icons = require(UI:WaitForChild("Icons"))
 local MenuKit = require(UI:WaitForChild("MenuKit"))
 local Store = require(UI:WaitForChild("Store"))
 local findBase = require(UI:WaitForChild("findBase"))
+local MoneyBurst = require(script.Parent:WaitForChild("MoneyBurst"))
 local WoodSign = require(script.Parent:WaitForChild("WoodSign"))
 
 local PASS_KEY = "autoCollect"
@@ -166,7 +168,27 @@ function CollectSpot.start()
 	createSign()
 end
 
+-- O que estava pendente virou dinheiro: a coleta. No rebirth o pendente também some, mas o dinheiro não sobe.
+local function celebrate(before: Types.PlayerState, state: Types.PlayerState)
+	local automatic = state.passes[PASS_KEY] == true and state.tutorialStep == "done"
+	local base = findBase()
+	local button = base and base:FindFirstChild("CollectButton")
+	if
+		not automatic
+		and state.pendingMoney < before.pendingMoney
+		and state.money > before.money
+		and button
+		and button:IsA("BasePart")
+	then
+		GameSounds.play("collect")
+		MoneyBurst.play(button, before.pendingMoney / math.max(state.incomePerSecond, 1))
+	end
+end
+
 function CollectSpot.update(state: Types.PlayerState)
+	if current then
+		celebrate(current, state)
+	end
 	current = state
 	CollectSpot.tick()
 end

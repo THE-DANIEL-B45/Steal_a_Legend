@@ -5,6 +5,7 @@ export type Result = {
 	confetti: number,
 	rings: number,
 	punch: number, -- quanto a câmera avança no impacto, em graus de abertura
+	volume: number, -- multiplica o volume do som do resultado
 }
 
 return table.freeze({
@@ -34,12 +35,6 @@ return table.freeze({
 	skipSeconds = 0.35, -- o que resta do giro depois de apertar Pular
 	resultSeconds = 2.8, -- resultado na tela antes de fechar sozinha
 
-	-- "Tchim" da moldura fechando na qualidade: os dois tocam juntos.
-	lockSounds = {
-		{ id = "rbxassetid://9120101200", volume = 0.7, speed = 1.1 },
-		{ id = "rbxassetid://9116687128", volume = 0.45, speed = 1.5 },
-	},
-
 	-- Imagens da roleta, desenhadas por tools/desenhar_roleta.mjs. O anel e o brilho são brancos: o jogo pinta.
 	strips = {
 		["Normal"] = "rbxassetid://131655984523205",
@@ -55,10 +50,10 @@ return table.freeze({
 	},
 
 	results = {
-		["Normal"] = { cheer = "Boa!", confetti = 10, rings = 1, punch = 1 },
-		["Bom"] = { cheer = "Legal!", confetti = 18, rings = 1, punch = 2 },
-		["Ótimo"] = { cheer = "Muito bom!", confetti = 30, rings = 2, punch = 3 },
-		["Perfeito"] = { cheer = "Incrível!", confetti = 50, rings = 3, punch = 5 },
-		["Imaculado"] = { cheer = "Inacreditável!", confetti = 80, rings = 4, punch = 7 },
+		["Normal"] = { cheer = "Boa!", confetti = 10, rings = 1, punch = 1, volume = 0.8 },
+		["Bom"] = { cheer = "Legal!", confetti = 18, rings = 1, punch = 2, volume = 0.9 },
+		["Ótimo"] = { cheer = "Muito bom!", confetti = 30, rings = 2, punch = 3, volume = 1 },
+		["Perfeito"] = { cheer = "Incrível!", confetti = 50, rings = 3, punch = 5, volume = 1.15 },
+		["Imaculado"] = { cheer = "Inacreditável!", confetti = 80, rings = 4, punch = 7, volume = 1.3 },
 	} :: { [string]: Result },
 })

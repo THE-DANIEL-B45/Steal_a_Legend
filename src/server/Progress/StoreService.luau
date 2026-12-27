@@ -139,6 +139,7 @@ local function deliver(receipt: Receipt): boolean
 		if product.once then
 			data.starterPack = true
 		end
+		Remotes.event("Purchased"):FireClient(player)
 		services.DataService.markChanged(player)
 	end
 	return services.DataService.save(player)
@@ -165,6 +166,7 @@ function StoreService.start()
 		for _, pass in StoreConfig.passes do
 			if bought and pass.id == passId and check(player, pass, PURCHASE_ATTEMPTS, true) then
 				notify(player, `{pass.name}: compra ativada. Obrigado!`)
+				Remotes.event("Purchased"):FireClient(player)
 			end
 		end
 	end)
