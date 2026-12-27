@@ -6,6 +6,10 @@ return table.freeze({
 
 	standUpProtectionSeconds = 2, -- [TESTAR] sem poder levar bastão depois de se levantar
 
+	parrySeconds = 0.5, -- [TESTAR] quanto dura a defesa
+	parryCooldownSeconds = 3, -- [TESTAR] separada da do golpe
+	parryClickSeconds = 0.25, -- [TESTAR] clique direito mais longo que isso é para girar a câmera
+
 	-- Empurrão de quem é derrubado. [TESTAR]
 	knockbackSpeed = 18, -- studs/s, na horizontal
 	knockbackUpSpeed = 14, -- studs/s

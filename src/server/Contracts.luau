@@ -108,6 +108,7 @@ export type CombatService = Service & {
 	releaseHold: (player: Player) -> (),
 	knockDown: (player: Player, direction: Vector3, seconds: number?) -> (),
 	isDown: (player: Player) -> boolean,
+	equipBat: (player: Player) -> (), -- troca o que estiver na mão pelo bastão
 }
 
 -- Caixotes nas regiões. Só avisa os outros serviços.

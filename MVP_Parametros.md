@@ -326,6 +326,9 @@ O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 che
 | Empurrão: giro do corpo | 5 rad/s | Provisório |
 | Empurrão: aceleração máxima | 2.000 studs/s², para não vencer uma parede | Provisório |
 | Uso na zona segura | Proibido | GDD |
+| Parry: duração da defesa | 0,5 s | GDD [TESTAR] |
+| Parry: recarga, separada da do golpe | 3 s | GDD [TESTAR] |
+| Parry: clique direito mais longo gira só a câmera | 0,25 s | Provisório |
 
 ## 10. Noite (`NightConfig`)
 

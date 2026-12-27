@@ -153,6 +153,10 @@ local function pickUp(player: Player, egg: Egg)
 	egg.character = living.character
 	runs[player] = egg
 	showInHand(egg, living.character)
+	-- Para fugir já podendo bater e defender. No tutorial o bastão não funciona.
+	if not services.TutorialService.isActive(player) then
+		services.CombatService.equipBat(player)
+	end
 
 	if not recovered then
 		services.GuardianService.eggStolen(player, egg.regionId)

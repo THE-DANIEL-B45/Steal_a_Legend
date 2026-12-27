@@ -1,5 +1,5 @@
 --!strict
--- Bastão, knockback e queda.
+-- Bastão, parry, knockback e queda.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -16,6 +16,7 @@ local services: Contracts.Services
 -- O personagem que caiu: quem renasce não continua caído.
 local down: { [Player]: Model } = {}
 local protectedUntil: { [Player]: number } = {} -- os.clock(); só contra o bastão
+local parriedAt: { [Player]: number } = {} -- os.clock() em que levantou a defesa
 local swungAt: { [Player]: number } = {} -- os.clock()
 local held: { [Player]: { character: Model, release: () -> () } } = {}
 
@@ -25,6 +26,7 @@ end
 
 function CombatService.playerRemoving(player: Player)
 	down[player] = nil
+	parriedAt[player] = nil
 	protectedUntil[player] = nil
 	swungAt[player] = nil
 	held[player] = nil
@@ -160,6 +162,17 @@ local function isHoldingBat(character: Model): boolean
 	return tool ~= nil and tool:GetAttribute("IsBat") == true
 end
 
+function CombatService.equipBat(player: Player)
+	local living = getLiving(player)
+	local backpack = player:FindFirstChildOfClass("Backpack")
+	for _, tool in if living and backpack then backpack:GetChildren() else {} do
+		if tool:IsA("Tool") and tool:GetAttribute("IsBat") then
+			(living :: any).humanoid:EquipTool(tool)
+			return
+		end
+	end
+end
+
 -- O mais próximo à frente de quem bate, dentro do alcance.
 local function findTarget(attacker: Player, root: BasePart): (Player?, Vector3)
 	local best: Player?, bestOffset = nil, Vector3.zero
@@ -182,16 +195,43 @@ local function findTarget(attacker: Player, root: BasePart): (Player?, Vector3)
 	return best, bestOffset
 end
 
-local function swingBat(player: Player): Types.Result
+-- Quem pode usar o bastão agora; senão, o motivo.
+local function checkBat(player: Player): (getLiving.Living?, Types.Result)
 	local living = getLiving(player)
 	if not living or CombatService.isDown(player) or not isHoldingBat(living.character) then
-		return { ok = false }
+		return nil, { ok = false }
 	end
 	if services.WorldService.isInSafeZone(living.root.Position) then
-		return { ok = false, message = "O bastão só funciona no corredor." }
+		return nil, { ok = false, message = "O bastão só funciona no corredor." }
 	end
 	if services.TutorialService.isActive(player) then
-		return { ok = false, message = "O bastão é liberado no fim do tutorial." }
+		return nil, { ok = false, message = "O bastão é liberado no fim do tutorial." }
+	end
+	return living, { ok = true }
+end
+
+local function isParrying(player: Player): boolean
+	return os.clock() - (parriedAt[player] or -math.huge) <= CombatConfig.parrySeconds
+end
+
+local function parry(player: Player): Types.Result
+	local living, result = checkBat(player)
+	if not living then
+		return result
+	end
+	local now = os.clock()
+	if now - (parriedAt[player] or -math.huge) < CombatConfig.parryCooldownSeconds then
+		return { ok = false }
+	end
+	parriedAt[player] = now
+	Remotes.event("Parried"):FireAllClients(player.UserId, false)
+	return result
+end
+
+local function swingBat(player: Player): Types.Result
+	local living, result = checkBat(player)
+	if not living then
+		return result
 	end
 	local now = os.clock()
 	if now - (swungAt[player] or -math.huge) < CombatConfig.batCooldownSeconds then
@@ -201,15 +241,21 @@ local function swingBat(player: Player): Types.Result
 
 	local target, offset = findTarget(player, living.root)
 	if target then
+		local fallen, direction = target, offset
+		if isParrying(target) then
+			fallen, direction = player, -offset
+			Remotes.event("Parried"):FireAllClients(target.UserId, true)
+		end
 		-- Não conta como golpe do guardião: os golpes ficam com GuardianService.
-		services.EggService.dropEgg(target)
-		CombatService.knockDown(target, offset)
+		services.EggService.dropEgg(fallen)
+		CombatService.knockDown(fallen, direction)
 	end
-	return { ok = true }
+	return result
 end
 
 function CombatService.start()
 	Remotes.func("SwingBat").OnServerInvoke = swingBat
+	Remotes.func("Parry").OnServerInvoke = parry
 end
 
 function CombatService.playerReady(player: Player)

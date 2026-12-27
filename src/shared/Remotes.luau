@@ -17,6 +17,7 @@ local FUNCTIONS = {
 	"Rebirth", -- RebirthService ()
 	"ClickBubble", -- SpeedService (bubbleId: number)
 	"SwingBat", -- CombatService ()
+	"Parry", -- CombatService ()
 	"ClaimDiscovery", -- IndexService (creatureId: string)
 	"ClaimPlaytime", -- PlaytimeService (minutes: number)
 	"ClaimDaily", -- DailyService ()
@@ -36,6 +37,7 @@ local EVENTS = {
 	"VenomSpat", -- (targetId: number, from: Vector3, landsAt: number, spots: { Vector3 }) veneno de Jörmungandr
 	"PortalsOpened", -- (targetId: number, closesAt: number, spots: { Vector3 }, safeIndex: number) portais da Esfinge
 	"QuakeStruck", -- (targetId: number, strikesAt: number, origin: Vector3, trails: { { direction: Vector3, length: number } }, speed: number) pancada do Oni
+	"Parried", -- (userId: number, blocked: boolean) levantou a defesa, ou defendeu um golpe
 	"EggHatched", -- (creature: Types.Creature, isNew: boolean)
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)

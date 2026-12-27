@@ -51,11 +51,13 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] O celeiro mais comprido continua agradável de percorrer.
 
 ## Etapa 2: parry
-- [ ] [Claude] Golpe dentro da janela de 0,5 s: quem bateu cai, e o alvo não.
-- [ ] [Claude] Golpe fora da janela: o alvo cai normalmente.
-- [ ] [Claude] Quem bateu carregando um ovo solta o ovo.
-- [ ] [Claude] Funciona carregando um ovo; a recarga de 3 s é respeitada.
-- [ ] [Claude] Não defende do guardião, e não funciona no tutorial nem na zona segura.
+- [x] [Claude] Golpe dentro da janela de 0,5 s: quem bateu cai, e o alvo não.
+- [x] [Claude] Golpe fora da janela: o alvo cai normalmente.
+- [x] [Claude] Quem bateu carregando um ovo solta o ovo.
+- [x] [Claude] Funciona carregando um ovo; a recarga de 3 s é respeitada.
+- [x] [Claude] Não defende do guardião, e não funciona no tutorial nem na zona segura.
+- [x] [Claude] Pegar um ovo põe o bastão na mão, com o ovo na outra.
+- [x] [Claude] Segurar o botão direito gira a câmera sem gastar o parry.
 - [ ] [2+] A defesa é justa com a demora normal da internet.
 - [ ] [Você] O botão "Parry" no celular é fácil de alcançar.
 

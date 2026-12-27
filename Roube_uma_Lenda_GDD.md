@@ -228,9 +228,11 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - Recarga de 3 s no bastão, para evitar que alguém fique sendo derrubado sem parar.
 - Quem está caído não pode ser golpeado. Ao se levantar, fica protegido do bastão por **2 s** **[TESTAR]**.
 
-### Parry [FASE 3]
-- Com o bastão na mão, o **botão direito** defende, mesmo carregando um ovo. O esquerdo continua batendo. No celular, há um botão "Parry".
-- A defesa dura **0,5 s** e tem recarga própria de **3 s** **[TESTAR]**, com efeito visual e som.
+### Parry
+- Com o bastão na mão, um **clique rápido do botão direito** defende, mesmo carregando um ovo. O esquerdo continua batendo. Segurar o direito continua girando a câmera.
+- Um botão "Parry" na tela faz o mesmo no celular e mostra a recarga. No controle, é o L2.
+- **Ao pegar um ovo, o bastão vai para a mão sozinho.** O ovo fica na outra mão, e dá para bater e defender durante a fuga. No tutorial isso não acontece.
+- A defesa dura **0,5 s** e tem recarga própria de **3 s** **[TESTAR]**, com efeito visual. O som entra junto com os outros sons do jogo.
 - Quem bater nesse instante é derrubado no lugar do alvo e solta o ovo, se tiver um.
 - Só vale contra jogadores. Não defende do guardião nem do chefe.
 
@@ -542,7 +544,7 @@ Toda ação precisa de uma reação visual e sonora.
 | Chocar | Rachaduras, explosão de partículas e roleta |
 | Coletar dinheiro | Moedas voando e número na tela |
 | Noite | Sino, escurecimento e paredão |
-| Parry **[FASE 3]** | Brilho em volta do jogador; ao defender, som de metal e faíscas |
+| Parry | Bolha azul em volta do jogador; ao defender, brilho dourado, faíscas e som de metal |
 | Raio da Fúria dos Deuses **[FASE 3]** | Círculo no chão, clarão e trovão |
 | Fusão **[FASE 3]** | As duas criaturas se juntam em um clarão |
 

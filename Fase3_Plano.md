@@ -8,7 +8,7 @@ São 14 itens: os 13 da lista (havia dois números 11) e a renda multiplicada. F
 |---|---|---|
 | 0 | Documentos: GDD e plano de testes | Feito |
 | 1 | Renda multiplicada e correções rápidas | Feito, aguardando feedback |
-| 2 | Parry | A fazer |
+| 2 | Parry | Feito, aguardando feedback |
 | 3 | Spawn e noite | A fazer |
 | 4 | Diamantes e amuletos | A fazer |
 | 5 | Máquina de fusão | A fazer |
@@ -35,7 +35,8 @@ No começo de cada etapa: resumo do que será feito e perguntas. No fim: testes,
 - **Bastão em quem está caído:** o código já impede. O provável problema é apanhar logo ao levantar: dou 2 s de proteção e testo com 2 jogadores.
 
 ## Etapa 2: parry
-- Botão direito, com o bastão na mão, mesmo carregando um ovo. No celular, um botão "Parry". Janela de 0,5 s e recarga própria de 3 s, com efeito visual.
+- Ao pegar um ovo, o bastão vai para a mão sozinho.
+- Clique rápido do botão direito, com o bastão na mão, mesmo carregando um ovo. No celular, um botão "Parry". Janela de 0,5 s e recarga própria de 3 s, com efeito visual.
 - Quem bateu é derrubado e solta o ovo, se tiver um. Vale só contra jogadores, nunca contra o guardião.
 
 ## Etapa 3: spawn e noite
