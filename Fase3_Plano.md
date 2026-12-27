@@ -12,8 +12,8 @@ São 14 itens: os 13 da lista (havia dois números 11) e a renda multiplicada. F
 | 3 | Spawn e noite | Feito |
 | 4 | Diamantes e amuletos | Feito |
 | 5 | Máquina de fusão | Feito |
-| 6 | Eventos sorteados, e cor dos modificadores | Feito, aguardando feedback |
-| 7 | Trocas | A fazer |
+| 6 | Eventos sorteados, e cor dos modificadores | Feito |
+| 7 | Trocas | Feito, aguardando feedback |
 
 No começo de cada etapa: resumo do que será feito e perguntas. No fim: testes, documentos, commit e envio ao GitHub, e pausa para o feedback.
 **Regras:** `Roube_uma_Lenda_GDD.md` (marca **[FASE 3]**). **Testes:** `Plano_de_Testes.md`. **Números:** `MVP_Parametros.md`.

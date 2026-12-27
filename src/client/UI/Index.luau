@@ -13,6 +13,7 @@ local Types = require(Shared.Types)
 
 local Hud = require(script.Parent.Hud)
 local Kit = require(script.Parent.Kit)
+local createPhoto = require(script.Parent:WaitForChild("createPhoto"))
 local request = require(script.Parent.request)
 
 local EXCLUSIVE = 0 -- seção das criaturas da loja, depois das regiões
@@ -20,8 +21,6 @@ local COLUMNS = 3
 local PHOTO_HEIGHT = 96
 local BUTTON_HEIGHT = 48
 local CARD_HEIGHT = 200
-local PHOTO_COLOR = Color3.fromRGB(150, 158, 180) -- claro, para a silhueta preta aparecer
-local FIELD_OF_VIEW = 30
 
 type Card = { creature: CreatureConfig.Creature, photo: ViewportFrame, name: TextLabel, button: TextButton }
 
@@ -40,35 +39,6 @@ local function getSection(creature: CreatureConfig.Creature): number
 	return if creature.exclusiveQuality then EXCLUSIVE else creature.regionId
 end
 
-local function createPhoto(parent: Instance, creatureId: string): ViewportFrame
-	-- Fundo separado: o preto da silhueta pinta também o fundo do próprio ViewportFrame.
-	local background = Kit.panel(parent, UDim2.new(1, 0, 0, PHOTO_HEIGHT))
-	background.BackgroundColor3 = PHOTO_COLOR
-	background.BackgroundTransparency = 0
-	local photo = Instance.new("ViewportFrame")
-	photo.Size = UDim2.fromScale(1, 1)
-	photo.BackgroundTransparency = 1
-	photo.Ambient = Color3.fromRGB(170, 170, 170)
-	photo.LightDirection = Vector3.new(1, -1, 1)
-	photo.Parent = background
-
-	task.spawn(function()
-		local source = ReplicatedStorage:WaitForChild("CreatureModels"):WaitForChild(creatureId) :: Model
-		local model = source:Clone()
-		local center, size = model:GetBoundingBox()
-		local camera = Instance.new("Camera")
-		camera.FieldOfView = FIELD_OF_VIEW
-		-- A frente dos modelos é -Z; um pouco de lado, para mostrar o volume.
-		local distance = size.Magnitude / 2 / math.sin(math.rad(FIELD_OF_VIEW / 2))
-		local from = center.Position + Vector3.new(0.45, 0.25, -1).Unit * distance
-		camera.CFrame = CFrame.lookAt(from, center.Position)
-		camera.Parent = photo
-		photo.CurrentCamera = camera
-		model.Parent = photo
-	end)
-	return photo
-end
-
 local function claim(creatureId: string)
 	if claiming then
 		return
@@ -84,7 +54,7 @@ local function addCard(grid: Frame, creature: CreatureConfig.Creature)
 	card.BackgroundColor3 = Kit.colors.row
 	Kit.pad(card, 6)
 	Kit.stack(card, 4)
-	local photo = createPhoto(card, creature.id)
+	local photo = createPhoto(card, creature.id, PHOTO_HEIGHT)
 	local name = Kit.text(card, "", Kit.textSize.small)
 	Kit.text(card, ItemText.rarity(creature.id, creature.rarity), Kit.textSize.small)
 	local button = Kit.button(card, "", UDim2.new(1, 0, 0, BUTTON_HEIGHT), Kit.colors.disabled, function()

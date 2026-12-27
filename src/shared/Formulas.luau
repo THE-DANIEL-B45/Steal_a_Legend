@@ -196,6 +196,22 @@ function Formulas.farthestRegion(items: { [string]: Types.Item }): number
 	return farthest
 end
 
+-- Para saves de antes das trocas: a região mais distante de tudo o que o jogador tem ou já chocou.
+function Formulas.guessRegionReached(items: { [string]: any }, discovered: { [string]: boolean }): number
+	local farthest = 1
+	for _, item in items do
+		if type(item) == "table" and type(item.regionId) == "number" and not exclusives[item.creatureId] then
+			farthest = math.max(farthest, item.regionId)
+		end
+	end
+	for _, creature in CreatureConfig do
+		if discovered[creature.id] and not creature.exclusiveQuality then
+			farthest = math.max(farthest, creature.regionId)
+		end
+	end
+	return farthest
+end
+
 -- Dano por segundo de um seguidor em um caixote.
 function Formulas.crateDamage(incomePerSecond: number): number
 	return incomePerSecond * CrateConfig.damagePerIncome

@@ -274,6 +274,7 @@ local function deliver(nest: Nest, egg: Egg, player: Player)
 		notify(player, "Não foi possível guardar o ovo. Ele voltou ao ninho.")
 	else
 		clearReserved(player)
+		services.TradeService.regionReached(player, egg.regionId)
 	end
 end
 

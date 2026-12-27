@@ -346,7 +346,7 @@ O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 che
 | Salvamento automático | 60 s, e ao sair | Provisório |
 | Tentativas em caso de falha | 5, com espera crescente | Provisório |
 | Validade da trava de sessão | 180 s sem renovação | Provisório |
-| Versão do formato | 8 | Provisório |
+| Versão do formato | 9 | Provisório |
 
 ## 12. Prêmios (`RewardConfig`)
 
@@ -458,6 +458,17 @@ Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amulet
 | Distância para escolher "Atacar" | 14 | Provisório |
 | Distância em que o ataque para | 25 | Provisório |
 | Distância mínima do guardião | 28 | Provisório |
+
+**Trocas (`TradeConfig`)**
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Criaturas de cada lado | até 6 | GDD |
+| Regiões à frente da alcançada | 1 | GDD |
+| Contagem | 10 s | GDD |
+| Distância do pedido | 10 studs, segurando E por 0,5 s | Provisório |
+| Tempo para responder | 15 s | Provisório |
+| Novo pedido a quem recusou | 30 s depois | Provisório |
 
 **Eventos (`EventConfig`)**
 

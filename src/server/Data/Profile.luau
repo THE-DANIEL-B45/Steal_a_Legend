@@ -70,6 +70,13 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 		data.amulets = {}
 		data.equippedAmulets = {}
 	end,
+	-- 9: trocas. A região alcançada sai das criaturas e ovos que o jogador tem e do que já chocou.
+	[8] = function(data)
+		data.regionReached = Formulas.guessRegionReached(
+			if type(data.items) == "table" then data.items else {},
+			if type(data.discovered) == "table" then data.discovered else {}
+		)
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -112,6 +119,8 @@ function Profile.new(): Types.PlayerData
 		amulets = {},
 		equippedAmulets = {},
 		items = {},
+		regionReached = 1,
+		pendingTrade = nil,
 	}
 end
 
@@ -221,6 +230,17 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 		end
 	end
 
+	data.regionReached = integerOr(raw.regionReached, 1, #RegionConfig, 1)
+	local pending = raw.pendingTrade
+	if
+		type(pending) == "table"
+		and type(pending.id) == "string"
+		and type(pending.give) == "table"
+		and type(pending.receive) == "table"
+	then
+		data.pendingTrade = { id = pending.id, give = pending.give, receive = pending.receive }
+	end
+
 	-- Com os slots extras; se o jogador não tiver mais o passe, o TempleService esvazia os que sobrarem.
 	local maxSlot = data.slotCount + StoreConfig.extraSlots
 	local unknown: { [string]: any } = {}
@@ -259,6 +279,30 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 		data.followerId = follower.id
 	end
 	return data, unknown
+end
+
+-- Encerra uma troca que ficou pela metade no save. `committed` = o que o registro dela decidiu.
+function Profile.finishTrade(data: Types.PlayerData, unknown: { [string]: any }, committed: boolean)
+	local pending = data.pendingTrade
+	data.pendingTrade = nil
+	if not pending or not committed then
+		return
+	end
+	for _, id in pending.give do
+		data.items[id] = nil
+		if data.followerId == id then
+			data.followerId = nil
+		end
+	end
+	for _, raw in pending.receive :: { any } do
+		local item = readItem(raw.id, raw)
+		if item then
+			item.slot = nil
+			data.items[item.id] = item
+		else
+			unknown[tostring(raw.id)] = raw
+		end
+	end
 end
 
 return Profile

@@ -389,9 +389,11 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 - **+10%** **[TESTAR]** de dinheiro e de esteira enquanto houver um amigo do Roblox no mesmo servidor. Vale para os dois, multiplica com o resto e não acumula por amigo.
 - Um botão abaixo do dinheiro convida amigos e mostra se o bônus está ativo.
 
-### Trocas entre jogadores [FASE 3]
-- Só na zona segura e depois do tutorial. Perto de outro jogador, **E** envia o pedido, e ele aceita ou recusa.
-- A tela mostra os dois nomes, 6 espaços de cada lado e todas as criaturas do jogador, da base e da mochila.
+### Trocas entre jogadores
+- Só na zona segura e depois do tutorial. Perto de outro jogador, segurar **E** envia o pedido, e ele tem 15 segundos **[TESTAR]** para aceitar ou recusar. Quem recusou só pode receber outro pedido da mesma pessoa 30 segundos depois **[TESTAR]**.
+- A tela mostra os dois nomes, 6 espaços de cada lado e todas as criaturas do jogador, da base e da mochila. Cada oferta mostra foto, modificador, qualidade e a renda somada. As criaturas que não podem ir ficam no fim da lista, com o motivo.
+- Dá para dar sem receber nada; a tela avisa quando o outro não está oferecendo nada.
+- Sair da zona segura, sair do jogo ou fechar a tela cancela a troca, e nada muda.
 - Os dois confirmam. Começa uma contagem de **10 segundos** com o aviso "Cuidado: a troca é irreversível" e um botão de cancelar. Qualquer mudança na oferta desfaz as confirmações.
 - **Limite de região:** só dá para receber criaturas de até **1 região à frente** da mais distante que o jogador já alcançou, mesmo que tenha feito rebirth depois. Região alcançada é a mais distante de onde ele já **levou um ovo até a base**.
 - Ficam fora: ovos, diamantes e a Fênix Celestial. Uma criatura recebida em troca não dá o prêmio do Índice.

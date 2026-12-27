@@ -51,6 +51,8 @@ export type DataService = Service & {
 	get: (player: Player) -> Types.PlayerData?,
 	isPersistent: () -> boolean, -- false = dados de teste, só na memória
 	save: (player: Player) -> boolean, -- grava agora; true só com a gravação confirmada
+	decideTrade: (id: string, committed: boolean) -> boolean?, -- grava a decisão, se ainda não houver; devolve a que vale, ou nil se não deu para saber
+	forgetTrade: (id: string) -> (), -- só quando nenhum save depende mais dela
 	markChanged: (player: Player) -> (), -- reenvia StateChanged, juntando chamadas próximas
 }
 
@@ -74,6 +76,7 @@ export type TempleService = Service & {
 	setFighter: (player: Player, creature: Types.Creature?) -> (), -- aparece no lugar da seguidora; nil = volta a ela
 	addCreature: (player: Player, regionId: number, rarity: string) -> boolean, -- sorteada, já chocada, na mochila
 	addExclusive: (player: Player, creatureId: string) -> (), -- comprada na loja; entra mesmo com a mochila cheia
+	finishTrade: (player: Player, committed: boolean) -> (), -- encerra pendingTrade; true = entrega e recebe as criaturas
 	refreshSlots: (player: Player) -> (), -- após mudar o passe de slots; o que não cabe vai para a mochila
 	hatchReady: (player: Player, slot: number?) -> (), -- choca os ovos prontos, ou só o do slot, sem o jogador interagir
 }
@@ -200,6 +203,12 @@ export type TutorialService = Service & {
 	isActive: (player: Player) -> boolean, -- bastão desligado e só pega o próprio ovo
 }
 
+-- Trocas entre jogadores.
+export type TradeService = Service & {
+	isSettling: (player: Player) -> boolean, -- gravando: nenhuma criatura dele pode sumir
+	regionReached: (player: Player, regionId: number) -> (), -- levou um ovo dessa região até a base
+}
+
 -- Prêmio por criatura descoberta, resgatado pelo jogador. Só atende o cliente.
 export type IndexService = Service
 
@@ -225,6 +234,7 @@ export type Services = {
 	EventService: EventService,
 	RewardService: RewardService,
 	TutorialService: TutorialService,
+	TradeService: TradeService,
 	IndexService: IndexService,
 	BoostService: BoostService,
 	RebirthService: RebirthService,

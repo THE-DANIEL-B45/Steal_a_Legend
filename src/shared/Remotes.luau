@@ -25,6 +25,11 @@ local FUNCTIONS = {
 	"ClaimPlaytime", -- PlaytimeService (minutes: number)
 	"ClaimDaily", -- DailyService ()
 	"ClaimOffline", -- OfflineService ()
+	"RequestTrade", -- TradeService (userId: number)
+	"AnswerTrade", -- TradeService (accepted: boolean)
+	"OfferCreature", -- TradeService (itemId: string, offered: boolean)
+	"ConfirmTrade", -- TradeService (revision: number, confirmed: boolean) a oferta que o jogador viu
+	"CancelTrade", -- TradeService ()
 	"JoinBoss", -- BossService (join: boolean)
 	"ShootSlingshot", -- BossService (target: Vector3) ponto mirado
 }
@@ -52,6 +57,8 @@ local EVENTS = {
 	"BossAttack", -- (attack: Types.BossAttack)
 	"BossShot", -- (from: Vector3, to: Vector3) tiro de outro jogador
 	"BossEnded", -- (result: Types.BossResult)
+	"TradeRequested", -- (userId: number?, name: string?) nil = o pedido acabou
+	"TradeChanged", -- (status: Types.TradeStatus?) nil = a troca acabou
 	"TutorialChanged", -- (step: string, target: Vector3?) TutorialConfig; "done" = terminou
 }
 

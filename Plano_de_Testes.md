@@ -117,14 +117,19 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [2+] O chefe continua funcionando com o novo sorteio.
 
 ## Etapa 7: trocas
-- [ ] [Claude] As criaturas trocam de dono sem sumir nem duplicar.
-- [ ] [Claude] Se um dos dois sair em qualquer momento antes do fim, nada muda.
-- [ ] [Claude] Se o save falhar, nenhum dos dois perde nem duplica criaturas.
-- [ ] [Claude] Mudar a oferta desfaz as confirmações e a contagem.
-- [ ] [Claude] Cancelar durante os 10 segundos funciona para os dois.
-- [ ] [Claude] Recusa: mais de 6, ovos, Fênix, criatura de outro jogador, criatura vendida ou fundida no meio, mochila sem espaço.
-- [ ] [Claude] Criatura 2 ou mais regiões à frente é bloqueada, com o motivo na tela.
-- [ ] [Claude] Criatura recebida não dá o prêmio do Índice.
+- [x] [Claude] As criaturas trocam de dono sem sumir nem duplicar.
+- [x] [Claude] Se um dos dois sair em qualquer momento antes do fim, nada muda.
+- [x] [Claude] Se o save falhar, nenhum dos dois perde nem duplica criaturas.
+- [x] [Claude] Mudar a oferta desfaz as confirmações e a contagem.
+- [x] [Claude] Cancelar durante os 10 segundos funciona para os dois.
+- [x] [Claude] Recusa: mais de 6, ovos, Fênix, criatura de outro jogador, criatura vendida ou fundida no meio, mochila sem espaço.
+- [x] [Claude] Criatura 2 ou mais regiões à frente é bloqueada, com o motivo na tela.
+- [x] [Claude] Criatura recebida não dá o prêmio do Índice.
+- [x] [Claude] Falha, queda do servidor ou saída em cada gravação da troca (simulado): cada criatura continua com um só dono.
+- [x] [Claude] Uma troca interrompida é resolvida ao entrar de novo.
+- [x] [Claude] Entrar em uma região não conta; levar o ovo dela até a base conta.
+- [x] [Claude] Saves antigos ganham a região alcançada sem perder nada.
+- [x] [Claude] Uma criatura do slot que está seguindo pode ser trocada, e some do templo.
 - [ ] [2+] Uma troca completa entre duas contas reais; as duas saem, voltam e conferem.
 - [ ] [Você] Fica claro quem oferece o quê, e a contagem dá tempo de desistir.
 

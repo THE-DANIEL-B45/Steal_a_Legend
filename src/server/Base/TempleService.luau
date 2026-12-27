@@ -342,6 +342,9 @@ local function sellItem(player: Player, itemId: any): Types.Result
 	if services.TutorialService.isActive(player) then
 		return fail("Termine o tutorial para vender.")
 	end
+	if services.TradeService.isSettling(player) then
+		return fail("Espere a troca terminar.")
+	end
 	if not isNearCounter(player, services.WorldService.getShopCounter()) then
 		return fail("Chegue mais perto da loja.")
 	end
@@ -369,6 +372,9 @@ local function fuseCreatures(player: Player, firstId: any, secondId: any): Types
 	end
 	if services.TutorialService.isActive(player) then
 		return fail("Termine o tutorial para fundir.")
+	end
+	if services.TradeService.isSettling(player) then
+		return fail("Espere a troca terminar.")
 	end
 	if not isNearCounter(player, services.WorldService.getFusionCounter()) then
 		return fail("Chegue mais perto da máquina de fusão.")
@@ -526,6 +532,32 @@ function TempleService.addExclusive(player: Player, creatureId: string)
 			syncTools(player, data)
 		end
 	end
+end
+
+function TempleService.finishTrade(player: Player, committed: boolean)
+	local data = services.DataService.get(player)
+	local pending = data and data.pendingTrade
+	if not data or not pending then
+		return
+	end
+	if committed then
+		-- Primeiro os dados, sem yield; depois o que aparece no mundo.
+		local given: { Types.Item } = {}
+		for _, id in pending.give do
+			table.insert(given, data.items[id])
+			data.items[id] = nil
+		end
+		for _, creature in pending.receive do
+			data.items[creature.id] = creature
+		end
+		data.pendingTrade = nil
+		for _, item in given do
+			removeFromSlot(player, data, item)
+		end
+		syncTools(player, data)
+	end
+	data.pendingTrade = nil
+	services.DataService.markChanged(player)
 end
 
 function TempleService.refreshSlots(player: Player)

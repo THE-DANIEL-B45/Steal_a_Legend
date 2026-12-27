@@ -40,6 +40,9 @@ export type Prize = {
 export type Playtime = { day: number, seconds: number, claimed: { [string]: boolean } }
 export type Daily = { nextStep: number, claimedOn: number }
 
+-- Uma troca do ponto de vista de um dos jogadores.
+export type PendingTrade = { id: string, give: { string }, receive: { Creature } }
+
 export type PlayerData = {
 	version: number,
 	money: number,
@@ -64,6 +67,8 @@ export type PlayerData = {
 	amulets: { [string]: boolean }, -- ids de AmuletConfig já comprados
 	equippedAmulets: { [string]: string }, -- tipo -> id
 	items: { [string]: Item },
+	regionReached: number, -- a mais distante de onde já levou um ovo até a base; o rebirth não mexe
+	pendingTrade: PendingTrade?, -- troca sendo gravada; ainda não mudou `items`
 }
 
 -- O que o cliente recebe para desenhar a UI.
@@ -106,6 +111,20 @@ export type BossAttack = {
 	rocks: { Vector3 }?, -- "gaze": onde caem, no chão
 }
 export type BossResult = { won: boolean, share: number, prize: string? }
+
+-- Troca aberta, vista por um dos jogadores.
+export type TradeStatus = {
+	partnerId: number,
+	partnerName: string,
+	partnerLimit: number, -- região mais distante que o outro pode receber
+	mine: { Creature },
+	theirs: { Creature },
+	myConfirmed: boolean,
+	theirConfirmed: boolean,
+	finishAt: number?, -- workspace:GetServerTimeNow(); nil = sem contagem
+	settling: boolean, -- gravando: não dá mais para mudar
+	revision: number, -- muda com as ofertas; vai junto na confirmação
+}
 
 export type Result = { ok: boolean, message: string? }
 

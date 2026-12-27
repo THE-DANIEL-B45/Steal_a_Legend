@@ -12,6 +12,12 @@ export type Window = {
 	open: () -> (),
 	close: () -> (),
 	isOpen: () -> boolean,
+	footer: Frame?, -- fixo embaixo, com footerHeight
+}
+export type WindowOptions = {
+	maxSize: Vector2?,
+	footerHeight: number?,
+	onClose: (() -> ())?, -- pelo X, por outra janela ou pelo código
 }
 
 local Kit = {}
@@ -193,7 +199,9 @@ function Kit.clear(container: GuiObject)
 end
 
 -- Janela central com título e conteúdo rolável. Abrir uma fecha a outra.
-function Kit.window(titleText: string): Window
+function Kit.window(titleText: string, options: WindowOptions?): Window
+	local settings: WindowOptions = options or {}
+	local footerHeight = settings.footerHeight or 0
 	local screen = windowScreen or Kit.screen("Windows", 10)
 	windowScreen = screen
 
@@ -205,7 +213,7 @@ function Kit.window(titleText: string): Window
 	frame.Active = true -- toques na janela não chegam ao jogo
 	frame.Visible = false
 	local limit = Instance.new("UISizeConstraint")
-	limit.MaxSize = Vector2.new(440, 520)
+	limit.MaxSize = settings.maxSize or Vector2.new(440, 520)
 	limit.Parent = frame
 
 	local title = Kit.text(frame, titleText, Kit.textSize.normal)
@@ -216,7 +224,7 @@ function Kit.window(titleText: string): Window
 
 	local body = Instance.new("ScrollingFrame")
 	body.Position = UDim2.fromOffset(0, HEADER_HEIGHT)
-	body.Size = UDim2.new(1, 0, 1, -HEADER_HEIGHT)
+	body.Size = UDim2.new(1, 0, 1, -HEADER_HEIGHT - footerHeight)
 	body.BackgroundTransparency = 1
 	body.BorderSizePixel = 0
 	body.ScrollBarThickness = 6
@@ -230,6 +238,16 @@ function Kit.window(titleText: string): Window
 	local window = {} :: Window
 	window.title = title
 	window.body = body
+	if footerHeight > 0 then
+		local footer = Instance.new("Frame")
+		footer.BackgroundTransparency = 1
+		footer.AnchorPoint = Vector2.new(0, 1)
+		footer.Position = UDim2.fromScale(0, 1)
+		footer.Size = UDim2.new(1, 0, 0, footerHeight)
+		Kit.pad(footer, Kit.gap)
+		footer.Parent = frame
+		window.footer = footer
+	end
 	function window.open()
 		if openWindow and openWindow ~= window then
 			openWindow.close()
@@ -241,7 +259,11 @@ function Kit.window(titleText: string): Window
 		if openWindow == window then
 			openWindow = nil
 		end
+		local wasOpen = frame.Visible
 		frame.Visible = false
+		if wasOpen and settings.onClose then
+			settings.onClose()
+		end
 	end
 	function window.isOpen(): boolean
 		return frame.Visible

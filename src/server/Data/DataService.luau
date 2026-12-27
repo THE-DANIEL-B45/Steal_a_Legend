@@ -44,6 +44,7 @@ local closing = false
 -- Só no Studio, quando o DataStore não está disponível.
 local useMemory = false
 local memory: { [string]: any } = {}
+local memoryTrades: { [string]: string } = {}
 
 local function deepCopy(value: any): any
 	if type(value) ~= "table" then
@@ -80,6 +81,27 @@ local function update(key: string, userId: number, transform: (stored: any) -> R
 		end
 		return record, { userId }
 	end)
+end
+
+-- A primeira decisão vale para sempre: quem chegar depois recebe a mesma. nil = não deu para saber.
+local function decideTrade(id: string, committed: boolean): boolean?
+	local wanted = if committed then "committed" else "aborted"
+	if useMemory then
+		memoryTrades[id] = memoryTrades[id] or wanted
+		return memoryTrades[id] == "committed"
+	end
+	local decision = wanted
+	local ok, message = pcall(function()
+		DataStoreService:GetDataStore(DataConfig.tradeStoreName):UpdateAsync(id, function(stored: any): ...any
+			decision = stored or wanted
+			return if stored then nil else wanted
+		end)
+	end)
+	if not ok then
+		warn(`[DataService] falha ao decidir a troca {id}: {message}`)
+		return nil
+	end
+	return decision == "committed"
 end
 
 local function isAccessError(message: string): boolean
@@ -224,6 +246,15 @@ local function tryLoad(player: Player): boolean
 			return false
 		end
 		local outcome, session = acquire(player, lockId)
+		if session and not closing and session.data.pendingTrade then
+			-- Saiu ou caiu durante uma troca: se ela não valeu até agora, não vale mais.
+			local committed = decideTrade(session.data.pendingTrade.id, false)
+			if committed == nil then
+				session = nil -- tenta de novo; a trava já é desta sessão
+			else
+				Profile.finishTrade(session.data, session.unknownItems, committed)
+			end
+		end
 		if session then
 			if closing then
 				releaseSession(session)
@@ -250,6 +281,7 @@ local function sendState(player: Player, session: Session)
 	session.stateSentAt = os.clock()
 	local state = table.clone(session.data) :: any
 	state.receipts = {} -- só interessam ao servidor
+	state.pendingTrade = nil
 	state.incomePerSecond = services.EconomyService.getIncome(player)
 	state.velocidadePerSecond = services.SpeedService.getGainPerSecond(player)
 	state.bubbleBonusEndsAt = services.SpeedService.getBubbleBonusEndsAt(player)
@@ -326,6 +358,19 @@ function DataService.save(player: Player): boolean
 		return false
 	end
 	return write(session, false) and not session.lost
+end
+
+DataService.decideTrade = decideTrade
+
+function DataService.forgetTrade(id: string)
+	if useMemory then
+		memoryTrades[id] = nil
+		return
+	end
+	-- Se falhar, sobra só um registro sem uso.
+	pcall(function()
+		DataStoreService:GetDataStore(DataConfig.tradeStoreName):RemoveAsync(id)
+	end)
 end
 
 function DataService.isPersistent(): boolean

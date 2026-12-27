@@ -16,7 +16,10 @@ local RebirthConfig = require("../src/shared/Config/RebirthConfig")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
 local RewardConfig = require("../src/shared/Config/RewardConfig")
 local SpeedConfig = require("../src/shared/Config/SpeedConfig")
+local Settlement = require("../src/server/Data/Settlement")
 local StoreConfig = require("../src/shared/Config/StoreConfig")
+local TradeConfig = require("../src/shared/Config/TradeConfig")
+local TradeRules = require("../src/shared/TradeRules")
 local WorldConfig = require("../src/shared/Config/WorldConfig")
 
 local passed, failed = 0, 0
@@ -631,6 +634,169 @@ test("chefe: rocha atravessando o ângulo zero ou o canto", function()
 		local covered = area(BossMath.litTriangles({ rock }, 8, 4, 98))
 		assert(covered < 196 * 196 - 300 and covered > 196 * 196 - 1500, `área {covered}`)
 	end
+end)
+
+local function creature(id, creatureId, regionId)
+	return { kind = "creature", id = id, creatureId = creatureId, regionId = regionId, rarity = "Comum", modifier = "Nenhum", quality = "Normal" } :: any
+end
+
+test("troca: até uma região à frente, e nunca a exclusiva", function()
+	assert(TradeRules.regionLimit(1) == 2 and TradeRules.regionLimit(7) == 7)
+	local wolf = creature("a", "kitsune", 3)
+	assert(TradeRules.getBlock(wolf, 3) == nil and TradeRules.getBlock(wolf, 2) == "region")
+	assert(TradeRules.getBlock(creature("b", "fenix_celestial", 1), 7) == "exclusive")
+end)
+
+test("troca: espaço na mochila", function()
+	local items = {}
+	for index = 1, PlayerConfig.inventoryLimit do
+		items[`i{index}`] = creature(`i{index}`, "kitsune", 1)
+	end
+	items.slot = creature("slot", "kitsune", 1)
+	items.slot.slot = 1
+	assert(not TradeRules.fits(items, {}, 1))
+	assert(TradeRules.fits(items, { "i1" }, 1) and not TradeRules.fits(items, { "i1" }, 2))
+	assert(not TradeRules.fits(items, { "slot" }, 1), "dar a do slot não abre espaço na mochila")
+	assert(TradeRules.fits(items, { "i1" }, 0))
+end)
+
+test("troca: região alcançada de saves antigos", function()
+	assert(Formulas.guessRegionReached({}, {}) == 1)
+	assert(Formulas.guessRegionReached({ a = creature("a", "kitsune", 4) }, {}) == 4)
+	assert(Formulas.guessRegionReached({ a = creature("a", "fenix_celestial", 7) }, {}) == 1)
+	local last = CreatureConfig[1]
+	for _, entry in CreatureConfig do
+		if not entry.exclusiveQuality and entry.regionId > last.regionId then
+			last = entry
+		end
+	end
+	assert(Formulas.guessRegionReached({}, { [last.id] = true }) == last.regionId)
+end)
+
+-- Simula os saves, o registro e os dois jogadores, com uma falha ou queda na operação `failAt`.
+-- Depois, os dois entram de novo. Devolve quantas de cada criatura existem e se a troca valeu.
+local function simulateTrade(failAt, kind)
+	local store = { A = { items = { a = true } }, B = { items = { b = true } } }
+	local gives, takes = { A = "a", B = "b" }, { A = "b", B = "a" }
+	local ledger, live, step = nil, {}, 0
+	local function copy(data)
+		return { items = table.clone(data.items), pending = data.pending }
+	end
+	local function apply(data, committed)
+		local pending = data.pending
+		data.pending = nil
+		if pending and committed then
+			data.items[pending.give] = nil
+			data.items[pending.take] = true
+		end
+	end
+	local function load(name)
+		local data = copy(store[name])
+		if data.pending then
+			ledger = ledger or "aborted"
+			apply(data, ledger == "committed")
+		end
+		store[name] = copy(data)
+	end
+	-- "before": falha sem gravar. "after": grava e a resposta se perde. "crash": o servidor cai.
+	-- "crashAfter": grava e cai. "leave": o jogador A sai aqui, e volta logo. "leaveLate": sai e só volta no fim.
+	local function operation(write)
+		step += 1
+		if step ~= failAt then
+			write()
+			return true
+		end
+		if kind == "crash" then
+			error("queda")
+		elseif kind == "crashAfter" then
+			write()
+			error("queda")
+		elseif kind == "leave" or kind == "leaveLate" then
+			if live.A then
+				store.A = copy(live.A)
+				live.A = nil
+				if kind == "leave" then
+					load("A")
+				end
+			end
+			write()
+			return true
+		end
+		if kind == "after" then
+			write()
+		end
+		return false
+	end
+	local sides = {}
+	for _, name in { "A", "B" } do
+		live[name] = copy(store[name])
+		table.insert(sides, {
+			prepare = function()
+				live[name].pending = { give = gives[name], take = takes[name] }
+			end,
+			save = function()
+				if not live[name] then
+					return false
+				end
+				local present = true
+				local saved = operation(function()
+					present = live[name] ~= nil
+					if present then
+						store[name] = copy(live[name])
+					end
+				end)
+				return saved and present
+			end,
+			isPresent = function()
+				return live[name] ~= nil
+			end,
+			finish = function(committed)
+				apply(live[name], committed)
+			end,
+		})
+	end
+	local ran, committed = pcall(Settlement.run, sides, function()
+		local answered = operation(function()
+			ledger = ledger or "committed"
+		end)
+		return if answered then ledger == "committed" else nil
+	end, function()
+		operation(function()
+			ledger = nil
+		end)
+	end, function() end)
+	-- Saída normal salva o que está em jogo; depois de uma queda, só vale o que já estava gravado.
+	if ran then
+		for name, data in live do
+			store[name] = copy(data)
+		end
+	end
+	load("A")
+	load("B")
+	return store, ran, committed, step
+end
+
+test("troca: sem falha, as criaturas mudam de dono", function()
+	local store, _, committed, steps = simulateTrade(0, "")
+	assert(committed == true and store.A.items.b and store.B.items.a and not store.A.items.a and not store.B.items.b)
+	assert(steps == 6, `{steps} gravações`)
+end)
+
+test("troca: falha, queda ou saída em qualquer gravação não some nem duplica", function()
+	for _, kind in { "before", "after", "crash", "crashAfter", "leave", "leaveLate" } do
+		for failAt = 1, 7 do
+			local store, ran, committed = simulateTrade(failAt, kind)
+			local a, b = store.A.items, store.B.items
+			local swapped = a.b and b.a and not a.a and not b.b
+			local kept = a.a and b.b and not a.b and not b.a
+			assert(swapped or kept, `{kind} na gravação {failAt}`)
+			assert(not ran or (committed == true) == (swapped == true), `aviso errado: {kind} na gravação {failAt}`)
+		end
+	end
+end)
+
+test("troca: limites da configuração", function()
+	assert(TradeConfig.maxOffer == 6 and TradeConfig.countdownSeconds == 10 and TradeConfig.regionsAhead == 1)
 end)
 
 print(`{passed} passaram, {failed} falharam`)
