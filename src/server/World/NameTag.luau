@@ -1,6 +1,6 @@
 --!strict
 -- Textos em cima das criaturas e dos ovos.
--- Criatura no templo: nome, renda e chance. A que segue o jogador: só o nome.
+-- Criatura no templo: o modificador, se houver, nome, renda e chance. A que segue o jogador: só o nome.
 -- Ovo: o modificador, se houver, e o nome; no templo, também o tempo que falta.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -67,7 +67,8 @@ local function creatureName(creature: Types.Creature): Line
 	return nameLine(ItemText.title(creature), ItemText.rarity(creature.creatureId, creature.rarity))
 end
 
-local function eggLines(rarity: string, modifier: string): { Line }
+-- Primeira linha, vazia para quem não tem modificador.
+local function modifierLines(modifier: string): { Line }
 	local lines = {}
 	local look = NameTagConfig.modifiers[modifier]
 	if look then
@@ -78,6 +79,11 @@ local function eggLines(rarity: string, modifier: string): { Line }
 			height = NameTagConfig.modifierHeight,
 		})
 	end
+	return lines
+end
+
+local function eggLines(rarity: string, modifier: string): { Line }
+	local lines = modifierLines(modifier)
 	table.insert(lines, nameLine(`Ovo {rarity}`, rarity))
 	return lines
 end
@@ -85,7 +91,8 @@ end
 -- Em todas as funções, o modelo já precisa estar no tamanho final.
 function NameTag.addToSlot(model: Model, creature: Types.Creature)
 	local income = Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
-	add(model, {
+	local lines = modifierLines(creature.modifier)
+	for _, line in {
 		creatureName(creature),
 		{
 			name = "Income",
@@ -99,7 +106,10 @@ function NameTag.addToSlot(model: Model, creature: Types.Creature)
 			colors = NameTagConfig.qualities[creature.quality],
 			height = NameTagConfig.oddsHeight,
 		},
-	}, 1)
+	} do
+		table.insert(lines, line)
+	end
+	add(model, lines, 1)
 end
 
 function NameTag.addToFollower(model: Model, creature: Types.Creature)

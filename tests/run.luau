@@ -232,6 +232,12 @@ test("números abreviados em inglês", function()
 	end
 end)
 
+test("ganho da esteira mostra uma casa abaixo de 100", function()
+	for value, expected in { [1] = "1", [1.2] = "1.2", [16.8] = "16.8", [99.97] = "100", [240] = "240", [1234.5] = "1.23K" } do
+		assert(Format.gain(value) == expected, `esperado {expected}, veio {Format.gain(value)}`)
+	end
+end)
+
 test("números por extenso e porcentagens em inglês", function()
 	for value, expected in { [3] = "3", [999] = "999", [1000] = "1,000", [123456] = "123,456", [26e9] = "26,000,000,000" } do
 		assert(Format.full(value) == expected, `esperado {expected}, veio {Format.full(value)}`)

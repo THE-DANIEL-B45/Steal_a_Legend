@@ -1,5 +1,5 @@
 --!strict
--- Textos em cima das criaturas (nome, renda, qualidade com a chance) e dos ovos (modificador, nome). Tudo aqui é [TESTAR].
+-- Textos em cima das criaturas (modificador, nome, renda, qualidade com a chance) e dos ovos (modificador, nome). Tudo aqui é [TESTAR].
 -- Cada lista de cores é um degradê, de cima para baixo.
 local rgb = Color3.fromRGB
 
@@ -29,7 +29,7 @@ return {
 	} :: { [string]: { Color3 } },
 	income = { rgb(165, 255, 130), rgb(45, 205, 80) },
 	timer = { rgb(255, 255, 255), rgb(215, 220, 235) }, -- tempo que falta para o ovo chocar
-	-- Só nos ovos, acima do nome.
+	-- Acima do nome, nos ovos e nas criaturas do templo.
 	modifiers = {
 		["Secreto"] = { text = "SECRETO", colors = { rgb(190, 200, 255), rgb(95, 105, 190) } },
 		["Diamante"] = { text = "DIAMANTE", colors = { rgb(235, 255, 255), rgb(90, 205, 255) } },

@@ -280,6 +280,9 @@ Todos os níveis são provisórios. Do 3 em diante, cada nível serve para trein
 | Bônus da bolha | 2× por 10 s | GDD |
 | Intervalo entre bolhas | 20 a 35 s | Provisório |
 | Tempo da bolha na tela | 6 s | Provisório |
+| Lugar da bolha | sorteado no meio da tela (28% a 72% da largura, 30% a 68% da altura), longe da anterior | [TESTAR] |
+| Cor do texto do ganho (`TreadmillGainConfig`) | muda em 4, 12, 30, 70, 150 e 300 por segundo | [TESTAR] |
+| Números que saltam | até 4 por segundo; 7 com bônus de 2x | [TESTAR] |
 
 No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 

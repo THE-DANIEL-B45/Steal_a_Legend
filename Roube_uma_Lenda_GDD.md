@@ -230,7 +230,8 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - **Quem chega perto sobe sozinho** e corre no lugar, de frente para o corredor, sem parar. As teclas de andar não o tiram dali; **pular sai da esteira**, para o lado do círculo.
 - Pode ser usada AFK.
 - Cada um dos 7 níveis tem o próprio modelo: madeira, ouro, diamante, vulcânica, arco-íris, dragão de jade e galáxia.
-- Bolhas **2x** aparecem de tempos em tempos. Clicar dá ganho dobrado, premiando quem está ativo. Duração do bônus: 10s
+- **Ganho visível:** quem corre vê a Velocidade saltar do corpo em números que, somados, dão o ganho real. Uma placa em cima da esteira mostra o ganho por segundo e o bônus ativo. Quanto maior o ganho, mais bonito o texto, nas cores das raridades. Só o dono vê.
+- Bolhas **2x** aparecem de tempos em tempos, em um lugar diferente da tela a cada vez. Clicar dá ganho dobrado, premiando quem está ativo. Duração do bônus: 10s
 - Upgrades aumentam o ganho por segundo. São comprados em uma **placa com botão ao lado da esteira**.
 - Tempo de esteira até cada região, com o nível feito para ela e sem bolhas **[TESTAR]**: 3 min até a região 3, 8 min até a 4, 22 min até a 5, 40 min até a 6 e 1 h até a 7.
 
@@ -539,7 +540,7 @@ Loja do spawn (venda), revelação do ovo, ganho offline, convite do chefe, tela
 
 ### Diretrizes
 - Dinheiro, renda e Velocidade aparecem abreviados em inglês, com até 3 algarismos: 950, 1.23K, 405K, 3.45M, 54B. As porcentagens também usam ponto (2.5%).
-- **Texto em cima das criaturas** no templo, em letra arredondada com contorno escuro: o nome, em um degradê da cor da raridade; a renda, em verde; e a qualidade com a chance, na cor da qualidade ("Ótimo · 1 em 6,250"). A que segue o jogador mostra só o nome, no mesmo degradê.
+- **Texto em cima das criaturas** no templo, em letra arredondada com contorno escuro: o modificador em maiúsculas, se houver; o nome, em um degradê da cor da raridade; a renda, em verde; e a qualidade com a chance, na cor da qualidade ("Ótimo · 1 em 6,250"). A que segue o jogador mostra só o nome, no mesmo degradê.
 - **Texto em cima dos ovos**, no mesmo estilo: o nome ("Ovo Lendário") no degradê da raridade e, se houver, o modificador em maiúsculas acima dele, na cor do modificador. Aparece nos ninhos, no chão e no templo, onde também mostra o tempo que falta. Na mão não aparece.
 - **Chance da criatura:** a de um ovo da região dela dar aquela criatura, com aquele modificador e aquela qualidade. São sorteios separados, então as chances se multiplicam. Uma criatura da loja mostra "Exclusiva".
 - Criar a interface como um **kit único** de botões, janelas, fontes e cores.

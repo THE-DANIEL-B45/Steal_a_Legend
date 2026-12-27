@@ -26,6 +26,15 @@ function Format.number(value: number): string
 	return text .. UNITS[unit]
 end
 
+-- Ganho por segundo: como number, mas abaixo de 100 mostra uma casa, para os bônus pequenos aparecerem: 2.4 -> "2.4".
+function Format.gain(value: number): string
+	if value >= 99.95 then
+		return Format.number(value)
+	end
+	local text = string.gsub(string.format("%.1f", value), "%.0$", "")
+	return text
+end
+
 -- Por extenso: 26000000 -> "26,000,000".
 function Format.full(value: number): string
 	local digits = string.format("%.0f", math.round(value))

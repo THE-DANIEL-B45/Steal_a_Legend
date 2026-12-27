@@ -23,6 +23,7 @@ local TreadmillRun = {}
 local player = Players.LocalPlayer
 local run: Run?
 local armed = true -- depois de sair, só sobe de novo se antes se afastar
+local ownInUse = false
 local exitUntil = 0
 local exitDirection = Vector3.zero
 local othersTracks: { [Humanoid]: AnimationTrack } = {}
@@ -181,6 +182,7 @@ end
 local function animate(deltaTime: number)
 	local inUse: { [Instance]: boolean } = {}
 	local running: { [Humanoid]: boolean } = {}
+	ownInUse = false
 	local map = Workspace:FindFirstChild("Map")
 	if not map then
 		return
@@ -190,7 +192,9 @@ local function animate(deltaTime: number)
 		for _, base in if root then map:GetChildren() else {} do
 			local belt = base:GetAttribute("OwnerUserId") == owner.UserId and base:FindFirstChild("Treadmill")
 			if belt and humanoid and root and isOver(belt, root, 0) then
-				if owner ~= player then
+				if owner == player then
+					ownInUse = true
+				else
 					running[humanoid] = true
 				end
 				inUse[base] = true
@@ -199,6 +203,11 @@ local function animate(deltaTime: number)
 	end
 	showOthersRunning(running)
 	TreadmillMotion.update(map, inUse, deltaTime)
+end
+
+-- O jogador está ganhando Velocidade na própria esteira?
+function TreadmillRun.isInUse(): boolean
+	return ownInUse
 end
 
 function TreadmillRun.start()
