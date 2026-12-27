@@ -2,7 +2,7 @@
 -- Foto 3D de uma criatura, tirada do modelo em ReplicatedStorage.CreatureModels.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local ModifierTint = require(ReplicatedStorage.Shared:WaitForChild("ModifierTint"))
+local ModifierLook = require(ReplicatedStorage.Shared:WaitForChild("ModifierLook"))
 local Kit = require(script.Parent.Kit)
 
 local BACKGROUND = Color3.fromRGB(150, 158, 180) -- claro, para a silhueta preta do Índice aparecer
@@ -24,7 +24,7 @@ local function createPhoto(parent: Instance, creatureId: string, height: number,
 		local source = ReplicatedStorage:WaitForChild("CreatureModels"):WaitForChild(creatureId) :: Model
 		local model = source:Clone()
 		if modifier then
-			ModifierTint.paint(model, modifier)
+			ModifierLook.paint(model, modifier)
 		end
 		local center, size = model:GetBoundingBox()
 		local camera = Instance.new("Camera")

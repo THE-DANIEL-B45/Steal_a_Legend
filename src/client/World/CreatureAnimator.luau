@@ -86,6 +86,13 @@ local function update(state: State, cameraPosition: Vector3)
 	end
 	state.pose = pose
 	CreatureRig.apply(state.rig, model, pose)
+	local halo = model:FindFirstChild("Halo")
+	local head = halo and model:FindFirstChild(halo:GetAttribute("Piece") :: string)
+	if halo and head then
+		local offset = halo:GetAttribute("Offset") :: CFrame
+		local at = (head :: BasePart).CFrame * (offset.Rotation + offset.Position * model:GetScale());
+		(halo :: BasePart).CFrame = at
+	end
 
 	if attacking then
 		local effect = state.effect or state.effects.create()

@@ -485,7 +485,7 @@ Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amulet
 | Morcego: velocidade / visão / acerto | 8 studs por segundo / 24 / 3 studs | Provisório |
 | Morcego: nasce longe dos jogadores | 40 studs, quando dá | Provisório |
 
-Filtro dos modificadores (`ModifierTint`): metade da cor original, metade da cor do modificador [TESTAR].
+Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréola): tudo em `ModifierLookConfig` [TESTAR]. As luzes são fracas porque se somam com os 12 slots cheios.
 
 **Chefe (`BossConfig`)**
 
@@ -545,7 +545,7 @@ Filtro dos modificadores (`ModifierTint`): metade da cor original, metade da cor
 | Tamanho do Centauro | 0,7 stud por unidade do Blender, 5 de altura | [TESTAR] |
 | Centauro no slot do templo | 1,35x: 6,7 studs de altura | Pedido da artista [TESTAR] |
 | Transparência das asas | 0,1 | Arquivo da artista |
-| Força da cor do modificador na textura (`ModifierTint`) | 0,75 | [TESTAR] |
+| Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 
 ## 14. Pontos para observar no teste
 

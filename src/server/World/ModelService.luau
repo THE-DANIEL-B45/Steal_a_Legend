@@ -6,11 +6,12 @@ local Config = ReplicatedStorage.Shared.Config
 local BossConfig = require(Config.BossConfig)
 local CreatureConfig = require(Config.CreatureConfig)
 local GuardianConfig = require(Config.GuardianConfig)
+local ModifierLookConfig = require(Config.ModifierLookConfig)
 local RegionConfig = require(Config.RegionConfig)
 
 local CreatureMeshes = require(script.Parent.CreatureMeshes)
 local ModelShapes = require(script.Parent.ModelShapes)
-local ModifierTint = require(ReplicatedStorage.Shared.ModifierTint)
+local ModifierLook = require(ReplicatedStorage.Shared.ModifierLook)
 
 local NAME_MAX_DISTANCE = 60
 
@@ -66,14 +67,13 @@ local function addPart(model: Model, piece: ModelShapes.Piece, color: Color3, ma
 	end
 end
 
-local function build(name: string, shape: ModelShapes.Shape, scale: number, modifier: string?): Model
+local function build(name: string, shape: ModelShapes.Shape, scale: number): Model
 	local model = Instance.new("Model")
 	model.Name = name
 	for _, group in shape.groups do
 		for _, piece in group do
 			local color = shape.palette[piece.color]
 			assert(color, `cor {piece.color} não existe na paleta de {name}`)
-			color = ModifierTint.apply(color, modifier)
 			local material = if shape.glow and shape.glow[piece.color]
 				then Enum.Material.Neon
 				else Enum.Material.SmoothPlastic
@@ -110,7 +110,8 @@ end
 
 function ModelService.createEgg(regionId: number, rarity: string, modifier: string): Model
 	local egg = ModelShapes.egg
-	local modifierColor = ModifierTint.colors[modifier]
+	local look = ModifierLookConfig[modifier]
+	local modifierColor = look and look.eggColor
 	local groups = { egg.pieces }
 	if modifierColor then
 		table.insert(groups, egg.modifierPieces)
@@ -128,11 +129,7 @@ end
 function ModelService.createCreature(creatureId: string, modifier: string?): Model
 	local shape = ModelShapes.creatures[creatureId]
 	assert(shape, `criatura sem modelo: {creatureId}`)
-	local mesh = CreatureMeshes.clone(creatureId)
-	if mesh then
-		ModifierTint.paint(mesh, modifier)
-	end
-	local model = mesh or build(creatureId, shape, 1, modifier)
+	local model = CreatureMeshes.clone(creatureId) or build(creatureId, shape, 1)
 	model:SetAttribute("FireTrail", shape.fireTrail) -- client/World/Followers
 	for _, creature in CreatureConfig do
 		if creature.id == creatureId then
@@ -141,6 +138,7 @@ function ModelService.createCreature(creatureId: string, modifier: string?): Mod
 			break
 		end
 	end
+	ModifierLook.apply(model, modifier)
 	return model
 end
 

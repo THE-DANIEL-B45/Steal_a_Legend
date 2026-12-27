@@ -97,7 +97,11 @@ Depende da região e da raridade: rápido no começo, para o jogador novo não d
 Os modificadores aumentam o tempo, mas nunca além do máximo da região. O choque continua com o jogador fora.
 
 ### Modificadores
-Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **multiplicam** a renda e alteram o tempo de choque. A criatura fica com um **filtro da cor do modificador** sobre as próprias cores **[TESTAR]**, para dar para ver a diferença de longe: Secreto escuro, Diamante azulado, Cósmico roxo e Divino dourado claro.
+Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **multiplicam** a renda e alteram o tempo de choque. Cada um deixa a criatura mais especial que o anterior **[TESTAR]**, e o nome dela fica na cor do modificador:
+- **Secreto:** tom azul-noite, fumaça escura e pequenas faíscas.
+- **Diamante:** azul-gelo brilhante, com contorno, luz fraca e faíscas.
+- **Cósmico:** contorno, brilho e luz que mudam entre roxo, rosa e azul, com faíscas e névoa coloridas.
+- **Divino:** dourado, com auréola, a luz mais forte e muitas faíscas douradas.
 
 | Modificador | Multiplicador da renda **[TESTAR]** | Chance **[TESTAR]** |
 | ----------- | ------------------------- | ------------------- |
@@ -543,7 +547,7 @@ Os prompts de criaturas e mapas seguem o arquivo `Guia_Gerador_de_Prompts_3D.md`
 - **Voando ou andando:** quando a criatura se move.
 - **Atacando:** uma vez por segundo, enquanto ataca o caixote ou o chefe. A Fada lança uma bola de magia; o Centauro empina e pisa, levantando terra.
 - Na base, o Centauro é um pouco maior que o jogador; ao seguir, continua pequeno.
-- O modificador tinge a textura do modelo. Se o modelo não carregar, aparece a versão de blocos.
+- O modificador muda a cor e o brilho da textura do modelo. Se o modelo não carregar, aparece a versão de blocos.
 
 ## 17. Som e feedback
 

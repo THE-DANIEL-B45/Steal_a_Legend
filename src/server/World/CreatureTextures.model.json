@@ -4,12 +4,20 @@
     {
       "name": "fada",
       "className": "SurfaceAppearance",
-      "properties": { "ColorMap": "rbxassetid://113701078148640" }
+      "properties": {
+        "ColorMap": "rbxassetid://113701078148640",
+        "EmissiveMaskContent": "rbxassetid://113701078148640",
+        "EmissiveStrength": 0
+      }
     },
     {
       "name": "centauro",
       "className": "SurfaceAppearance",
-      "properties": { "ColorMap": "rbxassetid://91359792235875" }
+      "properties": {
+        "ColorMap": "rbxassetid://91359792235875",
+        "EmissiveMaskContent": "rbxassetid://91359792235875",
+        "EmissiveStrength": 0
+      }
     }
   ]
 }

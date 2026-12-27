@@ -156,6 +156,13 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Tamanho e ataque em uma partida normal, e contra a Medusa.
 - [ ] [Você] No celular, sem travar com várias criaturas da artista na base.
 
+## Aparência dos modificadores
+- [x] [Claude] Os quatro na Fada, no Centauro e em uma criatura de blocos; nenhum fica escuro demais.
+- [x] [Claude] Divino na mão, no slot, seguindo e na fusão, com a auréola acompanhando a cabeça.
+- [x] [Claude] 12 Divinos na mesma base sem estourar a luz, a 60 quadros por segundo no PC.
+- [ ] [Você] Cada modificador parece mais especial que o anterior.
+- [ ] [Você] No celular, com várias bases cheias, sem travar.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.
