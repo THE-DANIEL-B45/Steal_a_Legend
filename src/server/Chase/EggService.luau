@@ -12,6 +12,7 @@ local Shared = ReplicatedStorage.Shared
 local EggConfig = require(Shared.Config.EggConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
+local Types = require(Shared.Types)
 local WorldConfig = require(Shared.Config.WorldConfig)
 local Formulas = require(Shared.Formulas)
 local Remotes = require(Shared.Remotes)
@@ -427,6 +428,17 @@ function EggService.renewAll()
 		nest.egg = egg
 		showOnGround(egg, nest.cframe)
 	end
+end
+
+function EggService.getModifiedEggs(): { Types.NestEgg }
+	local eggs: { Types.NestEgg } = {}
+	for _, nest in nests do
+		local egg = nest.egg
+		if egg and egg.state == "nest" and egg.modifier ~= "Nenhum" then
+			table.insert(eggs, { regionId = egg.regionId, rarity = egg.rarity, modifier = egg.modifier })
+		end
+	end
+	return eggs
 end
 
 function EggService.setRaise(kind: "rarity" | "modifier" | nil)

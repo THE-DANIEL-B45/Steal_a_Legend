@@ -13,6 +13,7 @@ local Kit = require(script.Parent.Kit)
 local Toast = require(script.Parent.Toast)
 local request = require(script.Parent.request)
 
+local EMOJI = "🐍"
 local WARNINGS = {
 	tail = "A cauda vem aí: pule quando ela passar!",
 	gaze = "Olhar de pedra: esconda-se atrás de uma rocha!",
@@ -117,7 +118,7 @@ function BossEvent.tick()
 		local fraction = fight.health / fight.maxHealth
 		-- Para cima: nunca mostra 0% com ela viva.
 		local percent = Format.percent(math.ceil(fraction * 100) / 100)
-		Hud.setEvent(nil, false)
+		Hud.hideEvent()
 		Hud.setBossHealth(fraction, `{BossConfig.name}: {percent} — {left}`)
 		return
 	end
@@ -136,13 +137,13 @@ function BossEvent.tick()
 	local people = if status.count == 1 then "1 inscrito" else `{status.count} inscritos`
 	if status.phase == "fight" then
 		statusLabel.Text = "A luta já começou. Espere a próxima."
-		Hud.setEvent(`{BossConfig.name}: luta em andamento`, false)
+		Hud.setEvent(EMOJI, `{BossConfig.name}: luta em andamento`, false)
 	elseif signup then
 		statusLabel.Text = `A luta começa em {left}. {people}.`
-		Hud.setEvent(`{BossConfig.name} em {left}: {if status.joined then "você está inscrito" else "inscreva-se!"}`, true)
+		Hud.setEvent(EMOJI, `{BossConfig.name} em {left}: {if status.joined then "inscrito" else "inscreva-se!"}`, true)
 	else
 		statusLabel.Text = `Próxima luta em {left}. As inscrições abrem {BossConfig.signupSeconds // 60} minutos antes.`
-		Hud.setEvent(`{BossConfig.name} em {left}`, false)
+		Hud.setEvent(EMOJI, `{BossConfig.name} começa em {left}`, false)
 	end
 	joinButton.Visible = signup
 	joinButton.Text = if status.joined then "Cancelar inscrição" else "Participar"

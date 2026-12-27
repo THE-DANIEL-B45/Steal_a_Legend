@@ -26,6 +26,7 @@ local ModifierCycle = require(script.Parent.World:WaitForChild("ModifierCycle"))
 local Followers = require(script.Parent:WaitForChild("World"):WaitForChild("Followers"))
 local UI = script.Parent:WaitForChild("UI")
 local Amulets = require(UI:WaitForChild("Amulets"))
+local Announcements = require(UI:WaitForChild("Announcements"))
 local BossEvent = require(UI.BossEvent)
 local Bubble = require(UI.Bubble)
 local ChatTag = require(UI.ChatTag)
@@ -35,6 +36,7 @@ local EggPrompts = require(UI.EggPrompts)
 local EventBanner = require(UI:WaitForChild("EventBanner"))
 local Friends = require(UI:WaitForChild("Friends"))
 local Fusion = require(UI:WaitForChild("Fusion"))
+local Icons = require(UI:WaitForChild("Icons"))
 local HatchPopup = require(UI.HatchPopup)
 local Hud = require(UI.Hud)
 local Index = require(UI.Index)
@@ -63,26 +65,29 @@ Shop.start()
 Index.start()
 BossEvent.start()
 Rebirth.start()
-Store.start()
 Amulets.start(Store.open)
 Fusion.start()
 Trade.start()
-Friends.start()
 Sky.start()
 ChatTag.start()
 local playtime = Playtime.create()
 local daily = Daily.create()
 UpgradeSigns.start()
 Hud.start({
-	{ text = playtime.title, open = playtime.open },
-	{ text = daily.title, open = daily.open },
-	{ text = "Criaturas", open = Creatures.open },
-	{ text = Index.title, open = Index.open },
-	{ text = "Chances", open = Odds.open },
-	{ text = BossEvent.title, open = BossEvent.open },
-	{ text = Rebirth.title, open = Rebirth.open },
-	{ text = Store.title, open = Store.open },
+	{ text = Rebirth.title, icon = Icons.rebirth, open = Rebirth.open },
+	{ text = Store.title, icon = Icons.store, open = Store.open },
+	{ text = Index.title, icon = Icons.index, open = Index.open },
+	{ text = daily.title, icon = Icons.daily, open = daily.open },
+}, {
+	{ text = BossEvent.title, icon = Icons.boss, open = BossEvent.open },
+	{ text = playtime.title, icon = Icons.playtime, open = playtime.open },
+	{ text = "Criaturas", icon = Icons.creatures, open = Creatures.open },
+	{ text = "Chances", icon = Icons.odds, open = Odds.open },
 })
+-- Põem botões na tela principal, então vêm depois dela.
+Store.start()
+Friends.start()
+Announcements.start()
 Bat.start()
 Parry.start()
 CreatureAnimator.start()
@@ -130,6 +135,7 @@ Remotes.event("LightningFalling").OnClientEvent:Connect(LightningView.show)
 Remotes.event("BossChanged").OnClientEvent:Connect(BossEvent.setStatus)
 Remotes.event("BossFight").OnClientEvent:Connect(function(fight)
 	BossEvent.setFight(fight)
+	Announcements.setFight(fight)
 	Spectate.setFight(fight)
 	Slingshot.setFight(fight)
 	BossView.setFight(fight)
@@ -144,6 +150,7 @@ Remotes.event("NightChanged").OnClientEvent:Connect(function(night, changesAt)
 	Hud.setNight(night, changesAt)
 	Sky.setNight(night, changesAt)
 end)
+Remotes.event("EggsRenewed").OnClientEvent:Connect(Announcements.showEggs)
 Remotes.event("ChaseChanged").OnClientEvent:Connect(Hud.setChase)
 Remotes.event("RocksFalling").OnClientEvent:Connect(FallingRocks.show)
 Remotes.event("TentaclesRising").OnClientEvent:Connect(TentacleView.show)
@@ -176,6 +183,7 @@ while true do
 	daily.tick()
 	BossEvent.tick()
 	EventBanner.tick()
+	Announcements.tick()
 	Spectate.tick()
 	task.wait(TICK_SECONDS)
 end

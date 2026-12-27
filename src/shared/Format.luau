@@ -48,4 +48,20 @@ function Format.duration(seconds: number): string
 	return string.format("%d:%02d", total // 60, total % 60)
 end
 
+local function count(value: number, unit: string): string
+	return if value == 1 then `1 {unit}` else `{value} {unit}s`
+end
+
+-- 204 -> "3 minutos 24 segundos"; 60 -> "1 minuto"
+function Format.longDuration(seconds: number): string
+	local total = math.max(0, math.ceil(seconds))
+	local minutes, rest = total // 60, total % 60
+	if minutes == 0 then
+		return count(rest, "segundo")
+	elseif rest == 0 then
+		return count(minutes, "minuto")
+	end
+	return `{count(minutes, "minuto")} {count(rest, "segundo")}`
+end
+
 return Format

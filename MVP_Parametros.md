@@ -485,6 +485,8 @@ Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amulet
 | Morcego: velocidade / visão / acerto | 8 studs por segundo / 24 / 3 studs | Provisório |
 | Morcego: nasce longe dos jogadores | 40 studs, quando dá | Provisório |
 
+Avisos grandes na tela (`AnnouncementConfig`) [TESTAR]: até 5 ovos com modificador depois da noite, por 7 s; faixa da região por 3 s; emoji e cores de cada região.
+
 Textos em cima das criaturas e dos ovos (letra, tamanhos, contorno e os degradês de cada raridade, qualidade e modificador): tudo em `NameTagConfig` [TESTAR].
 
 Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréola): tudo em `ModifierLookConfig` [TESTAR]. As luzes são fracas porque se somam com os 12 slots cheios.

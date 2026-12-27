@@ -9,19 +9,12 @@ local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
 local NameTagConfig = require(Shared.Config.NameTagConfig)
+local TextStyle = require(Shared.TextStyle)
 local Types = require(Shared.Types)
 
 type Line = { name: string, text: string, colors: { Color3 }, height: number } -- altura em studs
 
 local NameTag = {}
-
-local function gradient(colors: { Color3 }): ColorSequence
-	local keys = {}
-	for index, color in colors do
-		table.insert(keys, ColorSequenceKeypoint.new((index - 1) / (#colors - 1), color))
-	end
-	return ColorSequence.new(keys)
-end
 
 -- `top` e `total` em studs: onde a linha começa e a altura de todas juntas.
 local function addLine(gui: BillboardGui, line: Line, top: number, total: number)
@@ -29,24 +22,9 @@ local function addLine(gui: BillboardGui, line: Line, top: number, total: number
 	label.Name = line.name
 	label.Position = UDim2.fromScale(0, top / total)
 	label.Size = UDim2.fromScale(1, line.height / total)
-	label.BackgroundTransparency = 1
-	label.Font = NameTagConfig.font
 	label.TextScaled = true
-	label.TextColor3 = Color3.new(1, 1, 1) -- o degradê multiplica esta cor
 	label.Text = line.text
-
-	local fill = Instance.new("UIGradient")
-	fill.Color = gradient(line.colors)
-	fill.Rotation = 90
-	fill.Parent = label
-
-	local outline = Instance.new("UIStroke")
-	outline.Color = NameTagConfig.outline
-	-- Proporcional à letra: em pixels, ficaria grosso demais de longe.
-	outline.StrokeSizingMode = Enum.StrokeSizingMode.ScaledSize
-	outline.Thickness = NameTagConfig.outlineThickness
-	outline.Parent = label
-
+	TextStyle.apply(label, line.colors)
 	label.Parent = gui
 end
 

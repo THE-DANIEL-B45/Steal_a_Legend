@@ -17,6 +17,7 @@ local RewardConfig = require("./Config/RewardConfig")
 local SpeedConfig = require("./Config/SpeedConfig")
 local TutorialConfig = require("./Config/TutorialConfig")
 local Types = require("./Types")
+local WorldConfig = require("./Config/WorldConfig")
 
 local Formulas = {}
 
@@ -124,6 +125,31 @@ end
 
 function Formulas.raiseModifier(modifier: string): string
 	return nextId(EggConfig.modifiers :: any, modifier)
+end
+
+-- Os `limit` ovos mais especiais: por modificador, depois raridade, depois região.
+function Formulas.rarestEggs(eggs: { Types.NestEgg }, limit: number): { Types.NestEgg }
+	local sorted = table.clone(eggs)
+	table.sort(sorted, function(a, b)
+		local modifierA = indexOf(EggConfig.modifiers :: any, a.modifier)
+		local modifierB = indexOf(EggConfig.modifiers :: any, b.modifier)
+		if modifierA ~= modifierB then
+			return modifierA > modifierB
+		end
+		local rarityA = indexOf(EggConfig.rarities :: any, a.rarity)
+		local rarityB = indexOf(EggConfig.rarities :: any, b.rarity)
+		if rarityA ~= rarityB then
+			return rarityA > rarityB
+		end
+		return a.regionId > b.regionId
+	end)
+	return table.move(sorted, 1, math.min(limit, #sorted), 1, {})
+end
+
+-- Região a `depth` studs da linha segura, corredor adentro. nil = fora do corredor.
+function Formulas.regionAt(depth: number): number?
+	local regionId = math.floor(depth / WorldConfig.regionLength) + 1
+	return if RegionConfig[regionId] then regionId else nil
 end
 
 -- Próximo evento, com chances iguais e nunca igual ao anterior. `roll` em [0, 1).

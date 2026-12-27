@@ -198,6 +198,9 @@ test("números por extenso e porcentagens em inglês", function()
 	for value, expected in { [3] = "3", [999] = "999", [1000] = "1,000", [123456] = "123,456", [26e9] = "26,000,000,000" } do
 		assert(Format.full(value) == expected, `esperado {expected}, veio {Format.full(value)}`)
 	end
+	for value, expected in { [0] = "0 segundos", [1] = "1 segundo", [60] = "1 minuto", [203.2] = "3 minutos 24 segundos" } do
+		assert(Format.longDuration(value) == expected, `esperado {expected}, veio {Format.longDuration(value)}`)
+	end
 	for value, expected in { [0.025] = "2.5%", [0.1] = "10%", [1] = "100%", [0] = "0%" } do
 		assert(Format.percent(value) == expected, `esperado {expected}, veio {Format.percent(value)}`)
 	end
@@ -230,6 +233,25 @@ test("chance da criatura multiplica raridade, modificador e qualidade", function
 		end
 	end
 	near(total, 1)
+end)
+
+test("ovos anunciados: os mais especiais primeiro, até o limite", function()
+	local eggs = {
+		{ regionId = 1, rarity = "Mítico", modifier = "Secreto" },
+		{ regionId = 2, rarity = "Comum", modifier = "Divino" },
+		{ regionId = 3, rarity = "Raro", modifier = "Secreto" },
+	}
+	local best = Formulas.rarestEggs(eggs, 2)
+	assert(#best == 2 and best[1].regionId == 2 and best[2].regionId == 1)
+	assert(#Formulas.rarestEggs(eggs, 5) == 3 and #Formulas.rarestEggs({}, 5) == 0)
+	assert(eggs[1].regionId == 1, "não pode mudar a lista recebida")
+end)
+
+test("região pela distância da linha segura", function()
+	for depth, expected in { [0] = 1, [89] = 1, [90] = 2, [629] = 7 } do
+		assert(Formulas.regionAt(depth) == expected, tostring(depth))
+	end
+	assert(Formulas.regionAt(-1) == nil and Formulas.regionAt(630) == nil and Formulas.regionAt(-1000) == nil)
 end)
 
 test("ids de criatura não se repetem", function()

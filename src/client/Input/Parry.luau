@@ -80,9 +80,9 @@ function Parry.start()
 		function() end
 	)
 	button.TextSize = Kit.textSize.small
-	-- À esquerda do botão de pular.
+	-- À esquerda do botão de pular e acima do tempo até a noite.
 	button.AnchorPoint = Vector2.new(1, 1)
-	button.Position = UDim2.new(1, -120, 1, -24)
+	button.Position = UDim2.new(1, -126, 1, -72)
 
 	local context = Instance.new("InputContext")
 	context.Name = "ParryContext"

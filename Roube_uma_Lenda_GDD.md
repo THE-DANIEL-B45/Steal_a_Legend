@@ -250,6 +250,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - Todos os ovos são renovados, com raridades e modificadores sorteados.
 - A noite pode coincidir com o evento de chefe sem problema: quem está na arena continua na luta.
 - Mostrar um contador no HUD e avisar nos últimos 30 segundos.
+- Quando o corredor reabre, aparece no meio da tela "TODOS OS OVOS RENASCERAM!" e uma linha para cada ovo com modificador, com a raridade, o modificador e a região: "💎 Um Ovo Lendário DIAMANTE surgiu na Floresta dos Yokais!". São até 5 linhas **[TESTAR]**, dos mais especiais para os menos; os outros viram "E mais 2 ovos especiais!". Some em 7 segundos **[TESTAR]** e não aparece para quem está na luta com o chefe.
 - Escurece de verdade: o céu escurece aos poucos nos 30 segundos de aviso, fica escuro com o corredor fechado e amanhece em 6 segundos **[TESTAR]**.
 
 ## 9. Criaturas e templo
@@ -502,9 +503,16 @@ Proteções do tutorial:
 ## 15. Interface
 
 ### HUD
-Dinheiro, Velocidade, contador da noite, contador do chefe e alerta de perseguição. Na luta, o contador do chefe vira a barra de vida dele, com o tempo restante. No celular, aparece o botão "Atirar".
+Textos com contorno e ícones, soltos sobre o jogo, sem painéis. As medidas encolhem junto com a tela.
+- **Embaixo à esquerda:** bônus de amigo com o botão de convidar (depois do tutorial), diamantes, Velocidade e dinheiro. Ao lado do dinheiro, a renda por segundo e o tempo do bônus de 2x; embaixo, quanto há a coletar.
+- **Embaixo à direita:** uma lua e o tempo até a noite. No celular fica no canto de cima, porque o de baixo é do botão de pular.
+- **No topo, no centro:** o próximo evento e quanto falta, pequeno. Abaixo, só o que exige atenção: noite caindo, perseguição, passo do tutorial.
 
-### Botões no lado direito
+Ao entrar em uma região, uma faixa mostra o nome dela e um emoji por 3 segundos **[TESTAR]**. Na luta, o contador do chefe vira a barra de vida dele, com o tempo restante. No celular, aparece o botão "Atirar".
+
+### Botões
+Cada um é um ícone com o nome embaixo. Um círculo verde mostra quantos prêmios esperam nele, ou "!" quando dá para fazer o rebirth. À **esquerda**: Rebirth, Loja, Índice e Diário. À **direita**: Chefe, Recompensas, Criaturas e Chances.
+
 | Botão | Função |
 |---|---|
 | Recompensas | Prêmios por tempo jogado no dia, com contador e botão de resgatar. |
@@ -513,10 +521,10 @@ Dinheiro, Velocidade, contador da noite, contador do chefe e alerta de persegui�
 | Diário | Os 7 prêmios do ciclo, com botão de resgatar o do dia. |
 | Chances | Tela com todas as probabilidades. |
 | Chefe | Janela da Medusa Colossal: tempo que falta, número de inscritos e botão para participar ou cancelar. |
-| Rebirth | Preço, o que se ganha, o que se perde e o que se mantém. O botão fica amarelo quando dá para fazer. |
+| Rebirth | Preço, o que se ganha, o que se perde e o que se mantém. O botão ganha um "!" quando dá para fazer. |
 | Loja | Itens pagos com Robux (seção 13). |
 
-O botão "Convidar amigo" fica à esquerda, abaixo do dinheiro, depois do tutorial. O atalho "2x Dinheiro" vem logo abaixo dele. Abre a Loja, e só aparece com o passe à venda e para quem ainda não o tem.
+O atalho "2x Dinheiro" fica abaixo dos botões da direita, com o preço. Abre a Loja, e só aparece com o passe à venda e para quem ainda não o tem.
 
 ### Outras telas
 Loja do spawn (venda), revelação do ovo, ganho offline, popup de inscrição do chefe, tela de quem morreu na luta (mostra a quem está assistindo) e popup "Fim da luta", com o que o jogador ganhou.
