@@ -1,6 +1,6 @@
 --!strict
 -- Único dono de velocidade, treadmillLevel e da bolha 2x. Também aplica o movimento real.
--- A Velocidade (atributo) nunca entra no WalkSpeed: ele só depende da criatura seguidora.
+-- O movimento depende só da Velocidade do jogador; a criatura seguidora a multiplica contra os guardiões.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -100,6 +100,7 @@ local function buyTreadmill(player: Player): Types.Result
 		return { ok = false, message = "Dinheiro insuficiente." }
 	end
 	data.treadmillLevel += 1
+	services.WorldService.setTreadmillLevel(player, data.treadmillLevel)
 	services.DataService.markChanged(player)
 	return { ok = true }
 end
@@ -116,6 +117,7 @@ function SpeedService.start()
 			task.wait(TICK_SECONDS)
 			for player, state in states do
 				step(player, state)
+				SpeedService.refreshWalkSpeed(player) -- a Velocidade pode ter mudado
 			end
 		end
 	end)
@@ -132,6 +134,10 @@ function SpeedService.playerReady(player: Player)
 			SpeedService.refreshWalkSpeed(player)
 		end),
 	}
+	local data = services.DataService.get(player)
+	if data then
+		services.WorldService.setTreadmillLevel(player, data.treadmillLevel)
+	end
 	SpeedService.refreshWalkSpeed(player)
 end
 
@@ -149,6 +155,10 @@ function SpeedService.getVelocidade(player: Player): number
 	return if data then data.velocidade else PlayerConfig.startVelocidade
 end
 
+function SpeedService.getChaseVelocidade(player: Player): number
+	return SpeedService.getVelocidade(player) * Formulas.followerMultiplier(services.TempleService.getFollower(player))
+end
+
 function SpeedService.addVelocidade(player: Player, amount: number)
 	local data = services.DataService.get(player)
 	if type(amount) ~= "number" or not (amount >= 0 and amount < math.huge) then
@@ -164,6 +174,7 @@ function SpeedService.reset(player: Player)
 	if data then
 		data.velocidade = PlayerConfig.startVelocidade
 		data.treadmillLevel = 1
+		services.WorldService.setTreadmillLevel(player, 1)
 		services.DataService.markChanged(player)
 	end
 end
@@ -191,7 +202,7 @@ function SpeedService.getBubbleBonusEndsAt(player: Player): number?
 end
 
 function SpeedService.getWalkSpeed(player: Player): number
-	return fixedWalkSpeed[player] or Formulas.walkSpeed(services.TempleService.getFollowerRegion(player))
+	return fixedWalkSpeed[player] or Formulas.walkSpeed(SpeedService.getVelocidade(player))
 end
 
 function SpeedService.setFixedWalkSpeed(player: Player, speed: number?)
@@ -207,7 +218,9 @@ function SpeedService.refreshWalkSpeed(player: Player)
 	end
 	local combat = services.CombatService :: Contracts.CombatService?
 	local isStopped = combat ~= nil and (combat.isDown(player) or combat.isHeld(player))
-	humanoid.WalkSpeed = if isStopped then 0 else SpeedService.getWalkSpeed(player)
+	local speed = if isStopped then 0 else SpeedService.getWalkSpeed(player)
+	humanoid.WalkSpeed = speed
+	humanoid:SetAttribute("WalkSpeed", speed) -- TempleWalk (cliente) aplica o limite do templo sobre este
 end
 
 return SpeedService

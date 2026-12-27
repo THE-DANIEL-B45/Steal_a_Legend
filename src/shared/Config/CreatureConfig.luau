@@ -62,7 +62,7 @@ local creatures: { Creature } = {
 	{ id = "kirin", name = "Kirin", regionId = 7, rarity = "Lendário" },
 	{ id = "kitsune", name = "Kitsune", regionId = 7, rarity = "Mítico" },
 
-	-- Região e raridade só definem a renda ($500/s) e o movimento.
+	-- Região e raridade só definem a renda ($500/s) e a Velocidade (x2).
 	{
 		id = "fenix_celestial",
 		name = "Fênix Celestial",

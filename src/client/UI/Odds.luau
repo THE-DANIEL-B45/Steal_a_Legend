@@ -2,33 +2,98 @@
 -- Tela com todas as chances dos ovos, lidas da configuração.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local EggConfig = require(ReplicatedStorage.Shared.Config.EggConfig)
+local Shared = ReplicatedStorage.Shared
+local EggConfig = require(Shared.Config.EggConfig)
+local Format = require(Shared.Format)
+local NameTagConfig = require(Shared.Config.NameTagConfig)
 
-local Format = require(ReplicatedStorage.Shared.Format)
+local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
+local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
+
+local SIZE = Vector2.new(900, 580)
+local GAP = 14
+local PANEL = Vector2.new((SIZE.X - GAP * 4) / 3, 420)
+local ROW_HEIGHT = 50
+
+type Entry = { id: string, multiplier: number, chance: number }
 
 local Odds = {}
 
 local window: Kit.Window
 
-local function section(title: string, note: string, list: { { id: string, multiplier: number, chance: number } })
-	Kit.text(window.body, title, Kit.textSize.large)
-	Kit.text(window.body, note, Kit.textSize.small)
-	for _, entry in list do
-		local multiplier = string.gsub(tostring(entry.multiplier), "%.", ",")
-		local name = Kit.text(window.body, `{entry.id} ({multiplier}x)`, Kit.textSize.normal)
-		name.TextXAlignment = Enum.TextXAlignment.Left
-		local chance = Kit.text(name, Format.percent(entry.chance), Kit.textSize.normal)
-		chance.TextXAlignment = Enum.TextXAlignment.Right
+local function addPanel(
+	column: number,
+	title: string,
+	note: string,
+	icon: string,
+	entries: { Entry },
+	getTheme: (id: string) -> MenuKit.Theme
+)
+	local panel = MenuKit.plate(window.body, {
+		name = title,
+		size = PANEL,
+		at = Vector2.new(GAP + (column - 1) * (PANEL.X + GAP), 12),
+		theme = "slate",
+	})
+	MenuKit.image(panel, icon, { size = Vector2.new(58, 58), at = Vector2.new(6, 2), rotation = -8 })
+	local width = PANEL.X - 76
+	MenuKit.text(panel, title, { size = Vector2.new(width, 34), at = Vector2.new(68, 4), max = 30 })
+	MenuKit.text(panel, note, {
+		size = Vector2.new(width, 24),
+		at = Vector2.new(68, 38),
+		max = 20,
+		color = MenuKit.colors.soft,
+	})
+	for index, entry in entries do
+		local row = MenuKit.plate(panel, {
+			name = entry.id,
+			size = Vector2.new(PANEL.X - 20, ROW_HEIGHT),
+			at = Vector2.new(10, 72 + (index - 1) * (ROW_HEIGHT + 7)),
+			theme = getTheme(entry.id),
+			studs = false,
+			corner = 9,
+			outline = 3,
+		})
+		MenuKit.text(row, entry.id, {
+			size = Vector2.new(112, 40),
+			at = Vector2.new(10, 5),
+			max = 26,
+			align = Enum.TextXAlignment.Left,
+		})
+		MenuKit.text(row, `{entry.multiplier}x`, {
+			size = Vector2.new(60, 40),
+			at = Vector2.new(124, 5),
+			max = 26,
+			color = MenuKit.colors.money,
+		})
+		MenuKit.text(row, Format.percent(entry.chance), {
+			size = Vector2.new(70, 40),
+			at = Vector2.new(PANEL.X - 98, 5),
+			max = 26,
+			align = Enum.TextXAlignment.Right,
+		})
 	end
 end
 
 function Odds.start()
-	window = Kit.window("Chances")
-	Kit.text(window.body, "A renda é a base da região vezes a raridade, o modificador e a qualidade.", Kit.textSize.small)
-	section("Raridade", "Sorteada quando o ovo aparece no ninho.", EggConfig.rarities :: any)
-	section("Modificador", "Sorteado quando o ovo aparece no ninho.", EggConfig.modifiers :: any)
-	section("Qualidade", "Sorteada quando o ovo racha.", EggConfig.qualities :: any)
+	window = Kit.window("Chances", { maxSize = SIZE, icon = Icons.odds, theme = "teal", drawn = true })
+	addPanel(1, "Raridade", "no ninho", MenuKit.icons.egg, EggConfig.rarities :: any, function(id)
+		return MenuKit.rarityThemes[id]
+	end)
+	addPanel(2, "Modificador", "no ninho", MenuKit.icons.star, EggConfig.modifiers :: any, function(id)
+		local modifier = NameTagConfig.modifiers[id]
+		return if modifier then modifier.colors else "gray"
+	end)
+	addPanel(3, "Qualidade", "ao chocar", MenuKit.icons.medal, EggConfig.qualities :: any, function(id)
+		return NameTagConfig.qualities[id]
+	end)
+	MenuKit.text(window.body, "Renda = região x raridade x modificador x qualidade", {
+		size = Vector2.new(SIZE.X - 40, 36),
+		at = Vector2.new(20, 444),
+		max = 26,
+		color = MenuKit.colors.money,
+	})
 end
 
 function Odds.open()

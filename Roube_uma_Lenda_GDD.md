@@ -33,10 +33,14 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 
 ### Spawn (zona segura)
 - Praça retangular com **8 templos** lado a lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
-- Cada base tem templo, slots, esteira e botão verde de coleta.
-- Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão**.
+- Cada base tem templo, slots, esteira e botão verde de coleta. O jogador nasce no círculo do pátio, entre a esteira e o botão.
+- **O templo muda de aparência a cada upgrade de slots:** são 6, de ruína a templo grego de mármore.
+- **O templo nunca segura a câmera:** o lado que fica entre ela e o jogador (colunas, paredes ou telhado) fica transparente.
+- Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão**. A loja é uma barraca medieval; a de amuletos, uma barraca de rituais.
+- **Nenhum modelo 3D tem texto em português:** ele não pode ser traduzido. O que é essencial está em inglês (máquina de fusão, nome do templo), e o nome de cada loja é um texto do jogo, acima dela.
 - Do outro lado da entrada ficam o quadro de Velocidade e, na frente dele, o pódio dos três maiores velocistas (seção 12).
-- A foto e o nome do dono ficam na fachada da base ocupada, para todos verem. Sem dono, a placa diz "Base livre".
+- A foto e o nome do dono ficam na fachada da base ocupada, para todos verem. Sem dono, não aparece nada.
+- O chão é de grama com flores e pedras azuis, conforme o molde da artista. As paredes são penhascos de terra em três degraus, com grama pendurada, árvores, arbustos, pedras e duas cascatas. No corredor, cada região tem os seus penhascos, com cores e plantas próprias.
 - Uma linha no chão separa o spawn do corredor.
 - Ninguém pode roubar nada de ninguém aqui, e os templos nunca podem ser roubados.
 
@@ -53,10 +57,10 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 ### Tempo de percurso
 | Meta                                               | Valor                          |
 | -------------------------------------------------- | ------------------------------ |
-| Ida e volta à última região, com criatura adequada | cerca de 1 minuto **[TESTAR]** |
+| Ida e volta à última região, com a Velocidade adequada     | cerca de 20 segundos **[TESTAR]** |
 | Limite máximo aceitável                            | 2 minutos **[TESTAR]**         |
 
-O comprimento do corredor e os multiplicadores de movimento devem ser calibrados juntos para cumprir essa meta.
+O comprimento do corredor e o movimento de cada Velocidade devem ser calibrados juntos para cumprir essa meta.
 
 ## 4. Ovos
 
@@ -66,9 +70,10 @@ O comprimento do corredor e os multiplicadores de movimento devem ser calibrados
 - Um ovo gera qualquer criatura da sua raridade naquele bioma.
 - Para pegar um ovo, no ninho ou caído no chão, o jogador segura o botão por **1,5 s**.
 - Durante a fuga, o jogador carrega **um ovo roubado por vez**, na mão.
-- Ao entrar na zona segura, o ovo vai para o **inventário padrão do Roblox** (a mochila com a hotbar 1, 2, 3...). Não existe uma tela de inventário própria.
-- Para usar um ovo ou uma criatura do inventário, o jogador o equipa na mão e chega perto de um slot do templo. Aparece a opção de **colocar**, se o slot estiver vazio, ou de **substituir**, se houver uma criatura nele. Colocar é um toque; substituir exige **segurar o botão**. Um ovo que ainda está chocando não pode ser substituído.
-- **Teclas no slot:** cada tecla faz sempre a mesma coisa, porque muitas crianças não leem o aviso. **E** = seguir ou parar de seguir, e chocar quando o ovo está pronto. **F** = colocar, substituir ou, com a mão vazia, guardar a criatura na mochila.
+- Ao entrar na zona segura, o ovo vai para o **inventário padrão do Roblox** (a mochila). Não existe uma tela de inventário própria.
+- **Barra de itens:** fica embaixo, no lugar da do Roblox. Cada item mostra a sua foto na cor da raridade, e o nome aparece ao pegá-lo na mão. O que não cabe fica em uma grade, aberta pelo botão "+N".
+- Para usar um ovo ou uma criatura do inventário, o jogador o equipa na mão e chega perto de um slot do templo. Aparece a opção de **colocar**, se o slot estiver vazio, ou de **substituir**, se houver uma criatura nele. Colocar é um toque; substituir e guardar exigem **segurar o botão**. Um ovo que ainda está chocando não pode ser substituído.
+- **Teclas no slot:** cada tecla faz sempre a mesma coisa, porque muitas crianças não leem o aviso. **E** = colocar, substituir ou, com a mão vazia, guardar a criatura na mochila. **F** = seguir ou parar de seguir, e chocar quando o ovo está pronto.
 - Os ovos só reaparecem quando cai a noite.
 
 ### Raridades
@@ -113,7 +118,7 @@ Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **m
 **Máquina de fusão:** fica ao lado da loja de amuletos.
 - Duas criaturas iguais, com o mesmo modificador, viram uma com o próximo: Nenhum → Secreto → Diamante → Cósmico → Divino. Um Divino custa 16 criaturas iguais sem modificador.
 - Valem as da mochila e as dos slots. É de graça, e a nova fica com a melhor qualidade das duas.
-- Se uma das duas está em um slot, a nova fica nele. Se uma delas seguia o jogador, a nova segue.
+- A nova vai sempre para a **mão do jogador**, mesmo que as duas estivessem em slots, que ficam vazios. Se uma delas seguia o jogador, deixa de seguir. Com as duas em slots e a mochila cheia, a fusão é recusada.
 - A janela junta as criaturas iguais, propõe a de melhor com a de pior qualidade e mostra o resultado e as rendas antes de confirmar. A Fênix Celestial não pode ser fundida.
 - Fundir é uma escolha. Por slot sempre rende mais, mas as duas somadas às vezes rendiam mais: dois Secretos somam 4x e viram um Diamante de 3x.
 
@@ -150,9 +155,11 @@ A base de cada bioma é **5 vezes** a do anterior, começando em 10/s **[TESTAR]
 
 ### Chocar
 1. O ovo fica no slot durante o tempo de choque.
-2. Quando pronto, o jogador precisa ir até ele e interagir.
-3. A câmera dá zoom na criatura e uma **roleta de qualidade** aparece ao lado.
-4. Se for nova, a criatura entra no Índice e libera uma recompensa, resgatada na tela do Índice.
+2. Quando pronto, um **"Pronto!"** grande pulsa em cima dele, e o jogador precisa ir até ele e interagir.
+3. A criatura salta do slot e gira, enquanto a **chance dela** sobe de "1 em 1" até o valor real, ainda sem a qualidade.
+4. A câmera dá zoom na criatura e uma **roleta de qualidade** aparece ao lado, com uma ilustração por qualidade (ruínas, louros, nuvens, asas douradas e cristais) e o multiplicador da renda. Dá para pular. Uma moldura dourada fica aberta enquanto a roleta gira e fecha de uma vez na qualidade sorteada, com um "tchim". O resultado mostra a chance da qualidade e tem anéis, confetes e um elogio, maiores nas qualidades raras.
+5. A criatura volta para o slot. Só quem chocou vê a revelação.
+6. Se for nova, a criatura entra no Índice e libera uma recompensa, resgatada na tela do Índice.
 
 Todas as chances (raridade, modificador e qualidade) ficam visíveis em uma tela de probabilidades.
 
@@ -185,53 +192,70 @@ A contagem de golpes zera quando o ovo volta ao ninho ou muda de dono. Golpes de
 | 4 | Kraken | Persegue enquanto 3 a 5 tentáculos por vez brotam do chão à frente do jogador, em lugares aleatórios. Círculos vermelhos avisam 1 s antes, e os tentáculos ficam 3 s. Encostar em um prende o jogador por 1,5 s, sem contar como golpe: o golpe só vem se o Kraken alcançar. |
 | 5 | Jörmungandr | A cada 4 s, cospe veneno, que forma uma linha de poças atravessando o caminho do jogador. Círculos vermelhos avisam 1 s antes, e as poças ficam 4 s. Cada linha tem uma abertura, e a posição das poças e da abertura é sempre aleatória. O jogador pula por cima da linha ou passa pela abertura. Pisar em uma poça conta como um golpe do guardião. |
 | 6 | Esfinge | A cada 5 s, três portais aparecem lado a lado na frente do jogador, no caminho da saída: um azul e dois vermelhos, com o azul em posição sorteada. Passar pelo azul é seguro. Passar por um vermelho causa knockback e conta como um golpe do guardião. Se ele não passar por nenhum, dando a volta ou demorando, a Esfinge salta sobre ele, o que também conta como golpe. |
-| 7 | Oni | A cada 4 s, bate no chão, e a terra sobe em três rastros: um para a frente, na direção do jogador, e dois meio para os lados. Eles são mais rápidos que o jogador e vão rachando o chão do golpe até o fim. Faixas vermelhas mostram 1 s antes onde vão pegar. Só dá para escapar indo para o lado; pular não adianta. Ser atingido conta como um golpe do guardião. |
+| 7 | Oni | **Desfile dos Cem Demônios:** invoca um exército de yokais (almas penadas, lanternas e guarda-chuvas assombrados), que repete dois ataques até o fim da fuga. **Círculo:** eles cercam o jogador e correm junto com ele por 1,5 s, sem acertar; então o círculo se solta dele, fica vermelho e fecha em 2 s, ainda avançando para a saída na metade da velocidade do jogador, para dar tempo de reagir. Só há uma abertura, sempre para um lado e marcada por uma faixa azul-clara no chão, e sair por qualquer outro ponto ou ficar dentro conta como um golpe. **Emboscada:** pouco depois, yokais brotam do chão em 4 ondas, com círculos vermelhos avisando 1,1 s antes; um deles sempre onde o jogador vai estar se correr reto. É de propósito o ataque mais difícil do jogo **[TESTAR]**. |
 
 Toda habilidade deve ter um aviso visual e sonoro antes de acertar, para o erro parecer justo. 
 
 ## 6. Velocidade
 
-Existem dois valores independentes:
+A **Velocidade** vem da esteira e das recompensas e faz duas coisas:
 
-| Valor | De onde vem | Para que serve |
+| Efeito | De onde vem | Para que serve |
 |---|---|---|
-| **Velocidade** (atributo) | Esteira e recompensas | Define se o guardião é mais rápido ou mais lento que o jogador na fuga. |
-| **Multiplicador de movimento** | Criatura que está seguindo | Faz o personagem andar de fato mais rápido. Não altera o atributo. |
+| **Movimento** | Só a Velocidade do jogador | Quanto o personagem anda de verdade: de 1x no começo a 5x na última região, que é o máximo. |
+| **Velocidade contra os guardiões** | Velocidade do jogador × criatura que está seguindo | Define se o guardião é mais rápido ou mais lento que o jogador na fuga. |
 
-O atributo pode chegar a números enormes, mas o movimento na tela nunca fica absurdo.
+**Dentro dos templos**, da escada ao fundo, todos andam a 1x, para ninguém ficar desenfreado lá.
+
+A criatura seguidora **não** muda o andar. O multiplicador dela aparece ao lado da Velocidade na tela ("600K x10"). Ele depende da região e da raridade: vai de x1.2 (Fada) a x10 (Kitsune, a melhor do jogo).
 
 ### Regra da perseguição
-- O guardião não tem uma velocidade fixa: cada um exige um **requisito de Velocidade**.
+- O guardião não tem uma velocidade fixa: cada um exige um **requisito de Velocidade**, comparado com a Velocidade já multiplicada pela criatura.
+- Uma placa ao lado de cada guardião mostra o requisito, com um ícone de tênis: **verde** para quem já tem a Velocidade, contando a criatura, e **vermelho** para quem não tem. Cada jogador vê a sua cor.
 - **Atingiu o requisito:** o guardião corre um pouco mais devagar que o jogador. Não alcança quem continua fugindo, mas alcança e golpeia quem para ou perde tempo.
 - **Abaixo do requisito:** o guardião se aproxima, e quanto maior a diferença, mais rápido ele chega.
 
-Calcular a velocidade do guardião em relação à velocidade de movimento atual do jogador. Assim o multiplicador da criatura encurta o percurso sem mudar o resultado da perseguição.
+Calcular a velocidade do guardião em relação à velocidade de movimento atual do jogador. Assim andar mais rápido encurta o percurso, e quem decide a perseguição continua sendo o requisito.
 
 ### Valores de referência **[TESTAR]**
-| Região | Requisito de Velocidade | Multiplicador de movimento da criatura |
-|---|---|---|
-| 1 | 5 | 1,0 |
-| 2 | 200 | 1,2 |
-| 3 | 1.000 | 1,4 |
-| 4 | 5.000 | 1,6 |
-| 5 | 25.000 | 1,8 |
-| 6 | 120.000 | 2,0 |
-| 7 | 600.000 | 2,2 |
+| Região | Requisito | Velocidade do jogador ao chegar (com uma criatura Incomum da região anterior) | Movimento | Criatura da região: Comum a Mítica |
+|---|---|---|---|---|
+| 1 | 5 | 5 | 1x | x1.2 a x2 |
+| 2 | 300 | 230 | 1,5x | x1.5 a x2.5 |
+| 3 | 1.800 | 1.060 | 2x | x2 a x3.3 |
+| 4 | 12.500 | 5.700 | 2,8x | x2.6 a x4.3 |
+| 5 | 90.000 | 31.000 | 3,5x | x3.4 a x5.7 |
+| 6 | 550.000 | 149.000 | 4,3x | x4.5 a x7.5 |
+| 7 | 3.500.000 | 700.000 | 5x | x6 a x10 |
 
 ### Esteira
 - Cada base tem uma. Em cima dela, o jogador ganha Velocidade por segundo.
+- **As esteiras têm vida própria:** a lona rola devagar mesmo vazia, e cada modelo tem as suas animações (a gárgula e o unicórnio batem as asas, o dragão mexe a cabeça, o relógio e as engrenagens giram). Com alguém correndo, tudo acelera e saem partículas da lona.
+- **Quem chega perto sobe sozinho** e corre no lugar, de frente para o corredor, sem parar. As teclas de andar não o tiram dali; **pular sai da esteira**, para o lado do círculo.
 - Pode ser usada AFK.
-- Bolhas **2x** aparecem de tempos em tempos. Clicar dá ganho dobrado, premiando quem está ativo. Duração do bônus: 10s
+- Cada um dos 7 níveis tem o próprio modelo: madeira, ouro, diamante, vulcânica, arco-íris, dragão de jade e galáxia.
+- **Ganho visível:** quem corre vê a Velocidade saltar do corpo em números que, somados, dão o ganho real. Uma placa em cima da esteira mostra o ganho por segundo e o bônus ativo. Quanto maior o ganho, mais bonito o texto, nas cores das raridades. Só o dono vê.
+- Bolhas **2x** aparecem de tempos em tempos, em um lugar diferente da tela a cada vez. Clicar dá ganho dobrado, premiando quem está ativo. Duração do bônus: 10s
 - Upgrades aumentam o ganho por segundo. São comprados em uma **placa com botão ao lado da esteira**.
 - Tempo de esteira até cada região, com o nível feito para ela e sem bolhas **[TESTAR]**: 3 min até a região 3, 8 min até a 4, 22 min até a 5, 40 min até a 6 e 1 h até a 7.
 
 ## 7. Disputa entre jogadores
 
-- O jogador tem um **bastão** para derrubar quem estiver perto durante a fuga. **[PROPOSTA]** Ele fica na tecla 1 da hotbar.
+- O jogador tem um **bastão** para derrubar quem estiver perto durante a fuga. Ele fica sempre na tecla 1 da barra de itens.
+- **Um bastão por rebirth:** cada rebirth troca o bastão por um melhor, que bate mais rápido:
+
+  | Rebirths | Bastão | Recarga |
+  |---|---|---|
+  | 0 | Madeira | 3 s |
+  | 1 | Prata, com pedras azuis | 2,5 s **[TESTAR]** |
+  | 2 | Ouro, com rubis acesos e coroa | 2 s **[TESTAR]** |
+  | 3 | Divino: mármore e ouro, com auréola, asas e runas de luz | 1,5 s **[TESTAR]** |
+
+  O Divino é sempre o último. O golpe deixa um arco de luz, e o acerto, uma explosão, nas cores do bastão.
 - O alvo sofre o mesmo knockback do guardião, fica caído por um instante e solta o ovo. ovos caidos voltam ao ninho após 10 s.
 - O atacante pode pegar o ovo. O guardião passa a persegui-lo e chega rapidamente.
 - Proibido na zona segura. Templos nunca podem ser roubados.
-- Recarga de 3 s no bastão, para evitar que alguém fique sendo derrubado sem parar.
+- A recarga do bastão existe para evitar que alguém fique sendo derrubado sem parar.
 - Quem está caído não pode ser golpeado. Ao se levantar, fica protegido do bastão por **2 s** **[TESTAR]**.
 
 ### Parry
@@ -257,7 +281,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ### Slots
 - O templo começa com **2 slots** e tem **5 upgrades**, de 2 em 2: **4, 6, 8, 10 e 12**. São comprados em uma **placa com botão ao lado dele**. Não existe um menu de upgrades.
-- Um passe de Robux dá mais 2 slots, até 14. Do segundo em diante, cada upgrade custa alguns minutos da renda das regiões 1, 3, 4 e 6, nessa ordem e já com os rebirths, para o templo acompanhar o avanço no corredor.
+- Um passe de Robux dá mais 2 slots, até 14. Eles não mudam o templo: são **roxo claro**, ficam no fundo, e as fileiras se apertam para caber mais uma. Do segundo em diante, cada upgrade custa alguns minutos da renda das regiões 1, 3, 4 e 6, nessa ordem e já com os rebirths, para o templo acompanhar o avanço no corredor.
 
   | Upgrade | Slots | Preço **[TESTAR]** |
   |---|---|---|
@@ -271,7 +295,8 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 
 ### Renda e coleta
 - Criaturas em slots animam e geram dinheiro por segundo.
-- O dinheiro é coletado no botão verde da base.
+- O dinheiro é coletado no botão verde da base. Em cima dele, o dono vê o dinheiro, o multiplicador e os diamantes que esperam.
+- **Coleta Automática:** com esse passe, dinheiro e diamantes vão direto para o jogador, onde ele estiver. O botão fica azul e mostra a renda. Quem não tem o passe vê uma plaquinha de compra ao lado do botão. Só vale depois do tutorial.
 - Criaturas no inventário não geram dinheiro e podem ser vendidas na loja do spawn por 5x o valor que ela gera por segundo.
 - A loja do spawn tem as abas **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação.
 
@@ -280,9 +305,9 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 
 ### Seguidor
 - Só **uma** criatura segue o jogador por vez.
-- O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **E**.
+- O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **F**.
 - Ela continua no slot, marcada como "Seguindo", e continua gerando dinheiro.
-- Aplica o multiplicador de movimento, quebra caixotes e luta no evento de chefe.
+- Multiplica a Velocidade contra os guardiões (seção 6), quebra caixotes e luta no evento de chefe.
 - Anda solto do jogador, no chão ou voando: demora um instante para segui-lo e passeia em volta quando ele para. O giro e o empurrão do jogador não o afetam.
 - **Voam** as criaturas com asas e o Djinn: Fada, Grifo, Pégaso, Harpia, Fênix, Dragão de Fogo, Dragão de Gelo, Valquíria, Tengu e Fênix Celestial. Ficam a uns 3 studs do chão **[TESTAR]**, também ao atacar um caixote ou o chefe. É só visual: não muda a velocidade nem o dano.
 
@@ -292,6 +317,8 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - Existem três eventos: **Medusa Colossal**, **Fúria dos Deuses** e **Eclipse**. Quando um termina, o jogo sorteia o próximo, que **nunca é igual ao anterior**.
 - O jogo sorteia um evento, espera o tempo dele e só então ele acontece: Medusa 15 min, Fúria 4 min e Eclipse 6 min **[TESTAR]**. Quando acaba, sorteia outro e mostra o tempo dele.
 - O HUD mostra o próximo evento e quanto falta. Eventos podem acontecer junto com a noite.
+
+- **Aviso de começo:** quando a Fúria ou o Eclipse começa, um aviso grande mostra o nome, o que mudou nos ovos e do que fugir. Depois, um lembrete fica no topo até o evento acabar.
 
 ### Fúria dos Deuses
 - Dura **1 minuto** **[TESTAR]**. Caem raios em pontos sorteados do corredor inteiro, um de cada vez em cada região, com 0,5 a 1,8 s entre um e outro **[TESTAR]**. Um círculo no chão mostra cada ponto 1,5 segundo antes **[TESTAR]**, e sempre sobra chão livre entre os círculos para desviar.
@@ -319,11 +346,12 @@ Se a noite renovar os ovos no meio de um desses dois eventos, os novos também s
 **Arena e chefe**
 - O chefe é a **Medusa Colossal**, maior e diferente da criatura Medusa. Tem a altura de 10 personagens e fica no centro de uma arena quadrada.
 - Os spawns ficam nas bordas, a uns 5 segundos andando dela.
-- A luta dura no máximo **3 minutos**. A vida dela soma a força dos inscritos: o grupo vence em cerca de 2 minutos se não parar de atirar.
+- A luta dura no máximo **3 minutos**. A vida dela soma a força dos inscritos: o grupo vence em cerca de 1 minuto se não parar de atirar.
 
 **Jogador**
 - Todos têm 100 de vida, perdem 15 por golpe e recuperam 1 por segundo, em qualquer nível.
-- Cada um recebe um **estilingue**, que atira de longe. O bastão não afeta a Medusa.
+- Na arena é sempre dia, mesmo com noite no mapa.
+- Cada um recebe um **estilingue** de ouro e mármore, que atira esferas de energia de longe. O bastão não afeta a Medusa.
 - A criatura que mais causa dano entra sozinha na luta e ataca assim que o jogador sai do spawn.
 - Quem morre para de causar dano, junto com a criatura, e assiste aos outros até o fim.
 
@@ -409,6 +437,9 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 - **Índice:** criaturas por região. Descobertas aparecem com foto, as demais como silhuetas pretas. Modificadores não formam uma coleção separada.
   - **Prêmio:** cada criatura nova vale **15 segundos da renda** **[TESTAR]** do jogador, com mínimo de $150 para quem está começando. O valor usa a renda do momento do resgate.
   - **Resgate manual:** o jogador abre o Índice e toca em "Resgatar" em cada criatura. O botão do Índice mostra quantos prêmios esperam.
+  - **Resgatar tudo:** um botão no topo resgata de uma vez todos os prêmios que esperam.
+  - **Região completa:** descobrir as 6 criaturas de uma região dá diamantes, uma vez: 25 na primeira, até 400 na sétima **[TESTAR]**. As exclusivas da loja não contam.
+  - **Total:** embaixo, quantas criaturas do jogo todo o jogador já descobriu.
   - Criaturas não descobertas mostram silhueta, "???" e a raridade.
   - O resgate só é liberado depois do tutorial.
 - **Recompensas por tempo jogado:** contam o tempo do dia, somando todas as entradas. O jogador resgata cada uma na tela, no mesmo dia; à meia-noite (horário de Brasília) todas recomeçam.
@@ -453,6 +484,7 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
   | 2 | $15.000.000 **[TESTAR]** | 4x **[TESTAR]** |
   | 3 | $400.000.000 **[TESTAR]** | 8x **[TESTAR]** |
 
+  - Cada rebirth dá também um **bastão novo**, no lugar do antigo (ver a tabela dos bastões).
   - Os multiplicadores são permanentes, e cada um substitui o anterior. O de dinheiro vale para a renda das criaturas e para tudo que é medido nela: prêmios e ganho offline. O valor de venda não muda.
   - **Perde:** todo o dinheiro (inclusive o não coletado e o offline não resgatado), a Velocidade e o nível da esteira.
   - **Mantém:** o templo inteiro (slots, criaturas e ovos, que continuam chocando sem perder tempo), a mochila, o Índice, as recompensas e as compras com Robux.
@@ -469,6 +501,7 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 | 2x Dinheiro | Passe | 149 | Dobra a renda para sempre. Multiplica junto com o rebirth (8x vira 16x). |
 | VIP | Passe | 199 | Nome dourado com etiqueta VIP, também no chat; +20% na esteira; ganho offline de 20% da renda por até 12 horas. |
 | +2 Slots | Passe | 149 | Dois slots além dos comprados com dinheiro. |
+| Coleta Automática | Passe | 49 **[TESTAR]** | Dinheiro e diamantes coletados sozinhos. Também à venda na plaquinha ao lado do botão. |
 | Pacote Inicial | Uma vez por jogador | 99 | Fênix Celestial, 5 minutos de renda em dinheiro e 10 minutos de 2x. |
 | Dinheiro | Pacotes | 49 / 99 / 199 | 30 minutos, 1 hora ou 3 horas da renda do jogador. |
 | 2x por 30 minutos | Pacote | 39 | Dobra dinheiro e Velocidade. Só corre com o jogador no jogo. |
@@ -530,7 +563,7 @@ Loja do spawn (venda), revelação do ovo, ganho offline, convite do chefe, tela
 
 ### Diretrizes
 - Dinheiro, renda e Velocidade aparecem abreviados em inglês, com até 3 algarismos: 950, 1.23K, 405K, 3.45M, 54B. As porcentagens também usam ponto (2.5%).
-- **Texto em cima das criaturas** no templo, em letra arredondada com contorno escuro: o nome, em um degradê da cor da raridade; a renda, em verde; e a qualidade com a chance, na cor da qualidade ("Ótimo · 1 em 6,250"). A que segue o jogador mostra só o nome, no mesmo degradê.
+- **Texto em cima das criaturas** no templo, em letra arredondada com contorno escuro: o modificador em maiúsculas, se houver; o nome, em um degradê da cor da raridade; a renda, em verde; e a qualidade com a chance, na cor da qualidade ("Ótimo · 1 em 6,250"). A que segue o jogador mostra só o nome, no mesmo degradê.
 - **Texto em cima dos ovos**, no mesmo estilo: o nome ("Ovo Lendário") no degradê da raridade e, se houver, o modificador em maiúsculas acima dele, na cor do modificador. Aparece nos ninhos, no chão e no templo, onde também mostra o tempo que falta. Na mão não aparece.
 - **Chance da criatura:** a de um ovo da região dela dar aquela criatura, com aquele modificador e aquela qualidade. São sorteios separados, então as chances se multiplicam. Uma criatura da loja mostra "Exclusiva".
 - Criar a interface como um **kit único** de botões, janelas, fontes e cores.
@@ -624,7 +657,7 @@ A primeira versão sai com as **7 regiões** e todos os sistemas já prontos. An
 - [x] Ent: sem habilidade, por ser a região de aprendizado
 - [x] Jörmungandr: linhas de poças de veneno, com abertura
 - [x] Esfinge: três portais, um azul e dois vermelhos
-- [x] Oni: pancada no chão com três rastros de terra
+- [x] Oni: exército de yokais, com o círculo que fecha e a emboscada
 - [ ] Raridade de cada criatura
 - [ ] Balanceamento: velocidade, esteira, renda, preços, chances, tempos e dificuldade do chefe
 - [x] Renda de 5x por região mantida; o ritmo foi ajustado pelos preços

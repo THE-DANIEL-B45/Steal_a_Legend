@@ -16,8 +16,8 @@ local Remotes = require(Shared.Remotes)
 local Contracts = require(script.Parent.Parent.Contracts)
 local getLiving = require(script.Parent.getLiving)
 local Charge = require(script.Parent.Charge)
+local Parade = require(script.Parent.Parade)
 local Portals = require(script.Parent.Portals)
-local Quake = require(script.Parent.Quake)
 local Rocks = require(script.Parent.Rocks)
 local Tentacles = require(script.Parent.Tentacles)
 local Venom = require(script.Parent.Venom)
@@ -29,7 +29,7 @@ local RUNNING_ABILITIES: { [number]: { module: any, config: any } } = {
 	[GuardianConfig.tentacles.regionId] = { module = Tentacles, config = GuardianConfig.tentacles },
 	[GuardianConfig.venom.regionId] = { module = Venom, config = GuardianConfig.venom },
 	[GuardianConfig.portals.regionId] = { module = Portals, config = GuardianConfig.portals },
-	[GuardianConfig.quake.regionId] = { module = Quake, config = GuardianConfig.quake },
+	[GuardianConfig.parade.regionId] = { module = Parade, config = GuardianConfig.parade },
 }
 
 type Run = {
@@ -46,7 +46,7 @@ type Guardian = {
 	state: "asleep" | "awake",
 	queue: { Run },
 	current: Run?,
-	rushing: boolean, -- avançando até ficar recoverDistance atrás do alvo
+	rushing: boolean, -- avançando até ficar recoverSeconds atrás do alvo
 	pouncing: boolean, -- saltando sobre o alvo: o golpe é certo
 	charge: Charge.Charge?,
 	volleys: { any }, -- ataques de RUNNING_ABILITIES em andamento
@@ -107,6 +107,10 @@ local function clearCurrent(guardian: Guardian)
 	end
 end
 
+local function getRecoverDistance(player: Player): number
+	return services.SpeedService.getWalkSpeed(player) * GuardianConfig.recoverSeconds
+end
+
 -- Quem está com o ovo no chão espera na fila até pegá-lo de novo.
 local function chooseNext(guardian: Guardian)
 	for index, run in guardian.queue do
@@ -118,7 +122,7 @@ local function chooseNext(guardian: Guardian)
 			guardian.current = run
 			guardian.nextAbilityAt = os.clock() + getFirstDelay(guardian.regionId)
 			-- Quem acabou de roubar no ninho mantém a vantagem que abriu.
-			guardian.rushing = not run.chaseAt and distance > GuardianConfig.recoverDistance
+			guardian.rushing = not run.chaseAt and distance > getRecoverDistance(run.player)
 			run.chaseAt = nil
 			Remotes.event("ChaseChanged"):FireClient(run.player, guardian.regionId)
 			return
@@ -160,7 +164,7 @@ local function updateAbility(guardian: Guardian, run: Run, root: BasePart): bool
 	end
 	local player = run.player
 	for index = #guardian.volleys, 1, -1 do
-		local outcome, vector = ability.module.update(guardian.volleys[index], player, root)
+		local outcome, vector = ability.module.update(guardian.volleys[index], player, root, guardian.position)
 		if outcome == "hit" then
 			table.clear(guardian.volleys)
 			hit(run, vector)
@@ -206,7 +210,7 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 	end
 	if guardian.rushing then
 		-- Atrás é para o fundo do corredor, longe da zona segura.
-		local behind = corridor.clamp(target - Vector3.zAxis * GuardianConfig.recoverDistance, GuardianConfig.corridorMargin)
+		local behind = corridor.clamp(target - Vector3.zAxis * getRecoverDistance(player), GuardianConfig.corridorMargin)
 		guardian.rushing = not moveTowards(guardian, behind, GuardianConfig.rushSpeed * dt, 0)
 		return
 	end
@@ -223,7 +227,7 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 		return
 	end
 
-	local velocidade = services.SpeedService.getVelocidade(player)
+	local velocidade = services.SpeedService.getChaseVelocidade(player)
 	local requirement = RegionConfig[guardian.regionId].requirement
 	local offset = flatten(target - guardian.position)
 	if offset.Magnitude <= GuardianConfig.hitDistance then

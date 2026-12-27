@@ -13,6 +13,7 @@ return table.freeze({
 	velocidade = "rbxassetid://98292714980053",
 	velocidadeRed = "rbxassetid://135086426027210",
 	velocidadeGold = "rbxassetid://87329254837497",
+	cursor = "rbxassetid://103221199549707",
 	money = "rbxassetid://88694661500877",
 	moneyBlue = "rbxassetid://104524954351557",
 	moneyPurple = "rbxassetid://107813190306329",

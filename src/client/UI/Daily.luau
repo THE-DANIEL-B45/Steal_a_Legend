@@ -7,6 +7,7 @@ local DailyConfig = require(Shared.Config.DailyConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 
+local Icons = require(script.Parent:WaitForChild("Icons"))
 local PrizeWindow = require(script.Parent.PrizeWindow)
 
 local Daily = {}
@@ -16,7 +17,11 @@ Daily.title = "Diário"
 function Daily.create(): PrizeWindow.PrizeWindow
 	return PrizeWindow.create({
 		title = Daily.title,
-		note = "Um prêmio por dia. Se faltar, você continua de onde parou.",
+		icon = Icons.daily,
+		theme = "blue",
+		note = function()
+			return "Faltou um dia? Continua daqui!"
+		end,
 		remote = "ClaimDaily",
 		prizes = DailyConfig.prizes,
 		getName = function(index)
@@ -30,11 +35,11 @@ function Daily.create(): PrizeWindow.PrizeWindow
 			if index < nextStep then
 				return { kind = "claimed" }
 			elseif index > nextStep then
-				return { kind = "locked", text = "Bloqueado" }
+				return { kind = "locked", text = nil }
 			elseif Formulas.canClaimDaily(state.daily, Formulas.dayNumber(now)) then
 				return { kind = "ready" }
 			end
-			return { kind = "locked", text = `Volte em {Format.duration(Formulas.secondsToNextDay(now))}` }
+			return { kind = "locked", text = `{Format.duration(Formulas.secondsToNextDay(now))}` }
 		end,
 	})
 end

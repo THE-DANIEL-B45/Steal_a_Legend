@@ -141,7 +141,7 @@ end
 -- Depois de Hud.start, que tem o lugar do convite.
 function BossEvent.start()
 	createInvite()
-	resultWindow = Kit.window("Fim da luta")
+	resultWindow = Kit.window("Fim da luta", { icon = Icons.boss, theme = "purple" })
 	resultLabel = Kit.text(resultWindow.body, "", Kit.textSize.large)
 	prizeLabel = Kit.text(resultWindow.body, "", Kit.textSize.normal)
 	prizeLabel.TextColor3 = Kit.colors.money

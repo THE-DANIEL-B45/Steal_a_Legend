@@ -91,7 +91,7 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] As duas originais somem, e um pedido duplo só funde uma vez.
 - [ ] [Claude] Nada se perde se o jogador sair no meio (conferido só no código: a troca não tem pausa).
 - [x] [Claude] Recusa: criaturas diferentes, modificadores diferentes, Divino, Fênix, a mesma criatura duas vezes.
-- [x] [Claude] Com uma ou duas em slots, a nova fica no slot; se uma seguia, a nova segue.
+- [x] [Claude] Com nenhuma, uma ou duas em slots, a nova vai para a mão, somem só as duas usadas e nada é duplicado.
 - [x] [Claude] A criatura fundida rende mais que cada uma das duas usadas. Somar menos que as duas é aceito: decisão do dono.
 - [ ] [Você] A janela deixa claro o que se perde e o que se ganha.
 
@@ -162,6 +162,82 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] 12 Divinos na mesma base sem estourar a luz, a 60 quadros por segundo no PC.
 - [ ] [Você] Cada modificador parece mais especial que o anterior.
 - [ ] [Você] No celular, com várias bases cheias, sem travar.
+
+## Lojas, templos e esteiras da artista
+- [x] [Claude] As três lojas no lugar, sem a placa "Vender" e com a máquina de fusão em inglês.
+- [x] [Claude] Os 6 templos, comprando um a um; as criaturas vão junto quando os slots mudam de lugar.
+- [x] [Claude] Os slots do passe cabem em todos os templos (regra testada nos 6; vistos no jogo no 1º, no 4º e no 6º).
+- [x] [Claude] Nascer no círculo, subir a escada e andar até o fundo do último templo.
+- [x] [Claude] As 7 esteiras, a compra em cima da esteira e a volta ao nível 1 no rebirth.
+- [x] [Claude] Subir na esteira ao chegar perto, ficar nela com uma tecla de andar apertada, sair com o pulo e soltar no teleporte.
+- [x] [Claude] A lona rola para trás de quem corre, e as 7 esteiras têm as cores e o brilho do arquivo (lava acesa na 4ª).
+- [ ] [Você] A grama, as paredes e as pedras da zona segura estão como no molde.
+- [ ] [Você] A distância em que a esteira puxa o jogador está boa, sem puxar quem só queria passar.
+- [ ] [Você] Entrar na esteira e pular dela no celular.
+- [ ] [Você] Abrir as três lojas, vender e fundir em uma partida normal.
+- [x] [Claude] Ver outro jogador correndo na esteira dele, chegando andando (2 jogadores no Studio).
+- [ ] [2+] Várias bases com o último templo, no celular, sem travar.
+- [ ] [Você] Aparece tudo certo no jogo publicado.
+
+## Correções do teste com amigos (27/12/2026)
+- [x] [Claude] Templo 25% maior: subir a escada, andar até o fundo e subir na esteira no lugar novo.
+- [x] [Claude] A câmera a 30 studs não bate em nada dentro do último templo, e só o lado que a tapa some.
+- [x] [Claude] Slots do passe roxos e no fundo, nos 6 templos; sem o passe, não aparecem.
+- [x] [Claude] E coloca com um toque e só guarda segurando; F faz seguir.
+- [ ] [Você] Substituir segurando E, e as teclas no celular e no controle.
+- [ ] [2+] Uma luta inteira contra a Medusa com metade da vida (só a regra foi testada).
+- [ ] [Você] O tamanho do templo e a transparência estão bons jogando.
+
+## Velocidade muda o andar (27/12/2026)
+- [x] [Claude] O andar sobe com a Velocidade, de 16 a 80 studs/s, e a criatura não o muda.
+- [x] [Claude] A tela mostra o multiplicador da criatura ("600K x10").
+- [x] [Claude] Regiões 3 a 7, com a Velocidade típica: com uma criatura Incomum da região anterior escapa; sem ela é alcançado.
+- [x] [Claude] Pedras, tentáculos, veneno, portais e a antiga pancada do Oni continuam desviáveis nas velocidades novas.
+- [x] [Claude] Dentro do templo (escada incluída) o andar fica em 1x, e volta a 5x ao sair.
+- [ ] [Você] Controlar o personagem a 5x, no corredor e na praça, no computador e no celular.
+- [ ] [2+] Ver outro jogador andando a 5x, com a criatura atrás dele.
+
+## Exército de yokais do Oni (27/12/2026)
+- [x] [Claude] Quem corre reto é pego pelo círculo; quem vai para a abertura sai.
+- [x] [Claude] O círculo e a emboscada se repetem, e nada sobra na tela quando a fuga acaba.
+- [x] [Você] A dificuldade está boa.
+- [ ] [Você] Fugir do Oni no celular.
+- [ ] [2+] Ver de fora outro jogador fugindo do Oni.
+
+## Janelas novas e aviso dos eventos (27/12/2026)
+- [x] [Claude] Loja, Rebirth, Índice, Diário, Recompensas, Criaturas, Chances, Vender, Amuletos, Fusão e "Você voltou!" abrem sem erro.
+- [x] [Claude] Resgatar o Diário, comprar amuleto, equipar melhores, fundir, vender e renascer pelos botões novos.
+- [x] [Claude] "Resgatar tudo" do Índice paga as criaturas e a região completa de uma vez, e só uma vez.
+- [x] [Claude] O aviso da Fúria e o do Eclipse aparecem por cima das janelas; o lembrete fica no topo.
+- [ ] [Você] Ler e tocar em tudo no celular.
+- [ ] [Você] Ver os preços na Loja quando os passes e pacotes estiverem à venda no Creator Hub.
+- [ ] [Você] O som do aviso dos eventos.
+- [ ] [2+] A janela de troca com o visual novo.
+
+## Coleta automática, nome do seguidor e dia na arena (27/12/2026)
+- [x] [Claude] O nome do Ifrit fica em cima dele, seguindo o jogador e no templo.
+- [x] [Claude] Com noite no mapa, a arena continua de dia; quem sai da luta volta a ver a noite.
+- [x] [Claude] O texto em cima do botão mostra dinheiro, multiplicador e diamantes, no 1º e no 6º templo.
+- [x] [Claude] Com o passe, tudo é coletado sozinho e o botão fica azul; sem ele, volta ao verde com a plaquinha.
+- [ ] [Você] Comprar pela plaquinha e pela Loja, quando o passe estiver à venda.
+- [ ] [2+] Um jogador na luta (dia) e outro no mapa (noite) ao mesmo tempo.
+
+## Placa de Velocidade dos guardiões (27/12/2026)
+- [x] [Claude] As 7 placas mostram o requisito e mudam de cor com a Velocidade e com a criatura que segue.
+- [ ] [Você] Ler as placas no celular.
+
+## Barra de itens com fotos, bastão e estilingue (27/12/2026)
+- [x] [Claude] Fotos de criaturas, ovos, bastão e estilingue; toque e teclas põem e tiram da mão; a grade do "+N" troca o item para a barra.
+- [x] [Claude] A barra volta depois de renascer e some com uma janela aberta.
+- [x] [Claude] Com 2 jogadores, o golpe e o acerto do bastão aparecem nas duas telas.
+- [x] [Claude] O estilingue atira na luta e tira vida da Medusa.
+- [ ] [Você] A barra no celular: tamanho dos slots e se não atrapalha o botão de pular.
+- [ ] [Você] Os sons do bastão e do estilingue.
+
+## Um bastão por rebirth (27/12/2026)
+- [x] [Claude] O rebirth troca o bastão na hora, também na mão, e o novo continua depois de renascer.
+- [x] [Claude] Os 4 bastões, a recarga de cada um e a janela de Rebirth com as fotos.
+- [ ] [Você] Bater com cada bastão e ver se a recarga está boa.
 
 ## Antes do lançamento
 Ficou pendente das fases anteriores:

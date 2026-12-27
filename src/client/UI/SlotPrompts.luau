@@ -1,7 +1,8 @@
 --!strict
 -- Opções que aparecem ao chegar perto de um slot do próprio templo.
 -- Cada tecla faz sempre a mesma coisa, porque muita gente não lê o aviso:
--- E: seguir ou parar de seguir, e chocar o ovo pronto. F: colocar, substituir ou guardar.
+-- E: colocar, substituir ou guardar. F: seguir ou parar de seguir, e chocar o ovo pronto.
+-- Colocar é um toque. Substituir e guardar, que tiram uma criatura do slot, pedem para segurar.
 -- Ficam no cliente para os outros jogadores não as verem; o servidor confere tudo de novo.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -18,14 +19,14 @@ local request = require(script.Parent.request)
 type Action = { text: string, object: string, holdSeconds: number, run: () -> () }
 type SlotPrompt = { prompt: ProximityPrompt, action: Action? }
 
-local ITEM_OFFSET = Vector2.new(0, -80) -- acima da opção do E, para as duas caberem
+local CREATURE_OFFSET = Vector2.new(0, -80) -- acima da opção do E, para as duas caberem
 
 local SlotPrompts = {}
 
 local player = Players.LocalPlayer
 local state: Types.PlayerState?
-local creaturePrompts: { [number]: SlotPrompt } = {} -- E
-local itemPrompts: { [number]: SlotPrompt } = {} -- F
+local creaturePrompts: { [number]: SlotPrompt } = {} -- F
+local itemPrompts: { [number]: SlotPrompt } = {} -- E
 local waiting = false -- pedido em andamento
 
 local function getHeldItem(current: Types.PlayerState): Types.Item?
@@ -76,7 +77,7 @@ local function getItemAction(slot: number, occupant: Types.Item?, held: Types.It
 		return {
 			text = "Guardar na mochila",
 			object = ItemText.title(occupant),
-			holdSeconds = 0,
+			holdSeconds = EconomyConfig.slotHoldSeconds,
 			run = function()
 				request("StoreCreature", occupant.id)
 			end,
@@ -88,7 +89,7 @@ local function getItemAction(slot: number, occupant: Types.Item?, held: Types.It
 			elseif held.kind == "egg" then "Colocar ovo"
 			else "Colocar criatura",
 		object = ItemText.title(held),
-		holdSeconds = if occupant then EconomyConfig.slotReplaceHoldSeconds else 0,
+		holdSeconds = if occupant then EconomyConfig.slotHoldSeconds else 0,
 		run = function()
 			request("PlaceItem", slot)
 		end,
@@ -123,10 +124,10 @@ local function getPrompt(list: { [number]: SlotPrompt }, slot: number, pad: Inst
 		entry.prompt:Destroy()
 	end
 	entry = createPrompt(pad)
-	if list == itemPrompts then
+	if list == creaturePrompts then
 		entry.prompt.KeyboardKeyCode = Enum.KeyCode.F
 		entry.prompt.GamepadKeyCode = Enum.KeyCode.ButtonY
-		entry.prompt.UIOffset = ITEM_OFFSET
+		entry.prompt.UIOffset = CREATURE_OFFSET
 	end
 	list[slot] = entry
 	return entry

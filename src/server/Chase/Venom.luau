@@ -33,7 +33,12 @@ function Venom.start(player: Player, root: BasePart, guardianPosition: Vector3):
 	end
 
 	local halfWidth = WorldConfig.corridorWidth / 2
-	local gapX = rng:NextNumber(-halfWidth + config.gap / 2, halfWidth - config.gap / 2)
+	local gapLimit = halfWidth - config.gap / 2
+	local playerX = math.clamp(root.Position.X, -gapLimit, gapLimit)
+	local gapX = rng:NextNumber(
+		math.max(-gapLimit, playerX - config.gapReach),
+		math.min(gapLimit, playerX + config.gapReach)
+	)
 	local spots = {}
 	for x = -halfWidth + config.width / 2, halfWidth - config.width / 2, config.spacing do
 		if math.abs(x - gapX) >= (config.gap + config.width) / 2 then

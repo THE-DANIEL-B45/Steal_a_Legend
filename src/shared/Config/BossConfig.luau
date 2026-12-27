@@ -19,7 +19,7 @@ return table.freeze({
 
 	-- Luta
 	fightSeconds = 180, -- decidido: duração máxima
-	parSeconds = 120, -- decidido: tempo para vencer com pets e estilingue sem parar
+	parSeconds = 60, -- decidido: define a vida dela. Tempo para vencer com pets e estilingue sem parar
 	petShare = 0.25, -- parte do dano que vem do pet; o resto é do estilingue
 	petHitSeconds = 1,
 	petLeaveDistance = 8, -- do spawn: ao passar disto, o pet vai atacar

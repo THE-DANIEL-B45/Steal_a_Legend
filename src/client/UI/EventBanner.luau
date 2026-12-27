@@ -1,5 +1,5 @@
 --!strict
--- Contador e avisos dos eventos sorteados. Com a Medusa, quem mostra o contador é BossEvent.
+-- Contador dos eventos sorteados. Com a Medusa, quem mostra o contador é BossEvent.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -8,13 +8,8 @@ local EventConfig = require(Shared.Config.EventConfig)
 local Format = require(Shared.Format)
 local Types = require(Shared.Types)
 
+local EventNotice = require(script.Parent:WaitForChild("EventNotice"))
 local Hud = require(script.Parent.Hud)
-local Toast = require(script.Parent.Toast)
-
-local MESSAGES = {
-	fury = "Fúria dos Deuses! Desvie dos raios no corredor. Os ovos dos ninhos subiram 1 raridade!",
-	eclipse = "Eclipse! Cuidado com os olhos vermelhos. Os ovos dos ninhos subiram 1 modificador!",
-}
 
 local EventBanner = {}
 
@@ -31,9 +26,7 @@ end
 
 function EventBanner.set(new: Types.EventStatus)
 	status = new
-	if new.active and MESSAGES[new.id] then
-		Toast.show(MESSAGES[new.id])
-	end
+	EventNotice.set(if new.active then new.id else nil)
 	EventBanner.tick()
 end
 

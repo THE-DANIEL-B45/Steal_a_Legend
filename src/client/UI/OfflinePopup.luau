@@ -8,8 +8,12 @@ local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local Types = require(Shared.Types)
 
+local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
+local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 local request = require(script.Parent.request)
+
+local SIZE = Vector2.new(520, 460)
 
 local OfflinePopup = {}
 
@@ -20,29 +24,48 @@ local shown = false
 local claiming = false
 
 function OfflinePopup.start()
-	window = Kit.window("Que bom ver você de novo!")
-	Kit.text(window.body, "Enquanto você esteve fora, suas criaturas geraram:", Kit.textSize.normal)
-	amountLabel = Kit.text(window.body, "", Kit.textSize.large)
-	amountLabel.TextColor3 = Kit.colors.money
-	termsLabel = Kit.text(window.body, "", Kit.textSize.small)
-	Kit.button(window.body, "Resgatar", UDim2.new(1, 0, 0, 52), Kit.colors.buy, function()
-		if claiming then
-			return
-		end
-		claiming = true
-		if request("ClaimOffline") then
-			window.close()
-		end
-		claiming = false
-	end)
+	window = Kit.window("Você voltou!", { maxSize = SIZE, icon = Icons.money, theme = "green", drawn = true })
+	local card = MenuKit.plate(window.body, {
+		size = Vector2.new(SIZE.X - 32, 260),
+		at = Vector2.new(16, 12),
+		theme = "gold",
+		rays = true,
+	})
+	local center = (SIZE.X - 32) / 2
+	MenuKit.sparkles(card, Vector2.new(center, 80), 90)
+	MenuKit.image(card, Icons.money, { size = Vector2.new(140, 140), at = Vector2.new(center - 70, 6) })
+	amountLabel = MenuKit.text(card, "", {
+		size = Vector2.new(SIZE.X - 60, 72),
+		at = Vector2.new(14, 142),
+		max = 64,
+		color = MenuKit.colors.money,
+	})
+	termsLabel = MenuKit.text(card, "", { size = Vector2.new(SIZE.X - 60, 32), at = Vector2.new(14, 216), max = 24 })
+	MenuKit.button(window.body, {
+		size = Vector2.new(SIZE.X - 32, 72),
+		at = Vector2.new(16, 286),
+		theme = "green",
+		text = "RESGATAR!",
+		max = 38,
+		onActivated = function()
+			if claiming then
+				return
+			end
+			claiming = true
+			if request("ClaimOffline") then
+				window.close()
+			end
+			claiming = false
+		end,
+	})
 end
 
 function OfflinePopup.update(state: Types.PlayerState)
 	if not shown and state.offlineMoney > 0 and state.tutorialStep == "done" then
 		shown = true
-		amountLabel.Text = `${Format.number(state.offlineMoney)}`
+		amountLabel.Text = `+${Format.number(state.offlineMoney)}`
 		local share, maxSeconds = Formulas.offlineTerms(state.passes.vip)
-		termsLabel.Text = `{Format.percent(share)} da sua renda, por até {maxSeconds // 3600} horas.`
+		termsLabel.Text = `{Format.percent(share)} da renda, por até {maxSeconds // 3600} h fora`
 		window.open()
 	end
 end

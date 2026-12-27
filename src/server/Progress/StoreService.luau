@@ -50,6 +50,8 @@ local function apply(player: Player, key: string, owned: boolean)
 		end
 	elseif key == "extraSlots" then
 		services.TempleService.refreshSlots(player)
+	elseif key == "autoCollect" then
+		services.WorldService.setAutoCollect(player, owned)
 	end
 	services.DataService.markChanged(player)
 end
@@ -162,7 +164,7 @@ function StoreService.start()
 	MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player: Player, passId: number, bought: boolean)
 		for _, pass in StoreConfig.passes do
 			if bought and pass.id == passId and check(player, pass, PURCHASE_ATTEMPTS, true) then
-				notify(player, `{pass.name} ativado. Obrigado!`)
+				notify(player, `{pass.name}: compra ativada. Obrigado!`)
 			end
 		end
 	end)

@@ -3,19 +3,21 @@
 export type Region = {
 	name: string,
 	guardian: string,
-	requirement: number, -- Velocidade exigida
-	moveMultiplier: number, -- dado pela criatura seguidora desta região
+	requirement: number, -- Velocidade exigida, já com o multiplicador da criatura seguidora
+	velocidadeMultiplier: number, -- da criatura seguidora Comum desta região; as raridades de EggConfig aumentam
 	baseIncome: number, -- dinheiro por segundo
 	eggCount: number,
 	eggSide: "Left" | "Right",
 }
 
+-- Os requisitos contam com uma criatura Incomum da região anterior: ao mudar `velocidadeMultiplier`,
+-- confira o ritmo de novo.
 local regions: { Region } = {
 	{
 		name = "Floresta Encantada",
 		guardian = "Ent Ancestral",
 		requirement = 5, -- [TESTAR]
-		moveMultiplier = 1, -- [TESTAR]
+		velocidadeMultiplier = 1.2, -- [TESTAR]
 		baseIncome = 10, -- [TESTAR]
 		eggCount = 6,
 		eggSide = "Left",
@@ -23,8 +25,8 @@ local regions: { Region } = {
 	{
 		name = "Labirinto de Creta",
 		guardian = "Minotauro",
-		requirement = 200, -- [TESTAR]
-		moveMultiplier = 1.2, -- [TESTAR]
+		requirement = 300, -- [TESTAR]
+		velocidadeMultiplier = 1.5, -- [TESTAR]
 		baseIncome = 50, -- [TESTAR]
 		eggCount = 6,
 		eggSide = "Right",
@@ -32,8 +34,8 @@ local regions: { Region } = {
 	{
 		name = "Forja Vulcânica",
 		guardian = "Ciclope",
-		requirement = 1000, -- [TESTAR]
-		moveMultiplier = 1.4, -- [TESTAR]
+		requirement = 1_800, -- [TESTAR]
+		velocidadeMultiplier = 2, -- [TESTAR]
 		baseIncome = 250, -- [TESTAR] cada região rende 5x a anterior
 		eggCount = 6,
 		eggSide = "Left",
@@ -41,8 +43,8 @@ local regions: { Region } = {
 	{
 		name = "Atlantis",
 		guardian = "Kraken",
-		requirement = 5000, -- [TESTAR]
-		moveMultiplier = 1.6, -- [TESTAR]
+		requirement = 12_500, -- [TESTAR]
+		velocidadeMultiplier = 2.6, -- [TESTAR]
 		baseIncome = 1250, -- [TESTAR]
 		eggCount = 6,
 		eggSide = "Right",
@@ -50,8 +52,8 @@ local regions: { Region } = {
 	{
 		name = "Reinos Nórdicos",
 		guardian = "Jörmungandr",
-		requirement = 25000, -- [TESTAR]
-		moveMultiplier = 1.8, -- [TESTAR]
+		requirement = 90_000, -- [TESTAR]
+		velocidadeMultiplier = 3.4, -- [TESTAR]
 		baseIncome = 6250, -- [TESTAR]
 		eggCount = 6,
 		eggSide = "Left",
@@ -59,8 +61,8 @@ local regions: { Region } = {
 	{
 		name = "Deserto Egípcio",
 		guardian = "Esfinge",
-		requirement = 120000, -- [TESTAR]
-		moveMultiplier = 2, -- [TESTAR]
+		requirement = 550_000, -- [TESTAR]
+		velocidadeMultiplier = 4.5, -- [TESTAR]
 		baseIncome = 31250, -- [TESTAR]
 		eggCount = 6,
 		eggSide = "Right",
@@ -68,8 +70,8 @@ local regions: { Region } = {
 	{
 		name = "Floresta dos Yokais",
 		guardian = "Oni",
-		requirement = 600000, -- [TESTAR]
-		moveMultiplier = 2.2, -- [TESTAR]
+		requirement = 3_500_000, -- [TESTAR]
+		velocidadeMultiplier = 6, -- [TESTAR]
 		baseIncome = 156250, -- [TESTAR]
 		eggCount = 6,
 		eggSide = "Left",

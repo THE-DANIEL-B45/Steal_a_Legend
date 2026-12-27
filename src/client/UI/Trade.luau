@@ -222,7 +222,9 @@ end
 
 function Trade.start()
 	window = Kit.window("Troca", {
-		maxSize = Vector2.new(680, 560),
+		icon = "rbxassetid://91526512763195",
+		theme = "teal",
+		maxSize = Vector2.new(760, 640),
 		footerHeight = FOOTER_HEIGHT,
 		onClose = function()
 			-- Fechada pelo jogador ou por outra janela. Se o servidor já encerrou, não há o que cancelar.

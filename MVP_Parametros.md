@@ -24,13 +24,15 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Praça (largura × profundidade) | 264 × 104 | Provisório |
-| Base de cada jogador (largura × profundidade) | 26 × 64 | Provisório |
-| Largura do corredor | 80 | Provisório |
+| Praça (largura × profundidade) | 328 × 135 | O maior templo termina uns 3 studs antes da parede |
+| Tamanho do templo e do pátio (`templeScale`) | 1,25x o arquivo da artista; slots e esteira ficam em 1x | Pedido dos jogadores [TESTAR] |
+| Largura da base de cada jogador | 32,5 | 26 do arquivo × 1,25 |
+| Centro das bases | 78,25 da linha segura, com o pátio começando em 40 | Provisório |
+| Largura do corredor | 120 | Pedido do dono (era 80) [TESTAR] |
 | Comprimento de cada região | 90 | Provisório |
-| Espaço entre bases vizinhas, de centro a centro | 32 | Provisório |
-| Altura das paredes | 30 | Provisório |
-| Distância do meio do corredor ao guardião | 20 | Provisório |
+| Espaço entre bases vizinhas, de centro a centro | 40 | Provisório |
+| Altura da parede da noite e das faixas das regiões | 30 | Provisório |
+| Distância do meio do corredor ao guardião | 30 | Acompanha a largura do corredor [TESTAR] |
 | Distância do começo da região ao guardião | 58 | Provisório |
 | Distância do guardião a cada ovo | 14, em arco de 200° na frente e nos lados | Provisório |
 | Espaço livre atrás do guardião | 25 | Provisório |
@@ -42,17 +44,21 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Distância da linha segura aos ovos da região 6 | 495 a 510, lado direito | Provisório |
 | Distância da linha segura aos ovos da região 7 | 585 a 600, lado esquerdo | Provisório |
 
-Com 7 regiões de 90 studs e multiplicador 2,2, ir e voltar pelo corredor inteiro leva cerca de 35 s, abaixo da meta de 1 minuto do GDD, que está marcada como [TESTAR].
+Com 7 regiões de 90 studs e movimento de 5x, ir e voltar pelo corredor inteiro leva cerca de 16 s, abaixo da meta de 1 minuto do GDD, que está marcada como [TESTAR].
 
 ## 3. Regiões (`RegionConfig`)
 
 | Parâmetro | Região 1 | Região 2 | Região 3 | Região 4 | Região 5 | Região 6 | Região 7 | Origem |
 |---|---|---|---|---|---|---|---|---|
 | Guardião | Ent Ancestral | Minotauro | Ciclope | Kraken | Jörmungandr | Esfinge | Oni | GDD |
-| Requisito de Velocidade | 5 | 200 | 1.000 | 5.000 | 25.000 | 120.000 | 600.000 | GDD [TESTAR] |
-| Multiplicador de movimento da criatura | 1,0 | 1,2 | 1,4 | 1,6 | 1,8 | 2,0 | 2,2 | GDD [TESTAR] |
+| Requisito de Velocidade, já com a criatura | 5 | 300 | 1.800 | 12.500 | 90.000 | 550.000 | 3.500.000 | GDD [TESTAR] |
+| Multiplicador de Velocidade da criatura Comum | 1,2 | 1,5 | 2 | 2,6 | 3,4 | 4,5 | 6 | GDD [TESTAR] |
 | Renda base por segundo (5x a cada região) | 10 | 50 | 250 | 1.250 | 6.250 | 31.250 | 156.250 | GDD [TESTAR] |
 | Ovos | 6 | 6 | 6 | 6 | 6 | 6 | 6 | GDD |
+
+O multiplicador da criatura cresce com a raridade (`velocidadeScale` em `EggConfig`): Comum 1, Incomum 1,1, Raro 1,2, Épico 1,3, Lendário 1,45 e Mítico 1,667. O resultado é arredondado para uma casa; só a Kitsune chega a x10. Qualidade e modificador não contam.
+
+Os requisitos subiram junto (eram 200, 1.000, 5.000, 25.000, 120.000 e 600.000), para o jogo não acelerar. Na simulação, a região 7 chega no minuto 167; antes da mudança, na mesma simulação, 169.
 
 ## 4. Ovos (`EggConfig`)
 
@@ -138,7 +144,7 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 | Alcance do golpe | 5 | Provisório |
 | Velocidade extra máxima abaixo do requisito | 120% | Provisório |
 | Velocidade extra mínima abaixo do requisito | 5% | Provisório |
-| Distância atrás do ladrão ao alcançá-lo de longe | 20 | Provisório |
+| Distância atrás do ladrão ao alcançá-lo de longe | 1,25 s do movimento dele (20 studs a 1x, 100 a 5x) | Provisório |
 | Velocidade ao voltar ao ninho ou alcançar um ladrão distante | 150 studs/s | Provisório |
 | Distância do guardião até as paredes | 3 | Provisório |
 | Tempo do jogador caído | 1,5 s | Provisório |
@@ -147,7 +153,7 @@ Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem 
 **Fórmula provisória, abaixo do requisito:**
 velocidade do guardião = movimento do jogador × (1 + maior valor entre 5% e 120% × (1 − Velocidade ÷ requisito))
 
-Na conta, dá para escapar da região 2 em linha reta a partir de 168 de Velocidade, segundo a simulação em `tests/run.luau`, se o jogador correr no instante em que pega o ovo. No teste no Studio, com 200, um pequeno atraso já bastou para a investida acertar quem corre reto; quem desvia escapa.
+A Velocidade da fórmula já vem multiplicada pela criatura. Na conta, dá para escapar em linha reta com 92% do requisito na região 2 e de 83% a 86% nas outras, segundo a simulação em `tests/run.luau`, se o jogador correr no instante em que pega o ovo. No teste no Studio, com o requisito exato da região 2, um pequeno atraso já bastou para a investida acertar quem corre reto; quem desvia escapa.
 
 ### Investida do Minotauro
 | Parâmetro | Valor | Origem |
@@ -205,7 +211,7 @@ O primeiro sempre brota onde o jogador vai estar se continuar reto. Cada tentác
 | Abertura | 12, em lugar sorteado | Provisório |
 | Altura dos pés que passa por cima | mais de 1 | Provisório |
 
-A linha atravessa o corredor de parede a parede. A abertura pode ficar longe demais para dar tempo; aí é preciso pular.
+A linha atravessa o corredor de parede a parede. A abertura fica a no máximo 40 studs do jogador, para os lados; mesmo assim pode não dar tempo, e aí é preciso pular.
 
 ### Portais da Esfinge
 | Parâmetro | Valor | Origem |
@@ -222,21 +228,36 @@ A linha atravessa o corredor de parede a parede. A abertura pode ficar longe dem
 
 Não há outro aviso no chão: os próprios portais aparecem 2 s antes. Eles não têm colisão.
 
-### Pancada do Oni
-| Parâmetro | Valor | Origem |
-|---|---|---|
-| Do começo da perseguição até a primeira | 2 s | Provisório |
-| De uma até a próxima | 4 s | GDD |
-| Faixas vermelhas antes de os rastros partirem | 1 s | GDD |
-| Rastros | 3: um para a frente e dois a 35° | GDD; o ângulo é provisório |
-| Velocidade dos rastros | 2,2× o movimento do jogador | Provisório |
-| Largura | 6, com 0,5 de folga para cada lado | Provisório |
-| Parte do rastro que ainda acerta, atrás da frente | 4 | Provisório |
-| Comprimento | 2,6× a distância até o jogador, de 40 a 90 | Provisório |
+### Desfile dos Cem Demônios, do Oni (`parade`)
+Tudo provisório [TESTAR]. O círculo e a emboscada se revezam até o fim da perseguição.
 
-O rastro do meio mira onde o jogador vai estar se continuar reto. Os rastros param na parede e na linha segura.
+| Parâmetro | Valor |
+|---|---|
+| Do começo da perseguição até o primeiro círculo | 0,5 s |
+| Pausa entre um ataque e o outro | 1 s |
+| Círculo: corre junto com o jogador, sem acertar | 1,5 s |
+| Círculo: solto, até fechar | 2 s, avançando para a saída a 50% do movimento do jogador |
+| Círculo: raio | 0,55 s de corrida, de 16 a 44 studs |
+| Círculo: abertura | 64°, de 45° a 65° da direção da saída quando trava; desliza 10° por segundo para longe dela |
+| Círculo: yokais | 22 |
+| Emboscada: ondas | 4, uma a cada 0,8 s, com 3 yokais cada |
+| Emboscada: aviso / tempo que acerta | 1,1 s / 0,25 s |
+| Emboscada: largura de cada um / espaço mínimo entre dois | 9, com 0,5 de folga / 10 |
+
+A primeira versão ficou difícil demais no teste do dono do jogo: a 5x, sobrava 0,42 s até bater no círculo. Agora são 0,75 s.
+
+A 5x, a fuga dura uns 8 s: cabem um círculo e uma emboscada inteira. Mais devagar, ou depois de um golpe, o ciclo se repete.
 
 ## 7. Velocidade e esteira (`SpeedConfig`)
+
+Movimento conforme a Velocidade do jogador, sem a criatura (`walkPoints`); entre dois pontos, sobe aos poucos. Tudo [TESTAR]:
+
+| Velocidade | 5 | 200 | 1.000 | 5.000 | 25.000 | 120.000 | 600.000 ou mais |
+|---|---|---|---|---|---|---|---|
+| Movimento | 1x | 1,5x | 2x | 2,7x | 3,4x | 4,2x | 5x |
+| Studs por segundo | 16 | 24 | 32 | 43 | 54 | 67 | 80 |
+
+Dentro de qualquer templo, da escada ao fundo, o máximo é 1x (`templeWalkMultiplier`), por decisão do dono do jogo.
 
 | Nível | Ganho por segundo | Preço |
 |---|---|---|
@@ -265,6 +286,9 @@ Todos os níveis são provisórios. Do 3 em diante, cada nível serve para trein
 | Bônus da bolha | 2× por 10 s | GDD |
 | Intervalo entre bolhas | 20 a 35 s | Provisório |
 | Tempo da bolha na tela | 6 s | Provisório |
+| Lugar da bolha | sorteado no meio da tela (28% a 72% da largura, 30% a 68% da altura), longe da anterior | [TESTAR] |
+| Cor do texto do ganho (`TreadmillGainConfig`) | muda em 4, 12, 30, 70, 150 e 300 por segundo | [TESTAR] |
+| Números que saltam | até 4 por segundo; 7 com bônus de 2x | [TESTAR] |
 
 No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 
@@ -281,7 +305,7 @@ No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 | Preço de 10 para 12 slots | 3.000.000.000 | GDD [TESTAR] |
 | Máximo de slots | 12, mais 2 com o passe | GDD |
 | Minuto de cada compra na simulação (6, 8, 10 e 12 slots) | 5, 16, 45 e 123; a região 7 chega no minuto 169 | Medido |
-| Tempo segurando o botão para substituir | 1,5 s | Provisório |
+| Tempo segurando o botão para substituir ou guardar | 1,5 s | Provisório |
 | Distância para usar um slot do templo | 12 | Provisório |
 | Folga do servidor nessa distância | 4 | Provisório |
 | Valor de venda | 5× a renda por segundo, arredondado; ovo conta como qualidade Normal | GDD |
@@ -317,7 +341,7 @@ O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 che
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Recarga | 3 s | GDD |
+| Recarga: Madeira / Prata / Ouro / Divino (0 a 3 rebirths) | 3 / 2,5 / 2 / 1,5 s | GDD [TESTAR] |
 | Alcance | 7, só à frente | Provisório |
 | Tempo do alvo caído | 1,5 s | Provisório |
 | Proteção contra o bastão ao se levantar | 2 s | GDD [TESTAR] |
@@ -339,6 +363,8 @@ O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 che
 | Aviso no HUD, e tempo que o céu leva para escurecer | Últimos 30 s | GDD |
 | Tempo para amanhecer | 6 s | GDD [TESTAR] |
 
+Luz do dia (sol, sombras azuladas, céu, brilho e saturação das cores): tudo em `LightingConfig` [TESTAR]. A cor da noite e a do Eclipse ficam em `client/World/Sky`. A grama é ajustada por `grassTint`, em `SceneryConfig`.
+
 ## 11. Salvamento (`DataConfig`)
 
 | Parâmetro | Valor | Origem |
@@ -356,6 +382,8 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 |---|---|---|
 | Renda mínima considerada no cálculo | 10/s | Provisório |
 | Índice: prêmio por criatura nova | 15 s de renda (mínimo $150) | GDD |
+| Índice: prêmio por completar a região, da 1 à 7 | 25, 50, 90, 150, 220, 300 e 400 diamantes, uma vez cada | [TESTAR] |
+| Aviso de começo da Fúria e do Eclipse | 7 s na tela; depois, um lembrete no topo até o fim | [TESTAR] |
 | Bônus temporário | 2x dinheiro e Velocidade | GDD |
 | Virada do dia dos prêmios | 03:00 UTC (meia-noite em Brasília) | Provisório |
 
@@ -420,12 +448,13 @@ Preços e "à venda" ficam no Creator Hub, não no código. Todos foram criados 
 | 2x Dinheiro | 149 | 2x, multiplicado pelo rebirth | 2133731177 |
 | VIP | 199 | esteira 1,2x | 2134008620 |
 | +2 Slots | 149 | 2 | 2133994681 |
+| Coleta Automática | 49 [TESTAR] | coleta a cada 1 s | 2134021403 |
 | Pacote Inicial | 99 | 300 s de renda + 10 min de 2x + Fênix Celestial | 3753159555 |
 | 2x por 30 minutos | 39 | 1.800 s | 3753159573 |
 | Dinheiro | 49 / 99 / 199 | 1.800 / 3.600 / 10.800 s de renda | 3753159558 / 3753159563 / 3753159568 |
 | Diamantes | 49 / 99 / 199 | 120 / 300 / 750 diamantes | 3753235242 / 3753235246 / 3753235250 |
 
-A Fênix Celestial é, no `CreatureConfig`, uma Comum Perfeita da região 3, só para render $500/s e dar 1,4x de movimento. Recibos guardados no save: os 100 últimos.
+A Fênix Celestial é, no `CreatureConfig`, uma Comum Perfeita da região 3, só para render $500/s e dar x2 de Velocidade. Recibos guardados no save: os 100 últimos.
 
 Minutos até a região 7 na simulação: 174 sem comprar; 150 com 2x Dinheiro; 157 com o VIP; 174 com os slots; 135 com os três passes; 158 com um pacote de 3 horas.
 
@@ -485,9 +514,11 @@ Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amulet
 | Morcego: velocidade / visão / acerto | 8 studs por segundo / 24 / 3 studs | Provisório |
 | Morcego: nasce longe dos jogadores | 40 studs, quando dá | Provisório |
 
-Avisos grandes na tela (`AnnouncementConfig`) [TESTAR]: até 5 ovos com modificador depois da noite, por 7 s; faixa da região por 3 s; emoji e cores de cada região.
+Avisos grandes na tela (`AnnouncementConfig`) [TESTAR]: até 5 ovos com modificador depois da noite, por 7 s; faixa da região por 3 s, com texto de 32 (`Announcements`); emoji e cores de cada região.
 
 Textos em cima das criaturas e dos ovos (letra, tamanhos, contorno e os degradês de cada raridade, qualidade e modificador): tudo em `NameTagConfig` [TESTAR].
+
+Revelação da criatura (`HatchShowConfig`) [TESTAR]: salto de 0,55 s, de 0,1 ao tamanho normal; contagem da chance de 1,1 a 3,6 s, maior para as raras; roleta de 4,6 s; resultado na tela por 2,8 s ou até apertar Continuar.
 
 Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréola): tudo em `ModifierLookConfig` [TESTAR]. As luzes são fracas porque se somam com os 12 slots cheios.
 
@@ -498,10 +529,10 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Inscrição / aviso | 3 min / 30 s antes | GDD |
 | Convite na tela | 20 s; depois vira o botão pequeno | Provisório |
 | Duração máxima | 180 s | GDD |
-| Vida | o que o grupo causa em 120 s sem parar | GDD |
+| Vida | o que o grupo causa em 60 s sem parar | GDD; era 120 s, os jogadores acharam muito |
 | Divisão do dano | 25% pet, 75% estilingue | Provisório |
 | Dano do pet | 10% da renda da criatura por segundo, como nos caixotes | Provisório |
-| Tempo mínimo atirando para vencer | uns 56% da luta toda | Resultado dos valores acima |
+| Tempo mínimo atirando para vencer | uns 11% da luta toda | Resultado dos valores acima |
 | Entre tiros | 0,5 s | Provisório |
 | Dano por golpe / vida do jogador | 15 / 100, com 1 por segundo de recuperação (padrão do Roblox) | GDD |
 | Cauda | aviso de 1,5 s, volta em 6 s, 3 studs de altura | Provisório |
@@ -553,6 +584,25 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Centauro no slot do templo | 1,35x: 6,7 studs de altura | Pedido da artista [TESTAR] |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
+
+## Cenário da artista (`SceneryConfig`)
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Lojas, slots, 6 templos e 7 esteiras | 17 modelos; os números estão em `SceneryConfig.assets` | Enviados em 27/12/2026 |
+| Tamanho | 1 unidade do Blender = 1 stud | Arquivo da artista |
+| Lado do templo que tapa a câmera | 80% transparente, em 0,2 s | [TESTAR] |
+| Lona da esteira | 3 studs/s vazia, 14 com alguém correndo | [TESTAR] |
+| Animações das esteiras (`TreadmillMotionConfig`) | ciclo de 2,5 s, o do arquivo da artista; 2x mais rápidas com alguém correndo; paradas a mais de 170 studs da câmera | [TESTAR] |
+| Lugar dos slots | o do arquivo × 1,25, por estágio | Arquivo da artista |
+| Espaço mínimo entre slots com o passe | 6,2 de centro a centro | Provisório |
+| Imagem da grama da zona segura | 105130767125228, repetida a cada 40 studs | Molde da artista [TESTAR] |
+| Penhascos (degraus, cores e plantas de cada lugar) | `CliffConfig`: topos em 13, 29 e 41 studs, recuos de 0, 6 e 13, para fora do mapa | Pedido do dono [TESTAR] |
+| Cascatas da praça | X = -122 e 148, 10 studs de largura | [TESTAR] |
+| Pedras da praça | 46 grupos, 5x o tamanho do molde | [TESTAR] |
+| Brilho de chamas, cristais e luzes | 1 | [TESTAR] |
+| Distância da lona para subir na esteira | 1,2 stud | [TESTAR] |
+| Velocidade da animação de corrida | 1,1x | [TESTAR] |
 
 ## 14. Pontos para observar no teste
 

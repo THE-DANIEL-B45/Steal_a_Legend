@@ -1,5 +1,6 @@
 --!strict
--- Mostra a criatura que acabou de nascer.
+-- Janela com a criatura ganha: prêmios, que vão para a mochila, e quem nasce longe do jogador.
+-- As que nascem em um slot perto dele têm a revelação (World/HatchShow).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Formulas = require(ReplicatedStorage.Shared.Formulas)
@@ -7,6 +8,7 @@ local Types = require(ReplicatedStorage.Shared.Types)
 
 local Format = require(ReplicatedStorage.Shared.Format)
 local ItemText = require(ReplicatedStorage.Shared.ItemText)
+local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
 
 local HatchPopup = {}
@@ -14,7 +16,7 @@ local HatchPopup = {}
 local window: Kit.Window
 
 function HatchPopup.start()
-	window = Kit.window("Você ganhou uma criatura!")
+	window = Kit.window("Nova criatura!", { icon = Icons.creatures, theme = "orange" })
 end
 
 function HatchPopup.show(creature: Types.Creature, isNew: boolean)

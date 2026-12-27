@@ -22,6 +22,8 @@ local FUNCTIONS = {
 	"SwingBat", -- CombatService ()
 	"Parry", -- CombatService ()
 	"ClaimDiscovery", -- IndexService (creatureId: string)
+	"ClaimRegion", -- IndexService (regionId: number)
+	"ClaimAllDiscoveries", -- IndexService ()
 	"ClaimPlaytime", -- PlaytimeService (minutes: number)
 	"ClaimDaily", -- DailyService ()
 	"ClaimOffline", -- OfflineService ()
@@ -45,7 +47,10 @@ local EVENTS = {
 	"TentacleGrabbed", -- (risesAt: number, index: number) um deles prendeu o jogador
 	"VenomSpat", -- (targetId: number, from: Vector3, landsAt: number, spots: { Vector3 }) veneno de Jörmungandr
 	"PortalsOpened", -- (targetId: number, closesAt: number, spots: { Vector3 }, safeIndex: number) portais da Esfinge
-	"QuakeStruck", -- (targetId: number, strikesAt: number, origin: Vector3, trails: { { direction: Vector3, length: number } }, speed: number) pancada do Oni
+	"SpiritRing", -- (targetId: number, ring: ParadeMath.Ring, guardianPosition: Vector3) círculo de yokais do Oni
+	"SpiritRingLocked", -- (targetId: number, center: Vector3) soltou-se do jogador e começou a fechar
+	"SpiritRingOver", -- (targetId: number) ele saiu ou foi atingido
+	"SpiritsRising", -- (targetId: number, risesAt: number, spots: { Vector3 }) yokais que brotam do chão
 	"Parried", -- (userId: number, blocked: boolean) levantou a defesa, ou defendeu um golpe
 	"EggHatched", -- (creature: Types.Creature, isNew: boolean)
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)

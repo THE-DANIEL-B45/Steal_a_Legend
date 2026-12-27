@@ -153,18 +153,42 @@ function CombatService.knockDown(player: Player, direction: Vector3, seconds: nu
 	end)
 end
 
--- StarterGear é copiado pelo Roblox a cada nascimento, antes dos itens do jogador.
-local function giveBat(player: Player)
-	createBat().Parent = player:WaitForChild("StarterGear", 10)
-	local backpack = player:FindFirstChildOfClass("Backpack")
-	if backpack then
-		createBat().Parent = backpack
-	end
-end
-
 local function isHoldingBat(character: Model): boolean
 	local tool = character:FindFirstChildOfClass("Tool")
 	return tool ~= nil and tool:GetAttribute("IsBat") == true
+end
+
+local function getBatLevel(player: Player): number
+	local data = services.DataService.get(player)
+	return math.clamp((if data then data.rebirths else 0) + 1, 1, #CombatConfig.bats)
+end
+
+local function removeBat(container: Instance?)
+	for _, tool in if container then container:GetChildren() else {} do
+		if tool:IsA("Tool") and tool:GetAttribute("IsBat") then
+			tool:Destroy()
+		end
+	end
+end
+
+-- O do rebirth atual, no lugar do antigo; quem estava com ele na mão continua com o bastão na mão.
+-- StarterGear é copiado pelo Roblox a cada nascimento, antes dos itens do jogador.
+function CombatService.giveBat(player: Player)
+	local gear = player:WaitForChild("StarterGear", 10)
+	local level = getBatLevel(player)
+	local character = player.Character
+	local wasHeld = character ~= nil and isHoldingBat(character)
+	local backpack = player:FindFirstChildOfClass("Backpack")
+	removeBat(gear)
+	removeBat(character)
+	removeBat(backpack)
+	createBat(level).Parent = gear
+	if backpack then
+		createBat(level).Parent = backpack
+	end
+	if wasHeld then
+		CombatService.equipBat(player)
+	end
 end
 
 function CombatService.equipBat(player: Player)
@@ -239,10 +263,12 @@ local function swingBat(player: Player): Types.Result
 		return result
 	end
 	local now = os.clock()
-	if now - (swungAt[player] or -math.huge) < CombatConfig.batCooldownSeconds then
+	if now - (swungAt[player] or -math.huge) < CombatConfig.bats[getBatLevel(player)].cooldownSeconds then
 		return { ok = false }
 	end
 	swungAt[player] = now
+	local bat = living.character:FindFirstChildOfClass("Tool") :: Tool
+	bat:SetAttribute("SwungAt", now) -- client/World/BatEffects
 
 	local target, offset = findTarget(player, living.root)
 	if target then
@@ -250,6 +276,8 @@ local function swingBat(player: Player): Types.Result
 		if isParrying(target) then
 			fallen, direction = player, -offset
 			Remotes.event("Parried"):FireAllClients(target.UserId, true)
+		else
+			bat:SetAttribute("HitAt", living.root.Position + offset)
 		end
 		-- Não conta como golpe do guardião: os golpes ficam com GuardianService.
 		services.EggService.dropEgg(fallen)
@@ -258,13 +286,26 @@ local function swingBat(player: Player): Types.Result
 	return result
 end
 
+-- Um de cada, para as fotos da janela de Rebirth.
+local function showBats()
+	local folder = Instance.new("Folder")
+	folder.Name = "Bats"
+	for level in CombatConfig.bats do
+		local bat = createBat(level)
+		bat.Name = tostring(level)
+		bat.Parent = folder
+	end
+	folder.Parent = ReplicatedStorage
+end
+
 function CombatService.start()
+	showBats()
 	Remotes.func("SwingBat").OnServerInvoke = swingBat
 	Remotes.func("Parry").OnServerInvoke = parry
 end
 
 function CombatService.playerReady(player: Player)
-	giveBat(player)
+	CombatService.giveBat(player)
 end
 
 return CombatService

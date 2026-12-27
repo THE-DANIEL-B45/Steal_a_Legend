@@ -22,6 +22,11 @@ local function isValidAmount(amount: number): boolean
 	return type(amount) == "number" and amount >= 0 and amount < math.huge
 end
 
+-- Passe Coleta Automática. No tutorial não vale, porque pularia o passo de coletar.
+local function collectsAlone(player: Player): boolean
+	return services.StoreService.ownsPass(player, "autoCollect") and not services.TutorialService.isActive(player)
+end
+
 local function step(player: Player, state: State)
 	local now = os.clock()
 	-- Segundos inteiros, para a renda subir em valores redondos.
@@ -36,7 +41,7 @@ local function step(player: Player, state: State)
 	data.pendingMoney += income * services.BoostService.getMultiplier(player) * seconds
 
 	local collecting = now - state.collectedAt >= UPDATE_SECONDS
-		and isStandingOn(player, services.WorldService.getCollectButton(player))
+		and (collectsAlone(player) or isStandingOn(player, services.WorldService.getCollectButton(player)))
 	if collecting then
 		services.DiamondService.collect(player)
 	end

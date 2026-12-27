@@ -54,7 +54,7 @@ game.ServerStorage.Dev:Invoke("hatchSlot", game.Players:GetPlayers()[1], 1)
 game.ServerStorage.Dev:Invoke("setData", game.Players:GetPlayers()[1], "rebirths", 0)
 ```
 
-De 0 a 3. Só muda o multiplicador: não zera nada. Para testar o rebirth completo, ganhe dinheiro e use o botão **Rebirth** na tela.
+De 0 a 3. Muda o multiplicador e o bastão, sem zerar nada. Para testar o rebirth completo, ganhe dinheiro e use o botão **Rebirth** na tela.
 
 ### Receber um item da loja sem pagar
 Nomes: `starter` (Pacote Inicial), `boost`, `money30`, `money60`, `money180`, `diamonds120`, `diamonds300` e `diamonds750`.
@@ -63,7 +63,7 @@ game.ServerStorage.Dev:Invoke("buyProduct", game.Players:GetPlayers()[1], "start
 ```
 
 ### Ligar ou desligar um passe
-Nomes: `doubleMoney`, `vip` e `extraSlots`. Vale só até sair. Você é o criador, então o Roblox já lhe dá todos os passes: para jogar sem eles, use o modo sem save abaixo, em que todo mundo entra sem passes.
+Nomes: `doubleMoney`, `vip`, `extraSlots` e `autoCollect`. Vale só até sair. Você é o criador, então o Roblox já lhe dá todos os passes: para jogar sem eles, use o modo sem save abaixo, em que todo mundo entra sem passes.
 ```lua
 game.ServerStorage.Dev:Invoke("setPass", game.Players:GetPlayers()[1], "vip", true)
 ```

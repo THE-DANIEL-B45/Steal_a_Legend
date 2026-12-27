@@ -104,6 +104,12 @@ function Formulas.creatureChance(creature: Types.Creature): number?
 		/ #eggCreatures(creature.regionId, creature.rarity)
 end
 
+-- A mesma chance, sem a qualidade: a do que se sabe antes da roleta.
+function Formulas.chanceBeforeQuality(creature: Types.Creature): number?
+	local chance = Formulas.creatureChance(creature)
+	return if chance then chance / find(EggConfig.qualities :: any, creature.quality).chance else nil
+end
+
 local function indexOf(list: { { id: string } }, id: string): number
 	for index, entry in list do
 		if entry.id == id then
@@ -164,7 +170,7 @@ function Formulas.pickEvent(previous: string?, roll: number): EventConfig.Event
 end
 
 -- A criatura que sai da máquina de fusão, ou nil se as duas não podem ser fundidas.
--- Traz o id da primeira, e o slot dela ou, na falta, o da segunda.
+-- Traz o id da primeira. Nunca está em um slot: vai para a mão do jogador.
 function Formulas.fuse(a: Types.Item, b: Types.Item): Types.Creature?
 	if a.kind ~= "creature" or b.kind ~= "creature" or a.id == b.id then
 		return nil
@@ -184,7 +190,6 @@ function Formulas.fuse(a: Types.Item, b: Types.Item): Types.Creature?
 		rarity = a.rarity,
 		modifier = nextModifier.id,
 		quality = if indexOf(qualities, a.quality) >= indexOf(qualities, b.quality) then a.quality else b.quality,
-		slot = a.slot or b.slot,
 	}
 end
 
@@ -210,6 +215,24 @@ end
 -- O prêmio do Índice é pago uma vez por criatura descoberta.
 function Formulas.canClaimDiscovery(data: Types.PlayerData, creatureId: string): boolean
 	return data.discovered[creatureId] == true and not data.indexClaimed[creatureId]
+end
+
+-- Onde `indexClaimed` guarda o prêmio de uma região completa, junto com os das criaturas.
+function Formulas.regionPrizeKey(regionId: number): string
+	return `region{regionId}`
+end
+
+-- Prêmio por descobrir todas as criaturas de uma região; as exclusivas da loja não contam.
+function Formulas.canClaimRegion(data: Types.PlayerData, regionId: number): boolean
+	if not RewardConfig.regionDiamonds[regionId] or data.indexClaimed[Formulas.regionPrizeKey(regionId)] then
+		return false
+	end
+	for _, creature in CreatureConfig do
+		if creature.regionId == regionId and not creature.exclusiveQuality and not data.discovered[creature.id] then
+			return false
+		end
+	end
+	return true
 end
 
 -- Dia dos prêmios, contado em dias corridos. `time` em segundos unix.
@@ -417,14 +440,41 @@ function Formulas.nightDarkness(isNight: boolean, left: number): (number, boolea
 	return math.max(dusk, dawn), dawn > dusk
 end
 
--- Movimento real do personagem. A Velocidade (atributo) nunca entra aqui.
-function Formulas.walkSpeed(followerRegionId: number?): number
-	local multiplier = if followerRegionId then RegionConfig[followerRegionId].moveMultiplier else 1
-	return PlayerConfig.baseWalkSpeed * multiplier
+-- Quanto a criatura seguidora multiplica a Velocidade, com uma casa decimal. Só vale contra os guardiões.
+function Formulas.followerMultiplier(follower: { regionId: number, rarity: string }?): number
+	if not follower then
+		return 1
+	end
+	local scale = find(EggConfig.rarities :: any, follower.rarity).velocidadeScale
+	return math.round(RegionConfig[follower.regionId].velocidadeMultiplier * scale * 10) / 10
+end
+
+-- Movimento em relação ao inicial. `velocidade` é a do jogador, sem a criatura seguidora.
+function Formulas.walkMultiplier(velocidade: number): number
+	local points = SpeedConfig.walkPoints
+	local previous = points[1]
+	if velocidade <= previous.velocidade then
+		return previous.multiplier
+	end
+	for index = 2, #points do
+		local point = points[index]
+		if velocidade < point.velocidade then
+			-- Em escala logarítmica, porque a Velocidade cresce em múltiplos.
+			local progress = math.log(velocidade / previous.velocidade) / math.log(point.velocidade / previous.velocidade)
+			return previous.multiplier + (point.multiplier - previous.multiplier) * progress
+		end
+		previous = point
+	end
+	return previous.multiplier
+end
+
+-- Movimento real do personagem, em studs/s.
+function Formulas.walkSpeed(velocidade: number): number
+	return PlayerConfig.baseWalkSpeed * Formulas.walkMultiplier(velocidade)
 end
 
 -- Velocidade do guardião em studs/s. `walkSpeed` é a do perseguido correndo, mesmo que ele esteja parado:
--- assim quem para é alcançado.
+-- assim quem para é alcançado. `velocidade` já vem com o multiplicador da criatura seguidora.
 function Formulas.guardianSpeed(walkSpeed: number, velocidade: number, requirement: number): number
 	if velocidade >= requirement then
 		return walkSpeed * GuardianConfig.reachedSpeedScale

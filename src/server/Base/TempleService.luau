@@ -21,7 +21,7 @@ local InventoryTools = require(script.Parent.InventoryTools)
 local isNear = require(script.Parent.isNear)
 local NameTag = require(script.Parent.Parent.World.NameTag)
 
--- O que está desenhado em um slot. Só ovos têm timer.
+-- O que está desenhado em um slot. Só ovos que ainda não estão prontos têm timer.
 type Display = { itemId: string, model: Model, timer: TextLabel? }
 
 local TempleService = {}
@@ -42,8 +42,15 @@ local function getOpenSlots(player: Player, data: Types.PlayerData): number
 	return data.slotCount + services.StoreService.getExtraSlots(player)
 end
 
-local function showOpenSlots(player: Player, data: Types.PlayerData)
-	services.WorldService.setOpenSlots(player, getOpenSlots(player, data))
+-- Os slots mudam de lugar conforme o templo e o passe, e o que está neles vai junto.
+local function showTemple(player: Player, data: Types.PlayerData)
+	services.WorldService.setTemple(player, data.slotCount, getOpenSlots(player, data))
+	for slot, display in displays[player] or {} do
+		local cframe = services.WorldService.getSlotCFrame(player, slot)
+		if cframe then
+			display.model:PivotTo(cframe)
+		end
+	end
 end
 
 local function findInSlot(data: Types.PlayerData, slot: number): Types.Item?
@@ -70,7 +77,12 @@ local function refreshEgg(display: Display, egg: Types.Egg)
 		return
 	end
 	local remaining = math.max(0, math.ceil(egg.hatchAt - os.time()))
-	timer.Text = if remaining > 0 then Format.duration(remaining) else "Pronto!"
+	if remaining > 0 then
+		timer.Text = Format.duration(remaining)
+	else
+		display.timer = nil
+		NameTag.setReady(display.model, egg.rarity, egg.modifier)
+	end
 end
 
 local function createModel(item: Types.Item): Model
@@ -98,6 +110,7 @@ local function showItem(player: Player, item: Types.Item)
 		model:ScaleTo(mesh.slotScale)
 	end
 	model:PivotTo(cframe)
+	model:SetAttribute("ItemId", item.id) -- client/World/HatchShow
 	local display: Display = { itemId = item.id, model = model }
 	slots[slot] = display
 
@@ -126,7 +139,6 @@ end
 -- `id` nil = nenhum seguidor.
 local function changeFollower(player: Player, data: Types.PlayerData, id: string?)
 	data.followerId = id
-	services.SpeedService.refreshWalkSpeed(player)
 	showFollower(player, data)
 end
 
@@ -355,10 +367,6 @@ local function fuseCreatures(player: Player, firstId: any, secondId: any): Types
 	end
 	local first = if type(firstId) == "string" then data.items[firstId] else nil
 	local second = if type(secondId) == "string" then data.items[secondId] else nil
-	local wasFollowing = data.followerId ~= nil and (data.followerId == firstId or data.followerId == secondId)
-	if wasFollowing and data.followerId == secondId then
-		first, second = second, first -- a nova fica no slot da seguidora
-	end
 	local result = if first and second then Formulas.fuse(first, second) else nil
 	if not first or not second or not result then
 		return fail("Essas duas não podem ser fundidas.")
@@ -372,6 +380,10 @@ local function fuseCreatures(player: Player, firstId: any, secondId: any): Types
 	if not isNearCounter(player, services.WorldService.getFusionCounter()) then
 		return fail("Chegue mais perto da máquina de fusão.")
 	end
+	-- Só ocupa um lugar novo se as duas estavam em slots.
+	if first.slot and second.slot and not TempleService.hasInventorySpace(player) then
+		return fail("Sua mochila está cheia.")
+	end
 	-- Id novo: a mochila troca as duas Tools por outra.
 	result.id = HttpService:GenerateGUID(false)
 	removeFromSlot(player, data, first)
@@ -379,12 +391,9 @@ local function fuseCreatures(player: Player, firstId: any, secondId: any): Types
 	data.items[first.id] = nil
 	data.items[second.id] = nil
 	data.items[result.id] = result
-	showItem(player, result)
-	if wasFollowing then
-		changeFollower(player, data, result.id)
-	end
 	services.DataService.markChanged(player)
 	syncTools(player, data)
+	InventoryTools.equip(player, result.id)
 	return { ok = true }
 end
 
@@ -401,7 +410,7 @@ local function buySlots(player: Player): Types.Result
 		return fail("Dinheiro insuficiente.")
 	end
 	data.slotCount = upgrade.slots
-	showOpenSlots(player, data)
+	showTemple(player, data)
 	services.DataService.markChanged(player)
 	return { ok = true }
 end
@@ -447,7 +456,7 @@ function TempleService.playerReady(player: Player)
 		return
 	end
 	displays[player] = {}
-	showOpenSlots(player, data)
+	showTemple(player, data)
 	for _, item in data.items do
 		showItem(player, item)
 	end
@@ -567,7 +576,7 @@ function TempleService.refreshSlots(player: Player)
 			end
 		end
 	end
-	showOpenSlots(player, data)
+	showTemple(player, data)
 	syncTools(player, data)
 end
 
@@ -633,11 +642,6 @@ function TempleService.setFighter(player: Player, creature: Types.Creature?)
 		fighters[player] = creature
 		showFollower(player, data)
 	end
-end
-
-function TempleService.getFollowerRegion(player: Player): number?
-	local follower = TempleService.getFollower(player)
-	return follower and follower.regionId
 end
 
 return TempleService

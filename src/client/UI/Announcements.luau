@@ -19,7 +19,8 @@ local Kit = require(script.Parent.Kit)
 -- Medidas feitas para uma tela com este espaço; nas menores, tudo encolhe junto.
 local DESIGN_SIZE = Vector2.new(1000, 420)
 local MIN_SCALE = 0.5
-local BAND_HEIGHT = 84
+local BAND_HEIGHT = 46 -- faixa com o nome da região
+local BAND_TEXT = 32
 local TITLE_HEIGHT = 58
 local LINE_HEIGHT = 42
 local EMOJI_COLORS = { Color3.new(1, 1, 1), Color3.new(1, 1, 1) }
@@ -182,12 +183,23 @@ local function showRegion(regionId: number)
 	local frame = newFrame(0, BAND_HEIGHT)
 	band = frame
 	frame.BackgroundColor3 = Color3.new(0, 0, 0)
+	-- O fundo só escurece atrás do nome e some para os lados.
+	local fade = Instance.new("UIGradient")
+	fade.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1),
+		NumberSequenceKeypoint.new(0.25, 1),
+		NumberSequenceKeypoint.new(0.4, 0),
+		NumberSequenceKeypoint.new(0.6, 0),
+		NumberSequenceKeypoint.new(0.75, 1),
+		NumberSequenceKeypoint.new(1, 1),
+	})
+	fade.Parent = frame
 	TweenService:Create(frame, FADE, { BackgroundTransparency = 0.5 }):Play()
 	local look = AnnouncementConfig.regions[regionId]
 	addLine(frame, {
 		{ text = RegionConfig[regionId].name, colors = look.colors },
 		{ text = look.emoji, colors = EMOJI_COLORS },
-	}, 0, BAND_HEIGHT, 58, 0)
+	}, 0, BAND_HEIGHT, BAND_TEXT, 0)
 	task.delay(AnnouncementConfig.regionSeconds, function()
 		if band == frame then
 			band = nil

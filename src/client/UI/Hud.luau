@@ -7,6 +7,7 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage.Shared
+local Formulas = require(Shared.Formulas)
 local NightConfig = require(Shared.Config.NightConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local RewardConfig = require(Shared.Config.RewardConfig)
@@ -50,6 +51,7 @@ local eventEmoji: TextLabel
 local eventLabel: TextLabel
 local bossBar: Frame
 local boostEndsAt: number?
+local followerLabel: TextLabel -- multiplicador da criatura seguidora
 local menuButtons: { [string]: HudKit.IconButton } = {}
 local nightChangesAt: number?
 local isNight = false
@@ -103,7 +105,9 @@ local function createColumns(screen: ScreenGui, left: { MenuEntry }, right: { Me
 	local diamondRow, moneyRow
 	diamondLabel, diamondRow = addResource(leftColumn, 4, Icons.diamond, HudKit.colors.diamond)
 	pendingDiamondLabel = HudKit.text(diamondRow, "", 28, HudKit.colors.bonus)
-	velocidadeLabel = addResource(leftColumn, 5, Icons.velocidade, HudKit.colors.white)
+	local velocidadeRow
+	velocidadeLabel, velocidadeRow = addResource(leftColumn, 5, Icons.velocidade, HudKit.colors.white)
+	followerLabel = HudKit.text(velocidadeRow, "", 34, HudKit.colors.bonus)
 	moneyLabel, moneyRow = addResource(leftColumn, 6, Icons.money, HudKit.colors.money)
 	incomeLabel = HudKit.text(moneyRow, "", 28, HudKit.colors.bonus)
 	boostLabel = HudKit.text(moneyRow, "", 28, HudKit.colors.warning)
@@ -239,8 +243,12 @@ function Hud.update(state: Types.PlayerState)
 	boostEndsAt = state.boostEndsAt
 	local multiplier = if boostEndsAt then RewardConfig.boostMultiplier else 1
 	incomeLabel.Text = `+${Format.number(state.incomePerSecond * multiplier)}/s`
+	pendingLabel.Visible = not state.passes.autoCollect
 	pendingLabel.Text = `A coletar: ${Format.number(math.floor(state.pendingMoney))}`
 	velocidadeLabel.Text = Format.number(state.velocidade)
+	local follower = if state.followerId then state.items[state.followerId] else nil
+	followerLabel.Visible = follower ~= nil
+	followerLabel.Text = `x{Formulas.followerMultiplier(follower)}`
 	diamondLabel.Text = Format.number(state.diamonds)
 	pendingDiamondLabel.Visible = state.pendingDiamonds > 0
 	pendingDiamondLabel.Text = `+{Format.number(state.pendingDiamonds)} a coletar`

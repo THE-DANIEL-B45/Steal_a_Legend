@@ -7,14 +7,21 @@ local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
+local EggConfig = require(Shared.Config.EggConfig)
+local NameTagConfig = require(Shared.Config.NameTagConfig)
 local Types = require(Shared.Types)
 
 local FusionView = require(script.Parent.Parent.World:WaitForChild("FusionView"))
 local Kit = require(script.Parent.Kit)
+local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
+local itemTile = require(script.Parent:WaitForChild("itemTile"))
 local listCreatures = require(script.Parent.listCreatures)
 local request = require(script.Parent.request)
 
-local CONFIRM_SECONDS = 3
+local SIZE = Vector2.new(900, 610)
+local ROW_HEIGHT = 200
+local TILE = 104
+local TILE_BIG = 124 -- o resultado
 
 -- `best` e `worst` são a maior e a menor qualidade do grupo: juntá-las não gasta duas boas.
 type Pair = { best: Types.Creature, worst: Types.Creature, result: Types.Creature, count: number, inTemple: number }
@@ -79,38 +86,91 @@ local function fuse(pair: Pair)
 	draw()
 end
 
-local function describe(creature: Types.Creature): string
-	local text = if creature.modifier == "Nenhum" then creature.quality else `{creature.modifier} {creature.quality}`
-	return if creature.slot then `{text} (slot {creature.slot})` else text
+-- Foto, qualidade e renda de uma das três criaturas da conta.
+local function drawCreature(plate: Frame, creature: Types.Creature, x: number, pixels: number)
+	itemTile(plate, creature, pixels, Vector2.new(x, 12 + (TILE_BIG - pixels) / 2))
+	MenuKit.text(plate, creature.quality, {
+		size = Vector2.new(pixels + 20, 26),
+		at = Vector2.new(x - 10, TILE_BIG + 14),
+		max = 22,
+		colors = NameTagConfig.qualities[creature.quality],
+	})
+	MenuKit.text(plate, `${Format.number(getIncome(creature))}/s`, {
+		size = Vector2.new(pixels + 20, 28),
+		at = Vector2.new(x - 10, TILE_BIG + 38),
+		max = 24,
+		color = MenuKit.colors.money,
+	})
+	local modifier = NameTagConfig.modifiers[creature.modifier]
+	if modifier then
+		MenuKit.sticker(plate, creature.modifier, {
+			size = Vector2.new(104, 32),
+			at = Vector2.new(x + pixels / 2 - 52, 4),
+			theme = modifier.colors,
+			rotation = 0,
+		})
+	end
+end
+
+local function addSymbol(plate: Frame, text: string, x: number)
+	MenuKit.text(plate, text, { size = Vector2.new(44, 60), at = Vector2.new(x, 40), max = 52 })
 end
 
 local function drawPair(pair: Pair)
-	local best, worst, result = pair.best, pair.worst, pair.result
-	local details = `{pair.count} iguais, {pair.inTemple} no templo\n`
-		.. `{describe(best)} + {describe(worst)}\nvira {describe(result)}\n`
-		.. `${Format.number(getIncome(best))}/s + ${Format.number(getIncome(worst))}/s → ${Format.number(getIncome(result))}/s`
-	local confirming = false
-	Kit.row(window.body, ItemText.title(result), details, {
-		{
-			text = "Fundir",
-			color = Kit.colors.button,
-			-- As duas somem: pede um segundo toque.
-			onActivated = function(button: TextButton)
-				if confirming then
-					fuse(pair)
-					return
-				end
-				confirming = true
-				button.Text = "Confirmar?"
-				button.BackgroundColor3 = Kit.colors.danger
-				task.delay(CONFIRM_SECONDS, function()
-					confirming = false
-					button.Text = "Fundir"
-					button.BackgroundColor3 = Kit.colors.button
-				end)
-			end,
-		},
+	local page, width = Kit.page(window, ROW_HEIGHT)
+	local plate = MenuKit.plate(page, { size = Vector2.new(width, ROW_HEIGHT), theme = "slate" })
+	drawCreature(plate, pair.best, 22, TILE)
+	addSymbol(plate, "+", 136)
+	drawCreature(plate, pair.worst, 190, TILE)
+	MenuKit.image(plate, MenuKit.icons.arrow, { size = Vector2.new(70, 70), at = Vector2.new(310, 36) })
+	drawCreature(plate, pair.result, 398, TILE_BIG)
+	MenuKit.text(plate, ItemText.title(pair.result), {
+		size = Vector2.new(width - 562, 40),
+		at = Vector2.new(550, 10),
+		max = 32,
+		colors = NameTagConfig.rarities[ItemText.rarity(pair.result.creatureId, pair.result.rarity)],
 	})
+	MenuKit.text(plate, `Você tem {pair.count}` .. (if pair.inTemple > 0 then ` ({pair.inTemple} no templo)` else ""), {
+		size = Vector2.new(width - 562, 28),
+		at = Vector2.new(550, 52),
+		max = 22,
+		color = MenuKit.colors.soft,
+	})
+	-- As duas somem na fusão.
+	MenuKit.confirmButton(plate, {
+		name = "Fuse",
+		size = Vector2.new(width - 582, 72),
+		at = Vector2.new(560, 96),
+		theme = "purple",
+		text = "FUNDIR",
+		icon = MenuKit.icons.fusion,
+		max = 36,
+		onActivated = function()
+			fuse(pair)
+		end,
+	})
+end
+
+-- A ordem dos modificadores: cada fusão sobe um.
+local function drawLadder()
+	local page, width = Kit.page(window, 52)
+	local steps = EggConfig.modifiers
+	local step = width / #steps
+	for index, entry in steps do
+		local modifier = NameTagConfig.modifiers[entry.id]
+		MenuKit.chip(page, entry.id, {
+			size = Vector2.new(step - 44, 46),
+			at = Vector2.new((index - 1) * step + 4, 3),
+			theme = if modifier then modifier.colors else "gray",
+			max = 24,
+		})
+		if index < #steps then
+			MenuKit.image(page, MenuKit.icons.arrow, {
+				size = Vector2.new(32, 32),
+				at = Vector2.new(index * step - 36, 10),
+			})
+		end
+	end
 end
 
 function draw()
@@ -121,7 +181,7 @@ function draw()
 	local found = listPairs(current)
 	local ids = { "aberta" }
 	for _, pair in found do
-		table.insert(ids, `{pair.best.id}+{pair.worst.id}+{pair.count}+{pair.inTemple}+{pair.result.slot}`)
+		table.insert(ids, `{pair.best.id}+{pair.worst.id}+{pair.count}+{pair.inTemple}`)
 	end
 	local description = table.concat(ids, "|")
 	if description == drawn then
@@ -131,22 +191,26 @@ function draw()
 
 	Kit.clear(window.body)
 	if lastResult then
-		local label = Kit.text(
-			window.body,
-			`Nova: {ItemText.title(lastResult)}\n{ItemText.details(lastResult)}`,
-			Kit.textSize.normal
-		)
-		label.TextColor3 = Kit.colors.money
+		local page, width = Kit.page(window, ROW_HEIGHT)
+		local plate = MenuKit.plate(page, { size = Vector2.new(width, ROW_HEIGHT), theme = "cosmic", rays = true })
+		drawCreature(plate, lastResult, 40, TILE_BIG)
+		MenuKit.text(plate, "NOVA CRIATURA!", { size = Vector2.new(width - 220, 60), at = Vector2.new(200, 24), max = 48 })
+		MenuKit.text(plate, `{ItemText.title(lastResult)} está na sua mão`, {
+			size = Vector2.new(width - 220, 44),
+			at = Vector2.new(200, 90),
+			max = 32,
+			color = MenuKit.colors.gold,
+		})
 	end
-	Kit.text(
-		window.body,
-		"Duas criaturas iguais viram uma com o próximo modificador e a melhor qualidade das duas.\n"
-			.. "Nenhum → Secreto → Diamante → Cósmico → Divino. É de graça.\n"
-			.. "Valem as da mochila e as dos slots. Se uma está em um slot, a nova fica nele.",
-		Kit.textSize.small
-	)
+	drawLadder()
 	if #found == 0 then
-		Kit.text(window.body, "Nenhum par igual na mochila nem no templo.", Kit.textSize.normal)
+		local page, width = Kit.page(window, 230)
+		MenuKit.image(page, MenuKit.icons.fusion, { size = Vector2.new(120, 120), at = Vector2.new(width / 2 - 60, 20) })
+		MenuKit.text(page, "Junte 2 criaturas iguais!", {
+			size = Vector2.new(width, 60),
+			at = Vector2.new(0, 150),
+			max = 42,
+		})
 	end
 	for _, pair in found do
 		drawPair(pair)
@@ -154,7 +218,19 @@ function draw()
 end
 
 function Fusion.start()
-	window = Kit.window("Máquina de fusão")
+	window = Kit.window("Fusão", {
+		maxSize = SIZE,
+		icon = MenuKit.icons.fusion,
+		theme = "purple",
+		drawn = true,
+		scroll = true,
+	})
+	MenuKit.text(window.header, "2 iguais viram 1 melhor. É grátis!", {
+		size = Vector2.new(430, 40),
+		at = Vector2.new(SIZE.X - 524, 22),
+		max = 26,
+		align = Enum.TextXAlignment.Right,
+	})
 	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)
 		if prompt.Name == "FusionPrompt" then
 			lastResult = nil

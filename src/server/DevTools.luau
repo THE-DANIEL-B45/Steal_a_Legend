@@ -68,6 +68,9 @@ function DevTools.create(services: { [string]: any })
 		local data = services.DataService.get(player)
 		data[key] = value
 		services.DataService.markChanged(player)
+		if key == "rebirths" then
+			services.CombatService.giveBat(player)
+		end
 	end
 
 	-- Entra na mochila na próxima mudança de itens (addEgg, colocar, "Equipar melhores"...).
