@@ -28,11 +28,11 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Tamanho do templo e do pátio (`templeScale`) | 1,25x o arquivo da artista; slots e esteira ficam em 1x | Pedido dos jogadores [TESTAR] |
 | Largura da base de cada jogador | 32,5 | 26 do arquivo × 1,25 |
 | Centro das bases | 78,25 da linha segura, com o pátio começando em 40 | Provisório |
-| Largura do corredor | 80 | Provisório |
+| Largura do corredor | 120 | Pedido do dono (era 80) [TESTAR] |
 | Comprimento de cada região | 90 | Provisório |
 | Espaço entre bases vizinhas, de centro a centro | 40 | Provisório |
 | Altura da parede da noite e das faixas das regiões | 30 | Provisório |
-| Distância do meio do corredor ao guardião | 20 | Provisório |
+| Distância do meio do corredor ao guardião | 30 | Acompanha a largura do corredor [TESTAR] |
 | Distância do começo da região ao guardião | 58 | Provisório |
 | Distância do guardião a cada ovo | 14, em arco de 200° na frente e nos lados | Provisório |
 | Espaço livre atrás do guardião | 25 | Provisório |
@@ -207,7 +207,7 @@ O primeiro sempre brota onde o jogador vai estar se continuar reto. Cada tentác
 | Abertura | 12, em lugar sorteado | Provisório |
 | Altura dos pés que passa por cima | mais de 1 | Provisório |
 
-A linha atravessa o corredor de parede a parede. A abertura pode ficar longe demais para dar tempo; aí é preciso pular.
+A linha atravessa o corredor de parede a parede. A abertura fica a no máximo 40 studs do jogador, para os lados; mesmo assim pode não dar tempo, e aí é preciso pular.
 
 ### Portais da Esfinge
 | Parâmetro | Valor | Origem |
@@ -569,7 +569,7 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Espaço mínimo entre slots com o passe | 6,2 de centro a centro | Provisório |
 | Imagem da grama da zona segura | 105130767125228, repetida a cada 40 studs | Molde da artista [TESTAR] |
 | Penhascos (degraus, cores e plantas de cada lugar) | `CliffConfig`: topos em 13, 29 e 41 studs, recuos de 0, 6 e 13, para fora do mapa | Pedido do dono [TESTAR] |
-| Cascatas da praça | X = -118 e 134, 10 studs de largura | [TESTAR] |
+| Cascatas da praça | X = -122 e 148, 10 studs de largura | [TESTAR] |
 | Pedras da praça | 46 grupos, 5x o tamanho do molde | [TESTAR] |
 | Brilho de chamas, cristais e luzes | 1 | [TESTAR] |
 | Distância da lona para subir na esteira | 1,2 stud | [TESTAR] |

@@ -8,10 +8,10 @@ return table.freeze({
 	baseCenterZ = 78.25, -- mantém a frente do pátio em Z = 40
 	baseWidth = 32.5, -- 26 do modelo x templeScale
 	baseSpacing = 40, -- entre os centros de bases vizinhas; as fontes do último templo passam da largura da base
-	corridorWidth = 80,
+	corridorWidth = 120, -- ao mudar, confira as lojas, o placar (WorldService) e as cascatas (CliffConfig), que ficam ao lado da entrada
 	regionLength = 90,
 	guardianOffsetInRegion = 58, -- do começo da região até o guardião
-	guardianSideOffset = 20, -- do meio do corredor até o guardião
+	guardianSideOffset = 30, -- do meio do corredor até o guardião
 	eggRadius = 14, -- do guardião até cada ovo
 	eggArcDegrees = 200, -- arco dos ovos, centrado na frente do guardião
 	tutorialEggRadius = 20, -- do guardião ao ovo do tutorial, na frente dos outros

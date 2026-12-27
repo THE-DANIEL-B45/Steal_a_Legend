@@ -76,6 +76,7 @@ return table.freeze({
 		spacing = 3, -- entre os centros; menor que a largura, para não haver frestas
 		jitter = 0.75, -- quanto cada poça sai da linha, para cada lado
 		gap = 12, -- abertura
+		gapReach = 40, -- do jogador à abertura, no máximo
 		height = 1, -- pés acima disso passam por cima
 	}),
 

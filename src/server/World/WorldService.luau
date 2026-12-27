@@ -81,7 +81,7 @@ local OWNER_HEIGHTS = { 16, 16, 18, 17.5, 17.5, 17.5 }
 local OWNER_Z = -12 * SCALE
 -- Placar de Velocidade, na parede da frente, à esquerda da entrada do corredor, e o pódio diante dele.
 local BOARD_SIZE = Vector3.new(24, 18, 1)
-local BOARD_POSITION = Vector3.new(-61, 11, 0.5) -- acima da cabeça de quem está no pódio
+local BOARD_POSITION = Vector3.new(-81, 11, 0.5) -- acima da cabeça de quem está no pódio
 local BOARD_POST = 1.6
 local PODIUM_Z = 6
 local PODIUM_STEPS = { -- 1º, 2º e 3º
@@ -105,7 +105,7 @@ local SHOPS: { Shop } = {
 	{
 		name = "Shop",
 		scenery = "loja",
-		x = 54,
+		x = 74,
 		title = "LOJA",
 		colors = { Color3.fromRGB(255, 236, 170), Color3.fromRGB(240, 160, 70) },
 		action = "Vender",
@@ -114,7 +114,7 @@ local SHOPS: { Shop } = {
 	{
 		name = "Amulet",
 		scenery = "amuletos",
-		x = 78,
+		x = 98,
 		title = "AMULETOS",
 		colors = { Color3.fromRGB(230, 200, 255), Color3.fromRGB(150, 90, 230) },
 		action = "Ver amuletos",
@@ -123,7 +123,7 @@ local SHOPS: { Shop } = {
 	{
 		name = "Fusion",
 		scenery = "fusao",
-		x = 102,
+		x = 122,
 		title = "FUSÃO",
 		colors = { Color3.fromRGB(190, 255, 240), Color3.fromRGB(60, 200, 190) },
 		action = "Fundir",
@@ -132,7 +132,7 @@ local SHOPS: { Shop } = {
 }
 -- Pedras da praça: sorteadas sempre iguais, longe do caminho do corredor, das lojas e do pódio.
 local ROCK_SEED = 7
-local ROCK_AREA = { minZ = 15, maxZ = 37, clearHalfWidth = 36, wallMargin = 4, spacing = 9 }
+local ROCK_AREA = { minZ = 15, maxZ = 37, clearHalfWidth = 50, wallMargin = 4, spacing = 9 }
 local SHOP_Z = 5
 local SHOP_SIZE = Vector3.new(10.5, 9, 7.5) -- colisão; a borda do estrado fica de fora
 local SHOP_TITLE_HEIGHT = 14.5

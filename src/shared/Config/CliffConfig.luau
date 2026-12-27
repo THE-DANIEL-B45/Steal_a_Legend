@@ -115,9 +115,9 @@ return table.freeze({
 	treeChance = 0.6, -- de cada bloco do topo ter uma árvore
 	footChance = 0.4, -- de haver uma planta no pé, junto de cada bloco
 	barrierHeight = 60, -- parede invisível: ninguém sobe nos degraus
-	waterfalls = { -118, 134 }, -- X, na parede da frente da zona segura
+	waterfalls = { -122, 148 }, -- X, na parede da frente da zona segura
 	waterfallWidth = 10,
-	floorPatches = 16, -- manchas no chão de cada região
+	floorPatches = 24, -- manchas no chão de cada região
 	safe = safe,
 	regions = regions,
 })
