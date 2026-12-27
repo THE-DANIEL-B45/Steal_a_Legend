@@ -73,7 +73,7 @@ local function fuse(pair: Pair)
 	waiting = false
 	if ok then
 		lastResult = pair.result
-		FusionView.play(pair.result.creatureId)
+		FusionView.play(pair.result.creatureId, pair.best.modifier, pair.result.modifier)
 	end
 	drawn = ""
 	draw()

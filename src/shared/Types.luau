@@ -79,9 +79,17 @@ export type PlayerState = PlayerData & {
 }
 
 -- Evento do chefe. Horários em workspace:GetServerTimeNow().
+-- Próximo evento sorteado, ou o que está acontecendo. Horários em workspace:GetServerTimeNow().
+export type EventStatus = {
+	id: string, -- EventConfig
+	active: boolean,
+	startsAt: number,
+	endsAt: number?, -- só durante o evento; a luta da Medusa não tem
+}
+
 export type BossStatus = {
-	phase: "waiting" | "signup" | "fight",
-	startsAt: number, -- começo da próxima luta; em "fight", da atual
+	phase: "idle" | "waiting" | "signup" | "fight",
+	startsAt: number, -- começo da próxima luta; em "fight", da atual; em "idle", outro evento foi sorteado
 	joined: boolean, -- este jogador está inscrito
 	count: number, -- inscritos
 }

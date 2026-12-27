@@ -12,6 +12,12 @@ Funcionam só no Studio. No jogo publicado eles não existem.
 
 ## Comandos
 
+### Escolher o próximo evento
+Troca o evento que está na contagem. Nomes: `fury` (Fúria dos Deuses), `eclipse` e `medusa`. O número é em quantos segundos começa. Não funciona enquanto um evento está acontecendo.
+```lua
+game.ServerStorage.Dev:Invoke("eventIn", "fury", 5)
+```
+
 ### Começar a luta do chefe
 O número é em quantos segundos a luta começa. Dentro desse tempo, entre na luta pelo aviso na tela. É preciso ter terminado o tutorial e ter uma criatura.
 ```lua

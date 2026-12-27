@@ -1,5 +1,5 @@
 --!strict
--- Agenda do evento do chefe: inscrição, luta e prêmio.
+-- Evento do chefe: inscrição, luta e prêmio. Quem marca o horário e chama a luta é EventService.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -21,7 +21,7 @@ local BossService = {}
 
 local services: Contracts.Services
 local arena: Arena.Arena
-local phase: "waiting" | "signup" | "fight" = "waiting"
+local phase: "idle" | "waiting" | "signup" | "fight" = "idle"
 local startsAt = 0 -- Workspace:GetServerTimeNow()
 local warned = false
 local signups: { Player } = {}
@@ -82,7 +82,8 @@ local function givePrizes(ended: FightState.Fight)
 	end
 end
 
-local function runFight()
+-- Só volta quando a luta acaba e todos estão na base. Sem inscritos, volta na hora.
+function BossService.run()
 	local joined = table.clone(signups)
 	table.clear(signups)
 	phase = "fight"
@@ -113,10 +114,7 @@ local function runFight()
 		Arena.hideBoss(arena)
 		givePrizes(current)
 	end
-	phase = "waiting"
-	startsAt += BossConfig.intervalSeconds
-	warned = false
-	sendStatusToAll()
+	BossService.schedule(nil)
 end
 
 local function step()
@@ -131,9 +129,6 @@ local function step()
 			notify(player, `A {BossConfig.name} chega em {math.ceil(left)} segundos! Um ovo roubado na mão volta ao ninho.`)
 		end
 	end
-	if left <= 0 then
-		runFight()
-	end
 end
 
 function BossService.init(given: Contracts.Services)
@@ -146,7 +141,6 @@ function BossService.start()
 	bindRemote("ShootSlingshot", function(player: Player, target: any): Types.Result
 		return if fight then Fight.shoot(fight, player, target) else { ok = false }
 	end)
-	startsAt = Workspace:GetServerTimeNow() + BossConfig.intervalSeconds
 	task.spawn(function()
 		while true do
 			task.wait(TICK_SECONDS)
@@ -187,14 +181,12 @@ function BossService.isFighting(player: Player): boolean
 	return fight ~= nil and fight.fighters[player] ~= nil
 end
 
--- Abre as inscrições com a luta em `seconds`.
-function BossService.startIn(seconds: number)
-	if phase == "fight" then
-		return
-	end
-	startsAt = Workspace:GetServerTimeNow() + math.min(seconds, BossConfig.signupSeconds)
-	phase = "signup"
+-- Marca a próxima luta; nil = o próximo evento é outro. As inscrições recomeçam do zero.
+function BossService.schedule(at: number?)
+	phase = if at then "waiting" else "idle"
+	startsAt = at or 0
 	warned = false
+	table.clear(signups)
 	sendStatusToAll()
 end
 

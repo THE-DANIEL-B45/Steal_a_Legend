@@ -21,6 +21,7 @@ local SERVICES = {
 	{ "Chase", "NightService" },
 	{ "Chase", "CrateService" },
 	{ "Boss", "BossService" },
+	{ "Event", "EventService" },
 	{ "Progress", "RewardService" },
 	{ "Progress", "TutorialService" },
 	{ "Progress", "IndexService" },

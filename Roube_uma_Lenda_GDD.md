@@ -97,7 +97,7 @@ Depende da região e da raridade: rápido no começo, para o jogador novo não d
 Os modificadores aumentam o tempo, mas nunca além do máximo da região. O choque continua com o jogador fora.
 
 ### Modificadores
-Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **multiplicam** a renda e alteram o tempo de choque.
+Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **multiplicam** a renda e alteram o tempo de choque. A criatura fica com um **filtro da cor do modificador** sobre as próprias cores **[TESTAR]**, para dar para ver a diferença de longe: Secreto escuro, Diamante azulado, Cósmico roxo e Divino dourado claro.
 
 | Modificador | Multiplicador da renda **[TESTAR]** | Chance **[TESTAR]** |
 | ----------- | ------------------------- | ------------------- |
@@ -282,17 +282,17 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 
 ## 10. Eventos
 
-### Sorteio dos eventos [FASE 3]
+### Sorteio dos eventos
 - Existem três eventos: **Medusa Colossal**, **Fúria dos Deuses** e **Eclipse**. Quando um termina, o jogo sorteia o próximo, que **nunca é igual ao anterior**.
-- Cada evento tem a própria espera, contada a partir do fim do anterior: Medusa 15 min, Fúria 4 min e Eclipse 6 min **[TESTAR]**. Com isso, a Medusa deixa de ser a cada 15 minutos fixos.
+- O jogo sorteia um evento, espera o tempo dele e só então ele acontece: Medusa 15 min, Fúria 4 min e Eclipse 6 min **[TESTAR]**. Quando acaba, sorteia outro e mostra o tempo dele.
 - O HUD mostra o próximo evento e quanto falta. Eventos podem acontecer junto com a noite.
 
-### Fúria dos Deuses [FASE 3]
-- Dura **1 minuto** **[TESTAR]**. Caem raios em todo o corredor, com aviso no chão antes de cada um.
-- Um raio acerta como um golpe de guardião: derruba e solta o ovo.
+### Fúria dos Deuses
+- Dura **1 minuto** **[TESTAR]**. Caem raios em pontos sorteados do corredor inteiro. Um círculo no chão mostra cada ponto 1,5 segundo antes **[TESTAR]**, e sempre sobra chão livre entre os círculos para desviar.
+- Um raio vale como um golpe de guardião: derruba e solta o ovo, e o **segundo golpe devolve o ovo ao ninho**, somando raios e guardião. Quem está caído, acabou de se levantar (2 s) ou está no tutorial não é atingido.
 - No começo, todos os ovos nos ninhos sobem **1 raridade** e continuam assim depois do evento. Mítico não sobe.
 
-### Eclipse [FASE 3]
+### Eclipse
 - Dura **1 minuto** **[TESTAR]**. Tudo fica escuro e azulado, e cada jogador ganha uma lanterna que não ocupa a mão.
 - No começo, todos os ovos nos ninhos sobem **1 modificador** e continuam assim depois do evento. Divino não sobe.
 
@@ -301,10 +301,10 @@ Se a noite renovar os ovos no meio de um desses dois eventos, os novos também s
 ### Chefe
 
 **Agenda**
-- Acontece a cada **15 minutos**. Faltando 3 minutos, um popup abre as inscrições. A participação é opcional.
+- Acontece **15 minutos** depois de ser sorteada. Faltando 3 minutos, um popup abre as inscrições. A participação é opcional.
 - Quem se inscreveu recebe um aviso faltando 30 segundos.
 - Quem está no tutorial ou não tem criatura não pode se inscrever, e uma mensagem explica o motivo. Não é preciso ter uma criatura seguindo.
-- Dá para cancelar a inscrição até a luta começar. Sem nenhum inscrito, o evento é pulado até o próximo horário.
+- Dá para cancelar a inscrição até a luta começar. Sem nenhum inscrito, a luta é pulada e outro evento é sorteado.
 - Um ovo roubado que o jogador esteja carregando volta ao ninho na hora do teleporte, e outro jogador pode pegá-lo.
 - As criaturas nos slots continuam gerando dinheiro durante a luta.
 
@@ -546,7 +546,7 @@ Toda ação precisa de uma reação visual e sonora.
 | Coletar dinheiro | Moedas voando e número na tela |
 | Noite | Sino, escurecimento e paredão |
 | Parry | Bolha azul em volta do jogador; ao defender, brilho dourado, faíscas e som de metal |
-| Raio da Fúria dos Deuses **[FASE 3]** | Círculo no chão, clarão e trovão |
+| Raio da Fúria dos Deuses | Círculo no chão, clarão e trovão |
 | Fusão | As duas criaturas se juntam em um clarão |
 
 A biblioteca de áudio gratuita do Roblox pode ser usada.

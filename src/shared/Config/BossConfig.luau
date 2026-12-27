@@ -5,7 +5,6 @@ return table.freeze({
 	name = "Medusa Colossal",
 
 	-- Agenda
-	intervalSeconds = 900, -- decidido: de um começo ao outro
 	signupSeconds = 180, -- decidido: inscrições abertas antes do começo
 	warningSeconds = 30, -- decidido: aviso para os inscritos
 	endPauseSeconds = 3, -- do fim da luta até voltar à base

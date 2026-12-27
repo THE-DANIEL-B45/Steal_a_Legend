@@ -1265,12 +1265,6 @@ local egg = {
 		["Lendário"] = rgb(255, 190, 0),
 		["Mítico"] = rgb(240, 35, 60),
 	} :: { [string]: Color3 },
-	modifierColors = {
-		["Secreto"] = rgb(25, 25, 30),
-		["Diamante"] = rgb(130, 240, 255),
-		["Cósmico"] = rgb(85, 40, 200),
-		["Divino"] = rgb(255, 245, 170),
-	} :: { [string]: Color3 },
 	pieces = {
 		{ shape = "Sphere", size = v3(2.2, 2.8, 2.2), at = v3(0, 1.4, 0), color = "biome" },
 		{ shape = "Cylinder", size = v3(2.3, 0.8, 2.3), at = v3(0, 1.4, 0), color = "rarity" },

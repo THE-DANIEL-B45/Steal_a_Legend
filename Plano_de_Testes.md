@@ -96,13 +96,17 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] A janela deixa claro o que se perde e o que se ganha.
 
 ## Etapa 6: eventos sorteados
-- [ ] [Claude] Em muitos sorteios, um evento nunca repete o anterior, e os três aparecem.
-- [ ] [Claude] A espera é a do evento sorteado e começa no fim do anterior.
-- [ ] [Claude] Fúria: os ovos nos ninhos sobem 1 raridade e continuam assim depois.
-- [ ] [Claude] Eclipse: os ovos nos ninhos sobem 1 modificador e continuam assim depois.
-- [ ] [Claude] Ovos carregados, caídos e do tutorial não mudam.
-- [ ] [Claude] Noite durante um evento: os ovos novos também sobem.
-- [ ] [Claude] O raio respeita o aviso no chão e conta como golpe de guardião.
+- [x] [Claude] Em muitos sorteios, um evento nunca repete o anterior, e os três aparecem.
+- [x] [Claude] A espera é a do evento sorteado e começa no fim do anterior.
+- [x] [Claude] Fúria: os ovos nos ninhos sobem 1 raridade e continuam assim depois.
+- [x] [Claude] Eclipse: os ovos nos ninhos sobem 1 modificador e continuam assim depois.
+- [x] [Claude] O ovo do tutorial não muda.
+- [ ] [Claude] Ovos carregados e caídos não mudam (conferido só no código).
+- [x] [Claude] Noite durante um evento: os ovos novos também sobem.
+- [x] [Claude] O raio respeita o aviso no chão e conta como golpe de guardião.
+- [x] [Claude] O segundo raio devolve o ovo ao ninho. Quem está fora do círculo não é atingido.
+- [x] [Claude] A Medusa abre inscrição, luta e, no fim, outro evento é sorteado.
+- [ ] [Você] A cor de cada modificador deixa clara a diferença.
 - [ ] [Você] Dá para fugir dos raios, e o Eclipse é escuro sem ser injogável.
 - [ ] [Você] A lanterna funciona no celular e não ocupa a mão.
 - [ ] [2+] O chefe continua funcionando com o novo sorteio.

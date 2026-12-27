@@ -9,6 +9,7 @@ local GuardianConfig = require(Config.GuardianConfig)
 local RegionConfig = require(Config.RegionConfig)
 
 local ModelShapes = require(script.Parent.ModelShapes)
+local ModifierTint = require(ReplicatedStorage.Shared.ModifierTint)
 
 local NAME_MAX_DISTANCE = 60
 
@@ -63,13 +64,14 @@ local function addPart(model: Model, piece: ModelShapes.Piece, color: Color3, ma
 	end
 end
 
-local function build(name: string, shape: ModelShapes.Shape, scale: number): Model
+local function build(name: string, shape: ModelShapes.Shape, scale: number, modifier: string?): Model
 	local model = Instance.new("Model")
 	model.Name = name
 	for _, group in shape.groups do
 		for _, piece in group do
 			local color = shape.palette[piece.color]
 			assert(color, `cor {piece.color} não existe na paleta de {name}`)
+			color = ModifierTint.apply(color, modifier)
 			local material = if shape.glow and shape.glow[piece.color]
 				then Enum.Material.Neon
 				else Enum.Material.SmoothPlastic
@@ -106,7 +108,7 @@ end
 
 function ModelService.createEgg(regionId: number, rarity: string, modifier: string): Model
 	local egg = ModelShapes.egg
-	local modifierColor = egg.modifierColors[modifier]
+	local modifierColor = ModifierTint.colors[modifier]
 	local groups = { egg.pieces }
 	if modifierColor then
 		table.insert(groups, egg.modifierPieces)
@@ -121,10 +123,10 @@ function ModelService.createEgg(regionId: number, rarity: string, modifier: stri
 	}, 1)
 end
 
-function ModelService.createCreature(creatureId: string): Model
+function ModelService.createCreature(creatureId: string, modifier: string?): Model
 	local shape = ModelShapes.creatures[creatureId]
 	assert(shape, `criatura sem modelo: {creatureId}`)
-	local model = build(creatureId, shape, 1)
+	local model = build(creatureId, shape, 1, modifier)
 	model:SetAttribute("FireTrail", shape.fireTrail) -- client/World/Followers
 	for _, creature in CreatureConfig do
 		if creature.id == creatureId then

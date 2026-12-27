@@ -6,6 +6,8 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
+local ModifierTint = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("ModifierTint"))
+
 local EffectParts = require(script.Parent.EffectParts)
 
 local JOIN_SECONDS = 0.8
@@ -17,7 +19,7 @@ local FLASH_COLOR = Color3.fromRGB(255, 240, 170)
 
 local FusionView = {}
 
-function FusionView.play(creatureId: string)
+function FusionView.play(creatureId: string, modifier: string, newModifier: string)
 	local counter = Workspace:WaitForChild("Map"):FindFirstChild("FusionCounter", true) :: BasePart
 	local source = ReplicatedStorage:WaitForChild("CreatureModels"):WaitForChild(creatureId) :: Model
 	-- De frente para a praça; a frente dos modelos é -Z.
@@ -27,19 +29,20 @@ function FusionView.play(creatureId: string)
 	folder.Parent = Workspace
 	Debris:AddItem(folder, JOIN_SECONDS + FLASH_SECONDS + SHOW_SECONDS)
 
-	local function add(): Model
+	local function add(shown: string): Model
 		local model = source:Clone()
 		for _, part in model:GetDescendants() do
 			if part:IsA("BasePart") then
 				part.Anchored = true
 				part.CanCollide = false
+				part.Color = ModifierTint.apply(part.Color, shown)
 			end
 		end
 		model.Parent = folder
 		return model
 	end
 
-	local left, right = add(), add()
+	local left, right = add(modifier), add(modifier)
 	local startedAt = os.clock()
 	local connection
 	connection = RunService.RenderStepped:Connect(function()
@@ -51,7 +54,9 @@ function FusionView.play(creatureId: string)
 			return
 		end
 		connection:Disconnect()
-		right:Destroy() -- a que sobra é a criatura nova
+		left:Destroy()
+		right:Destroy()
+		add(newModifier):PivotTo(center)
 		local flash = EffectParts.new(FLASH_COLOR, Enum.Material.Neon, folder)
 		flash.Shape = Enum.PartType.Ball
 		flash.Size = Vector3.one * 2

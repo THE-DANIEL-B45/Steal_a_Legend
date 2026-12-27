@@ -117,9 +117,13 @@ function DevTools.create(services: { [string]: any })
 		services.NightService.changeIn(seconds)
 	end
 
-	-- Abre as inscrições do chefe, com a luta em `seconds`.
+	-- Troca o próximo evento: "medusa", "fury" ou "eclipse".
+	function commands.eventIn(id: string, seconds: number)
+		services.EventService.startIn(id, seconds)
+	end
+
 	function commands.bossIn(seconds: number)
-		services.BossService.startIn(seconds)
+		services.EventService.startIn("medusa", seconds)
 	end
 
 	local dev = Instance.new("BindableFunction")

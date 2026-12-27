@@ -27,7 +27,7 @@ local chaseLabel: TextLabel
 local nightLabel: TextLabel
 local objectiveLabel: TextLabel
 local boostLabel: TextLabel
-local bossLabel: TextLabel
+local eventLabel: TextLabel
 local bossBar: Frame
 local bossFill: Frame
 local bossText: TextLabel
@@ -77,8 +77,8 @@ function Hud.start(menu: { { text: string, open: () -> () } })
 	objectiveLabel.Visible = false
 	boostLabel = Kit.banner(alerts, "", Kit.colors.bonus)
 	boostLabel.Visible = false
-	bossLabel = Kit.banner(alerts, "", Kit.colors.panel)
-	bossLabel.Visible = false
+	eventLabel = Kit.banner(alerts, "", Kit.colors.panel)
+	eventLabel.Visible = false
 
 	bossBar = Kit.panel(alerts, UDim2.new(1, 0, 0, 34))
 	bossBar.Name = "BossBar"
@@ -142,11 +142,11 @@ function Hud.setObjective(text: string?)
 	objectiveLabel.Text = text or ""
 end
 
--- Contagem até o chefe; nil esconde.
-function Hud.setBoss(text: string?, highlight: boolean)
-	bossLabel.Visible = text ~= nil
-	bossLabel.Text = text or ""
-	bossLabel.BackgroundColor3 = if highlight then Kit.colors.bonus else Kit.colors.panel
+-- Contagem do evento; nil esconde.
+function Hud.setEvent(text: string?, highlight: boolean)
+	eventLabel.Visible = text ~= nil
+	eventLabel.Text = text or ""
+	eventLabel.BackgroundColor3 = if highlight then Kit.colors.bonus else Kit.colors.panel
 end
 
 -- Vida do chefe, de 0 a 1; nil esconde.

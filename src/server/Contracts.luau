@@ -39,7 +39,7 @@ export type WorldService = Service & {
 -- pivô no centro da base e frente em -Z.
 export type ModelService = Service & {
 	createEgg: (regionId: number, rarity: string, modifier: string) -> Model, -- não revela a criatura
-	createCreature: (creatureId: string) -> Model, -- cabe em 5 x 5 studs
+	createCreature: (creatureId: string, modifier: string?) -> Model, -- cabe em 5 x 5 studs; o modificador tinge as cores
 	createCrate: () -> Model,
 	createBoss: () -> Model, -- altura de BossConfig.bossHeight; o filho Head tem o pivô na mesma base
 	createGuardian: (regionId: number) -> Model, -- altura de GuardianConfig.height
@@ -95,6 +95,7 @@ export type EggService = Service & {
 	dropEgg: (player: Player) -> (), -- cai no chão com contador
 	returnEgg: (player: Player) -> (), -- volta ao ninho
 	renewAll: () -> (), -- só a noite chama
+	setRaise: (kind: "rarity" | "modifier" | nil) -> (), -- sobe já os ovos dos ninhos e os que nascerem até voltar a nil
 	getEggState: (player: Player) -> string?, -- "carried", "dropped" ou nil
 	getTutorialEgg: (player: Player) -> Vector3, -- ovo que só esse jogador vê; cria se faltar
 }
@@ -102,6 +103,7 @@ export type EggService = Service & {
 export type GuardianService = Service & {
 	eggStolen: (player: Player, regionId: number) -> (), -- roubo ou troca de dono; recuperar o próprio ovo não avisa
 	eggGone: (player: Player, regionId: number) -> (), -- ninho, zona segura ou saída
+	strike: (player: Player, direction: Vector3) -> (), -- raio: vale como golpe de guardião
 	resetAll: () -> (),
 }
 
@@ -111,6 +113,7 @@ export type CombatService = Service & {
 	releaseHold: (player: Player) -> (),
 	knockDown: (player: Player, direction: Vector3, seconds: number?) -> (),
 	isDown: (player: Player) -> boolean,
+	isProtected: (player: Player) -> boolean, -- acabou de se levantar
 	equipBat: (player: Player) -> (), -- troca o que estiver na mão pelo bastão
 }
 
@@ -122,7 +125,12 @@ export type CrateService = Service & {
 -- Evento do chefe: inscrição, luta e prêmio. Só avisa os outros serviços.
 export type BossService = Service & {
 	isFighting: (player: Player) -> boolean, -- inclui quem morreu e está assistindo
-	startIn: (seconds: number) -> (), -- só para testes
+	schedule: (at: number?) -> (), -- nil = o próximo evento é outro
+	run: () -> (), -- espera a luta acabar
+}
+
+export type EventService = Service & {
+	startIn: (id: string, seconds: number) -> (), -- só para testes
 }
 
 export type NightService = Service & {
@@ -214,6 +222,7 @@ export type Services = {
 	NightService: NightService,
 	CrateService: CrateService,
 	BossService: BossService,
+	EventService: EventService,
 	RewardService: RewardService,
 	TutorialService: TutorialService,
 	IndexService: IndexService,

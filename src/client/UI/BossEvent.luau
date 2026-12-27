@@ -117,7 +117,7 @@ function BossEvent.tick()
 		local fraction = fight.health / fight.maxHealth
 		-- Para cima: nunca mostra 0% com ela viva.
 		local percent = Format.percent(math.ceil(fraction * 100) / 100)
-		Hud.setBoss(nil, false)
+		Hud.setEvent(nil, false)
 		Hud.setBossHealth(fraction, `{BossConfig.name}: {percent} — {left}`)
 		return
 	end
@@ -125,18 +125,24 @@ function BossEvent.tick()
 	if not status then
 		return
 	end
+	if status.phase == "idle" then
+		-- O contador é de EventBanner.
+		statusLabel.Text = "O próximo evento é outro. Veja qual no topo da tela."
+		joinButton.Visible = false
+		return
+	end
 	local left = Format.duration(math.max(0, status.startsAt - now))
 	local signup = status.phase == "signup"
 	local people = if status.count == 1 then "1 inscrito" else `{status.count} inscritos`
 	if status.phase == "fight" then
 		statusLabel.Text = "A luta já começou. Espere a próxima."
-		Hud.setBoss("Luta com o chefe em andamento", false)
+		Hud.setEvent(`{BossConfig.name}: luta em andamento`, false)
 	elseif signup then
 		statusLabel.Text = `A luta começa em {left}. {people}.`
-		Hud.setBoss(`Chefe em {left}: {if status.joined then "você está inscrito" else "inscreva-se!"}`, true)
+		Hud.setEvent(`{BossConfig.name} em {left}: {if status.joined then "você está inscrito" else "inscreva-se!"}`, true)
 	else
 		statusLabel.Text = `Próxima luta em {left}. As inscrições abrem {BossConfig.signupSeconds // 60} minutos antes.`
-		Hud.setBoss(`Chefe em {left}`, false)
+		Hud.setEvent(`{BossConfig.name} em {left}`, false)
 	end
 	joinButton.Visible = signup
 	joinButton.Text = if status.joined then "Cancelar inscrição" else "Participar"

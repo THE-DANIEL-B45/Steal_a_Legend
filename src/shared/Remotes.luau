@@ -44,6 +44,8 @@ local EVENTS = {
 	"EggHatched", -- (creature: Types.Creature, isNew: boolean)
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)
+	"EventChanged", -- (status: Types.EventStatus)
+	"LightningFalling", -- (landsAt: number, spots: { Vector3 }) raios da Fúria dos Deuses
 	"BossChanged", -- (status: Types.BossStatus)
 	"BossFight", -- (fight: Types.BossFight?) nil = acabou; só para quem luta, como os de baixo
 	"BossAttack", -- (attack: Types.BossAttack)

@@ -93,7 +93,7 @@ end
 local function createModel(item: Types.Item): Model
 	return if item.kind == "egg"
 		then services.ModelService.createEgg(item.regionId, item.rarity, item.modifier)
-		else services.ModelService.createCreature(item.creatureId)
+		else services.ModelService.createCreature(item.creatureId, item.modifier)
 end
 
 local function syncTools(player: Player, data: Types.PlayerData)

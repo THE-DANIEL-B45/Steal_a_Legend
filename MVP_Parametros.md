@@ -459,11 +459,24 @@ Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amulet
 | Distância em que o ataque para | 25 | Provisório |
 | Distância mínima do guardião | 28 | Provisório |
 
+**Eventos (`EventConfig`)**
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Espera: Medusa / Fúria / Eclipse | 15 / 4 / 6 min | GDD |
+| Duração da Fúria e do Eclipse | 60 s | GDD [TESTAR] |
+| Raios | 4 por região a cada 1 s, com aviso de 1,5 s | Provisório |
+| Círculo do raio | 10 studs, com 8 livres até o próximo | Provisório |
+| Contador em destaque | últimos 30 s | Provisório |
+| Eclipse: escurecer e clarear | 2 s | Provisório |
+
+Filtro dos modificadores (`ModifierTint`): metade da cor original, metade da cor do modificador [TESTAR].
+
 **Chefe (`BossConfig`)**
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Intervalo / inscrição / aviso | 15 min / 3 min / 30 s | GDD |
+| Inscrição / aviso | 3 min / 30 s antes | GDD |
 | Duração máxima | 180 s | GDD |
 | Vida | o que o grupo causa em 120 s sem parar | GDD |
 | Divisão do dano | 25% pet, 75% estilingue | Provisório |

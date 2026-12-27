@@ -332,6 +332,29 @@ function GuardianService.eggGone(player: Player, regionId: number)
 	end
 end
 
+local function findRun(player: Player): Run?
+	for _, guardian in guardians do
+		if guardian.current and guardian.current.player == player then
+			return guardian.current
+		end
+		for _, run in guardian.queue do
+			if run.player == player then
+				return run
+			end
+		end
+	end
+	return nil
+end
+
+function GuardianService.strike(player: Player, direction: Vector3)
+	local run = findRun(player)
+	if run and services.EggService.isCarrying(player) then
+		hit(run, direction)
+	else
+		services.CombatService.knockDown(player, direction)
+	end
+end
+
 function GuardianService.resetAll()
 	for _, guardian in guardians do
 		clearCurrent(guardian)

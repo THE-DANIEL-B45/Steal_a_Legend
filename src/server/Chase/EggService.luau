@@ -40,6 +40,7 @@ local services: Contracts.Services
 local nests: { Nest } = {}
 local runs: { [Player]: Egg } = {}
 local reserved: { { player: Player, nest: Nest } } = {} -- também estão em nests
+local raise: "rarity" | "modifier" | nil = nil -- o que os ovos dos ninhos ganham durante um evento
 local random = Random.new()
 local folder: Folder
 
@@ -232,6 +233,14 @@ local function newEgg(regionId: number, rarity: string, modifier: string): Egg
 	}
 end
 
+local function applyRaise(egg: Egg)
+	if raise == "rarity" then
+		egg.rarity = Formulas.raiseRarity(egg.rarity)
+	elseif raise == "modifier" then
+		egg.modifier = Formulas.raiseModifier(egg.modifier)
+	end
+end
+
 -- Tira do mapa o ninho reservado. O ovo dele, se estiver com o jogador, vai junto.
 local function clearReserved(player: Player)
 	for index, nest in reserved do
@@ -408,8 +417,20 @@ function EggService.renewAll()
 			Formulas.rollRarity(random:NextNumber()),
 			Formulas.rollModifier(random:NextNumber())
 		)
+		applyRaise(egg)
 		nest.egg = egg
 		showOnGround(egg, nest.cframe)
+	end
+end
+
+function EggService.setRaise(kind: "rarity" | "modifier" | nil)
+	raise = kind
+	for _, nest in if kind then nests else {} do
+		local egg = nest.egg
+		if egg and egg.state == "nest" and not egg.reservedFor then
+			applyRaise(egg)
+			showOnGround(egg, nest.cframe)
+		end
 	end
 end
 

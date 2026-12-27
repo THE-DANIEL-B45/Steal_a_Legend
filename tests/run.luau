@@ -56,6 +56,26 @@ test("ovo é vendido como a criatura dele com qualidade Normal", function()
 	near(Formulas.itemSellValue({ kind = "creature", id = "a", creatureId = "x", regionId = 1, rarity = "Raro", modifier = "Diamante", quality = "Ótimo" } :: any), 450)
 end)
 
+test("eventos: nunca repete, e os outros têm a mesma chance", function()
+	local count = {}
+	local previous: string? = nil
+	for _ = 1, 30000 do
+		local event = Formulas.pickEvent(previous, math.random())
+		assert(event.id ~= previous)
+		previous = event.id
+		count[event.id] = (count[event.id] or 0) + 1
+	end
+	for _, id in { "medusa", "fury", "eclipse" } do
+		near(count[id] / 30000, 1 / 3, 0.02)
+	end
+	assert(Formulas.pickEvent(nil, 0.9999).id == "eclipse")
+end)
+
+test("eventos: ovos sobem um nível, sem passar do último", function()
+	assert(Formulas.raiseRarity("Comum") == "Incomum" and Formulas.raiseRarity("Mítico") == "Mítico")
+	assert(Formulas.raiseModifier("Nenhum") == "Secreto" and Formulas.raiseModifier("Divino") == "Divino")
+end)
+
 test("fusão: duas iguais viram uma com o próximo modificador e a melhor qualidade", function()
 	local function make(id, modifier, quality, creatureId, slot): any
 		return { kind = "creature", id = id, creatureId = creatureId or "saci", regionId = 1, rarity = "Raro", modifier = modifier, quality = quality, slot = slot }

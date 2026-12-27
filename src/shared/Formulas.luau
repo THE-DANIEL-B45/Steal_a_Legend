@@ -6,6 +6,7 @@ local CreatureConfig = require("./Config/CreatureConfig")
 local DiamondConfig = require("./Config/DiamondConfig")
 local EconomyConfig = require("./Config/EconomyConfig")
 local EggConfig = require("./Config/EggConfig")
+local EventConfig = require("./Config/EventConfig")
 local GuardianConfig = require("./Config/GuardianConfig")
 local NightConfig = require("./Config/NightConfig")
 local OfflineConfig = require("./Config/OfflineConfig")
@@ -91,6 +92,31 @@ local function indexOf(list: { { id: string } }, id: string): number
 		end
 	end
 	error(`id desconhecido: {id}`)
+end
+
+-- O id seguinte da lista, ou o mesmo se já for o último.
+local function nextId(list: { { id: string } }, id: string): string
+	local following = list[indexOf(list, id) + 1]
+	return if following then following.id else id
+end
+
+function Formulas.raiseRarity(rarity: string): string
+	return nextId(EggConfig.rarities :: any, rarity)
+end
+
+function Formulas.raiseModifier(modifier: string): string
+	return nextId(EggConfig.modifiers :: any, modifier)
+end
+
+-- Próximo evento, com chances iguais e nunca igual ao anterior. `roll` em [0, 1).
+function Formulas.pickEvent(previous: string?, roll: number): EventConfig.Event
+	local options = {}
+	for _, event in EventConfig.events do
+		if event.id ~= previous then
+			table.insert(options, event)
+		end
+	end
+	return options[math.floor(roll * #options) + 1]
 end
 
 -- A criatura que sai da máquina de fusão, ou nil se as duas não podem ser fundidas.

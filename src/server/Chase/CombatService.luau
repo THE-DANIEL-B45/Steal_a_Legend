@@ -15,7 +15,7 @@ local CombatService = {}
 local services: Contracts.Services
 -- O personagem que caiu: quem renasce não continua caído.
 local down: { [Player]: Model } = {}
-local protectedUntil: { [Player]: number } = {} -- os.clock(); só contra o bastão
+local protectedUntil: { [Player]: number } = {} -- os.clock(); contra o bastão e os raios, não contra guardiões
 local parriedAt: { [Player]: number } = {} -- os.clock() em que levantou a defesa
 local swungAt: { [Player]: number } = {} -- os.clock()
 local held: { [Player]: { character: Model, release: () -> () } } = {}
@@ -61,6 +61,11 @@ end
 function CombatService.isDown(player: Player): boolean
 	local character = down[player]
 	return character ~= nil and character == player.Character
+end
+
+-- Acabou de se levantar.
+function CombatService.isProtected(player: Player): boolean
+	return os.clock() < (protectedUntil[player] or 0)
 end
 
 function CombatService.isHeld(player: Player): boolean
@@ -182,7 +187,7 @@ local function findTarget(attacker: Player, root: BasePart): (Player?, Vector3)
 		if
 			living
 			and not CombatService.isDown(player)
-			and os.clock() >= (protectedUntil[player] or 0)
+			and not CombatService.isProtected(player)
 			and not services.TutorialService.isActive(player)
 			and not services.WorldService.isInSafeZone(living.root.Position)
 		then
