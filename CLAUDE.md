@@ -28,6 +28,7 @@ Rojo 7.8.1 is at `%LOCALAPPDATA%\Programs\Rojo\rojo.exe` (not on PATH; matches t
 ## Code structure
 
 - `src/shared` → `ReplicatedStorage.Shared`, `src/server` → `ServerScriptService.Server`, `src/client` → `StarterPlayerScripts.Client`.
+- `src/first` → `ReplicatedFirst`: `Loading.client.luau`, the loading screen. It runs before `Shared` exists, so it requires nothing. It opens only after `Main.client` sets the local `DataReady` attribute, on the first `StateChanged`.
 - `src/server/Main.server.luau` is the only server script. It loads the services in a fixed order, then calls `init`, `start`, `playerReady` and `playerRemoving` on them.
 - `src/server/Contracts.luau` defines what each service exposes. Services get each other through `init(services)`, never through `require`, and only the owner changes its own data.
 - `src/shared/Remotes.luau` lists all client/server communication. `Formulas.luau` must stay free of Roblox APIs so it runs in the tests.

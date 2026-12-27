@@ -520,6 +520,7 @@ Loja do spawn (venda), revelação do ovo, ganho offline, popup de inscrição d
 ### Diretrizes
 - Dinheiro, renda e Velocidade aparecem sempre como números inteiros, arredondados. A partir de 1 milhão, são abreviados (3,4 mi).
 - Criar a interface como um **kit único** de botões, janelas, fontes e cores.
+- **Tela de carregamento:** ao entrar, cobre o jogo até o mapa, o progresso salvo do jogador e os modelos das criaturas chegarem. Mostra a etapa atual, uma barra e uma dica. Só abre depois que o progresso chegou; se demorar mais de 20 s, avisa.
 - Priorizar o celular: botões grandes e telas com poucos toques.
 
 ## 16. Arte

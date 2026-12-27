@@ -528,6 +528,13 @@ Filtro dos modificadores (`ModifierTint`): metade da cor original, metade da cor
 | Ovo do tutorial | Sempre Comum, sem modificador, visível só para o dono | GDD |
 | Distância do guardião ao ovo do tutorial (`WorldConfig`) | 20, na frente dele | Provisório |
 
+## Tela de carregamento (`src/first/Loading.client.luau`)
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Espera máxima pelos modelos das criaturas | 15 s (o progresso não tem limite) | Provisório |
+| Aviso de demora | 20 s | Provisório |
+
 ## 14. Pontos para observar no teste
 
 1. **O Ent só alcança quem para ou erra o caminho.** Todos começam com 5 de Velocidade, que já é o requisito da região 1. Isso garante a primeira fuga para quem continua correndo.

@@ -1,5 +1,6 @@
 --!strict
 -- Único script do cliente: monta as telas e entrega a elas o que o servidor avisa.
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Remotes = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Remotes"))
@@ -109,6 +110,7 @@ Remotes.event("StateChanged").OnClientEvent:Connect(function(state)
 	Trade.update(state)
 	TradePrompts.update(state)
 	Friends.update(state)
+	Players.LocalPlayer:SetAttribute("DataReady", true) -- libera a tela de carregamento (first/Loading)
 end)
 Remotes.event("EventChanged").OnClientEvent:Connect(function(status)
 	local eclipse = status.active and status.id == "eclipse"

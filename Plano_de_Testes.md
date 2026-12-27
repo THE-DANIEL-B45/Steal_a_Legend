@@ -133,6 +133,12 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [2+] Uma troca completa entre duas contas reais; as duas saem, voltam e conferem.
 - [ ] [Você] Fica claro quem oferece o quê, e a contagem dá tempo de desistir.
 
+## Tela de carregamento
+- [x] [Claude] A tela aparece antes de tudo e só some depois que o progresso chega.
+- [x] [Claude] Ao abrir, o dinheiro, a Velocidade e o tutorial já estão na tela.
+- [ ] [Você] No celular, o texto cabe e nada é apertado por baixo dela.
+- [ ] [Você] No jogo publicado, com o seu progresso de verdade.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.
