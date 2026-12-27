@@ -108,7 +108,12 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] A Medusa abre inscrição, luta e, no fim, outro evento é sorteado.
 - [ ] [Você] A cor de cada modificador deixa clara a diferença.
 - [ ] [Você] Dá para fugir dos raios, e o Eclipse é escuro sem ser injogável.
-- [ ] [Você] A lanterna funciona no celular e não ocupa a mão.
+- [x] [Claude] Os raios caem em momentos diferentes, e o espaço entre os círculos se mantém.
+- [x] [Claude] Eclipse: 2 morcegos por região. Encostar em um derruba, solta o ovo e, no segundo golpe, o devolve ao ninho; ele some e outro nasce na mesma região.
+- [x] [Claude] Andar para longe do morcego basta para escapar.
+- [x] [Claude] No fim do Eclipse, a visão volta ao normal e os morcegos somem.
+- [ ] [Você] A cegueira e os morcegos estão na medida, no computador e no celular.
+- [ ] [2+] Cada jogador vê os mesmos morcegos nos mesmos lugares.
 - [ ] [2+] O chefe continua funcionando com o novo sorteio.
 
 ## Etapa 7: trocas

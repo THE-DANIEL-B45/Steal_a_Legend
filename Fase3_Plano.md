@@ -60,14 +60,14 @@ No começo de cada etapa: resumo do que será feito e perguntas. No fim: testes,
 ## Etapa 6: eventos sorteados
 - Um sorteador escolhe o próximo evento, nunca igual ao anterior. A espera é a do evento sorteado e começa quando o anterior termina: Medusa 15 min, Fúria 4 min, Eclipse 6 min. A Medusa fica mais rara que hoje.
 - **Fúria dos Deuses (1 min):** raios no corredor inteiro, com aviso no chão. Acertam como golpe de guardião. Os ovos nos ninhos sobem 1 raridade no começo e ficam assim.
-- **Eclipse (1 min):** tudo escuro e azulado, e cada jogador ganha uma lanterna que não ocupa a mão. Os ovos nos ninhos sobem 1 modificador e ficam assim.
+- **Eclipse (1 min):** o jogador fica quase cego e desvia de 2 morcegos por região, que valem como golpe de guardião. Os ovos nos ninhos sobem 1 modificador e ficam assim.
 - Se a noite renovar os ovos durante um evento, os novos também sobem.
 
 ## Etapa 7: trocas (por último, é a mais arriscada)
 - Na zona segura, **E** perto de um jogador envia o pedido, e ele aceita. A tela mostra os dois nomes, 6 espaços de cada lado e todas as suas criaturas, da base e da mochila.
 - Os dois confirmam; 10 s de contagem com "Cuidado: a troca é irreversível" e botão de cancelar. Qualquer mudança na oferta desfaz as confirmações.
 - O servidor confere tudo de novo e salva os dois jogadores na hora, para nada sumir nem duplicar.
-- Só dá para receber criaturas de até **1 região à frente** da mais distante que o jogador já alcançou. O save passa a guardar essa região, para o rebirth não a apagar. As bloqueadas aparecem com o motivo.
+- Só dá para receber criaturas de até **1 região à frente** da mais distante que o jogador já alcançou. O save passa a guardar essa região, para o rebirth não a apagar. As bloqueadas aparecem com o motivo. Conta a região de onde ele já levou um ovo até a base.
 - Ficam fora: ovos, diamantes e a Fênix Celestial (o Roblox tem regras próprias para trocar itens comprados). Criatura recebida em troca não dá prêmio do Índice.
 
 ## Decidido por você

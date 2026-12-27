@@ -9,6 +9,7 @@ local Contracts = require(script.Parent.Parent.Contracts)
 local Formulas = require(Shared.Formulas)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
+local Bats = require(script.Parent.Bats)
 local Lightning = require(script.Parent.Lightning)
 
 local TICK_SECONDS = 0.25
@@ -30,7 +31,7 @@ local RUN: { [string]: () -> () } = {
 	end,
 	eclipse = function()
 		services.EggService.setRaise("modifier")
-		task.wait((status.endsAt :: number) - Workspace:GetServerTimeNow())
+		Bats.run(services, status.endsAt :: number)
 	end,
 }
 local SECONDS: { [string]: number } = {

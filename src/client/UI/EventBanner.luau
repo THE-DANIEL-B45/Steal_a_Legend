@@ -13,7 +13,7 @@ local Toast = require(script.Parent.Toast)
 
 local MESSAGES = {
 	fury = "Fúria dos Deuses! Desvie dos raios no corredor. Os ovos dos ninhos subiram 1 raridade!",
-	eclipse = "Eclipse! Os ovos dos ninhos subiram 1 modificador!",
+	eclipse = "Eclipse! Cuidado com os olhos vermelhos. Os ovos dos ninhos subiram 1 modificador!",
 }
 
 local EventBanner = {}

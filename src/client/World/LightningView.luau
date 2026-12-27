@@ -1,12 +1,11 @@
 --!strict
--- Raios da Fúria dos Deuses: círculo no chão, raio e clarão. Os acertos são do servidor.
+-- Um raio da Fúria dos Deuses: círculo no chão, raio e clarão. O acerto é do servidor.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local EventConfig = require(ReplicatedStorage.Shared.Config.EventConfig)
 local EffectParts = require(script.Parent.EffectParts)
 
-local config = EventConfig.fury
 local VIEW_DISTANCE = 250 -- mais longe que isto não é desenhado
 local BOLT_COLOR = Color3.fromRGB(255, 245, 160)
 local BOLT_SECONDS = 0.3
@@ -37,23 +36,17 @@ local function addBolt(spot: Vector3, parent: Instance)
 	end
 end
 
-function LightningView.show(landsAt: number, spots: { Vector3 })
+function LightningView.show(landsAt: number, spot: Vector3)
+	if (spot - Workspace.CurrentCamera.CFrame.Position).Magnitude > VIEW_DISTANCE then
+		return
+	end
 	local folder = Instance.new("Folder")
 	folder.Name = "Lightning"
 	folder.Parent = Workspace
-	local near = {}
-	local viewer = Workspace.CurrentCamera.CFrame.Position
-	for _, spot in spots do
-		if (spot - viewer).Magnitude <= VIEW_DISTANCE then
-			table.insert(near, spot)
-			EffectParts.warning(spot, config.width, folder)
-		end
-	end
+	EffectParts.warning(spot, EventConfig.fury.width, folder)
 	task.wait(landsAt - Workspace:GetServerTimeNow())
 	folder:ClearAllChildren()
-	for _, spot in near do
-		addBolt(spot, folder)
-	end
+	addBolt(spot, folder)
 	task.wait(BOLT_SECONDS)
 	folder:Destroy()
 end

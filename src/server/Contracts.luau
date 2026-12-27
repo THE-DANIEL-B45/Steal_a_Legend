@@ -103,7 +103,7 @@ export type EggService = Service & {
 export type GuardianService = Service & {
 	eggStolen: (player: Player, regionId: number) -> (), -- roubo ou troca de dono; recuperar o próprio ovo não avisa
 	eggGone: (player: Player, regionId: number) -> (), -- ninho, zona segura ou saída
-	strike: (player: Player, direction: Vector3) -> (), -- raio: vale como golpe de guardião
+	strike: (player: Player, direction: Vector3) -> (), -- raio ou morcego: vale como golpe de guardião
 	resetAll: () -> (),
 }
 

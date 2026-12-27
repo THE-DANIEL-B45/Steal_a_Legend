@@ -465,10 +465,14 @@ Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amulet
 |---|---|---|
 | Espera: Medusa / Fúria / Eclipse | 15 / 4 / 6 min | GDD |
 | Duração da Fúria e do Eclipse | 60 s | GDD [TESTAR] |
-| Raios | 4 por região a cada 1 s, com aviso de 1,5 s | Provisório |
+| Raios | um por vez em cada região, a cada 0,5 a 1,8 s, com aviso de 1,5 s | Provisório |
 | Círculo do raio | 10 studs, com 8 livres até o próximo | Provisório |
 | Contador em destaque | últimos 30 s | Provisório |
 | Eclipse: escurecer e clarear | 2 s | Provisório |
+| Eclipse: visão | 28 studs em volta do personagem | Provisório |
+| Morcegos | 2 por região | GDD |
+| Morcego: velocidade / visão / acerto | 8 studs por segundo / 24 / 3 studs | Provisório |
+| Morcego: nasce longe dos jogadores | 40 studs, quando dá | Provisório |
 
 Filtro dos modificadores (`ModifierTint`): metade da cor original, metade da cor do modificador [TESTAR].
 

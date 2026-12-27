@@ -15,16 +15,23 @@ return table.freeze({
 
 	fury = table.freeze({
 		seconds = 60, -- decidido
-		intervalSeconds = 1, -- [TESTAR] entre um grupo de raios e o próximo
-		perRegion = 4, -- [TESTAR] raios de cada grupo, por região
+		-- Entre um raio e o próximo, em cada região; sorteado a cada raio. [TESTAR]
+		minIntervalSeconds = 0.5,
+		maxIntervalSeconds = 1.8,
 		markSeconds = 1.5, -- [TESTAR] do círculo no chão até o raio cair
 		width = 10, -- [TESTAR] diâmetro do círculo
 		gap = 8, -- [TESTAR] chão livre entre dois círculos: sempre há por onde passar
-		hitMargin = 0, -- além do círculo
 	}),
 
 	eclipse = table.freeze({
 		seconds = 60, -- decidido
 		fadeSeconds = 2, -- [TESTAR] para escurecer e para clarear
+		vision = 28, -- [TESTAR] studs que se enxerga em volta do personagem
+		batsPerRegion = 2, -- decidido
+		batSpeed = 8, -- [TESTAR] o jogador sem seguidor anda a 16
+		batSight = 24, -- [TESTAR] a esta distância, o morcego vai atrás do jogador
+		batHitDistance = 3, -- [TESTAR]
+		batSpawnDistance = 40, -- [TESTAR] do jogador mais próximo
+		batSteerSeconds = 0.5, -- [TESTAR] entre uma correção de rota e a próxima
 	}),
 })

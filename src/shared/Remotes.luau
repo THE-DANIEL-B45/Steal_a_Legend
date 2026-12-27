@@ -45,7 +45,8 @@ local EVENTS = {
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)
 	"EventChanged", -- (status: Types.EventStatus)
-	"LightningFalling", -- (landsAt: number, spots: { Vector3 }) raios da Fúria dos Deuses
+	"LightningFalling", -- (landsAt: number, spot: Vector3) um raio da Fúria dos Deuses
+	"BatsMoved", -- (bats: { BatMath.Bat }) todos os morcegos do Eclipse; vazia = acabou
 	"BossChanged", -- (status: Types.BossStatus)
 	"BossFight", -- (fight: Types.BossFight?) nil = acabou; só para quem luta, como os de baixo
 	"BossAttack", -- (attack: Types.BossAttack)

@@ -288,12 +288,14 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - O HUD mostra o próximo evento e quanto falta. Eventos podem acontecer junto com a noite.
 
 ### Fúria dos Deuses
-- Dura **1 minuto** **[TESTAR]**. Caem raios em pontos sorteados do corredor inteiro. Um círculo no chão mostra cada ponto 1,5 segundo antes **[TESTAR]**, e sempre sobra chão livre entre os círculos para desviar.
+- Dura **1 minuto** **[TESTAR]**. Caem raios em pontos sorteados do corredor inteiro, um de cada vez em cada região, com 0,5 a 1,8 s entre um e outro **[TESTAR]**. Um círculo no chão mostra cada ponto 1,5 segundo antes **[TESTAR]**, e sempre sobra chão livre entre os círculos para desviar.
 - Um raio vale como um golpe de guardião: derruba e solta o ovo, e o **segundo golpe devolve o ovo ao ninho**, somando raios e guardião. Quem está caído, acabou de se levantar (2 s) ou está no tutorial não é atingido.
 - No começo, todos os ovos nos ninhos sobem **1 raridade** e continuam assim depois do evento. Mítico não sobe.
 
 ### Eclipse
-- Dura **1 minuto** **[TESTAR]**. Tudo fica escuro e azulado, e cada jogador ganha uma lanterna que não ocupa a mão.
+- Dura **1 minuto** **[TESTAR]**. O jogador fica **quase cego**: tudo escurece e ele só enxerga uns 28 studs em volta do personagem **[TESTAR]**. Não há lanterna.
+- **Morcegos:** 2 em cada região, só durante o Eclipse, com olhos vermelhos e brilhantes que aparecem na escuridão antes do corpo. Voam devagar (metade da velocidade de quem anda) e vão atrás de quem chega perto **[TESTAR]**.
+- Encostar em um morcego vale como um **golpe de guardião**, com as mesmas regras do raio. Ele some, e outro nasce em um ponto sorteado da mesma região, longe dos jogadores.
 - No começo, todos os ovos nos ninhos sobem **1 modificador** e continuam assim depois do evento. Divino não sobe.
 
 Se a noite renovar os ovos no meio de um desses dois eventos, os novos também sobem.
@@ -391,7 +393,7 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 - Só na zona segura e depois do tutorial. Perto de outro jogador, **E** envia o pedido, e ele aceita ou recusa.
 - A tela mostra os dois nomes, 6 espaços de cada lado e todas as criaturas do jogador, da base e da mochila.
 - Os dois confirmam. Começa uma contagem de **10 segundos** com o aviso "Cuidado: a troca é irreversível" e um botão de cancelar. Qualquer mudança na oferta desfaz as confirmações.
-- **Limite de região:** só dá para receber criaturas de até **1 região à frente** da mais distante que o jogador já alcançou, mesmo que tenha feito rebirth depois.
+- **Limite de região:** só dá para receber criaturas de até **1 região à frente** da mais distante que o jogador já alcançou, mesmo que tenha feito rebirth depois. Região alcançada é a mais distante de onde ele já **levou um ovo até a base**.
 - Ficam fora: ovos, diamantes e a Fênix Celestial. Uma criatura recebida em troca não dá o prêmio do Índice.
 - O servidor confere tudo de novo no fim e salva os dois jogadores juntos.
 
@@ -546,6 +548,7 @@ Toda ação precisa de uma reação visual e sonora.
 | Coletar dinheiro | Moedas voando e número na tela |
 | Noite | Sino, escurecimento e paredão |
 | Parry | Bolha azul em volta do jogador; ao defender, brilho dourado, faíscas e som de metal |
+| Morcego do Eclipse | Olhos vermelhos brilhantes, asas batendo e uma nuvem ao sumir |
 | Raio da Fúria dos Deuses | Círculo no chão, clarão e trovão |
 | Fusão | As duas criaturas se juntam em um clarão |
 

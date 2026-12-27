@@ -1,6 +1,7 @@
 --!strict
 -- Luz do dia, da noite e do Eclipse. Cada cliente calcula a sua pelo horário que o servidor avisa.
 local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -25,10 +26,13 @@ local NIGHT: Light = {
 
 local ECLIPSE: Light = {
 	Brightness = 0.4,
-	Ambient = Color3.fromRGB(34, 62, 150),
-	OutdoorAmbient = Color3.fromRGB(34, 62, 150),
-	ExposureCompensation = 0,
+	-- Claro de perto: quem esconde o resto é a neblina.
+	Ambient = Color3.fromRGB(105, 120, 165),
+	OutdoorAmbient = Color3.fromRGB(105, 120, 165),
+	ExposureCompensation = 0.3,
 }
+local FOG_COLOR = Color3.fromRGB(3, 4, 10)
+local CLEAR_DISTANCE = 600 -- da neblina, no começo e no fim do Eclipse
 
 local Sky = {}
 
@@ -38,6 +42,9 @@ local isNight = false
 local changesAt: number?
 local eclipse: { startsAt: number, endsAt: number }?
 local shown = ""
+local blind = false
+local atmosphere: Atmosphere?
+local stars = 0
 
 local function mix(from: Light, to: Light, amount: number): Light
 	return {
@@ -64,6 +71,42 @@ local function draw(darkness: number, dawning: boolean, covered: number)
 	Lighting.ExposureCompensation = light.ExposureCompensation
 end
 
+-- Com uma Atmosphere, o Roblox ignora a neblina comum: ela sai durante o Eclipse.
+local function setBlind(value: boolean)
+	if blind == value then
+		return
+	end
+	blind = value
+	local sky = Lighting:FindFirstChildOfClass("Sky")
+	if sky then
+		stars = if value then sky.StarCount else stars
+		sky.StarCount = if value then 0 else stars
+		sky.CelestialBodiesShown = not value
+	end
+	if value then
+		atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
+		Lighting.FogColor = FOG_COLOR
+	else
+		Lighting.FogStart = 0
+		Lighting.FogEnd = 100000
+	end
+	if atmosphere then
+		atmosphere.Parent = if value then nil else Lighting
+	end
+end
+
+-- A neblina conta da câmera: afastar o zoom não pode esconder o próprio personagem nem mostrar mais longe.
+local function drawFog(covered: number)
+	local character = Players.LocalPlayer.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local toCharacter = if root and root:IsA("BasePart")
+		then (root.Position - Workspace.CurrentCamera.CFrame.Position).Magnitude
+		else 0
+	local vision = EventConfig.eclipse.vision
+	Lighting.FogStart = toCharacter
+	Lighting.FogEnd = toCharacter + vision * (CLEAR_DISTANCE / vision) ^ (1 - covered)
+end
+
 function Sky.start()
 	dayClock = Lighting.ClockTime
 	day = {
@@ -72,7 +115,7 @@ function Sky.start()
 		OutdoorAmbient = Lighting.OutdoorAmbient,
 		ExposureCompensation = Lighting.ExposureCompensation,
 	}
-	RunService.Heartbeat:Connect(function()
+	RunService.PreRender:Connect(function()
 		if changesAt then
 			local now = Workspace:GetServerTimeNow()
 			local darkness, dawning = Formulas.nightDarkness(isNight, changesAt - now)
@@ -83,6 +126,10 @@ function Sky.start()
 			if description ~= shown then
 				shown = description
 				draw(darkness, dawning, covered)
+			end
+			setBlind(covered > 0)
+			if blind then
+				drawFog(covered)
 			end
 		end
 	end)
