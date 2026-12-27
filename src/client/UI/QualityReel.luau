@@ -1,6 +1,7 @@
 --!strict
 -- Roleta de qualidade, à direita da criatura que nasceu. O servidor já sorteou: ela só revela.
--- As faixas passam em ordem fixa, com a chance real de cada qualidade escrita nelas.
+-- As faixas passam em ordem fixa, cada qualidade com a sua ilustração (tools/desenhar_roleta.mjs).
+local ContentProvider = game:GetService("ContentProvider")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
@@ -22,21 +23,30 @@ local Kit = require(script.Parent.Kit)
 local StudUI = require(script.Parent:WaitForChild("StudUI"))
 
 -- Medidas em uma tela com 980 de altura.
-local SIDE = Vector2.new(600, 920)
-local PANEL = Vector2.new(500, 540)
-local INSET = 16
-local STRIP = 100
-local STEP = STRIP + 10
+local SIDE = Vector2.new(620, 940)
+local PANEL = Vector2.new(490, 570)
+local TOP = 172 -- onde a moldura começa
+local BORDER = 20 -- metal em volta
+local STRIP = Vector2.new(434, 104)
+local STEP = 92
+local GAP = 40 -- espaço a mais em volta da faixa do meio, para a moldura dourada
+local SMALL = 0.8 -- faixas fora do meio
+-- Moldura dourada: aberta enquanto a roleta gira, abre mais um pouco e fecha justa na faixa sorteada.
+local OPEN = UDim2.fromOffset(STRIP.X + 50, STRIP.Y + 50)
+local WIDER = UDim2.fromOffset(STRIP.X + 84, STRIP.Y + 84)
+local SHUT = UDim2.fromOffset(STRIP.X, STRIP.Y)
+local WIDEN = TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local SNAP = TweenInfo.new(0.09, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 local LAST = 3 -- faixas depois da sorteada, para a roleta não acabar no vazio
 local TICK_SOUND = "rbxasset://sounds/volume_slider.ogg"
 
 local rgb = Color3.fromRGB
 local DARK = NameTagConfig.outline
-local GOLD = rgb(255, 208, 40)
+local NIGHT = rgb(15, 17, 30)
 local POP = TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 local CLOSE = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 
-type Strip = { frame: Frame, shade: Frame, scale: UIScale, quality: EggConfig.Quality }
+type Strip = { frame: Frame, shade: Frame, scale: UIScale, name: UIScale, quality: EggConfig.Quality }
 
 local QualityReel = {}
 
@@ -45,13 +55,16 @@ local side: Frame
 local sideScale: UIScale -- entrada e saída
 local panel: Frame
 local reel: Frame
+local panelScale: UIScale
 local selector: Frame
 local selectorScale: UIScale
-local selectorStroke: UIStroke
+local halo: UIStroke
+local flash: Frame -- clarão na faixa, no encaixe
+local rays: ImageLabel
 local effects: Frame
 local multiplierLabel: TextLabel
 local multiplierScale: UIScale
-local skipButton: ImageButton
+local skipLabel: TextLabel
 local info: Frame
 local rarityLabel: TextLabel
 local nameLabel: TextLabel
@@ -64,6 +77,7 @@ local cheerTop: TextLabel
 local cheerName: TextLabel
 local cheerOdds: TextLabel
 local tick: Sound
+local lockSounds: { Sound } = {}
 
 local strips: { Strip } = {}
 local current: Types.Creature?
@@ -118,59 +132,136 @@ local function centeredText(parent: Instance, text: string, size: number, colors
 	return label
 end
 
+local function setGradient(object: GuiObject, colors: { Color3 }, rotation: number): UIGradient
+	local gradient = Instance.new("UIGradient")
+	gradient.Color = if #colors == 2
+		then ColorSequence.new(colors[1], colors[2])
+		else ColorSequence.new({
+			ColorSequenceKeypoint.new(0, colors[1]),
+			ColorSequenceKeypoint.new(0.5, colors[2]),
+			ColorSequenceKeypoint.new(1, colors[3]),
+		})
+	gradient.Rotation = rotation
+	object.BackgroundColor3 = Color3.new(1, 1, 1)
+	object.BackgroundTransparency = 0
+	gradient.Parent = object
+	return gradient
+end
+
+local function newImage(parent: Instance, name: string, image: string, size: UDim2, position: UDim2): ImageLabel
+	local label = Instance.new("ImageLabel")
+	label.Name = name
+	label.BackgroundTransparency = 1
+	label.Image = image
+	label.AnchorPoint = Vector2.new(0.5, 0.5)
+	label.Size = size
+	label.Position = position
+	label.Parent = parent
+	return label
+end
+
 -- Escurece as pontas da roleta.
 local function addFade(rotation: number, y: number)
-	local fade = newFrame(reel, "Fade", UDim2.new(1, 0, 0.3, 0), UDim2.fromScale(0.5, y))
-	fade.BackgroundColor3 = rgb(16, 18, 30)
+	local fade = newFrame(reel, "Fade", UDim2.new(1, 0, 0.34, 0), UDim2.fromScale(0.5, y))
+	fade.BackgroundColor3 = NIGHT
 	fade.BackgroundTransparency = 0
 	fade.ZIndex = 5
 	local gradient = Instance.new("UIGradient")
 	gradient.Rotation = rotation
-	gradient.Transparency = NumberSequence.new(0, 1)
+	gradient.Transparency = NumberSequence.new(0.1, 1)
 	gradient.Parent = fade
 end
 
-local function createReel()
-	panel = newFrame(side, "Panel", UDim2.fromOffset(PANEL.X, PANEL.Y), UDim2.new(0.5, 0, 0, 180 + PANEL.Y / 2))
-	panel.BackgroundColor3 = Color3.new(1, 1, 1)
-	panel.BackgroundTransparency = 0
-	corner(panel, 38)
-	stroke(panel, DARK, 7)
-	local metal = Instance.new("UIGradient")
-	metal.Color = ColorSequence.new(rgb(255, 255, 255), rgb(190, 198, 222))
-	metal.Rotation = 90
-	metal.Parent = panel
+-- Moldura de metal: contorno escuro, borda clara com reflexo e fundo de vidro escuro.
+local function createFrame()
+	panel = newFrame(side, "Panel", UDim2.fromOffset(PANEL.X, PANEL.Y), UDim2.new(0.5, 0, 0, TOP + PANEL.Y / 2))
+	setGradient(panel, { rgb(255, 255, 255), rgb(214, 220, 238), rgb(255, 255, 255) }, 90)
+	corner(panel, 56)
+	stroke(panel, DARK, 8)
+	panelScale = newScale(panel)
 
-	local back = newFrame(panel, "Back", UDim2.new(1, -INSET * 2, 1, -INSET * 2), UDim2.fromScale(0.5, 0.5))
-	back.BackgroundColor3 = rgb(16, 18, 30)
-	back.BackgroundTransparency = 0
-	corner(back, 24)
-	stroke(back, DARK, 4)
+	local lip = newFrame(panel, "Lip", UDim2.new(1, -BORDER * 2 + 12, 1, -BORDER * 2 + 12), UDim2.fromScale(0.5, 0.5))
+	setGradient(lip, { rgb(120, 130, 164), rgb(178, 186, 214) }, 90)
+	corner(lip, 44)
 
-	reel = newFrame(back, "Reel", UDim2.new(1, -20, 1, -20), UDim2.fromScale(0.5, 0.5))
+	local back = newFrame(panel, "Back", UDim2.new(1, -BORDER * 2, 1, -BORDER * 2), UDim2.fromScale(0.5, 0.5))
+	setGradient(back, { rgb(74, 82, 112), rgb(28, 31, 50), rgb(58, 65, 92) }, 90)
+	corner(back, 38)
+	stroke(back, DARK, 5)
+
+	reel = newFrame(back, "Reel", UDim2.new(1, -8, 1, -16), UDim2.fromScale(0.5, 0.5))
 	reel.ClipsDescendants = true
-	addFade(90, 0.15)
-	addFade(-90, 0.85)
+	addFade(90, 0.17)
+	addFade(-90, 0.83)
+end
 
-	selector = newFrame(panel, "Selector", UDim2.new(1, 34, 0, STRIP + 22), UDim2.fromScale(0.5, 0.5))
+-- Moldura dourada vazada, com uma seta de cada lado. O tamanho é o do buraco: o metal fica todo para fora.
+local function createSelector()
+	selector = newFrame(panel, "Selector", OPEN, UDim2.fromScale(0.5, 0.5))
 	selector.ZIndex = 6
-	corner(selector, 18)
-	selectorStroke = stroke(selector, GOLD, 9)
 	selectorScale = newScale(selector)
-	local edge = newFrame(selector, "Edge", UDim2.new(1, 18, 1, 18), UDim2.fromScale(0.5, 0.5))
-	corner(edge, 26)
-	stroke(edge, DARK, 4)
+	-- Um contorno em volta do buraco, a `distance` dele.
+	local function ring(name: string, distance: number, thickness: number, color: Color3): UIStroke
+		local frame = newFrame(selector, name, UDim2.new(1, distance * 2, 1, distance * 2), UDim2.fromScale(0.5, 0.5))
+		corner(frame, 12 + distance)
+		return stroke(frame, color, thickness)
+	end
+	halo = ring("Halo", 24, 16, Color3.new(1, 1, 1))
+	ring("Outline", 0, 27, DARK)
+	local gold = Instance.new("UIGradient")
+	gold.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, rgb(255, 240, 110)),
+		ColorSequenceKeypoint.new(0.5, rgb(255, 208, 25)),
+		ColorSequenceKeypoint.new(1, rgb(244, 156, 0)),
+	})
+	gold.Rotation = 90
+	gold.Parent = ring("Gold", 4, 18, Color3.new(1, 1, 1))
+	ring("Shine", 14, 3, rgb(255, 252, 205)).Transparency = 0.15
+
+	flash = newFrame(selector, "Flash", UDim2.fromScale(1, 1), UDim2.fromScale(0.5, 0.5))
+	flash.BackgroundColor3 = Color3.new(1, 1, 1)
+	corner(flash, 12)
 	for _, x in { 0, 1 } do
-		-- Metade do losango fica para fora: vira uma seta.
-		local arrow = newFrame(selector, "Arrow", UDim2.fromOffset(34, 34), UDim2.new(x, if x == 0 then -14 else 14, 0.5, 0))
-		arrow.Rotation = 45
-		arrow.BackgroundColor3 = GOLD
-		arrow.BackgroundTransparency = 0
-		arrow.ZIndex = 7
-		stroke(arrow, DARK, 4)
+		local arrow = newImage(
+			selector,
+			"Arrow",
+			HatchShowConfig.images.arrow,
+			UDim2.fromOffset(92, 92),
+			UDim2.new(x, if x == 0 then -40 else 40, 0.5, 0)
+		)
+		arrow.Rotation = x * 180
+		arrow.ZIndex = 8
 	end
 	effects = newFrame(panel, "Effects", UDim2.fromScale(1, 1), UDim2.fromScale(0.5, 0.5))
-	effects.ZIndex = 8
+	effects.ZIndex = 9
+end
+
+local function createSkip()
+	local button = Instance.new("ImageButton")
+	button.Name = "Skip"
+	button.AutoButtonColor = false
+	button.AnchorPoint = Vector2.new(0.5, 0.5)
+	button.Size = UDim2.fromOffset(290, 92)
+	button.Position = UDim2.new(0.5, 0, 0, TOP + PANEL.Y + 86)
+	button.BorderSizePixel = 0
+	setGradient(button, { rgb(255, 255, 255), rgb(176, 186, 214) }, 90)
+	corner(button, 24)
+	stroke(button, DARK, 6)
+	local face = newFrame(button, "Face", UDim2.new(1, -14, 1, -14), UDim2.fromScale(0.5, 0.5))
+	setGradient(face, { rgb(82, 92, 132), rgb(40, 45, 72) }, 90)
+	corner(face, 17)
+	stroke(face, DARK, 3)
+	local gloss = newFrame(face, "Gloss", UDim2.new(1, -14, 0, 22), UDim2.new(0.5, 0, 0, 17))
+	gloss.BackgroundColor3 = Color3.new(1, 1, 1)
+	gloss.BackgroundTransparency = 0.84
+	corner(gloss, 11)
+	skipLabel = centeredText(face, "PULAR", 46, HudKit.colors.white, UDim2.fromScale(0.5, 0.5))
+	skipLabel.ZIndex = 2
+	button.Parent = side
+	HudKit.bounce(button, button)
+	button.Activated:Connect(function()
+		skipped = true
+	end)
 end
 
 local function createInfo()
@@ -194,7 +285,7 @@ end
 local function createCheer()
 	cheer = newFrame(side, "Cheer", UDim2.fromOffset(340, 210), UDim2.fromScale(0, 0))
 	cheer.Rotation = -6
-	cheer.ZIndex = 9
+	cheer.ZIndex = 10
 	cheerScale = newScale(cheer)
 	cheerTop = centeredText(cheer, "", 50, HudKit.colors.white, UDim2.fromScale(0.5, 0.16))
 	cheerName = centeredText(cheer, "", 74, HudKit.colors.white, UDim2.fromScale(0.5, 0.5))
@@ -209,7 +300,7 @@ local function place()
 	side.AnchorPoint = if wide then Vector2.new(0.5, 0.5) else Vector2.new(0.5, 1)
 	side.Position = if wide then UDim2.fromScale(0.74, 0.5) else UDim2.fromScale(0.5, 0.99)
 	info.Position = if wide then UDim2.fromScale(0.27, 0.05) else UDim2.fromScale(0.5, 0.03)
-	cheer.Position = if wide then UDim2.new(0, -90, 0, 180 + PANEL.Y / 2) else UDim2.new(0.5, 0, 0, 40)
+	cheer.Position = if wide then UDim2.new(0, -112, 0, TOP + PANEL.Y / 2) else UDim2.new(0.5, 0, 0, 40)
 end
 
 function QualityReel.start()
@@ -224,23 +315,18 @@ function QualityReel.start()
 
 	-- Os filhos vão no conteúdo, que tem a própria escala de entrada.
 	side = content
+	rays = StudUI.Sunburst(side, UDim2.fromOffset(1150, 1150), {
+		Position = UDim2.new(0.5, 0, 0, TOP + PANEL.Y / 2),
+		Transparency = 1,
+		ZIndex = 0,
+	})
 	multiplierLabel = centeredText(side, "", 100, HudKit.colors.white, UDim2.new(0.5, 0, 0, 62))
 	multiplierScale = newScale(multiplierLabel)
 	centeredText(side, "Multiplicador de renda", 36, HudKit.colors.white, UDim2.new(0.5, 0, 0, 134))
-	createReel()
+	createFrame()
+	createSelector()
 	createCheer()
-	skipButton = StudUI.Button(side, {
-		Theme = "gray",
-		Style = "Chunky",
-		Size = Vector2.new(270, 92),
-		Position = UDim2.new(0.5, 0, 0, 180 + PANEL.Y + 96),
-		Text = "PULAR",
-		FixedTextSize = 44,
-	})
-	HudKit.bounce(skipButton, skipButton)
-	skipButton.Activated:Connect(function()
-		skipped = true
-	end)
+	createSkip()
 	side = holder
 	createInfo()
 	HudKit.onResize(place)
@@ -250,30 +336,46 @@ function QualityReel.start()
 	tick.SoundId = TICK_SOUND
 	tick.Volume = 0.35
 	tick.Parent = SoundService
+
+	-- O "tchim" do encaixe: um clique de metal e um toque agudo por cima.
+	for _, config in HatchShowConfig.lockSounds do
+		local sound = Instance.new("Sound")
+		sound.Name = "ReelLock"
+		sound.SoundId = config.id
+		sound.Volume = config.volume
+		sound.PlaybackSpeed = config.speed
+		sound.Parent = SoundService
+		table.insert(lockSounds, sound)
+	end
+
+	-- Baixa os sons e as ilustrações antes do primeiro ovo.
+	task.spawn(function()
+		local images: { any } = { tick, table.unpack(lockSounds) }
+		for _, group in { HatchShowConfig.images, HatchShowConfig.strips } :: { { [string]: string } } do
+			for _, image in group do
+				table.insert(images, image)
+			end
+		end
+		ContentProvider:PreloadAsync(images)
+	end)
 end
 
 local function addStrip(index: number, quality: EggConfig.Quality)
-	local frame = newFrame(reel, `Strip{index}`, UDim2.new(1, 0, 0, STRIP), UDim2.fromScale(0.5, 0.5))
-	frame.BackgroundColor3 = Color3.new(1, 1, 1)
+	local frame = newFrame(reel, `Strip{index}`, UDim2.fromOffset(STRIP.X, STRIP.Y), UDim2.fromScale(0.5, 0.5))
+	-- A cor aparece enquanto a ilustração não chega.
+	frame.BackgroundColor3 = NameTagConfig.qualities[quality.id][2]
 	frame.BackgroundTransparency = 0
-	corner(frame, 12)
-	local colors = NameTagConfig.qualities[quality.id]
-	local fill = Instance.new("UIGradient")
-	fill.Color = ColorSequence.new(colors[1], colors[#colors])
-	fill.Rotation = 90
-	fill.Parent = frame
-	-- Brilho na metade de cima.
-	local gloss = newFrame(frame, "Gloss", UDim2.new(1, -12, 0.36, 0), UDim2.fromScale(0.5, 0.25))
-	gloss.BackgroundColor3 = Color3.new(1, 1, 1)
-	gloss.BackgroundTransparency = 0.72
-	corner(gloss, 10)
-	centeredText(frame, quality.id, 52, HudKit.colors.white, UDim2.fromScale(0.5, 0.42))
-	centeredText(frame, Format.percent(quality.chance), 24, HudKit.colors.white, UDim2.fromScale(0.5, 0.82))
+	corner(frame, 10)
+	stroke(frame, DARK, 4)
+	local art = newImage(frame, "Art", HatchShowConfig.strips[quality.id], UDim2.fromScale(1, 1), UDim2.fromScale(0.5, 0.5))
+	corner(art, 10)
+	local label = centeredText(frame, quality.id, 58, HudKit.colors.white, UDim2.fromScale(0.5, 0.5))
+	label.ZIndex = 2
 	local shade = newFrame(frame, "Shade", UDim2.fromScale(1, 1), UDim2.fromScale(0.5, 0.5))
-	shade.BackgroundColor3 = rgb(16, 18, 30)
+	shade.BackgroundColor3 = NIGHT
 	shade.ZIndex = 4
-	corner(shade, 12)
-	strips[index] = { frame = frame, shade = shade, scale = newScale(frame), quality = quality }
+	corner(shade, 10)
+	strips[index] = { frame = frame, shade = shade, scale = newScale(frame), name = newScale(label), quality = quality }
 end
 
 -- `position`: a faixa que está no meio, com casas decimais.
@@ -281,12 +383,13 @@ local function draw(position: number)
 	for index, strip in strips do
 		local offset = index - position
 		local distance = math.abs(offset)
-		strip.frame.Visible = distance < 3.2
+		strip.frame.Visible = distance < 3.4
 		if strip.frame.Visible then
-			strip.frame.Position = UDim2.new(0.5, 0, 0.5, offset * STEP)
 			local far = math.min(distance, 1)
-			strip.scale.Scale = 1 - 0.14 * far
-			strip.shade.BackgroundTransparency = 1 - 0.5 * far
+			strip.frame.Position = UDim2.new(0.5, 0, 0.5, offset * STEP + math.sign(offset) * far * GAP)
+			strip.scale.Scale = 1 - (1 - SMALL) * far
+			strip.shade.BackgroundTransparency = 1 - 0.42 * far
+			strip.frame.ZIndex = if distance < 0.5 then 2 else 1
 		end
 	end
 end
@@ -343,29 +446,64 @@ function QualityReel.open(creature: Types.Creature)
 	incomeLabel.Visible = false
 	newLabel.Visible = false
 	cheer.Visible = false
-	selectorStroke.Color = GOLD
-	StudUI.SetButtonText(skipButton, "PULAR")
+	halo.Transparency = 1
+	selector.Size = OPEN
+	rays.ImageTransparency = 1
+	skipLabel.Text = "PULAR"
 
 	screen.Enabled = true
 	pop(sideScale, 0.6)
 end
 
+-- Brilhos que piscam em volta da faixa sorteada.
+local function twinkle(colors: { Color3 }, count: number)
+	local random = Random.new()
+	for index = 1, count do
+		local position = UDim2.new(random:NextNumber(-0.08, 1.08), 0, 0.5, random:NextNumber(-150, 150))
+		local star = newImage(effects, "Star", HatchShowConfig.images.sparkle, UDim2.new(), position)
+		star.ImageColor3 = if index % 2 == 0 then Color3.new(1, 1, 1) else colors[1]
+		star.Rotation = random:NextNumber(-20, 20)
+		local size = random:NextInteger(50, 110)
+		local grow = TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, true, random:NextNumber(0, 1.6))
+		local tween = TweenService:Create(star, grow, { Size = UDim2.fromOffset(size, size), Rotation = star.Rotation + 40 })
+		tween.Completed:Once(function()
+			star:Destroy()
+		end)
+		tween:Play()
+	end
+end
+
 local function burst(colors: { Color3 }, result: HatchShowConfig.Result)
 	local center = UDim2.fromScale(0.5, 0.5)
-	for index = 1, result.rings do
-		local ring = newFrame(effects, "Ring", UDim2.fromOffset(260, 260), center)
-		corner(ring, 1000)
-		local line = stroke(ring, colors[1]:Lerp(Color3.new(1, 1, 1), 0.25), 26)
-		local size = 620 + index * 90
-		local info2 = TweenInfo.new(0.75, Enum.EasingStyle.Quart, Enum.EasingDirection.Out, 0, false, (index - 1) * 0.13)
-		line.Transparency = if index == 1 then 0 else 0.35
-		TweenService:Create(ring, info2, { Size = UDim2.fromOffset(size, size) }):Play()
-		local fade = TweenService:Create(line, info2, { Transparency = 1, Thickness = 3 })
+	local tint = colors[1]:Lerp(Color3.new(1, 1, 1), 0.15)
+	-- O primeiro anel para em volta da roleta e some devagar; os outros abrem e passam.
+	for index = 1, result.rings + 1 do
+		local ring = newImage(effects, "Ring", HatchShowConfig.images.ring, UDim2.fromOffset(180, 180), center)
+		ring.ImageColor3 = tint
+		local stays = index == 1
+		local size = if stays then 690 else 800 + index * 130
+		local delay = (index - 1) * 0.14
+		local open = TweenInfo.new(
+			if stays then 0.45 else 0.85,
+			if stays then Enum.EasingStyle.Back else Enum.EasingStyle.Quart,
+			Enum.EasingDirection.Out,
+			0,
+			false,
+			delay
+		)
+		ring.ImageTransparency = if stays then 0.05 else 0.4
+		TweenService:Create(ring, open, { Size = UDim2.fromOffset(size, size) }):Play()
+		local fade = TweenService:Create(
+			ring,
+			if stays then TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, 0.7) else open,
+			{ ImageTransparency = 1 }
+		)
 		fade.Completed:Once(function()
 			ring:Destroy()
 		end)
 		fade:Play()
 	end
+	twinkle(colors, 6 + result.rings * 4)
 	local random = Random.new()
 	for index = 1, result.confetti do
 		local bit = newFrame(effects, "Confetti", UDim2.fromOffset(random:NextInteger(12, 24), random:NextInteger(12, 24)), center)
@@ -397,14 +535,26 @@ local function land(creature: Types.Creature, isNew: boolean)
 	local result = HatchShowConfig.results[quality.id]
 	setMultiplier(quality)
 	pop(multiplierScale, 1.6)
-	selectorStroke.Color = colors[1]
-	pop(selectorScale, 1.18)
+	halo.Color = colors[1]
+	halo.Transparency = 0
+	TweenService:Create(halo, TweenInfo.new(0.6), { Transparency = 0.45 }):Play()
+	rays.ImageColor3 = colors[1]
+	TweenService:Create(rays, TweenInfo.new(0.4), { ImageTransparency = 0.45 }):Play()
+	pop(strips[#strips - LAST].name, 1.45)
+	pop(selectorScale, 0.93) -- aperta e volta
+	pop(panelScale, 1.05)
+	flash.BackgroundTransparency = 0
+	TweenService:Create(flash, TweenInfo.new(0.4), { BackgroundTransparency = 1 }):Play()
+	for _, sound in lockSounds do
+		sound:Play()
+	end
 	burst(colors, result)
 
 	cheerTop.Text = result.cheer
 	cheerName.Text = `{quality.id}!`
 	TextStyle.setColors(cheerName, colors)
-	cheerOdds.Text = Format.percent(quality.chance)
+	-- "1 em 4", e "1 em 1.7" na mais comum.
+	cheerOdds.Text = `1 em {string.gsub(string.format("%.1f", 1 / quality.chance), "%.0$", "")}`
 	cheer.Visible = true
 	pop(cheerScale, 0.2)
 
@@ -413,7 +563,7 @@ local function land(creature: Types.Creature, isNew: boolean)
 	incomeLabel.Text = `${Format.number(income)}/s`
 	incomeLabel.Visible = true
 	newLabel.Visible = isNew
-	StudUI.SetButtonText(skipButton, "CONTINUAR")
+	skipLabel.Text = "CONTINUAR"
 end
 
 -- Gira até a qualidade sorteada. Espera acabar; `isCancelled` interrompe.
@@ -436,6 +586,7 @@ function QualityReel.spin(isNew: boolean, isCancelled: () -> boolean)
 			elapsed, total = 0, math.min(HatchShowConfig.skipSeconds, total - elapsed)
 		end
 		local progress = math.clamp(elapsed / math.max(total, 1e-3), 0, 1)
+		rays.Rotation = elapsed * 25 % 360
 		position = from + (goal - from) * (1 - (1 - progress) ^ 4)
 		draw(position)
 		local middle = math.round(position)
@@ -449,6 +600,14 @@ function QualityReel.spin(isNew: boolean, isCancelled: () -> boolean)
 		end
 	end
 	draw(goal)
+	-- Abre um pouco mais e fecha de uma vez.
+	for _, step in { { info = WIDEN, size = WIDER }, { info = SNAP, size = SHUT } } do
+		TweenService:Create(selector, step.info, { Size = step.size }):Play()
+		task.wait(step.info.Time)
+		if isCancelled() then
+			return
+		end
+	end
 	skipped = false
 	land(creature, isNew)
 end
@@ -457,7 +616,7 @@ end
 function QualityReel.hold(isCancelled: () -> boolean)
 	local untilTime = os.clock() + HatchShowConfig.resultSeconds
 	while os.clock() < untilTime and not skipped and not isCancelled() do
-		RunService.RenderStepped:Wait()
+		rays.Rotation += RunService.RenderStepped:Wait() * 25
 	end
 end
 

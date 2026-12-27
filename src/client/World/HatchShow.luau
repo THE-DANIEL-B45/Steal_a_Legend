@@ -278,7 +278,7 @@ local function getCloseUp(current: Show, direction: Vector3, camera: Camera): CF
 	return CFrame.lookAt(from, center) * CFrame.new(shift)
 end
 
--- Esconde a tela principal, a mochila e os textos dos outros slots. Devolve a função que mostra de novo.
+-- Esconde a tela principal, a mochila e os textos em cima das criaturas e do próprio jogador. Devolve a função que mostra de novo.
 local function hideScreens(): () -> ()
 	local hidden: { LayerCollector } = {}
 	local gui = player:WaitForChild("PlayerGui")
@@ -289,10 +289,12 @@ local function hideScreens(): () -> ()
 			table.insert(hidden, screen)
 		end
 	end
-	for _, tag in Workspace:WaitForChild("TempleItems"):GetDescendants() do
-		if tag:IsA("BillboardGui") and tag.Enabled then
-			tag.Enabled = false
-			table.insert(hidden, tag)
+	for _, place in { Workspace:FindFirstChild("TempleItems"), Workspace:FindFirstChild("Followers"), player.Character } :: { Instance } do
+		for _, tag in place:GetDescendants() do
+			if tag:IsA("BillboardGui") and tag.Enabled then
+				tag.Enabled = false
+				table.insert(hidden, tag)
+			end
 		end
 	end
 	local hadBackpack = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Backpack)
@@ -308,8 +310,9 @@ end
 local function setCharacterHidden(hidden: boolean)
 	local character = player.Character
 	for _, part in if character then character:GetDescendants() else {} do
-		if part:IsA("BasePart") then
-			part.LocalTransparencyModifier = if hidden then 1 else 0
+		-- Alguns acessórios soltam partículas.
+		if part:IsA("BasePart") or part:IsA("ParticleEmitter") then
+			(part :: any).LocalTransparencyModifier = if hidden then 1 else 0
 		end
 	end
 end

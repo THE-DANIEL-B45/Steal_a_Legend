@@ -34,6 +34,26 @@ return table.freeze({
 	skipSeconds = 0.35, -- o que resta do giro depois de apertar Pular
 	resultSeconds = 2.8, -- resultado na tela antes de fechar sozinha
 
+	-- "Tchim" da moldura fechando na qualidade: os dois tocam juntos.
+	lockSounds = {
+		{ id = "rbxassetid://9120101200", volume = 0.7, speed = 1.1 },
+		{ id = "rbxassetid://9116687128", volume = 0.45, speed = 1.5 },
+	},
+
+	-- Imagens da roleta, desenhadas por tools/desenhar_roleta.mjs. O anel e o brilho são brancos: o jogo pinta.
+	strips = {
+		["Normal"] = "rbxassetid://131655984523205",
+		["Bom"] = "rbxassetid://76085829657544",
+		["Ótimo"] = "rbxassetid://96014724088895",
+		["Perfeito"] = "rbxassetid://106589443796873",
+		["Imaculado"] = "rbxassetid://84610128303364",
+	} :: { [string]: string },
+	images = {
+		ring = "rbxassetid://107247606366978",
+		sparkle = "rbxassetid://81496727605514",
+		arrow = "rbxassetid://85034926872488",
+	},
+
 	results = {
 		["Normal"] = { cheer = "Boa!", confetti = 10, rings = 1, punch = 1 },
 		["Bom"] = { cheer = "Legal!", confetti = 18, rings = 1, punch = 2 },
