@@ -222,6 +222,10 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Comprar pela plaquinha e pela Loja, quando o passe estiver à venda.
 - [ ] [2+] Um jogador na luta (dia) e outro no mapa (noite) ao mesmo tempo.
 
+## Placa de Velocidade dos guardiões (27/12/2026)
+- [x] [Claude] As 7 placas mostram o requisito e mudam de cor com a Velocidade e com a criatura que segue.
+- [ ] [Você] Ler as placas no celular.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.

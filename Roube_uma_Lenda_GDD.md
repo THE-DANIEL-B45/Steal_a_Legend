@@ -210,6 +210,7 @@ A criatura seguidora **não** muda o andar. O multiplicador dela aparece ao lado
 
 ### Regra da perseguição
 - O guardião não tem uma velocidade fixa: cada um exige um **requisito de Velocidade**, comparado com a Velocidade já multiplicada pela criatura.
+- Uma placa ao lado de cada guardião mostra o requisito, com um ícone de tênis: **verde** para quem já tem a Velocidade, contando a criatura, e **vermelho** para quem não tem. Cada jogador vê a sua cor.
 - **Atingiu o requisito:** o guardião corre um pouco mais devagar que o jogador. Não alcança quem continua fugindo, mas alcança e golpeia quem para ou perde tempo.
 - **Abaixo do requisito:** o guardião se aproxima, e quanto maior a diferença, mais rápido ele chega.
 

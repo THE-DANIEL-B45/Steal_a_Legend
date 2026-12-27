@@ -440,6 +440,7 @@ local function buildCorridor(parent: Instance)
 			COLORS.guardianNest
 		)
 		guardianNest.CanCollide = false
+		folder:SetAttribute("GuardianCFrame", WorldService.getGuardianCFrame(regionId)) -- client/World/GuardianSigns
 	end
 
 	local endZ = -#RegionConfig * length

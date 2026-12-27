@@ -18,6 +18,7 @@ local Icons = require(UI:WaitForChild("Icons"))
 local MenuKit = require(UI:WaitForChild("MenuKit"))
 local Store = require(UI:WaitForChild("Store"))
 local findBase = require(UI:WaitForChild("findBase"))
+local WoodSign = require(script.Parent:WaitForChild("WoodSign"))
 
 local PASS_KEY = "autoCollect"
 
@@ -34,8 +35,6 @@ local SIGN_SIZE = Vector2.new(3.8, 2.3)
 local SIGN_HEIGHT = 1.3 -- do chão à borda de baixo
 local SIGN_PIXELS = 100 -- por stud
 local SIGN_DISTANCE = 45
-local WOOD = Color3.fromRGB(150, 96, 52)
-local DARK_WOOD = Color3.fromRGB(70, 42, 28)
 
 type Row = { frame: Frame, label: TextLabel, extra: TextLabel? }
 
@@ -111,47 +110,9 @@ local function createBoard()
 	boardGui.Parent = player:WaitForChild("PlayerGui")
 end
 
-local function addPart(name: string, size: Vector3, at: CFrame, color: Color3): Part
-	local part = Instance.new("Part")
-	part.Name = name
-	part.Anchored = true
-	part.CanCollide = false
-	part.CanTouch = false
-	part.Size = size
-	part.CFrame = at
-	part.Color = color
-	part.Material = Enum.Material.SmoothPlastic
-	part.Parent = sign
-	return part
-end
-
--- Montada em volta da origem, com o chão em Y = 0 e a frente para -Z.
 local function createSign()
-	sign = Instance.new("Model")
-	sign.Name = "AutoCollectSign"
-	local middle = SIGN_HEIGHT + SIGN_SIZE.Y / 2
-	local top = SIGN_HEIGHT + SIGN_SIZE.Y
-	addPart("Post", Vector3.new(0.45, SIGN_HEIGHT + 0.4, 0.4), CFrame.new(0, (SIGN_HEIGHT + 0.4) / 2, 0.25), WOOD)
-	local board = addPart("Board", Vector3.new(SIGN_SIZE.X, SIGN_SIZE.Y, 0.2), CFrame.new(0, middle, 0), DARK_WOOD)
-	for _, side in { -1, 1 } do
-		local x = side * (SIGN_SIZE.X / 2 + 0.05)
-		addPart("Frame", Vector3.new(0.3, SIGN_SIZE.Y + 0.4, 0.36), CFrame.new(x, middle, 0), WOOD)
-	end
-	for _, y in { SIGN_HEIGHT - 0.05, top + 0.05 } do
-		addPart("Frame", Vector3.new(SIGN_SIZE.X + 0.6, 0.3, 0.4), CFrame.new(0, y, 0), WOOD)
-	end
-	sign.WorldPivot = CFrame.identity
-
-	-- No PlayerGui, preso por Adornee: é assim que botões no mundo recebem cliques.
-	signGui = Instance.new("SurfaceGui")
-	signGui.Name = "AutoCollectSign"
-	signGui.ResetOnSpawn = false
-	signGui.Face = Enum.NormalId.Front
-	signGui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-	signGui.PixelsPerStud = SIGN_PIXELS
+	sign, signGui = WoodSign.create("AutoCollectSign", SIGN_SIZE, SIGN_HEIGHT, SIGN_PIXELS)
 	signGui.MaxDistance = SIGN_DISTANCE
-	signGui.LightInfluence = 0
-	signGui.Adornee = board
 	signGui.Enabled = false
 	local width = SIGN_SIZE.X * SIGN_PIXELS
 	MenuKit.text(signGui, "COLETA", { size = Vector2.new(width - 40, 56), at = Vector2.new(20, 14), max = 52 })
@@ -167,6 +128,7 @@ local function createSign()
 			Store.buy(PASS_KEY)
 		end,
 	})
+	-- No PlayerGui, preso por Adornee: é assim que botões no mundo recebem cliques.
 	signGui.Parent = player:WaitForChild("PlayerGui")
 end
 
