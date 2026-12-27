@@ -322,9 +322,8 @@ local function equipBest(player: Player): Types.Result
 	return { ok = true }
 end
 
-local function isNearShop(player: Player): boolean
-	local counter = services.WorldService.getShopCounter().Position
-	return isNear(player, counter, EconomyConfig.shopDistance + EconomyConfig.shopTolerance)
+local function isNearCounter(player: Player, counter: BasePart): boolean
+	return isNear(player, counter.Position, EconomyConfig.shopDistance + EconomyConfig.shopTolerance)
 end
 
 local function sellItem(player: Player, itemId: any): Types.Result
@@ -343,12 +342,40 @@ local function sellItem(player: Player, itemId: any): Types.Result
 	if services.TutorialService.isActive(player) then
 		return fail("Termine o tutorial para vender.")
 	end
-	if not isNearShop(player) then
+	if not isNearCounter(player, services.WorldService.getShopCounter()) then
 		return fail("Chegue mais perto da loja.")
 	end
 	data.items[item.id] = nil
 	syncTools(player, data)
 	services.EconomyService.addMoney(player, Formulas.itemSellValue(item))
+	return { ok = true }
+end
+
+-- Duas iguais da mochila viram uma, sem yield: o save nunca pega uma fusão pela metade.
+local function fuseCreatures(player: Player, firstId: any, secondId: any): Types.Result
+	local data = services.DataService.get(player)
+	if not data then
+		return fail("Seu progresso ainda está carregando.")
+	end
+	local first = if type(firstId) == "string" then data.items[firstId] else nil
+	local second = if type(secondId) == "string" then data.items[secondId] else nil
+	local result = if first and second then Formulas.fuse(first, second) else nil
+	if not first or not second or not result then
+		return fail("Essas duas não podem ser fundidas.")
+	end
+	if services.TutorialService.isActive(player) then
+		return fail("Termine o tutorial para fundir.")
+	end
+	if not isNearCounter(player, services.WorldService.getFusionCounter()) then
+		return fail("Chegue mais perto da máquina de fusão.")
+	end
+	-- Id novo: a mochila troca as duas Tools por outra.
+	result.id = HttpService:GenerateGUID(false)
+	data.items[first.id] = nil
+	data.items[second.id] = nil
+	data.items[result.id] = result
+	services.DataService.markChanged(player)
+	syncTools(player, data)
 	return { ok = true }
 end
 
@@ -385,6 +412,7 @@ function TempleService.start()
 	bindRemote("StoreCreature", storeCreature)
 	bindRemote("EquipBest", equipBest)
 	bindRemote("SellItem", sellItem)
+	bindRemote("FuseCreatures", fuseCreatures)
 	bindRemote("BuySlots", buySlots)
 	task.spawn(function()
 		while true do

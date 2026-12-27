@@ -87,10 +87,11 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Uma compra real de um pacote, quando estiverem à venda.
 
 ## Etapa 5: máquina de fusão
-- [ ] [Claude] 2 iguais viram 1 com o próximo modificador e a melhor qualidade das duas.
-- [ ] [Claude] As duas originais somem, e nada se perde se o jogador sair no meio.
-- [ ] [Claude] Recusa: criaturas diferentes, modificadores diferentes, Divino, Fênix, a mesma criatura duas vezes, criatura em slot.
-- [ ] [Claude] A criatura fundida rende mais que cada uma das duas usadas. (Por slot, a fusão sempre compensa. Somando as duas, Secreto + Secreto rende 4x e o Diamante, 3x: decidir na etapa se incomoda.)
+- [x] [Claude] 2 iguais viram 1 com o próximo modificador e a melhor qualidade das duas.
+- [x] [Claude] As duas originais somem, e um pedido duplo só funde uma vez.
+- [ ] [Claude] Nada se perde se o jogador sair no meio (conferido só no código: a troca não tem pausa).
+- [x] [Claude] Recusa: criaturas diferentes, modificadores diferentes, Divino, Fênix, a mesma criatura duas vezes, criatura em slot.
+- [x] [Claude] A criatura fundida rende mais que cada uma das duas usadas. Somar menos que as duas é aceito: decisão do dono.
 - [ ] [Você] A janela deixa claro o que se perde e o que se ganha.
 
 ## Etapa 6: eventos sorteados

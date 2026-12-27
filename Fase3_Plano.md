@@ -10,8 +10,8 @@ São 14 itens: os 13 da lista (havia dois números 11) e a renda multiplicada. F
 | 1 | Renda multiplicada e correções rápidas | Feito, aguardando feedback |
 | 2 | Parry | Feito, aguardando feedback |
 | 3 | Spawn e noite | Feito |
-| 4 | Diamantes e amuletos | Feito, aguardando feedback |
-| 5 | Máquina de fusão | A fazer |
+| 4 | Diamantes e amuletos | Feito |
+| 5 | Máquina de fusão | Feito, aguardando feedback |
 | 6 | Eventos sorteados | A fazer |
 | 7 | Trocas | A fazer |
 

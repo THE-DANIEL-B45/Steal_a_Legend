@@ -24,6 +24,7 @@ export type WorldService = Service & {
 	getShopCounter: () -> BasePart,
 	getBoard: () -> BasePart, -- placar de Velocidade; a face Back é a frente
 	getAmuletCounter: () -> BasePart,
+	getFusionCounter: () -> BasePart,
 	getPodium: () -> { BasePart }, -- degraus do 1º, do 2º e do 3º
 	getEggCFrames: (regionId: number) -> { CFrame },
 	getTutorialEggCFrame: (regionId: number) -> CFrame,

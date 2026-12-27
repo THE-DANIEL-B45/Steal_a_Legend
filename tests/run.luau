@@ -56,6 +56,29 @@ test("ovo é vendido como a criatura dele com qualidade Normal", function()
 	near(Formulas.itemSellValue({ kind = "creature", id = "a", creatureId = "x", regionId = 1, rarity = "Raro", modifier = "Diamante", quality = "Ótimo" } :: any), 450)
 end)
 
+test("fusão: duas iguais viram uma com o próximo modificador e a melhor qualidade", function()
+	local function make(id, modifier, quality, creatureId, slot): any
+		return { kind = "creature", id = id, creatureId = creatureId or "saci", regionId = 1, rarity = "Raro", modifier = modifier, quality = quality, slot = slot }
+	end
+	local list = EggConfig.modifiers
+	for index = 1, #list - 1 do
+		for _, order in { { "Normal", "Ótimo" }, { "Ótimo", "Normal" } } do
+			local a, b = make("a", list[index].id, order[1]), make("b", list[index].id, order[2])
+			local result = Formulas.fuse(a, b) :: any
+			assert(result.modifier == list[index + 1].id and result.quality == "Ótimo" and result.slot == nil)
+			assert(Formulas.itemSellValue(result) > math.max(Formulas.itemSellValue(a), Formulas.itemSellValue(b)))
+		end
+	end
+	local a = make("a", "Nenhum", "Normal")
+	assert(not Formulas.fuse(a, a), "a mesma")
+	assert(not Formulas.fuse(a, make("b", "Secreto", "Normal")), "modificador diferente")
+	assert(not Formulas.fuse(a, make("b", "Nenhum", "Normal", "outra")), "criatura diferente")
+	assert(not Formulas.fuse(a, make("b", "Nenhum", "Normal", nil, 1)), "em slot")
+	assert(not Formulas.fuse(make("a", "Divino", "Normal"), make("b", "Divino", "Normal")), "Divino")
+	assert(not Formulas.fuse(make("a", "Nenhum", "Perfeito", "fenix_celestial"), make("b", "Nenhum", "Perfeito", "fenix_celestial")), "Fênix")
+	assert(not Formulas.fuse(a, { kind = "egg", id = "b", regionId = 1, rarity = "Raro", modifier = "Nenhum" }), "ovo")
+end)
+
 test("venda vale 5x a renda", function()
 	near(Formulas.sellValue(35), 175)
 end)

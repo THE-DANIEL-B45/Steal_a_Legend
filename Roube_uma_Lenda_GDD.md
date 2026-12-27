@@ -34,7 +34,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 ### Spawn (zona segura)
 - Praça retangular com **8 templos** lado a lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
 - Cada base tem templo, slots, esteira e botão verde de coleta.
-- Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e, depois, a **máquina de fusão** **[FASE 3]**.
+- Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão**.
 - Do outro lado da entrada ficam o quadro de Velocidade e, na frente dele, o pódio dos três maiores velocistas (seção 12).
 - A foto e o nome do dono flutuam em cima de cada base ocupada.
 - Uma linha no chão separa o spawn do corredor.
@@ -106,10 +106,11 @@ Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **m
 | Cósmico     | 5x                        | 1 em 250            |
 | Divino      | 10x                       | 1 em 1.000          |
 
-**Máquina de fusão [FASE 3]:** fica ao lado da loja de amuletos.
+**Máquina de fusão:** fica ao lado da loja de amuletos.
 - Duas criaturas iguais, com o mesmo modificador, viram uma com o próximo: Nenhum → Secreto → Diamante → Cósmico → Divino. Um Divino custa 16 criaturas iguais sem modificador.
 - Só valem as da mochila. É de graça, e a nova fica com a melhor qualidade das duas.
-- A janela mostra o resultado antes de confirmar. A Fênix Celestial não pode ser fundida.
+- A janela junta as criaturas iguais, propõe a de melhor com a de pior qualidade e mostra o resultado e as rendas antes de confirmar. A Fênix Celestial não pode ser fundida.
+- Fundir é uma escolha. Por slot sempre rende mais, mas as duas somadas às vezes rendiam mais: dois Secretos somam 4x e viram um Diamante de 3x.
 
 ### Qualidade
 Sorteada quando o ovo racha.
@@ -545,7 +546,7 @@ Toda ação precisa de uma reação visual e sonora.
 | Noite | Sino, escurecimento e paredão |
 | Parry | Bolha azul em volta do jogador; ao defender, brilho dourado, faíscas e som de metal |
 | Raio da Fúria dos Deuses **[FASE 3]** | Círculo no chão, clarão e trovão |
-| Fusão **[FASE 3]** | As duas criaturas se juntam em um clarão |
+| Fusão | As duas criaturas se juntam em um clarão |
 
 A biblioteca de áudio gratuita do Roblox pode ser usada.
 

@@ -441,6 +441,8 @@ Minutos até a região 7 na simulação: 174 sem comprar; 150 com 2x Dinheiro; 1
 
 Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amuleto aos 78 min, 2º aos 137, 3º em 4 h 37 min e 4º em 7 h. A região 7 vem aos 164 min com amuletos e aos 169 sem. Os 5 de um tipo somam 3.565 diamantes, cerca de 48 h com 12 slots.
 
+**Máquina de fusão:** sem valores próprios. Segue a ordem dos modificadores e das qualidades do `EggConfig` e usa a distância da loja do spawn (14 studs, folga de 4).
+
 **Caixotes (`CrateConfig`)**
 
 | Parâmetro | Valor | Origem |

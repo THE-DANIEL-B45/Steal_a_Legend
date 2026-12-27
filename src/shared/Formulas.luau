@@ -84,6 +84,38 @@ function Formulas.incomePerSecond(regionId: number, rarity: string, modifier: st
 		* find(EggConfig.qualities :: any, quality).multiplier
 end
 
+local function indexOf(list: { { id: string } }, id: string): number
+	for index, entry in list do
+		if entry.id == id then
+			return index
+		end
+	end
+	error(`id desconhecido: {id}`)
+end
+
+-- A criatura que sai da máquina de fusão, ainda com o id da primeira, ou nil se as duas não podem ser fundidas.
+function Formulas.fuse(a: Types.Item, b: Types.Item): Types.Creature?
+	if a.kind ~= "creature" or b.kind ~= "creature" or a.id == b.id or a.slot or b.slot then
+		return nil
+	elseif a.creatureId ~= b.creatureId or a.modifier ~= b.modifier or exclusives[a.creatureId] then
+		return nil
+	end
+	local nextModifier = EggConfig.modifiers[indexOf(EggConfig.modifiers :: any, a.modifier) + 1]
+	if not nextModifier then
+		return nil
+	end
+	local qualities = EggConfig.qualities :: any
+	return {
+		kind = "creature",
+		id = a.id,
+		creatureId = a.creatureId,
+		regionId = a.regionId,
+		rarity = a.rarity,
+		modifier = nextModifier.id,
+		quality = if indexOf(qualities, a.quality) >= indexOf(qualities, b.quality) then a.quality else b.quality,
+	}
+end
+
 -- Um ovo vale como se a criatura dele saísse com a qualidade mais comum.
 function Formulas.itemSellValue(item: Types.Item): number
 	local quality = if item.kind == "creature" then item.quality else EggConfig.qualities[1].id

@@ -12,6 +12,7 @@ local FUNCTIONS = {
 	"StoreCreature", -- TempleService (itemId: string) tira do slot e devolve à mochila
 	"EquipBest", -- TempleService () maiores rendas nos slots
 	"SellItem", -- TempleService (itemId: string) ovo ou criatura da mochila
+	"FuseCreatures", -- TempleService (firstId: string, secondId: string) as duas da mochila
 	"BuySlots", -- TempleService ()
 	"BuyTreadmill", -- SpeedService ()
 	"Rebirth", -- RebirthService ()

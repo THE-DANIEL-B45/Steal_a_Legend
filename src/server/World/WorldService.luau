@@ -29,6 +29,7 @@ local COLORS = {
 	collect = Color3.fromRGB(60, 200, 80),
 	shop = Color3.fromRGB(196, 120, 60),
 	amulets = Color3.fromRGB(60, 150, 190),
+	fusion = Color3.fromRGB(130, 80, 180),
 	sign = Color3.fromRGB(120, 82, 48),
 	board = Color3.fromRGB(35, 38, 48),
 	line = Color3.fromRGB(80, 255, 120),
@@ -99,6 +100,7 @@ local bases: { Base } = {}
 local nightWall: BasePart
 local shopCounter: BasePart
 local amuletCounter: BasePart
+local fusionCounter: BasePart
 local board: BasePart
 local podium: { BasePart } = {}
 
@@ -201,6 +203,7 @@ local function buildPlaza(parent: Instance)
 	shopCounter = buildCounter(parent, "Shop", 54, COLORS.shop, "LOJA", "Vender", EconomyConfig.shopDistance)
 	amuletCounter =
 		buildCounter(parent, "Amulet", 78, COLORS.amulets, "AMULETOS", "Ver amuletos", DiamondConfig.shopDistance)
+	fusionCounter = buildCounter(parent, "Fusion", 102, COLORS.fusion, "FUSÃO", "Fundir", EconomyConfig.shopDistance)
 
 	board = block(parent, "BoardVelocidade", BOARD_SIZE, CFrame.new(BOARD_POSITION), COLORS.board)
 	for place, step in PODIUM_STEPS do
@@ -544,6 +547,10 @@ end
 
 function WorldService.getAmuletCounter(): BasePart
 	return amuletCounter
+end
+
+function WorldService.getFusionCounter(): BasePart
+	return fusionCounter
 end
 
 -- No chão, virado para a saída, com espaço livre atrás.
