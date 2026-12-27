@@ -8,19 +8,12 @@ local EffectParts = require(script.Parent:WaitForChild("EffectParts"))
 
 local CrateSounds = {}
 
-local random = Random.new()
-
-local function play(crate: Model, config: SoundConfig.Settings)
-	local speed = config.speed or 1
-	local pitch = speed + ((config.endSpeed or speed) - speed) * random:NextNumber()
-	EffectParts.sound(crate:GetPivot().Position, config.id, config.volume, pitch)
-end
-
 local function watch(crate: Instance)
 	if crate:IsA("Model") then
 		crate:GetAttributeChangedSignal("HealthLeft"):Connect(function()
 			local broken = crate:GetAttribute("HealthLeft") == 0
-			play(crate, if broken then SoundConfig.world.crateBreak else SoundConfig.world.crateHit)
+			local config = if broken then SoundConfig.world.crateBreak else SoundConfig.world.crateHit
+			EffectParts.worldSound(crate:GetPivot().Position, config)
 		end)
 	end
 end
