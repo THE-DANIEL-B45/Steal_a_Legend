@@ -1,6 +1,7 @@
 --!strict
 -- As raridades são provisórias: o GDD ainda não as define. [TESTAR]
 -- `id` vai para o save: não renomear depois que houver jogadores.
+-- `flies`: voa quando segue o jogador; só visual.
 -- `exclusiveQuality`: só vem da loja de Robux, com esta qualidade; nunca sai de ovos.
 export type Creature = {
 	id: string,
@@ -8,18 +9,19 @@ export type Creature = {
 	regionId: number,
 	rarity: string,
 	exclusiveQuality: string?,
+	flies: boolean?,
 }
 
 local creatures: { Creature } = {
-	{ id = "fada", name = "Fada", regionId = 1, rarity = "Comum" },
+	{ id = "fada", name = "Fada", regionId = 1, rarity = "Comum", flies = true },
 	{ id = "centauro", name = "Centauro", regionId = 1, rarity = "Incomum" },
 	{ id = "basilisco", name = "Basilisco", regionId = 1, rarity = "Raro" },
-	{ id = "grifo", name = "Grifo", regionId = 1, rarity = "Épico" },
-	{ id = "pegaso", name = "Pégaso", regionId = 1, rarity = "Lendário" },
+	{ id = "grifo", name = "Grifo", regionId = 1, rarity = "Épico", flies = true },
+	{ id = "pegaso", name = "Pégaso", regionId = 1, rarity = "Lendário", flies = true },
 	{ id = "unicornio", name = "Unicórnio", regionId = 1, rarity = "Mítico" },
 
 	{ id = "satiro", name = "Sátiro", regionId = 2, rarity = "Comum" },
-	{ id = "harpia", name = "Harpia", regionId = 2, rarity = "Incomum" },
+	{ id = "harpia", name = "Harpia", regionId = 2, rarity = "Incomum", flies = true },
 	{ id = "cerbero", name = "Cérbero", regionId = 2, rarity = "Raro" },
 	{ id = "quimera", name = "Quimera", regionId = 2, rarity = "Épico" },
 	{ id = "medusa", name = "Medusa", regionId = 2, rarity = "Lendário" },
@@ -29,8 +31,8 @@ local creatures: { Creature } = {
 	{ id = "cao_infernal", name = "Cão Infernal", regionId = 3, rarity = "Incomum" },
 	{ id = "elemental_lava", name = "Elemental de Lava", regionId = 3, rarity = "Raro" },
 	{ id = "ifrit", name = "Ifrit", regionId = 3, rarity = "Épico" },
-	{ id = "dragao_fogo", name = "Dragão de Fogo", regionId = 3, rarity = "Lendário" },
-	{ id = "fenix", name = "Fênix", regionId = 3, rarity = "Mítico" },
+	{ id = "dragao_fogo", name = "Dragão de Fogo", regionId = 3, rarity = "Lendário", flies = true },
+	{ id = "fenix", name = "Fênix", regionId = 3, rarity = "Mítico", flies = true },
 
 	{ id = "peixe_abissal", name = "Peixe Abissal", regionId = 4, rarity = "Comum" },
 	{ id = "hipocampo", name = "Hipocampo", regionId = 4, rarity = "Incomum" },
@@ -41,21 +43,21 @@ local creatures: { Creature } = {
 
 	{ id = "ratatoskr", name = "Ratatoskr", regionId = 5, rarity = "Comum" },
 	{ id = "troll", name = "Troll", regionId = 5, rarity = "Incomum" },
-	{ id = "valquiria", name = "Valquíria", regionId = 5, rarity = "Raro" },
+	{ id = "valquiria", name = "Valquíria", regionId = 5, rarity = "Raro", flies = true },
 	{ id = "gigante_gelo", name = "Gigante de Gelo", regionId = 5, rarity = "Épico" },
-	{ id = "dragao_gelo", name = "Dragão de Gelo", regionId = 5, rarity = "Lendário" },
+	{ id = "dragao_gelo", name = "Dragão de Gelo", regionId = 5, rarity = "Lendário", flies = true },
 	{ id = "fenrir", name = "Fenrir", regionId = 5, rarity = "Mítico" },
 
 	{ id = "escaravelho_gigante", name = "Escaravelho Gigante", regionId = 6, rarity = "Comum" },
 	{ id = "gato_sagrado", name = "Gato Sagrado", regionId = 6, rarity = "Incomum" },
 	{ id = "ammit", name = "Ammit", regionId = 6, rarity = "Raro" },
-	{ id = "djinn", name = "Djinn", regionId = 6, rarity = "Épico" },
+	{ id = "djinn", name = "Djinn", regionId = 6, rarity = "Épico", flies = true },
 	{ id = "serpente_apep", name = "Serpente Apep", regionId = 6, rarity = "Lendário" },
 	{ id = "anubis", name = "Anúbis", regionId = 6, rarity = "Mítico" },
 
 	{ id = "tanuki", name = "Tanuki", regionId = 7, rarity = "Comum" },
 	{ id = "kappa", name = "Kappa", regionId = 7, rarity = "Incomum" },
-	{ id = "tengu", name = "Tengu", regionId = 7, rarity = "Raro" },
+	{ id = "tengu", name = "Tengu", regionId = 7, rarity = "Raro", flies = true },
 	{ id = "yuki_onna", name = "Yuki-onna", regionId = 7, rarity = "Épico" },
 	{ id = "kirin", name = "Kirin", regionId = 7, rarity = "Lendário" },
 	{ id = "kitsune", name = "Kitsune", regionId = 7, rarity = "Mítico" },
@@ -67,6 +69,7 @@ local creatures: { Creature } = {
 		regionId = 3,
 		rarity = "Comum",
 		exclusiveQuality = "Perfeito",
+		flies = true,
 	},
 }
 

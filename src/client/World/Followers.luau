@@ -1,5 +1,5 @@
 --!strict
--- Move as criaturas seguidoras de todos os jogadores, sempre no chão e soltas do dono: elas
+-- Move as criaturas seguidoras de todos os jogadores, no chão ou voando, e soltas do dono: elas
 -- demoram um instante para reagir, passeiam em volta dele e correm até o que atacam.
 -- É só visual: cada cliente move a própria cópia, e nenhuma regra depende da posição.
 local Players = game:GetService("Players")
@@ -23,6 +23,11 @@ local LUNGE = 1.5
 local TURN_SPEED = 9
 local HOP_HEIGHT = 0.35
 local HOP_LENGTH = 3
+-- Quem tem o atributo Flies
+local FLY_HEIGHT = 3
+local FLY_BOB = 0.4
+local FLY_BOB_SECONDS = 1.8
+local FLY_CLIMB_RATE = 6 -- suaviza degraus e caixotes no caminho
 -- Fogo de quem tem o atributo FireTrail
 local FLAME_SPACING = 1.1
 local FLAME_COLORS = { Color3.fromRGB(195, 140, 85), Color3.fromRGB(195, 110, 45), Color3.fromRGB(195, 85, 30) }
@@ -30,7 +35,10 @@ local FLAME_TWEEN = TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirecti
 
 type Follower = {
 	model: Model,
-	position: Vector3?, -- nil até o dono aparecer
+	position: Vector3?, -- no chão, mesmo para quem voa; nil até o dono aparecer
+	flies: boolean,
+	flightY: number?, -- altura atual de quem voa, sem o balanço
+	phase: number, -- para elas não balançarem juntas
 	yaw: number,
 	following: boolean,
 	reactAt: number?,
@@ -98,11 +106,27 @@ local function leaveTrail(follower: Follower, ground: Vector3)
 	end
 end
 
-local function place(follower: Follower, position: Vector3, hop: number)
+-- `ground` é o ponto no chão; quem voa fica acima dele e não pula.
+local function pose(follower: Follower, ground: Vector3, hop: number, dt: number)
+	local y = ground.Y + hop
+	if follower.flies then
+		local goal = ground.Y + FLY_HEIGHT
+		local current = follower.flightY or goal
+		-- Teleporte para outro andar: vai direto.
+		current = if math.abs(goal - current) > SNAP_DISTANCE
+			then goal
+			else current + (goal - current) * math.min(1, FLY_CLIMB_RATE * dt)
+		follower.flightY = current
+		y = current + math.sin(os.clock() / FLY_BOB_SECONDS * 2 * math.pi + follower.phase) * FLY_BOB
+	end
+	follower.model:PivotTo(CFrame.new(ground.X, y, ground.Z) * CFrame.Angles(0, follower.yaw, 0))
+end
+
+local function place(follower: Follower, position: Vector3, hop: number, dt: number)
 	local grounded = Vector3.new(position.X, groundHeight(position), position.Z)
 	follower.position = grounded
-	leaveTrail(follower, grounded)
-	follower.model:PivotTo(CFrame.new(grounded + Vector3.yAxis * hop) * CFrame.Angles(0, follower.yaw, 0))
+	pose(follower, grounded, hop, dt)
+	leaveTrail(follower, follower.model:GetPivot().Position)
 end
 
 local function turnTo(follower: Follower, direction: Vector3, dt: number)
@@ -119,13 +143,13 @@ local function walk(follower: Follower, position: Vector3, goal: Vector3, speed:
 	local offset = flat(goal - position)
 	local step = math.min(speed * dt, offset.Magnitude)
 	if step < 1e-3 then
-		place(follower, position, 0)
+		place(follower, position, 0, dt)
 		return true
 	end
 	turnTo(follower, offset, dt)
 	follower.walked += step
 	local hop = math.abs(math.sin(follower.walked / HOP_LENGTH * math.pi)) * HOP_HEIGHT
-	place(follower, position + offset.Unit * step, hop)
+	place(follower, position + offset.Unit * step, hop, dt)
 	return false
 end
 
@@ -138,9 +162,7 @@ local function attack(follower: Follower, position: Vector3, from: CFrame, dt: n
 	end
 	turnTo(follower, flat(from.LookVector), dt)
 	local lunge = math.max(0, math.sin(os.clock() * 2 * math.pi)) * LUNGE
-	follower.model:PivotTo(
-		CFrame.new(position + flat(from.LookVector) * lunge) * CFrame.Angles(0, follower.yaw, 0)
-	)
+	pose(follower, position + flat(from.LookVector) * lunge, 0, dt)
 end
 
 local function follow(follower: Follower, position: Vector3, root: BasePart, dt: number)
@@ -162,7 +184,7 @@ local function follow(follower: Follower, position: Vector3, root: BasePart, dt:
 			walk(follower, position, goal, ownerSpeed + (distance - FOLLOW_STOP) * CATCH_UP + 2, dt)
 			return
 		elseif ownerSpeed > 1 then
-			place(follower, position, 0)
+			place(follower, position, 0, dt)
 			return
 		end
 		follower.following = false
@@ -181,7 +203,7 @@ local function follow(follower: Follower, position: Vector3, root: BasePart, dt:
 		local radius = random:NextNumber(WANDER_MIN, WANDER_MAX)
 		follower.wanderGoal = root.Position + Vector3.new(math.cos(angle), 0, math.sin(angle)) * radius
 	end
-	place(follower, position, 0)
+	place(follower, position, 0, dt)
 end
 
 local function update(follower: Follower, dt: number)
@@ -196,7 +218,7 @@ local function update(follower: Follower, dt: number)
 		follower.following = false
 		follower.wanderGoal = nil
 		-- Da altura do dono: a anterior pode ser de outro lugar.
-		place(follower, (root.CFrame * CFrame.new(3, 0, 3)).Position, 0)
+		place(follower, (root.CFrame * CFrame.new(3, 0, 3)).Position, 0, dt)
 	elseif typeof(from) == "CFrame" then
 		attack(follower, position, from, dt)
 	else
@@ -211,6 +233,9 @@ function Followers.start()
 			followers[model] = {
 				model = model,
 				position = nil,
+				flies = model:GetAttribute("Flies") == true,
+				flightY = nil,
+				phase = random:NextNumber(0, 2 * math.pi),
 				yaw = 0,
 				following = false,
 				reactAt = nil,

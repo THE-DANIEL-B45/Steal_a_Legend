@@ -131,6 +131,7 @@ function ModelService.createCreature(creatureId: string, modifier: string?): Mod
 	for _, creature in CreatureConfig do
 		if creature.id == creatureId then
 			addNameTag(model, creature.name)
+			model:SetAttribute("Flies", creature.flies) -- client/World/Followers
 			break
 		end
 	end

@@ -278,7 +278,8 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **E**.
 - Ela continua no slot, marcada como "Seguindo", e continua gerando dinheiro.
 - Aplica o multiplicador de movimento, quebra caixotes e luta no evento de chefe.
-- Anda solto do jogador, sempre no chão: demora um instante para segui-lo e passeia em volta quando ele para. O giro e o empurrão do jogador não o afetam.
+- Anda solto do jogador, no chão ou voando: demora um instante para segui-lo e passeia em volta quando ele para. O giro e o empurrão do jogador não o afetam.
+- **Voam** as criaturas com asas e o Djinn: Fada, Grifo, Pégaso, Harpia, Fênix, Dragão de Fogo, Dragão de Gelo, Valquíria, Tengu e Fênix Celestial. Ficam a uns 3 studs do chão **[TESTAR]**, também ao atacar um caixote ou o chefe. É só visual: não muda a velocidade nem o dano.
 
 ## 10. Eventos
 
