@@ -518,7 +518,7 @@ Avisos grandes na tela (`AnnouncementConfig`) [TESTAR]: até 5 ovos com modifica
 
 Textos em cima das criaturas e dos ovos (letra, tamanhos, contorno e os degradês de cada raridade, qualidade e modificador): tudo em `NameTagConfig` [TESTAR].
 
-Revelação da criatura (`HatchShowConfig`) [TESTAR]: salto de 0,55 s, de 0,1 ao tamanho normal; contagem da chance de 1,1 a 3,6 s, maior para as raras; roleta de 4,6 s; resultado na tela por 2,8 s ou até apertar Continuar.
+Revelação da criatura (`HatchShowConfig`) [TESTAR]: salto de 0,55 s, de 0,1 ao tamanho normal; contagem da chance de 1,1 a 3,6 s, maior para as raras; roleta de 4,6 s; resultado na tela por 2,8 s ou até apertar Continuar. Sons (`sounds`), escolhidos pelo dono em 27/12/2026: brilho quando a criatura salta, tique que fica mais agudo na contagem (no máximo um a cada 0,085 s), "pop" a cada raridade, sino no número final, clique por faixa da roleta (no máximo um a cada 0,045 s) e acorde no resultado, com volume de 0,8 (Normal) a 1,3 (Imaculado) vezes o padrão. São da biblioteca oficial, menos o do resultado, que é de outro usuário e pode sair do ar.
 
 Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréola): tudo em `ModifierLookConfig` [TESTAR]. As luzes são fracas porque se somam com os 12 slots cheios.
 

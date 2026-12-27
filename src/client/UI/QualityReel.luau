@@ -4,7 +4,6 @@
 local ContentProvider = game:GetService("ContentProvider")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
@@ -18,6 +17,7 @@ local NameTagConfig = require(Shared.Config.NameTagConfig)
 local TextStyle = require(Shared:WaitForChild("TextStyle"))
 local Types = require(Shared.Types)
 
+local HatchSounds = require(script.Parent:WaitForChild("HatchSounds"))
 local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local Kit = require(script.Parent.Kit)
 local StudUI = require(script.Parent:WaitForChild("StudUI"))
@@ -38,7 +38,6 @@ local SHUT = UDim2.fromOffset(STRIP.X, STRIP.Y)
 local WIDEN = TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local SNAP = TweenInfo.new(0.09, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
 local LAST = 3 -- faixas depois da sorteada, para a roleta não acabar no vazio
-local TICK_SOUND = "rbxasset://sounds/volume_slider.ogg"
 
 local rgb = Color3.fromRGB
 local DARK = NameTagConfig.outline
@@ -76,8 +75,6 @@ local cheerScale: UIScale
 local cheerTop: TextLabel
 local cheerName: TextLabel
 local cheerOdds: TextLabel
-local tick: Sound
-local lockSounds: { Sound } = {}
 
 local strips: { Strip } = {}
 local current: Types.Creature?
@@ -331,26 +328,11 @@ function QualityReel.start()
 	createInfo()
 	HudKit.onResize(place)
 
-	tick = Instance.new("Sound")
-	tick.Name = "ReelTick"
-	tick.SoundId = TICK_SOUND
-	tick.Volume = 0.35
-	tick.Parent = SoundService
+	HatchSounds.start()
 
-	-- O "tchim" do encaixe: um clique de metal e um toque agudo por cima.
-	for _, config in HatchShowConfig.lockSounds do
-		local sound = Instance.new("Sound")
-		sound.Name = "ReelLock"
-		sound.SoundId = config.id
-		sound.Volume = config.volume
-		sound.PlaybackSpeed = config.speed
-		sound.Parent = SoundService
-		table.insert(lockSounds, sound)
-	end
-
-	-- Baixa os sons e as ilustrações antes do primeiro ovo.
+	-- Baixa as ilustrações antes do primeiro ovo.
 	task.spawn(function()
-		local images: { any } = { tick, table.unpack(lockSounds) }
+		local images: { any } = {}
 		for _, group in { HatchShowConfig.images, HatchShowConfig.strips } :: { { [string]: string } } do
 			for _, image in group do
 				table.insert(images, image)
@@ -545,9 +527,7 @@ local function land(creature: Types.Creature, isNew: boolean)
 	pop(panelScale, 1.05)
 	flash.BackgroundTransparency = 0
 	TweenService:Create(flash, TweenInfo.new(0.4), { BackgroundTransparency = 1 }):Play()
-	for _, sound in lockSounds do
-		sound:Play()
-	end
+	HatchSounds.play("result", nil, result.volume)
 	burst(colors, result)
 
 	cheerTop.Text = result.cheer
@@ -595,8 +575,7 @@ function QualityReel.spin(isNew: boolean, isCancelled: () -> boolean)
 			setMultiplier(strips[middle].quality)
 			selectorScale.Scale = 1.03
 			TweenService:Create(selectorScale, POP, { Scale = 1 }):Play()
-			tick.PlaybackSpeed = 0.9 + 0.7 * progress -- mais agudo perto do fim
-			tick:Play()
+			HatchSounds.play("reel", progress)
 		end
 	end
 	draw(goal)
