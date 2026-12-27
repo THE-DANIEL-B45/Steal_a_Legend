@@ -542,6 +542,7 @@ Os prompts de criaturas e mapas seguem o arquivo `Guia_Gerador_de_Prompts_3D.md`
 - **Parada:** no slot do templo e quando segue o jogador e ele está parado.
 - **Voando ou andando:** quando a criatura se move.
 - **Atacando:** uma vez por segundo, enquanto ataca o caixote ou o chefe. A Fada lança uma bola de magia; o Centauro empina e pisa, levantando terra.
+- Na base, o Centauro é um pouco maior que o jogador; ao seguir, continua pequeno.
 - O modificador tinge a textura do modelo. Se o modelo não carregar, aparece a versão de blocos.
 
 ## 17. Som e feedback

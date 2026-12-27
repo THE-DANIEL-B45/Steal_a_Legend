@@ -543,6 +543,7 @@ Filtro dos modificadores (`ModifierTint`): metade da cor original, metade da cor
 | Tamanho da Fada | 2,8 studs por unidade do Blender, 4,3 de altura | [TESTAR] |
 | Modelo do Centauro | asset 121865049482454, textura 91359792235875 | Enviado em 27/12/2026 |
 | Tamanho do Centauro | 0,7 stud por unidade do Blender, 5 de altura | [TESTAR] |
+| Centauro no slot do templo | 1,35x: 6,7 studs de altura | Pedido da artista [TESTAR] |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Força da cor do modificador na textura (`ModifierTint`) | 0,75 | [TESTAR] |
 

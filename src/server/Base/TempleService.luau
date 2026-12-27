@@ -7,6 +7,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage.Shared
 local Contracts = require(script.Parent.Parent.Contracts)
 local CreatureConfig = require(Shared.Config.CreatureConfig)
+local CreatureMeshConfig = require(Shared.Config.CreatureMeshConfig)
 local EconomyConfig = require(Shared.Config.EconomyConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
@@ -110,6 +111,10 @@ local function showItem(player: Player, item: Types.Item)
 	clearSlot(player, slot)
 
 	local model = createModel(item)
+	local mesh = if item.kind == "creature" then CreatureMeshConfig[item.creatureId] else nil
+	if mesh and mesh.slotScale then
+		model:ScaleTo(mesh.slotScale)
+	end
 	model:PivotTo(cframe)
 	local display: Display = { itemId = item.id, model = model }
 	slots[slot] = display
