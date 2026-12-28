@@ -1,4 +1,5 @@
-"""Cameras, studio lights and the four views. Set VIEWS / RES / DEST / SAMPLES before exec to change them."""
+"""Cameras, studio lights and the four views. Set VIEWS / RES / DEST / SAMPLES before exec to change them.
+Each view gives two images, the creature and its aura alone: the sheet script puts the aura behind the creature."""
 import bpy, math, os
 from mathutils import Vector as V
 
@@ -76,11 +77,22 @@ sc.render.image_settings.file_format = 'PNG'
 sc.render.image_settings.color_mode = 'RGBA'
 sc.render.resolution_x = sc.render.resolution_y = RES
 sc.render.resolution_percentage = 100
+model = [o for o in bpy.data.collections['Mythical_Chimera_Model'].all_objects if o.type == 'MESH']
+aura = bpy.data.collections.get('Mythical_Chimera_Aura')
+shells = [o for o in aura.objects if o.type == 'MESH'] if aura else []
 for n in VIEWS:
     sc.camera = cams[n]
     rig.rotation_euler = (0, 0, math.radians(AZ[n]))
-    sc.render.filepath = os.path.join(DEST, 'Mythical_Chimera_%s.png' % n)
-    bpy.ops.render.render(write_still=True)
+    for only_aura in (False, True):
+        for o in model:
+            o.hide_render = only_aura
+        fl.hide_render = only_aura
+        for o in shells:
+            o.hide_render = not only_aura
+        sc.render.filepath = os.path.join(DEST, 'Mythical_Chimera_%s%s.png' % (n, '_AURA' if only_aura else ''))
+        bpy.ops.render.render(write_still=True)
+for o in model + shells + [fl]:
+    o.hide_render = False
 rig.rotation_euler = (0, 0, math.radians(AZ['HERO']))
 sc.camera = cams['HERO']
 result = {'rendered': list(VIEWS)}

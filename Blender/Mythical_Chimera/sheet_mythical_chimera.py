@@ -84,9 +84,11 @@ def bloom(bg, im, x, y, px):
 
 
 ims = {v: faded(load(os.path.join(SRC, f'{N}_{v}.png'))) for v in VIEWS}
+auras = {v: load(os.path.join(SRC, f'{N}_{v}_AURA.png')) for v in VIEWS}
 os.makedirs(os.path.join(OUT, 'Renders'), exist_ok=True)
 for v, im in ims.items():
     bg = backdrop(im.shape[1], im.shape[0])
+    over(bg, auras[v], 0, 0)
     over(bg, im, 0, 0)
     bloom(bg, im, 0, 0, im.shape[1] / SPAN[v])
     save(bg, os.path.join(OUT, 'Renders', f'{N}_{v}.png'))
@@ -165,6 +167,7 @@ for v in ('BACK', 'SIDE', 'FRONT', 'HERO'):
     mid = {'FRONT': .25, 'BACK': -.25}.get(v, 0) * ppu
     # MID z of the cameras is 2.35 studs above the floor line
     x, y = CX[v] * 100 - r.shape[1] / 2 + mid, 1215 - 2.35 * ppu - r.shape[0] / 2
+    over(sheet, resize(auras[v], ppu * SPAN[v] / im.shape[1]), x, y)
     over(sheet, r, x, y)
     bloom(sheet, r, x, y, ppu)
 over(sheet, load(sc.render.filepath), 0, 0)
