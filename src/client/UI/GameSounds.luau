@@ -7,6 +7,8 @@ local SoundService = game:GetService("SoundService")
 
 local SoundConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("SoundConfig"))
 
+local SoundMixer = require(script.Parent:WaitForChild("SoundMixer"))
+
 local TOUCH_CONTROLS = "TouchGui" -- o botão de pular do Roblox não faz som
 local HATCH = "hatch"
 
@@ -70,6 +72,7 @@ function GameSounds.start()
 			local sound = Instance.new("Sound")
 			sound.Name = `Game_{name}`
 			sound.SoundId = config.id
+			sound.SoundGroup = SoundMixer.groups.effects
 			sound.Parent = SoundService
 			table.insert(sounds, sound)
 			table.insert(all, sound)

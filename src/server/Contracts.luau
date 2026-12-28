@@ -219,6 +219,9 @@ export type IndexService = Service
 -- Só atende o cliente.
 export type OfflineService = Service
 
+-- Só atende o cliente.
+export type SettingsService = Service
+
 -- Só mostra dados dos outros serviços.
 export type LeaderboardService = Service
 
@@ -249,6 +252,7 @@ export type Services = {
 	PlaytimeService: PlaytimeService,
 	DailyService: DailyService,
 	OfflineService: OfflineService,
+	SettingsService: SettingsService,
 	LeaderboardService: LeaderboardService,
 }
 

@@ -46,6 +46,9 @@ export type Daily = { nextStep: number, claimedOn: number }
 -- Uma troca do ponto de vista de um dos jogadores.
 export type PendingTrade = { id: string, give: { string }, receive: { Creature } }
 
+-- Configurações de som, de 0 a 1.
+export type Volumes = { music: number, effects: number, ambience: number }
+
 export type PlayerData = {
 	version: number,
 	money: number,
@@ -71,6 +74,7 @@ export type PlayerData = {
 	equippedAmulets: { [string]: string }, -- tipo -> id
 	items: { [string]: Item },
 	regionReached: number, -- a mais distante de onde já levou um ovo até a base; o rebirth não mexe
+	volumes: Volumes,
 	pendingTrade: PendingTrade?, -- troca sendo gravada; ainda não mudou `items`
 }
 

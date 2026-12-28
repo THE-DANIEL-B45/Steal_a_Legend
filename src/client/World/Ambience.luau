@@ -11,6 +11,8 @@ local Formulas = require(Shared:WaitForChild("Formulas"))
 local SoundConfig = require(Shared:WaitForChild("Config"):WaitForChild("SoundConfig"))
 local Types = require(Shared:WaitForChild("Types"))
 
+local SoundMixer = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("SoundMixer"))
+
 local SETTINGS = SoundConfig.ambience
 
 type Track = { sound: Sound, volume: number, from: number, playing: boolean, started: boolean, fade: Tween? }
@@ -25,10 +27,11 @@ local chased = false
 local fighting = false
 local looseAt = 0
 
-local function newTrack(name: string, config: SoundConfig.Track): Track
+local function newTrack(name: string, config: SoundConfig.Track, group: SoundGroup): Track
 	local sound = Instance.new("Sound")
 	sound.Name = name
 	sound.SoundId = config.id
+	sound.SoundGroup = group
 	sound.PlaybackSpeed = config.speed or 1
 	sound.Looped = true
 	sound.Volume = 0
@@ -114,6 +117,7 @@ local function playLoose(notes: { SoundConfig.Note })
 	local sound = Instance.new("Sound")
 	sound.Name = "AmbienceLoose"
 	sound.SoundId = note.id
+	sound.SoundGroup = SoundMixer.groups.ambience
 	sound.Volume = note.volume
 	sound.PlaybackSpeed = (note.speed or 1) * random:NextNumber(0.94, 1.06)
 	sound.Parent = SoundService
@@ -150,10 +154,10 @@ end
 function Ambience.start()
 	for name, place in SoundConfig.places do
 		if place.music then
-			music[name] = newTrack(`Music_{name}`, place.music)
+			music[name] = newTrack(`Music_{name}`, place.music, SoundMixer.groups.music)
 		end
 		if place.background then
-			background[name] = newTrack(`Background_{name}`, place.background)
+			background[name] = newTrack(`Background_{name}`, place.background, SoundMixer.groups.ambience)
 		end
 	end
 	waitForLoose()

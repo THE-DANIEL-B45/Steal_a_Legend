@@ -9,6 +9,8 @@ local Workspace = game:GetService("Workspace")
 
 local SoundConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("SoundConfig"))
 
+local SoundMixer = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("SoundMixer"))
+
 local HEARING = SoundConfig.guardianHearing
 local MUSIC = SoundConfig.guardianMusic
 local FULL_VOLUME_DISTANCE = 20 -- studs
@@ -29,6 +31,7 @@ local function playNote(guardian: Model, note: SoundConfig.Note, hearing: number
 	local sound = Instance.new("Sound")
 	sound.Name = "GuardianSound"
 	sound.SoundId = note.id
+	sound.SoundGroup = SoundMixer.groups.effects
 	sound.Volume = note.volume
 	sound.PlaybackSpeed = note.speed or 1
 	sound.RollOffMode = Enum.RollOffMode.InverseTapered
@@ -144,6 +147,7 @@ function GuardianSounds.start()
 			local song = Instance.new("Sound")
 			song.Name = `ChaseMusic{regionId}`
 			song.SoundId = config.music.id
+			song.SoundGroup = SoundMixer.groups.music
 			song.Looped = true
 			song.Volume = 0
 			song.Parent = SoundService

@@ -33,6 +33,7 @@ local FUNCTIONS = {
 	"ConfirmTrade", -- TradeService (revision: number, confirmed: boolean) a oferta que o jogador viu
 	"CancelTrade", -- TradeService ()
 	"JoinBoss", -- BossService (join: boolean)
+	"SaveVolumes", -- SettingsService (volumes: Types.Volumes)
 	"ShootSlingshot", -- BossService (target: Vector3) ponto mirado
 }
 

@@ -246,6 +246,13 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] O volume das músicas junto com os outros sons.
 - [ ] [Você] A neve, a areia e as pétalas no celular, sem travar.
 
+## Configurações de som (27/12/2026)
+- [x] [Claude] O botão fica na linha dos ícones do Roblox, no computador e em um iPhone simulado.
+- [x] [Claude] Arrastar, tocar na barra e silenciar mudam o volume certo, com mouse e com toque.
+- [x] [Claude] O servidor guarda os volumes, e um save antigo começa em 100%.
+- [ ] [Você] Mudar os volumes, sair, entrar de novo e conferir que ficaram.
+- [ ] [Você] Ver o botão em um celular de verdade.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.

@@ -218,7 +218,6 @@ return table.freeze({
 	places = {
 		safe = {
 			music = { id = "rbxassetid://9046598930", volume = 0.35 },
-			background = { id = "rbxassetid://139767023947424", volume = 0.7 },
 		},
 		["1"] = {
 			music = { id = "rbxassetid://111123041439399", volume = 0.5, from = 8 },
@@ -259,6 +258,7 @@ return table.freeze({
 		},
 		boss = { music = { id = "rbxassetid://118687095739479", volume = 0.4, from = 28 } },
 	} :: { [string]: Place },
+	volumeCurve = 2, -- barra das configurações: o volume é a posição elevada a isto
 	-- `looseSeconds`: espera entre dois sons soltos; `margin`: studs para dentro do lugar antes de trocar. [TESTAR]
 	ambience = { fadeSeconds = 1.5, looseSeconds = { 12, 28 }, margin = 4 },
 

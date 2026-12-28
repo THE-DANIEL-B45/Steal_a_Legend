@@ -18,6 +18,7 @@ local SpeedConfig = require(Shared.Config.SpeedConfig)
 local StoreConfig = require(Shared.Config.StoreConfig)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
 local Types = require(Shared.Types)
+local readVolumes = require(script.Parent.readVolumes)
 
 local FIRST_TUTORIAL_STEP = "steal"
 local MAX_SLOTS = EconomyConfig.slotUpgrades[#EconomyConfig.slotUpgrades].slots
@@ -77,6 +78,10 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 			if type(data.discovered) == "table" then data.discovered else {}
 		)
 	end,
+	-- 10: configurações de som.
+	[9] = function(data)
+		data.volumes = readVolumes(nil)
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -120,6 +125,7 @@ function Profile.new(): Types.PlayerData
 		equippedAmulets = {},
 		items = {},
 		regionReached = 1,
+		volumes = readVolumes(nil),
 		pendingTrade = nil,
 	}
 end
@@ -231,6 +237,7 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 	end
 
 	data.regionReached = integerOr(raw.regionReached, 1, #RegionConfig, 1)
+	data.volumes = readVolumes(raw.volumes)
 	local pending = raw.pendingTrade
 	if
 		type(pending) == "table"
