@@ -8,6 +8,7 @@ local AmuletConfig = require(Shared.Config.AmuletConfig)
 local CreatureConfig = require(Shared.Config.CreatureConfig)
 local DailyConfig = require(Shared.Config.DailyConfig)
 local DataConfig = require(Shared.Config.DataConfig)
+local DeerConfig = require(Shared.Config.DeerConfig)
 local EconomyConfig = require(Shared.Config.EconomyConfig)
 local EggConfig = require(Shared.Config.EggConfig)
 local Formulas = require(Shared.Formulas)
@@ -90,6 +91,10 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 	[11] = function(data)
 		data.replaced = {}
 	end,
+	-- 13: Cervo Celestial.
+	[12] = function(data)
+		data.deer = { stage = "waiting", seconds = 0 }
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -104,6 +109,8 @@ local CREATURES = idSet(CreatureConfig)
 local RARITIES = idSet(EggConfig.rarities)
 local MODIFIERS = idSet(EggConfig.modifiers)
 local QUALITIES = idSet(EggConfig.qualities)
+
+local DEER_STAGES = { waiting = true, trial = true, ended = true, gone = true, kept = true }
 
 local Profile = {}
 
@@ -136,6 +143,7 @@ function Profile.new(): Types.PlayerData
 		volumes = readVolumes(nil),
 		luck = 0,
 		replaced = {},
+		deer = { stage = "waiting", seconds = 0 },
 		pendingTrade = nil,
 	}
 end
@@ -265,6 +273,10 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 		if old and new and old.kind == "creature" and new.kind == "creature" then
 			table.insert(data.replaced, { old = old, new = new })
 		end
+	end
+	if type(raw.deer) == "table" and DEER_STAGES[raw.deer.stage] then
+		data.deer.stage = raw.deer.stage
+		data.deer.seconds = math.min(amountOr(raw.deer.seconds, 0), DeerConfig.trialSeconds)
 	end
 	local pending = raw.pendingTrade
 	if

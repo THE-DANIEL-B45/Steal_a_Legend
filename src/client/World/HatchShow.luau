@@ -494,7 +494,11 @@ function HatchShow.show(creature: Types.Creature, isNew: boolean, opened: number
 	end
 end
 
--- Na cena de abertura de um evento: corta a revelação que estiver acontecendo e segura as próximas.
+function HatchShow.isPlaying(): boolean
+	return running
+end
+
+-- Na cena de abertura de um evento e nas do cervo: corta a revelação que estiver acontecendo e segura as próximas.
 function HatchShow.setPaused(value: boolean)
 	paused = value
 	if value and show then

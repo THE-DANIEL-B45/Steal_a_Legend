@@ -34,6 +34,7 @@ export type WorldService = Service & {
 	getGuardianCFrame: (regionId: number) -> CFrame,
 	getRandomPoint: (regionId: number, margin: number) -> Vector3, -- no chão, longe das bordas
 	isInSafeZone: (position: Vector3) -> boolean,
+	isInBase: (player: Player, position: Vector3) -> boolean, -- a dele, do pátio para dentro
 	setWallClosed: (closed: boolean) -> (),
 	sendToBase: (player: Player) -> (),
 }
@@ -79,6 +80,8 @@ export type TempleService = Service & {
 	setFighter: (player: Player, creature: Types.Creature?) -> (), -- aparece no lugar da seguidora; nil = volta a ela
 	addCreature: (player: Player, regionId: number, rarity: string) -> boolean, -- sorteada, já chocada, na mochila
 	addExclusive: (player: Player, creatureId: string) -> (), -- comprada na loja; entra mesmo com a mochila cheia
+	lendExclusive: (player: Player, creatureId: string) -> (), -- vai para a mochila sem janela nem Índice; addExclusive depois a torna dele
+	takeCreature: (player: Player, creatureId: string) -> (), -- some da mochila ou do slot
 	finishTrade: (player: Player, committed: boolean) -> (), -- encerra pendingTrade; true = entrega e recebe as criaturas
 	refreshSlots: (player: Player) -> (), -- após mudar o passe de slots; o que não cabe vai para a mochila
 	hatchReady: (player: Player, slot: number?) -> (), -- choca os ovos prontos, ou só o do slot, sem o jogador interagir
@@ -140,6 +143,7 @@ export type BossService = Service & {
 
 export type EventService = Service & {
 	startIn: (id: string, seconds: number) -> (), -- só para testes
+	isNear: (seconds: number) -> boolean, -- acontecendo, ou começa em menos de `seconds`
 }
 
 export type NightService = Service & {
@@ -182,6 +186,13 @@ export type StoreService = Service & {
 	waitForPasses: (player: Player) -> (), -- espera a resposta do Roblox, por até alguns segundos
 	setPassForTest: (player: Player, key: string, owned: boolean) -> (),
 	buyForTest: (player: Player, key: string, purchaseId: string) -> string,
+}
+
+-- Cervo Celestial: teste de alguns minutos, despedida e entrega a quem tem o passe 2x.
+export type DeerService = Service & {
+	getEndsAt: (player: Player) -> number?, -- nil fora do teste
+	getMultiplier: (player: Player) -> number, -- de dinheiro; 1 fora do teste
+	setForTest: (player: Player, stage: string, seconds: number?) -> (),
 }
 
 -- Bônus por ter um amigo no servidor. Já está nos multiplicadores de renda e de esteira.
@@ -254,6 +265,7 @@ export type Services = {
 	IndexService: IndexService,
 	BoostService: BoostService,
 	RebirthService: RebirthService,
+	DeerService: DeerService,
 	FriendService: FriendService,
 	DiamondService: DiamondService,
 	AmuletService: AmuletService,

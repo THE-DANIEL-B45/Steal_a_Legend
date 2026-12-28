@@ -122,6 +122,9 @@ return table.freeze({
 		luck = { id = BELL, volume = 0.4, speed = 0.9, endSpeed = 1.7 },
 		luckFull = { id = FANFARE, volume = 0.4, speed = 1.2, also = { { sound = "fanfareBell", delay = 0.05, speed = 1 } } },
 
+		deerChime = { id = BELL, volume = 0.35, speed = 0.9, endSpeed = 1.8, voices = 6 }, -- Cervo Celestial: uma nota por volta da espiral, no carinho e no fim
+		deerBite = { id = "rbxassetid://9114523345", volume = 0.8, speed = 1.5, voices = 3 }, -- come a fruta
+
 		-- Revelação da criatura
 		hatchAppear = { id = "rbxassetid://9125635426", volume = 0.7, skip = 0.15 }, -- a criatura salta
 		hatchCount = { id = "rbxassetid://15675032796", volume = 1.2, endSpeed = 1.6, interval = 0.085, voices = 4 }, -- a chance sobe

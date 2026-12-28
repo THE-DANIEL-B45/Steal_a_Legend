@@ -1185,6 +1185,18 @@ test("códigos do playtest: leitura", function()
 	end
 end)
 
+test("Cervo Celestial: exclusivo, com a renda e a Velocidade anunciadas", function()
+	for _, creature in CreatureConfig do
+		if creature.id == "cervo_celestial" then
+			assert(Formulas.isExclusive(creature.id))
+			assert(Formulas.incomePerSecond(creature.regionId, creature.rarity, "Nenhum", creature.exclusiveQuality) == 750)
+			assert(math.abs(Formulas.followerMultiplier(creature) - 2.2) < 1e-6)
+			return
+		end
+	end
+	error("falta o cervo em CreatureConfig")
+end)
+
 test("troca: limites da configuração", function()
 	assert(TradeConfig.maxOffer == 6 and TradeConfig.countdownSeconds == 5 and TradeConfig.regionsAhead == 1)
 end)

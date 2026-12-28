@@ -18,6 +18,7 @@ local Format = require(ReplicatedStorage.Shared.Format)
 local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
+local StoreConfig = require(Shared.Config.StoreConfig)
 local StudUI = require(script.Parent:WaitForChild("StudUI"))
 
 local EDGE = 10 -- da borda da tela, em pixels
@@ -42,6 +43,7 @@ local velocidadeLabel: TextLabel
 local diamondLabel: TextLabel
 local pendingDiamondLabel: TextLabel
 local boostLabel: TextLabel
+local deerLabel: TextLabel -- tempo do Cervo Celestial
 local chaseAlert: HudKit.Alert
 local nightAlert: HudKit.Alert
 local nightGroup: Frame
@@ -52,6 +54,7 @@ local eventEmoji: TextLabel
 local eventLabel: TextLabel
 local bossBar: Frame
 local boostEndsAt: number?
+local deerEndsAt: number?
 local followerLabel: TextLabel -- multiplicador da criatura seguidora
 local menuButtons: { [string]: HudKit.IconButton } = {}
 local nightChangesAt: number?
@@ -113,6 +116,8 @@ local function createColumns(screen: ScreenGui, left: { MenuEntry }, right: { Me
 	incomeLabel = HudKit.text(moneyRow, "", 28, HudKit.colors.bonus)
 	boostLabel = HudKit.text(moneyRow, "", 28, HudKit.colors.warning)
 	boostLabel.Visible = false
+	deerLabel = HudKit.text(moneyRow, "", 28, HudKit.colors.money)
+	deerLabel.Visible = false
 	pendingLabel = HudKit.text(leftColumn, "", 26, HudKit.colors.white)
 	pendingLabel.LayoutOrder = 7
 
@@ -249,7 +254,9 @@ end
 function Hud.update(state: Types.PlayerState)
 	moneyLabel.Text = `${Format.number(state.money)}`
 	boostEndsAt = state.boostEndsAt
+	deerEndsAt = state.deerEndsAt
 	local multiplier = if boostEndsAt then RewardConfig.boostMultiplier else 1
+	multiplier *= if deerEndsAt then StoreConfig.moneyMultiplier else 1
 	incomeLabel.Text = `+${Format.number(state.incomePerSecond * multiplier)}/s`
 	pendingLabel.Visible = not Formulas.collectsAlone(state.passes.autoCollect == true, state.tutorialStep)
 	pendingLabel.Text = `A coletar: ${Format.number(math.floor(state.pendingMoney))}`
@@ -320,6 +327,11 @@ function Hud.tick()
 	boostLabel.Visible = boostLeft > 0
 	if boostLeft > 0 then
 		boostLabel.Text = `{RewardConfig.boostMultiplier}x {Format.duration(boostLeft)}`
+	end
+	local deerLeft = if deerEndsAt then deerEndsAt - Workspace:GetServerTimeNow() else 0
+	deerLabel.Visible = deerLeft > 0
+	if deerLeft > 0 then
+		deerLabel.Text = `Cervo {StoreConfig.moneyMultiplier}x {Format.duration(deerLeft)}`
 	end
 	if nightChangesAt then
 		local seconds = nightChangesAt - Workspace:GetServerTimeNow()

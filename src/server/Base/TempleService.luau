@@ -645,10 +645,22 @@ function TempleService.addCreature(player: Player, regionId: number, rarity: str
 	return true
 end
 
-function TempleService.addExclusive(player: Player, creatureId: string)
-	local data = services.DataService.get(player)
+local function findCreature(data: Types.PlayerData, creatureId: string): Types.Creature?
+	for _, item in data.items do
+		if item.kind == "creature" and item.creatureId == creatureId then
+			return item
+		end
+	end
+	return nil
+end
+
+-- Uma de cada basta: devolve a nova, ou nil se o jogador já tem essa.
+local function putExclusive(player: Player, data: Types.PlayerData, creatureId: string): Types.Creature?
+	if findCreature(data, creatureId) then
+		return nil
+	end
 	for _, entry in CreatureConfig do
-		if data and entry.id == creatureId and entry.exclusiveQuality then
+		if entry.id == creatureId and entry.exclusiveQuality then
 			local creature: Types.Creature = {
 				kind = "creature",
 				id = HttpService:GenerateGUID(false),
@@ -658,13 +670,44 @@ function TempleService.addExclusive(player: Player, creatureId: string)
 				modifier = "Nenhum",
 				quality = entry.exclusiveQuality,
 			}
-			local isNew = not data.discovered[creatureId]
 			data.items[creature.id] = creature
-			data.discovered[creatureId] = true
 			services.DataService.markChanged(player)
-			Remotes.event("EggHatched"):FireClient(player, creature, isNew)
 			syncTools(player, data)
+			return creature
 		end
+	end
+	return nil
+end
+
+function TempleService.addExclusive(player: Player, creatureId: string)
+	local data = services.DataService.get(player)
+	if not data then
+		return
+	end
+	local isNew = not data.discovered[creatureId]
+	data.discovered[creatureId] = true
+	services.DataService.markChanged(player)
+	local creature = putExclusive(player, data, creatureId)
+	if creature then
+		Remotes.event("EggHatched"):FireClient(player, creature, isNew)
+	end
+end
+
+function TempleService.lendExclusive(player: Player, creatureId: string)
+	local data = services.DataService.get(player)
+	if data then
+		putExclusive(player, data, creatureId)
+	end
+end
+
+function TempleService.takeCreature(player: Player, creatureId: string)
+	local data = services.DataService.get(player)
+	local creature = data and findCreature(data, creatureId)
+	if data and creature then
+		removeFromSlot(player, data, creature)
+		data.items[creature.id] = nil
+		services.DataService.markChanged(player)
+		syncTools(player, data)
 	end
 end
 

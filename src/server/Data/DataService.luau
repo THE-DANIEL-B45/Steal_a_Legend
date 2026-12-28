@@ -289,6 +289,7 @@ local function sendState(player: Player, session: Session)
 	state.extraSlots = services.StoreService.getExtraSlots(player)
 	state.hasFriend = services.FriendService.hasFriend(player)
 	state.boostEndsAt = services.BoostService.getEndsAt(player)
+	state.deerEndsAt = services.DeerService.getEndsAt(player)
 	state.playtimeStartedAt = services.PlaytimeService.getStartedAt(player)
 	Remotes.event("StateChanged"):FireClient(player, state :: Types.PlayerState)
 end

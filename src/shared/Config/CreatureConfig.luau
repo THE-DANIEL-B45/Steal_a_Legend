@@ -74,6 +74,8 @@ local creatures: { Creature } = {
 		exclusiveQuality = "Perfeito",
 		flies = true,
 	},
+	-- Bônus do passe 2x Dinheiro (DeerConfig): $750/s e x2.2.
+	{ id = "cervo_celestial", name = "Cervo Celestial", regionId = 3, rarity = "Incomum", exclusiveQuality = "Perfeito" },
 }
 
 return creatures

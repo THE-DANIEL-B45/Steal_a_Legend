@@ -192,8 +192,8 @@ local function addStuds(parent: GuiObject, corner: number, transparency: number)
 end
 MenuKit.addStuds = addStuds
 
--- Raios de luz girando, presos dentro de `parent`.
-function MenuKit.rays(parent: GuiObject, transparency: number?, color: Color3?)
+-- Raios de luz girando, presos dentro de `parent`. `center`: de onde saem, em pixels; padrão: o meio.
+function MenuKit.rays(parent: GuiObject, transparency: number?, color: Color3?, center: Vector2?)
 	local clip = Instance.new("Frame")
 	clip.Name = "Rays"
 	clip.BackgroundTransparency = 1
@@ -201,9 +201,9 @@ function MenuKit.rays(parent: GuiObject, transparency: number?, color: Color3?)
 	clip.Position = UDim2.fromOffset(3, 3)
 	clip.ClipsDescendants = true
 	clip.ZIndex = 1
-	local size = math.max(parent.Size.X.Offset, parent.Size.Y.Offset) * 1.6
+	local size = math.max(parent.Size.X.Offset, parent.Size.Y.Offset) * (if center then 2.3 else 1.6)
 	local rays: ImageLabel = StudUI.Sunburst(clip, UDim2.fromOffset(size, size), {
-		Position = UDim2.fromScale(0.5, 0.48),
+		Position = if center then UDim2.fromOffset(center.X - 3, center.Y - 3) else UDim2.fromScale(0.5, 0.48),
 		Transparency = transparency or 0.55,
 		Color = color,
 		ZIndex = 1,
@@ -436,7 +436,7 @@ function MenuKit.confirmButton(parent: Instance, options: ButtonOptions): Button
 end
 
 -- Etiqueta pequena com ícone e texto.
-function MenuKit.chip(parent: Instance, text: string, options: Place & { theme: Theme, icon: string?, max: number? }): TextLabel
+function MenuKit.chip(parent: Instance, text: string, options: Place & { theme: Theme, icon: string?, max: number?, colors: { Color3 }? }): TextLabel
 	local size = options.size
 	local chip = MenuKit.plate(parent, {
 		name = options.name or "Chip",
@@ -458,6 +458,7 @@ function MenuKit.chip(parent: Instance, text: string, options: Place & { theme: 
 		size = Vector2.new(size.X - left - 8, size.Y - 6),
 		at = Vector2.new(left, 3),
 		max = options.max or 22,
+		colors = options.colors,
 	})
 end
 
@@ -539,7 +540,7 @@ function MenuKit.whenVisible(object: GuiObject, callback: () -> ())
 	end)
 end
 
-local function isVisible(object: GuiObject): boolean
+function MenuKit.isVisible(object: GuiObject): boolean
 	local top, bottom = object.AbsolutePosition.Y, object.AbsolutePosition.Y + object.AbsoluteSize.Y
 	local parent: Instance? = object
 	while parent and not parent:IsA("LayerCollector") do
@@ -554,7 +555,7 @@ local function isVisible(object: GuiObject): boolean
 		end
 		parent = parent.Parent
 	end
-	return parent ~= nil
+	return parent ~= nil and (parent :: LayerCollector).Enabled
 end
 
 local lastCheck = 0
@@ -564,7 +565,7 @@ RunService.Heartbeat:Connect(function()
 	end
 	lastCheck = os.clock()
 	for object, callback in table.clone(waiting) do
-		if isVisible(object) then
+		if MenuKit.isVisible(object) then
 			waiting[object] = nil
 			callback()
 		end

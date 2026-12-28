@@ -12,7 +12,7 @@ local passes: { Pass } = {
 		key = "doubleMoney",
 		id = 2133731177, -- 149 Robux
 		name = "2x Dinheiro",
-		perks = { "Dobra a renda das criaturas" },
+		perks = { "Dobra a renda das criaturas", "Vem com o Cervo Celestial" }, -- DeerConfig
 	},
 	{
 		key = "vip",
@@ -30,7 +30,7 @@ local passes: { Pass } = {
 		key = "autoCollect",
 		id = 2134021403, -- 49 Robux
 		name = "Coleta Automática",
-		perks = { "Dinheiro e diamantes direto para você" },
+		perks = { "Dinheiro e diamantes", "direto para você" },
 	},
 }
 

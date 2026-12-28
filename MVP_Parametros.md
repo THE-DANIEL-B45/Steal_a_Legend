@@ -423,7 +423,7 @@ Luz do dia (sol, sombras azuladas, céu, brilho e saturação das cores): tudo e
 | Salvamento automático | 60 s, e ao sair | Provisório |
 | Tentativas em caso de falha | 5, com espera crescente | Provisório |
 | Validade da trava de sessão | 180 s sem renovação | Provisório |
-| Versão do formato | 12 | Provisório |
+| Versão do formato | 13 | Provisório |
 
 ## 12. Prêmios (`RewardConfig`)
 
@@ -496,7 +496,7 @@ Preços e "à venda" ficam no Creator Hub, não no código. Todos foram criados 
 
 | Produto | Robux | Valor no jogo | Id |
 |---|---|---|---|
-| 2x Dinheiro | 149 | 2x, multiplicado pelo rebirth | 2133731177 |
+| 2x Dinheiro | 149 | 2x, multiplicado pelo rebirth + Cervo Celestial | 2133731177 |
 | VIP | 199 | esteira 1,2x | 2134008620 |
 | +2 Slots | 149 | 2 | 2133994681 |
 | Coleta Automática | 49 [TESTAR] | coleta a cada 1 s | 2134021403 |
@@ -506,6 +506,20 @@ Preços e "à venda" ficam no Creator Hub, não no código. Todos foram criados 
 | Diamantes | 49 / 99 / 199 | 120 / 300 / 750 diamantes | 3753235242 / 3753235246 / 3753235250 |
 
 A Fênix Celestial é, no `CreatureConfig`, uma Comum Perfeita da região 3, só para render $500/s e dar x2 de Velocidade. Recibos guardados no save: os 100 últimos.
+
+**Cervo Celestial (`DeerConfig`)**
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Libera a chegada | ovo da região 2 ou mais distante, entregue na base | Pedido do dono |
+| Tempo com ele | 600 s, só dentro do jogo | Pedido do dono |
+| Dinheiro nesse tempo | 2x, fora dos prêmios | Pedido do dono |
+| Renda e Velocidade | $750/s e x2.2 (no `CreatureConfig`, um Incomum Perfeito da região 3) | [TESTAR] |
+| Distância de um evento para começar uma cena | 60 s | Provisório |
+| Cena interrompida | tenta de novo depois de 10 s; na 3ª vez, vale como vista | Provisório |
+| Tela da despedida | espera 120 s pela resposta | Provisório |
+
+Na simulação, o teste com $750/s e x2.2 adianta o primeiro rebirth (19 → 10 min para a criança casual; 12 → 8 min para o jogador ativo) e não muda a chegada à região 7. Com $2.5K/s o primeiro rebirth cairia para 5 a 7 min.
 
 Minutos até a região 7 na simulação: 174 sem comprar; 150 com 2x Dinheiro; 157 com o VIP; 174 com os slots; 135 com os três passes; 158 com um pacote de 3 horas.
 
