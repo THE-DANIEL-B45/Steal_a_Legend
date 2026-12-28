@@ -11,7 +11,7 @@ local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 
-local SIZE = Vector2.new(900, 580)
+local SIZE = Vector2.new(900, 616)
 local GAP = 14
 local PANEL = Vector2.new((SIZE.X - GAP * 4) / 3, 420)
 local ROW_HEIGHT = 50
@@ -93,6 +93,13 @@ function Odds.start()
 		at = Vector2.new(20, 444),
 		max = 26,
 		color = MenuKit.colors.money,
+	})
+	local luck = EggConfig.luck
+	MenuKit.text(window.body, `Sorte garantida: a cada {luck.eggs} ovos, 1 vem {luck.quality} ou melhor`, {
+		size = Vector2.new(SIZE.X - 40, 36),
+		at = Vector2.new(20, 480),
+		max = 26,
+		color = MenuKit.colors.gold,
 	})
 end
 

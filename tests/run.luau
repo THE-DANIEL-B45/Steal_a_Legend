@@ -246,6 +246,21 @@ for name, list in { raridades = EggConfig.rarities, modificadores = EggConfig.mo
 	end)
 end
 
+test("sorte garantida só dá Ótimo ou melhor, na mesma proporção", function()
+	local luck, counts, rolls = EggConfig.luck, {}, 100_000
+	math.randomseed(1)
+	for _ = 1, rolls do
+		local id = Formulas.rollQuality(math.random(), true)
+		counts[id] = (counts[id] or 0) + 1
+	end
+	assert(not counts.Normal and not counts.Bom)
+	near(counts["Ótimo"] / rolls, 0.65, 0.01)
+	near(counts.Perfeito / rolls, 0.25, 0.01)
+	near(counts.Imaculado / rolls, 0.1, 0.01)
+	assert(not Formulas.isLucky(nil) and not Formulas.isLucky(luck.eggs - 1) and Formulas.isLucky(luck.eggs))
+	assert(Formulas.rollQuality(0, false) == "Normal")
+end)
+
 test("toda raridade tem criatura em cada região", function()
 	for regionId in RegionConfig do
 		for _, rarity in EggConfig.rarities do

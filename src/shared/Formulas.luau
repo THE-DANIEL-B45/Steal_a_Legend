@@ -63,8 +63,28 @@ function Formulas.rollModifier(roll: number): string
 	return Formulas.pick(EggConfig.modifiers :: any, roll)
 end
 
-function Formulas.rollQuality(roll: number): string
-	return Formulas.pick(EggConfig.qualities :: any, roll)
+-- As qualidades que podem sair. Com a sorte garantida, só de EggConfig.luck.quality para cima, na mesma proporção.
+function Formulas.qualityChances(lucky: boolean): { { id: string, chance: number } }
+	local options, total = {}, 0
+	for _, quality in EggConfig.qualities do
+		if not lucky or #options > 0 or quality.id == EggConfig.luck.quality then
+			table.insert(options, { id = quality.id, chance = quality.chance })
+			total += quality.chance
+		end
+	end
+	for _, option in options do
+		option.chance /= total
+	end
+	return options
+end
+
+function Formulas.rollQuality(roll: number, lucky: boolean): string
+	return Formulas.pick(Formulas.qualityChances(lucky), roll)
+end
+
+-- Este é o ovo da sorte garantida? `opened`: a posição dele na barra, de 1 a EggConfig.luck.eggs.
+function Formulas.isLucky(opened: number?): boolean
+	return opened ~= nil and opened >= EggConfig.luck.eggs
 end
 
 -- As criaturas que um ovo da região com aquela raridade pode dar.

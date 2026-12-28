@@ -80,6 +80,7 @@ local cheerOdds: TextLabel
 local strips: { Strip } = {}
 local current: Types.Creature?
 local skipped = false
+local chances: { { id: string, chance: number } } = {} -- das qualidades que podem sair desta vez
 
 local function getQuality(id: string): EggConfig.Quality
 	for _, quality in EggConfig.qualities do
@@ -391,9 +392,10 @@ local function setOdds(text: string, colors: { Color3 })
 	TextStyle.setColors(oddsLabel, colors)
 end
 
--- Mostra tudo, com a qualidade ainda em segredo.
-function QualityReel.open(creature: Types.Creature)
+-- Mostra tudo, com a qualidade ainda em segredo. `lucky`: na sorte garantida, só passam as que podem sair.
+function QualityReel.open(creature: Types.Creature, lucky: boolean)
 	current = creature
+	chances = Formulas.qualityChances(lucky)
 	skipped = false
 	for _, strip in strips do
 		strip.frame:Destroy()
@@ -401,14 +403,19 @@ function QualityReel.open(creature: Types.Creature)
 	table.clear(strips)
 	effects:ClearAllChildren()
 
-	local qualities = EggConfig.qualities
+	local qualities: { EggConfig.Quality } = {}
+	for _, option in chances do
+		table.insert(qualities, getQuality(option.id))
+	end
 	local target = 1
 	for index, quality in qualities do
 		if quality.id == creature.quality then
 			target = index
 		end
 	end
-	for index = 1, HatchShowConfig.reelLaps * #qualities + target + LAST do
+	-- Com menos qualidades, mais voltas: o giro tem sempre quase o mesmo tamanho.
+	local laps = math.round(HatchShowConfig.reelLaps * #EggConfig.qualities / #qualities)
+	for index = 1, laps * #qualities + target + LAST do
 		addStrip(index, qualities[(index - 1) % #qualities + 1])
 	end
 	draw(1)
@@ -459,7 +466,13 @@ local function land(creature: Types.Creature, isNew: boolean)
 	cheerName.Text = `{quality.id}!`
 	TextStyle.setColors(cheerName, colors)
 	-- "1 em 4", e "1 em 1.7" na mais comum.
-	cheerOdds.Text = `1 em {string.gsub(string.format("%.1f", 1 / quality.chance), "%.0$", "")}`
+	local chance = quality.chance
+	for _, option in chances do
+		if option.id == quality.id then
+			chance = option.chance
+		end
+	end
+	cheerOdds.Text = `1 em {string.gsub(string.format("%.1f", 1 / chance), "%.0$", "")}`
 	cheer.Visible = true
 	pop(cheerScale, 0.2)
 

@@ -82,6 +82,10 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 	[9] = function(data)
 		data.volumes = readVolumes(nil)
 	end,
+	-- 11: garantia de sorte.
+	[10] = function(data)
+		data.luck = 0
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -126,6 +130,7 @@ function Profile.new(): Types.PlayerData
 		items = {},
 		regionReached = 1,
 		volumes = readVolumes(nil),
+		luck = 0,
 		pendingTrade = nil,
 	}
 end
@@ -238,6 +243,7 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 
 	data.regionReached = integerOr(raw.regionReached, 1, #RegionConfig, 1)
 	data.volumes = readVolumes(raw.volumes)
+	data.luck = integerOr(raw.luck, 0, EggConfig.luck.eggs - 1, 0)
 	local pending = raw.pendingTrade
 	if
 		type(pending) == "table"

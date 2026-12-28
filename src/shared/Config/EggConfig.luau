@@ -52,6 +52,8 @@ return table.freeze({
 	rarities = rarities,
 	modifiers = modifiers,
 	qualities = qualities,
+	-- Garantia de sorte: a cada `eggs` ovos abertos, o último sai com esta qualidade ou melhor. Decidido.
+	luck = table.freeze({ eggs = 10, quality = "Ótimo" }),
 	maxDrops = 5, -- quedas que um ovo aguenta, somando todos os jogadores; na seguinte ele racha e some
 	droppedSeconds = 10, -- ovo no chão antes de voltar ao ninho
 	pickupHoldSeconds = 1.5, -- segurar o botão para pegar

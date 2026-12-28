@@ -362,7 +362,7 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 ## Modificador nos ovos e chances maiores (28/12/2026)
 - [x] [Claude] O ovo com modificador tem o mesmo efeito da criatura, sem a pedra em cima, no ninho, na mão, na barra de itens e no templo.
 - [x] [Claude] A janela Chances mostra os valores novos.
-- [ ] [Claude] `luau tests/run.luau` com as chances novas.
+- [x] [Claude] `luau tests/run.luau` com as chances novas.
 - [ ] [Você] Aparência dos ovos com modificador.
 - [ ] [Você] Ritmo do jogo com as chances novas.
 
@@ -370,6 +370,15 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Cena de entrada: a rachadura inteira na tela, do começo ao lançamento do raio.
 - [x] [Claude] Sons da entrada e da Fúria no nível dos outros sons do jogo, medidos no Studio.
 - [ ] [Você] Ouvir as duas cenas: volume bom?
+
+## Garantia de sorte, placas dos guardiões e ritmo (28/12/2026)
+- [x] [Claude] A barra desce a cada ovo e sobe de 1 a 10; o décimo só dá Ótimo ou melhor, e a roleta só mostra essas três.
+- [x] [Claude] Criatura dada como prêmio não mexe na barra; um save antigo começa do zero sem perder nada.
+- [x] [Claude] A barra em um iPhone simulado e a regra na janela Chances.
+- [x] [Claude] As 7 placas novas, do lado oposto ao guardião, sem tapar os ovos, verdes ou vermelhas com cadeado.
+- [x] [Claude] Ritmo simulado com as chances novas, para quatro tipos de jogador.
+- [ ] [Você] Aparência e som da barra; aparência das placas.
+- [x] [Você] Esteira 7 a 10 bilhões (`MVP_Parametros.md`, seção 8.2).
 
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.

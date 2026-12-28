@@ -75,6 +75,7 @@ export type PlayerData = {
 	items: { [string]: Item },
 	regionReached: number, -- a mais distante de onde já levou um ovo até a base; o rebirth não mexe
 	volumes: Volumes,
+	luck: number, -- ovos abertos desde a última sorte garantida (EggConfig.luck)
 	pendingTrade: PendingTrade?, -- troca sendo gravada; ainda não mudou `items`
 }
 

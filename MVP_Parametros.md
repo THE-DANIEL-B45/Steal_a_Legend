@@ -72,7 +72,7 @@ Os requisitos subiram junto (eram 200, 1.000, 5.000, 25.000, 120.000 e 600.000),
 | Lendário | 5 | 4% |
 | Mítico | 8 | 1% |
 
-Chances de raridade, modificador e qualidade aumentadas em 28/12/2026, a pedido do dono, porque os testadores acharam difícil demais. Mítico, Lendário, Secreto, Diamante, Divino e Normal são valores dele; os outros completam a conta [TESTAR]. Em média, um ovo rende 43% mais que antes. As simulações de ritmo deste documento são anteriores a isso.
+Chances de raridade, modificador e qualidade aumentadas em 28/12/2026, a pedido do dono, porque os testadores acharam difícil demais. Mítico, Lendário, Secreto, Diamante, Divino e Normal são valores dele; os outros completam a conta [TESTAR]. Em média, um ovo rende 43% mais que antes. As simulações de ritmo deste documento são anteriores a isso, menos a da seção 8.2.
 
 ### Tempo para chocar (`EggConfig.hatchSeconds`, GDD [TESTAR])
 | Região | Comum | Incomum | Raro | Épico | Lendário | Mítico (máximo) |
@@ -108,6 +108,8 @@ Cada ovo recebe no máximo um modificador (Provisório).
 | Ótimo | 1,5x | 13% |
 | Perfeito | 2x | 5% |
 | Imaculado | 4x | 2% |
+
+Garantia de sorte (`EggConfig.luck`), pedida pelo dono em 28/12/2026: a cada 10 ovos abertos, o décimo vem Ótimo (65%), Perfeito (25%) ou Imaculado (10%). Conta todo ovo aberto, inclusive o do tutorial; criaturas dadas como prêmio não contam. A posição fica salva (`luck`, versão 11 do save). A barra fica 3,5 s na tela [TESTAR].
 
 Renda = base da região × raridade × modificador × qualidade. Na simulação, já com os caixotes por região, um jogador ativo chega à região 7 em cerca de 2 h 50 min (minuto 170).
 
@@ -282,7 +284,7 @@ Dentro de qualquer templo, da escada ao fundo, o máximo é 1x (`templeWalkMulti
 | 4 | 5 | 2.000.000 |
 | 5 | 8 | 60.000.000 |
 | 6 | 14 | 2.000.000.000 |
-| 7 | 30 | 50.000.000.000 |
+| 7 | 30 | 10.000.000.000 |
 
 O ganho é multiplicado pelo rebirth (seção 8.1).
 
@@ -356,6 +358,28 @@ Quantidade: GDD. Preços e multiplicadores: provisórios.
 | 1 | 15 | 7 min |
 | 2 | 45 | 12 min |
 | 3 | 83 | 13 min |
+
+### 8.2 Ritmo com as chances novas (28/12/2026)
+
+Minuto em que cada jogador chega à região (mediana de 41 partidas, `tools/simular_ritmo.luau`). É uma estimativa, não um teste com jogadores.
+
+| Jogador | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|
+| Criança casual: 55% das fugas, 60% do tempo jogando | 4 | 25 | 52 | 93 | 160 | 244 |
+| Ativo, sem o jogo de ritmo | 3 | 10 | 27 | 54 | 100 | 161 |
+| Ativo, com 2x em média no jogo de ritmo | 3 | 9 | 24 | 44 | 85 | 134 |
+| Muito bom, com 4x | 2 | 5 | 14 | 30 | 50 | 88 |
+
+Com as chances antigas e a esteira 7 ainda a 50 bilhões, o casual chegaria à região 7 no minuto 300 e o ativo no 184. A garantia de sorte quase não muda o ritmo.
+
+Maior espera sem região, compra ou rebirth, em minutos:
+
+| Jogador | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Casual | 2 | 11 | 18 | 20 | 31 | 44 |
+| Ativo, sem o jogo de ritmo | 1 | 5 | 7 | 9 | 24 | 28 |
+
+O nível 7 da esteira custava 50 bilhões e só era comprado depois de chegar à região 7. O dono aprovou baixar para 10 bilhões: a maior espera na região 6 caiu de 94 para 44 min no casual e de 58 para 28 no ativo, e a chegada à região 7, dos minutos 270 e 172 para 244 e 161.
 
 O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 chegava no minuto 174: a diferença é pequena.
 
@@ -514,6 +538,7 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 | Distância para escolher "Atacar" | 14 | Provisório |
 | Distância em que o ataque para | 25 | Provisório |
 | Distância mínima do guardião | 28 | Provisório |
+| Distância mínima da linha entre a entrada e a placa da região | 12 | [TESTAR] |
 | Distância mínima entre caixotes | 24 (era 14: os novos têm anéis em volta) | Provisório |
 | Distância das bordas da região | 11 (era 8) | Provisório |
 | Lado do caixote, sem os enfeites | 4,4 / 4,8 / 5,2 / 5,6 / 6 / 6,5 / 7,2 studs, da região 1 à 7 | Provisório |

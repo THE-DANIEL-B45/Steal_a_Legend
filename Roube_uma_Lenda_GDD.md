@@ -149,6 +149,8 @@ Sorteada quando o ovo racha.
 | Perfeito  | 2x                        | 5%                  |
 | Imaculado | 4x                        | 2%                  |
 
+- **Garantia de sorte:** a cada **10 ovos abertos**, o décimo vem **Ótimo, Perfeito ou Imaculado**. A cada ovo, uma barra desce do alto da tela, sobe um passo e mostra quantos faltam. No décimo, a roleta passa só por essas três. Criaturas dadas como prêmio não contam.
+
 ### Cálculo da renda
 Tudo **se multiplica**, porque modificadores e qualidades são difíceis de conseguir e precisam valer a pena:
 
@@ -227,7 +229,7 @@ A criatura seguidora **não** muda o andar. O multiplicador dela aparece ao lado
 
 ### Regra da perseguição
 - O guardião não tem uma velocidade fixa: cada um exige um **requisito de Velocidade**, comparado com a Velocidade já multiplicada pela criatura.
-- Uma placa ao lado de cada guardião mostra o requisito, com um ícone de tênis: **verde** para quem já tem a Velocidade, contando a criatura, e **vermelho** para quem não tem. Cada jogador vê a sua cor.
+- Uma placa em cada região, no meio do lado oposto ao do guardião e longe da parede, mostra o requisito dele, com um ícone de tênis e uma moldura no estilo da região: **verde** para quem já tem a Velocidade, contando a criatura, e **vermelho**, com cadeado, para quem não tem. Cada jogador vê a sua cor. Não tapa os ovos, e nenhum caixote cai na frente dela.
 - **Atingiu o requisito:** o guardião corre um pouco mais devagar que o jogador. Não alcança quem continua fugindo, mas alcança e golpeia quem para ou perde tempo.
 - **Abaixo do requisito:** o guardião se aproxima, e quanto maior a diferença, mais rápido ele chega.
 

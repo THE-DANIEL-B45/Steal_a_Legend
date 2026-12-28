@@ -22,5 +22,6 @@ return table.freeze({
 
 	guardianDistance = 28, -- [TESTAR] do guardião ao caixote, para não cair sobre os ovos
 	crateDistance = 24, -- [TESTAR] entre caixotes
+	signDistance = 12, -- [TESTAR] da linha entre a entrada e a placa da região, para não tapar a placa
 	wallMargin = 11, -- [TESTAR] das bordas da região
 })
