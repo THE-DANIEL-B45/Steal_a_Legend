@@ -340,7 +340,7 @@ def stroke(pts, halo=.055):
 
 
 # ================================================================ lion body
-BODY = Part('Lion_Body', 'Main_Body', P(0, 860, 700))
+BODY = Part('Lion_Body', 'Main_Body', P(0, 860, 700), 'Anim_Corpo')      # breathes apart from the legs, so the paws stay still
 rows = [(455, 690, 860, .34), (490, 600, 930, .60), (560, 530, 952, .76), (660, 497, 950, .82), (780, 503, 946, .82), (900, 513, 918, .79),
         (1010, 512, 878, .75), (1110, 498, 856, .76), (1210, 520, 850, .74), (1285, 568, 840, .60), (1322, 640, 800, .36)]
 rings = []
@@ -423,12 +423,12 @@ def tuft(part, root, tip, w, nrm, shade=1, th=.05):
 
 
 for s, side in ((1, 'Left'), (-1, 'Right')):
-    up = Part('Front_%s_Upper_Leg' % side, 'Front_Legs', P(s * .6, 590, 720), 'Lion_Body')
+    up = Part('Front_%s_Upper_Leg' % side, 'Front_Legs', P(s * .6, 590, 720), 'Anim_Corpo')
     column(up, s, [(556, 565, 650, .30, .70), (640, 520, 690, .22, .90), (730, 478, 704, .18, 1.0), (805, 456, 700, .16, 1.03),
                    (865, 482, 694, .18, .99), (925, 522, 686, .24, .92), (960, 532, 676, .30, .86)], lit('body', bias=.2))
     lo = Part('Front_%s_Lower_Leg' % side, 'Front_Legs', P(s * .58, 600, 930), up.name)
-    column(lo, s, [(890, 530, 680, .27, .88), (940, 516, 692, .22, .95), (1030, 524, 678, .26, .91), (1120, 532, 650, .33, .84),
-                   (1190, 524, 632, .36, .83), (1240, 512, 622, .34, .88)], lit('body', bias=.1))
+    column(lo, s, [(890, 562, 648, .36, .79), (940, 516, 692, .22, .95), (1030, 524, 678, .26, .91), (1120, 532, 650, .33, .84),
+                   (1190, 524, 632, .36, .83), (1240, 546, 606, .44, .78)], lit('body', bias=.1))
     pw = Part('Front_%s_Paw' % side, 'Front_Legs', P(s * .64, 580, 1225), lo.name)
     cl = Part('Front_%s_Claws' % side, 'Glowing_Accents', P(s * .64, 580, 1225), pw.name)
     paw(pw, cl, s, 0, .645)
@@ -438,13 +438,13 @@ for s, side in ((1, 'Left'), (-1, 'Right')):
     tuft(el, P(s * .60, 655, 910), P(s * .64, 716, 1002), .08, (s, .3, .2), 0)
     tuft(cl, P(s * .60, 612, 1165), P(s * .62, 645, 1212), .045, (s, .3, .1), 0, .03)
 
-    th = Part('Rear_%s_Thigh' % side, 'Rear_Legs', P(s * .5, 1200, 660), 'Lion_Body')
+    th = Part('Rear_%s_Thigh' % side, 'Rear_Legs', P(s * .5, 1200, 660), 'Anim_Corpo')
     column(th, s, [(548, 1110, 1270, .16, .50), (590, 1085, 1300, .12, .69), (660, 1066, 1324, .10, .81), (740, 1064, 1334, .10, .86),
-                   (820, 1072, 1330, .12, .86), (885, 1092, 1318, .16, .83), (945, 1135, 1318, .22, .79), (1010, 1192, 1346, .27, .76),
-                   (1045, 1235, 1360, .33, .72)], lit('body', bias=.2))
+                   (820, 1072, 1330, .12, .86), (885, 1092, 1318, .16, .83), (945, 1135, 1318, .22, .79), (1010, 1194, 1342, .27, .76),
+                   (1045, 1258, 1318, .40, .64)], lit('body', bias=.2))
     sk = Part('Rear_%s_Shank' % side, 'Rear_Legs', P(s * .53, 1290, 1020), th.name)
-    column(sk, s, [(985, 1205, 1335, .31, .73), (1025, 1212, 1366, .27, .775), (1062, 1244, 1390, .27, .79), (1120, 1272, 1380, .31, .79),
-                   (1180, 1274, 1364, .33, .81), (1236, 1262, 1350, .34, .85)], lit('body', bias=0))
+    column(sk, s, [(985, 1254, 1322, .38, .66), (1025, 1212, 1366, .27, .775), (1062, 1244, 1390, .27, .79), (1120, 1272, 1380, .31, .79),
+                   (1180, 1274, 1364, .33, .81), (1236, 1290, 1336, .44, .75)], lit('body', bias=0))
     pw = Part('Rear_%s_Paw' % side, 'Rear_Legs', P(s * .6, 1310, 1225), sk.name)
     cl = Part('Rear_%s_Claws' % side, 'Glowing_Accents', P(s * .6, 1310, 1225), pw.name)
     paw(pw, cl, s, 732, .60)
@@ -551,8 +551,8 @@ for s in (1, -1):
     decal(EYES, HEAD, fan(circle(s * .305 + .018, 3.452, .012, .012, 6)), (0, -1, 0), (1, 0, 0), ('white', 3), .034)
 
 # ears
-EARS = Part('Lion_Ears', 'Lion_Head', HEAD.origin, 'Lion_Head')
 for s in (1, -1):
+    EARS = Part('Lion_Ear_%s' % ('Left' if s > 0 else 'Right'), 'Lion_Head', P(s * .60, 312, 372), 'Lion_Head')
     c = P(s * .70, 292, 335)
     fw = V((s * .42, -.90, .05)).normalized()
     u = V((s * .92, .38, .0)).normalized()
@@ -699,17 +699,28 @@ for x, w in ((.18, .13), (.42, .15), (.62, .12)):
     shard(NECK, 'goat', P(x, 830, 505), P(x + .05, 888, 522 + max(0, x - .3) * 90), w, (0, .4, 1), .07, 1, 2)
 
 GH = Part('Goat_Head', 'Goat', G(-.08, 0, 3.86), 'Goat_Neck')
-S = [((-.24, 4.14), (-.24, 3.80), .15), ((-.12, 4.27), (-.17, 3.64), .225), ((.06, 4.31), (-.06, 3.50), .26), ((.235, 4.18), (.07, 3.43), .262),
-     ((.36, 3.96), (.20, 3.40), .195), ((.455, 3.74), (.31, 3.365), .15), ((.53, 3.60), (.39, 3.325), .16), ((.575, 3.49), (.47, 3.335), .12)]
+S = [((-.24, 4.14), (-.24, 3.80), .15), ((-.12, 4.27), (-.17, 3.64), .225), ((.06, 4.31), (-.06, 3.50), .26), ((.235, 4.18), (.09, 3.48), .262),
+     ((.36, 3.96), (.245, 3.505), .195), ((.455, 3.74), (.345, 3.462), .155), ((.53, 3.60), (.435, 3.426), .165), ((.575, 3.49), (.51, 3.402), .125)]
 rr = []
 for (du, dz), (vu, vz), w in S:
     r = []
     for k in range(10):
         c, q = sq(2 * math.pi * k / 10, .80)
-        r.append(G((du + vu) / 2 + (du - vu) / 2 * c, w * q * (1 if c > -.3 else .85), (dz + vz) / 2 + (dz - vz) / 2 * c))
+        k5 = 1 if c > -.3 else .85
+        if len(rr) >= 4 and c < -.3:                       # flat palate, as wide as the jaw
+            c, k5 = max(c, -.98) if c < -.95 else -.93, 1.3
+        r.append(G((du + vu) / 2 + (du - vu) / 2 * c, w * q * k5, (dz + vz) / 2 + (dz - vz) / 2 * c))
     rr.append(r)
 goat_lit = lit('goat', bias=.55)
-loft(GH, rr, lambda i, c, n: ('gmuz', max(0, min(3, int(1.8 + n.z + R.uniform(-.5, .5))))) if i // 10 >= 5 else goat_lit(i, c, n))
+loft(GH, rr, lambda i, c, n: ('mouth', 1) if 4 <= i // 10 < 7 and i % 10 in (4, 5) else ('gmuz', max(0, min(3, int(1.8 + n.z + R.uniform(-.5, .5))))) if i // 10 >= 5 else goat_lit(i, c, n))
+# lower jaw, on its own joint
+GJ = Part('Goat_Jaw', 'Goat', G(.08, 0, 3.53), 'Goat_Head')
+rr = []
+for (tu, tz), (bu, bz), w in (((.13, 3.525), (.07, 3.44), .19), ((.24, 3.500), (.19, 3.40), .185), ((.345, 3.455), (.31, 3.365), .15),
+                              ((.435, 3.419), (.39, 3.325), .152), ((.500, 3.395), (.462, 3.338), .108)):
+    rr.append([G(tu + (bu - tu) * d, l * w, tz + (bz - tz) * d) for l, d in ((-.92, 0), (.92, 0), (1, .35), (.62, 1), (-.62, 1), (-1, .35))])
+loft(GJ, rr, lambda i, c, n: ('mouth', 1) if i < 24 and i % 6 == 0 else ('goat', R.randint(0, 2)) if i < 12 or i == 24 else ('gmuz', R.randint(0, 2)))
+hull(GJ, [G(u, l, z) for l in (-.06, .06) for u, z in ((.22, 3.50), (.44, 3.418), (.43, 3.438), (.24, 3.525))], ('mouth', 3))
 GD = Part('Goat_Face_Details', 'Goat', GH.origin, 'Goat_Head')
 GE = Part('Goat_Eyes', 'Goat', GH.origin, 'Goat_Head')
 for s in (1, -1):
@@ -724,15 +735,12 @@ for s in (1, -1):
     decal(GE, GH, inside(circle(eu, ez + .004, .037, .037), ball), d, u, ('amber', 2), .018)
     decal(GE, GH, inside(circle(eu, ez + .004, .021, .017), ball), d, u, ('dark', 0), .022)
     decal(GE, GH, fan(circle(eu - .014, ez + .022, .010, .010, 6)), d, u, ('white', 3), .027)
-    # nostril and mouth line
+    # nostril
     d2, u2 = (GL * s * .55 + GF * .84).normalized(), None
     u2 = V((-d2.y, d2.x, 0)) * (1 if V((-d2.y, d2.x, 0)).dot(GF) > 0 else -1)
     n0 = G(.535, .075 * s, 3.535)
     a, b = n0.dot(u2), n0.z
     decal(GD, GH, fan([(a - .055, b + .02), (a - .01, b + .032), (a + .035, b - .008), (a + .012, b - .028), (a - .02, b - .008)]), d2, u2, ('dark', 1), .008)
-    ml = [G(.575, 0, 3.405), G(.52, .125 * s, 3.405), G(.40, .155 * s, 3.425), G(.29, .15 * s, 3.485)]
-    q = [(p.dot(u2), p.z) for p in ml]
-    decal(GD, GH, [[(*a, 0), (*b, 0), (b[0], b[1] + .02, 0), (a[0], a[1] + .02, 0)] for a, b in zip(q, q[1:])], d2, u2, ('dark', 1), .008, .02)
     # ears: folded leaves
     ear = PARTS.get('Goat_Ears') or Part('Goat_Ears', 'Goat', GH.origin, 'Goat_Head')
     r0 = G(-.06, .19 * s, 4.10)
@@ -791,7 +799,7 @@ for s in (1, -1):
         return 'horn_g', val
     horn.solid(v, f, horn_col)
 for l, u, z, w in ((0, .33, 3.05, .085), (.06, .27, 3.12, .06), (-.06, .27, 3.14, .06), (0, .22, 3.17, .07)):
-    shard(GD, 'goat', G(u + .02, l * .8, 3.40), G(u + .03, l, z), w, GF, .055, 0, 1)
+    shard(GJ, 'goat', G(u + .02, l * .8, 3.40), G(u + .03, l, z), w, GF, .055, 0, 1)
 
 # ================================================================ serpent tail
 TP = smooth([P(0, 1190, 592), P(0, 1296, 612), P(0, 1376, 706), P(.03, 1420, 835), P(.14, 1470, 945), P(.42, 1545, 1005), P(.80, 1625, 1008), P(1.10, 1690, 965), P(1.24, 1722, 945)], 8)
@@ -823,15 +831,15 @@ def tail_pt(x, a, grow=1.):
 
 
 N = 13
-chunks = [(0, 4), (4, 7), (7, 10), (10, N)]
+chunks = [(i, i + 1) for i in range(N)]        # one joint per ring: the snake can rise without opening gaps
 tail_parent = 'Lion_Body'
 for ci, (a0, a1) in enumerate(chunks, 1):
     T = Part('Serpent_Tail_%d' % ci, 'Serpent_Tail', tail_pt(a0 / N, 0, 0), tail_parent)
     tail_parent = T.name
-    rows = [(a0 / N - .012 * (ci > 1), .9 if ci > 1 else 1, 0)]
+    rows = [(0, 1, 0)] if ci == 1 else [(a0 / N - .024, .62, 0), (a0 / N - .012, .92, 0), (a0 / N + .004, .985, 0)]
     for i in range(a0, a1):
         x = (i + 1) / N
-        if ci == 4 and i == a1 - 1:
+        if i == N - 1:
             rows += [(1., .95, 0)]
         else:
             rows += [(x - .012, 1, 0), (x - .0035, 1.035, 1), (x + .0035, 1.035, 1), (x + .012, 1, 0)]
@@ -936,6 +944,11 @@ def build():
     root.empty_display_size = .5
     model.objects.link(root)
     groups, objs, tris = {}, {}, {}
+    body = objs['Anim_Corpo'] = bpy.data.objects.new('Anim_Corpo', None)      # moves the whole creature
+    body.empty_display_size, body.parent, body.location = .3, root, BODY.origin
+    model.objects.link(body)
+    at = {p.name: p.origin for p in PARTS.values()}
+    at['Anim_Corpo'] = BODY.origin
     for p in PARTS.values():
         me = bpy.data.meshes.new('MC_' + p.name)
         me.from_pydata([v - p.origin for v in p.v], [], p.f)
@@ -966,7 +979,7 @@ def build():
     for p in PARTS.values():
         o = objs[p.name]
         o.parent = objs[p.parent] if p.parent else root
-        o.location = p.origin - (PARTS[p.parent].origin if p.parent else V())
+        o.location = p.origin - (at[p.parent] if p.parent else V())
     bpy.context.view_layer.update()
     pts = [v for p in PARTS.values() for v in p.v]
     return {'tris': sum(tris.values()), 'parts': len(objs), 'top': sorted(tris.items(), key=lambda t: -t[1])[:8],
