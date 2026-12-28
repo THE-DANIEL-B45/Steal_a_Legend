@@ -34,8 +34,8 @@ return table.freeze({
 		-- Ao mudar velocidades, ninhos ou postes, rode os testes (tests/run.luau). [TESTAR]
 		oilSeconds = 11.5,
 		refillSeconds = 0.8, -- [TESTAR] para encher, na zona segura ou em um poste
-		-- Do lado oposto ao dos ovos da região 2: chegar neles custa um desvio.
-		lamps = { { x = -46, z = -118 }, { x = -46, z = -300 } },
+		-- Perto do meio do corredor, na 2ª e na 4ª região, um de cada lado. Pedido do dono.
+		lamps = { { x = 12, z = -104 }, { x = -16, z = -290 } },
 		lampDistance = 10, -- [TESTAR] do poste até onde ele enche a lanterna e assusta os vampiros
 
 		vampiresPerRegion = 2, -- [TESTAR]

@@ -13,6 +13,7 @@ local Formulas = require(Shared.Formulas)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
+local VampireMath = require(Shared.VampireMath)
 local getLiving = require(script.Parent.getLiving)
 
 local TICK_SECONDS = 0.25
@@ -154,6 +155,10 @@ local function findPosition(regionId: number): Vector3?
 		local position = services.WorldService.getRandomPoint(regionId, CrateConfig.wallMargin)
 		local free = flatDistance(position, services.WorldService.getGuardianCFrame(regionId).Position)
 			>= CrateConfig.guardianDistance
+		-- Os postes do Eclipse ficam no meio do corredor.
+		for _, lamp in VampireMath.getLamps() do
+			free = free and flatDistance(position, lamp) >= CrateConfig.crateDistance
+		end
 		for _, crate in crates do
 			free = free and flatDistance(position, crate.position) >= CrateConfig.crateDistance
 		end

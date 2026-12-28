@@ -22,40 +22,84 @@ local AMBER = rgb(255, 180, 70)
 local HEIGHT = 11 -- do chão ao centro da lanterna
 local DEPTH = 16 -- quanto fica enterrado antes de brotar
 local RISE_SECONDS = 1
-local TEXT = "REABASTEÇA O ÓLEO AQUI!"
+local TEXT = "RECARREGUE A\nLANTERNA AQUI!"
 local ICON = "rbxassetid://132160586991855" -- fogo
+-- Círculo de luz no chão, do tamanho da área que protege.
+local SEGMENTS = 36
+local CURTAIN_HEIGHT = 3.5
+local PULSE_SECONDS = 1.8 -- cada onda, do poste até a borda
+local BOB = 0.12 -- quanto a placa sobe e desce, em parte da altura dela
 
 local OilPosts = {}
 
-local models: { Model } = {}
+type Post = { model: Model, curtain: { BasePart }, wave: BasePart, sign: GuiObject }
+
+local posts: { Post } = {}
+local glowing: RBXScriptConnection?
 local visible = false
 
-local function addSign(part: BasePart)
+-- Sempre por cima do cenário, e com um tamanho mínimo em pixels, para achar o poste de longe.
+local function addSign(part: BasePart): GuiObject
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "OilSign"
-	gui.Size = UDim2.fromScale(17, 5)
-	gui.StudsOffset = Vector3.new(0, 5.4, 0)
+	gui.Size = UDim2.new(13, 70, 6.5, 35)
+	gui.StudsOffset = Vector3.new(0, 7.5, 0)
 	gui.LightInfluence = 0
-	gui.MaxDistance = 320
+	gui.AlwaysOnTop = true
+	gui.MaxDistance = 400
+	local holder = Instance.new("Frame")
+	holder.BackgroundTransparency = 1
+	holder.Size = UDim2.fromScale(1, 1)
+	holder.Parent = gui
+
+	local plate = Instance.new("Frame")
+	plate.AnchorPoint = Vector2.new(0.5, 0)
+	plate.Position = UDim2.fromScale(0.5, 0.12)
+	plate.Size = UDim2.fromScale(1, 0.62)
+	plate.BackgroundColor3 = Color3.new(1, 1, 1)
+	plate.Parent = holder
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0.18, 0)
+	corner.Parent = plate
+	local gradient = Instance.new("UIGradient")
+	gradient.Color = ColorSequence.new(rgb(255, 170, 45), rgb(205, 80, 20))
+	gradient.Rotation = 90
+	gradient.Parent = plate
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = rgb(70, 24, 8)
+	stroke.Thickness = 3
+	stroke.Parent = plate
+
 	local icon = Instance.new("ImageLabel")
 	icon.BackgroundTransparency = 1
 	icon.Image = ICON
 	icon.ScaleType = Enum.ScaleType.Fit
-	icon.AnchorPoint = Vector2.new(0.5, 0)
-	icon.Position = UDim2.fromScale(0.5, 0)
-	icon.Size = UDim2.fromScale(1, 0.56)
-	icon.Parent = gui
+	icon.AnchorPoint = Vector2.new(0.5, 0.5)
+	icon.Position = UDim2.fromScale(0.13, 0.42)
+	icon.Size = UDim2.fromScale(0.3, 1.25)
+	icon.Rotation = -10
+	icon.ZIndex = 2
+	icon.Parent = plate
 	local label = Instance.new("TextLabel")
 	label.TextScaled = true
 	label.Text = TEXT
-	label.Position = UDim2.fromScale(0, 0.58)
-	label.Size = UDim2.fromScale(1, 0.42)
-	TextStyle.apply(label, { rgb(255, 250, 200), rgb(255, 185, 60) })
-	label.Parent = gui
+	label.Position = UDim2.fromScale(0.27, 0.1)
+	label.Size = UDim2.fromScale(0.69, 0.8)
+	TextStyle.apply(label, { rgb(255, 255, 255), rgb(255, 240, 190) })
+	label.Parent = plate
+	local arrow = Instance.new("TextLabel")
+	arrow.TextScaled = true
+	arrow.Text = "▼"
+	arrow.AnchorPoint = Vector2.new(0.5, 0)
+	arrow.Position = UDim2.fromScale(0.5, 0.74)
+	arrow.Size = UDim2.fromScale(0.3, 0.26)
+	TextStyle.apply(arrow, { rgb(255, 225, 110), rgb(255, 150, 40) })
+	arrow.Parent = holder
 	gui.Parent = part
+	return holder
 end
 
-local function build(): Model
+local function build(): Post
 	local model = Instance.new("Model")
 	model.Name = "OilPost"
 	local smooth = Enum.Material.SmoothPlastic
@@ -95,31 +139,57 @@ local function build(): Model
 	light.Range = 45
 	light.Brightness = 1.8
 	light.Parent = glass
-	addSign(glass)
+	local sign = addSign(glass)
 
-	-- Até onde a luz protege, e um facho para achar o poste de longe.
-	local width = EventConfig.eclipse.lampDistance * 2
-	local ring = add(AMBER, Vector3.new(0.12, width, width), CFrame.new(0, 0.12, 0) * upright, Enum.PartType.Cylinder)
-	ring.Material, ring.Transparency, ring.CastShadow = Enum.Material.Neon, 0.82, false
-	local beam = add(AMBER, Vector3.new(120, 2.2, 2.2), CFrame.new(0, 74, 0) * upright, Enum.PartType.Cylinder)
-	beam.Material, beam.Transparency, beam.CastShadow = Enum.Material.Neon, 0.72, false
+	-- Até onde a luz protege: o chão aceso, a borda com uma cortina de luz e uma onda que corre até ela.
+	local radius = EventConfig.eclipse.lampDistance
+	local function glow(size: Vector3, offset: CFrame, transparency: number, shape: Enum.PartType?): Part
+		local part = add(AMBER, size, offset, shape)
+		part.Material, part.Transparency, part.CastShadow = Enum.Material.Neon, transparency, false
+		return part
+	end
+	glow(Vector3.new(0.12, radius * 2, radius * 2), CFrame.new(0, 0.1, 0) * upright, 0.72, Enum.PartType.Cylinder)
+	local wave = glow(Vector3.new(0.12, 1, 1), CFrame.new(0, 0.16, 0) * upright, 1, Enum.PartType.Cylinder)
+	local curtain: { BasePart } = {}
+	local chord = 2 * radius * math.tan(math.pi / SEGMENTS)
+	for index = 1, SEGMENTS do
+		local edge = CFrame.Angles(0, index / SEGMENTS * math.pi * 2, 0) * CFrame.new(0, 0, radius)
+		glow(Vector3.new(chord, 0.3, 0.45), edge * CFrame.new(0, 0.2, 0), 0.1)
+		table.insert(curtain, glow(Vector3.new(chord, CURTAIN_HEIGHT, 0.1), edge * CFrame.new(0, CURTAIN_HEIGHT / 2, 0), 0.8))
+	end
+	-- Um facho para achar o poste de longe.
+	glow(Vector3.new(120, 2.2, 2.2), CFrame.new(0, 74, 0) * upright, 0.72, Enum.PartType.Cylinder)
 
 	model.PrimaryPart = base
 	base.PivotOffset = base.CFrame:ToObjectSpace(CFrame.identity)
-	return model
+	return { model = model, curtain = curtain, wave = wave, sign = sign }
+end
+
+local function animate()
+	local time = os.clock()
+	local progress = time / PULSE_SECONDS % 1
+	local width = EventConfig.eclipse.lampDistance * 2 * progress
+	for _, post in posts do
+		post.wave.Size = Vector3.new(0.12, width, width)
+		post.wave.Transparency = 0.45 + 0.55 * progress
+		for _, part in post.curtain do
+			part.Transparency = 0.82 + 0.07 * math.sin(time * 3)
+		end
+		post.sign.Position = UDim2.fromScale(0, math.sin(time * 3) * BOB / 2)
+	end
 end
 
 -- De 0 (enterrado) a 1 (de pé).
 local function move(from: number, to: number)
 	local spots = VampireMath.getLamps()
-	local current = table.clone(models)
+	local current = table.clone(posts)
 	local startedAt = os.clock()
 	local progress = 0
 	while progress < 1 do
 		progress = math.min((os.clock() - startedAt) / RISE_SECONDS, 1)
 		local up = from + (to - from) * (1 - (1 - progress) ^ 3)
-		for index, model in current do
-			model:PivotTo(CFrame.new(spots[index] - Vector3.yAxis * DEPTH * (1 - up)))
+		for index, post in current do
+			post.model:PivotTo(CFrame.new(spots[index] - Vector3.yAxis * DEPTH * (1 - up)))
 		end
 		RunService.RenderStepped:Wait()
 	end
@@ -132,21 +202,26 @@ function OilPosts.setVisible(value: boolean)
 	visible = value
 	if value then
 		for index, spot in VampireMath.getLamps() do
-			local model = build()
-			model:PivotTo(CFrame.new(spot - Vector3.yAxis * DEPTH))
-			model.Parent = Workspace
-			models[index] = model
+			local post = build()
+			post.model:PivotTo(CFrame.new(spot - Vector3.yAxis * DEPTH))
+			post.model.Parent = Workspace
+			posts[index] = post
 		end
+		glowing = RunService.RenderStepped:Connect(animate)
 		task.spawn(move, 0, 1)
 	else
-		local old = models
+		if glowing then
+			glowing:Disconnect()
+			glowing = nil
+		end
+		local old = posts
 		task.spawn(function()
 			move(1, 0)
-			for _, model in old do
-				model:Destroy()
+			for _, post in old do
+				post.model:Destroy()
 			end
 		end)
-		models = {}
+		posts = {}
 	end
 end
 

@@ -519,25 +519,25 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 | Cena de abertura da Fúria e do Eclipse | 14 s, mais 0,9 s do paredão caindo e 1 s da câmera voltando | [TESTAR] |
 | Noite que cairia na Fúria ou no Eclipse | 30 s depois do fim (`nightGapSeconds`) | Dono [TESTAR] |
 | Óleo da lanterna | dura 11,5 s; enche em 0,8 s | Medido [TESTAR] |
-| Postes de óleo | X = -46, em Z = -118 (região 2) e Z = -300 (região 4); alcance de 10 studs | Medido [TESTAR] |
+| Postes de óleo | X = 12, Z = -104 (região 2) e X = -16, Z = -290 (região 4), a 24 studs ou mais de qualquer caixote; alcance de 10 studs | Medido [TESTAR] |
 | Vampiros | 2 por região, até 3 atrás do mesmo jogador, visão de 75 studs | [TESTAR] |
 | Vampiro: velocidade | 7 passeando; perseguindo, 1,15x a do jogador, no mínimo 18,5 studs por segundo | [TESTAR] |
 | Vampiro: susto | a 12 studs da lanterna; recua 16 studs por 1,5 s | [TESTAR] |
 | Vampiro: pancada | a 3,5 studs; acerta em 0,3 s; renasce 2 s depois | [TESTAR] |
 
-Óleo que sobra ao voltar à luz com o ovo mais distante de cada região, na Velocidade esperada (`walkPoints`), jogando perfeito. "Medido" é no Studio, em 28/12/2026, com os guardiões parados. `tests/run.luau` confere que nunca fica abaixo de 2 s.
+Óleo que sobra ao voltar à luz com o ovo mais distante de cada região, na Velocidade esperada (`walkPoints`), jogando perfeito. "Medido" é no Studio, em 28/12/2026, com os guardiões parados; as regiões 2 a 6 só têm a conta, porque os postes mudaram de lugar depois. `tests/run.luau` confere que nunca fica abaixo de 2 s.
 
 | Região | Velocidade | Usa poste | Conta | Medido |
 |---|---|---|---|---|
 | 1 | 16 studs/s | não | 2,4 s | 2,3 s |
-| 2 | 24 | 1º | 2,9 s | 3,2 s |
-| 3 | 32 | 1º ou 2º | 5,8 s no 2º | 3,0 s no 1º |
-| 4 | 43,2 | 2º | 6,1 s | 6,2 s |
-| 5 | 54,4 | 2º | 5,8 s | 6,0 s |
-| 6 | 67,2 | 2º | 3,5 s | 3,7 s |
-| 7 | 80 | 2º | 2,7 s | 2,8 s |
+| 2 | 24 | 1º | 6,1 s | |
+| 3 | 32 | 2º | 6,4 s | |
+| 4 | 43,2 | 2º | 7,1 s | |
+| 5 | 54,4 | 2º | 5,5 s | |
+| 6 | 67,2 | 2º | 3,5 s | |
+| 7 | 80 | 2º | 2,5 s | 2,3 s |
 
-As regiões 3 a 5 sobram mais porque o poste que a região 7 precisa alcançar fica perto delas.
+As regiões 2 a 5 sobram mais porque os postes ficam perto delas: o dono preferiu os postes no meio do corredor.
 
 Avisos grandes na tela (`AnnouncementConfig`) [TESTAR]: até 5 ovos com modificador depois da noite, por 7 s; faixa da região por 3 s, com texto de 32 (`Announcements`); emoji e cores de cada região.
 
