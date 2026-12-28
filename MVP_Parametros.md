@@ -689,7 +689,11 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Tamanho do Grifo | 2,2 studs por unidade do Blender, 5 de altura e 7 de asa a asa | [TESTAR] |
 | Altura do voo do Grifo (`flyHeight`) | 1 stud, mais 1,2 da animação; as outras voam a 3 | [TESTAR] |
 | Ataque do Grifo (`TalonStrike`) | 3 riscos aos 0,36 s e 8 penas aos 0,42 s | [TESTAR] |
-| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4 | [TESTAR] Para o golpe não sair dentro do caixote |
+| Modelo do Pégaso | asset 123304325805739, textura 113687232407689 | Enviado em 28/12/2026 |
+| Tamanho do Pégaso | 2,1 studs por unidade do Blender, 4,8 de altura | [TESTAR] |
+| Altura do voo do Pégaso (`flyHeight`) | 1 stud, mais 1,4 da animação | [TESTAR] |
+| Ataque do Pégaso (`SkyCharge`) | Anel de vento e 8 penas aos 0,36 s | [TESTAR] |
+| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5 | [TESTAR] Para o golpe não sair dentro do caixote |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 

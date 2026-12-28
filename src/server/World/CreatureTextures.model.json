@@ -45,6 +45,15 @@
         "EmissiveMaskContent": "rbxassetid://91291466646598",
         "EmissiveStrength": 0
       }
+    },
+    {
+      "name": "pegaso",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://113687232407689",
+        "EmissiveMaskContent": "rbxassetid://113687232407689",
+        "EmissiveStrength": 0
+      }
     }
   ]
 }

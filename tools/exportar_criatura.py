@@ -41,6 +41,18 @@ def griffin_wing(side, name):
     }
 
 
+def pegasus_leg(code, name):
+    return {f"Piv_Quadril_{code}": (f"Leg{name}", "Body"), f"Piv_Joelho_{code}": (f"Shin{name}", f"Leg{name}")}
+
+
+def pegasus_wing(name):
+    return {
+        f"Piv_Asa_{name}": (f"Wing{name}", "Body"),
+        f"Piv_Penas_{name}": (f"Feathers{name}", f"Wing{name}"),
+        f"Piv_Ponta_{name}": (f"Tip{name}", f"Wing{name}"),
+    }
+
+
 def horse_leg(code, name):
     return {
         f"Pivo_Quadril_{code}": (f"Leg{name}", "Body"),
@@ -169,6 +181,30 @@ CREATURES = {
         },
         "effects": {},
         "elbows": {},
+    },
+    "pegaso": {
+        "pivots": {
+            "Piv_Corpo": ("Body", None),
+            "Piv_Cabeca": ("Head", "Body"),
+            "Piv_Orelha_Left": ("EarLeft", "Head"),
+            "Piv_Orelha_Right": ("EarRight", "Head"),
+            "Piv_Cauda": ("Tail", "Body"),
+            **pegasus_wing("Left"),
+            **pegasus_wing("Right"),
+            **pegasus_leg("Front_Left", "FrontLeft"),
+            **pegasus_leg("Front_Right", "FrontRight"),
+            **pegasus_leg("Hind_Left", "RearLeft"),
+            **pegasus_leg("Hind_Right", "RearRight"),
+        },
+        "actions": {
+            "1_Parada": ("idle", True, 4),
+            "2_Voando": ("move", True, 1),
+            "3_Pairando": ("look", True, 2),
+            "4_Ataque": ("attack", False, 1),
+        },
+        "effects": {},
+        "elbows": {},
+        "palette": True,
     },
 }
 CONFIG = CREATURES[CREATURE]

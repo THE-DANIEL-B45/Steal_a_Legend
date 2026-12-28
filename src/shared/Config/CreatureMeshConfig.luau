@@ -5,7 +5,7 @@ export type CreatureMesh = {
 	assetId: number, -- modelo enviado ao Roblox
 	scale: number, -- studs por unidade do Blender
 	slotScale: number?, -- vezes maior só no slot do templo (6 x 6 studs); não muda quem segue nem a mão
-	attackEffect: "HoofStomp" | "MagicOrb" | "VenomBite" | "ClawSlash" | "TalonStrike", -- módulo em client/World/AttackEffects
+	attackEffect: "HoofStomp" | "MagicOrb" | "VenomBite" | "ClawSlash" | "TalonStrike" | "SkyCharge", -- módulo em client/World/AttackEffects
 	attackGap: number?, -- studs a mais entre ela e o que ataca, para o golpe não sair dentro do caixote
 	flyHeight: number?, -- studs acima do chão ao seguir o jogador, sem contar a altura que já vem na animação
 	transparency: { [string]: number }?, -- por peça
@@ -43,5 +43,12 @@ return {
 		attackGap = 2.4, -- [TESTAR]
 		flyHeight = 1, -- [TESTAR] a animação já o levanta 1,2: baixo o bastante para as garras acertarem o caixote
 		attackEffect = "TalonStrike",
+	},
+	pegaso = {
+		assetId = 123304325805739,
+		scale = 2.1, -- [TESTAR] uns 5 studs de altura
+		attackGap = 1.5, -- [TESTAR]
+		flyHeight = 1, -- [TESTAR] a animação já o levanta 1,4
+		attackEffect = "SkyCharge",
 	},
 } :: { [string]: CreatureMesh }

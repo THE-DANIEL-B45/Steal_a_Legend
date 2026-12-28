@@ -400,6 +400,10 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Aparência, tamanho, altura do voo e animações do Grifo.
 - [ ] [Você] O ataque das criaturas num caixote de verdade e no chefe.
 
+## Pégaso da artista (28/12/2026)
+- [x] [Claude] De pé na base, com os quatro modificadores; voando ao seguir; investida com anel de vento; no Índice.
+- [ ] [Você] Aparência, tamanho, altura do voo e animações do Pégaso.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:
