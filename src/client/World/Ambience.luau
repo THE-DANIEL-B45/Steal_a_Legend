@@ -25,6 +25,7 @@ local background: { [string]: Track } = {}
 local current = "safe"
 local chased = false
 local fighting = false
+local quiet = false
 local looseAt = 0
 
 local function newTrack(name: string, config: SoundConfig.Track, group: SoundGroup): Track
@@ -74,7 +75,7 @@ local function waitForLoose()
 end
 
 local function refresh()
-	local place = if fighting then "boss" else current
+	local place = if quiet then "" elseif fighting then "boss" else current
 	for name, track in music do
 		setPlaying(track, name == place and not (chased and not fighting))
 	end
@@ -131,7 +132,7 @@ end
 function Ambience.tick()
 	updatePlace()
 	local place = SoundConfig.places[current]
-	if not fighting and place and place.loose and os.clock() >= looseAt then
+	if not quiet and not fighting and place and place.loose and os.clock() >= looseAt then
 		waitForLoose()
 		playLoose(place.loose)
 	end
@@ -140,6 +141,12 @@ end
 -- nil quando nenhum guardião está atrás deste jogador.
 function Ambience.setChase(regionId: number?)
 	chased = regionId ~= nil
+	refresh()
+end
+
+-- A cena de entrada (Entrance) tem a própria música.
+function Ambience.setQuiet(value: boolean)
+	quiet = value
 	refresh()
 end
 

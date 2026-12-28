@@ -8,6 +8,7 @@ local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local Types = require(Shared.Types)
 
+local Entrance = require(script.Parent.Parent:WaitForChild("World"):WaitForChild("Entrance"))
 local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
@@ -66,7 +67,7 @@ function OfflinePopup.update(state: Types.PlayerState)
 		amountLabel.Text = `+${Format.number(state.offlineMoney)}`
 		local share, maxSeconds = Formulas.offlineTerms(state.passes.vip)
 		termsLabel.Text = `{Format.percent(share)} da renda, por até {maxSeconds // 3600} h fora`
-		window.open()
+		Entrance.whenDone(window.open)
 	end
 end
 

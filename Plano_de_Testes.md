@@ -253,6 +253,17 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Mudar os volumes, sair, entrar de novo e conferir que ficaram.
 - [ ] [Você] Ver o botão em um celular de verdade.
 
+## Cena de entrada (27/12/2026)
+- [x] [Claude] A cena inteira: rasgo, paraíso, mão de Zeus, queda dentro do raio, impacto único, energia saindo do corpo e câmera atrás do jogador, a 60 quadros por segundo no computador.
+- [x] [Claude] O paraíso com profundidade: a câmera entra no rasgo, e o braço de Zeus não atravessa nada.
+- [x] [Claude] Entrar durante a noite: a cena fica de dia, e a noite volta no fim.
+- [x] [Claude] No fim, câmera, tela e botões voltam, e a marca preta some.
+- [x] [Claude] Quem nasce antes de o chão chegar volta para a base, e a cena acontece.
+- [x] [Claude] A janela "Você voltou!" só abre depois da cena.
+- [ ] [Você] Os sons: céu rachando, harpa, raiva de Zeus, lançamento e impacto.
+- [ ] [Você] A cena no celular: quadros por segundo e enquadramento, deitado e em pé.
+- [ ] [2+] Entrar em um servidor com outros jogadores, e durante o Eclipse.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.

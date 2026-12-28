@@ -47,6 +47,7 @@ local isNight = false
 local changesAt: number?
 local fighting = false
 local eclipse: { startsAt: number, endsAt: number }?
+local daylight = 0
 local shown = ""
 local blind = false
 local atmosphere: Atmosphere?
@@ -145,6 +146,8 @@ function Sky.start()
 			if fighting then
 				darkness, dawning, covered = 0, false, 0 -- na arena é sempre dia
 			end
+			darkness *= 1 - daylight
+			covered *= 1 - daylight
 			local description = `{darkness}|{covered}`
 			if description ~= shown then
 				shown = description
@@ -165,6 +168,11 @@ end
 -- Na luta com o chefe, inclusive assistindo. nil = fora dela.
 function Sky.setFight(fight: Types.BossFight?)
 	fighting = fight ~= nil
+end
+
+-- De 0 a 1: na cena de entrada (Entrance) é dia, mesmo à noite ou no Eclipse.
+function Sky.setDaylight(amount: number)
+	daylight = amount
 end
 
 -- nil = sem eclipse.
