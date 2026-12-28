@@ -11,7 +11,7 @@ local EggConfig = require(Shared.Config.EggConfig)
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 local Types = require(Shared.Types)
 
-local FusionView = require(script.Parent.Parent.World:WaitForChild("FusionView"))
+local FusionShow = require(script.Parent:WaitForChild("FusionShow"))
 local Kit = require(script.Parent.Kit)
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 local itemTile = require(script.Parent:WaitForChild("itemTile"))
@@ -32,7 +32,7 @@ local window: Kit.Window
 local state: Types.PlayerState?
 local lastResult: Types.Creature?
 local drawn = ""
-local waiting = false
+local waiting = false -- do pedido até a cena acabar; a lista só é refeita depois
 
 local function getIncome(creature: Types.Creature): number
 	return Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
@@ -77,11 +77,14 @@ local function fuse(pair: Pair)
 	end
 	waiting = true
 	local ok = request("FuseCreatures", pair.best.id, pair.worst.id)
-	waiting = false
 	if ok then
 		lastResult = pair.result
-		FusionView.play(pair.result.creatureId, pair.best.modifier, pair.result.modifier)
+		if window.isOpen() then
+			FusionShow.play(window, pair.best, pair.worst, pair.result)
+		end
+		window.body.CanvasPosition = Vector2.zero -- a criatura nova aparece no alto da lista
 	end
+	waiting = false
 	drawn = ""
 	draw()
 end
@@ -175,7 +178,7 @@ end
 
 function draw()
 	local current = state
-	if not current or not window.isOpen() then
+	if not current or waiting or not window.isOpen() then
 		return
 	end
 	local found = listPairs(current)
@@ -224,6 +227,7 @@ function Fusion.start()
 		theme = "purple",
 		drawn = true,
 		scroll = true,
+		onClose = FusionShow.cancel,
 	})
 	MenuKit.text(window.header, "2 iguais viram 1 melhor. É grátis!", {
 		size = Vector2.new(430, 40),

@@ -268,6 +268,15 @@ test("chance da criatura multiplica raridade, modificador e qualidade", function
 	assert(Formulas.creatureChance(creature) == nil)
 	assert(Formulas.chanceBeforeQuality(creature) == nil)
 
+	-- A contagem na tela começa em 1, nunca desce e para no número exato.
+	assert(Formulas.countUp(150, 0) == 1 and Formulas.countUp(150, 1) == 150)
+	local last = 0
+	for step = 0, 100 do
+		local value = Formulas.countUp(57_000, step / 100)
+		assert(value >= last and value <= 57_000)
+		last = value
+	end
+
 	-- Somando tudo o que os ovos de uma região podem dar, chega a 100%.
 	local total = 0
 	for _, entry in CreatureConfig do

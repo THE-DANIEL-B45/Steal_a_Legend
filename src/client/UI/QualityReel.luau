@@ -21,6 +21,7 @@ local GameSounds = require(script.Parent:WaitForChild("GameSounds"))
 local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local Kit = require(script.Parent.Kit)
 local StudUI = require(script.Parent:WaitForChild("StudUI"))
+local burst = require(script.Parent:WaitForChild("burst"))
 
 -- Medidas em uma tela com 980 de altura.
 local SIDE = Vector2.new(620, 940)
@@ -435,80 +436,6 @@ function QualityReel.open(creature: Types.Creature)
 	pop(sideScale, 0.6)
 end
 
--- Brilhos que piscam em volta da faixa sorteada.
-local function twinkle(colors: { Color3 }, count: number)
-	local random = Random.new()
-	for index = 1, count do
-		local position = UDim2.new(random:NextNumber(-0.08, 1.08), 0, 0.5, random:NextNumber(-150, 150))
-		local star = newImage(effects, "Star", HatchShowConfig.images.sparkle, UDim2.new(), position)
-		star.ImageColor3 = if index % 2 == 0 then Color3.new(1, 1, 1) else colors[1]
-		star.Rotation = random:NextNumber(-20, 20)
-		local size = random:NextInteger(50, 110)
-		local grow = TweenInfo.new(0.28, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, true, random:NextNumber(0, 1.6))
-		local tween = TweenService:Create(star, grow, { Size = UDim2.fromOffset(size, size), Rotation = star.Rotation + 40 })
-		tween.Completed:Once(function()
-			star:Destroy()
-		end)
-		tween:Play()
-	end
-end
-
-local function burst(colors: { Color3 }, result: HatchShowConfig.Result)
-	local center = UDim2.fromScale(0.5, 0.5)
-	local tint = colors[1]:Lerp(Color3.new(1, 1, 1), 0.15)
-	-- O primeiro anel para em volta da roleta e some devagar; os outros abrem e passam.
-	for index = 1, result.rings + 1 do
-		local ring = newImage(effects, "Ring", HatchShowConfig.images.ring, UDim2.fromOffset(180, 180), center)
-		ring.ImageColor3 = tint
-		local stays = index == 1
-		local size = if stays then 690 else 800 + index * 130
-		local delay = (index - 1) * 0.14
-		local open = TweenInfo.new(
-			if stays then 0.45 else 0.85,
-			if stays then Enum.EasingStyle.Back else Enum.EasingStyle.Quart,
-			Enum.EasingDirection.Out,
-			0,
-			false,
-			delay
-		)
-		ring.ImageTransparency = if stays then 0.05 else 0.4
-		TweenService:Create(ring, open, { Size = UDim2.fromOffset(size, size) }):Play()
-		local fade = TweenService:Create(
-			ring,
-			if stays then TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, 0.7) else open,
-			{ ImageTransparency = 1 }
-		)
-		fade.Completed:Once(function()
-			ring:Destroy()
-		end)
-		fade:Play()
-	end
-	twinkle(colors, 6 + result.rings * 4)
-	local random = Random.new()
-	for index = 1, result.confetti do
-		local bit = newFrame(effects, "Confetti", UDim2.fromOffset(random:NextInteger(12, 24), random:NextInteger(12, 24)), center)
-		bit.BackgroundTransparency = 0
-		bit.BackgroundColor3 = if index % 4 == 0 then Color3.new(1, 1, 1) else colors[index % #colors + 1]
-		bit.Rotation = random:NextNumber(0, 360)
-		stroke(bit, DARK, 2)
-		local angle = random:NextNumber(0, math.pi * 2)
-		local reach = random:NextNumber(200, 460)
-		local seconds = random:NextNumber(0.8, 1.5)
-		local move = TweenService:Create(bit, TweenInfo.new(seconds, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {
-			Position = center + UDim2.fromOffset(math.cos(angle) * reach, math.sin(angle) * reach * 0.8 + 60),
-			Rotation = bit.Rotation + random:NextNumber(-360, 360),
-		})
-		move:Play()
-		local shrink = TweenService:Create(bit, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, seconds - 0.35), {
-			Size = UDim2.new(),
-		})
-		shrink.Completed:Once(function()
-			bit:Destroy()
-		end)
-		shrink:Play()
-	end
-end
-
 local function land(creature: Types.Creature, isNew: boolean)
 	local quality = getQuality(creature.quality)
 	local colors = NameTagConfig.qualities[quality.id]
@@ -526,7 +453,7 @@ local function land(creature: Types.Creature, isNew: boolean)
 	flash.BackgroundTransparency = 0
 	TweenService:Create(flash, TweenInfo.new(0.4), { BackgroundTransparency = 1 }):Play()
 	GameSounds.play("hatchResult", nil, result.volume)
-	burst(colors, result)
+	burst(effects, colors, result.rings, result.confetti)
 
 	cheerTop.Text = result.cheer
 	cheerName.Text = `{quality.id}!`

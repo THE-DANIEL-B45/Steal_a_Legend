@@ -235,8 +235,7 @@ local function revealChance(current: Show): boolean
 	local shown, shownStep = 0, 1
 	if not animate(current, seconds, function(progress)
 		turn(popSeconds + progress * seconds)
-		-- Começa de 1 em 1 e dispara.
-		local value = if progress >= 1 then goal else math.floor(goal ^ (1 - (1 - progress) ^ 1.5) + 1e-6)
+		local value = Formulas.countUp(goal, progress)
 		scale.Scale = math.max(0.75 + 0.25 * progress, scale.Scale - 0.02)
 		if value ~= shown then
 			shown = value

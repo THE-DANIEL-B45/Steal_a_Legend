@@ -110,6 +110,11 @@ function Formulas.chanceBeforeQuality(creature: Types.Creature): number?
 	return if chance then chance / find(EggConfig.qualities :: any, creature.quality).chance else nil
 end
 
+-- O número que sobe de 1 até `goal` na tela: começa de 1 em 1 e dispara. `progress`: de 0 a 1.
+function Formulas.countUp(goal: number, progress: number): number
+	return if progress >= 1 then goal else math.floor(goal ^ (1 - (1 - progress) ^ 1.5) + 1e-6)
+end
+
 local function indexOf(list: { { id: string } }, id: string): number
 	for index, entry in list do
 		if entry.id == id then

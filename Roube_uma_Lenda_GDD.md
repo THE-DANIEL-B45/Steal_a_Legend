@@ -133,6 +133,7 @@ Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **m
 - Valem as da mochila e as dos slots. É de graça, e a nova fica com a melhor qualidade das duas.
 - A nova vai sempre para a **mão do jogador**, mesmo que as duas estivessem em slots, que ficam vazios. Se uma delas seguia o jogador, deixa de seguir. Com as duas em slots e a mochila cheia, a fusão é recusada.
 - A janela junta as criaturas iguais, propõe a de melhor com a de pior qualidade e mostra o resultado e as rendas antes de confirmar. A Fênix Celestial não pode ser fundida.
+- Ao fundir, a janela se limpa e mostra a cena: as fotos das duas tremem com um som cada vez mais agudo, se batem e viram a nova, com partículas, o nome, a chance subindo de 1 até a dela e um elogio conforme o modificador. Depois de 2 segundos, a lista volta com a criatura nova no alto. Um toque adianta a cena.
 - Fundir é uma escolha. Por slot sempre rende mais, mas as duas somadas às vezes rendiam mais: dois Secretos somam 4x e viram um Diamante de 3x.
 
 ### Qualidade
@@ -623,7 +624,7 @@ Toda ação precisa de uma reação visual e sonora.
 | Parry | Bolha azul em volta do jogador; ao defender, brilho dourado, faíscas e som de metal |
 | Morcego do Eclipse | Olhos vermelhos brilhantes, asas batendo e uma nuvem ao sumir |
 | Raio da Fúria dos Deuses | Círculo no chão, clarão e trovão |
-| Fusão | As duas criaturas se juntam em um clarão |
+| Fusão | Na janela, as duas fotos tremem ("tim, tim, tim"), se batem ("pum") e viram a nova, com confete e a chance subindo |
 
 A biblioteca de áudio gratuita do Roblox pode ser usada.
 

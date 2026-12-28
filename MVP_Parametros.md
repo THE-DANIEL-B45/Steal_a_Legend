@@ -472,6 +472,8 @@ Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amulet
 
 **Máquina de fusão:** sem valores próprios. Segue a ordem dos modificadores e das qualidades do `EggConfig` e usa a distância da loja do spawn (14 studs, folga de 4).
 
+Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [TESTAR]: fotos entram em 0,35 s, tremem por 1,9 s (um "tim" a cada 0,24 s no começo e 0,07 s no fim, com o tom de 0,8 a 2,2), recuam por 0,16 s e se batem em 0,1 s. A chance sobe em 0,9 s mais 0,15 s por zero, até 2,2 s, e o resultado fica 2 s (tempo do dono). Elogio pelo modificador: Secreto "Que legal!", Diamante "Ótimo!", Cósmico "Parabéns!", Divino "Inacreditável!".
+
 **Caixotes (`CrateConfig`)**
 
 | Parâmetro | Valor | Origem |

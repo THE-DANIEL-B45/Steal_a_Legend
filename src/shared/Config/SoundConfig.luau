@@ -52,7 +52,10 @@ return table.freeze({
 		upgrade = { id = "rbxassetid://9120798134", volume = 0.35, also = { { sound = "upgradeBell", delay = 0.12 } } }, -- templo e esteira
 		upgradeBell = { id = BELL, volume = 0.5, speed = 1.2 },
 		sell = { id = "rbxassetid://9113849445", volume = 2.4, speed = 1.2 },
-		fuse = { id = "rbxassetid://9125640290", volume = 1.1 }, -- no clarão da máquina
+		-- Fusão: as fotos tremem ("tim, tim, tim", cada vez mais agudo) e se batem ("pum").
+		fuseShake = { id = BELL, volume = 0.35, speed = 0.8, endSpeed = 2.2, voices = 6 },
+		fuse = { id = "rbxassetid://9125640290", volume = 1.1, also = { { sound = "fuseBoom", delay = 0 } } },
+		fuseBoom = { id = "rbxassetid://9113535176", volume = 1.6, speed = 0.6 },
 
 		-- Rebirth: três notas iguais e um acorde mais agudo, com um sino por cima.
 		rebirth = {

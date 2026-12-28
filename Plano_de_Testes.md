@@ -289,6 +289,10 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Os três pilares, com as poses e os objetos na mão (2º e 3º com cópias do avatar).
 - [x] [Claude] Menos partículas na Floresta Encantada, nos Reinos Nórdicos e na Floresta dos Yokais.
 - [x] [Claude] Na Floresta dos Yokais só toca a música.
+- [x] [Claude] Cena da fusão na janela: fotos tremendo, batida, chance subindo, elogio, e a lista volta com a criatura nova.
+- [x] [Claude] Adiantar a cena com toques e fechar a janela no meio: nada se perde, e a janela reabre normal.
+- [x] [Claude] A roleta do ovo continua com os anéis, brilhos e confete.
+- [ ] [Você] Os sons e o ritmo da cena da fusão, e a cena no celular.
 - [ ] [Você] As poses do pódio e a quantidade de partículas.
 - [ ] [2+] O pódio com três jogadores de verdade, com avatares de tamanhos diferentes.
 
