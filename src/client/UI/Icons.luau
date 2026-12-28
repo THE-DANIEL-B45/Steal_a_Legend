@@ -29,5 +29,8 @@ return table.freeze({
 	soundOff = "rbxassetid://127695951438714",
 	ambience = "rbxassetid://134887518393689", -- folha
 	sadEgg = "rbxassetid://97664210576452", -- tools/desenhar_regioes.mjs
+	luck = "rbxassetid://83040598127035", -- trevo
+	star = "rbxassetid://105103627769338",
+	lock = "rbxassetid://99673707827333",
 	plus = "rbxassetid://94273476598142",
 })

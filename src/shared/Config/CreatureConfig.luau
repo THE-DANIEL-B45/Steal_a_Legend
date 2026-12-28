@@ -1,5 +1,6 @@
 --!strict
--- As raridades são provisórias: o GDD ainda não as define. [TESTAR]
+-- Pode haver mais de uma criatura por raridade: o ovo sorteia entre elas com chances iguais.
+-- Ao mudar a raridade ou a região de uma, quem já a tem recebe outra melhor ao entrar (Formulas.replaceCreature).
 -- `id` vai para o save: não renomear depois que houver jogadores.
 -- `flies`: voa quando segue o jogador; só visual.
 -- `exclusiveQuality`: só vem da loja de Robux, com esta qualidade; nunca sai de ovos.
@@ -14,11 +15,13 @@ export type Creature = {
 
 local creatures: { Creature } = {
 	{ id = "fada", name = "Fada", regionId = 1, rarity = "Comum", flies = true },
-	{ id = "centauro", name = "Centauro", regionId = 1, rarity = "Incomum" },
-	{ id = "basilisco", name = "Basilisco", regionId = 1, rarity = "Raro" },
-	{ id = "grifo", name = "Grifo", regionId = 1, rarity = "Épico", flies = true },
-	{ id = "pegaso", name = "Pégaso", regionId = 1, rarity = "Lendário", flies = true },
-	{ id = "unicornio", name = "Unicórnio", regionId = 1, rarity = "Mítico" },
+	{ id = "centauro", name = "Centauro", regionId = 1, rarity = "Comum" },
+	{ id = "basilisco", name = "Basilisco", regionId = 1, rarity = "Incomum" },
+	{ id = "manticora", name = "Mantícora", regionId = 1, rarity = "Incomum" },
+	{ id = "grifo", name = "Grifo", regionId = 1, rarity = "Raro", flies = true },
+	{ id = "pegaso", name = "Pégaso", regionId = 1, rarity = "Épico", flies = true },
+	{ id = "unicornio", name = "Unicórnio", regionId = 1, rarity = "Lendário" },
+	{ id = "fada_das_trevas", name = "Fada das Trevas", regionId = 1, rarity = "Mítico", flies = true },
 
 	{ id = "satiro", name = "Sátiro", regionId = 2, rarity = "Comum" },
 	{ id = "harpia", name = "Harpia", regionId = 2, rarity = "Incomum", flies = true },

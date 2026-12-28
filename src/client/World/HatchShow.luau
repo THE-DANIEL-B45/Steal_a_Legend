@@ -21,6 +21,7 @@ local Types = require(Shared.Types)
 local UI = script.Parent.Parent:WaitForChild("UI")
 local GameSounds = require(UI:WaitForChild("GameSounds"))
 local HatchPopup = require(UI:WaitForChild("HatchPopup"))
+local LuckBar = require(UI:WaitForChild("LuckBar"))
 local QualityReel = require(UI:WaitForChild("QualityReel"))
 local StudUI = require(UI:WaitForChild("StudUI"))
 local findBase = require(UI:WaitForChild("findBase"))
@@ -47,7 +48,7 @@ type Show = {
 	cancelled: boolean,
 	camera: CFrame?, -- nil enquanto a câmera é do jogador
 }
-type Entry = { creature: Types.Creature, isNew: boolean }
+type Entry = { creature: Types.Creature, isNew: boolean, opened: number? } -- `opened`: EggHatched, em Remotes
 
 local HatchShow = {}
 
@@ -318,7 +319,7 @@ local function setCharacterHidden(hidden: boolean)
 	end
 end
 
-local function closeUp(current: Show, isNew: boolean, direction: Vector3)
+local function closeUp(current: Show, isNew: boolean, lucky: boolean, direction: Vector3)
 	local camera = Workspace.CurrentCamera :: Camera
 	local before, fieldOfView = camera.CFrame, camera.FieldOfView
 	local showScreens = hideScreens()
@@ -335,7 +336,7 @@ local function closeUp(current: Show, isNew: boolean, direction: Vector3)
 		camera.FieldOfView = fieldOfView + (HatchShowConfig.fieldOfView - fieldOfView) * eased
 	end)
 	if arrived then
-		QualityReel.open(current.creature)
+		QualityReel.open(current.creature, lucky)
 		QualityReel.spin(isNew, isCancelled)
 	end
 	if not current.cancelled then
@@ -383,7 +384,10 @@ local function finish(current: Show)
 	current.stage:Destroy()
 end
 
-local function play(creature: Types.Creature, isNew: boolean)
+local function play(creature: Types.Creature, isNew: boolean, opened: number?)
+	if opened then
+		LuckBar.show(opened)
+	end
 	local slot = creature.slot
 	local rest = slot and getRest(slot)
 	local root = getRoot()
@@ -429,7 +433,7 @@ local function play(creature: Types.Creature, isNew: boolean)
 	pose(current)
 	show = current
 	if revealChance(current) then
-		closeUp(current, isNew, direction)
+		closeUp(current, isNew, Formulas.isLucky(opened), direction)
 	end
 	finish(current)
 end
@@ -449,7 +453,7 @@ local function runQueue()
 		if not entry then
 			break
 		end
-		local ok, message = pcall(play, entry.creature, entry.isNew)
+		local ok, message = pcall(play, entry.creature, entry.isNew, entry.opened)
 		if not ok then
 			warn(`[HatchShow] {message}`)
 			local current = show
@@ -468,12 +472,12 @@ local function runQueue()
 	running = false
 end
 
-function HatchShow.show(creature: Types.Creature, isNew: boolean)
+function HatchShow.show(creature: Types.Creature, isNew: boolean, opened: number?)
 	if not creature.slot then
 		HatchPopup.show(creature, isNew) -- prêmios vão direto para a mochila
 		return
 	end
-	table.insert(queue, { creature = creature, isNew = isNew })
+	table.insert(queue, { creature = creature, isNew = isNew, opened = opened })
 	if not running then
 		task.spawn(runQueue)
 	end

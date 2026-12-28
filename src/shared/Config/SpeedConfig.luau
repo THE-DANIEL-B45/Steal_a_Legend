@@ -11,7 +11,7 @@ local treadmillLevels: { TreadmillLevel } = {
 	{ gainPerSecond = 5, price = 2_000_000 },
 	{ gainPerSecond = 8, price = 60_000_000 },
 	{ gainPerSecond = 14, price = 2_000_000_000 },
-	{ gainPerSecond = 30, price = 50_000_000_000 },
+	{ gainPerSecond = 30, price = 10_000_000_000 },
 }
 
 -- Movimento conforme a Velocidade do jogador, sem a criatura; entre dois pontos, sobe aos poucos.

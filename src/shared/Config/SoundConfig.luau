@@ -118,6 +118,10 @@ return table.freeze({
 		oilOut = { id = "rbxassetid://9113085764", volume = 0.9, speed = 0.8 }, -- o óleo da lanterna acabou
 		oilFull = { id = BELL, volume = 0.45, speed = 1.5 }, -- encheu de novo
 
+		-- Barra da sorte: uma nota por ovo, cada vez mais aguda, e o acorde quando enche.
+		luck = { id = BELL, volume = 0.4, speed = 0.9, endSpeed = 1.7 },
+		luckFull = { id = FANFARE, volume = 0.4, speed = 1.2, also = { { sound = "fanfareBell", delay = 0.05, speed = 1 } } },
+
 		-- Revelação da criatura
 		hatchAppear = { id = "rbxassetid://9125635426", volume = 0.7, skip = 0.15 }, -- a criatura salta
 		hatchCount = { id = "rbxassetid://15675032796", volume = 1.2, endSpeed = 1.6, interval = 0.085, voices = 4 }, -- a chance sobe

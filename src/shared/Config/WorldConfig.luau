@@ -12,6 +12,8 @@ return table.freeze({
 	regionLength = 90,
 	guardianOffsetInRegion = 58, -- do começo da região até o guardião
 	guardianSideOffset = 30, -- do meio do corredor até o guardião
+	signSideOffset = 30, -- do meio do corredor até a placa da região, no meio do lado oposto ao guardião
+	signForward = 12, -- do guardião até a placa, para a saída
 	eggRadius = 14, -- do guardião até cada ovo
 	eggArcDegrees = 200, -- arco dos ovos, centrado na frente do guardião
 	tutorialEggRadius = 20, -- do guardião ao ovo do tutorial, na frente dos outros

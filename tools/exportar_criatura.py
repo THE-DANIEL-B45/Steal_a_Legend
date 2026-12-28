@@ -7,9 +7,38 @@ import sys
 
 import bmesh
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Color, Matrix, Vector
 
 ROOT, CREATURE = sys.argv[-2:]
+
+
+def lion_legs(side, name):
+    front, rear = f"Front{name}", f"Rear{name}"
+    return {
+        f"Pivo_Ombro_{side}": (f"Leg{front}", "Body"),
+        f"Pivo_Cotovelo_{side}": (f"Shin{front}", f"Leg{front}"),
+        f"Pivo_Pata_F{side}": (f"Paw{front}", f"Shin{front}"),
+        f"Pivo_Quadril_{side}": (f"Leg{rear}", "Body"),
+        f"Pivo_Joelho_{side}": (f"Shin{rear}", f"Leg{rear}"),
+        f"Pivo_Jarrete_{side}": (f"Foot{rear}", f"Shin{rear}"),
+        f"Pivo_Pata_R{side}": (f"Paw{rear}", f"Foot{rear}"),
+    }
+
+
+def griffin_leg(code, name):
+    return {
+        f"Pivo_Quadril_{code}": (f"Leg{name}", "Body"),
+        f"Pivo_Joelho_{code}": (f"Shin{name}", f"Leg{name}"),
+        f"Pivo_Pata_{code}": (f"Paw{name}", f"Shin{name}"),
+    }
+
+
+def griffin_wing(side, name):
+    return {
+        f"Pivo_Asa_{side}": (f"Arm{name}", "Body"),
+        f"Pivo_Cotovelo_{side}": (f"Wing{name}", f"Arm{name}"),
+        **{f"Pivo_Penas{i}_{side}": (f"Feathers{i}{name}", f"Wing{name}") for i in range(1, 5)},
+    }
 
 
 def horse_leg(code, name):
@@ -21,7 +50,10 @@ def horse_leg(code, name):
 
 
 # pivots: pivô no Blender -> (nome no jogo, pivô pai no jogo), com os pais antes dos filhos.
-# actions: ação -> (nome no jogo, repete, quadros entre amostras).
+# actions: ação -> (nome no jogo, repete, quadros entre amostras). "idle" é a da base; "look", opcional, é a de
+# quem segue o jogador e está parado; "stop", opcional, toca uma vez entre "move" e a parada.
+# O .luau precisa ficar abaixo de 200 mil caracteres, o limite de um script: aumente os quadros entre amostras.
+# palette: o modelo só tem cores nos materiais; o exportador cria a imagem da paleta (build/fada/<id>_paleta.png).
 # effects: objeto do ataque -> nome no jogo. Só a posição e a escala; o cliente desenha.
 # elbows: pivô do cotovelo -> pivô do ombro. A malha do braço, que dobra, é cortada na altura do cotovelo.
 CREATURES = {
@@ -69,6 +101,75 @@ CREATURES = {
         "effects": {"Onda_Impacto": "wave", **{f"Poeira_{i}": f"dust{i}" for i in range(1, 13)}},
         "elbows": {"Pivo_Cotovelo_L": "Pivo_Ombro_L", "Pivo_Cotovelo_R": "Pivo_Ombro_R"},
     },
+    "basilisco": {
+        "pivots": {
+            "Anim_Corpo": ("Body", None),
+            "Pivo_Peito": ("Chest", "Body"),
+            "Pivo_Pescoco": ("Neck", "Body"),
+            "Pivo_Capelo": ("Hood", "Neck"),
+            "Pivo_Cabeca": ("Head", "Hood"),
+            "Pivo_Bochecha": ("Cheek", "Head"),
+            "Pivo_Mandibula": ("Jaw", "Head"),
+            "Pivo_Lingua_1": ("Tongue1", "Jaw"),
+            "Pivo_Lingua_2": ("Tongue2", "Tongue1"),
+            **{f"Pivo_Espiral_{i:02}": (f"Coil{i}", "Body") for i in range(2, 20)},
+            **{f"Pivo_Cauda_{i}": (f"Tail{i}", f"Tail{i - 1}" if i else "Body") for i in range(9)},
+        },
+        "actions": {
+            "1_Parada": ("idle", True, 6),
+            "2_Rastejando": ("move", True, 1),
+            "3_Ataque": ("attack", False, 1),
+            "4_Olhando": ("look", True, 4),
+        },
+        "effects": {},
+        "elbows": {},
+        "palette": True,
+    },
+    "manticora": {
+        "pivots": {
+            "Anim_Corpo": ("Body", None),
+            "Pivo_Cabeca": ("Head", "Body"),
+            "Pivo_Mandibula": ("Jaw", "Head"),
+            "Pivo_Palpebras": ("Eyelids", "Head"),
+            "Pivo_Asa_L": ("WingLeft", "Body"),
+            "Pivo_Asa_R": ("WingRight", "Body"),
+            **lion_legs("L", "Left"),
+            **lion_legs("R", "Right"),
+            **{f"Pivo_Cauda_{i}": (f"Tail{i}", f"Tail{i - 1}" if i > 1 else "Body") for i in range(1, 7)},
+        },
+        "actions": {
+            "1_Parada": ("idle", True, 4),
+            "3_Correndo": ("move", True, 1),
+            "4_Parando": ("stop", False, 1),
+            "5_Ataque": ("attack", False, 1),
+        },
+        "effects": {},
+        "elbows": {},
+    },
+    "grifo": {
+        "pivots": {
+            "Anim_Corpo": ("Body", None),
+            "Pivo_Pescoco": ("Neck", "Body"),
+            "Pivo_Peito": ("Chest", "Neck"),
+            "Pivo_Cabeca": ("Head", "Neck"),
+            "Pivo_Bico": ("Beak", "Head"),
+            **griffin_wing("L", "Left"),
+            **griffin_wing("R", "Right"),
+            **{f"Pivo_Cauda_{i}": (f"Tail{i}", f"Tail{i - 1}" if i > 1 else "Body") for i in range(1, 5)},
+            **griffin_leg("FL", "FrontLeft"),
+            **griffin_leg("FR", "FrontRight"),
+            **griffin_leg("RL", "RearLeft"),
+            **griffin_leg("RR", "RearRight"),
+        },
+        "actions": {
+            "1_Parada": ("idle", True, 6),
+            "2_Voando": ("move", True, 1),
+            "3_Voando_Parado": ("look", True, 2),
+            "4_Ataque": ("attack", False, 1),
+        },
+        "effects": {},
+        "elbows": {},
+    },
 }
 CONFIG = CREATURES[CREATURE]
 PIVOTS = CONFIG["pivots"]
@@ -111,6 +212,20 @@ def row(values):
     return "{ " + ", ".join(fmt(v) for v in values) + " }"
 
 
+# Só o primeiro ciclo de uma peça que se repete dentro da ação, como as asas; parada, uma amostra só.
+def one_cycle(samples, looped):
+    def close(a, b, limit):
+        return max(abs(x - y) for x, y in zip(a, b)) < limit
+
+    if all(close(s, samples[0], 1e-4) for s in samples):
+        return samples[:1]
+    count = len(samples)
+    for size in range(2, count // 2 + 1) if looped else ():
+        if count % size == 0 and all(close(s, samples[i % size], 2e-3) for i, s in enumerate(samples)):
+            return samples[:size]
+    return samples
+
+
 lines = []
 for action_name, (name, looped, step) in CONFIG["actions"].items():
     last = use_action(action_name)
@@ -128,10 +243,8 @@ for action_name, (name, looped, step) in CONFIG["actions"].items():
     lines.append(f"\t{name} = {{\n\t\tlooped = {str(looped).lower()},")
     lines.append(f"\t\tsampleRate = {fmt(scene.render.fps / step)},\n\t\ttracks = {{")
     for game, samples in tracks.items():
-        # Um pivô parado guarda uma amostra só.
-        still = all(max(abs(a - b) for a, b in zip(s, samples[0])) < 1e-4 for s in samples)
         lines.append(f"\t\t\t{game} = {{")
-        lines += [f"\t\t\t\t{row(s)}," for s in (samples[:1] if still else samples)]
+        lines += [f"\t\t\t\t{row(s)}," for s in one_cycle(samples, looped)]
         lines.append("\t\t\t},")
     lines.append("\t\t},")
     if effects:
@@ -154,8 +267,50 @@ for pivot, (game, parent) in PIVOTS.items():
     rest[game] = local(pivot).translation + (rest[parent] if parent else Vector())
 
 
+# Uma coluna da imagem por cor.
+def create_palette():
+    colors = {}
+    for material in bpy.data.materials:
+        node = material.node_tree and material.node_tree.nodes.get("Principled BSDF")
+        if node:
+            colors[material.name] = tuple(node.inputs["Base Color"].default_value[:3])
+    unique = sorted(set(colors.values()))
+    cell = 16
+    image = bpy.data.images.new(CREATURE + "_paleta", len(unique) * cell, cell)
+    row = [v for color in unique for v in (*Color(color).from_scene_linear_to_srgb(), 1) * cell]
+    image.pixels = row * cell
+    image.filepath_raw, image.file_format = f"{ROOT}/build/fada/{CREATURE}_paleta.png", "PNG"
+    image.save()
+    material = bpy.data.materials.new(CREATURE)
+    material.use_nodes = True
+    texture = material.node_tree.nodes.new("ShaderNodeTexImage")
+    texture.image = image
+    shader = material.node_tree.nodes["Principled BSDF"]
+    material.node_tree.links.new(texture.outputs["Color"], shader.inputs["Base Color"])
+    return material, {name: (unique.index(color) + 0.5) / len(unique) for name, color in colors.items()}
+
+
+os.makedirs(f"{ROOT}/build/fada", exist_ok=True)
+PALETTE, COLUMNS = create_palette() if CONFIG.get("palette") else (None, {})
+
+
+def paint(mesh):
+    columns = [COLUMNS[m.name] for m in mesh.materials]
+    while mesh.uv_layers:
+        mesh.uv_layers.remove(mesh.uv_layers[0])
+    layer = mesh.uv_layers.new(name="UVMap")
+    for face in mesh.polygons:
+        for loop in face.loop_indices:
+            layer.data[loop].uv = (columns[face.material_index], 0.5)
+    mesh.polygons.foreach_set("material_index", [0] * len(mesh.polygons))
+    mesh.materials.clear()
+    mesh.materials.append(PALETTE)
+
+
 def copy_mesh(source, pivot):
     mesh = bpy.data.meshes.new_from_object(source.evaluated_get(graph), depsgraph=graph)
+    if PALETTE:
+        paint(mesh)
     mesh.transform(objects[pivot].matrix_world.inverted() @ source.matrix_world)
     return mesh
 
@@ -245,7 +400,6 @@ for o in scene.objects:
 for o in exported:
     o.hide_set(False)
     o.select_set(True)
-os.makedirs(f"{ROOT}/build/fada", exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=f"{ROOT}/build/fada/{CREATURE}.glb", export_format="GLB", use_selection=True,
                           export_animations=False, export_yup=True, export_apply=False, export_morph=False)
 

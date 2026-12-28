@@ -111,6 +111,29 @@ local creatures: { [string]: Shape } = {
 			},
 		},
 	},
+	manticora = {
+		palette = {
+			body = rgb(185, 95, 55),
+			legs = rgb(160, 80, 45),
+			mane = rgb(90, 50, 40),
+			wings = rgb(120, 60, 45),
+			tail = rgb(70, 65, 65),
+			eyes = rgb(255, 190, 40),
+		},
+		groups = {
+			QUADRUPED,
+			WINGS,
+			{
+				{ size = v3(1.8, 1.9, 0.9), at = v3(0, 3.1, -1.1), color = "mane" },
+				{ size = v3(1.1, 1.1, 1.1), at = v3(0, 3.3, -1.8), color = "body" },
+				{ size = v3(0.6, 0.4, 0.4), at = v3(0, 3, -2.45), color = "body" },
+				{ size = v3(0.2, 0.2, 0.1), at = v3(0.3, 3.5, -2.36), mirror = true, color = "eyes" },
+				{ size = v3(0.35, 1.4, 0.35), at = v3(0, 2.7, 2.1), angles = v3(25, 0, 0), color = "tail" },
+				{ size = v3(0.35, 0.35, 1.1), at = v3(0, 3.5, 1.9), angles = v3(-20, 0, 0), color = "tail" },
+				{ size = v3(0.5, 0.5, 0.5), at = v3(0, 3.6, 1.3), color = "tail" },
+			},
+		},
+	},
 	grifo = {
 		palette = {
 			body = rgb(215, 160, 70),
@@ -151,6 +174,31 @@ local creatures: { [string]: Shape } = {
 			HORSE_HEAD,
 			{
 				{ size = v3(0.25, 1.4, 0.25), at = v3(0, 4.8, -1.9), angles = v3(-20, 0, 0), color = "horn" },
+			},
+		},
+	},
+
+	-- Provisória, até o modelo da artista.
+	fada_das_trevas = {
+		palette = {
+			body = rgb(45, 42, 55),
+			legs = rgb(105, 75, 95),
+			skin = rgb(105, 75, 95),
+			hair = rgb(35, 32, 42),
+			wings = rgb(130, 60, 200),
+			trim = rgb(170, 90, 235),
+		},
+		groups = {
+			BIPED,
+			ARMS,
+			{
+				{ size = v3(1.5, 0.6, 1.1), at = v3(0, 1.6, 0), color = "body" },
+				{ size = v3(1.6, 0.15, 1.2), at = v3(0, 1.3, 0), color = "trim" },
+				{ size = v3(1.1, 0.4, 1.1), at = v3(0, 4, 0.05), color = "hair" },
+				{ size = v3(1.1, 0.9, 0.3), at = v3(0, 3.5, 0.5), color = "hair" },
+				{ size = v3(0.2, 0.3, 0.1), at = v3(0.25, 3.45, -0.5), mirror = true, color = "trim" },
+				{ size = v3(1.6, 1, 0.1), at = v3(1.1, 3.2, 0.7), angles = v3(0, 0, 30), mirror = true, color = "wings" },
+				{ size = v3(1.2, 0.7, 0.1), at = v3(1, 2.2, 0.7), angles = v3(0, 0, -25), mirror = true, color = "wings" },
 			},
 		},
 	},

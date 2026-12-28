@@ -82,6 +82,14 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 	[9] = function(data)
 		data.volumes = readVolumes(nil)
 	end,
+	-- 11: garantia de sorte.
+	[10] = function(data)
+		data.luck = 0
+	end,
+	-- 12: criaturas trocadas porque mudaram no jogo.
+	[11] = function(data)
+		data.replaced = {}
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -126,6 +134,8 @@ function Profile.new(): Types.PlayerData
 		items = {},
 		regionReached = 1,
 		volumes = readVolumes(nil),
+		luck = 0,
+		replaced = {},
 		pendingTrade = nil,
 	}
 end
@@ -188,6 +198,16 @@ local function readItem(id: any, raw: any): Types.Item?
 	return nil
 end
 
+-- Guarda o item; no lugar de uma criatura que mudou no jogo, entra uma melhor.
+local function addItem(data: Types.PlayerData, item: Types.Item)
+	local new = if item.kind == "creature" then Formulas.replaceCreature(item) else nil
+	if new then
+		table.insert(data.replaced, { old = item :: Types.Creature, new = new })
+		data.discovered[new.creatureId] = true
+	end
+	data.items[item.id] = new or item
+end
+
 -- Devolve os dados prontos para uso e os itens que esta versão do jogo não reconhece.
 -- Esses itens continuam no save, fora do jogo, para nada ser apagado por engano.
 function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]: any })
@@ -238,6 +258,14 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 
 	data.regionReached = integerOr(raw.regionReached, 1, #RegionConfig, 1)
 	data.volumes = readVolumes(raw.volumes)
+	data.luck = integerOr(raw.luck, 0, EggConfig.luck.eggs - 1, 0)
+	for _, entry in if type(raw.replaced) == "table" then raw.replaced else {} do
+		local old = type(entry) == "table" and type(entry.old) == "table" and readItem(entry.old.id, entry.old)
+		local new = type(entry) == "table" and type(entry.new) == "table" and readItem(entry.new.id, entry.new)
+		if old and new and old.kind == "creature" and new.kind == "creature" then
+			table.insert(data.replaced, { old = old, new = new })
+		end
+	end
 	local pending = raw.pendingTrade
 	if
 		type(pending) == "table"
@@ -277,7 +305,7 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 					item.hatchAt = if type(item.hatchAt) == "number" then math.min(item.hatchAt, latest) else latest
 				end
 			end
-			data.items[item.id] = item
+			addItem(data, item)
 		end
 	end
 
@@ -305,7 +333,7 @@ function Profile.finishTrade(data: Types.PlayerData, unknown: { [string]: any },
 		local item = readItem(raw.id, raw)
 		if item then
 			item.slot = nil
-			data.items[item.id] = item
+			addItem(data, item)
 		else
 			unknown[tostring(raw.id)] = raw
 		end

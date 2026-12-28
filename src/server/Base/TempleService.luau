@@ -246,8 +246,14 @@ local function isReady(item: Types.Item): boolean
 	return item.kind == "egg" and item.slot ~= nil and item.hatchAt ~= nil and item.hatchAt <= os.time()
 end
 
--- `egg` pode ser um ovo do jogador ou um que nunca existiu, no caso de criatura dada como prêmio.
-local function hatch(player: Player, data: Types.PlayerData, egg: Types.Egg)
+-- `egg` pode ser um ovo do jogador ou um que nunca existiu, no caso de criatura dada como prêmio (`isPrize`),
+-- que não conta para a garantia de sorte.
+local function hatch(player: Player, data: Types.PlayerData, egg: Types.Egg, isPrize: boolean?)
+	local opened = if isPrize then nil else data.luck + 1
+	local lucky = Formulas.isLucky(opened)
+	if opened then
+		data.luck = if lucky then 0 else opened
+	end
 	local creature: Types.Creature = {
 		kind = "creature",
 		id = egg.id, -- o mesmo item, agora chocado: o ovo deixa de existir
@@ -255,14 +261,14 @@ local function hatch(player: Player, data: Types.PlayerData, egg: Types.Egg)
 		regionId = egg.regionId,
 		rarity = egg.rarity,
 		modifier = egg.modifier,
-		quality = Formulas.rollQuality(rng:NextNumber()),
+		quality = Formulas.rollQuality(rng:NextNumber(), lucky),
 		slot = egg.slot,
 	}
 	data.items[egg.id] = creature
 	local isNew = not data.discovered[creature.creatureId]
 	data.discovered[creature.creatureId] = true
 	services.DataService.markChanged(player)
-	Remotes.event("EggHatched"):FireClient(player, creature, isNew)
+	Remotes.event("EggHatched"):FireClient(player, creature, isNew, opened)
 	showItem(player, creature)
 end
 
@@ -621,7 +627,7 @@ function TempleService.addCreature(player: Player, regionId: number, rarity: str
 		return false
 	end
 	local id = HttpService:GenerateGUID(false)
-	hatch(player, data, { kind = "egg", id = id, regionId = regionId, rarity = rarity, modifier = "Nenhum" })
+	hatch(player, data, { kind = "egg", id = id, regionId = regionId, rarity = rarity, modifier = "Nenhum" }, true)
 	syncTools(player, data)
 	return true
 end

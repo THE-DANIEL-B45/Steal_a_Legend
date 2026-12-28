@@ -25,6 +25,9 @@ export type Creature = {
 
 export type Item = Egg | Creature
 
+-- Criatura que mudou no jogo e a que o jogador recebeu no lugar (Formulas.replaceCreature).
+export type Replacement = { old: Creature, new: Creature }
+
 -- Conteúdo de um prêmio; pode juntar vários. Segundos = quantos segundos do ganho do jogador ele vale.
 export type Prize = {
 	moneySeconds: number?,
@@ -75,6 +78,8 @@ export type PlayerData = {
 	items: { [string]: Item },
 	regionReached: number, -- a mais distante de onde já levou um ovo até a base; o rebirth não mexe
 	volumes: Volumes,
+	luck: number, -- ovos abertos desde a última sorte garantida (EggConfig.luck)
+	replaced: { Replacement }, -- trocas de criaturas que o jogador ainda não viu; `items` já tem as novas
 	pendingTrade: PendingTrade?, -- troca sendo gravada; ainda não mudou `items`
 }
 

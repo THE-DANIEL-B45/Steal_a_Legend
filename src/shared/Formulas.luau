@@ -63,8 +63,28 @@ function Formulas.rollModifier(roll: number): string
 	return Formulas.pick(EggConfig.modifiers :: any, roll)
 end
 
-function Formulas.rollQuality(roll: number): string
-	return Formulas.pick(EggConfig.qualities :: any, roll)
+-- As qualidades que podem sair. Com a sorte garantida, só de EggConfig.luck.quality para cima, na mesma proporção.
+function Formulas.qualityChances(lucky: boolean): { { id: string, chance: number } }
+	local options, total = {}, 0
+	for _, quality in EggConfig.qualities do
+		if not lucky or #options > 0 or quality.id == EggConfig.luck.quality then
+			table.insert(options, { id = quality.id, chance = quality.chance })
+			total += quality.chance
+		end
+	end
+	for _, option in options do
+		option.chance /= total
+	end
+	return options
+end
+
+function Formulas.rollQuality(roll: number, lucky: boolean): string
+	return Formulas.pick(Formulas.qualityChances(lucky), roll)
+end
+
+-- Este é o ovo da sorte garantida? `opened`: a posição dele na barra, de 1 a EggConfig.luck.eggs.
+function Formulas.isLucky(opened: number?): boolean
+	return opened ~= nil and opened >= EggConfig.luck.eggs
 end
 
 -- As criaturas que um ovo da região com aquela raridade pode dar.
@@ -136,6 +156,26 @@ end
 
 function Formulas.raiseModifier(modifier: string): string
 	return nextId(EggConfig.modifiers :: any, modifier)
+end
+
+-- A criatura melhor que substitui uma cuja raridade ou região mudou em CreatureConfig, ou nil se está igual.
+-- Fica com o modificador, a qualidade e o slot da antiga, uma raridade acima da que ela tinha. As Míticas
+-- já estão no topo: sobem a qualidade ou, se ela for a melhor, o modificador.
+function Formulas.replaceCreature(old: Types.Creature): Types.Creature?
+	local entry = find(CreatureConfig :: any, old.creatureId) :: CreatureConfig.Creature
+	if entry.exclusiveQuality or (entry.rarity == old.rarity and entry.regionId == old.regionId) then
+		return nil
+	end
+	local new = table.clone(old)
+	new.rarity = Formulas.raiseRarity(old.rarity)
+	if new.rarity == old.rarity then
+		new.quality = nextId(EggConfig.qualities :: any, old.quality)
+		if new.quality == old.quality then
+			new.modifier = Formulas.raiseModifier(old.modifier)
+		end
+	end
+	new.creatureId = Formulas.rollCreature(new.regionId, new.rarity, 0)
+	return new
 end
 
 -- Os `limit` ovos mais especiais: por modificador, depois raridade, depois região.

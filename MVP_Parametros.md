@@ -72,7 +72,7 @@ Os requisitos subiram junto (eram 200, 1.000, 5.000, 25.000, 120.000 e 600.000),
 | Lendário | 5 | 4% |
 | Mítico | 8 | 1% |
 
-Chances de raridade, modificador e qualidade aumentadas em 28/12/2026, a pedido do dono, porque os testadores acharam difícil demais. Mítico, Lendário, Secreto, Diamante, Divino e Normal são valores dele; os outros completam a conta [TESTAR]. Em média, um ovo rende 43% mais que antes. As simulações de ritmo deste documento são anteriores a isso.
+Chances de raridade, modificador e qualidade aumentadas em 28/12/2026, a pedido do dono, porque os testadores acharam difícil demais. Mítico, Lendário, Secreto, Diamante, Divino e Normal são valores dele; os outros completam a conta [TESTAR]. Em média, um ovo rende 43% mais que antes. As simulações de ritmo deste documento são anteriores a isso, menos a da seção 8.2.
 
 ### Tempo para chocar (`EggConfig.hatchSeconds`, GDD [TESTAR])
 | Região | Comum | Incomum | Raro | Épico | Lendário | Mítico (máximo) |
@@ -109,6 +109,8 @@ Cada ovo recebe no máximo um modificador (Provisório).
 | Perfeito | 2x | 5% |
 | Imaculado | 4x | 2% |
 
+Garantia de sorte (`EggConfig.luck`), pedida pelo dono em 28/12/2026: a cada 10 ovos abertos, o décimo vem Ótimo (65%), Perfeito (25%) ou Imaculado (10%). Conta todo ovo aberto, inclusive o do tutorial; criaturas dadas como prêmio não contam. A posição fica salva (`luck`, versão 11 do save). A barra fica 3,5 s na tela [TESTAR].
+
 Renda = base da região × raridade × modificador × qualidade. Na simulação, já com os caixotes por região, um jogador ativo chega à região 7 em cerca de 2 h 50 min (minuto 170).
 
 ### Outros
@@ -136,16 +138,18 @@ O ninho some a mais de 190 studs da câmera, e a aura a mais de 150.
 
 ## 5. Criaturas (`CreatureConfig`)
 
-Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem modificador e com qualidade Normal.
+Os nomes vêm do GDD. As raridades da região 1 são as do dono (28/12/2026); as das outras são provisórias. Com duas criaturas na mesma raridade, o ovo sorteia meio a meio. Renda mostrada sem modificador e com qualidade Normal.
 
 | Raridade | Região 1 | Renda | Região 2 | Renda | Região 3 | Renda | Região 4 | Renda | Região 5 | Renda | Região 6 | Renda | Região 7 | Renda |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Comum | Fada | 10/s | Sátiro | 50/s | Salamandra | 250/s | Peixe Abissal | 1.250/s | Ratatoskr | 6.250/s | Escaravelho Gigante | 31.250/s | Tanuki | 156.250/s |
-| Incomum | Centauro | 15/s | Harpia | 75/s | Cão Infernal | 375/s | Hipocampo | 1.875/s | Troll | 9.375/s | Gato Sagrado | 46.875/s | Kappa | 234.375/s |
-| Raro | Basilisco | 20/s | Cérbero | 100/s | Elemental de Lava | 500/s | Sereia | 2.500/s | Valquíria | 12.500/s | Ammit | 62.500/s | Tengu | 312.500/s |
-| Épico | Grifo | 35/s | Quimera | 175/s | Ifrit | 875/s | Serpente Marinha | 4.375/s | Gigante de Gelo | 21.875/s | Djinn | 109.375/s | Yuki-onna | 546.875/s |
-| Lendário | Pégaso | 50/s | Medusa | 250/s | Dragão de Fogo | 1.250/s | Megalodon | 6.250/s | Dragão de Gelo | 31.250/s | Serpente Apep | 156.250/s | Kirin | 781.250/s |
-| Mítico | Unicórnio | 80/s | Hidra | 400/s | Fênix | 2.000/s | Leviatã | 10.000/s | Fenrir | 50.000/s | Anúbis | 250.000/s | Kitsune | 1.250.000/s |
+| Comum | Fada, Centauro | 10/s | Sátiro | 50/s | Salamandra | 250/s | Peixe Abissal | 1.250/s | Ratatoskr | 6.250/s | Escaravelho Gigante | 31.250/s | Tanuki | 156.250/s |
+| Incomum | Basilisco, Mantícora | 15/s | Harpia | 75/s | Cão Infernal | 375/s | Hipocampo | 1.875/s | Troll | 9.375/s | Gato Sagrado | 46.875/s | Kappa | 234.375/s |
+| Raro | Grifo | 20/s | Cérbero | 100/s | Elemental de Lava | 500/s | Sereia | 2.500/s | Valquíria | 12.500/s | Ammit | 62.500/s | Tengu | 312.500/s |
+| Épico | Pégaso | 35/s | Quimera | 175/s | Ifrit | 875/s | Serpente Marinha | 4.375/s | Gigante de Gelo | 21.875/s | Djinn | 109.375/s | Yuki-onna | 546.875/s |
+| Lendário | Unicórnio | 50/s | Medusa | 250/s | Dragão de Fogo | 1.250/s | Megalodon | 6.250/s | Dragão de Gelo | 31.250/s | Serpente Apep | 156.250/s | Kirin | 781.250/s |
+| Mítico | Fada das Trevas | 80/s | Hidra | 400/s | Fênix | 2.000/s | Leviatã | 10.000/s | Fenrir | 50.000/s | Anúbis | 250.000/s | Kitsune | 1.250.000/s |
+
+**Criatura que mudou** (`Formulas.replaceCreature`): ao entrar, quem a tinha recebe outra da mesma região, uma raridade acima da antiga, com o mesmo modificador, qualidade e slot. Uma Mítica sobe a qualidade ou, se já for Imaculado, o modificador.
 
 **Fórmula (GDD):** renda = base da região × (raridade + modificador + qualidade).
 
@@ -282,7 +286,7 @@ Dentro de qualquer templo, da escada ao fundo, o máximo é 1x (`templeWalkMulti
 | 4 | 5 | 2.000.000 |
 | 5 | 8 | 60.000.000 |
 | 6 | 14 | 2.000.000.000 |
-| 7 | 30 | 50.000.000.000 |
+| 7 | 30 | 10.000.000.000 |
 
 O ganho é multiplicado pelo rebirth (seção 8.1).
 
@@ -357,6 +361,28 @@ Quantidade: GDD. Preços e multiplicadores: provisórios.
 | 2 | 45 | 12 min |
 | 3 | 83 | 13 min |
 
+### 8.2 Ritmo com as chances novas (28/12/2026)
+
+Minuto em que cada jogador chega à região (mediana de 41 partidas, `tools/simular_ritmo.luau`). É uma estimativa, não um teste com jogadores.
+
+| Jogador | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|
+| Criança casual: 55% das fugas, 60% do tempo jogando | 4 | 25 | 52 | 93 | 160 | 244 |
+| Ativo, sem o jogo de ritmo | 3 | 10 | 27 | 54 | 100 | 161 |
+| Ativo, com 2x em média no jogo de ritmo | 3 | 9 | 24 | 44 | 85 | 134 |
+| Muito bom, com 4x | 2 | 5 | 14 | 30 | 50 | 88 |
+
+Com as chances antigas e a esteira 7 ainda a 50 bilhões, o casual chegaria à região 7 no minuto 300 e o ativo no 184. A garantia de sorte quase não muda o ritmo.
+
+Maior espera sem região, compra ou rebirth, em minutos:
+
+| Jogador | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Casual | 2 | 11 | 18 | 20 | 31 | 44 |
+| Ativo, sem o jogo de ritmo | 1 | 5 | 7 | 9 | 24 | 28 |
+
+O nível 7 da esteira custava 50 bilhões e só era comprado depois de chegar à região 7. O dono aprovou baixar para 10 bilhões: a maior espera na região 6 caiu de 94 para 44 min no casual e de 58 para 28 no ativo, e a chegada à região 7, dos minutos 270 e 172 para 244 e 161.
+
 O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 chegava no minuto 174: a diferença é pequena.
 
 ## 9. Bastão (`CombatConfig`)
@@ -397,7 +423,7 @@ Luz do dia (sol, sombras azuladas, céu, brilho e saturação das cores): tudo e
 | Salvamento automático | 60 s, e ao sair | Provisório |
 | Tentativas em caso de falha | 5, com espera crescente | Provisório |
 | Validade da trava de sessão | 180 s sem renovação | Provisório |
-| Versão do formato | 9 | Provisório |
+| Versão do formato | 12 | Provisório |
 
 ## 12. Prêmios (`RewardConfig`)
 
@@ -514,6 +540,7 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 | Distância para escolher "Atacar" | 14 | Provisório |
 | Distância em que o ataque para | 25 | Provisório |
 | Distância mínima do guardião | 28 | Provisório |
+| Distância mínima da linha entre a entrada e a placa da região | 12 | [TESTAR] |
 | Distância mínima entre caixotes | 24 (era 14: os novos têm anéis em volta) | Provisório |
 | Distância das bordas da região | 11 (era 8) | Provisório |
 | Lado do caixote, sem os enfeites | 4,4 / 4,8 / 5,2 / 5,6 / 6 / 6,5 / 7,2 studs, da região 1 à 7 | Provisório |
@@ -652,6 +679,17 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Modelo do Centauro | asset 121865049482454, textura 91359792235875 | Enviado em 27/12/2026 |
 | Tamanho do Centauro | 0,7 stud por unidade do Blender, 5 de altura | [TESTAR] |
 | Centauro no slot do templo | 1,35x: 6,7 studs de altura | Pedido da artista [TESTAR] |
+| Modelo do Basilisco | asset 84560655834896, textura 96394275968931 | Enviado em 28/12/2026 |
+| Tamanho do Basilisco | 0,95 stud por unidade do Blender, 5 de altura | [TESTAR] |
+| Veneno do ataque do Basilisco (`VenomBite`) | 9 gotas, 0,33 s depois do começo do bote | [TESTAR] |
+| Modelo da Mantícora | asset 125613687616207, textura 111508813477084 | Enviado em 28/12/2026 |
+| Tamanho da Mantícora | 0,85 stud por unidade do Blender, 4,4 de altura e 7,4 de comprimento, com a cauda | [TESTAR] |
+| Garras do ataque da Mantícora (`ClawSlash`) | 3 riscos, 0,27 s depois do começo da patada | [TESTAR] |
+| Modelo do Grifo | asset 138944653562410, textura 91291466646598 | Enviado em 28/12/2026 |
+| Tamanho do Grifo | 2,2 studs por unidade do Blender, 5 de altura e 7 de asa a asa | [TESTAR] |
+| Altura do voo do Grifo (`flyHeight`) | 1 stud, mais 1,2 da animação; as outras voam a 3 | [TESTAR] |
+| Ataque do Grifo (`TalonStrike`) | 3 riscos aos 0,36 s e 8 penas aos 0,42 s | [TESTAR] |
+| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4 | [TESTAR] Para o golpe não sair dentro do caixote |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 

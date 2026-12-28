@@ -11,6 +11,7 @@ local Toast = require(script.Parent.Toast)
 -- SoundConfig.sounds. A fusão toca os dela em FusionShow.
 local SOUNDS: { [string]: string } = {
 	ClaimOffline = "offline",
+	ClaimReplaced = "claim",
 	ClaimDaily = "claim",
 	ClaimPlaytime = "claim",
 	ClaimDiscovery = "claim",
