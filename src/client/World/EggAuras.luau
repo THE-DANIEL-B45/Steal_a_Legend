@@ -12,6 +12,7 @@ local EggConfig = require(Shared:WaitForChild("Config"):WaitForChild("EggConfig"
 local EggLookConfig = require(Shared.Config:WaitForChild("EggLookConfig"))
 local EggLooks = require(Shared:WaitForChild("Eggs"):WaitForChild("EggLooks"))
 local EggShape = require(Shared.Eggs:WaitForChild("EggShape"))
+local ModifierLook = require(Shared:WaitForChild("ModifierLook"))
 local PieceBuilder = require(Shared:WaitForChild("PieceBuilder"))
 
 local TAG = "Egg" -- server/World/ModelService
@@ -104,6 +105,7 @@ local function createAura(view: View, root: BasePart): Aura
 	auraFolder.Name = "EggAura"
 	local b = PieceBuilder.new(auraFolder, 1)
 	EggLooks[view.model:GetAttribute("RegionId") :: number].aura(b, view.level, look.tone)
+	ModifierLook.paint(auraFolder, view.model:GetAttribute("Modifier") :: string?) -- a marca no chão fica na cor da raridade
 	if wild and look.sigil > 0 then
 		addSigil(b, look, scale, root.Position.Y - root.Size.Y / 2) -- o chão fica em Y = 0
 	end

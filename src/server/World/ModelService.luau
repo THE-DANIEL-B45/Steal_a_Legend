@@ -9,7 +9,6 @@ local CreatureConfig = require(Config.CreatureConfig)
 local EggConfig = require(Config.EggConfig)
 local EggLookConfig = require(Config.EggLookConfig)
 local GuardianConfig = require(Config.GuardianConfig)
-local ModifierLookConfig = require(Config.ModifierLookConfig)
 local RegionConfig = require(Config.RegionConfig)
 
 local CreatureMeshes = require(script.Parent.CreatureMeshes)
@@ -18,8 +17,6 @@ local EggLooks = require(ReplicatedStorage.Shared.Eggs.EggLooks)
 local EggShape = require(ReplicatedStorage.Shared.Eggs.EggShape)
 local ModifierLook = require(ReplicatedStorage.Shared.ModifierLook)
 local PieceBuilder = require(ReplicatedStorage.Shared.PieceBuilder)
-
-local GEM_WIDTH, GEM_GAP = 0.7, 0.25 -- pedra do modificador, acima do ovo
 
 local ModelService = {}
 
@@ -125,18 +122,7 @@ local function buildEgg(regionId: number, rarity: string, modifier: string): Mod
 		piece.part.CFrame = piece.offset
 		piece.part.Massless = true
 	end
-	local look = ModifierLookConfig[modifier]
-	if look then
-		local box, size = model:GetBoundingBox()
-		local middle = CFrame.new(0, box.Y + size.Y / 2 + GEM_GAP + GEM_WIDTH, 0)
-		local gem = PieceBuilder.new(model, regionId)
-		gem:pyramid(GEM_WIDTH, GEM_WIDTH, middle, look.eggColor)
-		gem:pyramid(GEM_WIDTH, GEM_WIDTH, middle * CFrame.Angles(math.pi, 0, 0), look.eggColor)
-		for _, piece in gem.pieces do
-			piece.part.CFrame = piece.offset
-			piece.part.Massless = true
-		end
-	end
+	ModifierLook.apply(model, modifier, true)
 	model:SetAttribute("RegionId", regionId)
 	model:SetAttribute("Rarity", rarity)
 	CollectionService:AddTag(model, "Egg")

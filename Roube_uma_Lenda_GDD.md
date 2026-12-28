@@ -94,12 +94,12 @@ O comprimento do corredor e o movimento de cada Velocidade devem ser calibrados 
 ### Raridades
 | Raridade | Multiplicador de renda **[TESTAR]** | Chance no ovo **[TESTAR]** |
 |---|---|---|
-| Comum | 1 | 55% |
+| Comum | 1 | 48% |
 | Incomum | 1,5 | 25% |
-| Raro | 2 | 12% |
-| Épico | 3,5 | 5% |
-| Lendário | 5 | 2,5% |
-| Mítico | 8 | 0,5% |
+| Raro | 2 | 15% |
+| Épico | 3,5 | 7% |
+| Lendário | 5 | 4% |
+| Mítico | 8 | 1% |
 
 ### Tempo para chocar **[TESTAR]**
 Depende da região e da raridade: rápido no começo, para o jogador novo não desistir, e longo no fim.
@@ -117,7 +117,7 @@ Depende da região e da raridade: rápido no começo, para o jogador novo não d
 Os modificadores aumentam o tempo, mas nunca além do máximo da região. O choque continua com o jogador fora.
 
 ### Modificadores
-Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **multiplicam** a renda e alteram o tempo de choque. Cada um deixa a criatura mais especial que o anterior **[TESTAR]**:
+Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **multiplicam** a renda e alteram o tempo de choque. O ovo já mostra o mesmo efeito da criatura. Cada um é mais especial que o anterior **[TESTAR]**:
 - **Secreto:** tom azul-noite, fumaça escura e pequenas faíscas.
 - **Diamante:** azul-gelo brilhante, com contorno, luz fraca e faíscas.
 - **Cósmico:** contorno, brilho e luz que mudam entre roxo, rosa e azul, com faíscas e névoa coloridas.
@@ -125,10 +125,10 @@ Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **m
 
 | Modificador | Multiplicador da renda **[TESTAR]** | Chance **[TESTAR]** |
 | ----------- | ------------------------- | ------------------- |
-| Secreto     | 2x                        | 1 em 25             |
-| Diamante    | 3x                        | 1 em 75             |
-| Cósmico     | 5x                        | 1 em 250            |
-| Divino      | 10x                       | 1 em 1.000          |
+| Secreto     | 2x                        | 10%                 |
+| Diamante    | 3x                        | 5%                  |
+| Cósmico     | 5x                        | 2%                  |
+| Divino      | 10x                       | 0,5%                |
 
 **Máquina de fusão:** fica ao lado da loja de amuletos.
 - Duas criaturas iguais, com o mesmo modificador, viram uma com o próximo: Nenhum → Secreto → Diamante → Cósmico → Divino. Um Divino custa 16 criaturas iguais sem modificador.
@@ -143,11 +143,11 @@ Sorteada quando o ovo racha.
 
 | Qualidade | Multiplicador da renda **[TESTAR]** | Chance **[TESTAR]** |
 | --------- | ------------------------- | ------------------- |
-| Normal    | 1x                        | 60%                 |
-| Bom       | 1,25x                     | 25%                 |
-| Ótimo     | 1,5x                      | 10%                 |
-| Perfeito  | 2x                        | 4%                  |
-| Imaculado | 4x                        | 1%                  |
+| Normal    | 1x                        | 50%                 |
+| Bom       | 1,25x                     | 30%                 |
+| Ótimo     | 1,5x                      | 13%                 |
+| Perfeito  | 2x                        | 5%                  |
+| Imaculado | 4x                        | 2%                  |
 
 ### Cálculo da renda
 Tudo **se multiplica**, porque modificadores e qualidades são difíceis de conseguir e precisam valer a pena:
@@ -604,7 +604,7 @@ Loja do spawn (venda), revelação do ovo, ganho offline, convite do chefe, tela
 - **Chance da criatura:** a de um ovo da região dela dar aquela criatura, com aquele modificador e aquela qualidade. São sorteios separados, então as chances se multiplicam. Uma criatura da loja mostra "Exclusiva".
 - Criar a interface como um **kit único** de botões, janelas, fontes e cores.
 - **Tela de carregamento:** ao entrar, cobre o jogo até o mapa, o progresso salvo do jogador e os modelos das criaturas chegarem. Mostra a etapa atual, uma barra e uma dica. Só abre depois que o progresso chegou; se demorar mais de 20 s, avisa.
-- **Cena de entrada**, toda vez que alguém entra no jogo (não ao renascer), com uns 12 segundos **[TESTAR]**: a câmera sobe para o céu, sempre de dia, e ele racha e se rasga. Do outro lado aparece o paraíso dos deuses gregos, com profundidade, e a câmera voa para dentro dele: um mar de nuvens, uma pérgula com cachos de uva, a escadaria de um templo, ilhas flutuantes com cascatas e montanhas ao longe, com música de harpa. De uma nuvem escura sai a mão gigante de Zeus com um raio; ela treme de raiva e o lança, como se expulsasse o jogador do paraíso. **O jogador é o raio:** cai dentro dele, tomado pela energia, e os dois batem juntos no círculo da base, em um impacto só. A explosão levanta pedras, faíscas e poeira e deixa uma marca preta rachada, que some depois. Ele fica em pose de herói, com a câmera na frente e na mesma altura, enquanto a energia deixa o corpo; depois se levanta, a câmera vai para trás dele e o jogo começa, virado para o corredor. Cada um vê só a própria cena.
+- **Cena de entrada**, toda vez que alguém entra no jogo (não ao renascer), com uns 12 segundos **[TESTAR]**: a câmera sobe para o céu, sempre de dia, e ele racha e se rasga. Do outro lado aparece o paraíso dos deuses gregos, com profundidade, e a câmera se aproxima um pouco, sempre com a rachadura inteira na tela: um mar de nuvens, uma pérgula com cachos de uva, a escadaria de um templo, ilhas flutuantes com cascatas e montanhas ao longe, com música de harpa. De uma nuvem escura sai a mão gigante de Zeus com um raio; ela treme de raiva e o lança, como se expulsasse o jogador do paraíso. **O jogador é o raio:** cai dentro dele, tomado pela energia, e os dois batem juntos no círculo da base, em um impacto só. A explosão levanta pedras, faíscas e poeira e deixa uma marca preta rachada, que some depois. Ele fica em pose de herói, com a câmera na frente e na mesma altura, enquanto a energia deixa o corpo; depois se levanta, a câmera vai para trás dele e o jogo começa, virado para o corredor. Cada um vê só a própria cena.
 - **Animações do personagem:** todos usam as mesmas, no lugar das do próprio avatar: corrida de verdade, com joelhos altos e braços dobrados (nada que lembre patinação, a pedido do dono), pose parada neutra, que sirva para qualquer personagem, e pulo com cambalhota. O bastão descansa no ombro, e os golpes se alternam em três: tacada com o corpo todo, giro completo e pancada de cima com um salto **[TESTAR]**.
 - Priorizar o celular: botões grandes e telas com poucos toques.
 

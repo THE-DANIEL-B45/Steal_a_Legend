@@ -95,25 +95,25 @@ return table.freeze({
 		event = { id = "rbxassetid://1846902219", volume = 0.6, skip = 0.02 }, -- aviso de que a Fúria ou o Eclipse começou
 		nightfall = { id = "rbxassetid://125706237686412", volume = 0.6 },
 
-		-- Cena de entrada
-		entranceCrack = { id = "rbxassetid://9125611312", volume = 1, speed = 0.8 }, -- o céu racha
-		entranceOpen = { id = "rbxassetid://9120801590", volume = 0.75, speed = 0.6, also = { { sound = "entranceRumble", delay = 0 } } }, -- o rasgo abre
-		entranceRumble = { id = "rbxassetid://9120017350", volume = 1.2, speed = 0.7, voices = 2 }, -- trovão
-		entranceAnger = { id = "rbxassetid://9125628981", volume = 1.5, speed = 0.7, skip = 0.2, also = { { sound = "entranceRumble", delay = 0.1 } } }, -- Zeus rosna
-		entranceThrow = { id = "rbxassetid://9120417632", volume = 2, speed = 0.55, also = { { sound = "entranceWind", delay = 0.15 } } }, -- Zeus lança o raio
-		entranceWind = { id = "rbxassetid://9120729973", volume = 1.2, speed = 0.8, skip = 0.05 }, -- o raio corta o ar
+		-- Cena de entrada, e também a da Fúria. Os picos ficam no nível dos sons normais do jogo: os testadores acharam alto.
+		entranceCrack = { id = "rbxassetid://9125611312", volume = 0.3, speed = 0.8 }, -- o céu racha
+		entranceOpen = { id = "rbxassetid://9120801590", volume = 0.32, speed = 0.6, also = { { sound = "entranceRumble", delay = 0 } } }, -- o rasgo abre
+		entranceRumble = { id = "rbxassetid://9120017350", volume = 0.7, speed = 0.7, voices = 2 }, -- trovão
+		entranceAnger = { id = "rbxassetid://9125628981", volume = 0.7, speed = 0.7, skip = 0.2, also = { { sound = "entranceRumble", delay = 0.1 } } }, -- Zeus rosna
+		entranceThrow = { id = "rbxassetid://9120417632", volume = 1, speed = 0.55, also = { { sound = "entranceWind", delay = 0.15 } } }, -- Zeus lança o raio
+		entranceWind = { id = "rbxassetid://9120729973", volume = 0.55, speed = 0.8, skip = 0.05 }, -- o raio corta o ar
 		entranceStrike = { -- o raio e o jogador batem no chão
 			id = "rbxassetid://9120729973",
-			volume = 1.6,
+			volume = 0.7,
 			speed = 0.85,
 			skip = 0.33,
 			voices = 2,
 			also = { { sound = "entranceBoom", delay = 0.02 }, { sound = "entranceRumble", delay = 0.1, speed = 0.9 } },
 		},
-		entranceBoom = { id = "rbxassetid://9113535176", volume = 1.8, speed = 0.45, voices = 2 },
+		entranceBoom = { id = "rbxassetid://9113535176", volume = 0.55, speed = 0.45, voices = 2 },
 
 		-- Cenas de abertura da Fúria e do Eclipse
-		eventBolt = { id = "rbxassetid://9120729973", volume = 0.7, speed = 0.8, endSpeed = 1.15, skip = 0.33, interval = 0.12, voices = 6 }, -- um raio cai longe
+		eventBolt = { id = "rbxassetid://9120729973", volume = 0.4, speed = 0.8, endSpeed = 1.15, skip = 0.33, interval = 0.12, voices = 6 }, -- um raio cai longe
 
 		oilOut = { id = "rbxassetid://9113085764", volume = 0.9, speed = 0.8 }, -- o óleo da lanterna acabou
 		oilFull = { id = BELL, volume = 0.45, speed = 1.5 }, -- encheu de novo

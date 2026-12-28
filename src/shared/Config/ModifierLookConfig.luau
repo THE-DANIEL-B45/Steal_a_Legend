@@ -1,5 +1,5 @@
 --!strict
--- Aparência das criaturas de cada modificador, do menos para o mais especial. "Nenhum" não tem.
+-- Aparência das criaturas e dos ovos de cada modificador, do menos para o mais especial. "Nenhum" não tem.
 -- Tudo aqui é [TESTAR].
 export type Particles = {
 	texture: "sparkle" | "smoke",
@@ -12,8 +12,7 @@ export type Particles = {
 	transparency: number,
 }
 export type Look = {
-	eggColor: Color3, -- a faixa do ovo
-	blockTint: Color3, -- criaturas de blocos: mistura com a cor de cada peça
+	blockTint: Color3, -- criaturas de blocos e ovos: mistura com a cor de cada peça
 	blockStrength: number, -- 0 = cor original, 1 = só blockTint
 	reflectance: number, -- idem: reflexo do céu
 	textureTint: Color3, -- criaturas da artista: multiplica a textura, então branco não muda nada
@@ -32,7 +31,6 @@ local rgb = Color3.fromRGB
 
 return {
 	["Secreto"] = {
-		eggColor = rgb(25, 25, 30),
 		blockTint = rgb(95, 105, 175),
 		blockStrength = 0.5,
 		reflectance = 0.04,
@@ -45,7 +43,6 @@ return {
 		},
 	},
 	["Diamante"] = {
-		eggColor = rgb(130, 240, 255),
 		blockTint = rgb(40, 200, 255),
 		blockStrength = 0.5,
 		reflectance = 0.12,
@@ -59,7 +56,6 @@ return {
 		},
 	},
 	["Cósmico"] = {
-		eggColor = rgb(85, 40, 200),
 		blockTint = rgb(110, 30, 230),
 		blockStrength = 0.5,
 		reflectance = 0.04,
@@ -76,7 +72,6 @@ return {
 		},
 	},
 	["Divino"] = {
-		eggColor = rgb(255, 245, 170),
 		blockTint = rgb(255, 175, 20),
 		blockStrength = 0.65,
 		reflectance = 0.05,

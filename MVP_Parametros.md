@@ -65,12 +65,14 @@ Os requisitos subiram junto (eram 200, 1.000, 5.000, 25.000, 120.000 e 600.000),
 ### Raridade (GDD [TESTAR])
 | Raridade | Multiplicador | Chance |
 |---|---|---|
-| Comum | 1 | 55% |
+| Comum | 1 | 48% |
 | Incomum | 1,5 | 25% |
-| Raro | 2 | 12% |
-| Épico | 3,5 | 5% |
-| Lendário | 5 | 2,5% |
-| Mítico | 8 | 0,5% |
+| Raro | 2 | 15% |
+| Épico | 3,5 | 7% |
+| Lendário | 5 | 4% |
+| Mítico | 8 | 1% |
+
+Chances de raridade, modificador e qualidade aumentadas em 28/12/2026, a pedido do dono, porque os testadores acharam difícil demais. Mítico, Lendário, Secreto, Diamante, Divino e Normal são valores dele; os outros completam a conta [TESTAR]. Em média, um ovo rende 43% mais que antes. As simulações de ritmo deste documento são anteriores a isso.
 
 ### Tempo para chocar (`EggConfig.hatchSeconds`, GDD [TESTAR])
 | Região | Comum | Incomum | Raro | Épico | Lendário | Mítico (máximo) |
@@ -88,11 +90,11 @@ Na simulação, o ritmo até a região 7 não mudou: cerca de 3 horas (minuto 17
 ### Modificador
 | Modificador | Multiplicador (GDD [TESTAR]) | Chance (GDD [TESTAR]) | Tempo de choque (Provisório) |
 |---|---|---|---|
-| Nenhum | 1x | cerca de 94,17% (restante) | × 1 |
-| Secreto | 2x | 1 em 25 | × 1,25 |
-| Diamante | 3x | 1 em 75 | × 1,5 |
-| Cósmico | 5x | 1 em 250 | × 2 |
-| Divino | 10x | 1 em 1.000 | × 3 |
+| Nenhum | 1x | 82,5% (restante) | × 1 |
+| Secreto | 2x | 10% | × 1,25 |
+| Diamante | 3x | 5% | × 1,5 |
+| Cósmico | 5x | 2% | × 2 |
+| Divino | 10x | 0,5% | × 3 |
 
 O tempo com modificador nunca passa do máximo da região.
 
@@ -101,11 +103,11 @@ Cada ovo recebe no máximo um modificador (Provisório).
 ### Qualidade (GDD [TESTAR])
 | Qualidade | Multiplicador | Chance |
 |---|---|---|
-| Normal | 1x | 60% |
-| Bom | 1,25x | 25% |
-| Ótimo | 1,5x | 10% |
-| Perfeito | 2x | 4% |
-| Imaculado | 4x | 1% |
+| Normal | 1x | 50% |
+| Bom | 1,25x | 30% |
+| Ótimo | 1,5x | 13% |
+| Perfeito | 2x | 5% |
+| Imaculado | 4x | 2% |
 
 Renda = base da região × raridade × modificador × qualidade. Na simulação, já com os caixotes por região, um jogador ativo chega à região 7 em cerca de 2 h 50 min (minuto 170).
 
@@ -683,4 +685,4 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 
 Animações do personagem (`AnimationConfig`), 27/12/2026: corrida 616117076, caminhada 616122287, pulo 18537367238, queda 616108001 e parado 18537376492 e 18537371272, todas oficiais do Roblox. Golpes do bastão de 0,36 a 0,58 s, mais 0,22 s para voltar; travada de 0,07 s ao acertar [TESTAR].
 
-Cena de entrada (`EntranceConfig`), 27/12/2026: cerca de 12 s (`seconds`, uma duração por parte), rasgo de 120 x 62 studs a 92 studs de altura, céu do paraíso 300 studs atrás dele, mão de Zeus em escala 1,4, queda de 1,1 s, 2 s de pose enquanto a energia sai do corpo, explosão de 34 studs, marca preta de 17 studs que fica 9 s e some em 4 s [TESTAR]. Sons (`entrance*`, em `SoundConfig`): harpa da APM Music e efeitos da Pro Sound Effects, ainda não aprovados pelo dono.
+Cena de entrada (`EntranceConfig`), 27/12/2026: cerca de 12 s (`seconds`, uma duração por parte), rasgo de 120 x 62 studs a 92 studs de altura, céu do paraíso 300 studs atrás dele, mão de Zeus em escala 1,4, queda de 1,1 s, 2 s de pose enquanto a energia sai do corpo, explosão de 34 studs, marca preta de 17 studs que fica 9 s e some em 4 s [TESTAR]. Sons (`entrance*`, em `SoundConfig`): harpa da APM Music e efeitos da Pro Sound Effects. Em 28/12/2026, a pedido dos testadores, os efeitos baixaram para 30% a 58% do volume (valem também nas cenas da Fúria e do Eclipse), e a câmera passou a mostrar o rasgo inteiro: chega só até 86 studs dele, com campo de visão fixo de 70.

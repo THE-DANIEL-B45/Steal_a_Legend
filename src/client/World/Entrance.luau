@@ -167,7 +167,7 @@ local function play(character: Model, root: BasePart, own: Cinema.Screen)
 		animate(SECONDS.open, function(progress)
 			rift.set(1, 0.025 + 0.975 * (1 - (1 - progress) ^ 3))
 		end)
-		-- A câmera voa para dentro do rasgo. Os caminhos são nos eixos dele.
+		-- A câmera se aproxima, sem cortar o rasgo. Os caminhos são nos eixos dele.
 		local outside = rift.frame:PointToObjectSpace(stage * CAMERA.wide)
 		local function fly(from: Vector3, to: Vector3, fromTarget: Vector3, toTarget: Vector3, progress: number)
 			view = rift.frame * CFrame.lookAt(from:Lerp(to, progress), fromTarget:Lerp(toTarget, progress))

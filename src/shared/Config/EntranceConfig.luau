@@ -11,7 +11,7 @@ return table.freeze({
 		lookUp = 0.9, -- sobe para o céu
 		crack = 0.6, -- a rachadura corre pelo céu
 		open = 0.7, -- o rasgo abre
-		paradise = 2.8, -- a câmera entra no paraíso, em paz
+		paradise = 2.8, -- a câmera chega um pouco mais perto do paraíso, em paz
 		reach = 0.7, -- a mão de Zeus aparece
 		rage = 0.9, -- ergue o raio, tremendo de raiva
 		throw = 0.3, -- o braço desce
@@ -26,13 +26,14 @@ return table.freeze({
 		wide = Vector3.new(7, 4, -31), -- de onde se vê o céu
 		wideFieldOfView = 70,
 		horizonPitch = 8, -- para cima, em graus
-		-- Dentro do rasgo, nos eixos dele: por onde a câmera entra, para onde olha, e o recuo quando Zeus ergue o raio.
-		inside = Vector3.new(-8, 1, 34),
-		insideTarget = Vector3.new(0, 4, -70),
-		rage = Vector3.new(-3, 0, 48),
-		rageTarget = Vector3.new(6, 5, -50),
-		insideFieldOfView = 56,
-		throwFieldOfView = 58,
+		-- Nos eixos do rasgo: de onde a câmera vê o paraíso, para onde olha, e o recuo quando Zeus ergue o raio.
+		-- Ela começa a 107 studs. Mais perto que uns 80, ou com menos campo de visão, a tela corta o rasgo.
+		inside = Vector3.new(-6, 0, 86),
+		insideTarget = Vector3.zero,
+		rage = Vector3.new(-2, 0, 90),
+		rageTarget = Vector3.zero,
+		insideFieldOfView = 70,
+		throwFieldOfView = 70,
 		chase = Vector3.new(5, -5, -17), -- ao lado do jogador que cai
 		chaseFieldOfView = 68,
 		front = Vector3.new(2.6, 1.2, -13), -- na frente do jogador, quase no chão

@@ -359,6 +359,18 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Fluidez no celular, com um templo cheio de ovos raros.
 - [ ] [2+] O ovo na mão de um jogador, visto por outro correndo.
 
+## Modificador nos ovos e chances maiores (28/12/2026)
+- [x] [Claude] O ovo com modificador tem o mesmo efeito da criatura, sem a pedra em cima, no ninho, na mão, na barra de itens e no templo.
+- [x] [Claude] A janela Chances mostra os valores novos.
+- [ ] [Claude] `luau tests/run.luau` com as chances novas.
+- [ ] [Você] Aparência dos ovos com modificador.
+- [ ] [Você] Ritmo do jogo com as chances novas.
+
+## Volume e câmera das cenas (28/12/2026)
+- [x] [Claude] Cena de entrada: a rachadura inteira na tela, do começo ao lançamento do raio.
+- [x] [Claude] Sons da entrada e da Fúria no nível dos outros sons do jogo, medidos no Studio.
+- [ ] [Você] Ouvir as duas cenas: volume bom?
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:
