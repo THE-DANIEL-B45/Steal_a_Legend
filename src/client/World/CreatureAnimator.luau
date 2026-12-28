@@ -1,6 +1,6 @@
 --!strict
 -- Anima as criaturas com modelo 3D da artista: as dos slots ficam paradas ("idle"), e as seguidoras
--- fazem o que Followers mandar. É só visual.
+-- fazem o que Followers mandar ("look" é a de quem segue e está parada). É só visual.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -15,6 +15,7 @@ local AttackEffects = script.Parent:WaitForChild("AttackEffects")
 local EFFECTS: { [string]: any } = {
 	HoofStomp = require(AttackEffects:WaitForChild("HoofStomp")),
 	MagicOrb = require(AttackEffects:WaitForChild("MagicOrb")),
+	VenomBite = require(AttackEffects:WaitForChild("VenomBite")),
 }
 
 local BLEND_SECONDS = 0.2
@@ -103,9 +104,12 @@ local function update(state: State, cameraPosition: Vector3)
 	end
 end
 
--- "idle", "move" ou "attack". Não faz nada em criaturas de blocos.
+-- "idle", "move", "attack" ou "look", que vira "idle" em quem não a tem. Não faz nada em criaturas de blocos.
 function CreatureAnimator.play(model: Model, animation: string)
 	local state = states[model]
+	if state and not state.rig.animations[animation] then
+		animation = "idle"
+	end
 	if state and state.animation ~= animation then
 		state.animation = animation
 		state.startedAt = os.clock()

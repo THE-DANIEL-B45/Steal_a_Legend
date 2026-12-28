@@ -271,14 +271,42 @@ end)
 
 test("com duas criaturas da mesma raridade, o sorteio divide meio a meio", function()
 	table.insert(CreatureConfig, { id = "teste", name = "Teste", regionId = 1, rarity = "Épico" })
-	local counts, rolls = { grifo = 0, teste = 0 }, 100_000
+	local counts, rolls = { pegaso = 0, teste = 0 }, 100_000
 	math.randomseed(1)
 	for _ = 1, rolls do
 		counts[Formulas.rollCreature(1, "Épico", math.random())] += 1
 	end
 	table.remove(CreatureConfig)
-	near(counts.grifo / rolls, 0.5, 0.01)
+	near(counts.pegaso / rolls, 0.5, 0.01)
 	near(counts.teste / rolls, 0.5, 0.01)
+end)
+
+test("criatura que mudou de raridade vira outra sempre melhor", function()
+	-- Raridades da região 1 antes da lista de dezembro de 2026.
+	local before = { centauro = "Incomum", basilisco = "Raro", grifo = "Épico", pegaso = "Lendário", unicornio = "Mítico" }
+	local expected =
+		{ centauro = "grifo", basilisco = "pegaso", grifo = "unicornio", pegaso = "fada_das_trevas", unicornio = "fada_das_trevas" }
+	local function income(c)
+		return Formulas.incomePerSecond(c.regionId, c.rarity, c.modifier, c.quality)
+	end
+	for id, rarity in before do
+		for _, modifier in EggConfig.modifiers do
+			for _, quality in EggConfig.qualities do
+				local old: any =
+					{ kind = "creature", id = "a", creatureId = id, regionId = 1, rarity = rarity, modifier = modifier.id, quality = quality.id, slot = 2 }
+				local new = Formulas.replaceCreature(old) :: any
+				assert(new.creatureId == expected[id] and new.id == "a" and new.slot == 2)
+				local best = rarity == "Mítico" and modifier.id == "Divino" and quality.id == "Imaculado"
+				assert(income(new) > income(old) or best, `{id} {modifier.id} {quality.id} não melhorou`)
+				assert(not Formulas.replaceCreature(new), "a nova não pode mudar de novo")
+			end
+		end
+	end
+	for _, entry in CreatureConfig do
+		local current: any =
+			{ kind = "creature", id = "a", creatureId = entry.id, regionId = entry.regionId, rarity = entry.rarity, modifier = "Nenhum", quality = "Bom" }
+		assert(not Formulas.replaceCreature(current), entry.id .. " não mudou")
+	end
 end)
 
 test("números abreviados em inglês", function()
@@ -308,7 +336,7 @@ end)
 
 test("chance da criatura multiplica raridade, modificador e qualidade", function()
 	local creature: any =
-		{ kind = "creature", id = "a", creatureId = "unicornio", regionId = 1, rarity = "Mítico", modifier = "Divino", quality = "Imaculado" }
+		{ kind = "creature", id = "a", creatureId = "fada_das_trevas", regionId = 1, rarity = "Mítico", modifier = "Divino", quality = "Imaculado" }
 	near(1 / Formulas.creatureChance(creature) :: number, 1_000_000, 1)
 	near(1 / Formulas.chanceBeforeQuality(creature) :: number, 20_000, 1)
 	creature.creatureId = "fenix_celestial"

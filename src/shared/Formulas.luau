@@ -158,6 +158,26 @@ function Formulas.raiseModifier(modifier: string): string
 	return nextId(EggConfig.modifiers :: any, modifier)
 end
 
+-- A criatura melhor que substitui uma cuja raridade ou região mudou em CreatureConfig, ou nil se está igual.
+-- Fica com o modificador, a qualidade e o slot da antiga, uma raridade acima da que ela tinha. As Míticas
+-- já estão no topo: sobem a qualidade ou, se ela for a melhor, o modificador.
+function Formulas.replaceCreature(old: Types.Creature): Types.Creature?
+	local entry = find(CreatureConfig :: any, old.creatureId) :: CreatureConfig.Creature
+	if entry.exclusiveQuality or (entry.rarity == old.rarity and entry.regionId == old.regionId) then
+		return nil
+	end
+	local new = table.clone(old)
+	new.rarity = Formulas.raiseRarity(old.rarity)
+	if new.rarity == old.rarity then
+		new.quality = nextId(EggConfig.qualities :: any, old.quality)
+		if new.quality == old.quality then
+			new.modifier = Formulas.raiseModifier(old.modifier)
+		end
+	end
+	new.creatureId = Formulas.rollCreature(new.regionId, new.rarity, 0)
+	return new
+end
+
 -- Os `limit` ovos mais especiais: por modificador, depois raridade, depois região.
 function Formulas.rarestEggs(eggs: { Types.NestEgg }, limit: number): { Types.NestEgg }
 	local sorted = table.clone(eggs)

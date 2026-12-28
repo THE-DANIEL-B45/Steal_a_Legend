@@ -138,16 +138,18 @@ O ninho some a mais de 190 studs da câmera, e a aura a mais de 150.
 
 ## 5. Criaturas (`CreatureConfig`)
 
-Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem modificador e com qualidade Normal.
+Os nomes vêm do GDD. As raridades da região 1 são as do dono (28/12/2026); as das outras são provisórias. Com duas criaturas na mesma raridade, o ovo sorteia meio a meio. Renda mostrada sem modificador e com qualidade Normal.
 
 | Raridade | Região 1 | Renda | Região 2 | Renda | Região 3 | Renda | Região 4 | Renda | Região 5 | Renda | Região 6 | Renda | Região 7 | Renda |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Comum | Fada | 10/s | Sátiro | 50/s | Salamandra | 250/s | Peixe Abissal | 1.250/s | Ratatoskr | 6.250/s | Escaravelho Gigante | 31.250/s | Tanuki | 156.250/s |
-| Incomum | Centauro | 15/s | Harpia | 75/s | Cão Infernal | 375/s | Hipocampo | 1.875/s | Troll | 9.375/s | Gato Sagrado | 46.875/s | Kappa | 234.375/s |
-| Raro | Basilisco | 20/s | Cérbero | 100/s | Elemental de Lava | 500/s | Sereia | 2.500/s | Valquíria | 12.500/s | Ammit | 62.500/s | Tengu | 312.500/s |
-| Épico | Grifo | 35/s | Quimera | 175/s | Ifrit | 875/s | Serpente Marinha | 4.375/s | Gigante de Gelo | 21.875/s | Djinn | 109.375/s | Yuki-onna | 546.875/s |
-| Lendário | Pégaso | 50/s | Medusa | 250/s | Dragão de Fogo | 1.250/s | Megalodon | 6.250/s | Dragão de Gelo | 31.250/s | Serpente Apep | 156.250/s | Kirin | 781.250/s |
-| Mítico | Unicórnio | 80/s | Hidra | 400/s | Fênix | 2.000/s | Leviatã | 10.000/s | Fenrir | 50.000/s | Anúbis | 250.000/s | Kitsune | 1.250.000/s |
+| Comum | Fada, Centauro | 10/s | Sátiro | 50/s | Salamandra | 250/s | Peixe Abissal | 1.250/s | Ratatoskr | 6.250/s | Escaravelho Gigante | 31.250/s | Tanuki | 156.250/s |
+| Incomum | Basilisco, Mantícora | 15/s | Harpia | 75/s | Cão Infernal | 375/s | Hipocampo | 1.875/s | Troll | 9.375/s | Gato Sagrado | 46.875/s | Kappa | 234.375/s |
+| Raro | Grifo | 20/s | Cérbero | 100/s | Elemental de Lava | 500/s | Sereia | 2.500/s | Valquíria | 12.500/s | Ammit | 62.500/s | Tengu | 312.500/s |
+| Épico | Pégaso | 35/s | Quimera | 175/s | Ifrit | 875/s | Serpente Marinha | 4.375/s | Gigante de Gelo | 21.875/s | Djinn | 109.375/s | Yuki-onna | 546.875/s |
+| Lendário | Unicórnio | 50/s | Medusa | 250/s | Dragão de Fogo | 1.250/s | Megalodon | 6.250/s | Dragão de Gelo | 31.250/s | Serpente Apep | 156.250/s | Kirin | 781.250/s |
+| Mítico | Fada das Trevas | 80/s | Hidra | 400/s | Fênix | 2.000/s | Leviatã | 10.000/s | Fenrir | 50.000/s | Anúbis | 250.000/s | Kitsune | 1.250.000/s |
+
+**Criatura que mudou** (`Formulas.replaceCreature`): ao entrar, quem a tinha recebe outra da mesma região, uma raridade acima da antiga, com o mesmo modificador, qualidade e slot. Uma Mítica sobe a qualidade ou, se já for Imaculado, o modificador.
 
 **Fórmula (GDD):** renda = base da região × (raridade + modificador + qualidade).
 
@@ -421,7 +423,7 @@ Luz do dia (sol, sombras azuladas, céu, brilho e saturação das cores): tudo e
 | Salvamento automático | 60 s, e ao sair | Provisório |
 | Tentativas em caso de falha | 5, com espera crescente | Provisório |
 | Validade da trava de sessão | 180 s sem renovação | Provisório |
-| Versão do formato | 9 | Provisório |
+| Versão do formato | 12 | Provisório |
 
 ## 12. Prêmios (`RewardConfig`)
 
@@ -677,6 +679,9 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Modelo do Centauro | asset 121865049482454, textura 91359792235875 | Enviado em 27/12/2026 |
 | Tamanho do Centauro | 0,7 stud por unidade do Blender, 5 de altura | [TESTAR] |
 | Centauro no slot do templo | 1,35x: 6,7 studs de altura | Pedido da artista [TESTAR] |
+| Modelo do Basilisco | asset 84560655834896, textura 96394275968931 | Enviado em 28/12/2026 |
+| Tamanho do Basilisco | 0,95 stud por unidade do Blender, 5 de altura | [TESTAR] |
+| Veneno do ataque do Basilisco (`VenomBite`) | 9 gotas, 0,33 s depois do começo do bote | [TESTAR] |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 

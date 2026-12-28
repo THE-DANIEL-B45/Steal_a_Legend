@@ -29,6 +29,7 @@ local FUNCTIONS = {
 	"ClaimPlaytime", -- PlaytimeService (minutes: number)
 	"ClaimDaily", -- DailyService ()
 	"ClaimOffline", -- OfflineService ()
+	"ClaimReplaced", -- OfflineService () viu as criaturas que mudaram; elas já estão com ele
 	"RequestTrade", -- TradeService (userId: number)
 	"AnswerTrade", -- TradeService (accepted: boolean)
 	"OfferCreature", -- TradeService (itemId: string, offered: boolean)

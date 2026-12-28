@@ -18,6 +18,15 @@
         "EmissiveMaskContent": "rbxassetid://91359792235875",
         "EmissiveStrength": 0
       }
+    },
+    {
+      "name": "basilisco",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://96394275968931",
+        "EmissiveMaskContent": "rbxassetid://96394275968931",
+        "EmissiveStrength": 0
+      }
     }
   ]
 }

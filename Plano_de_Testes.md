@@ -380,6 +380,15 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Aparência e som da barra; aparência das placas.
 - [x] [Você] Esteira 7 a 10 bilhões (`MVP_Parametros.md`, seção 8.2).
 
+## Basilisco da artista e lista nova da região 1 (28/12/2026)
+- [x] [Claude] Basilisco: enrolado na base, rastejando, olhando em volta ao seguir, bote com veneno ao atacar, na mão, na barra de itens e no Índice.
+- [x] [Claude] Os cinco modificadores no Basilisco.
+- [x] [Claude] A troca das criaturas que mudaram, em cópias dos saves reais, sem gravar: nada se perde, tudo fica melhor e não se repete.
+- [x] [Claude] Ao voltar: a janela do ganho fora do jogo e, depois dela, a das criaturas trocadas.
+- [x] [Claude] Índice com 8 criaturas na região 1.
+- [ ] [Você] Aparência, tamanho e animações do Basilisco.
+- [ ] [Você] Entrar com o seu save e receber as criaturas novas.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:

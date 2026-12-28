@@ -334,7 +334,7 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - Multiplica a Velocidade contra os guardiões (seção 6), quebra caixotes e luta no evento de chefe.
 - **Melhor seguidor:** um botão na janela Criaturas escolhe a de maior multiplicador de Velocidade e, no empate, a de maior dano. Se ela está na mochila, vai para um slot vazio ou troca de lugar com a de menor renda.
 - Anda solto do jogador, no chão ou voando: demora um instante para segui-lo e passeia em volta quando ele para. O giro e o empurrão do jogador não o afetam.
-- **Voam** as criaturas com asas e o Djinn: Fada, Grifo, Pégaso, Harpia, Fênix, Dragão de Fogo, Dragão de Gelo, Valquíria, Tengu e Fênix Celestial. Ficam a uns 3 studs do chão **[TESTAR]**, também ao atacar um caixote ou o chefe. É só visual: não muda a velocidade nem o dano.
+- **Voam** as criaturas com asas e o Djinn: Fada, Fada das Trevas, Grifo, Pégaso, Harpia, Fênix, Dragão de Fogo, Dragão de Gelo, Valquíria, Tengu e Fênix Celestial. Ficam a uns 3 studs do chão **[TESTAR]**, também ao atacar um caixote ou o chefe. É só visual: não muda a velocidade nem o dano.
 
 ## 10. Eventos
 
@@ -476,7 +476,7 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
   - **Prêmio:** cada criatura nova vale **15 segundos da renda** **[TESTAR]** do jogador, com mínimo de $150 para quem está começando. O valor usa a renda do momento do resgate.
   - **Resgate manual:** o jogador abre o Índice e toca em "Resgatar" em cada criatura. O botão do Índice mostra quantos prêmios esperam.
   - **Resgatar tudo:** um botão no topo resgata de uma vez todos os prêmios que esperam.
-  - **Região completa:** descobrir as 6 criaturas de uma região dá diamantes, uma vez: 25 na primeira, até 400 na sétima **[TESTAR]**. As exclusivas da loja não contam.
+  - **Região completa:** descobrir todas as criaturas de uma região dá diamantes, uma vez: 25 na primeira, até 400 na sétima **[TESTAR]**. As exclusivas da loja não contam.
   - **Total:** embaixo, quantas criaturas do jogo todo o jogador já descobriu.
   - Criaturas não descobertas mostram silhueta, "???" e a raridade.
   - O resgate só é liberado depois do tutorial.
@@ -625,10 +625,10 @@ Os prompts de criaturas e mapas seguem o arquivo `Guia_Gerador_de_Prompts_3D.md`
 
 **Thumbnail e ícone:** chamativos, com várias versões para testar. São prioridade, pois atraem novos jogadores.
 
-**Modelos da artista no jogo:** a **Fada** e o **Centauro** já usam os modelos 3D e as três animações deles; as outras criaturas ainda são de blocos.
-- **Parada:** no slot do templo e quando segue o jogador e ele está parado.
+**Modelos da artista no jogo:** a **Fada**, o **Centauro** e o **Basilisco** já usam os modelos 3D e as animações deles; as outras criaturas ainda são de blocos.
+- **Parada:** no slot do templo e quando segue o jogador e ele está parado. O Basilisco tem uma para cada caso: enrolado no slot e, ao seguir, esticado e olhando em volta.
 - **Voando ou andando:** quando a criatura se move.
-- **Atacando:** uma vez por segundo, enquanto ataca o caixote ou o chefe. A Fada lança uma bola de magia; o Centauro empina e pisa, levantando terra.
+- **Atacando:** uma vez por segundo, enquanto ataca o caixote ou o chefe. A Fada lança uma bola de magia; o Centauro empina e pisa, levantando terra; o Basilisco dá um bote e espirra veneno.
 - Na base, o Centauro é um pouco maior que o jogador; ao seguir, continua pequeno.
 - O modificador muda a cor e o brilho da textura do modelo. Se o modelo não carregar, aparece a versão de blocos.
 
@@ -654,11 +654,13 @@ A biblioteca de áudio gratuita do Roblox pode ser usada.
 
 ## 18. Regiões e criaturas
 
-A raridade de cada criatura é **[DECIDIR]**. Várias criaturas do mesmo bioma podem ter a mesma raridade, mas todas as raridades sorteáveis precisam ter ao menos uma criatura. Por enquanto, cada região entra com 6 criaturas, uma por raridade, só para teste. As 18 que já estão no jogo usam raridades provisórias, listadas em `MVP_Parametros.md` (seção 5). As definitivas serão escolhidas depois que todos os sistemas estiverem prontos.
+Raridades da região 1: Fada e Centauro (Comum), Basilisco e Mantícora (Incomum), Grifo (Raro), Pégaso (Épico), Unicórnio (Lendário) e Fada das Trevas (Mítico). As das outras regiões são **[DECIDIR]**. Várias criaturas do mesmo bioma podem ter a mesma raridade, mas todas as raridades sorteáveis precisam ter ao menos uma criatura. Por enquanto, cada uma das outras regiões tem 6 criaturas, uma por raridade, com raridades provisórias, listadas em `MVP_Parametros.md` (seção 5).
+
+**Quando uma criatura muda de raridade ou de região**, quem já a tinha recebe sempre uma melhor no lugar, no mesmo slot. Ao voltar ao jogo, depois da janela do ganho com ele fora, o jogador vê o que mudou e o que ganhou.
 
 | #   | Região              | Guardião      | Criaturas                                                                                                      |
 | --- | ------------------- | ------------- | -------------------------------------------------------------------------------------------------------------- |
-| 1   | Floresta Encantada  | Ent Ancestral | Unicórnio, Fada, Pégaso, Grifo, Basilisco, Centauro, Fada das Trevas, Manticora                                |
+| 1   | Floresta Encantada  | Ent Ancestral | Unicórnio, Fada, Pégaso, Grifo, Basilisco, Centauro, Fada das Trevas, Mantícora                                |
 | 2   | Labirinto de Creta  | Minotauro     | Hidra, Cérbero, Harpia, Quimera, Medusa, Sátiro                                                                |
 | 3   | Forja Vulcânica     | Ciclope       | Fênix, Dragão de Fogo, Salamandra, Cão Infernal, Quimera de Fogo, Elemental de Lava, Ifrit, Salamandra Dourada |
 | 4   | Atlantis            | Kraken        | Sereia, Sirena, Hipocampo, Leviatã, Serpente Marinha, Tritão, Peixe Abissal, Dragão Aquático, Megalodon        |

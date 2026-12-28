@@ -1,6 +1,7 @@
 --!strict
 -- Mostra, ao entrar, o dinheiro gerado com o jogador fora. Se ele fechar sem resgatar, o valor
 -- continua guardado e a janela volta na próxima visita.
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
@@ -21,11 +22,37 @@ local OfflinePopup = {}
 local window: Kit.Window
 local amountLabel: TextLabel
 local termsLabel: TextLabel
-local shown = false
+local counted = false -- o servidor já disse se há o que resgatar
+local done = false
+local waiting: { () -> () } = {}
 local claiming = false
 
+local function finish()
+	if not done then
+		done = true
+		for _, callback in waiting do
+			task.defer(callback) -- depois que a janela terminar de fechar
+		end
+	end
+end
+
+-- Chama `callback` quando esta janela já foi fechada, ou se ela não vai abrir nesta visita.
+function OfflinePopup.whenDone(callback: () -> ())
+	if done then
+		callback()
+	else
+		table.insert(waiting, callback)
+	end
+end
+
 function OfflinePopup.start()
-	window = Kit.window("Você voltou!", { maxSize = SIZE, icon = Icons.money, theme = "green", drawn = true })
+	window = Kit.window("Você voltou!", {
+		maxSize = SIZE,
+		icon = Icons.money,
+		theme = "green",
+		drawn = true,
+		onClose = finish,
+	})
 	local card = MenuKit.plate(window.body, {
 		size = Vector2.new(SIZE.X - 32, 260),
 		at = Vector2.new(16, 12),
@@ -62,12 +89,17 @@ function OfflinePopup.start()
 end
 
 function OfflinePopup.update(state: Types.PlayerState)
-	if not shown and state.offlineMoney > 0 and state.tutorialStep == "done" then
-		shown = true
+	if counted or not Players.LocalPlayer:GetAttribute("OfflineCounted") then
+		return
+	end
+	counted = true
+	if state.offlineMoney > 0 and state.tutorialStep == "done" then
 		amountLabel.Text = `+${Format.number(state.offlineMoney)}`
 		local share, maxSeconds = Formulas.offlineTerms(state.passes.vip)
 		termsLabel.Text = `{Format.percent(share)} da renda, por até {maxSeconds // 3600} h fora`
 		Entrance.whenDone(window.open)
+	else
+		finish()
 	end
 end
 

@@ -7,7 +7,7 @@ import sys
 
 import bmesh
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Color, Matrix, Vector
 
 ROOT, CREATURE = sys.argv[-2:]
 
@@ -21,7 +21,9 @@ def horse_leg(code, name):
 
 
 # pivots: pivô no Blender -> (nome no jogo, pivô pai no jogo), com os pais antes dos filhos.
-# actions: ação -> (nome no jogo, repete, quadros entre amostras).
+# actions: ação -> (nome no jogo, repete, quadros entre amostras). "idle" é a da base; "look", opcional, é a de
+# quem segue o jogador e está parado.
+# palette: o modelo só tem cores nos materiais; o exportador cria a imagem da paleta (build/fada/<id>_paleta.png).
 # effects: objeto do ataque -> nome no jogo. Só a posição e a escala; o cliente desenha.
 # elbows: pivô do cotovelo -> pivô do ombro. A malha do braço, que dobra, é cortada na altura do cotovelo.
 CREATURES = {
@@ -68,6 +70,30 @@ CREATURES = {
         },
         "effects": {"Onda_Impacto": "wave", **{f"Poeira_{i}": f"dust{i}" for i in range(1, 13)}},
         "elbows": {"Pivo_Cotovelo_L": "Pivo_Ombro_L", "Pivo_Cotovelo_R": "Pivo_Ombro_R"},
+    },
+    "basilisco": {
+        "pivots": {
+            "Anim_Corpo": ("Body", None),
+            "Pivo_Peito": ("Chest", "Body"),
+            "Pivo_Pescoco": ("Neck", "Body"),
+            "Pivo_Capelo": ("Hood", "Neck"),
+            "Pivo_Cabeca": ("Head", "Hood"),
+            "Pivo_Bochecha": ("Cheek", "Head"),
+            "Pivo_Mandibula": ("Jaw", "Head"),
+            "Pivo_Lingua_1": ("Tongue1", "Jaw"),
+            "Pivo_Lingua_2": ("Tongue2", "Tongue1"),
+            **{f"Pivo_Espiral_{i:02}": (f"Coil{i}", "Body") for i in range(2, 20)},
+            **{f"Pivo_Cauda_{i}": (f"Tail{i}", f"Tail{i - 1}" if i else "Body") for i in range(9)},
+        },
+        "actions": {
+            "1_Parada": ("idle", True, 6),
+            "2_Rastejando": ("move", True, 1),
+            "3_Ataque": ("attack", False, 1),
+            "4_Olhando": ("look", True, 4),
+        },
+        "effects": {},
+        "elbows": {},
+        "palette": True,
     },
 }
 CONFIG = CREATURES[CREATURE]
@@ -154,8 +180,50 @@ for pivot, (game, parent) in PIVOTS.items():
     rest[game] = local(pivot).translation + (rest[parent] if parent else Vector())
 
 
+# Uma coluna da imagem por cor.
+def create_palette():
+    colors = {}
+    for material in bpy.data.materials:
+        node = material.node_tree and material.node_tree.nodes.get("Principled BSDF")
+        if node:
+            colors[material.name] = tuple(node.inputs["Base Color"].default_value[:3])
+    unique = sorted(set(colors.values()))
+    cell = 16
+    image = bpy.data.images.new(CREATURE + "_paleta", len(unique) * cell, cell)
+    row = [v for color in unique for v in (*Color(color).from_scene_linear_to_srgb(), 1) * cell]
+    image.pixels = row * cell
+    image.filepath_raw, image.file_format = f"{ROOT}/build/fada/{CREATURE}_paleta.png", "PNG"
+    image.save()
+    material = bpy.data.materials.new(CREATURE)
+    material.use_nodes = True
+    texture = material.node_tree.nodes.new("ShaderNodeTexImage")
+    texture.image = image
+    shader = material.node_tree.nodes["Principled BSDF"]
+    material.node_tree.links.new(texture.outputs["Color"], shader.inputs["Base Color"])
+    return material, {name: (unique.index(color) + 0.5) / len(unique) for name, color in colors.items()}
+
+
+os.makedirs(f"{ROOT}/build/fada", exist_ok=True)
+PALETTE, COLUMNS = create_palette() if CONFIG.get("palette") else (None, {})
+
+
+def paint(mesh):
+    columns = [COLUMNS[m.name] for m in mesh.materials]
+    while mesh.uv_layers:
+        mesh.uv_layers.remove(mesh.uv_layers[0])
+    layer = mesh.uv_layers.new(name="UVMap")
+    for face in mesh.polygons:
+        for loop in face.loop_indices:
+            layer.data[loop].uv = (columns[face.material_index], 0.5)
+    mesh.polygons.foreach_set("material_index", [0] * len(mesh.polygons))
+    mesh.materials.clear()
+    mesh.materials.append(PALETTE)
+
+
 def copy_mesh(source, pivot):
     mesh = bpy.data.meshes.new_from_object(source.evaluated_get(graph), depsgraph=graph)
+    if PALETTE:
+        paint(mesh)
     mesh.transform(objects[pivot].matrix_world.inverted() @ source.matrix_world)
     return mesh
 
@@ -245,7 +313,6 @@ for o in scene.objects:
 for o in exported:
     o.hide_set(False)
     o.select_set(True)
-os.makedirs(f"{ROOT}/build/fada", exist_ok=True)
 bpy.ops.export_scene.gltf(filepath=f"{ROOT}/build/fada/{CREATURE}.glb", export_format="GLB", use_selection=True,
                           export_animations=False, export_yup=True, export_apply=False, export_morph=False)
 

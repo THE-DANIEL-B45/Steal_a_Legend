@@ -211,7 +211,7 @@ local function follow(follower: Follower, position: Vector3, root: BasePart, dt:
 		local radius = random:NextNumber(WANDER_MIN, WANDER_MAX)
 		follower.wanderGoal = root.Position + Vector3.new(math.cos(angle), 0, math.sin(angle)) * radius
 	end
-	CreatureAnimator.play(follower.model, "idle")
+	CreatureAnimator.play(follower.model, "look")
 	place(follower, position, 0, dt)
 end
 
