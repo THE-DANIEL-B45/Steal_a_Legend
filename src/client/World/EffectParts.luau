@@ -2,12 +2,17 @@
 -- Peças dos ataques dos guardiões: só visuais, sem colisão.
 local Debris = game:GetService("Debris")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
+
+local SoundConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("SoundConfig"))
 
 local RED = Color3.fromRGB(255, 50, 40)
 
 local EffectParts = {}
+
+local random = Random.new()
 
 -- Só dos ataques lançados contra o jogador local.
 local mine: { [Folder]: boolean } = {}
@@ -68,7 +73,7 @@ local function anchor(position: Vector3, seconds: number): Part
 	return part
 end
 
-function EffectParts.sound(position: Vector3, id: string, volume: number, pitch: number)
+function EffectParts.sound(position: Vector3, id: string, volume: number, pitch: number, skip: number?)
 	local sound = Instance.new("Sound")
 	sound.SoundId = id
 	sound.Volume = volume
@@ -76,6 +81,14 @@ function EffectParts.sound(position: Vector3, id: string, volume: number, pitch:
 	sound.RollOffMaxDistance = 90
 	sound.Parent = anchor(position, 2)
 	sound:Play()
+	sound.TimePosition = skip or 0
+end
+
+-- Som de SoundConfig.world, com o tom sorteado entre `speed` e `endSpeed`.
+function EffectParts.worldSound(position: Vector3, config: SoundConfig.Settings)
+	local speed = config.speed or 1
+	local pitch = speed + ((config.endSpeed or speed) - speed) * random:NextNumber()
+	EffectParts.sound(position, config.id, config.volume, pitch, config.skip)
 end
 
 -- Explosão de faíscas com uma onda que cresce até `width` studs.

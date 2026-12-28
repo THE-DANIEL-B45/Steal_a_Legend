@@ -13,12 +13,25 @@ export type Settings = {
 	also: { Layer }?, -- tocam junto
 }
 
+-- Som no guardião. `delay`: segundos depois do começo.
+export type Note = { id: string, volume: number, speed: number?, skip: number?, delay: number?, seconds: number? } -- `seconds`: corta depois disto
+export type Repeated = { everySeconds: number, notes: { Note } }
+export type Guardian = {
+	asleep: Repeated?,
+	wake: { Note }?,
+	run: Repeated?, -- um passo por vez, só enquanto persegue
+	attack: { Note }?,
+	music: { id: string, volume: number, from: number }?, -- só para quem é perseguido; `from`: segundo em que começa
+}
+
 local BELL = "rbxassetid://17208361335"
 local COINS = "rbxassetid://9113849651"
 local FANFARE = "rbxassetid://15675043410"
 
 return table.freeze({
 	stepSeconds = 0.3, -- entre os passos de quem corre na esteira
+
+	countdownSeconds = 10, -- antes da noite, da Fúria e do Eclipse
 
 	sounds = {
 		button = { id = "rbxassetid://10066931761", volume = 1, interval = 0.05, voices = 4 }, -- qualquer botão da interface
@@ -49,6 +62,11 @@ return table.freeze({
 		fanfare = { id = FANFARE, volume = 0.5, voices = 5 },
 		fanfareBell = { id = "rbxassetid://9126073318", volume = 1.2, speed = 0.75, skip = 0.12 },
 
+		-- Três tons: a primeira metade, a segunda e o último segundo.
+		countdown = { id = BELL, volume = 0.55, speed = 0.667, endSpeed = 1.335, interval = 0.3, voices = 3 },
+		event = { id = "rbxassetid://1846902219", volume = 0.6, skip = 0.02 }, -- aviso de que a Fúria ou o Eclipse começou
+		nightfall = { id = "rbxassetid://125706237686412", volume = 0.6 },
+
 		-- Revelação da criatura
 		hatchAppear = { id = "rbxassetid://9125635426", volume = 0.7, skip = 0.15 }, -- a criatura salta
 		hatchCount = { id = "rbxassetid://15675032796", volume = 1.2, endSpeed = 1.6, interval = 0.085, voices = 4 }, -- a chance sobe
@@ -58,9 +76,72 @@ return table.freeze({
 		hatchResult = { id = "rbxassetid://96659579913194", volume = 0.5 }, -- a moldura fecha. De outro usuário (Agrur1i): pode sair do ar
 	} :: { [string]: Settings },
 
+	-- Pelo número da região. O que falta ainda não foi escolhido.
+	guardians = {
+		-- Ent Ancestral
+		{
+			asleep = { everySeconds = 3.6, notes = { { id = "rbxassetid://9114628818", volume = 1, speed = 0.6 } } },
+			wake = {
+				{ id = "rbxassetid://9114628818", volume = 1.4, speed = 0.85 },
+				{ id = "rbxassetid://9114630281", volume = 1.2, speed = 0.75, delay = 0.9 },
+			},
+			run = {
+				everySeconds = 0.45,
+				notes = {
+					{ id = "rbxassetid://9113535176", volume = 0.65, speed = 0.7 },
+					{ id = "rbxassetid://9120258724", volume = 0.15, speed = 1.1, delay = 0.05, seconds = 0.3 },
+				},
+			},
+			attack = {
+				{ id = "rbxassetid://9113225986", volume = 0.8, speed = 0.7, skip = 0.05 },
+				{ id = "rbxassetid://9120259393", volume = 0.6, speed = 0.85, skip = 0.5, delay = 0.05 },
+			},
+			music = { id = "rbxassetid://1842956488", volume = 0.5, from = 0 },
+		},
+		-- Minotauro
+		{
+			asleep = { everySeconds = 9.5, notes = { { id = "rbxassetid://9113635613", volume = 3.5, speed = 0.8, skip = 0.25 } } },
+			wake = { { id = "rbxassetid://9113628951", volume = 0.8, speed = 0.75, skip = 1.05 } },
+			run = {
+				everySeconds = 0.42,
+				notes = {
+					{ id = "rbxassetid://9113535176", volume = 0.8, speed = 1.1 },
+					{ id = "rbxassetid://9113535176", volume = 0.6, speed = 0.9, delay = 0.14 },
+				},
+			},
+			attack = {
+				{ id = "rbxassetid://9113225986", volume = 0.8, speed = 0.9, skip = 0.05 },
+				{ id = "rbxassetid://9113636194", volume = 1, speed = 1.1, skip = 1.1, delay = 0.05 },
+			},
+			music = { id = "rbxassetid://1845149698", volume = 0.4, from = 7 },
+		},
+		-- Ciclope
+		{
+			asleep = { everySeconds = 9.5, notes = { { id = "rbxassetid://9114663727", volume = 0.8, speed = 0.6, skip = 0.2 } } },
+			wake = { { id = "rbxassetid://9125628981", volume = 1.2, speed = 0.6, skip = 0.2 } },
+			run = {
+				everySeconds = 0.55,
+				notes = {
+					{ id = "rbxassetid://9118612665", volume = 0.3, speed = 0.65, skip = 0.1 },
+					{ id = "rbxassetid://9113535176", volume = 0.42, speed = 0.7 },
+				},
+			},
+			attack = {
+				{ id = "rbxassetid://9125869814", volume = 1, speed = 0.8 },
+				{ id = "rbxassetid://9114629771", volume = 1.2, speed = 0.9, skip = 0.05, delay = 0.05 },
+			},
+			music = { id = "rbxassetid://1847008221", volume = 1.1, from = 0 },
+		},
+	} :: { [number]: Guardian },
+	-- Até onde se ouve, em studs. [TESTAR]
+	guardianHearing = { asleep = 70, awake = 180 },
+	guardianMusic = { fadeInSeconds = 0.4, fadeOutSeconds = 1.5, resumeSeconds = 12 }, -- volta de onde parou se a perseguição recomeçar neste tempo
+
 	-- No mundo: quem está perto também ouve, mais baixo com a distância.
+	lightningLeadSeconds = 0.23, -- o vento do som vem antes: o impacto cai junto com o raio
 	world = {
 		crateHit = { id = "rbxassetid://9126267639", volume = 1.1, speed = 0.95, endSpeed = 1.08 },
+		lightning = { id = "rbxassetid://9120729973", volume = 0.9, speed = 0.92, endSpeed = 1.08, skip = 0.1 }, -- raio da Fúria
 		crateBreak = { id = "rbxassetid://9120801590", volume = 0.8 },
 	} :: { [string]: Settings },
 })

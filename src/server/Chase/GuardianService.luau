@@ -76,8 +76,14 @@ local function moveTowards(guardian: Guardian, goal: Vector3, maxStep: number, s
 	return maxStep >= remaining
 end
 
+-- "asleep", "awake" ou "chasing": os clientes tocam os sons por ele (client/World/GuardianSounds).
+local function showMood(guardian: Guardian, mood: string)
+	guardian.model:SetAttribute("Mood", mood)
+end
+
 local function goToSleep(guardian: Guardian)
 	guardian.state = "asleep"
+	showMood(guardian, "asleep")
 	guardian.position = flatten(guardian.home.Position)
 	guardian.model:PivotTo(guardian.home)
 end
@@ -101,6 +107,7 @@ local function clearCurrent(guardian: Guardian)
 	local run = guardian.current
 	if run then
 		guardian.current = nil
+		showMood(guardian, "awake")
 		-- A noite e o chefe teleportam o jogador logo depois disto.
 		services.CombatService.releaseHold(run.player)
 		Remotes.event("ChaseChanged"):FireClient(run.player, nil)
@@ -120,6 +127,7 @@ local function chooseNext(guardian: Guardian)
 			table.remove(guardian.queue, index)
 			local distance = flatten(living.root.Position - guardian.position).Magnitude
 			guardian.current = run
+			showMood(guardian, "chasing")
 			guardian.nextAbilityAt = os.clock() + getFirstDelay(guardian.regionId)
 			-- Quem acabou de roubar no ninho mantém a vantagem que abriu.
 			guardian.rushing = not run.chaseAt and distance > getRecoverDistance(run.player)
@@ -140,6 +148,12 @@ local function hit(run: Run, direction: Vector3)
 	services.CombatService.knockDown(run.player, direction)
 end
 
+-- Golpe do próprio guardião ou da habilidade dele, e não de um raio ou morcego.
+local function attack(guardian: Guardian, run: Run, direction: Vector3)
+	guardian.model:SetAttribute("AttackedAt", os.clock())
+	hit(run, direction)
+end
+
 local function updateCharge(guardian: Guardian, run: Run, charge: Charge.Charge, target: Vector3, dt: number)
 	if Charge.advance(charge) then
 		guardian.charge = nil
@@ -149,7 +163,7 @@ local function updateCharge(guardian: Guardian, run: Run, charge: Charge.Charge,
 		local step = services.SpeedService.getWalkSpeed(run.player) * GuardianConfig.charge.speedScale * dt
 		if Charge.hits(charge, offset, step) then
 			stopCharge(guardian)
-			hit(run, offset)
+			attack(guardian, run, offset)
 		else
 			moveTowards(guardian, guardian.position + charge.direction * step, step, 0)
 		end
@@ -167,7 +181,7 @@ local function updateAbility(guardian: Guardian, run: Run, root: BasePart): bool
 		local outcome, vector = ability.module.update(guardian.volleys[index], player, root, guardian.position)
 		if outcome == "hit" then
 			table.clear(guardian.volleys)
-			hit(run, vector)
+			attack(guardian, run, vector)
 			return true
 		elseif outcome == "caught" then
 			table.clear(guardian.volleys)
@@ -218,7 +232,7 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 	if guardian.pouncing then
 		if moveTowards(guardian, target, GuardianConfig.rushSpeed * dt, GuardianConfig.hitDistance) then
 			guardian.pouncing = false
-			hit(run, flatten(target - guardian.position))
+			attack(guardian, run, flatten(target - guardian.position))
 		end
 		return
 	end
@@ -231,7 +245,7 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 	local requirement = RegionConfig[guardian.regionId].requirement
 	local offset = flatten(target - guardian.position)
 	if offset.Magnitude <= GuardianConfig.hitDistance then
-		hit(run, offset)
+		attack(guardian, run, offset)
 		return
 	end
 	local walkSpeed = services.SpeedService.getWalkSpeed(player)
@@ -291,6 +305,7 @@ function GuardianService.start()
 			volleys = {},
 			nextAbilityAt = 0,
 		}
+		guardian.model:SetAttribute("RegionId", regionId)
 		goToSleep(guardian)
 		guardian.model.Parent = folder
 		guardians[regionId] = guardian
@@ -318,7 +333,10 @@ function GuardianService.eggStolen(player: Player, regionId: number)
 	else
 		table.insert(guardian.queue, run)
 	end
-	guardian.state = "awake"
+	if guardian.state == "asleep" then
+		guardian.state = "awake"
+		showMood(guardian, "awake")
+	end
 end
 
 function GuardianService.eggGone(player: Player, regionId: number)

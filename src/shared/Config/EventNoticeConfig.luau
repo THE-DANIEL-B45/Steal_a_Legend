@@ -47,5 +47,4 @@ return table.freeze({
 	notices = notices,
 	seconds = 7, -- na tela
 	flashSeconds = 0.9,
-	sound = { id = "rbxassetid://9116687128", volume = 0.7, speed = 0.7 },
 })

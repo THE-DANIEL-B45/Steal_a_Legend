@@ -522,6 +522,14 @@ Revelação da criatura (`HatchShowConfig`) [TESTAR]: salto de 0,55 s, de 0,1 ao
 
 Sons do jogo (`SoundConfig`), escolhidos pelo dono em 27/12/2026, todos da biblioteca oficial: clique em qualquer botão da interface, resgate ao voltar, resgate de recompensas (Índice, Diário e Recompensas), compra (Robux e amuletos), coleta de dinheiro, passos na esteira (um a cada 0,3 s), fanfarra no rebirth, upgrade da base, venda, fusão, golpe no caixote e caixote quebrando. Notas de dinheiro na coleta (`MoneyBurst`): 6, mais 1 por segundo de renda coletada, até 45.
 
+Contagem (`countdown`): um sino por segundo nos últimos 10 s antes da noite, da Fúria e do Eclipse, em três tons. Anoitecer (`nightfall`): vinheta de harpa. Escolhidos pelo dono em 27/12/2026.
+
+Aviso de evento (`event`): vinheta de suspense, no começo da Fúria e do Eclipse.
+
+Raio da Fúria (`lightning`): vento e impacto, ouvido até 90 studs. O som começa 0,23 s antes, para o impacto cair junto com o raio.
+
+Sons dos guardiões (`SoundConfig.guardians`), escolhidos pelo dono em 27/12/2026: Ent Ancestral, Minotauro e Ciclope. O ronco se ouve até 70 studs e o resto, até 180 [TESTAR]. A música entra em 0,4 s, sai em 1,5 s e continua de onde parou se a perseguição recomeçar em até 12 s [TESTAR]. Os passos do Ciclope ficaram 40% mais baixos que na opção ouvida, a pedido do dono.
+
 Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréola): tudo em `ModifierLookConfig` [TESTAR]. As luzes são fracas porque se somam com os 12 slots cheios.
 
 **Chefe (`BossConfig`)**

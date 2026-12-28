@@ -2,11 +2,11 @@
 -- Aviso grande de que um evento começou, com o efeito nos ovos e o perigo. Depois dele, um lembrete
 -- fica no topo da tela até o evento acabar. Não segura toques: o jogador continua jogando.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 
 local EventNoticeConfig = require(ReplicatedStorage.Shared.Config:WaitForChild("EventNoticeConfig"))
 
+local GameSounds = require(script.Parent:WaitForChild("GameSounds"))
 local Hud = require(script.Parent.Hud)
 local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local Kit = require(script.Parent.Kit)
@@ -131,20 +131,6 @@ local function hide()
 	task.delay(LEAVE.Time, frame.Destroy, frame)
 end
 
-local function playSound()
-	local settings = EventNoticeConfig.sound
-	local sound = Instance.new("Sound")
-	sound.SoundId = settings.id
-	sound.Volume = settings.volume
-	sound.PlaybackSpeed = settings.speed
-	sound.PlayOnRemove = false
-	sound.Parent = SoundService
-	sound.Ended:Once(function()
-		sound:Destroy()
-	end)
-	sound:Play()
-end
-
 function EventNotice.start()
 	screen = Kit.screen("EventNotice", 12) -- acima das janelas: quem está na loja também precisa ver
 	flash = Instance.new("Frame")
@@ -192,7 +178,7 @@ function EventNotice.set(id: string?)
 	flash.BackgroundColor3 = notice.flash
 	flash.BackgroundTransparency = 0.25
 	TweenService:Create(flash, TweenInfo.new(EventNoticeConfig.flashSeconds), { BackgroundTransparency = 1 }):Play()
-	playSound()
+	GameSounds.play("event")
 	task.delay(EventNoticeConfig.seconds, function()
 		if shown == frame then
 			hide()

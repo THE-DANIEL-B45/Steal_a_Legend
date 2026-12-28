@@ -4,6 +4,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local EventConfig = require(ReplicatedStorage.Shared.Config.EventConfig)
+local SoundConfig = require(ReplicatedStorage.Shared.Config:WaitForChild("SoundConfig"))
 local EffectParts = require(script.Parent.EffectParts)
 
 local VIEW_DISTANCE = 250 -- mais longe que isto não é desenhado
@@ -44,6 +45,8 @@ function LightningView.show(landsAt: number, spot: Vector3)
 	folder.Name = "Lightning"
 	folder.Parent = Workspace
 	EffectParts.warning(spot, EventConfig.fury.width, folder)
+	task.wait(landsAt - SoundConfig.lightningLeadSeconds - Workspace:GetServerTimeNow())
+	EffectParts.worldSound(spot, SoundConfig.world.lightning)
 	task.wait(landsAt - Workspace:GetServerTimeNow())
 	folder:ClearAllChildren()
 	addBolt(spot, folder)
