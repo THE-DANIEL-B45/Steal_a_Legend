@@ -295,6 +295,10 @@ local function createHeader(frame: Frame, titleText: string, settings: WindowOpt
 	return header, title
 end
 
+function Kit.hasOpenWindow(): boolean
+	return openWindow ~= nil
+end
+
 -- Janela central com título e conteúdo rolável. Abrir uma fecha a outra.
 function Kit.window(titleText: string, options: WindowOptions?): Window
 	local settings: WindowOptions = options or {}

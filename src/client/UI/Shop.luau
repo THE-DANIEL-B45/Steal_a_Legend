@@ -1,5 +1,6 @@
 --!strict
 -- Venda dos ovos e das criaturas da mochila, aberta no balcão da loja.
+-- As exclusivas aparecem com um aviso no lugar do preço; o servidor também recusa a venda delas.
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -41,7 +42,7 @@ local function listItems(current: Types.PlayerState): { Types.Item }
 	local items: { Types.Item } = {}
 	if selected.kind == "creature" then
 		for _, creature in listCreatures(current) do
-			if not creature.slot and not Formulas.isExclusive(creature.creatureId) then
+			if not creature.slot then
 				table.insert(items, creature)
 			end
 		end
@@ -60,13 +61,16 @@ local function listItems(current: Types.PlayerState): { Types.Item }
 end
 
 local function drawItem(page: Frame, item: Types.Item, at: Vector2)
-	local card = MenuKit.plate(page, { size = CARD, at = at, theme = "slate" })
+	local exclusive = item.kind == "creature" and Formulas.isExclusive(item.creatureId)
+	local card = MenuKit.plate(page, { size = CARD, at = at, theme = if exclusive then "exclusive" else "slate" })
 	itemTile(card, item, CARD.X - 20, Vector2.new(10, 10))
 	MenuKit.text(card, ItemText.title(item), {
 		size = Vector2.new(CARD.X - 12, 34),
 		at = Vector2.new(6, CARD.X - 6),
 		max = 26,
-		colors = NameTagConfig.rarities[item.rarity],
+		colors = NameTagConfig.rarities[if item.kind == "creature"
+			then ItemText.rarity(item.creatureId, item.rarity)
+			else item.rarity],
 	})
 	local modifier = NameTagConfig.modifiers[item.modifier]
 	local details = {}
@@ -82,6 +86,16 @@ local function drawItem(page: Frame, item: Types.Item, at: Vector2)
 		max = 20,
 		colors = if modifier then modifier.colors else nil,
 	})
+	if exclusive then
+		MenuKit.chip(card, "Exclusiva: não\npode ser vendida", {
+			name = "NotForSale",
+			size = Vector2.new(CARD.X - 20, 54),
+			at = Vector2.new(10, CARD.Y - 64),
+			theme = "night",
+			max = 21,
+		})
+		return
+	end
 	-- A venda não tem volta.
 	MenuKit.confirmButton(card, {
 		name = "Sell",

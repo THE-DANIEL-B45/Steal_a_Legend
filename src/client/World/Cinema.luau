@@ -20,6 +20,7 @@ local Cinema = {}
 local player = Players.LocalPlayer
 local hidden: { [any]: boolean } = {}
 local chat = true
+local chatHolders = 0 -- duas cenas podem se cruzar: o chat só volta na saída da última
 
 function Cinema.createScreen(name: string): Screen
 	local gui = Instance.new("ScreenGui")
@@ -89,12 +90,18 @@ function Cinema.hide(own: Screen)
 end
 
 function Cinema.hideChat()
-	chat = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Chat)
+	if chatHolders == 0 then
+		chat = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Chat)
+	end
+	chatHolders += 1
 	pcall(StarterGui.SetCoreGuiEnabled, StarterGui, Enum.CoreGuiType.Chat, false)
 end
 
 function Cinema.show(own: Screen)
-	pcall(StarterGui.SetCoreGuiEnabled, StarterGui, Enum.CoreGuiType.Chat, chat)
+	chatHolders = math.max(chatHolders - 1, 0)
+	if chatHolders == 0 then
+		pcall(StarterGui.SetCoreGuiEnabled, StarterGui, Enum.CoreGuiType.Chat, chat)
+	end
 	for screen in hidden do
 		screen.Enabled = true
 	end

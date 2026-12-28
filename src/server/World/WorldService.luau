@@ -824,6 +824,16 @@ function WorldService.isInSafeZone(position: Vector3): boolean
 	return position.Z >= 0
 end
 
+-- Do pátio para dentro.
+function WorldService.isInBase(player: Player, position: Vector3): boolean
+	local base = findBase(player)
+	if not base then
+		return false
+	end
+	local offset = base.templeCenter:PointToObjectSpace(position)
+	return math.abs(offset.X) <= WorldConfig.baseWidth / 2 and offset.Z >= YARD_FRONT_Z
+end
+
 function WorldService.getBoard(): BasePart
 	return board
 end

@@ -52,6 +52,9 @@ export type PendingTrade = { id: string, give: { string }, receive: { Creature }
 -- Configurações de som, de 0 a 1.
 export type Volumes = { music: number, effects: number, ambience: number }
 
+-- História do Cervo Celestial (DeerService). `seconds`: quanto resta do teste, em "trial".
+export type Deer = { stage: string, seconds: number }
+
 export type PlayerData = {
 	version: number,
 	money: number,
@@ -80,6 +83,7 @@ export type PlayerData = {
 	volumes: Volumes,
 	luck: number, -- ovos abertos desde a última sorte garantida (EggConfig.luck)
 	replaced: { Replacement }, -- trocas de criaturas que o jogador ainda não viu; `items` já tem as novas
+	deer: Deer,
 	pendingTrade: PendingTrade?, -- troca sendo gravada; ainda não mudou `items`
 }
 
@@ -88,6 +92,7 @@ export type PlayerState = PlayerData & {
 	incomePerSecond: number, -- com o rebirth e os passes, sem bônus temporários, como o de baixo
 	velocidadePerSecond: number,
 	boostEndsAt: number?, -- workspace:GetServerTimeNow(); nil = sem bônus
+	deerEndsAt: number?, -- fim do teste do Cervo Celestial, que dobra o dinheiro; nil = sem ele
 	playtimeStartedAt: number?, -- como se todo o tempo de hoje fosse seguido
 	passes: { [string]: boolean }, -- StoreConfig.passes que o jogador tem
 	extraSlots: number, -- somados a slotCount

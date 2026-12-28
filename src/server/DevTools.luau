@@ -115,6 +115,11 @@ function DevTools.create(services: { [string]: any })
 		return services.StoreService.buyForTest(player, key, purchaseId or HttpService:GenerateGUID(false))
 	end
 
+	-- Cervo Celestial: "arrive" e "leave" começam as cenas; "waiting" recomeça a história; ("deer", player, "trial", 20) deixa 20 s de teste.
+	function commands.deer(player: Player, stage: string, seconds: number?)
+		services.DeerService.setForTest(player, stage, seconds)
+	end
+
 	-- Antecipa a próxima troca entre dia e noite.
 	function commands.nightIn(seconds: number)
 		services.NightService.changeIn(seconds)

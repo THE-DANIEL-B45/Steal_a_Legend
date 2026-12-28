@@ -35,6 +35,7 @@ local FUNCTIONS = {
 	"OfferCreature", -- TradeService (itemId: string, offered: boolean)
 	"ConfirmTrade", -- TradeService (revision: number, confirmed: boolean) a oferta que o jogador viu
 	"CancelTrade", -- TradeService ()
+	"FinishDeerScene", -- DeerService (finished: boolean) a cena do Cervo Celestial acabou, ou foi interrompida
 	"JoinBoss", -- BossService (join: boolean)
 	"UseCheat", -- CheatService (code: string) CheatCode
 	"SaveVolumes", -- SettingsService (volumes: Types.Volumes)
@@ -63,6 +64,7 @@ local EVENTS = {
 	"CratePrize", -- (position: Vector3, regionId: number, gains: Types.Gains) o caixote quebrou e o jogador ganhou
 	"CrateTooStrong", -- (creatureId: string, modifier: string) a seguidora é de uma região anterior à do caixote
 	"Purchased", -- () compra com Robux entregue; só para o som
+	"DeerScene", -- (kind: "arrive" | "leave") começa a cena do Cervo Celestial; o cliente responde com FinishDeerScene
 	"EventChanged", -- (status: Types.EventStatus)
 	"LightningFalling", -- (landsAt: number, spot: Vector3) um raio da Fúria dos Deuses
 	"VampiresMoved", -- (vampires: { VampireMath.Vampire }) os do Eclipse que mudaram; vazia = acabou

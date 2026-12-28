@@ -37,7 +37,10 @@ local function step(player: Player, state: State)
 	services.WorldService.setAutoCollect(player, automatic)
 
 	local income = EconomyService.getIncome(player)
-	data.pendingMoney += income * services.BoostService.getMultiplier(player) * seconds
+	data.pendingMoney += income
+		* services.BoostService.getMultiplier(player)
+		* services.DeerService.getMultiplier(player)
+		* seconds
 
 	local collecting = now - state.collectedAt >= UPDATE_SECONDS
 		and (automatic or isStandingOn(player, services.WorldService.getCollectButton(player)))

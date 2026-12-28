@@ -68,6 +68,17 @@ Nomes: `doubleMoney`, `vip`, `extraSlots` e `autoCollect`. Vale só até sair. V
 game.ServerStorage.Dev:Invoke("setPass", game.Players:GetPlayers()[1], "vip", true)
 ```
 
+### Cervo Celestial
+Termine o tutorial antes. Use no modo sem save abaixo, para começar sem o passe. `arrive` mostra a chegada e `leave` a despedida:
+```lua
+game.ServerStorage.Dev:Invoke("deer", game.Players:GetPlayers()[1], "arrive")
+```
+Para deixar só 20 segundos com ele, e ver a despedida chegar sozinha:
+```lua
+game.ServerStorage.Dev:Invoke("deer", game.Players:GetPlayers()[1], "trial", 20)
+```
+Para simular a compra, ligue o passe `doubleMoney` com o comando acima enquanto a tela da despedida está aberta.
+
 ## Testar sem mexer no save
 Com o jogo **parado**, antes do Play, cole:
 ```lua

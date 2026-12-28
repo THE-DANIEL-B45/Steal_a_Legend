@@ -322,7 +322,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - O dinheiro é coletado no botão verde da base. Em cima dele, o dono vê o dinheiro, o multiplicador e os diamantes que esperam.
 - **Coleta Automática:** com esse passe, dinheiro e diamantes vão direto para o jogador, onde ele estiver. O botão fica azul e mostra a renda. Quem não tem o passe vê uma plaquinha de compra ao lado do botão. No tutorial, só começa a valer depois do passo de coletar.
 - Criaturas no inventário não geram dinheiro e podem ser vendidas na loja do spawn por 5x o valor que ela gera por segundo.
-- A loja do spawn tem as abas **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação.
+- A loja do spawn tem as abas **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação. As criaturas **exclusivas** da loja de Robux podem ficar na mochila e aparecem ali, mas com o aviso "Exclusiva: não pode ser vendida" no lugar do preço.
 
 ### Substituição
 Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior para o inventário. Se ela estiver seguindo o jogador, deixa de seguir.
@@ -546,6 +546,12 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 | Diamantes | Pacotes | 49 / 99 / 199 | 120, 300 ou 750 diamantes. |
 
 - **Fênix Celestial:** exclusiva do Pacote Inicial. Branca e dourada, com asas brilhantes e uma coroa de luz, e deixa um rastro de fogo por onde passa. Vem sempre Perfeita e rende **$500/s**, tudo mostrado antes da compra. Não sai de ovos, não pode ser vendida, não conta para a "região mais distante" dos prêmios e tem uma seção própria no Índice.
+- **Cervo Celestial, da deusa Ártemis:** exclusivo do passe 2x Dinheiro, de bônus, sem aumentar o preço. Branco, com chifres de cristal verde, estrelas nas pontas e folhas no corpo. Impõe respeito pelo poder e pela luz, nunca pelo medo. Como toda exclusiva, não pode ser vendido, trocado nem fundido. Vem Perfeito, rende **$750/s** e dá x2.2 de Velocidade **[TESTAR]**. O modelo do jogo é provisório, até o da artista.
+  - **Chegada:** quem leva à base um ovo da região 2 (ou de uma mais distante) e sai da base é parado na frente dela. O cervo vem trotando pelo céu, com rastro verde e folhas caindo, desce em espiral e para diante do jogador, que faz carinho e o doma por **10 minutos**. Ele vai para a mochila, e o dinheiro fica em dobro nesse tempo. Os minutos só contam dentro do jogo.
+  - **Despedida:** acabado o tempo, na zona segura, o jogador aparece na frente da base e o cervo, que já mora ali, vem do templo: passa ao lado da câmera, recebe carinho e tenta ir embora, e o jogador pede para ele ficar. Uma tela oferece o passe 2x Dinheiro, com o preço do Roblox e o botão "Deixar ele ir" sempre à vista.
+  - Se compra, joga uma fruta, o cervo come, volta para o lado dele, e o jogador faz joinha para a câmera. Se não, o cervo sobe para as nuvens e sai da mochila ou do slot.
+  - Cada cena acontece uma vez. Quem já tem o passe não vê nenhuma e recebe o cervo direto. Quem compra durante os 10 minutos fica com ele, sem somar outro 2x e sem despedida.
+- **Visual da loja:** viva, com textos coloridos que se mexem, raios e brilho atrás de cada imagem. O 2x Dinheiro com o Cervo Celestial tem um banner grande só dele, no topo, com "SUPER OFERTA!"; o Pacote Inicial vem logo abaixo. Depois de comprados, os dois vão para o fim.
 - A loja fica em um botão na tela. Mostra o preço que o Roblox cobra daquele jogador e avisa que o rebirth zera o dinheiro. Só vende depois do tutorial.
 - Uma compra só é confirmada ao Roblox depois de entregue e salva, e nunca é entregue duas vezes.
 - **Nada de sorte paga:** não há caixas de sorte, ovos nem sorte vendidos por Robux ou por dinheiro do jogo.

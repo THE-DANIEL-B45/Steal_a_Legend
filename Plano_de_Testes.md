@@ -424,6 +424,21 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Com peças chegando atrasadas do servidor, a criatura nasce do tamanho certo.
 - [ ] [Você] Chocar vários ovos no jogo publicado, sem nenhuma criatura gigante.
 
+## Cervo Celestial (28/12/2026)
+- [x] [Claude] Exclusivas na loja do spawn com o aviso, e venda recusada pelo servidor.
+- [x] [Claude] Chegada ao sair da base (região 2 marcada por comando); cervo na mochila, contador na tela e renda em dobro.
+- [x] [Claude] Despedida quando o tempo acaba: recusando, ele sai da mochila, do slot e de seguidor, e o 2x acaba.
+- [x] [Claude] Com o passe ligado por comando: na despedida, a cena da fruta e do joinha; durante o teste, sem duplicar o cervo nem o 2x.
+- [x] [Claude] Na despedida, o cervo vem do templo, por trás da câmera, com ele no slot e sem aparecer dois.
+- [x] [Claude] Fúria no meio da cena: a câmera, os controles e a tela voltam ao normal. Leitura de saves antigos e estragados.
+- [x] [Claude] Telas do cervo com raios e brilho centrados nele; banner grande do 2x Dinheiro na loja; textos coloridos em movimento. Banner comprado vai para o fim. Janela da loja reduzida ao tamanho de um celular.
+- [ ] [Você] A loja nova e as telas do cervo em um celular de verdade (leitura e fluidez).
+- [ ] [Você] Com os itens à venda: preço nos botões, que pulsam e brilham.
+- [ ] [Você] As duas cenas, o ritmo delas, os textos e o preço, no computador e no celular.
+- [ ] [Você] Roubar mesmo um ovo da região 2 e ver a chegada.
+- [ ] [Você] Pôr o passe 2x Dinheiro à venda e comprar de verdade na tela da despedida.
+- [ ] [Você] Sair no meio dos 10 minutos e voltar: o tempo continua de onde parou.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:

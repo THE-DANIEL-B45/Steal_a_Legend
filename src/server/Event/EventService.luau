@@ -109,6 +109,11 @@ function EventService.playerReady(player: Player)
 	Remotes.event("EventChanged"):FireClient(player, status)
 end
 
+-- Há um evento acontecendo, ou um começa em menos de `seconds`.
+function EventService.isNear(seconds: number): boolean
+	return running or status.startsAt - Workspace:GetServerTimeNow() < seconds
+end
+
 -- Troca o próximo evento. Não interrompe um que já começou.
 function EventService.startIn(id: string, seconds: number)
 	assert(RUN[id], `evento desconhecido: {id}`)
