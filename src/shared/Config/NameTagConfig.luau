@@ -19,6 +19,9 @@ return {
 	timerHeight = 0.8,
 	titleHeight = 1.15, -- "MELHOR CRIATURA", no destaque da frente do templo
 	readyHeight = 1.4, -- "Pronto!", maior que o nome
+	guardianHeight = 2.6,
+	guardianWidth = 18,
+	guardianMaxDistance = 150,
 
 	rarities = {
 		["Comum"] = { rgb(255, 255, 255), rgb(190, 200, 215) },
@@ -29,6 +32,16 @@ return {
 		["Mítico"] = { rgb(255, 150, 90), rgb(255, 45, 85), rgb(205, 30, 170) },
 		["Exclusiva"] = { rgb(120, 255, 240), rgb(170, 140, 255), rgb(255, 120, 200) },
 	} :: { [string]: { Color3 } },
+	-- Por região, nas cores de cada um.
+	guardians = {
+		{ rgb(200, 245, 90), rgb(65, 165, 50) }, -- Ent Ancestral: folhas
+		{ rgb(255, 170, 110), rgb(195, 55, 35) }, -- Minotauro: pele e pano vermelho
+		{ rgb(255, 225, 90), rgb(255, 95, 20) }, -- Ciclope: fogo da forja
+		{ rgb(255, 170, 225), rgb(180, 60, 150) }, -- Kraken: ventosas e pele
+		{ rgb(150, 240, 235), rgb(35, 150, 130) }, -- Jörmungandr: espinhos e escamas
+		{ rgb(255, 235, 130), rgb(225, 160, 40) }, -- Esfinge: ouro
+		{ rgb(255, 120, 95), rgb(205, 25, 40) }, -- Oni: pele vermelha
+	} :: { { Color3 } },
 	title = { rgb(255, 250, 150), rgb(255, 170, 20) },
 	income = { rgb(165, 255, 130), rgb(45, 205, 80) },
 	ready = { rgb(215, 255, 120), rgb(60, 215, 70) },

@@ -2,6 +2,7 @@
 -- Textos em cima das criaturas e dos ovos.
 -- Criatura no templo: o modificador, se houver, nome, renda e chance. A que segue o jogador: só o nome.
 -- Ovo: o modificador, se houver, e o nome; no templo, também o tempo que falta.
+-- Guardião: o nome, nas cores dele.
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -10,6 +11,7 @@ local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
 local NameTagConfig = require(Shared.Config.NameTagConfig)
+local RegionConfig = require(Shared.Config.RegionConfig)
 local TextStyle = require(Shared.TextStyle)
 local Types = require(Shared.Types)
 
@@ -125,6 +127,19 @@ end
 
 function NameTag.addToFollower(model: Model, creature: Types.Creature)
 	add(model, { creatureName(creature) }, NameTagConfig.followerScale)
+end
+
+function NameTag.addToGuardian(model: Model, regionId: number)
+	local gui = add(model, {
+		{
+			name = "GuardianName",
+			text = RegionConfig[regionId].guardian,
+			colors = NameTagConfig.guardians[regionId],
+			height = NameTagConfig.guardianHeight,
+		},
+	}, 1)
+	gui.Size = UDim2.fromScale(NameTagConfig.guardianWidth, NameTagConfig.guardianHeight)
+	gui.MaxDistance = NameTagConfig.guardianMaxDistance
 end
 
 -- No ninho ou no chão. Devolve a altura do topo do texto, em studs acima do centro da peça principal.

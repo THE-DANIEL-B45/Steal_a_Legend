@@ -26,7 +26,44 @@ local function mushroom(b: EggShape.Builder, spot: CFrame, size: number, cap: Co
 	end
 end
 
+local BED_LEAVES = { LEAF_DARK, rgb(45, 130, 50), rgb(120, 135, 40), rgb(205, 110, 40), rgb(225, 165, 45), rgb(160, 75, 40) }
+
+-- Metade da frente de uma folha, com a ponta em -Z. A base fica escondida debaixo da camada de dentro.
+local function leaf(b: EggShape.Builder, spot: CFrame, width: number, length: number, color: Color3)
+	both(function(side)
+		b:wedge(v3(0.14, width / 2, length), spot * at(side * width / 4, 0, 0, 0, 0, -side * 90), color)
+	end)
+end
+
 return {
+	-- A cama do Ent Ancestral: um tapete redondo de folhas caídas, cercado de gravetos trançados.
+	guardianNest = function(b)
+		b:cylinder(0.2, 15, at(0, 0.1, 0), BARK_DARK)
+		-- De fora para dentro, cada camada cobre a base da anterior: raio, folhas e altura.
+		for _, layer in { v3(6.7, 22, 0.36), v3(5.3, 18, 0.42), v3(3.9, 14, 0.48), v3(2.5, 9, 0.54), v3(1.1, 5, 0.6) } do
+			b:around(layer.Y, function(turn, index)
+				local color = BED_LEAVES[b.random:NextInteger(1, #BED_LEAVES)]
+				local spot = turn * at(0, layer.Z + index % 2 * 0.03, -layer.X, 6, b.random:NextNumber(-22, 22))
+				leaf(b, spot, 2.5, 2.7, color)
+			end)
+		end
+		b:around(20, function(turn, index)
+			local even = index % 2 == 0
+			b:block(v3(3.1, 0.5, 0.5), turn * at(0, 0.5, -7.7, 0, 12, if even then 9 else -7), if index % 3 == 0 then TWIG elseif even then BARK else BARK_DARK)
+			b:block(v3(2.5, 0.42, 0.42), turn * at(0.7, 0.95, -7.5, 0, -14, if even then -11 else 8), if even then TWIG else BARK)
+		end)
+		b:around(10, function(turn, index)
+			leaf(b, turn * at(0.5, 1.15, -8, 20, 25), 1.5, 1.9, if index % 2 == 0 then LEAF else LEAF_LIGHT)
+		end)
+		mushroom(b, at(-8, 0.1, 3.8), 1.5, RED)
+		mushroom(b, at(-7, 0.1, 5.4), 0.95, RED)
+		mushroom(b, at(7.8, 0.1, 4.2), 1.2, CYAN, true)
+		mushroom(b, at(8.6, 0.1, 2.4), 0.75, CYAN, true)
+		flower(b, at(-7.7, 1.35, -2.2, 60, 70), 1, PINK)
+		flower(b, at(7.4, 1.35, -3.2, 60, -60), 0.9, WHITE)
+		flower(b, at(2.4, 1.35, 7.7, 60, 160), 0.9, PINK_LIGHT)
+	end,
+
 	nest = function(b)
 		b:cylinder(0.3, 5.6, at(0, 0.15, 0), BARK_DARK)
 		b:cylinder(0.3, 4, at(0, 0.36, 0), LEAF_LIGHT)

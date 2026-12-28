@@ -20,6 +20,10 @@ local STRIDE_SPEED = 28 -- studs/s em que as passadas da artista combinam com o 
 local MIN_STRIDE, MAX_STRIDE = 0.8, 1.7
 -- O golpe já valeu quando o aviso chega: a animação começa com o braço no alto.
 local ATTACK_FROM = 0.4 -- segundos
+-- Altura do nome, em studs: dormindo, ele fica encolhido; correndo, curvado.
+local NAME_HEIGHTS = { idle = 13.5, move = 15 }
+local NAME_STANDING = 17.2
+local NAME_RATE = 5 -- por segundo
 local LIGHT_COLOR = Color3.fromRGB(255, 190, 90)
 
 type State = {
@@ -34,6 +38,8 @@ type State = {
 	blendFrom: CreatureRig.Pose?,
 	blended: number,
 	effect: RootSlam.Effect?,
+	name: BillboardGui,
+	nameHeight: number,
 }
 
 local GuardianView = {}
@@ -125,6 +131,9 @@ local function update(state: State, cameraPosition: Vector3, dt: number)
 	else
 		removeEffect(state)
 	end
+	local nameGoal = NAME_HEIGHTS[state.animation] or NAME_STANDING
+	state.nameHeight += (nameGoal - state.nameHeight) * (1 - math.exp(-NAME_RATE * dt))
+	state.name.StudsOffsetWorldSpace = Vector3.yAxis * state.nameHeight
 	local rate = if state.animation == "move" then math.clamp(state.speed / STRIDE_SPEED, MIN_STRIDE, MAX_STRIDE) else 1
 	state.time += dt * rate
 	state.blended += dt
@@ -145,6 +154,7 @@ local function add(guardian: Model)
 		light.Range = 16
 		light.Parent = lantern
 	end
+	local name = (model.PrimaryPart :: BasePart):FindFirstChild("NameTag") :: BillboardGui
 	local state: State = {
 		guardian = guardian,
 		model = model,
@@ -157,6 +167,8 @@ local function add(guardian: Model)
 		blendFrom = nil,
 		blended = 0,
 		effect = nil,
+		name = name,
+		nameHeight = NAME_HEIGHTS.idle,
 	}
 	table.insert(states, state)
 	guardian:GetAttributeChangedSignal("AttackedAt"):Connect(function()

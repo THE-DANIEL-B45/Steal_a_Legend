@@ -414,6 +414,8 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 
 ## Ent Ancestral da artista (28/12/2026)
 - [x] [Claude] Dormindo no ninho, despertando, correndo atrás do ladrão, golpeando, voltando e dormindo de novo.
+- [x] [Claude] Sem o quadrado vermelho nas 7 regiões; ninho de folhas do Ent; nome nos 7 guardiões, e o do Ent andando com ele.
+- [ ] [Você] O ninho de folhas e as cores dos nomes.
 - [ ] [Você] Aparência, tamanho, passadas e golpe do Ent Ancestral, e se a parada de 0,6 s depois do golpe deixa a região fácil demais.
 - [ ] [Você] O segundo golpe, a noite no meio da perseguição e o Ent Ancestral no celular.
 - [ ] [2+] Dois ladrões seguidos na região 1.

@@ -1,5 +1,6 @@
 --!strict
--- Desenha o ninho da região em cada lugar de ovo. O servidor só marca o lugar com uma peça invisível.
+-- Desenha o ninho da região em cada lugar de ovo e a cama do guardião, nas regiões que a têm (guardianNest).
+-- O servidor só marca o lugar com uma peça invisível.
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -15,27 +16,33 @@ local CHECK_SECONDS = 0.5
 local EggNests = {}
 
 local nests: { [BasePart]: Model } = {}
-local templates: { [number]: Model } = {}
+local templates: { [any]: Model } = {} -- por função que desenha
 
-local function getTemplate(regionId: number): Model
-	local template = templates[regionId]
+local function getTemplate(regionId: number, draw: (PieceBuilder.Builder) -> ()): Model
+	local template = templates[draw]
 	if not template then
 		template = Instance.new("Model")
 		template.Name = "EggNest"
 		template.WorldPivot = CFrame.identity
 		local builder = PieceBuilder.new(template, regionId)
-		EggLooks[regionId].nest(builder)
+		draw(builder)
 		for _, piece in builder.pieces do
 			piece.part.CFrame = piece.offset
 		end
-		templates[regionId] = template
+		templates[draw] = template
 	end
 	return template
 end
 
 local function add(spot: Instance)
 	if spot:IsA("BasePart") and not nests[spot] then
-		local nest = getTemplate(spot:GetAttribute("RegionId") :: number):Clone()
+		local regionId = spot:GetAttribute("RegionId") :: number
+		local looks: any = EggLooks[regionId]
+		local draw = if spot:GetAttribute("Guardian") then looks.guardianNest else looks.nest
+		if not draw then
+			return
+		end
+		local nest = getTemplate(regionId, draw):Clone()
 		nest:PivotTo(spot.CFrame * CFrame.new(0, -spot.Size.Y / 2, 0))
 		nests[spot] = nest
 	end
