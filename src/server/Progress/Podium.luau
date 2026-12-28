@@ -1,13 +1,10 @@
 --!strict
--- Avatares dos primeiros colocados em cima do pódio.
+-- Avatares dos primeiros colocados em cima dos pilares. A pose e o objeto na mão são do cliente (PodiumView).
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local PLACE_COLORS = {
-	Color3.fromRGB(255, 205, 70),
-	Color3.fromRGB(215, 220, 230),
-	Color3.fromRGB(225, 150, 90),
-}
-local IDLE_ANIMATION = "rbxassetid://507766666"
+local PodiumConfig = require(ReplicatedStorage.Shared.Config.PodiumConfig)
 
 local MAX_NAME_HEIGHT = 8 -- do degrau até o nome: acessórios enormes não o levam para cima do quadro
 
@@ -31,7 +28,7 @@ local function addName(model: Model, step: BasePart, place: number, name: string
 	label.BackgroundTransparency = 1
 	label.TextScaled = true
 	label.Font = Enum.Font.GothamBold
-	label.TextColor3 = PLACE_COLORS[place]
+	label.TextColor3 = PodiumConfig.places[place].name
 	label.TextStrokeTransparency = 0
 	label.Text = `{place}º {name}`
 	label.Parent = gui
@@ -72,17 +69,6 @@ local function stand(model: Model, step: BasePart)
 	model:PivotTo(step.CFrame * CFrame.new(0, height, 0) * CFrame.Angles(0, math.pi, 0))
 end
 
-local function animate(model: Model)
-	local animator = model:FindFirstChildWhichIsA("Animator", true)
-	if animator then
-		local animation = Instance.new("Animation")
-		animation.AnimationId = IDLE_ANIMATION
-		local track = animator:LoadAnimation(animation)
-		track.Looped = true
-		track:Play()
-	end
-end
-
 local function show(entry: Place, place: number, player: Player)
 	local model = createAvatar(player)
 	-- O lugar pode ter mudado de dono enquanto o avatar era montado.
@@ -96,10 +82,12 @@ local function show(entry: Place, place: number, player: Player)
 		return
 	end
 	model.Name = `Podium{place}`
+	model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
+	model:SetAttribute("Place", place)
+	CollectionService:AddTag(model, PodiumConfig.tag)
 	stand(model, entry.step)
 	addName(model, entry.step, place, player.DisplayName)
 	model.Parent = entry.step
-	animate(model)
 	entry.model = model
 end
 
@@ -107,7 +95,6 @@ end
 function Podium.create(steps: { BasePart }): (ranked: { Player }) -> ()
 	local places: { Place } = {}
 	for index, step in steps do
-		step.Color = PLACE_COLORS[index]
 		places[index] = { step = step }
 	end
 	return function(ranked: { Player })

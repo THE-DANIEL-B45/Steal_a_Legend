@@ -268,10 +268,8 @@ return table.freeze({
 			music = { id = "rbxassetid://1841821367", volume = 0.43, from = 6 },
 			background = { id = "rbxassetid://92743692809299", volume = 0.2, speed = 1.25 },
 		},
-		["7"] = {
+		["7"] = { -- só música: ninguém gostou dos grilos
 			music = { id = "rbxassetid://137172521077350", volume = 0.5, from = 16 },
-			background = { id = "rbxassetid://6967024398", volume = 1.3 },
-			loose = { { id = "rbxassetid://9119036416", volume = 0.45, skip = 0.5 } }, -- flauta
 		},
 		boss = { music = { id = "rbxassetid://118687095739479", volume = 0.4, from = 28 } },
 	} :: { [string]: Place },

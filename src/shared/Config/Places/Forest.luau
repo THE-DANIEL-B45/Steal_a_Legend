@@ -123,5 +123,5 @@ return {
 	-- O alce do tamanho de um morro, que passa por trás do penhasco
 	moose = { x = 96, y = 55, from = -36, to = -98, speed = 4.5, stop = 5, every = { 35, 55 }, delay = 12, scale = 1 },
 
-	leaves = { count = 6, fall = { 2.2, 3.6 }, rate = 24 }, -- folhas de bloco; `rate`: as de partículas, por segundo
+	leaves = { count = 4, fall = { 2.2, 3.6 }, rate = 9, sparkles = 7 }, -- folhas de bloco; `rate` e `sparkles`: folhas e brilhos de partículas, por segundo
 }

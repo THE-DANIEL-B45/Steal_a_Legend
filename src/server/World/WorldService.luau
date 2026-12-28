@@ -19,6 +19,7 @@ local TextStyle = require(ReplicatedStorage.Shared.TextStyle)
 local WorldConfig = require(Config.WorldConfig)
 
 local Cliffs = require(script.Parent.Cliffs)
+local PodiumPillars = require(script.Parent.PodiumPillars)
 local Scenery = require(script.Parent.Scenery)
 local slotLayout = require(script.Parent.slotLayout)
 
@@ -80,15 +81,9 @@ local OWNER_HEIGHTS = { 16, 16, 18, 17.5, 17.5, 17.5 }
 local OWNER_Z = -12 * SCALE
 -- Placar de Velocidade, na parede da frente, à esquerda da entrada do corredor, e o pódio diante dele.
 local BOARD_SIZE = Vector3.new(24, 18, 1)
-local BOARD_POSITION = Vector3.new(-81, 11, 0.5) -- acima da cabeça de quem está no pódio
+local BOARD_POSITION = Vector3.new(-81, 18, 0.5) -- acima da cabeça de quem está no pódio
 local BOARD_POST = 1.6
 local PODIUM_Z = 6
-local PODIUM_STEPS = { -- 1º, 2º e 3º
-	{ x = 0, height = 3 },
-	{ x = -7, height = 2 },
-	{ x = 7, height = 1.2 },
-}
-local PODIUM_WIDTH = 6
 
 -- As três lojas, encostadas na parede da frente. O modelo fica de frente para a praça.
 type Shop = {
@@ -364,16 +359,7 @@ local function buildPlaza(parent: Instance)
 		local size = Vector3.new(BOARD_POST, BOARD_POSITION.Y + BOARD_SIZE.Y + 1, BOARD_POST)
 		block(parent, "BoardPost", size, CFrame.new(x, 0, BOARD_POSITION.Z), COLORS.sign)
 	end
-	for place, step in PODIUM_STEPS do
-		podium[place] = block(
-			parent,
-			`PodiumStep{place}`,
-			Vector3.new(PODIUM_WIDTH, step.height, PODIUM_WIDTH),
-			CFrame.new(BOARD_POSITION.X + step.x, 0, PODIUM_Z),
-			COLORS.board
-		)
-		label(podium[place], Enum.NormalId.Back, `{place}º`)
-	end
+	podium = PodiumPillars.build(parent, CFrame.new(BOARD_POSITION.X, 0, PODIUM_Z))
 end
 
 -- Manchas rasas mais claras e mais escuras, para o chão não ser uma cor só. Cada tom tem a sua altura, para não piscarem.

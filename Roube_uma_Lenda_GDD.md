@@ -483,7 +483,7 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 - Com a mochila cheia, prêmios com ovo ou criatura esperam o jogador liberar espaço. O Ovo Épico do chefe é a exceção. Nenhum prêmio é resgatado durante o tutorial.
 - **Placares:** para os jogadores verem até onde podem chegar.
   - **Quadro no mapa**, na parede da entrada do corredor: maiores Velocidades. Mostra **somente os jogadores daquele servidor**, do maior para o menor.
-  - **Pódio**, na frente do quadro: os avatares do 1º, 2º e 3º do servidor, com a aparência que estão usando.
+  - **Pódio**, na frente do quadro: os avatares do 1º, 2º e 3º do servidor, com a aparência que estão usando, em cima de pilares gregos de ouro, prata e bronze. O 1º segura um raio, em pose de arremesso; o 2º, um cálice de vinho, em pose arrogante; o 3º, uma moeda, em pose gananciosa.
   - **Placar na tela**, no canto de cima à direita, no lugar da lista de jogadores do Roblox: dinheiro por segundo, Velocidade e rebirths de quem está no servidor. Primeiro quem fez mais rebirths; no empate, quem tem mais Velocidade. O nome do próprio jogador fica em amarelo, e os ícones mudam de cor conforme o valor **[TESTAR]**. O troféu do topo e a tecla Tab mostram e escondem; no celular, começa escondido.
 - **Ganho offline:** com o jogador fora, suas criaturas geram **10% da renda normal, por até 8 horas**. Com o VIP, 20% por até 12 horas.
   - Ao entrar, uma janela mostra o valor, com o botão "Resgatar". Só conta a partir de 5 minutos fora.

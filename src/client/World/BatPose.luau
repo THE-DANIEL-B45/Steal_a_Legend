@@ -19,7 +19,6 @@ type Body = {
 	stride: number,
 }
 
-local ARMS = { RightUpperArm = true, LeftUpperArm = true }
 local LEGS = { LeftUpperLeg = true, LeftLowerLeg = true, LeftFoot = true, RightUpperLeg = true, RightLowerLeg = true, RightFoot = true }
 local ROOT = "HumanoidRootPart"
 local ZERO = { 0, 0, 0 }
@@ -55,14 +54,6 @@ local function getBody(character: Model): Body?
 	}
 	bodies[character] = new
 	return new
-end
-
-local function toCFrame(name: string, angles: { number }): CFrame
-	local x, y, z = math.rad(angles[1]), math.rad(angles[2]), math.rad(angles[3])
-	if ARMS[name] then
-		return CFrame.Angles(0, y, 0) * CFrame.Angles(x, 0, 0) * CFrame.Angles(0, z, 0)
-	end
-	return CFrame.Angles(0, y, 0) * CFrame.Angles(x, 0, z)
 end
 
 local function eased(progress: number, ease: string?): number
@@ -109,7 +100,7 @@ local function drawSwing(body: Body, swing: AnimationConfig.Swing)
 		for axis = 1, 3 do
 			angles[axis] = first[axis] + (second[axis] - first[axis]) * progress
 		end
-		local pose = toCFrame(joint.to, angles)
+		local pose = BodyJoints.toCFrame(joint.to, angles)
 		if joint.from == ROOT then
 			local hop = (from.hop or 0) + ((to.hop or 0) - (from.hop or 0)) * progress
 			-- Correndo, não agacha: os pés entrariam no chão.
@@ -126,7 +117,7 @@ local function drawCarry(body: Body)
 	for _, joint in body.joints do
 		local angles = AnimationConfig.carry[joint.to]
 		if angles then
-			local pose = toCFrame(joint.to, { angles[1] + bob, angles[2], angles[3] })
+			local pose = BodyJoints.toCFrame(joint.to, { angles[1] + bob, angles[2], angles[3] })
 			joint.object.Transform = joint.object.Transform:Lerp(pose, body.carried)
 		end
 	end

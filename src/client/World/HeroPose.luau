@@ -7,7 +7,7 @@ local RunService = game:GetService("RunService")
 local BodyJoints = require(script.Parent:WaitForChild("BodyJoints"))
 
 type Joint = BodyJoints.Joint
-type Pose = { [string]: CFrame } -- pela peça que a junta move
+type Pose = BodyJoints.Pose
 
 export type Hero = {
 	offset: Vector3, -- do corpo até o lugar da pose, nos eixos da raiz; some de vista quando é muito longe
@@ -28,31 +28,6 @@ local HeroPose = {}
 
 local function turn(x: number, y: number?, z: number?): CFrame
 	return CFrame.Angles(math.rad(x), math.rad(y or 0), math.rad(z or 0))
-end
-
--- Onde cada peça fica, em relação à raiz.
-local function place(joints: { Joint }, pose: Pose): Pose
-	local result: Pose = { [ROOT] = CFrame.identity }
-	for _, joint in joints do
-		result[joint.to] = result[joint.from] * joint.c0 * (pose[joint.to] or CFrame.identity) * joint.c1:Inverse()
-	end
-	return result
-end
-
-local function lowest(character: Model, placed: Pose, names: { string }): number
-	local y = math.huge
-	for _, name in names do
-		local part = character:FindFirstChild(name)
-		local cframe = placed[name]
-		if part and part:IsA("BasePart") and cframe then
-			local half = part.Size / 2
-			local reach = math.abs(cframe.RightVector.Y) * half.X
-				+ math.abs(cframe.UpVector.Y) * half.Y
-				+ math.abs(cframe.LookVector.Y) * half.Z
-			y = math.min(y, cframe.Position.Y - reach)
-		end
-	end
-	return y
 end
 
 local function kneel(lean: number, thigh: number): Pose
@@ -101,8 +76,8 @@ local function search(character: Model, joints: { Joint }, name: string, range: 
 	local high, low = range[1], range[2]
 	for _ = 1, 14 do
 		local middle = (high + low) / 2
-		local placed = place(joints, getPose(middle))
-		if lowest(character, placed, { name }) > lowest(character, placed, KNEE) then
+		local placed = BodyJoints.place(joints, getPose(middle))
+		if BodyJoints.lowest(character, placed, { name }) > BodyJoints.lowest(character, placed, KNEE) then
 			high = middle
 		else
 			low = middle
@@ -120,7 +95,7 @@ local function solve(character: Model, joints: { Joint }): (Pose, number)
 		return kneel(angle, thigh)
 	end)
 	local pose = kneel(lean, thigh)
-	return pose, lowest(character, place(joints, pose), KNEE)
+	return pose, BodyJoints.lowest(character, BodyJoints.place(joints, pose), KNEE)
 end
 
 -- `ground`: altura do chão, no mundo.

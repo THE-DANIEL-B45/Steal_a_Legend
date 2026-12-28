@@ -285,6 +285,13 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] A Fúria dos Deuses com o cenário novo.
 - [ ] [2+] Dois jogadores perto dos mesmos bichos.
 
+## Ajustes do teste com amigos (28/12/2026)
+- [x] [Claude] Os três pilares, com as poses e os objetos na mão (2º e 3º com cópias do avatar).
+- [x] [Claude] Menos partículas na Floresta Encantada, nos Reinos Nórdicos e na Floresta dos Yokais.
+- [x] [Claude] Na Floresta dos Yokais só toca a música.
+- [ ] [Você] As poses do pódio e a quantidade de partículas.
+- [ ] [2+] O pódio com três jogadores de verdade, com avatares de tamanhos diferentes.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.

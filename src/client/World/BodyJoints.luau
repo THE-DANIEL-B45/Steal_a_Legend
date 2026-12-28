@@ -2,8 +2,10 @@
 -- As juntas de um personagem, para posá-lo por código: mudar `object.Transform` em PreSimulation, depois da animação.
 -- Avatares novos têm AnimationConstraint no lugar de Motor6D.
 export type Joint = { object: any, from: string, to: string, c0: CFrame, c1: CFrame }
+export type Pose = { [string]: CFrame } -- pela peça que a junta move
 
 local ROOT = "HumanoidRootPart"
+local ARMS = { RightUpperArm = true, LeftUpperArm = true }
 
 local BodyJoints = {}
 
@@ -36,6 +38,41 @@ function BodyJoints.get(character: Model): { Joint }
 		end
 	end
 	return sorted
+end
+
+-- Onde cada peça fica, em relação à raiz.
+function BodyJoints.place(joints: { Joint }, pose: Pose): Pose
+	local result: Pose = { [ROOT] = CFrame.identity }
+	for _, joint in joints do
+		result[joint.to] = result[joint.from] * joint.c0 * (pose[joint.to] or CFrame.identity) * joint.c1:Inverse()
+	end
+	return result
+end
+
+-- Altura do ponto mais baixo das peças `names`, em relação à raiz.
+function BodyJoints.lowest(character: Model, placed: Pose, names: { string }): number
+	local y = math.huge
+	for _, name in names do
+		local part = character:FindFirstChild(name)
+		local cframe = placed[name]
+		if part and part:IsA("BasePart") and cframe then
+			local half = part.Size / 2
+			local reach = math.abs(cframe.RightVector.Y) * half.X
+				+ math.abs(cframe.UpVector.Y) * half.Y
+				+ math.abs(cframe.LookVector.Y) * half.Z
+			y = math.min(y, cframe.Position.Y - reach)
+		end
+	end
+	return y
+end
+
+-- Ângulos de AnimationConfig.
+function BodyJoints.toCFrame(name: string, angles: { number }): CFrame
+	local x, y, z = math.rad(angles[1]), math.rad(angles[2]), math.rad(angles[3])
+	if ARMS[name] then
+		return CFrame.Angles(0, y, 0) * CFrame.Angles(x, 0, 0) * CFrame.Angles(0, z, 0)
+	end
+	return CFrame.Angles(0, y, 0) * CFrame.Angles(x, 0, z)
 end
 
 return BodyJoints

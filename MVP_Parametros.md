@@ -530,11 +530,11 @@ Raio da Fúria (`lightning`): vento e impacto, ouvido até 90 studs. O som come�
 
 Sons dos guardiões (`SoundConfig.guardians`), escolhidos pelo dono em 27/12/2026: os sete. O ronco se ouve até 70 studs e o resto, até 180 [TESTAR]. A música entra em 0,4 s, sai em 1,5 s e continua de onde parou se a perseguição recomeçar em até 12 s [TESTAR]. Os passos do Ciclope ficaram 40% mais baixos que na opção ouvida, a pedido do dono.
 
-Música e ambiente de cada lugar (`SoundConfig.places` e `ambience`), escolhidos pelo dono em 27/12/2026: música e ambiente das 7 regiões, música da luta com a Medusa e, na zona segura, só música. Troca em 1,5 s, som solto a cada 12 a 28 s, 4 studs para dentro da região antes de trocar [TESTAR]. No jogo, tocam mais baixo que no painel de escolha.
+Música e ambiente de cada lugar (`SoundConfig.places` e `ambience`), escolhidos pelo dono em 27/12/2026: música e ambiente das regiões 1 a 6, só música na Floresta dos Yokais (os grilos e a flauta saíram em 28/12/2026, depois do teste com amigos), música da luta com a Medusa e, na zona segura, só música. Troca em 1,5 s, som solto a cada 12 a 28 s, 4 studs para dentro da região antes de trocar [TESTAR]. No jogo, tocam mais baixo que no painel de escolha.
 
 Configurações de som: música, efeitos e ambiente, de 0% a 100% em passos de 5%; começam em 100% e ficam salvas (`volumes`, versão 10 do save). O volume real é a posição da barra ao quadrado (`SoundConfig.volumeCurve` = 2) [TESTAR].
 
-Clima (`WeatherConfig`) [TESTAR], visto a até 140 studs da região: neve nos Reinos Nórdicos, areia ao vento no Deserto Egípcio, com rajada de 3,5 s a cada 6 a 12 s, e pétalas de cerejeira na Floresta dos Yokais, 60 delas de verdade, que pousam no chão por 4 s.
+Clima (`WeatherConfig`) [TESTAR], visto a até 140 studs da região: neve nos Reinos Nórdicos, areia ao vento no Deserto Egípcio, com rajada de 3,5 s a cada 6 a 12 s, e pétalas de cerejeira na Floresta dos Yokais, 22 delas de verdade, que pousam no chão por 4 s. Em 28/12/2026, depois do teste com amigos, as partículas da neve, das pétalas e das folhas da Floresta Encantada (`Places/Forest`, `leaves`) caíram cerca de 60%.
 
 Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréola): tudo em `ModifierLookConfig` [TESTAR]. As luzes são fracas porque se somam com os 12 slots cheios.
 
@@ -567,6 +567,8 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 |---|---|---|
 | Bônus com um amigo no servidor (`FriendConfig`) | 1,1x em dinheiro e esteira, sem acumular | GDD [TESTAR] |
 | Atualização do quadro, do pódio e do placar da tela | 1 s | Provisório |
+| Pódio (`PodiumConfig`): altura dos pilares do 1º, 2º e 3º | 9,4, 7,7 e 6,3 studs | Provisório [TESTAR] |
+| Pódio: sequência de poses do 1º, 2º e 3º | 6,4 s, 9 s e 8 s | Provisório [TESTAR] |
 | Placar da tela: cores do dinheiro/s | mudam em 10K, 1M e 1B | Provisório |
 | Placar da tela: cores da Velocidade | mudam em 25K e 600K (regiões 5 e 7) | Provisório |
 | Gravação do placar global | A cada 120 s, na entrada e na saída | Provisório |

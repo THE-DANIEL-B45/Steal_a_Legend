@@ -156,21 +156,46 @@ function ZeusHand.create(frame: CFrame, parent: Instance): Hand
 	}
 end
 
--- O raio em forma de raio. Aponta para -Y do CFrame.
-function ZeusHand.createBolt(parent: Instance): Bolt
-	local config = EntranceConfig.bolt
-	local folder = Instance.new("Folder")
-	folder.Name = "ZeusBolt"
-	folder.Parent = parent
-	local layers: { { faces: { EntranceRift.Triangle }, shape: { Vector2 }, thickness: number } } = {}
+type Layer = { faces: { EntranceRift.Triangle }, shape: { Vector2 }, thickness: number }
+
+local function createLayers(folder: Instance, coreColor: Color3): { Layer }
+	local layers: { Layer } = {}
 	-- Miolo claro e, em volta, um contorno dourado maior e mais fino.
-	for _, layer in { { color = config.core, grow = 0, thickness = 2.6 }, { color = config.glow, grow = 0.9, thickness = 1.4 } } do
+	for _, layer in { { color = coreColor, grow = 0, thickness = 2.6 }, { color = EntranceConfig.bolt.glow, grow = 0.9, thickness = 1.4 } } do
 		local faces = {}
 		for _ in FACES do
 			table.insert(faces, EntranceRift.newTriangle(layer.color, folder))
 		end
 		table.insert(layers, { faces = faces, shape = expand(layer.grow), thickness = layer.thickness })
 	end
+	return layers
+end
+
+local function setLayers(layers: { Layer }, cframe: CFrame, scale: number)
+	for _, layer in layers do
+		for index, face in FACES do
+			local corners = {}
+			for _, corner in face do
+				local point = layer.shape[corner]
+				table.insert(corners, cframe * (Vector3.new(point.X, point.Y, 0) * scale))
+			end
+			EntranceRift.setTriangle(layer.faces[index], corners[1], corners[2], corners[3], layer.thickness * scale)
+		end
+	end
+end
+
+-- Só as peças do raio, para segurar na mão. Aponta para -Y do CFrame.
+function ZeusHand.createSmallBolt(cframe: CFrame, scale: number, coreColor: Color3, parent: Instance)
+	setLayers(createLayers(parent, coreColor), cframe, scale)
+end
+
+-- O raio em forma de raio. Aponta para -Y do CFrame.
+function ZeusHand.createBolt(parent: Instance): Bolt
+	local config = EntranceConfig.bolt
+	local folder = Instance.new("Folder")
+	folder.Name = "ZeusBolt"
+	folder.Parent = parent
+	local layers = createLayers(folder, config.core)
 	local core = EffectParts.new(config.glow, NEON, folder)
 	core.Transparency = 1
 	core.Size = Vector3.new(6, 34, 3)
@@ -195,16 +220,7 @@ function ZeusHand.createBolt(parent: Instance): Bolt
 	local function set(cframe: CFrame, scale: number)
 		core.CFrame = cframe
 		core.Size = Vector3.new(6, 34, 3) * scale
-		for _, layer in layers do
-			for index, face in FACES do
-				local corners = {}
-				for _, corner in face do
-					local point = layer.shape[corner]
-					table.insert(corners, cframe * (Vector3.new(point.X, point.Y, 0) * scale))
-				end
-				EntranceRift.setTriangle(layer.faces[index], corners[1], corners[2], corners[3], layer.thickness * scale)
-			end
-		end
+		setLayers(layers, cframe, scale)
 	end
 	return {
 		set = set,
