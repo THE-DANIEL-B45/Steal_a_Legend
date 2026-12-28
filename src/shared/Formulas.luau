@@ -289,6 +289,18 @@ function Formulas.crateDamage(incomePerSecond: number): number
 	return incomePerSecond * CrateConfig.damagePerIncome
 end
 
+-- Dano por segundo de uma criatura, no caixote e no chefe: o número mostrado nas janelas.
+function Formulas.creatureDamage(creature: Types.Creature): number
+	return Formulas.crateDamage(
+		Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
+	)
+end
+
+-- Só quem é da região do caixote, ou de uma mais avançada, consegue quebrá-lo.
+function Formulas.canAttackCrate(creatureRegion: number, crateRegion: number): boolean
+	return creatureRegion >= crateRegion
+end
+
 -- O que uma criatura Comum da região, sem bônus, tira em `breakSeconds`.
 function Formulas.crateHealth(regionId: number): number
 	return Formulas.crateDamage(RegionConfig[regionId].baseIncome) * CrateConfig.breakSeconds
@@ -452,6 +464,35 @@ function Formulas.followerMultiplier(follower: { regionId: number, rarity: strin
 	end
 	local scale = find(EggConfig.rarities :: any, follower.rarity).velocidadeScale
 	return math.round(RegionConfig[follower.regionId].velocidadeMultiplier * scale * 10) / 10
+end
+
+-- A que mais multiplica a Velocidade; no empate, a de maior dano. Em empate total, fica quem já segue
+-- e depois quem já está em um slot.
+function Formulas.bestFollower(items: { [string]: Types.Item }, followerId: string?): Types.Creature?
+	local best: Types.Creature? = nil
+	local bestScore: { number } = {}
+	for _, item in items do
+		if item.kind ~= "creature" then
+			continue
+		end
+		local score = {
+			Formulas.followerMultiplier(item),
+			Formulas.creatureDamage(item),
+			if item.id == followerId then 1 else 0,
+			if item.slot then 1 else 0,
+		}
+		local wins = best == nil
+		for index, value in score do
+			if best and value ~= bestScore[index] then
+				wins = value > bestScore[index]
+				break
+			end
+		end
+		if wins then
+			best, bestScore = item, score
+		end
+	end
+	return best
 end
 
 -- Movimento em relação ao inicial. `velocidade` é a do jogador, sem a criatura seguidora.

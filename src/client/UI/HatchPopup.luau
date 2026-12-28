@@ -31,6 +31,7 @@ function HatchPopup.show(creature: Types.Creature, isNew: boolean)
 	Kit.text(window.body, `Modificador: {creature.modifier}`, Kit.textSize.normal)
 	local incomeLabel = Kit.text(window.body, `Renda: ${Format.number(income)}/s`, Kit.textSize.normal)
 	incomeLabel.TextColor3 = Kit.colors.money
+	Kit.text(window.body, `Dano: {Format.number(Formulas.creatureDamage(creature))}`, Kit.textSize.normal)
 	Kit.button(window.body, "Continuar", UDim2.new(1, 0, 0, 52), Kit.colors.button, window.close)
 	window.open()
 end

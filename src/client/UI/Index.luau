@@ -59,6 +59,7 @@ local detailPhoto: ViewportFrame
 local detailName: TextLabel
 local detailRarity: TextLabel
 local detailIncome: TextLabel
+local detailDamage: TextLabel
 local detailPlace: TextLabel
 local detailReward: TextLabel
 local detailButton: MenuKit.Button
@@ -98,6 +99,7 @@ local function drawDetail(current: Types.PlayerState)
 	local income =
 		Formulas.incomePerSecond(creature.regionId, creature.rarity, "Nenhum", creature.exclusiveQuality or NORMAL)
 	detailIncome.Text = `${Format.number(income)}/s`
+	detailDamage.Text = Format.number(Formulas.crateDamage(income))
 	detailPlace.Text = if creature.exclusiveQuality then "Loja" else RegionConfig[creature.regionId].name
 	local reward = Formulas.moneyReward(current.incomePerSecond, RewardConfig.discoverySeconds)
 	detailReward.Text = `+${Format.number(reward)}`
@@ -309,24 +311,32 @@ local function addDetail(body: Instance)
 		theme = "gray",
 		rays = true,
 	})
-	detailPhoto = addPhoto(detail, Vector2.new(DETAIL.X - 40, 186), Vector2.new(20, 8))
+	detailPhoto = addPhoto(detail, Vector2.new(DETAIL.X - 40, 150), Vector2.new(20, 6))
 	detailName = MenuKit.text(detail, "", {
 		size = Vector2.new(DETAIL.X - 24, 46),
-		at = Vector2.new(12, 190),
+		at = Vector2.new(12, 154),
 		max = 38,
 	})
 	local half = Vector2.new((DETAIL.X - 36) / 2, 40)
-	detailRarity = MenuKit.chip(detail, "", { size = half, at = Vector2.new(12, 240), theme = "night", max = 24 })
+	local wide = Vector2.new(DETAIL.X - 24, 36)
+	detailRarity = MenuKit.chip(detail, "", { size = wide, at = Vector2.new(12, 202), theme = "night", max = 24 })
 	detailIncome = MenuKit.chip(detail, "", {
 		size = half,
-		at = Vector2.new(24 + half.X, 240),
+		at = Vector2.new(12, 244),
 		theme = "night",
 		icon = ICONS.money,
 		max = 24,
 	})
+	detailDamage = MenuKit.chip(detail, "", {
+		size = half,
+		at = Vector2.new(24 + half.X, 244),
+		theme = "night",
+		icon = ICONS.damage,
+		max = 24,
+	})
 	detailPlace = MenuKit.chip(detail, "", {
-		size = Vector2.new(DETAIL.X - 24, 36),
-		at = Vector2.new(12, 288),
+		size = wide,
+		at = Vector2.new(12, 290),
 		theme = "night",
 		icon = ICONS.egg,
 		max = 22,

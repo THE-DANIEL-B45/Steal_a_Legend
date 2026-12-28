@@ -42,7 +42,6 @@ export type WorldService = Service & {
 export type ModelService = Service & {
 	createEgg: (regionId: number, rarity: string, modifier: string) -> Model, -- não revela a criatura
 	createCreature: (creatureId: string, modifier: string?) -> Model, -- cabe em 5 x 5 studs; o modificador tinge as cores
-	createCrate: () -> Model,
 	createBoss: () -> Model, -- altura de BossConfig.bossHeight; o filho Head tem o pivô na mesma base
 	createGuardian: (regionId: number) -> Model, -- altura de GuardianConfig.height
 }
@@ -150,8 +149,10 @@ export type RewardService = Service & {
 	getVelocidade: (player: Player, seconds: number) -> number,
 	giveMoney: (player: Player, seconds: number) -> number,
 	giveVelocidade: (player: Player, seconds: number) -> number,
-	-- Entrega e avisa, sem conferir nada; devolve o texto. Com `crateRegion`, os segundos são do ganho típico daquela região.
-	givePrize: (player: Player, prize: Types.Prize, crateRegion: number?) -> string,
+	-- Entrega e avisa, sem conferir nada; devolve o texto.
+	givePrize: (player: Player, prize: Types.Prize) -> string,
+	-- Os segundos são do ganho típico da região do caixote. Não avisa: devolve as quantidades, que saltam do caixote na tela.
+	giveCratePrize: (player: Player, prize: Types.Prize, regionId: number) -> Types.Gains,
 	-- Resgate pelo jogador: confere tutorial e espaço, e entrega tudo ou nada. `markClaimed` roda antes da entrega, para nunca pagar duas vezes.
 	claimPrize: (player: Player, prize: Types.Prize, markClaimed: () -> ()) -> Types.Result,
 }

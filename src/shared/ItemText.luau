@@ -49,6 +49,7 @@ function ItemText.details(item: Types.Item): string
 	if item.kind == "creature" then
 		local income = Formulas.incomePerSecond(item.regionId, item.rarity, item.modifier, item.quality)
 		table.insert(details, `${Format.number(income)}/s`)
+		table.insert(details, `Dano {Format.number(Formulas.creatureDamage(item))}`)
 	end
 	return table.concat(details, SEPARATOR)
 end

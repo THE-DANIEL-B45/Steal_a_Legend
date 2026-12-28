@@ -322,6 +322,7 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **F**.
 - Ela continua no slot, marcada como "Seguindo", e continua gerando dinheiro.
 - Multiplica a Velocidade contra os guardiões (seção 6), quebra caixotes e luta no evento de chefe.
+- **Melhor seguidor:** um botão na janela Criaturas escolhe a de maior multiplicador de Velocidade e, no empate, a de maior dano. Se ela está na mochila, vai para um slot vazio ou troca de lugar com a de menor renda.
 - Anda solto do jogador, no chão ou voando: demora um instante para segui-lo e passeia em volta quando ele para. O giro e o empurrão do jogador não o afetam.
 - **Voam** as criaturas com asas e o Djinn: Fada, Grifo, Pégaso, Harpia, Fênix, Dragão de Fogo, Dragão de Gelo, Valquíria, Tengu e Fênix Celestial. Ficam a uns 3 studs do chão **[TESTAR]**, também ao atacar um caixote ou o chefe. É só visual: não muda a velocidade nem o dano.
 
@@ -391,11 +392,15 @@ Depois das serpentes, a sequência recomeça.
 ## 11. Caixotes
 
 - Cai um novo a cada **60 a 90 segundos** **[TESTAR]** em cada região, com no máximo **2 ativos por região**. Nunca em cima dos ovos ou do guardião.
+- **Só quebra quem é forte:** a criatura seguidora precisa ser da região do caixote ou de uma mais avançada. Se for de uma anterior, o ataque nem começa, e uma gaveta pequena desce do alto da tela com a foto dela e "Criatura fraca demais!", sem tampar o jogo de quem está fugindo. Antes, os jogadores ficavam batendo nos caixotes das regiões avançadas só pelo prêmio.
+- **Aparência:** um caixote por região, cada um maior e mais imponente que o anterior: baú vivo com raízes (Floresta), templo com chifres (Creta), vulcão acorrentado (Forja), concha nos braços do Kraken (Atlantis), dragões e Mjölnir (Nórdicos), tesouro com as asas de Ísis (Egito) e santuário do Oni com nove caudas (Yokais).
+- **Quebra aos poucos:** ele racha, treme e perde pedaços conforme o dano, e a energia de dentro aparece. No fim, explode em pedaços.
 - O jogador chega perto, escolhe "Atacar", e o seguidor vai até o caixote. Se o jogador se afastar, trocar de seguidor ou escolher outro caixote, o ataque é interrompido. O caixote guarda o dano já sofrido.
 - O dano é proporcional à renda da criatura: 1.000/s causa 100 de dano por segundo **[TESTAR]**.
 - **Vida:** uma criatura Comum da região, sem bônus, leva cerca de **15 segundos** **[TESTAR]** sozinha. As mais fortes quebram mais rápido.
-- **Recompensa:** dinheiro ou Velocidade, sorteado meio a meio. O prêmio depende da **região do caixote**: **1 minuto** **[TESTAR]** da renda, ou da esteira, de um jogador típico dali (a renda de 8 criaturas Comuns da região). O rebirth e os outros multiplicadores de cada jogador continuam valendo. Antes, todas as regiões pagavam igual, e ninguém tinha motivo para avançar. Em dinheiro, a região 5 paga 625 vezes a região 1.
+- **Recompensa:** dinheiro ou Velocidade, sorteado meio a meio. O prêmio depende da **região do caixote**: **78 segundos** **[TESTAR]** (30% a mais que antes, porque os testadores acharam pouco) da renda, ou da esteira, de um jogador típico dali (a renda de 8 criaturas Comuns da região). O rebirth e os outros multiplicadores de cada jogador continuam valendo. Antes, todas as regiões pagavam igual, e ninguém tinha motivo para avançar. Em dinheiro, a região 5 paga 625 vezes a região 1.
 - Também há **20%** **[TESTAR]** de chance de vir 2 diamantes.
+- O que o jogador ganhou sai de dentro do caixote em balões que sobem e somem, sem aviso na tela. Cada um vê só os seus.
 - **Vários jogadores:** quem causou pelo menos **15% do dano** **[TESTAR]** ganha o prêmio inteiro, sem dividir. Quem ficou abaixo recebe um aviso. Se ninguém chegar a 15%, por haver muita gente no mesmo caixote, todos que ajudaram ganham.
 - Bloqueado durante o tutorial. Os caixotes continuam no lugar depois da noite.
 

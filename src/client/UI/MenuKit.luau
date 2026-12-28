@@ -115,6 +115,7 @@ MenuKit.icons = table.freeze({
 	storm = "rbxassetid://103129368324258",
 	trade = "rbxassetid://91526512763195",
 	gift = "rbxassetid://117389287600152",
+	damage = "rbxassetid://115124820780410", -- espada
 	arrow = HatchShowConfig.images.arrow,
 	sparkle = HatchShowConfig.images.sparkle,
 })

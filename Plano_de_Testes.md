@@ -292,6 +292,16 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Cena da fusão na janela: fotos tremendo, batida, chance subindo, elogio, e a lista volta com a criatura nova.
 - [x] [Claude] Adiantar a cena com toques e fechar a janela no meio: nada se perde, e a janela reabre normal.
 - [x] [Claude] A roleta do ovo continua com os anéis, brilhos e confete.
+- [x] [Claude] Os 7 caixotes novos: rachaduras, pedaços caindo, quebra e balões com dinheiro, Velocidade e diamantes.
+- [x] [Claude] Criatura de região anterior não causa dano e abre o aviso; a da região e a de uma mais avançada quebram.
+- [x] [Claude] Com 14 caixotes no mapa, 60 quadros por segundo no computador.
+- [x] [Claude] Prêmio do caixote 30% maior em dinheiro e Velocidade, com os mesmos diamantes.
+- [x] [Claude] "Melhor seguidor" tira a melhor da mochila, põe no slot e ela passa a seguir.
+- [x] [Claude] Dano nas janelas Criaturas, Índice e Troca, e fotos na lista da Troca.
+- [ ] [Você] A gaveta de criatura fraca durante uma fuga, e o som dela.
+- [ ] [Você] A aparência dos 7 caixotes e os sons deles.
+- [ ] [Você] Os caixotes no celular: quadros por segundo e tamanho dos balões.
+- [ ] [2+] Dois jogadores no mesmo caixote: os dois veem as rachaduras, e cada um só os seus balões.
 - [ ] [Você] Os sons e o ritmo da cena da fusão, e a cena no celular.
 - [ ] [Você] As poses do pódio e a quantidade de partículas.
 - [ ] [2+] O pódio com três jogadores de verdade, com avatares de tamanhos diferentes.

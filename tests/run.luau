@@ -434,6 +434,33 @@ test("caixote: Comum da região leva 15 s; mais forte, menos", function()
 	near(Formulas.crateDamage(1000), 100)
 end)
 
+test("caixote só quebra com criatura da região dele ou mais avançada", function()
+	assert(not Formulas.canAttackCrate(1, 2) and Formulas.canAttackCrate(2, 2) and Formulas.canAttackCrate(7, 2))
+end)
+
+test("melhor seguidor: maior multiplicador e, no empate, maior dano", function()
+	local function creature(id: string, regionId: number, rarity: string, quality: string, slot: number?)
+		return {
+			kind = "creature" :: "creature",
+			id = id,
+			creatureId = id,
+			regionId = regionId,
+			rarity = rarity,
+			modifier = "Nenhum",
+			quality = quality,
+			slot = slot,
+		}
+	end
+	assert(Formulas.bestFollower({}, nil) == nil)
+	local items: { [string]: any } = { a = creature("a", 1, "Mítico", "Normal", 1), b = creature("b", 5, "Comum", "Normal") }
+	assert((Formulas.bestFollower(items, "a") :: any).id == "b")
+	items.c = creature("c", 5, "Comum", "Perfeito")
+	assert((Formulas.bestFollower(items, "b") :: any).id == "c")
+	items.d = creature("d", 5, "Comum", "Perfeito")
+	assert((Formulas.bestFollower(items, "d") :: any).id == "d")
+	assert((Formulas.bestFollower(items, "c") :: any).id == "c")
+end)
+
 test("prêmio do caixote cresce com a região", function()
 	local previousMoney, previousGain = 0, 0
 	for regionId in RegionConfig do

@@ -1,8 +1,7 @@
 --!strict
--- Caixotes que caem nas regiões e o ataque dos seguidores a eles.
+-- Caixotes que caem nas regiões e o ataque dos seguidores a eles. Aqui cada um é só uma peça invisível.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage.Shared
@@ -18,8 +17,8 @@ local getLiving = require(script.Parent.getLiving)
 
 local TICK_SECONDS = 0.25
 local EMPTY = 1e-6 -- vida; folga para a soma de frações não deixar um resto invisível
-local BREAK_SECONDS = 0.1 -- até sumir, para os clientes receberem a vida zerada e tocarem o som
-local FOLLOWER_DISTANCE = 4 -- do centro do caixote à criatura que o ataca
+local BREAK_SECONDS = 0.1 -- até sumir, para os clientes receberem a vida zerada e mostrarem a quebra
+local FOLLOWER_GAP = 1.8 -- da face do caixote à criatura que o ataca
 
 type Crate = {
 	regionId: number,
@@ -27,8 +26,6 @@ type Crate = {
 	model: Model,
 	health: number,
 	maxHealth: number,
-	bar: Frame,
-	label: TextLabel,
 	damage: { [Player]: number }, -- quanto cada um já tirou
 	broken: boolean,
 }
@@ -50,39 +47,9 @@ local function flatDistance(a: Vector3, b: Vector3): number
 	return Vector3.new(a.X - b.X, 0, a.Z - b.Z).Magnitude
 end
 
-local function createHealthBar(model: Model): (Frame, TextLabel)
-	local gui = Instance.new("BillboardGui")
-	gui.Name = "Health"
-	gui.Size = UDim2.fromScale(6, 1)
-	gui.StudsOffsetWorldSpace = Vector3.new(0, model:GetExtentsSize().Y / 2 + 1.5, 0)
-	gui.MaxDistance = 80
-	local back = Instance.new("Frame")
-	back.Size = UDim2.fromScale(1, 1)
-	back.BackgroundColor3 = Color3.fromRGB(35, 38, 48)
-	back.BorderSizePixel = 0
-	back.Parent = gui
-	local bar = Instance.new("Frame")
-	bar.Size = UDim2.fromScale(1, 1)
-	bar.BackgroundColor3 = Color3.fromRGB(190, 55, 55)
-	bar.BorderSizePixel = 0
-	bar.Parent = back
-	local label = Instance.new("TextLabel")
-	label.Size = UDim2.fromScale(1, 1)
-	label.BackgroundTransparency = 1
-	label.TextScaled = true
-	label.Font = Enum.Font.GothamBold
-	label.TextColor3 = Color3.new(1, 1, 1)
-	label.Parent = back
-	gui.Adornee = model.PrimaryPart
-	gui.Parent = model
-	return bar, label
-end
-
+-- A aparência, a barra de vida e a quebra são desenhadas em cada cliente (client/World/CrateView).
 local function showHealth(crate: Crate)
-	crate.model:SetAttribute("HealthLeft", if crate.health <= EMPTY then 0 else crate.health) -- para os sons (CrateSounds)
-	crate.bar.Size = UDim2.fromScale(math.clamp(crate.health / crate.maxHealth, 0, 1), 1)
-	-- Para cima: nunca mostra 0 com o caixote inteiro.
-	crate.label.Text = `{Format.number(math.ceil(crate.health))} / {Format.number(math.ceil(crate.maxHealth))}`
+	crate.model:SetAttribute("HealthLeft", if crate.health <= EMPTY then 0 else crate.health)
 end
 
 local function stopAttack(player: Player)
@@ -110,15 +77,17 @@ local function startAttack(player: Player, crate: Crate)
 		notify(player, "Escolha uma criatura para seguir você: ela quebra o caixote.")
 		return
 	end
+	if not Formulas.canAttackCrate(follower.regionId, crate.regionId) then
+		Remotes.event("CrateTooStrong"):FireClient(player, follower.creatureId, follower.modifier)
+		return
+	end
 	attacks[player] = { crate = crate, creatureId = follower.id, nextHitAt = os.clock() + CrateConfig.hitSeconds }
 
 	-- Do lado de onde o jogador está, de frente para o caixote.
 	local offset = (living.root.Position - crate.position) * Vector3.new(1, 0, 1)
 	local side = if offset.Magnitude > 0.01 then offset.Unit else Vector3.zAxis
-	services.TempleService.sendFollower(
-		player,
-		CFrame.lookAt(crate.position + side * FOLLOWER_DISTANCE, crate.position)
-	)
+	local distance = CrateConfig.sizes[crate.regionId] / 2 + FOLLOWER_GAP
+	services.TempleService.sendFollower(player, CFrame.lookAt(crate.position + side * distance, crate.position))
 end
 
 local function breakCrate(crate: Crate)
@@ -142,7 +111,8 @@ local function breakCrate(crate: Crate)
 		if player.Parent ~= Players then
 			continue
 		elseif winners[player] then
-			services.RewardService.givePrize(player, prize, crate.regionId)
+			local gains = services.RewardService.giveCratePrize(player, prize, crate.regionId)
+			Remotes.event("CratePrize"):FireClient(player, crate.position, crate.regionId, gains)
 		else
 			notify(player, `Cause pelo menos {Format.percent(CrateConfig.minDamageShare)} do dano para ganhar o prêmio.`)
 		end
@@ -194,20 +164,6 @@ local function findPosition(regionId: number): Vector3?
 	return nil
 end
 
-local function fall(model: Model, position: Vector3)
-	local startedAt = os.clock()
-	local connection: RBXScriptConnection
-	connection = RunService.Heartbeat:Connect(function()
-		local progress = math.min((os.clock() - startedAt) / CrateConfig.fallSeconds, 1)
-		if model.Parent then
-			model:PivotTo(CFrame.new(position + Vector3.yAxis * CrateConfig.fallHeight * (1 - progress ^ 2)))
-		end
-		if progress == 1 or not model.Parent then
-			connection:Disconnect()
-		end
-	end)
-end
-
 function CrateService.init(given: Contracts.Services)
 	services = given
 	folder = Instance.new("Folder")
@@ -257,8 +213,22 @@ function CrateService.spawn(regionId: number): Vector3?
 		return nil
 	end
 
-	local model = services.ModelService.createCrate()
-	local bar, label = createHealthBar(model)
+	local size = CrateConfig.sizes[regionId]
+	local root = Instance.new("Part")
+	root.Name = "Root"
+	root.Anchored = true
+	root.CanCollide = false
+	root.CanTouch = false
+	root.CanQuery = false
+	root.Transparency = 1
+	root.Size = Vector3.one * size
+	root.Position = position + Vector3.yAxis * size / 2
+	local model = Instance.new("Model")
+	model.Name = "Crate"
+	model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
+	root.Parent = model
+	model.PrimaryPart = root
+
 	local maxHealth = Formulas.crateHealth(regionId)
 	local crate: Crate = {
 		regionId = regionId,
@@ -266,27 +236,28 @@ function CrateService.spawn(regionId: number): Vector3?
 		model = model,
 		health = maxHealth,
 		maxHealth = maxHealth,
-		bar = bar,
-		label = label,
 		damage = {},
 		broken = false,
 	}
+	model:SetAttribute("RegionId", regionId)
+	model:SetAttribute("MaxHealth", maxHealth)
+	model:SetAttribute("LandsAt", Workspace:GetServerTimeNow() + CrateConfig.fallSeconds)
 	showHealth(crate)
-
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.ActionText = "Atacar"
-	prompt.ObjectText = "Caixote"
-	prompt.MaxActivationDistance = CrateConfig.promptDistance
-	prompt.RequiresLineOfSight = false
-	prompt.Triggered:Connect(function(player: Player)
-		startAttack(player, crate)
-	end)
-	prompt.Parent = model.PrimaryPart
-
 	table.insert(crates, crate)
-	model:PivotTo(CFrame.new(position + Vector3.yAxis * CrateConfig.fallHeight))
 	model.Parent = folder
-	fall(model, position)
+
+	-- Só dá para atacar depois que ele chega ao chão.
+	task.delay(CrateConfig.fallSeconds, function()
+		local prompt = Instance.new("ProximityPrompt")
+		prompt.ActionText = "Atacar"
+		prompt.ObjectText = "Caixote"
+		prompt.MaxActivationDistance = CrateConfig.promptDistance
+		prompt.RequiresLineOfSight = false
+		prompt.Triggered:Connect(function(player: Player)
+			startAttack(player, crate)
+		end)
+		prompt.Parent = root
+	end)
 	return position
 end
 

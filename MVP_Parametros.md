@@ -482,13 +482,19 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 | Intervalo entre quedas, por região | 60 a 90 s | GDD [TESTAR] |
 | Dano por segundo | 10% da renda da criatura | GDD [TESTAR] |
 | Tempo de uma Comum da região, sozinha | 15 s (vida: 15, 75 e 375 nas regiões 1, 2 e 3) | GDD [TESTAR] |
-| Prêmio | 60 s de renda (50%) ou de esteira (50%) de um jogador típico da região, vezes o rebirth e os passes de quem ganha | GDD [TESTAR] |
-| Renda típica (`typicalCommons`) | 8 Comuns da região: $4.800 na região 1, $24 mil na 2, $120 mil na 3, $600 mil na 4, $3 mi na 5, $15 mi na 6 e $75 mi na 7 | GDD [TESTAR] |
-| Esteira típica | o nível de mesmo número da região: 60, 120, 180, 300, 480, 840 e 1.800 de Velocidade | GDD [TESTAR] |
+| Prêmio | 78 s (era 60) de renda (50%) ou de esteira (50%) de um jogador típico da região, vezes o rebirth e os passes de quem ganha | GDD [TESTAR] |
+| Renda típica (`typicalCommons`) | 8 Comuns da região: $6.240 na região 1, $31,2 mil na 2, $156 mil na 3, $780 mil na 4, $3,9 mi na 5, $19,5 mi na 6 e $97,5 mi na 7 | GDD [TESTAR] |
+| Esteira típica | o nível de mesmo número da região: 78, 156, 234, 390, 624, 1.092 e 2.340 de Velocidade | GDD [TESTAR] |
 | Participação mínima para ganhar | 15% do dano | GDD [TESTAR] |
 | Distância para escolher "Atacar" | 14 | Provisório |
 | Distância em que o ataque para | 25 | Provisório |
 | Distância mínima do guardião | 28 | Provisório |
+| Distância mínima entre caixotes | 24 (era 14: os novos têm anéis em volta) | Provisório |
+| Distância das bordas da região | 11 (era 8) | Provisório |
+| Lado do caixote, sem os enfeites | 4,4 / 4,8 / 5,2 / 5,6 / 6 / 6,5 / 7,2 studs, da região 1 à 7 | Provisório |
+| Criatura que consegue quebrar | da região do caixote ou de uma mais avançada | Dono, 28/12/2026 |
+| Balões do prêmio (`CratePrizes`) | sobem 6 studs em 2,8 s | Provisório |
+| Aviso de criatura fraca (`WeakCreature`) | gaveta no alto da tela, 2,5 s | Dono, 28/12/2026 (tempo provisório) |
 
 **Trocas (`TradeConfig`)**
 

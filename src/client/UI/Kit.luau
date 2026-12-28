@@ -187,8 +187,15 @@ end
 
 export type RowButton = { text: string, color: Color3, onActivated: (TextButton) -> () }
 
--- Linha de lista: textos à esquerda e ações empilhadas à direita. Devolve o texto de detalhes e os botões.
-function Kit.row(parent: Instance, title: string, details: string, buttons: { RowButton }): (TextLabel, { TextButton })
+-- Linha de lista: textos à esquerda, depois de `leftSpace` pixels, e ações empilhadas à direita. Devolve o
+-- texto de detalhes e a linha.
+function Kit.row(
+	parent: Instance,
+	title: string,
+	details: string,
+	buttons: { RowButton },
+	leftSpace: number
+): (TextLabel, Frame)
 	local row = Kit.panel(parent, UDim2.fromScale(1, 0))
 	row.BackgroundColor3 = Kit.colors.row
 	row.AutomaticSize = Enum.AutomaticSize.Y
@@ -198,7 +205,8 @@ function Kit.row(parent: Instance, title: string, details: string, buttons: { Ro
 
 	local texts = Instance.new("Frame")
 	texts.BackgroundTransparency = 1
-	texts.Size = UDim2.new(1, if #buttons > 0 then -ROW_BUTTON.X - Kit.gap else 0, 0, ROW_BUTTON.Y)
+	texts.Position = UDim2.fromOffset(leftSpace, 0)
+	texts.Size = UDim2.new(1, -leftSpace - (if #buttons > 0 then ROW_BUTTON.X + Kit.gap else 0), 0, ROW_BUTTON.Y)
 	texts.AutomaticSize = Enum.AutomaticSize.Y
 	Kit.stack(texts, 2)
 	texts.Parent = row
@@ -207,7 +215,6 @@ function Kit.row(parent: Instance, title: string, details: string, buttons: { Ro
 	titleLabel.TextXAlignment = Enum.TextXAlignment.Left
 	detailsLabel.TextXAlignment = Enum.TextXAlignment.Left
 
-	local actions: { TextButton } = {}
 	for index, info in buttons do
 		local action: TextButton
 		action = Kit.button(row, info.text, UDim2.fromOffset(ROW_BUTTON.X, ROW_BUTTON.Y), info.color, function()
@@ -216,9 +223,8 @@ function Kit.row(parent: Instance, title: string, details: string, buttons: { Ro
 		action.AnchorPoint = Vector2.new(1, 0)
 		action.Position = UDim2.new(1, 0, 0, (index - 1) * (ROW_BUTTON.Y + Kit.gap))
 		action.TextSize = Kit.textSize.small
-		actions[index] = action
 	end
-	return detailsLabel, actions
+	return detailsLabel, row
 end
 
 -- Destrói o conteúdo criado, mantendo layout e margens.

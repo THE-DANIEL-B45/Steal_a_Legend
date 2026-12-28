@@ -135,4 +135,7 @@ export type TradeStatus = {
 
 export type Result = { ok: boolean, message: string? }
 
+-- O que saiu de um caixote para um jogador, já em quantidades.
+export type Gains = { money: number?, velocidade: number?, diamonds: number? }
+
 return nil

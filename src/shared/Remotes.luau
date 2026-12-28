@@ -11,6 +11,7 @@ local FUNCTIONS = {
 	"SetFollower", -- TempleService (itemId: string?) nil = nenhum
 	"StoreCreature", -- TempleService (itemId: string) tira do slot e devolve à mochila
 	"EquipBest", -- TempleService () maiores rendas nos slots
+	"FollowBest", -- TempleService () Formulas.bestFollower; se ela está na mochila, vai para um slot
 	"SellItem", -- TempleService (itemId: string) ovo ou criatura da mochila
 	"FuseCreatures", -- TempleService (firstId: string, secondId: string) da mochila ou dos slots
 	"BuySlots", -- TempleService ()
@@ -56,6 +57,8 @@ local EVENTS = {
 	"EggHatched", -- (creature: Types.Creature, isNew: boolean)
 	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)
+	"CratePrize", -- (position: Vector3, regionId: number, gains: Types.Gains) o caixote quebrou e o jogador ganhou
+	"CrateTooStrong", -- (creatureId: string, modifier: string) a seguidora é de uma região anterior à do caixote
 	"Purchased", -- () compra com Robux entregue; só para o som
 	"EventChanged", -- (status: Types.EventStatus)
 	"LightningFalling", -- (landsAt: number, spot: Vector3) um raio da Fúria dos Deuses

@@ -55,6 +55,8 @@ return table.freeze({
 		-- Fusão: as fotos tremem ("tim, tim, tim", cada vez mais agudo) e se batem ("pum").
 		fuseShake = { id = BELL, volume = 0.35, speed = 0.8, endSpeed = 2.2, voices = 6 },
 		fuse = { id = "rbxassetid://9125640290", volume = 1.1, also = { { sound = "fuseBoom", delay = 0 } } },
+		tooWeak = { id = "rbxassetid://9113085764", volume = 0.8, speed = 0.6 }, -- campainha de "não dá": a criatura não consegue quebrar o caixote
+		cratePrize = { id = BELL, volume = 0.5, voices = 3, also = { { sound = "coins", delay = 0 } } }, -- o prêmio salta do caixote
 		fuseBoom = { id = "rbxassetid://9113535176", volume = 1.6, speed = 0.6 },
 
 		-- Rebirth: três notas iguais e um acorde mais agudo, com um sino por cima.
@@ -287,5 +289,7 @@ return table.freeze({
 		crateHit = { id = "rbxassetid://9126267639", volume = 1.1, speed = 0.95, endSpeed = 1.08 },
 		lightning = { id = "rbxassetid://9120729973", volume = 0.9, speed = 0.92, endSpeed = 1.08, skip = 0.1 }, -- raio da Fúria
 		crateBreak = { id = "rbxassetid://9120801590", volume = 0.8 },
+		crateCrack = { id = "rbxassetid://9120801590", volume = 0.35, speed = 1.5, endSpeed = 1.8 }, -- um pedaço se solta
+		crateLand = { id = "rbxassetid://9113535176", volume = 1.2, speed = 0.6 }, -- chega do céu
 	} :: { [string]: Settings },
 })

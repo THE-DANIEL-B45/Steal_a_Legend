@@ -25,6 +25,7 @@ local Creatures = {}
 local window: Kit.Window
 local slotsLabel: TextLabel
 local incomeLabel: TextLabel
+local followBest: MenuKit.Button
 local state: Types.PlayerState?
 local drawn = "" -- o que está na tela; a renda chega a cada segundo e não deve refazer a lista
 local eggLabels: { { label: TextLabel, egg: Types.Egg } } = {}
@@ -46,7 +47,7 @@ local function addRow(theme: MenuKit.Theme, item: Types.Item?): Frame
 	if item then
 		itemTile(plate, item, ROW_HEIGHT - 16, Vector2.new(8, 8))
 		MenuKit.text(plate, ItemText.title(item), {
-			size = Vector2.new(330, 44),
+			size = Vector2.new(318, 44),
 			at = Vector2.new(116, 6),
 			max = 36,
 			colors = NameTagConfig.rarities[if item.kind == "creature"
@@ -60,25 +61,36 @@ end
 
 local function addChips(plate: Frame, creature: Types.Creature)
 	local income = Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
-	local chips = {
-		{ text = `${Format.number(income)}/s`, icon = MenuKit.icons.money, theme = "night", width = 146 },
-		{ text = `x{Formulas.followerMultiplier(creature)}`, icon = MenuKit.icons.velocidade, theme = "night", width = 104 },
-		{ text = creature.quality, theme = NameTagConfig.qualities[creature.quality], width = 122 },
-	}
+	local left = 116
+	local function add(text: string, icon: string, width: number)
+		MenuKit.chip(plate, text, {
+			size = Vector2.new(width, 42),
+			at = Vector2.new(left, 58),
+			theme = "night",
+			icon = icon,
+			max = 26,
+		})
+		left += width + 8
+	end
+	add(`${Format.number(income)}/s`, MenuKit.icons.money, 200)
+	add(Format.number(Formulas.creatureDamage(creature)), MenuKit.icons.damage, 170)
+	add(`x{Formulas.followerMultiplier(creature)}`, MenuKit.icons.velocidade, 160)
+
+	-- Qualidade e modificador ao lado do nome.
+	MenuKit.chip(plate, creature.quality, {
+		size = Vector2.new(112, 36),
+		at = Vector2.new(442, 12),
+		theme = NameTagConfig.qualities[creature.quality],
+		max = 21,
+	})
 	local modifier = NameTagConfig.modifiers[creature.modifier]
 	if modifier then
-		table.insert(chips, { text = creature.modifier, theme = modifier.colors, width = 122 })
-	end
-	local left = 116
-	for _, chip in chips :: { any } do
-		MenuKit.chip(plate, chip.text, {
-			size = Vector2.new(chip.width, 38),
-			at = Vector2.new(left, 58),
-			theme = chip.theme,
-			icon = chip.icon,
-			max = 22,
+		MenuKit.chip(plate, creature.modifier, {
+			size = Vector2.new(108, 36),
+			at = Vector2.new(562, 12),
+			theme = modifier.colors,
+			max = 21,
 		})
-		left += chip.width + 8
 	end
 end
 
@@ -167,6 +179,14 @@ local function draw(force: boolean)
 	slotsLabel.Text = `{usedSlots} / {openSlots}`
 	-- A renda total tem os multiplicadores do jogador; a de cada criatura, não.
 	incomeLabel.Text = `${Format.number(current.incomePerSecond)}/s`
+	local best = Formulas.bestFollower(current.items, current.followerId)
+	local alreadyBest = best ~= nil and best.id == current.followerId
+	followBest.set(
+		"Melhor seguidor",
+		if best and not alreadyBest then "teal" else "gray",
+		best ~= nil and not alreadyBest,
+		if alreadyBest then MenuKit.icons.check else MenuKit.icons.paw
+	)
 	for slot = 1, openSlots do
 		addSlot(slot, bySlot[slot], current.followerId)
 	end
@@ -208,24 +228,37 @@ function Creatures.start()
 		icon = MenuKit.icons.house,
 		max = 28,
 	})
-	local footer = window.footer :: Frame
-	incomeLabel = MenuKit.chip(footer, "", {
-		size = Vector2.new(330, 60),
-		at = Vector2.new(16, 12),
+	incomeLabel = MenuKit.chip(window.header, "", {
+		size = Vector2.new(210, 50),
+		at = Vector2.new(SIZE.X - 464, 17),
 		theme = "night",
 		icon = MenuKit.icons.money,
-		max = 34,
+		max = 28,
 	})
+	local footer = window.footer :: Frame
+	local buttonSize = Vector2.new((SIZE.X - 48) / 2, 64)
 	MenuKit.button(footer, {
 		name = "EquipBest",
-		size = Vector2.new(SIZE.X - 378, 64),
-		at = Vector2.new(362, 10),
+		size = buttonSize,
+		at = Vector2.new(16, 10),
 		theme = "green",
 		text = "Equipar melhores",
 		icon = MenuKit.icons.treadmill,
 		max = 34,
 		onActivated = function()
 			request("EquipBest")
+		end,
+	})
+	followBest = MenuKit.button(footer, {
+		name = "FollowBest",
+		size = buttonSize,
+		at = Vector2.new(32 + buttonSize.X, 10),
+		theme = "teal",
+		text = "Melhor seguidor",
+		icon = MenuKit.icons.paw,
+		max = 34,
+		onActivated = function()
+			request("FollowBest")
 		end,
 	})
 end

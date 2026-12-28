@@ -117,10 +117,6 @@ function ModelService.createCreature(creatureId: string, modifier: string?): Mod
 	return model
 end
 
-function ModelService.createCrate(): Model
-	return build("Crate", ModelShapes.crate, 1)
-end
-
 -- A cabeça é um modelo à parte, para o cliente abaixá-la.
 function ModelService.createBoss(): Model
 	local boss = ModelShapes.boss

@@ -327,6 +327,48 @@ local function equipBest(player: Player): Types.Result
 	return { ok = true }
 end
 
+-- A melhor seguidora passa a seguir. Da mochila, vai para um slot vazio ou troca com a de menor renda.
+local function followBest(player: Player): Types.Result
+	local data = services.DataService.get(player)
+	if not data or not displays[player] then
+		return fail("Seu progresso ainda está carregando.")
+	end
+	local best = Formulas.bestFollower(data.items, data.followerId)
+	if not best then
+		return fail("Você ainda não tem criaturas.")
+	end
+	if not best.slot then
+		local slot: number? = nil
+		for index = 1, getOpenSlots(player, data) do
+			if not findInSlot(data, index) then
+				slot = index
+				break
+			end
+		end
+		if not slot then
+			local weakest: Types.Creature? = nil
+			for _, item in data.items do
+				if item.kind == "creature" and item.slot and (not weakest or getIncome(item) < getIncome(weakest)) then
+					weakest = item
+				end
+			end
+			if not weakest then
+				return fail("Seus slots estão com ovos. Espere um chocar.")
+			end
+			slot = weakest.slot
+			removeFromSlot(player, data, weakest)
+		end
+		best.slot = slot
+		showItem(player, best)
+	end
+	if data.followerId ~= best.id then
+		changeFollower(player, data, best.id)
+	end
+	services.DataService.markChanged(player)
+	syncTools(player, data)
+	return { ok = true }
+end
+
 local function isNearCounter(player: Player, counter: BasePart): boolean
 	return isNear(player, counter.Position, EconomyConfig.shopDistance + EconomyConfig.shopTolerance)
 end
@@ -429,6 +471,7 @@ function TempleService.start()
 	bindRemote("SetFollower", setFollower)
 	bindRemote("StoreCreature", storeCreature)
 	bindRemote("EquipBest", equipBest)
+	bindRemote("FollowBest", followBest)
 	bindRemote("SellItem", sellItem)
 	bindRemote("FuseCreatures", fuseCreatures)
 	bindRemote("BuySlots", buySlots)

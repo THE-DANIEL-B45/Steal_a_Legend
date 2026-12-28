@@ -14,6 +14,7 @@ local Types = require(Shared.Types)
 
 local Kit = require(script.Parent.Kit)
 local Toast = require(script.Parent.Toast)
+local itemTile = require(script.Parent:WaitForChild("itemTile"))
 local createPhoto = require(script.Parent:WaitForChild("createPhoto"))
 local listCreatures = require(script.Parent.listCreatures)
 local request = require(script.Parent.request)
@@ -22,6 +23,7 @@ local COLUMNS = 3
 local CELL_HEIGHT = 132
 local PHOTO_HEIGHT = 58
 local CELL_TEXT = 13
+local TILE = 84 -- foto na lista
 local FOOTER_HEIGHT = 92
 local BUTTON_HEIGHT = 46
 local WARNING = "Cuidado: a troca é irreversível"
@@ -111,6 +113,13 @@ local function drawOffers(current: Types.TradeStatus)
 	drawSide(`{current.partnerName} dá`, current.theirs, current.theirConfirmed)
 end
 
+-- Linha da lista, com a foto da criatura.
+local function addRow(creature: Types.Creature, details: string, buttons: { Kit.RowButton }): TextLabel
+	local label, row = Kit.row(list, ItemText.title(creature), details, buttons, TILE + Kit.gap * 2)
+	itemTile(row, creature, TILE)
+	return label
+end
+
 local function drawList(current: Types.TradeStatus, data: Types.PlayerState)
 	local offered: { [string]: boolean } = {}
 	for _, creature in current.mine do
@@ -147,12 +156,12 @@ local function drawList(current: Types.TradeStatus, data: Types.PlayerState)
 				then "Criatura exclusiva: não pode ser trocada."
 				else `{current.partnerName} só pode receber até a região {current.partnerLimit}, `
 					.. `{RegionConfig[current.partnerLimit].name}.`
-			local label = Kit.row(list, ItemText.title(creature), `{details}\n{reason}`, {})
+			local label = addRow(creature, `{details}\n{reason}`, {})
 			label.TextColor3 = Kit.colors.lose
 			continue
 		end
 		local isOffered = offered[creature.id] == true
-		Kit.row(list, ItemText.title(creature), details, {
+		addRow(creature, details, {
 			{
 				text = if isOffered then "Tirar" else "Oferecer",
 				color = if isOffered then Kit.colors.danger else Kit.colors.button,
