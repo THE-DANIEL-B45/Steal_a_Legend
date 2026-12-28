@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage.Shared
 local CreatureMeshConfig = require(Shared.Config.CreatureMeshConfig)
 local CreatureRig = require(Shared.CreatureRig)
+local ModifierLook = require(Shared.ModifierLook)
 
 local LOAD_ATTEMPTS = 2 -- o servidor espera por elas antes de abrir
 
@@ -57,6 +58,9 @@ local function build(creatureId: string, config: CreatureMeshConfig.CreatureMesh
 	end
 	root.CFrame = CFrame.identity
 	CreatureRig.apply(rig, model, CreatureRig.pose(rig, "idle", 0))
+	if config.particles then
+		ModifierLook.addParticles(config.particles, model:FindFirstChild("Body") :: BasePart)
+	end
 	model:SetAttribute("Rig", creatureId) -- client/World/CreatureAnimator
 	return model
 end

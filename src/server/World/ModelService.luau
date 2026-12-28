@@ -13,6 +13,7 @@ local RegionConfig = require(Config.RegionConfig)
 
 local CreatureMeshes = require(script.Parent.CreatureMeshes)
 local ModelShapes = require(script.Parent.ModelShapes)
+local NameTag = require(script.Parent.NameTag)
 local EggLooks = require(ReplicatedStorage.Shared.Eggs.EggLooks)
 local EggShape = require(ReplicatedStorage.Shared.Eggs.EggShape)
 local ModifierLook = require(ReplicatedStorage.Shared.ModifierLook)
@@ -171,7 +172,26 @@ end
 function ModelService.createGuardian(regionId: number): Model
 	local shape = ModelShapes.guardians[regionId]
 	assert(shape, `região sem modelo de guardião: {regionId}`)
-	return build(RegionConfig[regionId].guardian, shape, GuardianConfig.height / shape.height)
+	-- Com o modelo da artista, o servidor só move um ponto invisível: cada cliente anima o corpo (GuardianView).
+	local id = GuardianConfig.models[regionId]
+	local body = id and CreatureMeshes.clone(id)
+	if body then
+		local folder = ReplicatedStorage:FindFirstChild("GuardianModels") or Instance.new("Folder")
+		folder.Name = "GuardianModels"
+		folder.Parent = ReplicatedStorage
+		body.Parent = folder
+		local model = Instance.new("Model")
+		model.Name = RegionConfig[regionId].guardian
+		local root = (body.PrimaryPart :: BasePart):Clone()
+		root.Parent = model
+		model.PrimaryPart = root
+		NameTag.addToGuardian(body, regionId) -- a altura muda com a animação, em GuardianView
+		model:SetAttribute("Rig", id)
+		return model
+	end
+	local model = build(RegionConfig[regionId].guardian, shape, GuardianConfig.height / shape.height)
+	NameTag.addToGuardian(model, regionId)
+	return model
 end
 
 return ModelService

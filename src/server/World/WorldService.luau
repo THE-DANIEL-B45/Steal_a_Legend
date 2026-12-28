@@ -46,7 +46,6 @@ local COLORS = {
 	board = Color3.fromRGB(35, 38, 48),
 	line = Color3.fromRGB(80, 255, 120),
 	nest = Color3.fromRGB(110, 80, 50),
-	guardianNest = Color3.fromRGB(120, 50, 50),
 	night = Color3.fromRGB(30, 30, 60),
 }
 
@@ -404,14 +403,13 @@ local function buildCorridor(parent: Instance)
 			nest:SetAttribute("RegionId", regionId)
 			CollectionService:AddTag(nest, "EggNest")
 		end
-		local guardianNest = block(
-			folder,
-			"GuardianNest",
-			Vector3.new(14, 0.2, 14),
-			WorldService.getGuardianCFrame(regionId),
-			COLORS.guardianNest
-		)
-		guardianNest.CanCollide = false
+		-- Também só marca o lugar. A cama existe nas regiões com guardianNest em shared/Eggs.
+		local bed = block(folder, "GuardianNest", Vector3.new(14, 0.2, 14), WorldService.getGuardianCFrame(regionId), COLORS.nest)
+		bed.CanCollide = false
+		bed.Transparency = 1
+		bed:SetAttribute("RegionId", regionId)
+		bed:SetAttribute("Guardian", true)
+		CollectionService:AddTag(bed, "EggNest")
 		folder:SetAttribute("GuardianCFrame", WorldService.getGuardianCFrame(regionId)) -- client/World/GuardianSigns
 	end
 

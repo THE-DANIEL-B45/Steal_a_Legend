@@ -178,7 +178,6 @@ local creatures: { [string]: Shape } = {
 		},
 	},
 
-	-- Provisória, até o modelo da artista.
 	fada_das_trevas = {
 		palette = {
 			body = rgb(45, 42, 55),

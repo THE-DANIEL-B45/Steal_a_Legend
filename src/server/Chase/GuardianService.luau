@@ -51,6 +51,7 @@ type Guardian = {
 	charge: Charge.Charge?,
 	volleys: { any }, -- ataques de RUNNING_ABILITIES em andamento
 	nextAbilityAt: number, -- os.clock()
+	restUntil: number, -- os.clock(); parado enquanto a animação do golpe termina
 }
 
 local GuardianService = {}
@@ -151,6 +152,9 @@ end
 -- Golpe do próprio guardião ou da habilidade dele, e não de um raio.
 local function attack(guardian: Guardian, run: Run, direction: Vector3)
 	guardian.model:SetAttribute("AttackedAt", os.clock())
+	if GuardianConfig.models[guardian.regionId] then
+		guardian.restUntil = os.clock() + GuardianConfig.attackSeconds
+	end
 	hit(run, direction)
 end
 
@@ -262,7 +266,7 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 end
 
 local function update(guardian: Guardian, dt: number)
-	if guardian.state == "asleep" then
+	if guardian.state == "asleep" or os.clock() < guardian.restUntil then
 		return
 	end
 	if not guardian.current then
@@ -304,6 +308,7 @@ function GuardianService.start()
 			charge = nil,
 			volleys = {},
 			nextAbilityAt = 0,
+			restUntil = 0,
 		}
 		guardian.model:SetAttribute("RegionId", regionId)
 		goToSleep(guardian)

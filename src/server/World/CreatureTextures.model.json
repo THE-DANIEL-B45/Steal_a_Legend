@@ -45,6 +45,42 @@
         "EmissiveMaskContent": "rbxassetid://91291466646598",
         "EmissiveStrength": 0
       }
+    },
+    {
+      "name": "pegaso",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://113687232407689",
+        "EmissiveMaskContent": "rbxassetid://113687232407689",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "unicornio",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://124210475415552",
+        "EmissiveMaskContent": "rbxassetid://124210475415552",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "fada_das_trevas",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://87198631740660",
+        "EmissiveMaskContent": "rbxassetid://87198631740660",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "ent_ancestral",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://74677421394023",
+        "EmissiveMaskContent": "rbxassetid://74677421394023",
+        "EmissiveStrength": 0
+      }
     }
   ]
 }

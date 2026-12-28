@@ -97,7 +97,6 @@ if theme and nearZ <= 0 then
 	-- Bonecos: guardião, ovos e um jogador, só para conferir o espaço.
 	local region = -nearZ / 90 + 1
 	local guardian = CFrame.new(if region % 2 == 1 then -30 else 30, 0, nearZ - 58)
-	box("GuardianNest", Vector3.new(14, 0.2, 14), guardian.Position + Vector3.yAxis * 0.1, Color3.fromRGB(120, 50, 50))
 	box("Guardian", Vector3.new(8, 14, 6), guardian.Position + Vector3.yAxis * 7, Color3.fromRGB(150, 150, 150)).Transparency = 0.5
 	for index = 0, 5 do
 		local spot = guardian * CFrame.Angles(0, math.rad((index / 5 - 0.5) * 200), 0) * CFrame.new(0, 0, 14)

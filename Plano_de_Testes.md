@@ -400,6 +400,30 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Aparência, tamanho, altura do voo e animações do Grifo.
 - [ ] [Você] O ataque das criaturas num caixote de verdade e no chefe.
 
+## Pégaso da artista (28/12/2026)
+- [x] [Claude] De pé na base, com os quatro modificadores; voando ao seguir; investida com anel de vento, encostando num bloco do tamanho do caixote; na mão, na barra de itens e no Índice.
+- [ ] [Você] Aparência, tamanho, altura do voo e animações do Pégaso.
+
+## Unicórnio da artista (28/12/2026)
+- [x] [Claude] Na base, com os quatro modificadores; correndo ao seguir; magia do chifre, encostando num bloco do tamanho do caixote; na mão e na barra de itens.
+- [ ] [Você] Aparência, tamanho e animações do Unicórnio.
+
+## Fada das Trevas da artista (28/12/2026)
+- [x] [Claude] Na base, com os quatro modificadores; voando ao seguir; bola negra com onda, encostando num bloco do tamanho do caixote; fumaça; na mão, na barra de itens e no Índice.
+- [ ] [Você] Aparência, tamanho, fumaça e animações da Fada das Trevas.
+
+## Ent Ancestral da artista (28/12/2026)
+- [x] [Claude] Dormindo no ninho, despertando, correndo atrás do ladrão, golpeando, voltando e dormindo de novo.
+- [x] [Claude] Sem o quadrado vermelho nas 7 regiões; ninho de folhas do Ent; nome nos 7 guardiões, e o do Ent andando com ele.
+- [ ] [Você] O ninho de folhas e as cores dos nomes.
+- [ ] [Você] Aparência, tamanho, passadas e golpe do Ent Ancestral, e se a parada de 0,6 s depois do golpe deixa a região fácil demais.
+- [ ] [Você] O segundo golpe, a noite no meio da perseguição e o Ent Ancestral no celular.
+- [ ] [2+] Dois ladrões seguidos na região 1.
+
+## Criatura gigante ao nascer (28/12/2026)
+- [x] [Claude] Com peças chegando atrasadas do servidor, a criatura nasce do tamanho certo.
+- [ ] [Você] Chocar vários ovos no jogo publicado, sem nenhuma criatura gigante.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:

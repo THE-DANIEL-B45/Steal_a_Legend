@@ -41,6 +41,18 @@ def griffin_wing(side, name):
     }
 
 
+def pegasus_leg(code, name):
+    return {f"Piv_Quadril_{code}": (f"Leg{name}", "Body"), f"Piv_Joelho_{code}": (f"Shin{name}", f"Leg{name}")}
+
+
+def pegasus_wing(name):
+    return {
+        f"Piv_Asa_{name}": (f"Wing{name}", "Body"),
+        f"Piv_Penas_{name}": (f"Feathers{name}", f"Wing{name}"),
+        f"Piv_Ponta_{name}": (f"Tip{name}", f"Wing{name}"),
+    }
+
+
 def horse_leg(code, name):
     return {
         f"Pivo_Quadril_{code}": (f"Leg{name}", "Body"),
@@ -49,19 +61,48 @@ def horse_leg(code, name):
     }
 
 
+<<<<<<< HEAD
 def chimera_leg(code, name):
     return {
         f"{code}_Leg": (f"Leg{name}", "Body"),
         f"{code}_Lower_Leg": (f"Shin{name}", f"Leg{name}"),
         f"{code}_Paw": (f"Paw{name}", f"Shin{name}"),
     }
+=======
+# Pivôs que são as próprias malhas: o nome no jogo é o do Blender sem os "_".
+def mesh_pivots(tree, parent=None):
+    pivots = {}
+    for name, children in tree.items():
+        game = name.replace("_", "")
+        pivots[name] = (game, parent)
+        pivots.update(mesh_pivots(children, game))
+    return pivots
+
+
+# O braço de árvore do ataque fica recolhido dentro do corpo no resto do tempo.
+def guardian_tree():
+    limb = lambda *names: {names[0]: limb(*names[1:])} if names else {}
+    body = {name: {} for name in ("Belt", "Center_Panel", "Cloak_Back", "Cloak_Back_Fold", "Cloak_Cowl",
+                                  "Cloak_Shoulders", "Robe_Black", "Robe_Green", "Tree_Upper_Arm", "Tree_Forearm")}
+    body["Hood"] = {f"{part}_{side}": {} for side in ("Left", "Right")
+                    for part in ("Antler", "Eye", "Eyelid", "Angry_Brow")}
+    for side in ("Left", "Right"):
+        body.update(limb(f"{side}_Thigh", f"{side}_Shin", f"{side}_Root_Foot"))
+        body.update(limb(f"{side}_Upper_Arm", f"{side}_Forearm", f"{side}_Hand", *(["Lantern"] if side == "Left" else [])))
+    body["Tree_Wrist"] = limb("Tree_Thumb_1", "Tree_Thumb_2", "Tree_Thumb_3")
+    for i in range(1, 5):
+        body["Tree_Wrist"].update(limb(f"Tree_Palm_{i}", *(f"Tree_Finger_{i}_{j}" for j in range(1, 4))))
+    return {"Torso": body}
+>>>>>>> 730d57ba5c0ea99385450ced8b58bebf705b74b1
 
 
 # pivots: pivô no Blender -> (nome no jogo, pivô pai no jogo), com os pais antes dos filhos.
 # actions: ação -> (nome no jogo, repete, quadros entre amostras). "idle" é a da base; "look", opcional, é a de
-# quem segue o jogador e está parado; "stop", opcional, toca uma vez entre "move" e a parada.
+# quem segue o jogador e está parado; "stop", opcional, toca uma vez entre "move" e a parada;
+# "wake" é a do guardião que acorda.
 # O .luau precisa ficar abaixo de 200 mil caracteres, o limite de um script: aumente os quadros entre amostras.
 # palette: o modelo só tem cores nos materiais; o exportador cria a imagem da paleta (build/fada/<id>_paleta.png).
+# glow: imagem de brilho a ignorar; no jogo cada criatura tem uma textura só.
 # effects: objeto do ataque -> nome no jogo. Só a posição e a escala; o cliente desenha.
 # elbows: pivô do cotovelo -> pivô do ombro. A malha do braço, que dobra, é cortada na altura do cotovelo.
 # lids: pálpebra que o exportador cria -> (objeto no Blender, lado que fica ou None, lugar dentro da cabeça onde se
@@ -181,6 +222,7 @@ CREATURES = {
         "effects": {},
         "elbows": {},
     },
+<<<<<<< HEAD
     "quimera": {
         "pivots": {
             "Main_Lion_Body": ("Body", None),
@@ -206,10 +248,31 @@ CREATURES = {
         "actions": {
             "1_Parada": ("idle", True, 4),
             "3_Correndo": ("move", True, 1),
+=======
+    "pegaso": {
+        "pivots": {
+            "Piv_Corpo": ("Body", None),
+            "Piv_Cabeca": ("Head", "Body"),
+            "Piv_Orelha_Left": ("EarLeft", "Head"),
+            "Piv_Orelha_Right": ("EarRight", "Head"),
+            "Piv_Cauda": ("Tail", "Body"),
+            **pegasus_wing("Left"),
+            **pegasus_wing("Right"),
+            **pegasus_leg("Front_Left", "FrontLeft"),
+            **pegasus_leg("Front_Right", "FrontRight"),
+            **pegasus_leg("Hind_Left", "RearLeft"),
+            **pegasus_leg("Hind_Right", "RearRight"),
+        },
+        "actions": {
+            "1_Parada": ("idle", True, 4),
+            "2_Voando": ("move", True, 1),
+            "3_Pairando": ("look", True, 2),
+>>>>>>> 730d57ba5c0ea99385450ced8b58bebf705b74b1
             "4_Ataque": ("attack", False, 1),
         },
         "effects": {},
         "elbows": {},
+<<<<<<< HEAD
         "lids": {
             "Lion_Lids": ("Lion_Lids_Closed", None, (0, 0.8, 0.2)),
             "Goat_Lid_L": ("Goat_Lids_Closed", (0.292, 0.956, 0), (-0.064, -0.21, 0)),
@@ -218,6 +281,65 @@ CREATURES = {
             "Snake_Lid_R": ("Snake_Lids_Closed", (0.692, -0.722, 0), (-0.152, 0.159, -0.06)),
         },
         "glow": "CH_Glow",
+=======
+        "palette": True,
+    },
+    "unicornio": {
+        "pivots": {
+            "Anim_Corpo": ("Body", None),
+            "Pivo_Respiracao": ("Chest", "Body"),
+            "Pivo_Pescoco": ("Neck", "Body"),
+            "Pivo_Cabeca": ("Head", "Neck"),
+            "Pivo_Mandibula": ("Jaw", "Head"),
+            "Pivo_Orelha_L": ("EarLeft", "Head"),
+            "Pivo_Orelha_R": ("EarRight", "Head"),
+            "Pivo_Crina": ("Mane", "Neck"),
+            "Pivo_Cauda": ("Tail", "Body"),
+            **horse_leg("FL", "FrontLeft"),
+            **horse_leg("FR", "FrontRight"),
+            **horse_leg("RL", "RearLeft"),
+            **horse_leg("RR", "RearRight"),
+        },
+        "actions": {
+            "2_Idle_na_Base": ("idle", True, 4),
+            "1_Idle": ("look", True, 4),
+            "3_Correndo": ("move", True, 1),
+            "4_Ataque": ("attack", False, 1),
+        },
+        "effects": {"Orbe_Brilho": "orb"},
+        "elbows": {},
+    },
+    "fada_das_trevas": {
+        "pivots": {
+            "Anim_Corpo": ("Body", None),
+            "Pivo_Cabeca": ("Head", "Body"),
+            "Pivo_Braco_PosX": ("ArmLeft", "Body"),
+            "Pivo_Braco_NegX": ("ArmRight", "Body"),
+            "Pivo_Asa_PosX": ("WingLeft", "Body"),
+            "Pivo_Asa_NegX": ("WingRight", "Body"),
+        },
+        "actions": {
+            "1_Idle_na_Base": ("idle", True, 3),
+            "2_Voando": ("move", True, 3),
+            "3_Idle_Parada": ("look", True, 3),
+            "4_Ataque": ("attack", False, 2),
+        },
+        "effects": {"Orbe_Negro": "orb", "Onda_Sombria": "wave"},
+        "elbows": {},
+        "glow": "Dark_Mystic_Fairy_Glow",
+    },
+    "ent_ancestral": {
+        "pivots": mesh_pivots(guardian_tree()),
+        "actions": {
+            "1_Dormindo": ("idle", True, 8),
+            "0_Original": ("look", True, 48),
+            "2_Despertando": ("wake", False, 1),
+            "3_Correndo": ("move", True, 1),
+            "4_Ataque": ("attack", False, 1),
+        },
+        "effects": {f"Falling_Leaf_{i}": f"leaf{i}" for i in range(1, 9)},
+        "elbows": {},
+>>>>>>> 730d57ba5c0ea99385450ced8b58bebf705b74b1
     },
 }
 CONFIG = CREATURES[CREATURE]
@@ -455,9 +577,18 @@ def add_piece(pieces, mesh):
         pieces.append(piece)
 
 
+for material in bpy.data.materials if CONFIG.get("glow") else ():
+    for node in list(material.node_tree.nodes) if material.node_tree else ():
+        if node.type == "TEX_IMAGE" and node.image and node.image.name == CONFIG["glow"]:
+            material.node_tree.nodes.remove(node)
+
 meshes = {pivot: [] for pivot in PIVOTS}
 for source in list(objects):
+<<<<<<< HEAD
     owner = source  # um pivô pode ser a própria malha
+=======
+    owner = source
+>>>>>>> 730d57ba5c0ea99385450ced8b58bebf705b74b1
     while owner and owner.name not in PIVOTS:
         owner = owner.parent
     # Escala zero: efeitos que só aparecem durante a animação.

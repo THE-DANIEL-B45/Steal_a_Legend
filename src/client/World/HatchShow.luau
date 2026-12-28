@@ -72,12 +72,23 @@ local function getRest(slot: number): CFrame?
 	return if pad and pad:IsA("BasePart") then pad.CFrame * CFrame.new(0, pad.Size.Y / 2, 0) else nil
 end
 
+-- As peças podem chegar em quadros diferentes, e ScaleTo erra o tamanho das que chegam depois dele.
+local function isComplete(model: Model): boolean
+	local count = 0
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") then
+			count += 1
+		end
+	end
+	return model.PrimaryPart ~= nil and count >= (model:GetAttribute("PartCount") :: number? or math.huge)
+end
+
 local function waitForModel(id: string): Model?
 	local folder = Workspace:WaitForChild("TempleItems")
 	local deadline = os.clock() + MODEL_WAIT
 	repeat
 		for _, model in folder:GetChildren() do
-			if model:IsA("Model") and model:GetAttribute("ItemId") == id and model.PrimaryPart then
+			if model:IsA("Model") and model:GetAttribute("ItemId") == id and isComplete(model) then
 				return model
 			end
 		end

@@ -18,7 +18,7 @@ st = bpy.data.collections.new('HH_Studio')
 sc.collection.children.link(st)
 
 T = V((0, .06, .75))
-AZ = {'HERO': 28, 'FRONT': 0, 'SIDE': 90, 'BACK': 180}
+AZ = {'HERO': 21, 'FRONT': 0, 'SIDE': 90, 'BACK': 180}
 cams = {}
 for n, az in AZ.items():
     a = math.radians(az)
@@ -37,7 +37,7 @@ for n, az in AZ.items():
 
 rig = bpy.data.objects.new('Light_Rig', None)
 st.objects.link(rig)
-for n, e, rot, ang in (('Key', 2.7, (48, 0, -32), 12), ('Fill', .7, (62, 0, 48), 40), ('Rim', 1.3, (-55, 0, 20), 20)):
+for n, e, rot, ang in (('Key', 2.5, (46, 0, -30), 18), ('Fill', .8, (62, 0, 48), 40), ('Rim', 1.3, (-55, 0, 20), 20)):
     ld = bpy.data.lights.new('HH_' + n, 'SUN')
     ld.energy = e
     ld.angle = math.radians(ang)
@@ -58,8 +58,8 @@ sc.world = w
 if not w.node_tree:
     w.use_nodes = True
 bg = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND')
-bg.inputs[0].default_value = (.80, .85, .93, 1)
-bg.inputs[1].default_value = .55
+bg.inputs[0].default_value = (.90, .88, .92, 1)
+bg.inputs[1].default_value = .62
 
 sc.render.engine = 'CYCLES'
 try:

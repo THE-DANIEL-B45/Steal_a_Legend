@@ -689,7 +689,25 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Tamanho do Grifo | 2,2 studs por unidade do Blender, 5 de altura e 7 de asa a asa | [TESTAR] |
 | Altura do voo do Grifo (`flyHeight`) | 1 stud, mais 1,2 da animação; as outras voam a 3 | [TESTAR] |
 | Ataque do Grifo (`TalonStrike`) | 3 riscos aos 0,36 s e 8 penas aos 0,42 s | [TESTAR] |
-| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4 | [TESTAR] Para o golpe não sair dentro do caixote |
+| Modelo do Pégaso | asset 123304325805739, textura 113687232407689 | Enviado em 28/12/2026 |
+| Tamanho do Pégaso | 2,1 studs por unidade do Blender, 4,8 de altura | [TESTAR] |
+| Altura do voo do Pégaso (`flyHeight`) | 1 stud, mais 1,4 da animação | [TESTAR] |
+| Ataque do Pégaso (`SkyCharge`) | Anel de vento e 8 penas aos 0,36 s | [TESTAR] |
+| Modelo do Unicórnio | asset 136306865233767, textura 124210475415552 | Enviado em 28/12/2026 |
+| Tamanho do Unicórnio | 2,1 studs por unidade do Blender, 4,9 de altura | [TESTAR] |
+| Ataque do Unicórnio (`HornMagic`) | Tamanho e caminho da bola vêm da animação; 12 estilhaços em 6 cores | Arquivo da artista; os estilhaços são [TESTAR] |
+| Modelo da Fada das Trevas | asset 121051171175156, textura 87198631740660 | Enviado em 28/12/2026 |
+| Tamanho da Fada das Trevas | 2,8 studs por unidade do Blender, 4,3 de altura, como a Fada | [TESTAR] |
+| Fumaça da Fada das Trevas (`particles`) | 9 por segundo, 2 studs, 2 s | [TESTAR] |
+| Ataque da Fada das Trevas (`DarkOrb`) | Tamanho e caminho da bola e da onda vêm da animação; 9 cacos | Arquivo da artista; os cacos são [TESTAR] |
+| Modelo do Ent Ancestral (guardião da região 1) | asset 122489434848513, textura 74677421394023 | Enviado em 28/12/2026 |
+| Tamanho do Ent Ancestral | 4,3 studs por unidade do Blender, 15 de altura, como `GuardianConfig.height` | [TESTAR] |
+| Cama do Ent Ancestral | Ninho de folhas, 7,7 studs de raio (`guardianNest` em `shared/Eggs/Forest`) | Pedido do dono; os outros guardiões ainda não têm |
+| Nome dos guardiões (`NameTagConfig`) | 2,6 studs de altura, visível a até 150 studs; cores por região em `guardians` | [TESTAR] |
+| Parada do Ent Ancestral depois do golpe (`attackSeconds`) | 0,6 s | [TESTAR] Para a animação do golpe terminar |
+| Passada do Ent Ancestral (`GuardianView`) | Ritmo da artista a 28 studs/s, de 0,8x a 1,7x | [TESTAR] |
+| Golpe do Ent Ancestral (`RootSlam`) | Caminho das folhas vem da animação; o anel de terra é nosso | O anel é [TESTAR] |
+| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8 | [TESTAR] Para o golpe não sair dentro do caixote |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 
