@@ -264,6 +264,15 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] A cena no celular: quadros por segundo e enquadramento, deitado e em pé.
 - [ ] [2+] Entrar em um servidor com outros jogadores, e durante o Eclipse.
 
+## Animações do personagem (27/12/2026)
+- [x] [Claude] Corrida, pulo e os três golpes em sequência, parado e correndo.
+- [x] [Claude] Com 2 jogadores: o outro vê o golpe, e quem apanha cai e se levanta.
+- [x] [Você] Os golpes e o pulo.
+- [x] [Você] A corrida nova, no lugar da que parecia patinação.
+- [ ] [Você] A pose parada neutra.
+- [ ] [Você] A corrida com a Velocidade no máximo (5x).
+- [ ] [Você] O golpe com um ovo na outra mão.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.

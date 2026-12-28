@@ -625,4 +625,6 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 1. **O Ent só alcança quem para ou erra o caminho.** Todos começam com 5 de Velocidade, que já é o requisito da região 1. Isso garante a primeira fuga para quem continua correndo.
 2. **Ovos das últimas regiões demoram.** Para testá-los no Studio, use `hatchSlot` (`Comandos_de_Teste.md`).
 
+Animações do personagem (`AnimationConfig`), 27/12/2026: corrida 616117076, caminhada 616122287, pulo 18537367238, queda 616108001 e parado 18537376492 e 18537371272, todas oficiais do Roblox. Golpes do bastão de 0,36 a 0,58 s, mais 0,22 s para voltar; travada de 0,07 s ao acertar [TESTAR]. O alcance e a recarga não mudaram.
+
 Cena de entrada (`EntranceConfig`), 27/12/2026: cerca de 12 s (`seconds`, uma duração por parte), rasgo de 120 x 62 studs a 92 studs de altura, céu do paraíso 300 studs atrás dele, mão de Zeus em escala 1,4, queda de 1,1 s, 2 s de pose enquanto a energia sai do corpo, explosão de 34 studs, marca preta de 17 studs que fica 9 s e some em 4 s [TESTAR]. Sons (`entrance*`, em `SoundConfig`): harpa da APM Music e efeitos da Pro Sound Effects, ainda não aprovados pelo dono.

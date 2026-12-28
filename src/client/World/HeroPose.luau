@@ -4,7 +4,9 @@
 -- desenhado, a partir da junta do quadril. Um avatar R6 cai em pé, porque não tem joelhos nem cotovelos.
 local RunService = game:GetService("RunService")
 
-type Joint = { object: any, from: string, to: string, c0: CFrame, c1: CFrame }
+local BodyJoints = require(script.Parent:WaitForChild("BodyJoints"))
+
+type Joint = BodyJoints.Joint
 type Pose = { [string]: CFrame } -- pela peça que a junta move
 
 export type Hero = {
@@ -26,37 +28,6 @@ local HeroPose = {}
 
 local function turn(x: number, y: number?, z: number?): CFrame
 	return CFrame.Angles(math.rad(x), math.rad(y or 0), math.rad(z or 0))
-end
-
--- Em ordem, da raiz para as pontas.
-local function getJoints(character: Model): { Joint }
-	local all: { Joint } = {}
-	for _, object: any in character:GetDescendants() do
-		local a, b, c0, c1
-		if object:IsA("AnimationConstraint") and object.Attachment0 and object.Attachment1 then
-			a, b = object.Attachment0.Parent, object.Attachment1.Parent
-			c0, c1 = object.Attachment0.CFrame, object.Attachment1.CFrame
-		elseif object:IsA("Motor6D") then
-			a, b, c0, c1 = object.Part0, object.Part1, object.C0, object.C1
-		end
-		if a and b and a.Parent == character and b.Parent == character then
-			table.insert(all, { object = object, from = a.Name, to = b.Name, c0 = c0, c1 = c1 })
-		end
-	end
-	local sorted: { Joint } = {}
-	local reached = { [ROOT] = true }
-	local found = true
-	while found do
-		found = false
-		for _, joint in all do
-			if reached[joint.from] and not reached[joint.to] then
-				reached[joint.to] = true
-				found = true
-				table.insert(sorted, joint)
-			end
-		end
-	end
-	return sorted
 end
 
 -- Onde cada peça fica, em relação à raiz.
@@ -154,7 +125,7 @@ end
 
 -- `ground`: altura do chão, no mundo.
 function HeroPose.start(character: Model, root: BasePart, ground: number): Hero
-	local joints = getJoints(character)
+	local joints = BodyJoints.get(character)
 	local bends = character:FindFirstChild("RightLowerLeg") ~= nil
 	local landed: Pose, feet = {}, 0
 	if bends then

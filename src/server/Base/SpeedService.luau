@@ -14,6 +14,7 @@ local StoreConfig = require(Shared.Config.StoreConfig)
 local Types = require(Shared.Types)
 local bindRemote = require(script.Parent.bindRemote)
 local isStandingOn = require(script.Parent.isStandingOn)
+local setMoveAnimations = require(script.Parent.setMoveAnimations)
 
 local TICK_SECONDS = 0.25
 
@@ -132,8 +133,12 @@ function SpeedService.playerReady(player: Player)
 		characterAdded = player.CharacterAdded:Connect(function(character: Model)
 			character:WaitForChild("Humanoid", 10)
 			SpeedService.refreshWalkSpeed(player)
+			setMoveAnimations(player, character)
 		end),
 	}
+	if player.Character then
+		task.spawn(setMoveAnimations, player, player.Character)
+	end
 	local data = services.DataService.get(player)
 	if data then
 		services.WorldService.setTreadmillLevel(player, data.treadmillLevel)

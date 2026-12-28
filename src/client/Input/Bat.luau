@@ -7,8 +7,9 @@ local request = require(script.Parent.Parent.UI.request)
 local Bat = {}
 
 local function swing(tool: Tool)
-	if request("SwingBat") then
-		-- O script de animação padrão do Roblox lê este valor e toca o golpe.
+	local humanoid = request("SwingBat") and tool.Parent and tool.Parent:FindFirstChildOfClass("Humanoid")
+	if humanoid and humanoid.RigType == Enum.HumanoidRigType.R6 then
+		-- O R15 usa World/BatPose. No R6, o script de animação padrão do Roblox lê este valor e toca o golpe.
 		local animation = Instance.new("StringValue")
 		animation.Name = "toolanim"
 		animation.Value = "Slash"

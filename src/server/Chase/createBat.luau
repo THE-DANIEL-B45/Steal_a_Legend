@@ -123,8 +123,9 @@ local function createBat(level: number): Tool
 	trail.Attachment1 = tip
 	trail.Color = ColorSequence.new(look.trail[1], look.trail[2])
 	trail.LightEmission = if look.shine then 1 else 0.4
-	trail.Transparency = NumberSequence.new(0.15, 1)
-	trail.Lifetime = 0.25
+	trail.Transparency = NumberSequence.new(0.6, 1)
+	trail.Lifetime = 0.16
+	trail.MinLength = 0 -- os golpes são rápidos: sem isto, o rastro sai em quinas
 	trail.FaceCamera = false
 	trail.Enabled = false
 	trail.Parent = handle

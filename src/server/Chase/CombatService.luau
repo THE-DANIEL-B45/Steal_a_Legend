@@ -3,6 +3,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local AnimationConfig = require(ReplicatedStorage.Shared.Config.AnimationConfig)
 local CombatConfig = require(ReplicatedStorage.Shared.Config.CombatConfig)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Types = require(ReplicatedStorage.Shared.Types)
@@ -18,6 +19,7 @@ local down: { [Player]: Model } = {}
 local protectedUntil: { [Player]: number } = {} -- os.clock(); contra o bastão, os raios e os morcegos, não contra guardiões
 local parriedAt: { [Player]: number } = {} -- os.clock() em que levantou a defesa
 local swungAt: { [Player]: number } = {} -- os.clock()
+local swingCount: { [Player]: number } = {}
 local held: { [Player]: { character: Model, release: () -> () } } = {}
 
 function CombatService.init(allServices: Contracts.Services)
@@ -29,6 +31,7 @@ function CombatService.playerRemoving(player: Player)
 	parriedAt[player] = nil
 	protectedUntil[player] = nil
 	swungAt[player] = nil
+	swingCount[player] = nil
 	held[player] = nil
 end
 
@@ -268,6 +271,8 @@ local function swingBat(player: Player): Types.Result
 	end
 	swungAt[player] = now
 	local bat = living.character:FindFirstChildOfClass("Tool") :: Tool
+	swingCount[player] = (swingCount[player] or 0) % #AnimationConfig.swings + 1
+	bat:SetAttribute("Swing", swingCount[player]) -- qual das sequências de golpe
 	bat:SetAttribute("SwungAt", now) -- client/World/BatEffects
 
 	local target, offset = findTarget(player, living.root)
