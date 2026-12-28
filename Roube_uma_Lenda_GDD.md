@@ -625,10 +625,10 @@ Os prompts de criaturas e mapas seguem o arquivo `Guia_Gerador_de_Prompts_3D.md`
 
 **Thumbnail e ícone:** chamativos, com várias versões para testar. São prioridade, pois atraem novos jogadores.
 
-**Modelos da artista no jogo:** a **Fada**, o **Centauro**, o **Basilisco**, a **Mantícora**, o **Grifo** e o **Pégaso** já usam os modelos 3D e as animações deles; as outras criaturas ainda são de blocos.
-- **Parada:** no slot do templo e quando segue o jogador e ele está parado. O Basilisco tem uma para cada caso: enrolado no slot e, ao seguir, esticado e olhando em volta. A Mantícora, ao parar de correr, freia e se senta. O Grifo e o Pégaso ficam de pé no slot e, ao seguir, sempre voando.
+**Modelos da artista no jogo:** a **Fada**, o **Centauro**, o **Basilisco**, a **Mantícora**, o **Grifo**, o **Pégaso** e o **Unicórnio** já usam os modelos 3D e as animações deles; as outras criaturas ainda são de blocos.
+- **Parada:** no slot do templo e quando segue o jogador e ele está parado. O Basilisco tem uma para cada caso: enrolado no slot e, ao seguir, esticado e olhando em volta. A Mantícora, ao parar de correr, freia e se senta. O Grifo e o Pégaso ficam de pé no slot e, ao seguir, sempre voando. O Unicórnio empina de vez em quando no slot.
 - **Voando ou andando:** quando a criatura se move.
-- **Atacando:** uma vez por segundo, enquanto ataca o caixote ou o chefe. A Fada lança uma bola de magia; o Centauro empina e pisa, levantando terra; o Basilisco dá um bote e espirra veneno; a Mantícora se ergue e desce as patas, com três riscos de garra; o Grifo se ergue no ar e desce as garras da frente, soltando penas; o Pégaso investe com a cabeça, abrindo um anel de vento e soltando penas.
+- **Atacando:** uma vez por segundo, enquanto ataca o caixote ou o chefe. A Fada lança uma bola de magia; o Centauro empina e pisa, levantando terra; o Basilisco dá um bote e espirra veneno; a Mantícora se ergue e desce as patas, com três riscos de garra; o Grifo se ergue no ar e desce as garras da frente, soltando penas; o Pégaso investe com a cabeça, abrindo um anel de vento e soltando penas; o Unicórnio junta magia na ponta do chifre e golpeia com ela, com estilhaços nas cores do arco-íris.
 - Na base, o Centauro é um pouco maior que o jogador; ao seguir, continua pequeno.
 - O modificador muda a cor e o brilho da textura do modelo. Se o modelo não carregar, aparece a versão de blocos.
 

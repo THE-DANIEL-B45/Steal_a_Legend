@@ -401,8 +401,12 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] O ataque das criaturas num caixote de verdade e no chefe.
 
 ## Pégaso da artista (28/12/2026)
-- [x] [Claude] De pé na base, com os quatro modificadores; voando ao seguir; investida com anel de vento; no Índice.
+- [x] [Claude] De pé na base, com os quatro modificadores; voando ao seguir; investida com anel de vento, encostando num bloco do tamanho do caixote; na mão, na barra de itens e no Índice.
 - [ ] [Você] Aparência, tamanho, altura do voo e animações do Pégaso.
+
+## Unicórnio da artista (28/12/2026)
+- [x] [Claude] Na base, com os quatro modificadores; correndo ao seguir; magia do chifre, encostando num bloco do tamanho do caixote; na mão e na barra de itens.
+- [ ] [Você] Aparência, tamanho e animações do Unicórnio.
 
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.

@@ -693,7 +693,10 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Tamanho do Pégaso | 2,1 studs por unidade do Blender, 4,8 de altura | [TESTAR] |
 | Altura do voo do Pégaso (`flyHeight`) | 1 stud, mais 1,4 da animação | [TESTAR] |
 | Ataque do Pégaso (`SkyCharge`) | Anel de vento e 8 penas aos 0,36 s | [TESTAR] |
-| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5 | [TESTAR] Para o golpe não sair dentro do caixote |
+| Modelo do Unicórnio | asset 136306865233767, textura 124210475415552 | Enviado em 28/12/2026 |
+| Tamanho do Unicórnio | 2,1 studs por unidade do Blender, 4,9 de altura | [TESTAR] |
+| Ataque do Unicórnio (`HornMagic`) | Tamanho e caminho da bola vêm da animação; 12 estilhaços em 6 cores | Arquivo da artista; os estilhaços são [TESTAR] |
+| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8 | [TESTAR] Para o golpe não sair dentro do caixote |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 

@@ -206,6 +206,31 @@ CREATURES = {
         "elbows": {},
         "palette": True,
     },
+    "unicornio": {
+        "pivots": {
+            "Anim_Corpo": ("Body", None),
+            "Pivo_Respiracao": ("Chest", "Body"),
+            "Pivo_Pescoco": ("Neck", "Body"),
+            "Pivo_Cabeca": ("Head", "Neck"),
+            "Pivo_Mandibula": ("Jaw", "Head"),
+            "Pivo_Orelha_L": ("EarLeft", "Head"),
+            "Pivo_Orelha_R": ("EarRight", "Head"),
+            "Pivo_Crina": ("Mane", "Neck"),
+            "Pivo_Cauda": ("Tail", "Body"),
+            **horse_leg("FL", "FrontLeft"),
+            **horse_leg("FR", "FrontRight"),
+            **horse_leg("RL", "RearLeft"),
+            **horse_leg("RR", "RearRight"),
+        },
+        "actions": {
+            "2_Idle_na_Base": ("idle", True, 4),
+            "1_Idle": ("look", True, 4),
+            "3_Correndo": ("move", True, 1),
+            "4_Ataque": ("attack", False, 1),
+        },
+        "effects": {"Orbe_Brilho": "orb"},
+        "elbows": {},
+    },
 }
 CONFIG = CREATURES[CREATURE]
 PIVOTS = CONFIG["pivots"]

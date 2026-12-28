@@ -54,6 +54,15 @@
         "EmissiveMaskContent": "rbxassetid://113687232407689",
         "EmissiveStrength": 0
       }
+    },
+    {
+      "name": "unicornio",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://124210475415552",
+        "EmissiveMaskContent": "rbxassetid://124210475415552",
+        "EmissiveStrength": 0
+      }
     }
   ]
 }
