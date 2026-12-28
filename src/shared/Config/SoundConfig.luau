@@ -76,7 +76,7 @@ return table.freeze({
 		hatchResult = { id = "rbxassetid://96659579913194", volume = 0.5 }, -- a moldura fecha. De outro usuário (Agrur1i): pode sair do ar
 	} :: { [string]: Settings },
 
-	-- Pelo número da região. O que falta ainda não foi escolhido.
+	-- Pelo número da região.
 	guardians = {
 		-- Ent Ancestral
 		{
@@ -158,9 +158,11 @@ return table.freeze({
 			},
 			music = { id = "rbxassetid://1835322563", volume = 0.8, from = 40 },
 		},
-		-- Jörmungandr. Faltam o despertar e a corrida.
+		-- Jörmungandr
 		{
 			asleep = { everySeconds = 5, notes = { { id = "rbxassetid://9114808927", volume = 1.1, speed = 0.6, skip = 1.8 } } },
+			wake = { { id = "rbxassetid://9116301007", volume = 0.9, speed = 0.6, skip = 0.4 } },
+			run = { everySeconds = 1.1, notes = { { id = "rbxassetid://9125878625", volume = 0.5, speed = 0.7, skip = 0.3 } } },
 			attack = {
 				{ id = "rbxassetid://9119302862", volume = 0.6, speed = 1.2, skip = 3.4 },
 				{ id = "rbxassetid://9113535217", volume = 0.9, speed = 0.8, delay = 0.1 },
