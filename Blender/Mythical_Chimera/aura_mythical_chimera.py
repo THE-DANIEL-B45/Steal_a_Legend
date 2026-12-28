@@ -1,5 +1,5 @@
 """Emerald aura around the Mythical Chimera. Run after build_mythical_chimera.py; running it again replaces only the aura.
-Two soft shells around the whole creature. Only their far side is drawn, so the light stays behind the silhouette
+Two soft shells around each animal (lion, goat, serpent). Only their far side is drawn, so the light stays behind the silhouette
 and never covers the model. The aura is outside Mythical_Chimera_Model, so the FBX does not include it."""
 import bpy, bmesh
 from mathutils import Vector as V
@@ -68,20 +68,31 @@ def material(name, opacity, soft, colour):
     return m
 
 
-# one mesh with the whole creature
-bm = bmesh.new()
-for o in list(bpy.data.collections['Mythical_Chimera_Model'].all_objects):
-    if o.type == 'MESH' and not o.name.startswith('Runes_'):
-        me = o.data.copy()
-        me.transform(o.matrix_world)
-        bm.from_mesh(me)
-        bpy.data.meshes.remove(me)
-whole = bpy.data.meshes.new('MC_Aura_Source')
-bm.to_mesh(whole)
-bm.free()
-tris = {}
-for name, dist, opacity, soft, colour in SHELLS:
-    ob = bpy.data.objects.new(name, whole.copy())
+# one mesh per animal: a single shell would tear between the tail and the legs when the snake rises
+def animal(o):
+    while o:
+        if o.name in ('Serpent_Tail_1', 'Goat_Neck'):
+            return 'Serpent' if o.name == 'Serpent_Tail_1' else 'Goat'
+        o = o.parent
+    return 'Lion'
+
+
+ANIMALS, whole = ('Lion', 'Goat', 'Serpent'), {}
+for a in ANIMALS:
+    bm = bmesh.new()
+    for o in list(bpy.data.collections['Mythical_Chimera_Model'].all_objects):
+        if o.type == 'MESH' and not o.name.startswith('Runes_') and animal(o) == a:
+            me = o.data.copy()
+            me.transform(o.matrix_world)
+            bm.from_mesh(me)
+            bpy.data.meshes.remove(me)
+    whole[a] = bpy.data.meshes.new('MC_Aura_Source_' + a)
+    bm.to_mesh(whole[a])
+    bm.free()
+tris, mats = {}, {s[0]: material(s[0], *s[2:]) for s in SHELLS}
+for shell, dist, a in [(s[0], s[1], a) for s in SHELLS for a in ANIMALS]:
+    name = shell + '_' + a
+    ob = bpy.data.objects.new(name, whole[a].copy())
     col.objects.link(ob)
     for kind, args in (('REMESH', {'mode': 'VOXEL', 'voxel_size': .07}), ('DISPLACE', {'strength': dist, 'mid_level': 0}),
                        ('REMESH', {'mode': 'VOXEL', 'voxel_size': .08}), ('SMOOTH', {'factor': .6, 'iterations': 14}), ('DECIMATE', {'ratio': .22})):
@@ -94,7 +105,7 @@ for name, dist, opacity, soft, colour in SHELLS:
     ob.data = me
     me.name = 'MC_' + name
     me.materials.clear()
-    me.materials.append(material(name, opacity, soft, colour))
+    me.materials.append(mats[shell])
     for p in me.polygons:
         p.use_smooth, p.material_index = True, 0
     ob.parent = root
@@ -109,4 +120,57 @@ for name, at, watts in LIGHTS:                               # green light on th
     ob.location = V(at)
     ob.parent = root
     col.objects.link(ob)
+
+# ---- the aura follows the creature: one bone per joint, each copying its piece, and soft weights between them
+from mathutils.kdtree import KDTree
+JOINTS = ['Lion_Body', 'Lion_Head', 'Goat_Neck', 'Goat_Head'] + ['Serpent_Tail_%d' % i for i in range(1, 14)] + ['Serpent_Head']
+groups = {'Anim_Corpo': [], **{j: [] for j in JOINTS}}
+for o in list(bpy.data.collections['Mythical_Chimera_Model'].all_objects):
+    if o.type == 'MESH':
+        owner = o
+        while owner.name not in groups:
+            owner = owner.parent
+        groups[owner.name] += [o.matrix_world @ v.co for v in o.data.vertices]
+trees = {}
+for j, pts in groups.items():
+    trees[j] = KDTree(len(pts))
+    for i, p in enumerate(pts):
+        trees[j].insert(p, i)
+    trees[j].balance()
+for a in list(bpy.data.armatures):
+    if a.name.startswith('MC_Aura'):
+        bpy.data.armatures.remove(a)
+arm = bpy.data.armatures.new('MC_Aura_Rig')
+rig = bpy.data.objects.new('Aura_Rig', arm)
+col.objects.link(rig)
+bpy.context.view_layer.objects.active = rig
+bpy.ops.object.mode_set(mode='EDIT')
+for j in groups:
+    b = arm.edit_bones.new(j)
+    b.head, b.tail = (0, 0, 0), (0, .2, 0)                    # identity axes, like the pieces
+    b.matrix = bpy.data.objects[j].matrix_world.copy()
+bpy.ops.object.mode_set(mode='OBJECT')
+for j in groups:
+    c = rig.pose.bones[j].constraints.new('COPY_TRANSFORMS')
+    c.target = bpy.data.objects[j]
+rig.hide_render = True
+rig.hide_viewport = True
+for name, a in [(s[0] + '_' + a, a) for s in SHELLS for a in ANIMALS]:
+    ob = bpy.data.objects[name]
+    soft = .30 if a == 'Serpent' else .06                     # the snake bends a lot, so its joints blend more
+    mine = [j for j in groups if (animal(bpy.data.objects[j]) == a)]
+    vg = {j: ob.vertex_groups.new(name=j) for j in mine}
+    for v in ob.data.vertices:
+        d = {j: t.find(v.co)[2] for j, t in trees.items() if j in vg}
+        low = min(d.values())
+        w = {j: (soft / (x - low + soft)) ** 3 for j, x in d.items()}
+        total = sum(w.values())
+        for j, x in w.items():
+            if x / total > .01:
+                vg[j].add([v.index], x / total, 'REPLACE')
+    m = ob.modifiers.new('Aura_Rig', 'ARMATURE')
+    m.object = rig
+    if a == 'Serpent':                                        # irons out the inside of the curve
+        q = ob.modifiers.new('Aura_Smooth', 'SMOOTH')
+        q.factor, q.iterations = .5, 14
 result = tris

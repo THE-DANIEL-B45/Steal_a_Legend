@@ -4,7 +4,7 @@ import bpy, math, os
 from mathutils import Vector as V
 
 G = globals()
-VIEWS = G.get('VIEWS') or ('HERO', 'FRONT', 'SIDE', 'BACK')
+VIEWS = G.get('VIEWS', ('HERO', 'FRONT', 'SIDE', 'BACK'))      # () only rebuilds the studio
 RES = G.get('RES') or 1400
 DEST = G.get('DEST') or r"C:\Users\ray83\Downloads\robloxgame\Steal_a_Legend\Blender\Mythical_Chimera\Renders"
 os.makedirs(DEST, exist_ok=True)
