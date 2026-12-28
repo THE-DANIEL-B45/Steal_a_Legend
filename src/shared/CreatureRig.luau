@@ -37,10 +37,10 @@ local function load(creatureId: string): Rig
 			offset = CFrame.new(center[1], center[2], center[3]) * TURN,
 		}
 	end
-	for _, name in { "idle", "move", "attack", "look" } do
+	for _, name in { "idle", "move", "attack", "look", "stop" } do
 		local source: Source? = data[name]
 		if not source then
-			continue -- só "look" pode faltar
+			continue -- só "look" e "stop" podem faltar
 		end
 		local tracks: { [string]: { CFrame } } = {}
 		local count = 1

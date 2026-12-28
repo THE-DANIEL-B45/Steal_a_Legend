@@ -389,6 +389,11 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Aparência, tamanho e animações do Basilisco.
 - [ ] [Você] Entrar com o seu save e receber as criaturas novas.
 
+## Mantícora da artista (28/12/2026)
+- [x] [Claude] Sentada na base, com quatro modificadores e no pedestal; correndo, freando e se sentando ao seguir; patada ao atacar.
+- [x] [Claude] Os riscos de garra à frente dela; a Mantícora na mão, na barra de itens e no Índice; o veneno do Basilisco verde.
+- [ ] [Você] Aparência, tamanho e animações da Mantícora.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:

@@ -682,6 +682,9 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Modelo do Basilisco | asset 84560655834896, textura 96394275968931 | Enviado em 28/12/2026 |
 | Tamanho do Basilisco | 0,95 stud por unidade do Blender, 5 de altura | [TESTAR] |
 | Veneno do ataque do Basilisco (`VenomBite`) | 9 gotas, 0,33 s depois do começo do bote | [TESTAR] |
+| Modelo da Mantícora | asset 125613687616207, textura 111508813477084 | Enviado em 28/12/2026 |
+| Tamanho da Mantícora | 0,85 stud por unidade do Blender, 4,4 de altura e 7,4 de comprimento, com a cauda | [TESTAR] |
+| Garras do ataque da Mantícora (`ClawSlash`) | 3 riscos, 0,27 s depois do começo da patada | [TESTAR] |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 

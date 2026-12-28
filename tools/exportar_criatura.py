@@ -12,6 +12,19 @@ from mathutils import Color, Matrix, Vector
 ROOT, CREATURE = sys.argv[-2:]
 
 
+def lion_legs(side, name):
+    front, rear = f"Front{name}", f"Rear{name}"
+    return {
+        f"Pivo_Ombro_{side}": (f"Leg{front}", "Body"),
+        f"Pivo_Cotovelo_{side}": (f"Shin{front}", f"Leg{front}"),
+        f"Pivo_Pata_F{side}": (f"Paw{front}", f"Shin{front}"),
+        f"Pivo_Quadril_{side}": (f"Leg{rear}", "Body"),
+        f"Pivo_Joelho_{side}": (f"Shin{rear}", f"Leg{rear}"),
+        f"Pivo_Jarrete_{side}": (f"Foot{rear}", f"Shin{rear}"),
+        f"Pivo_Pata_R{side}": (f"Paw{rear}", f"Foot{rear}"),
+    }
+
+
 def horse_leg(code, name):
     return {
         f"Pivo_Quadril_{code}": (f"Leg{name}", "Body"),
@@ -22,7 +35,7 @@ def horse_leg(code, name):
 
 # pivots: pivô no Blender -> (nome no jogo, pivô pai no jogo), com os pais antes dos filhos.
 # actions: ação -> (nome no jogo, repete, quadros entre amostras). "idle" é a da base; "look", opcional, é a de
-# quem segue o jogador e está parado.
+# quem segue o jogador e está parado; "stop", opcional, toca uma vez entre "move" e a parada.
 # palette: o modelo só tem cores nos materiais; o exportador cria a imagem da paleta (build/fada/<id>_paleta.png).
 # effects: objeto do ataque -> nome no jogo. Só a posição e a escala; o cliente desenha.
 # elbows: pivô do cotovelo -> pivô do ombro. A malha do braço, que dobra, é cortada na altura do cotovelo.
@@ -94,6 +107,27 @@ CREATURES = {
         "effects": {},
         "elbows": {},
         "palette": True,
+    },
+    "manticora": {
+        "pivots": {
+            "Anim_Corpo": ("Body", None),
+            "Pivo_Cabeca": ("Head", "Body"),
+            "Pivo_Mandibula": ("Jaw", "Head"),
+            "Pivo_Palpebras": ("Eyelids", "Head"),
+            "Pivo_Asa_L": ("WingLeft", "Body"),
+            "Pivo_Asa_R": ("WingRight", "Body"),
+            **lion_legs("L", "Left"),
+            **lion_legs("R", "Right"),
+            **{f"Pivo_Cauda_{i}": (f"Tail{i}", f"Tail{i - 1}" if i > 1 else "Body") for i in range(1, 7)},
+        },
+        "actions": {
+            "1_Parada": ("idle", True, 4),
+            "3_Correndo": ("move", True, 1),
+            "4_Parando": ("stop", False, 1),
+            "5_Ataque": ("attack", False, 1),
+        },
+        "effects": {},
+        "elbows": {},
     },
 }
 CONFIG = CREATURES[CREATURE]

@@ -5,7 +5,7 @@ export type CreatureMesh = {
 	assetId: number, -- modelo enviado ao Roblox
 	scale: number, -- studs por unidade do Blender
 	slotScale: number?, -- vezes maior só no slot do templo (6 x 6 studs); não muda quem segue nem a mão
-	attackEffect: "HoofStomp" | "MagicOrb" | "VenomBite", -- módulo em client/World/AttackEffects
+	attackEffect: "HoofStomp" | "MagicOrb" | "VenomBite" | "ClawSlash", -- módulo em client/World/AttackEffects
 	transparency: { [string]: number }?, -- por peça
 }
 
@@ -26,5 +26,10 @@ return {
 		assetId = 84560655834896,
 		scale = 0.95, -- [TESTAR] uns 5 studs de altura
 		attackEffect = "VenomBite",
+	},
+	manticora = {
+		assetId = 125613687616207,
+		scale = 0.85, -- [TESTAR] uns 4 studs de altura e 7 de comprimento, com a cauda
+		attackEffect = "ClawSlash",
 	},
 } :: { [string]: CreatureMesh }

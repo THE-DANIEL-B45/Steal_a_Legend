@@ -1,6 +1,7 @@
 --!strict
 -- Anima as criaturas com modelo 3D da artista: as dos slots ficam paradas ("idle"), e as seguidoras
--- fazem o que Followers mandar ("look" é a de quem segue e está parada). É só visual.
+-- fazem o que Followers mandar ("look" é a de quem segue e está parada).
+-- Quem tem "stop" a toca uma vez entre "move" e a parada. É só visual.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -15,6 +16,7 @@ local AttackEffects = script.Parent:WaitForChild("AttackEffects")
 local EFFECTS: { [string]: any } = {
 	HoofStomp = require(AttackEffects:WaitForChild("HoofStomp")),
 	MagicOrb = require(AttackEffects:WaitForChild("MagicOrb")),
+	ClawSlash = require(AttackEffects:WaitForChild("ClawSlash")),
 	VenomBite = require(AttackEffects:WaitForChild("VenomBite")),
 }
 
@@ -26,6 +28,7 @@ type State = {
 	model: Model,
 	rig: CreatureRig.Rig,
 	animation: string,
+	after: string?, -- a que vem quando "stop" terminar
 	startedAt: number,
 	pose: CreatureRig.Pose?, -- a última mostrada
 	blendFrom: CreatureRig.Pose?,
@@ -72,11 +75,21 @@ local function watch(folder: Instance)
 	end
 end
 
+local function start(state: State, animation: string)
+	state.animation = animation
+	state.after = nil
+	state.startedAt = os.clock()
+	state.blendFrom = state.pose
+end
+
 local function update(state: State, cameraPosition: Vector3)
 	local model = state.model
 	if not model.PrimaryPart or (model:GetPivot().Position - cameraPosition).Magnitude > MAX_DISTANCE then
 		removeEffect(state)
 		return
+	end
+	if state.after and os.clock() - state.startedAt >= state.rig.animations.stop.seconds then
+		start(state, state.after)
 	end
 	local elapsed = os.clock() - state.startedAt
 	local attacking = state.animation == "attack"
@@ -110,10 +123,14 @@ function CreatureAnimator.play(model: Model, animation: string)
 	if state and not state.rig.animations[animation] then
 		animation = "idle"
 	end
-	if state and state.animation ~= animation then
-		state.animation = animation
-		state.startedAt = os.clock()
-		state.blendFrom = state.pose
+	if not state or state.animation == animation or state.after == animation then
+		return
+	end
+	if state.animation == "move" and animation ~= "attack" and state.rig.animations.stop then
+		start(state, "stop")
+		state.after = animation
+	else
+		start(state, animation)
 	end
 end
 

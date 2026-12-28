@@ -111,7 +111,6 @@ local creatures: { [string]: Shape } = {
 			},
 		},
 	},
-	-- Provisória, até o modelo da artista.
 	manticora = {
 		palette = {
 			body = rgb(185, 95, 55),
