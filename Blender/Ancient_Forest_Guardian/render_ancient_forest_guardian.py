@@ -1,0 +1,88 @@
+"""Cameras, studio lights and the four views. Set VIEWS / RES / DEST before exec to change them."""
+import bpy, math, os
+from mathutils import Vector as V
+
+G = globals()
+VIEWS = G.get('VIEWS') or ('HERO', 'FRONT', 'SIDE', 'BACK')
+RES = G.get('RES') or 1000
+DEST = G.get('DEST') or r"C:\Users\ray83\Downloads\robloxgame\Steal_a_Legend\Blender\Ancient_Forest_Guardian\Renders"
+os.makedirs(DEST, exist_ok=True)
+sc = bpy.context.scene
+
+old = bpy.data.collections.get('AFG_Studio')
+if old:
+    for o in list(old.objects):
+        bpy.data.objects.remove(o, do_unlink=True)
+    bpy.data.collections.remove(old)
+st = bpy.data.collections.new('AFG_Studio')
+sc.collection.children.link(st)
+
+T = V((0, 0, 1.74))
+AZ = {'HERO': -32, 'FRONT': 0, 'SIDE': 90, 'BACK': 180}
+cams = {}
+for n, az in AZ.items():
+    a = math.radians(az)
+    d = V((math.sin(a), -math.cos(a), .10 if n == 'HERO' else 0)).normalized()
+    cd = bpy.data.cameras.new('AFG_CAM_' + n)
+    cam = bpy.data.objects.new('CAM_' + n, cd)
+    st.objects.link(cam)
+    cam.location = T + d * 12
+    cam.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
+    if n == 'HERO':
+        cd.lens = 108
+    else:
+        cd.type = 'ORTHO'
+        cd.ortho_scale = 3.95
+    cams[n] = cam
+
+rig = bpy.data.objects.new('Light_Rig', None)
+st.objects.link(rig)
+for n, e, rot, ang in (('Key', 2.7, (48, 0, -32), 12), ('Fill', .7, (62, 0, 48), 40), ('Rim', 1.3, (-55, 0, 20), 20)):
+    ld = bpy.data.lights.new('AFG_' + n, 'SUN')
+    ld.energy = e
+    ld.angle = math.radians(ang)
+    ob = bpy.data.objects.new('Light_' + n, ld)
+    ob.rotation_euler = [math.radians(x) for x in rot]
+    ob.parent = rig
+    st.objects.link(ob)
+
+gm = bpy.data.meshes.new('AFG_Shadow_Floor')
+gm.from_pydata([(-6, -6, 0), (6, -6, 0), (6, 6, 0), (-6, 6, 0)], [], [(0, 1, 2, 3)])
+fl = bpy.data.objects.new('Shadow_Floor', gm)
+fl.is_shadow_catcher = True
+fl.hide_select = True
+st.objects.link(fl)
+
+w = bpy.data.worlds.get('AFG_World') or bpy.data.worlds.new('AFG_World')
+sc.world = w
+if not w.node_tree:
+    w.use_nodes = True
+bg = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND')
+bg.inputs[0].default_value = (.80, .85, .93, 1)
+bg.inputs[1].default_value = .55
+
+sc.render.engine = 'CYCLES'
+try:
+    pr = bpy.context.preferences.addons['cycles'].preferences
+    if pr.compute_device_type != 'NONE':
+        sc.cycles.device = 'GPU'
+except Exception:
+    pass
+sc.cycles.samples = G.get('SAMPLES') or 48
+sc.cycles.use_denoising = True
+sc.view_settings.view_transform = 'Standard'
+sc.view_settings.look = 'None'
+sc.render.film_transparent = True
+sc.render.image_settings.file_format = 'PNG'
+sc.render.image_settings.color_mode = 'RGBA'
+sc.render.resolution_x = sc.render.resolution_y = RES
+sc.render.resolution_percentage = 100
+for n in VIEWS:
+    sc.camera = cams[n]
+    rig.rotation_euler = (0, 0, math.radians(AZ[n]))
+    fl.hide_render = False
+    sc.render.filepath = os.path.join(DEST, f'Ancient_Forest_Guardian_{n}.png')
+    bpy.ops.render.render(write_still=True)
+rig.rotation_euler = (0, 0, 0)
+sc.camera = cams['HERO']
+result = {'rendered': list(VIEWS)}
