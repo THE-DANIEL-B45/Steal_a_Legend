@@ -885,7 +885,7 @@ local function buildAir(kit: Kit.Kit, config: any)
 			Size = NumberSequence.new(0.32),
 			Transparency = FADE,
 			Lifetime = NumberRange.new(3, 5),
-			Rate = 5,
+			Rate = 2.5,
 			Speed = NumberRange.new(0.4, 1),
 			Acceleration = Vector3.new(0, 0.3, 0),
 			SpreadAngle = Vector2.new(40, 40),

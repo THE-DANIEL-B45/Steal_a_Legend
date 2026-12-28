@@ -98,18 +98,18 @@ return {
 				{ -- flocos pequenos, na região toda
 					size = Vector3.new(114, 1, 86),
 					center = Vector3.new(0, 38, 0),
-					properties = with(falling(rgb(255, 255, 255), 85, { 0.18, 0.34 }, { 7, 10 }, 5, 0.1), { Acceleration = Vector3.new(0.9, 0, 0.3) }),
+					properties = with(falling(rgb(255, 255, 255), 42, { 0.18, 0.34 }, { 7, 10 }, 5, 0.1), { Acceleration = Vector3.new(0.9, 0, 0.3) }),
 				},
 				{ -- flocos grandes, perto do jogador
 					size = Vector3.new(60, 1, 60),
 					center = Vector3.new(0, 24, 0),
 					follows = true,
-					properties = with(falling(rgb(240, 248, 255), 16, { 0.26, 0.42 }, { 4.5, 6.5 }, 5, 0.05), { Acceleration = Vector3.new(-0.5, 0, 0.4) }),
+					properties = with(falling(rgb(240, 248, 255), 8, { 0.26, 0.42 }, { 4.5, 6.5 }, 5, 0.05), { Acceleration = Vector3.new(-0.5, 0, 0.4) }),
 				},
 				{ -- névoa gelada rente ao chão
 					size = Vector3.new(80, 1, 80),
 					center = Vector3.new(-15, 1.5, 0),
-					properties = with(blowing(SMOKE, rgb(235, 245, 255), 4, NumberSequence.new(7, 13), { 4, 8 }, { 4, 6 }, 0.88), { RotSpeed = NumberRange.new(-12, 12), Rotation = NumberRange.new(0, 360) }),
+					properties = with(blowing(SMOKE, rgb(235, 245, 255), 2, NumberSequence.new(7, 13), { 4, 8 }, { 4, 6 }, 0.88), { RotSpeed = NumberRange.new(-12, 12), Rotation = NumberRange.new(0, 360) }),
 				},
 			},
 		},
@@ -146,7 +146,7 @@ return {
 				{
 					size = Vector3.new(114, 1, 86),
 					center = Vector3.new(0, 36, 0),
-					properties = with(falling(rgb(255, 158, 196), 17, { 0.3, 0.48 }, { 3.5, 5 }, 9, 0.05), {
+					properties = with(falling(rgb(255, 158, 196), 8, { 0.3, 0.48 }, { 3.5, 5 }, 9, 0.05), {
 						Acceleration = Vector3.new(0.35, 0, 0.1),
 						Squash = fluttering(),
 						Rotation = NumberRange.new(0, 360),
@@ -156,7 +156,7 @@ return {
 				{
 					size = Vector3.new(114, 1, 86),
 					center = Vector3.new(0, 36, 0),
-					properties = with(falling(rgb(255, 214, 230), 14, { 0.26, 0.42 }, { 3.5, 5 }, 9, 0.05), {
+					properties = with(falling(rgb(255, 214, 230), 7, { 0.26, 0.42 }, { 3.5, 5 }, 9, 0.05), {
 						Acceleration = Vector3.new(0.2, 0, -0.15),
 						Squash = fluttering(),
 						Rotation = NumberRange.new(0, 360),
@@ -165,7 +165,7 @@ return {
 				},
 			},
 			petals = {
-				count = 22,
+				count = 10,
 				radius = 32,
 				height = { 10, 24 },
 				fallSpeed = { 2.4, 4 },

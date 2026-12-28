@@ -540,7 +540,7 @@ local function buildAir(kit: Kit.Kit)
 		Texture = SPARKLE,
 		Color = ColorSequence.new(rgb(170, 225, 255)),
 		LightEmission = 1,
-		Rate = 11,
+		Rate = 5.5,
 		Lifetime = NumberRange.new(2, 3),
 		Speed = NumberRange.new(0.3, 0.9),
 		SpreadAngle = Vector2.new(180, 180),

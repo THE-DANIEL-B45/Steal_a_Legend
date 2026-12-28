@@ -534,7 +534,7 @@ Música e ambiente de cada lugar (`SoundConfig.places` e `ambience`), escolhidos
 
 Configurações de som: música, efeitos e ambiente, de 0% a 100% em passos de 5%; começam em 100% e ficam salvas (`volumes`, versão 10 do save). O volume real é a posição da barra ao quadrado (`SoundConfig.volumeCurve` = 2) [TESTAR].
 
-Clima (`WeatherConfig`) [TESTAR], visto a até 140 studs da região: neve nos Reinos Nórdicos, areia ao vento no Deserto Egípcio, com rajada de 3,5 s a cada 6 a 12 s, e pétalas de cerejeira na Floresta dos Yokais, 22 delas de verdade, que pousam no chão por 4 s. Em 28/12/2026, depois do teste com amigos, as partículas da neve, das pétalas e das folhas da Floresta Encantada (`Places/Forest`, `leaves`) caíram cerca de 60%.
+Clima (`WeatherConfig`) [TESTAR], visto a até 140 studs da região: neve nos Reinos Nórdicos, areia ao vento no Deserto Egípcio, com rajada de 3,5 s a cada 6 a 12 s, e pétalas de cerejeira na Floresta dos Yokais, 10 delas de verdade, que pousam no chão por 4 s. Em 28/12/2026, depois do teste com amigos, as partículas da neve, das pétalas e das folhas da Floresta Encantada (`Places/Forest`, `leaves`) caíram cerca de 60% e, a pedido do dono, mais 30% sobre o que restava, duas vezes: ficou perto de 20% do original.
 
 Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréola): tudo em `ModifierLookConfig` [TESTAR]. As luzes são fracas porque se somam com os 12 slots cheios.
 
