@@ -15,6 +15,7 @@ local AttackEffects = script.Parent:WaitForChild("AttackEffects")
 -- Um módulo com create, update e destroy para cada attackEffect de CreatureMeshConfig.
 local EFFECTS: { [string]: any } = {
 	HoofStomp = require(AttackEffects:WaitForChild("HoofStomp")),
+	DarkOrb = require(AttackEffects:WaitForChild("DarkOrb")),
 	HornMagic = require(AttackEffects:WaitForChild("HornMagic")),
 	MagicOrb = require(AttackEffects:WaitForChild("MagicOrb")),
 	ClawSlash = require(AttackEffects:WaitForChild("ClawSlash")),

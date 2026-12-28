@@ -30,7 +30,7 @@ local function addPart(name: string, size: Vector3, cframe: CFrame, model: Model
 	return part
 end
 
-local function addParticles(config: ModifierLookConfig.Particles, parent: BasePart)
+function ModifierLook.addParticles(config: ModifierLookConfig.Particles, parent: BasePart)
 	local emitter = Instance.new("ParticleEmitter")
 	emitter.Texture = TEXTURES[config.texture]
 	local keys = {}
@@ -148,7 +148,7 @@ function ModifierLook.apply(model: Model, modifier: string?, centered: boolean?)
 	local center, size = model:GetBoundingBox()
 	local aura = addPart("Aura", size, center, model)
 	for _, particles in look.particles do
-		addParticles(particles, aura)
+		ModifierLook.addParticles(particles, aura)
 	end
 	if look.light then
 		local light = Instance.new("PointLight")

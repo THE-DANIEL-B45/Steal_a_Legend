@@ -696,6 +696,10 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Modelo do Unicórnio | asset 136306865233767, textura 124210475415552 | Enviado em 28/12/2026 |
 | Tamanho do Unicórnio | 2,1 studs por unidade do Blender, 4,9 de altura | [TESTAR] |
 | Ataque do Unicórnio (`HornMagic`) | Tamanho e caminho da bola vêm da animação; 12 estilhaços em 6 cores | Arquivo da artista; os estilhaços são [TESTAR] |
+| Modelo da Fada das Trevas | asset 121051171175156, textura 87198631740660 | Enviado em 28/12/2026 |
+| Tamanho da Fada das Trevas | 2,8 studs por unidade do Blender, 4,3 de altura, como a Fada | [TESTAR] |
+| Fumaça da Fada das Trevas (`particles`) | 9 por segundo, 2 studs, 2 s | [TESTAR] |
+| Ataque da Fada das Trevas (`DarkOrb`) | Tamanho e caminho da bola e da onda vêm da animação; 9 cacos | Arquivo da artista; os cacos são [TESTAR] |
 | Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8 | [TESTAR] Para o golpe não sair dentro do caixote |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |

@@ -66,6 +66,7 @@ def horse_leg(code, name):
 # quem segue o jogador e está parado; "stop", opcional, toca uma vez entre "move" e a parada.
 # O .luau precisa ficar abaixo de 200 mil caracteres, o limite de um script: aumente os quadros entre amostras.
 # palette: o modelo só tem cores nos materiais; o exportador cria a imagem da paleta (build/fada/<id>_paleta.png).
+# glow: imagem de brilho a ignorar; no jogo cada criatura tem uma textura só.
 # effects: objeto do ataque -> nome no jogo. Só a posição e a escala; o cliente desenha.
 # elbows: pivô do cotovelo -> pivô do ombro. A malha do braço, que dobra, é cortada na altura do cotovelo.
 CREATURES = {
@@ -230,6 +231,25 @@ CREATURES = {
         },
         "effects": {"Orbe_Brilho": "orb"},
         "elbows": {},
+    },
+    "fada_das_trevas": {
+        "pivots": {
+            "Anim_Corpo": ("Body", None),
+            "Pivo_Cabeca": ("Head", "Body"),
+            "Pivo_Braco_PosX": ("ArmLeft", "Body"),
+            "Pivo_Braco_NegX": ("ArmRight", "Body"),
+            "Pivo_Asa_PosX": ("WingLeft", "Body"),
+            "Pivo_Asa_NegX": ("WingRight", "Body"),
+        },
+        "actions": {
+            "1_Idle_na_Base": ("idle", True, 3),
+            "2_Voando": ("move", True, 3),
+            "3_Idle_Parada": ("look", True, 3),
+            "4_Ataque": ("attack", False, 2),
+        },
+        "effects": {"Orbe_Negro": "orb", "Onda_Sombria": "wave"},
+        "elbows": {},
+        "glow": "Dark_Mystic_Fairy_Glow",
     },
 }
 CONFIG = CREATURES[CREATURE]
@@ -411,6 +431,11 @@ def add_piece(pieces, mesh):
         scene.collection.objects.link(piece)
         pieces.append(piece)
 
+
+for material in bpy.data.materials if CONFIG.get("glow") else ():
+    for node in list(material.node_tree.nodes) if material.node_tree else ():
+        if node.type == "TEX_IMAGE" and node.image and node.image.name == CONFIG["glow"]:
+            material.node_tree.nodes.remove(node)
 
 meshes = {pivot: [] for pivot in PIVOTS}
 for source in list(objects):
