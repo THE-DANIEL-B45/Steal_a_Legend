@@ -49,6 +49,14 @@ def horse_leg(code, name):
     }
 
 
+def chimera_leg(code, name):
+    return {
+        f"{code}_Leg": (f"Leg{name}", "Body"),
+        f"{code}_Lower_Leg": (f"Shin{name}", f"Leg{name}"),
+        f"{code}_Paw": (f"Paw{name}", f"Shin{name}"),
+    }
+
+
 # pivots: pivô no Blender -> (nome no jogo, pivô pai no jogo), com os pais antes dos filhos.
 # actions: ação -> (nome no jogo, repete, quadros entre amostras). "idle" é a da base; "look", opcional, é a de
 # quem segue o jogador e está parado; "stop", opcional, toca uma vez entre "move" e a parada.
@@ -56,6 +64,9 @@ def horse_leg(code, name):
 # palette: o modelo só tem cores nos materiais; o exportador cria a imagem da paleta (build/fada/<id>_paleta.png).
 # effects: objeto do ataque -> nome no jogo. Só a posição e a escala; o cliente desenha.
 # elbows: pivô do cotovelo -> pivô do ombro. A malha do braço, que dobra, é cortada na altura do cotovelo.
+# lids: pálpebra que o exportador cria -> (objeto no Blender, lado que fica ou None, lugar dentro da cabeça onde se
+# esconde). No Blender elas somem com escala zero, que o jogo não tem. Vão com uma amostra por quadro (rates).
+# glow: imagem do brilho, somada à paleta (build/fada/<id>_paleta.png).
 CREATURES = {
     "fada": {
         "pivots": {
@@ -170,6 +181,44 @@ CREATURES = {
         "effects": {},
         "elbows": {},
     },
+    "quimera": {
+        "pivots": {
+            "Main_Lion_Body": ("Body", None),
+            "Lion_Head": ("Head", "Body"),
+            "Lion_Jaw": ("Jaw", "Head"),
+            "Lion_Ear_Left": ("EarLeft", "Head"),
+            "Lion_Ear_Right": ("EarRight", "Head"),
+            "Lion_Lids": ("Eyelids", "Head"),
+            "Goat_Neck": ("GoatNeck", "Body"),
+            "Goat_Head": ("GoatHead", "GoatNeck"),
+            "Goat_Lid_L": ("GoatEyelidLeft", "GoatHead"),
+            "Goat_Lid_R": ("GoatEyelidRight", "GoatHead"),
+            **{f"Serpent_Tail_{i:02}": (f"Tail{i}", f"Tail{i - 1}" if i > 1 else "Body") for i in range(1, 13)},
+            "Snake_Head": ("SnakeHead", "Tail12"),
+            "Snake_Jaw": ("SnakeJaw", "SnakeHead"),
+            "Snake_Lid_L": ("SnakeEyelidLeft", "SnakeHead"),
+            "Snake_Lid_R": ("SnakeEyelidRight", "SnakeHead"),
+            **chimera_leg("Front_Left", "FrontLeft"),
+            **chimera_leg("Front_Right", "FrontRight"),
+            **chimera_leg("Hind_Left", "RearLeft"),
+            **chimera_leg("Hind_Right", "RearRight"),
+        },
+        "actions": {
+            "1_Parada": ("idle", True, 4),
+            "3_Correndo": ("move", True, 1),
+            "4_Ataque": ("attack", False, 1),
+        },
+        "effects": {},
+        "elbows": {},
+        "lids": {
+            "Lion_Lids": ("Lion_Lids_Closed", None, (0, 0.8, 0.2)),
+            "Goat_Lid_L": ("Goat_Lids_Closed", (0.292, 0.956, 0), (-0.064, -0.21, 0)),
+            "Goat_Lid_R": ("Goat_Lids_Closed", (-0.292, -0.956, 0), (0.064, 0.21, 0)),
+            "Snake_Lid_L": ("Snake_Lids_Closed", (-0.692, 0.722, 0), (0.152, -0.159, -0.06)),
+            "Snake_Lid_R": ("Snake_Lids_Closed", (0.692, -0.722, 0), (-0.152, 0.159, -0.06)),
+        },
+        "glow": "CH_Glow",
+    },
 }
 CONFIG = CREATURES[CREATURE]
 PIVOTS = CONFIG["pivots"]
@@ -181,6 +230,23 @@ TURN = Matrix.Rotation(3.141592653589793, 4, "Z")
 
 scene = bpy.context.scene
 objects = bpy.data.objects
+
+
+# Cada pálpebra vira um objeto próprio, sem escala.
+LIDS = CONFIG.get("lids", {})
+for lid, (source, side, _) in LIDS.items():
+    source = objects[source]
+    piece = objects.new(lid, source.data.copy())
+    scene.collection.objects.link(piece)
+    piece.parent, piece.matrix_parent_inverse = source.parent, source.matrix_parent_inverse.copy()
+    piece.location = source.location
+    if side:
+        data = bmesh.new()
+        data.from_mesh(piece.data)
+        away = [f for f in data.faces if f.calc_center_median().dot(Vector(side)) < 0]
+        bmesh.ops.delete(data, geom=away, context="FACES")
+        data.to_mesh(piece.data)
+        data.free()
 
 
 def use_action(name):
@@ -200,7 +266,10 @@ def local(name):
     parent = PIVOTS[name][1]
     if parent is None:
         return pivot.matrix_world.copy()
-    return objects[BLENDER_NAME[parent]].matrix_world.inverted() @ pivot.matrix_world
+    matrix = objects[BLENDER_NAME[parent]].matrix_world.inverted() @ pivot.matrix_world
+    if name in LIDS and objects[LIDS[name][0]].scale.x < 0.5:
+        matrix = matrix @ Matrix.Translation(LIDS[name][2])
+    return matrix
 
 
 def fmt(value):
@@ -231,13 +300,18 @@ for action_name, (name, looped, step) in CONFIG["actions"].items():
     last = use_action(action_name)
     tracks = {game: [] for game, _ in PIVOTS.values()}
     effects = {game: [] for game in CONFIG["effects"].values()} if name == "attack" else {}
-    for frame in range(1, last + 1, step):
+    for frame in range(1, last + 1):
+        sampled = (frame - 1) % step == 0
+        if not sampled and not LIDS:
+            continue
         scene.frame_set(frame)
         for pivot, (game, _) in PIVOTS.items():
+            if not sampled and pivot not in LIDS:
+                continue
             at, rotation, scale = (AXES @ local(pivot) @ AXES.inverted()).decompose()
             assert (scale - Vector((1, 1, 1))).length < 1e-3, pivot
             tracks[game].append((*at, rotation.x, rotation.y, rotation.z, rotation.w))
-        for source, game in CONFIG["effects"].items() if effects else ():
+        for source, game in CONFIG["effects"].items() if effects and sampled else ():
             matrix = objects[source].matrix_world
             effects[game].append((*(AXES @ matrix.translation), matrix.to_scale().x))
     lines.append(f"\t{name} = {{\n\t\tlooped = {str(looped).lower()},")
@@ -247,6 +321,9 @@ for action_name, (name, looped, step) in CONFIG["actions"].items():
         lines += [f"\t\t\t\t{row(s)}," for s in one_cycle(samples, looped)]
         lines.append("\t\t\t},")
     lines.append("\t\t},")
+    if LIDS and step > 1:
+        rates = ", ".join(f"{PIVOTS[lid][0]} = {step}" for lid in LIDS)
+        lines.append(f"\t\trates = {{ {rates} }}, -- amostras a mais dessas peças")
     if effects:
         lines.append("\t\teffects = { -- x, y, z, escala")
         for game, samples in effects.items():
@@ -292,6 +369,33 @@ def create_palette():
 
 os.makedirs(f"{ROOT}/build/fada", exist_ok=True)
 PALETTE, COLUMNS = create_palette() if CONFIG.get("palette") else (None, {})
+
+
+# O brilho entra na cor: o jogo usa uma imagem só.
+def add_glow(glow_name):
+    glow = bpy.data.images[glow_name]
+    result = None
+    for material in bpy.data.materials:
+        nodes = material.node_tree.nodes if material.node_tree else []
+        if not any(n.type == "TEX_IMAGE" and n.image == glow for n in nodes):
+            continue
+        for node in [n for n in nodes if n.type == "TEX_IMAGE"]:
+            if node.image == glow:
+                nodes.remove(node)
+                shader = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+                shader.inputs["Emission Strength"].default_value = 0
+                continue
+            if not result:
+                pixels = [min(1, a + b * 0.4) for a, b in zip(node.image.pixels[:], glow.pixels[:])]
+                result = bpy.data.images.new(CREATURE + "_paleta", *glow.size)
+                result.pixels = pixels
+                result.filepath_raw, result.file_format = f"{ROOT}/build/fada/{CREATURE}_paleta.png", "PNG"
+                result.save()
+            node.image = result
+
+
+if CONFIG.get("glow"):
+    add_glow(CONFIG["glow"])
 
 
 def paint(mesh):
@@ -353,7 +457,7 @@ def add_piece(pieces, mesh):
 
 meshes = {pivot: [] for pivot in PIVOTS}
 for source in list(objects):
-    owner = source.parent
+    owner = source  # um pivô pode ser a própria malha
     while owner and owner.name not in PIVOTS:
         owner = owner.parent
     # Escala zero: efeitos que só aparecem durante a animação.

@@ -1,14 +1,14 @@
-"""blender -b --factory-startup -P sheet_mythical_chimera.py -- <folder with the 4 transparent renders>
+"""blender -b --factory-startup -P sheet_chimera.py -- <folder with the 4 transparent renders>
 Writes the four views on the studio background and the combined reference sheet, with a soft bloom on the emerald energy."""
 import bpy, sys, os
 import numpy as np
 
 SRC = sys.argv[sys.argv.index('--') + 1]
 OUT = os.path.dirname(os.path.abspath(__file__))
-N = 'Mythical_Chimera'
+N = 'Chimera'
 VIEWS = ('HERO', 'FRONT', 'SIDE', 'BACK')
 W, H = 2688, 1512
-SPAN = {'HERO': 7.1, 'FRONT': 5.7, 'SIDE': 7.6, 'BACK': 5.7}      # studs across each render
+SPAN = {'HERO': 7.1, 'FRONT': 5.7, 'SIDE': 7.9, 'BACK': 5.7}      # studs across each render
 
 
 def load(p):
@@ -84,14 +84,17 @@ def bloom(bg, im, x, y, px):
 
 
 ims = {v: faded(load(os.path.join(SRC, f'{N}_{v}.png'))) for v in VIEWS}
-auras = {v: load(os.path.join(SRC, f'{N}_{v}_AURA.png')) for v in VIEWS}
+auras = {}
 os.makedirs(os.path.join(OUT, 'Renders'), exist_ok=True)
 for v, im in ims.items():
     bg = backdrop(im.shape[1], im.shape[0])
-    over(bg, auras[v], 0, 0)
+    if v in auras:
+        over(bg, auras[v], 0, 0)
     over(bg, im, 0, 0)
     bloom(bg, im, 0, 0, im.shape[1] / SPAN[v])
     save(bg, os.path.join(OUT, 'Renders', f'{N}_{v}.png'))
+    if v == 'HERO':
+        save(bg, os.path.join(OUT, f'{N}_Hero.png'))
 
 # ---- title and labels, drawn by Blender on a transparent film
 sc = bpy.context.scene
@@ -139,16 +142,12 @@ def text(s, cx, cy, size, z, col, font, off=0):
     sc.collection.objects.link(o)
 
 
-for i, (s, y, size) in enumerate((('MYTHICAL', 5.72, 1.2), ('CHIMERA', 4.55, 1.75))):
-    for off, dy, z, c in ((.07, -.12, 0, '0c3a28'), (.07, 0, .1, '0f4a33'), (.04, 0, .2, 'd9a441'), (.0, -.03, .3, '1f9a5c'), (-.008, .02, .4, '4fd98a')):
-        text(s, 0, y + dy, size, z + i * .6, c, BLACK, off)
-plate(0, 6.62, 2.9, .62, 2, '0f4a33', .34)
-plate(0, 6.62, 2.8, .50, 2.1, '2fae6c', .28)
-text('UNCOMMON', 0, 6.62, .40, 2.2, 'f2fff6', BOLD)
-text('Mythical_Chimera_Uncommon.blend | Root: Mythical_Chimera_Root | 4.8 studs', 0, 3.42, .34, 0, '2a2c33', r'C:\Windows\Fonts\arial.ttf')
+for off, dy, z, c in ((.11, -.12, 0, '6b3410'), (.11, 0, .1, '8a4716'), (.05, -.03, .2, 'b8661f'), (.0, -.02, .3, 'd98a35'), (-.012, .025, .4, 'f5b75c')):
+    text('CHIMERA', 0, 5.45 + dy, 1.9, z, c, BLACK, off)
+text('UNCOMMON PET', 0, 4.2, .56, 0, '5a2f16', BOLD)
 CX = {'HERO': 4.75, 'FRONT': 11.2, 'SIDE': 17.95, 'BACK': 24.75}
-for v, lab in zip(VIEWS, ('HERO (3/4)', 'FRONT', 'SIDE', 'BACK')):
-    text(lab, CX[v] - W / 200, -6.25, .46, 0, '43101a', BOLD)
+for v, lab in zip(VIEWS, ('HERO', 'FRONT', 'SIDE', 'BACK')):
+    text(lab, CX[v] - W / 200, -6.25, .46, 0, '43161a', BOLD)
 sc.render.engine = 'CYCLES'
 sc.cycles.samples = 16
 sc.view_settings.view_transform = 'Standard'
@@ -167,7 +166,8 @@ for v in ('BACK', 'SIDE', 'FRONT', 'HERO'):
     mid = {'FRONT': .25, 'BACK': -.25}.get(v, 0) * ppu
     # MID z of the cameras is 2.35 studs above the floor line
     x, y = CX[v] * 100 - r.shape[1] / 2 + mid, 1215 - 2.35 * ppu - r.shape[0] / 2
-    over(sheet, resize(auras[v], ppu * SPAN[v] / im.shape[1]), x, y)
+    if v in auras:
+        over(sheet, resize(auras[v], ppu * SPAN[v] / im.shape[1]), x, y)
     over(sheet, r, x, y)
     bloom(sheet, r, x, y, ppu)
 over(sheet, load(sc.render.filepath), 0, 0)
