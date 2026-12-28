@@ -123,10 +123,13 @@ end
 local function addNotes(now: number)
 	local fall = RhythmMath.fallSeconds(meter)
 	local hitAt = lastHitAt + RhythmMath.interval(meter)
-	if lastHitAt - now < 0.4 and #notes == 0 then
+	local first = lastHitAt - now < 0.4 and #notes == 0
+	if first then
 		hitAt = math.max(hitAt, now + fall) -- a primeira cai desde o alto
 	end
-	if hitAt - now <= fall then
+	-- Sem o `first`, o arredondamento de (now + fall) - now pode passar de `fall` em todos os quadros, conforme
+	-- o tempo em que o aparelho está ligado, e nenhum tênis cai.
+	if first or hitAt - now <= fall then
 		lastHitAt = hitAt
 		table.insert(notes, { hitAt = hitAt, fall = fall, beaten = false, view = RhythmView.newNote() })
 	end

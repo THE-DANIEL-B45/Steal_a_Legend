@@ -10,6 +10,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage.Shared
 local EggConfig = require(Shared.Config.EggConfig)
+local EggLookConfig = require(Shared.Config.EggLookConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
 local Types = require(Shared.Types)
@@ -66,9 +67,9 @@ local function clearModel(egg: Egg)
 	egg.countdown = nil
 end
 
-local function newModel(egg: Egg): Model
+local function newModel(egg: Egg, wild: boolean): Model
 	clearModel(egg)
-	local model = services.ModelService.createEgg(egg.regionId, egg.rarity, egg.modifier)
+	local model = services.ModelService.createEgg(egg.regionId, egg.rarity, egg.modifier, wild)
 	if egg.reservedFor then
 		model:SetAttribute("OnlyFor", egg.reservedFor.UserId) -- EggPrompts esconde dos outros
 	end
@@ -88,7 +89,7 @@ end
 
 -- Mão esquerda: a direita fica livre para o item equipado da mochila.
 local function showInHand(egg: Egg, character: Model)
-	local model = newModel(egg)
+	local model = newModel(egg, false)
 	local size = model:GetExtentsSize()
 	local hand = (
 		character:FindFirstChild("LeftHand")
@@ -170,7 +171,7 @@ end
 
 -- Devolve também a altura do topo do texto (NameTag.addToEgg).
 local function showOnGround(egg: Egg, cframe: CFrame): (Model, number)
-	local model = newModel(egg)
+	local model = newModel(egg, true)
 	model:PivotTo(cframe)
 	local textTop = NameTag.addToEgg(model, egg.rarity, egg.modifier)
 
@@ -187,6 +188,11 @@ local function showOnGround(egg: Egg, cframe: CFrame): (Model, number)
 
 	model.Parent = folder
 	return model, textTop
+end
+
+-- O ovo do tutorial fica no chão: não há ninho no lugar dele.
+local function showInNest(nest: Nest, egg: Egg)
+	showOnGround(egg, nest.cframe * CFrame.new(0, if egg.reservedFor then 0 else EggLookConfig.nestHeight, 0))
 end
 
 -- Logo acima do nome do ovo.
@@ -226,7 +232,7 @@ local function putInNest(nest: Nest, egg: Egg)
 	if not raise then
 		restore(egg)
 	end
-	showOnGround(egg, nest.cframe)
+	showInNest(nest, egg)
 	endRun(egg)
 end
 
@@ -442,7 +448,7 @@ function EggService.getTutorialEgg(player: Player): Vector3
 	local nest: Nest = { regionId = TutorialConfig.regionId, cframe = cframe, egg = egg }
 	table.insert(nests, nest)
 	table.insert(reserved, { player = player, nest = nest })
-	showOnGround(egg, cframe)
+	showInNest(nest, egg)
 	return cframe.Position
 end
 
@@ -464,7 +470,7 @@ function EggService.renewAll()
 		)
 		applyRaise(egg)
 		nest.egg = egg
-		showOnGround(egg, nest.cframe)
+		showInNest(nest, egg)
 	end
 end
 
@@ -485,7 +491,7 @@ function EggService.setRaise(kind: "rarity" | "modifier" | nil)
 		local egg = nest.egg
 		if egg and egg.state == "nest" and not egg.reservedFor and (kind or egg.normal) then
 			applyRaise(egg)
-			showOnGround(egg, nest.cframe)
+			showInNest(nest, egg)
 		end
 	end
 end

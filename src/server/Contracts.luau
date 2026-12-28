@@ -41,7 +41,7 @@ export type WorldService = Service & {
 -- Modelos simples de teste. Todos: PrimaryPart definido, ancorados, sem colisão, sem Parent,
 -- pivô no centro da base e frente em -Z.
 export type ModelService = Service & {
-	createEgg: (regionId: number, rarity: string, modifier: string) -> Model, -- não revela a criatura
+	createEgg: (regionId: number, rarity: string, modifier: string, wild: boolean) -> Model, -- não revela a criatura; `wild` = no ninho ou no chão
 	createCreature: (creatureId: string, modifier: string?) -> Model, -- cabe em 5 x 5 studs; o modificador tinge as cores
 	createBoss: () -> Model, -- altura de BossConfig.bossHeight; o filho Head tem o pivô na mesma base
 	createGuardian: (regionId: number) -> Model, -- altura de GuardianConfig.height

@@ -1235,34 +1235,6 @@ local guardians: { GuardianShape } = {
 	},
 }
 
--- Casca na cor do bioma, faixa na cor da raridade e bola no topo só com modificador.
-local egg = {
-	regionColors = {
-		rgb(50, 105, 60), -- Floresta Encantada
-		rgb(150, 110, 80), -- Labirinto de Creta
-		rgb(85, 45, 45), -- Forja Vulcânica
-		rgb(35, 95, 120), -- Atlantis
-		rgb(140, 170, 205), -- Reinos Nórdicos
-		rgb(205, 135, 50), -- Deserto Egípcio
-		rgb(150, 80, 125), -- Floresta dos Yokais
-	},
-	rarityColors = {
-		["Comum"] = rgb(225, 225, 225),
-		["Incomum"] = rgb(90, 235, 100),
-		["Raro"] = rgb(50, 130, 255),
-		["Épico"] = rgb(170, 70, 240),
-		["Lendário"] = rgb(255, 190, 0),
-		["Mítico"] = rgb(240, 35, 60),
-	} :: { [string]: Color3 },
-	pieces = {
-		{ shape = "Sphere", size = v3(2.2, 2.8, 2.2), at = v3(0, 1.4, 0), color = "biome" },
-		{ shape = "Cylinder", size = v3(2.3, 0.8, 2.3), at = v3(0, 1.4, 0), color = "rarity" },
-	} :: { Piece },
-	modifierPieces = {
-		{ shape = "Sphere", size = v3(0.8, 0.8, 0.8), at = v3(0, 3, 0), color = "modifier" },
-	} :: { Piece },
-}
-
 -- Medusa Colossal, o chefe. Outra silhueta e outras cores que a criatura Medusa: roxa, de armadura e coroa.
 local boss = {
 	height = 10,
@@ -1315,5 +1287,4 @@ return table.freeze({
 	boss = boss,
 	creatures = creatures,
 	guardians = guardians,
-	egg = egg,
 })

@@ -81,6 +81,7 @@ O comprimento do corredor e o movimento de cada Velocidade devem ser calibrados 
 ### Regras
 - Cada região tem **6 ovos**.
 - A aparência do ovo indica **bioma e raridade**. Ele nunca revela a criatura.
+- Cada região tem o seu ovo e o seu ninho, no tema dela. O ninho é igual para todos os ovos da região. A cada raridade o ovo fica maior, mais enfeitado e com mais aura, do Comum simples ao Mítico absurdo. Pedras na cor da raridade, iguais em todas as regiões, ajudam a reconhecê-la.
 - Um ovo gera qualquer criatura da sua raridade naquele bioma.
 - Para pegar um ovo, no ninho ou caído no chão, o jogador segura o botão por **1,5 s**.
 - Durante a fuga, o jogador carrega **um ovo roubado por vez**, na mão.

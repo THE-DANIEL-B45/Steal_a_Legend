@@ -120,6 +120,18 @@ Renda = base da região × raridade × modificador × qualidade. Na simulação,
 | Distância do ovo caído até as bordas do corredor | 4 | Provisório |
 | O choque continua com o jogador offline | Sim | Provisório |
 
+### Aparência dos ovos (`EggLookConfig`)
+
+Provisório. Tamanho 1 = casca de 2,8 studs, sem os enfeites.
+
+| | Comum | Incomum | Raro | Épico | Lendário | Mítico |
+|---|---|---|---|---|---|---|
+| Tamanho no ninho e no chão | 1,25 | 1,35 | 1,5 | 1,65 | 1,72 | 1,8 |
+| Tamanho na mão e no templo | 1,05 | 1,1 | 1,15 | 1,2 | 1,22 | 1,25 |
+| Altura do feixe de luz (studs) | – | – | – | 9 | 20 | 45 |
+
+O ninho some a mais de 190 studs da câmera, e a aura a mais de 150.
+
 ## 5. Criaturas (`CreatureConfig`)
 
 Os nomes vêm do GDD; a raridade de cada uma é provisória. Renda mostrada sem modificador e com qualidade Normal.

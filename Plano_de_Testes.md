@@ -349,6 +349,16 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Portais, mural e janelas no celular: aparência e fluidez.
 - [ ] [Você] O som do ovo rachando.
 
+## Ovos e ninhos das regiões (28/12/2026)
+- [x] [Claude] Os 7 ninhos e os 42 ovos (7 regiões, 6 raridades) aparecem no corredor, maiores e mais enfeitados a cada raridade.
+- [x] [Claude] Pegar, derrubar e devolver ao ninho; o ovo na mão, na barra de itens e no templo, com a aura.
+- [x] [Claude] A noite renova os ovos e o ovo do templo choca normalmente.
+- [x] [Claude] Os caixotes continuam rachando e quebrando.
+- [x] [Claude] Fúria e Eclipse: os ovos melhorados trocam de aparência e voltam ao normal no fim.
+- [ ] [Você] Aparência de cada ovo e ninho.
+- [ ] [Você] Fluidez no celular, com um templo cheio de ovos raros.
+- [ ] [2+] O ovo na mão de um jogador, visto por outro correndo.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:

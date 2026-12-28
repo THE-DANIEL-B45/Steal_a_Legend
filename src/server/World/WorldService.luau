@@ -4,6 +4,7 @@
 --
 -- Eixos: a linha segura fica em Z = 0. A praça ocupa Z positivo e o corredor, Z negativo.
 -- O chão fica em Y = 0. Para quem entra no corredor, esquerda é X negativo.
+local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -398,6 +399,10 @@ local function buildCorridor(parent: Instance)
 		for index, cframe in WorldService.getEggCFrames(regionId) do
 			local nest = block(folder, `Nest{index}`, Vector3.new(5, 0.2, 5), cframe, COLORS.nest)
 			nest.CanCollide = false
+			-- Só marca o lugar: quem desenha o ninho é client/World/EggNests.
+			nest.Transparency = 1
+			nest:SetAttribute("RegionId", regionId)
+			CollectionService:AddTag(nest, "EggNest")
 		end
 		local guardianNest = block(
 			folder,
