@@ -160,6 +160,16 @@ local function refreshShowcase(player: Player, data: Types.PlayerData, now: bool
 	end
 end
 
+local function countParts(model: Model): number
+	local count = 0
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") then
+			count += 1
+		end
+	end
+	return count
+end
+
 local function showItem(player: Player, item: Types.Item)
 	local slot = item.slot
 	local slots = displays[player]
@@ -173,6 +183,9 @@ local function showItem(player: Player, item: Types.Item)
 	model:ScaleTo(getSlotScale(item, model))
 	model:PivotTo(cframe)
 	model:SetAttribute("ItemId", item.id) -- client/World/HatchShow
+	-- A revelação muda o tamanho do modelo: uma peça que chegasse no meio dela ficaria gigante.
+	model:SetAttribute("PartCount", countParts(model))
+	model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
 	local display: Display = { itemId = item.id, model = model }
 	slots[slot] = display
 

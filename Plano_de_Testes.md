@@ -420,6 +420,10 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] O segundo golpe, a noite no meio da perseguição e o Ent Ancestral no celular.
 - [ ] [2+] Dois ladrões seguidos na região 1.
 
+## Criatura gigante ao nascer (28/12/2026)
+- [x] [Claude] Com peças chegando atrasadas do servidor, a criatura nasce do tamanho certo.
+- [ ] [Você] Chocar vários ovos no jogo publicado, sem nenhuma criatura gigante.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:
