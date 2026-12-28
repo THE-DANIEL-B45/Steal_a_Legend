@@ -3,3 +3,7 @@ sourcemap.json
 *.rbxl.lock
 *.rbxlx.lock
 *.blend1
+
+# Referências: a pasta vai para o Git, o conteúdo não
+refs/*
+!refs/.gitkeep
