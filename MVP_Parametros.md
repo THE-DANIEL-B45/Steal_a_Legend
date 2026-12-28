@@ -530,6 +530,10 @@ Raio da Fúria (`lightning`): vento e impacto, ouvido até 90 studs. O som come�
 
 Sons dos guardiões (`SoundConfig.guardians`), escolhidos pelo dono em 27/12/2026: os sete. O ronco se ouve até 70 studs e o resto, até 180 [TESTAR]. A música entra em 0,4 s, sai em 1,5 s e continua de onde parou se a perseguição recomeçar em até 12 s [TESTAR]. Os passos do Ciclope ficaram 40% mais baixos que na opção ouvida, a pedido do dono.
 
+Música e ambiente de cada lugar (`SoundConfig.places` e `ambience`), escolhidos pelo dono em 27/12/2026: música da zona segura e das 7 regiões; ambiente da Forja (vulcão e trovão) e dos Reinos Nórdicos (neve e lobos). Faltam os outros 6 ambientes e a música da Medusa. Troca em 1,5 s, som solto a cada 12 a 28 s, 4 studs para dentro da região antes de trocar [TESTAR]. No jogo, tocam mais baixo que no painel de escolha.
+
+Clima (`WeatherConfig`) [TESTAR], visto a até 140 studs da região: neve nos Reinos Nórdicos, areia ao vento no Deserto Egípcio, com rajada de 3,5 s a cada 6 a 12 s, e pétalas de cerejeira na Floresta dos Yokais, 60 delas de verdade, que pousam no chão por 4 s.
+
 Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréola): tudo em `ModifierLookConfig` [TESTAR]. As luzes são fracas porque se somam com os 12 slots cheios.
 
 **Chefe (`BossConfig`)**

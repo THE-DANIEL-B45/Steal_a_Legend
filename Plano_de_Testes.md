@@ -239,6 +239,13 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Os 4 bastões, a recarga de cada um e a janela de Rebirth com as fotos.
 - [ ] [Você] Bater com cada bastão e ver se a recarga está boa.
 
+## Músicas, ambientes e clima (27/12/2026)
+- [x] [Claude] Cada lugar troca de música aos poucos; na perseguição, a do lugar para e depois volta.
+- [x] [Claude] Os lobos e o trovão tocam em horários sorteados.
+- [x] [Claude] Neve, areia com rajada e pétalas aparecem na região certa, a 60 quadros por segundo no computador.
+- [ ] [Você] O volume das músicas junto com os outros sons.
+- [ ] [Você] A neve, a areia e as pétalas no celular, sem travar.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.

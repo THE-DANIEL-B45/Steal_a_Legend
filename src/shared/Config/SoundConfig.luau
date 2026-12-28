@@ -24,6 +24,14 @@ export type Guardian = {
 	music: { id: string, volume: number, from: number }?, -- só para quem é perseguido; `from`: segundo em que começa
 }
 
+-- Toca sem parar, só para o jogador local. `from`: segundo em que começa na primeira vez.
+export type Track = { id: string, volume: number, speed: number?, from: number? }
+export type Place = {
+	music: Track?,
+	background: Track?, -- fundo do ambiente
+	loose: { Note }?, -- sons soltos, um sorteado de cada vez
+}
+
 local BELL = "rbxassetid://17208361335"
 local COINS = "rbxassetid://9113849651"
 local FANFARE = "rbxassetid://15675043410"
@@ -204,6 +212,32 @@ return table.freeze({
 	-- Até onde se ouve, em studs. [TESTAR]
 	guardianHearing = { asleep = 70, awake = 180 },
 	guardianMusic = { fadeInSeconds = 0.4, fadeOutSeconds = 1.5, resumeSeconds = 12 }, -- volta de onde parou se a perseguição recomeçar neste tempo
+
+	-- Música e ambiente de cada lugar: a zona segura, as regiões pelo número e a luta com a Medusa ("boss").
+	-- O que falta ainda não foi escolhido. Os fundos são de outros usuários: podem sair do ar.
+	places = {
+		safe = { music = { id = "rbxassetid://9046598930", volume = 0.35 } },
+		["1"] = { music = { id = "rbxassetid://111123041439399", volume = 0.5, from = 8 } },
+		["2"] = { music = { id = "rbxassetid://92392514560467", volume = 0.35 } },
+		["3"] = {
+			music = { id = "rbxassetid://1843349274", volume = 0.33 },
+			background = { id = "rbxassetid://86649987668458", volume = 0.2 },
+			loose = { { id = "rbxassetid://9120017350", volume = 1.1, speed = 0.8 } }, -- trovão
+		},
+		["4"] = { music = { id = "rbxassetid://123150573629544", volume = 0.4, from = 16 } },
+		["5"] = {
+			music = { id = "rbxassetid://87811127181639", volume = 0.33, from = 4 },
+			background = { id = "rbxassetid://92743692809299", volume = 0.2 },
+			loose = { -- lobos
+				{ id = "rbxassetid://9120790529", volume = 0.18, speed = 0.9 },
+				{ id = "rbxassetid://9120790308", volume = 0.85, skip = 2.5 },
+			},
+		},
+		["6"] = { music = { id = "rbxassetid://1841821367", volume = 0.43, from = 6 } },
+		["7"] = { music = { id = "rbxassetid://137172521077350", volume = 0.5, from = 16 } },
+	} :: { [string]: Place },
+	-- `looseSeconds`: espera entre dois sons soltos; `margin`: studs para dentro do lugar antes de trocar. [TESTAR]
+	ambience = { fadeSeconds = 1.5, looseSeconds = { 12, 28 }, margin = 4 },
 
 	-- No mundo: quem está perto também ouve, mais baixo com a distância.
 	lightningLeadSeconds = 0.23, -- o vento do som vem antes: o impacto cai junto com o raio
