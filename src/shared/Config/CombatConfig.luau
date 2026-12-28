@@ -11,7 +11,13 @@ local bats: { Bat } = {
 
 return table.freeze({
 	bats = bats,
-	batRange = 7, -- [TESTAR]
+	-- Um pouco maior que o arco de luz do golpe (5,4 studs, mais o corpo do alvo). [TESTAR]
+	batRange = 9, -- na horizontal, entre os centros dos corpos
+	batHeight = 7, -- diferença de altura, para acertar quem está pulando
+	batBackDegrees = 60, -- parte de trás que o golpe não alcança, para cada lado
+	batCloseRange = 4, -- encostado, acerta em qualquer direção
+	batHitSeconds = 0.4, -- enquanto o arco está na tela
+	batTolerance = 5, -- a mais, quando o servidor confere: ele vê os dois em posições um pouco diferentes
 	knockdownSeconds = 1.5, -- [TESTAR] vale para bastão e guardião
 
 	standUpProtectionSeconds = 2, -- [TESTAR] sem poder levar bastão depois de se levantar

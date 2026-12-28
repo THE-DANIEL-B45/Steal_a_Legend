@@ -131,6 +131,11 @@ local function deliver(receipt: Receipt): boolean
 	end
 	-- Daqui até a gravação, sem yield: o save leva a entrega e o recibo juntos.
 	if not table.find(data.receipts, receipt.PurchaseId) then
+		if services.DataService.isTest(player) then
+			-- Nada é salvo agora. Sem confirmar, o Roblox manda o recibo de novo na próxima visita.
+			notify(player, "Modo de teste: sua compra chega quando você entrar de novo no jogo.")
+			return false
+		end
 		services.RewardService.givePrize(player, product.prize)
 		table.insert(data.receipts, receipt.PurchaseId)
 		if #data.receipts > StoreConfig.receiptsKept then

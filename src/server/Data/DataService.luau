@@ -30,6 +30,7 @@ type Session = {
 	unknownItems: { [string]: any },
 	saving: boolean,
 	lost: boolean, -- outra sessão assumiu os dados
+	frozen: Types.PlayerData?, -- modo de teste: é isto que vai para o save, no lugar de `data`
 	stateQueued: boolean,
 	stateSentAt: number,
 }
@@ -183,7 +184,7 @@ end
 
 -- Uma tentativa de gravação. Quem chama garante que não há outra em andamento.
 local function write(session: Session, unlock: boolean): boolean
-	local snapshot = deepCopy(session.data)
+	local snapshot = deepCopy(session.frozen or session.data)
 	snapshot.lastSeenAt = os.time() -- só no save: em jogo continua valendo a visita anterior
 	local owned = false
 	session.saving = true
@@ -371,6 +372,20 @@ function DataService.forgetTrade(id: string)
 	pcall(function()
 		DataStoreService:GetDataStore(DataConfig.tradeStoreName):RemoveAsync(id)
 	end)
+end
+
+-- Daqui até sair, o save fica com o progresso deste momento.
+function DataService.startTest(player: Player)
+	local session = sessions[player]
+	if session and not session.frozen then
+		session.frozen = deepCopy(session.data)
+		player:SetAttribute("TestMode", true) -- client/UI/Cheats
+	end
+end
+
+function DataService.isTest(player: Player): boolean
+	local session = sessions[player]
+	return session ~= nil and session.frozen ~= nil
 end
 
 function DataService.isPersistent(): boolean

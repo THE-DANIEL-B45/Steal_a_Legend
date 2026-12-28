@@ -54,6 +54,8 @@ export type DataService = Service & {
 	save: (player: Player) -> boolean, -- grava agora; true só com a gravação confirmada
 	decideTrade: (id: string, committed: boolean) -> boolean?, -- grava a decisão, se ainda não houver; devolve a que vale, ou nil se não deu para saber
 	forgetTrade: (id: string) -> (), -- só quando nenhum save depende mais dela
+	startTest: (player: Player) -> (), -- só CheatService: o save fica como está agora até o jogador sair
+	isTest: (player: Player) -> boolean, -- nada dele é salvo: não pode trocar, comprar nem entrar no placar global
 	markChanged: (player: Player) -> (), -- reenvia StateChanged, juntando chamadas próximas
 }
 
@@ -226,6 +228,9 @@ export type OfflineService = Service
 -- Só atende o cliente.
 export type SettingsService = Service
 
+-- Códigos do playtest. Só atende o cliente.
+export type CheatService = Service
+
 -- Só mostra dados dos outros serviços.
 export type LeaderboardService = Service
 
@@ -257,6 +262,7 @@ export type Services = {
 	DailyService: DailyService,
 	OfflineService: OfflineService,
 	SettingsService: SettingsService,
+	CheatService: CheatService,
 	LeaderboardService: LeaderboardService,
 }
 

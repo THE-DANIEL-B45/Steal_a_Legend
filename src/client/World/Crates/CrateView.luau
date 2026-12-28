@@ -15,6 +15,7 @@ local TextStyle = require(Shared:WaitForChild("TextStyle"))
 local EffectParts = require(script.Parent.Parent:WaitForChild("EffectParts"))
 local CrateBuilder = require(script.Parent:WaitForChild("CrateBuilder"))
 local CrateLooks = require(script.Parent:WaitForChild("CrateLooks"))
+local DamagePop = require(script.Parent:WaitForChild("DamagePop"))
 
 -- Distâncias em studs. [TESTAR]
 local SHOWN_DISTANCE = 260 -- mais longe, o caixote sai do mundo, para não pesar no celular
@@ -208,12 +209,20 @@ local function shatter(view: View)
 	EffectParts.worldSound(view.center, SoundConfig.world.crateLand)
 end
 
+-- O que ele perdeu desde a última vida desenhada.
+local function popDamage(view: View, left: number, maximum: number)
+	DamagePop.show(view.center, view.size, (1 - view.damage) * maximum - left, BAR_DISTANCE)
+end
+
 local function setHealth(view: View, left: number, maximum: number, quiet: boolean)
+	local silent = quiet or not view.shown
+	if not silent then
+		popDamage(view, left, maximum)
+	end
 	view.damage = 1 - math.clamp(left / maximum, 0, 1)
 	-- Para cima: nunca mostra 0 com o caixote inteiro.
 	view.label.Text = `{Format.number(math.ceil(left))} / {Format.number(math.ceil(maximum))}`
 	TweenService:Create(view.bar, TweenInfo.new(0.2), { Size = UDim2.fromScale(1 - view.damage, 1) }):Play()
-	local silent = quiet or not view.shown
 	local dropped = applyDamage(view, silent)
 	if silent then
 		return
@@ -375,6 +384,7 @@ local function add(model: Instance)
 		else
 			views[model] = nil
 			if view.shown then
+				popDamage(view, 0, maximum)
 				shatter(view)
 			end
 			folder:Destroy()

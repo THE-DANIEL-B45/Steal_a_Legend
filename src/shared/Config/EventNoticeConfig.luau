@@ -48,6 +48,6 @@ return table.freeze({
 	hurry = "Pegue enquanto dá tempo!", -- porque no fim os ovos voltam ao que eram
 	ended = "Todos os ovos voltaram ao normal!",
 	endedSeconds = 6,
-	seconds = 7, -- na tela
+	seconds = 5, -- na tela
 	flashSeconds = 0.9,
 })

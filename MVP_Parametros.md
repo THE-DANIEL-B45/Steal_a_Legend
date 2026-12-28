@@ -342,7 +342,10 @@ O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 che
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Recarga: Madeira / Prata / Ouro / Divino (0 a 3 rebirths) | 3 / 2,5 / 2 / 1,5 s | GDD [TESTAR] |
-| Alcance | 7, só à frente | Provisório |
+| Alcance | 9 studs na horizontal, entre os centros dos corpos (era 7); até 7 de diferença de altura | [TESTAR] |
+| Direção do golpe | tudo, menos 60° para cada lado de trás; a até 4 studs, qualquer direção | [TESTAR] |
+| Tempo em que o golpe acerta | 0,4 s, enquanto o arco de luz está na tela (era só o instante do clique) | [TESTAR] |
+| Quem decide | a tela de quem bate; o servidor confere se o alvo passou a até 14 studs (9 + 5 de folga) nos últimos 0,6 s | [TESTAR] |
 | Tempo do alvo caído | 1,5 s | Provisório |
 | Proteção contra o bastão ao se levantar | 2 s | GDD [TESTAR] |
 | Empurrão: velocidade horizontal / vertical | 18 / 14 studs/s, desloca cerca de 7 studs | Provisório |
@@ -383,7 +386,7 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | Renda mínima considerada no cálculo | 10/s | Provisório |
 | Índice: prêmio por criatura nova | 15 s de renda (mínimo $150) | GDD |
 | Índice: prêmio por completar a região, da 1 à 7 | 25, 50, 90, 150, 220, 300 e 400 diamantes, uma vez cada | [TESTAR] |
-| Aviso de começo da Fúria e do Eclipse | 7 s na tela; depois, um lembrete no topo até o fim | [TESTAR] |
+| Aviso de começo da Fúria e do Eclipse | 5 s na tela (eram 7); depois, um lembrete no topo até o fim | [TESTAR] |
 | Bônus temporário | 2x dinheiro e Velocidade | GDD |
 | Virada do dia dos prêmios | 03:00 UTC (meia-noite em Brasília) | Provisório |
 
@@ -502,7 +505,7 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 |---|---|---|
 | Criaturas de cada lado | até 6 | GDD |
 | Regiões à frente da alcançada | 1 | GDD |
-| Contagem | 10 s | GDD |
+| Contagem | 5 s (eram 10) | GDD |
 | Distância do pedido | 10 studs, segurando E por 0,5 s | Provisório |
 | Tempo para responder | 15 s | Provisório |
 | Novo pedido a quem recusou | 30 s depois | Provisório |
@@ -658,6 +661,6 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 1. **O Ent só alcança quem para ou erra o caminho.** Todos começam com 5 de Velocidade, que já é o requisito da região 1. Isso garante a primeira fuga para quem continua correndo.
 2. **Ovos das últimas regiões demoram.** Para testá-los no Studio, use `hatchSlot` (`Comandos_de_Teste.md`).
 
-Animações do personagem (`AnimationConfig`), 27/12/2026: corrida 616117076, caminhada 616122287, pulo 18537367238, queda 616108001 e parado 18537376492 e 18537371272, todas oficiais do Roblox. Golpes do bastão de 0,36 a 0,58 s, mais 0,22 s para voltar; travada de 0,07 s ao acertar [TESTAR]. O alcance e a recarga não mudaram.
+Animações do personagem (`AnimationConfig`), 27/12/2026: corrida 616117076, caminhada 616122287, pulo 18537367238, queda 616108001 e parado 18537376492 e 18537371272, todas oficiais do Roblox. Golpes do bastão de 0,36 a 0,58 s, mais 0,22 s para voltar; travada de 0,07 s ao acertar [TESTAR].
 
 Cena de entrada (`EntranceConfig`), 27/12/2026: cerca de 12 s (`seconds`, uma duração por parte), rasgo de 120 x 62 studs a 92 studs de altura, céu do paraíso 300 studs atrás dele, mão de Zeus em escala 1,4, queda de 1,1 s, 2 s de pose enquanto a energia sai do corpo, explosão de 34 studs, marca preta de 17 studs que fica 9 s e some em 4 s [TESTAR]. Sons (`entrance*`, em `SoundConfig`): harpa da APM Music e efeitos da Pro Sound Effects, ainda não aprovados pelo dono.

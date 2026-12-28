@@ -21,6 +21,7 @@ local FUNCTIONS = {
 	"EquipAmulet", -- AmuletService (id: string) o que já está equipado é tirado
 	"ClickBubble", -- SpeedService (bubbleId: number)
 	"SwingBat", -- CombatService ()
+	"HitWithBat", -- CombatService (userId: number) quem o arco do último golpe tocou na tela de quem bate
 	"Parry", -- CombatService ()
 	"ClaimDiscovery", -- IndexService (creatureId: string)
 	"ClaimRegion", -- IndexService (regionId: number)
@@ -34,6 +35,7 @@ local FUNCTIONS = {
 	"ConfirmTrade", -- TradeService (revision: number, confirmed: boolean) a oferta que o jogador viu
 	"CancelTrade", -- TradeService ()
 	"JoinBoss", -- BossService (join: boolean)
+	"UseCheat", -- CheatService (code: string) CheatCode
 	"SaveVolumes", -- SettingsService (volumes: Types.Volumes)
 	"ShootSlingshot", -- BossService (target: Vector3) ponto mirado
 }

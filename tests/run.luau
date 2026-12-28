@@ -1,7 +1,10 @@
 -- Testes das regras puras, fora do Studio. Uso: luau tests/run.luau
 local AmuletConfig = require("../src/shared/Config/AmuletConfig")
+local AnimationConfig = require("../src/shared/Config/AnimationConfig")
+local BatMath = require("../src/shared/BatMath")
 local BossConfig = require("../src/shared/Config/BossConfig")
 local BossMath = require("../src/shared/BossMath")
+local CheatCode = require("../src/shared/CheatCode")
 local CreatureConfig = require("../src/shared/Config/CreatureConfig")
 local EconomyConfig = require("../src/shared/Config/EconomyConfig")
 local EggConfig = require("../src/shared/Config/EggConfig")
@@ -1079,8 +1082,42 @@ test("troca: falha, queda ou saída em qualquer gravação não some nem duplica
 	end
 end)
 
+test("bastão: alcance e direção do golpe", function()
+	local look = { X = 0, Y = 0, Z = -1 }
+	local function reaches(distance, degrees, height)
+		local angle = math.rad(degrees)
+		local offset = { X = math.sin(angle) * distance, Y = height or 0, Z = -math.cos(angle) * distance }
+		return BatMath.getReach(look, offset) ~= nil
+	end
+	assert(reaches(8.9, 0) and reaches(8.9, 115) and reaches(8.9, -115) and reaches(3.9, 180) and reaches(6, 0, 6))
+	assert(not reaches(9.1, 0) and not reaches(8.9, 125) and not reaches(4.1, 180) and not reaches(6, 0, 8))
+	-- O arco de luz que o jogador vê, mais meio corpo do alvo.
+	for _, swing in AnimationConfig.swings do
+		assert(CombatConfig.batRange >= swing.arc.radius + 1.5)
+	end
+end)
+
+test("códigos do playtest: leitura", function()
+	local function check(text, kind, value, name)
+		local code = CheatCode.parse(text)
+		assert(code and code.kind == kind and code.value == value and code.playerName == name, text)
+	end
+	check("dinheiro 1000000", "money", 1000000)
+	check("  Dinheiro   1.5M ", "money", 1500000)
+	check("dinheiro 1,5m", "money", 1500000)
+	check("DINHEIRO 1.000.000", "money", 1000000)
+	check("velocidade 5K", "velocidade", 5000)
+	check("diamante 1", "diamonds", 1)
+	check("diamantes 100", "diamonds", 100)
+	check("rachar 2", "hatch", 2)
+	check("rachar 2 Nome Dele", "hatch", 2, "Nome Dele")
+	for _, text in { "", "dinheiro", "dinheiro -5", "dinheiro 0", "dinheiro 1x", "dinheiro nan", "dinheiro inf", "dinheiro 1..2k", "evento 1", "dinheiro 5 Nome" } do
+		assert(CheatCode.parse(text) == nil, text)
+	end
+end)
+
 test("troca: limites da configuração", function()
-	assert(TradeConfig.maxOffer == 6 and TradeConfig.countdownSeconds == 10 and TradeConfig.regionsAhead == 1)
+	assert(TradeConfig.maxOffer == 6 and TradeConfig.countdownSeconds == 5 and TradeConfig.regionsAhead == 1)
 end)
 
 print(`{passed} passaram, {failed} falharam`)

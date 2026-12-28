@@ -128,7 +128,7 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Se um dos dois sair em qualquer momento antes do fim, nada muda.
 - [x] [Claude] Se o save falhar, nenhum dos dois perde nem duplica criaturas.
 - [x] [Claude] Mudar a oferta desfaz as confirmações e a contagem.
-- [x] [Claude] Cancelar durante os 10 segundos funciona para os dois.
+- [x] [Claude] Cancelar durante a contagem funciona para os dois.
 - [x] [Claude] Recusa: mais de 6, ovos, Fênix, criatura de outro jogador, criatura vendida ou fundida no meio, mochila sem espaço.
 - [x] [Claude] Criatura 2 ou mais regiões à frente é bloqueada, com o motivo na tela.
 - [x] [Claude] Criatura recebida não dá o prêmio do Índice.
@@ -313,7 +313,18 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] As poses do pódio e a quantidade de partículas.
 - [ ] [2+] O pódio com três jogadores de verdade, com avatares de tamanhos diferentes.
 
+## Pedidos dos testadores (28/12/2026)
+- [x] [Claude] Bastão com 2 jogadores: distâncias, lados e corrida a 43 e 80 studs/s.
+- [x] [Claude] Códigos do playtest, com o save parado no momento do primeiro código.
+- [x] [Claude] No modo de teste, a troca aberta fecha, as novas são recusadas e uma compra só é entregue na próxima visita.
+- [x] [Claude] A troca acontece 5 segundos depois de os dois confirmarem.
+- [x] [Claude] O dano salta do caixote a cada golpe.
+- [ ] [2+] O bastão está justo para quem bate e para quem apanha, pela internet.
+- [ ] [Você] O botão Cheat e o aviso do modo de teste no celular.
+- [ ] [Você] O aviso da Fúria e o do Eclipse por 5 segundos dão tempo de ler.
+
 ## Antes do lançamento
+- [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.
 - [ ] [2+] A etiqueta VIP no chat, vista por outro jogador.

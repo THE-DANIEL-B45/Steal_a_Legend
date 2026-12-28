@@ -78,6 +78,23 @@ Você entra como jogador novo, e nada é salvo. Para voltar ao normal, pare o jo
 game.ServerStorage:SetAttribute("TestData", nil)
 ```
 
+## Códigos para os testadores
+Diferente dos comandos acima, funcionam também no jogo publicado, para qualquer jogador que terminou o tutorial. O botão **Cheat** fica no canto de baixo, à direita.
+
+| Código | O que faz |
+|---|---|
+| `dinheiro 1M` | Soma dinheiro |
+| `velocidade 5000` | Soma Velocidade |
+| `diamantes 100` | Soma diamantes |
+| `rachar 2` | Racha o ovo do seu slot 2 |
+| `rachar 2 Nome` | Racha o ovo do slot 2 de outro jogador, se ele também estiver no modo de teste |
+
+Os números aceitam `1000000`, `1.000.000`, `1M` e `1.5M`.
+
+O primeiro código põe o jogador no **modo de teste**, com um aviso ao lado do troféu. O save fica como estava naquele momento, e nada depois disso é salvo até ele sair. Nesse modo não dá para trocar criaturas nem comprar com Robux.
+
+> **Antes do lançamento:** em `src/shared/Config/PlaytestConfig.luau`, mude `cheats = true` para `false`. O botão some e os códigos param de funcionar.
+
 ## Se der erro
 | Mensagem | O que fazer |
 |---|---|

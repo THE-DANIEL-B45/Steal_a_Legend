@@ -266,6 +266,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
   | 3 | Divino: mármore e ouro, com auréola, asas e runas de luz | 1,5 s **[TESTAR]** |
 
   O Divino é sempre o último. O golpe deixa um arco de luz, e o acerto, uma explosão, nas cores do bastão.
+- **Alcance justo:** o golpe acerta quem o arco de luz toca na tela de quem bate, durante todo o arco, mesmo com os dois correndo **[TESTAR]**.
 - O alvo sofre o mesmo knockback do guardião, fica caído por um instante e solta o ovo. ovos caidos voltam ao ninho após 10 s.
 - O atacante pode pegar o ovo. O guardião passa a persegui-lo e chega rapidamente.
 - Proibido na zona segura. Templos nunca podem ser roubados.
@@ -409,6 +410,7 @@ Depois das serpentes, a sequência recomeça.
 - **Recompensa:** dinheiro ou Velocidade, sorteado meio a meio. O prêmio depende da **região do caixote**: **78 segundos** **[TESTAR]** (30% a mais que antes, porque os testadores acharam pouco) da renda, ou da esteira, de um jogador típico dali (a renda de 8 criaturas Comuns da região). O rebirth e os outros multiplicadores de cada jogador continuam valendo. Antes, todas as regiões pagavam igual, e ninguém tinha motivo para avançar. Em dinheiro, a região 5 paga 625 vezes a região 1.
 - Também há **20%** **[TESTAR]** de chance de vir 2 diamantes.
 - O que o jogador ganhou sai de dentro do caixote em balões que sobem e somem, sem aviso na tela. Cada um vê só os seus.
+- A cada golpe, o dano salta para fora do caixote ("-250"). Todos por perto veem.
 - **Vários jogadores:** quem causou pelo menos **15% do dano** **[TESTAR]** ganha o prêmio inteiro, sem dividir. Quem ficou abaixo recebe um aviso. Se ninguém chegar a 15%, por haver muita gente no mesmo caixote, todos que ajudaram ganham.
 - Bloqueado durante o tutorial. Os caixotes continuam no lugar depois da noite.
 
@@ -455,7 +457,7 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 - A tela mostra os dois nomes, 6 espaços de cada lado e todas as criaturas do jogador, da base e da mochila. Cada oferta mostra foto, modificador, qualidade e a renda somada. As criaturas que não podem ir ficam no fim da lista, com o motivo.
 - Dá para dar sem receber nada; a tela avisa quando o outro não está oferecendo nada.
 - Sair da zona segura, sair do jogo ou fechar a tela cancela a troca, e nada muda.
-- Os dois confirmam. Começa uma contagem de **10 segundos** com o aviso "Cuidado: a troca é irreversível" e um botão de cancelar. Qualquer mudança na oferta desfaz as confirmações.
+- Os dois confirmam. Começa uma contagem de **5 segundos** com o aviso "Cuidado: a troca é irreversível" e um botão de cancelar. Qualquer mudança na oferta desfaz as confirmações.
 - **Limite de região:** só dá para receber criaturas de até **1 região à frente** da mais distante que o jogador já alcançou, mesmo que tenha feito rebirth depois. Região alcançada é a mais distante de onde ele já **levou um ovo até a base**.
 - Ficam fora: ovos, diamantes e a Fênix Celestial. Uma criatura recebida em troca não dá o prêmio do Índice.
 - O servidor confere tudo de novo no fim e salva os dois jogadores juntos.

@@ -10,6 +10,9 @@ local Types = require(ReplicatedStorage.Shared.Types)
 local Contracts = require(script.Parent.Parent.Contracts)
 local getLiving = require(script.Parent.getLiving)
 local createBat = require(script.Parent.createBat)
+local recentPath = require(script.Parent.recentPath)
+
+local HIT_DELAY_SECONDS = 0.6 -- folga para a ida e a volta até quem bate
 
 local CombatService = {}
 
@@ -18,7 +21,7 @@ local services: Contracts.Services
 local down: { [Player]: Model } = {}
 local protectedUntil: { [Player]: number } = {} -- os.clock(); contra o bastão, os raios e os vampiros, não contra guardiões
 local parriedAt: { [Player]: number } = {} -- os.clock() em que levantou a defesa
-local swungAt: { [Player]: number } = {} -- os.clock()
+local swings: { [Player]: { at: number, hit: boolean } } = {} -- o último golpe; os.clock()
 local swingCount: { [Player]: number } = {}
 local held: { [Player]: { character: Model, release: () -> () } } = {}
 
@@ -30,7 +33,7 @@ function CombatService.playerRemoving(player: Player)
 	down[player] = nil
 	parriedAt[player] = nil
 	protectedUntil[player] = nil
-	swungAt[player] = nil
+	swings[player] = nil
 	swingCount[player] = nil
 	held[player] = nil
 end
@@ -209,26 +212,22 @@ function CombatService.equipBat(player: Player)
 	end
 end
 
--- O mais próximo à frente de quem bate, dentro do alcance.
-local function findTarget(attacker: Player, root: BasePart): (Player?, Vector3)
-	local best: Player?, bestOffset = nil, Vector3.zero
-	local bestDistance = CombatConfig.batRange
-	for _, player in Players:GetPlayers() do
-		local living = player ~= attacker and getLiving(player)
-		if
-			living
-			and not CombatService.isDown(player)
-			and not CombatService.isProtected(player)
-			and not services.TutorialService.isActive(player)
-			and not services.WorldService.isInSafeZone(living.root.Position)
-		then
-			local offset = living.root.Position - root.Position
-			if offset.Magnitude <= bestDistance and offset:Dot(root.CFrame.LookVector) >= 0 then
-				best, bestOffset, bestDistance = player, offset, offset.Magnitude
-			end
-		end
+-- Quem bate vê o golpe na própria tela, e é ela que diz quem o arco tocou (client/Input/Bat). Aqui só se
+-- confere se era possível: o alvo passou há pouco perto dele.
+local function checkHit(attacker: getLiving.Living, target: Player): Vector3?
+	local living = getLiving(target)
+	if
+		not living
+		or CombatService.isDown(target)
+		or CombatService.isProtected(target)
+		or services.TutorialService.isActive(target)
+		or services.WorldService.isInSafeZone(living.root.Position)
+	then
+		return nil
 	end
-	return best, bestOffset
+	local offset = recentPath(target, living.root, attacker.root.Position) - attacker.root.Position
+	local distance = (offset * Vector3.new(1, 0, 1)).Magnitude
+	return if distance <= CombatConfig.batRange + CombatConfig.batTolerance then offset else nil
 end
 
 -- Quem pode usar o bastão agora; senão, o motivo.
@@ -264,34 +263,50 @@ local function parry(player: Player): Types.Result
 	return result
 end
 
+local function hitWithBat(player: Player, userId: any): Types.Result
+	local living, result = checkBat(player)
+	local target = if type(userId) == "number" then Players:GetPlayerByUserId(userId) else nil
+	local swing = swings[player]
+	if not living or not target or target == player or not swing or swing.hit then
+		return { ok = false }
+	elseif os.clock() - swing.at > CombatConfig.batHitSeconds + HIT_DELAY_SECONDS then
+		return { ok = false }
+	end
+	local offset = checkHit(living, target)
+	if not offset then
+		return { ok = false }
+	end
+	swing.hit = true
+	local bat = living.character:FindFirstChildOfClass("Tool") :: Tool
+	local targetRoot = (getLiving(target) :: getLiving.Living).root
+	local fallen, direction = target, targetRoot.Position - living.root.Position
+	if isParrying(target) then
+		fallen, direction = player, -direction
+		Remotes.event("Parried"):FireAllClients(target.UserId, true)
+	else
+		bat:SetAttribute("HitAt", living.root.Position + offset)
+	end
+	-- Não conta como golpe do guardião: os golpes ficam com GuardianService.
+	services.EggService.dropEgg(fallen)
+	CombatService.knockDown(fallen, direction)
+	return result
+end
+
 local function swingBat(player: Player): Types.Result
 	local living, result = checkBat(player)
 	if not living then
 		return result
 	end
 	local now = os.clock()
-	if now - (swungAt[player] or -math.huge) < CombatConfig.bats[getBatLevel(player)].cooldownSeconds then
+	local last = swings[player]
+	if last and now - last.at < CombatConfig.bats[getBatLevel(player)].cooldownSeconds then
 		return { ok = false }
 	end
-	swungAt[player] = now
+	swings[player] = { at = now, hit = false }
 	local bat = living.character:FindFirstChildOfClass("Tool") :: Tool
 	swingCount[player] = (swingCount[player] or 0) % #AnimationConfig.swings + 1
 	bat:SetAttribute("Swing", swingCount[player]) -- qual das sequências de golpe
 	bat:SetAttribute("SwungAt", now) -- client/World/BatEffects
-
-	local target, offset = findTarget(player, living.root)
-	if target then
-		local fallen, direction = target, offset
-		if isParrying(target) then
-			fallen, direction = player, -offset
-			Remotes.event("Parried"):FireAllClients(target.UserId, true)
-		else
-			bat:SetAttribute("HitAt", living.root.Position + offset)
-		end
-		-- Não conta como golpe do guardião: os golpes ficam com GuardianService.
-		services.EggService.dropEgg(fallen)
-		CombatService.knockDown(fallen, direction)
-	end
 	return result
 end
 
@@ -310,6 +325,7 @@ end
 function CombatService.start()
 	showBats()
 	Remotes.func("SwingBat").OnServerInvoke = swingBat
+	Remotes.func("HitWithBat").OnServerInvoke = hitWithBat
 	Remotes.func("Parry").OnServerInvoke = parry
 end
 

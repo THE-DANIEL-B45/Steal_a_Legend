@@ -104,13 +104,14 @@ local function onSwing(tool: Tool)
 	end
 end
 
-local function onHit(tool: Tool)
+local function onHit(tool: Tool, swungAt: number)
 	local position = tool:GetAttribute("HitAt")
 	if typeof(position) == "Vector3" then
 		if tool.Parent and tool.Parent:IsA("Model") then
 			BatPose.hit(tool.Parent)
 		end
-		task.wait(getSwing(tool).arc.at) -- junto com o bastão
+		-- Junto com o bastão; o acerto pode chegar já no meio do golpe.
+		task.wait(math.max(0, getSwing(tool).arc.at - (os.clock() - swungAt)))
 		EffectParts.burst(position, (getColors(tool)), 26, 9)
 		EffectParts.sound(position, HIT_SOUND, 0.7, 0.7)
 	end
@@ -121,11 +122,13 @@ local function watchTool(tool: Instance)
 		return
 	end
 	tool:SetAttribute("Watched", true) -- só neste cliente
+	local swungAt = 0 -- os.clock() deste cliente
 	tool:GetAttributeChangedSignal("SwungAt"):Connect(function()
+		swungAt = os.clock()
 		onSwing(tool)
 	end)
 	tool:GetAttributeChangedSignal("HitAt"):Connect(function()
-		onHit(tool)
+		onHit(tool, swungAt)
 	end)
 end
 
