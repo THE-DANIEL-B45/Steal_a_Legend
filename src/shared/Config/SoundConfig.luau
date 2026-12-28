@@ -214,17 +214,32 @@ return table.freeze({
 	guardianMusic = { fadeInSeconds = 0.4, fadeOutSeconds = 1.5, resumeSeconds = 12 }, -- volta de onde parou se a perseguição recomeçar neste tempo
 
 	-- Música e ambiente de cada lugar: a zona segura, as regiões pelo número e a luta com a Medusa ("boss").
-	-- O que falta ainda não foi escolhido. Os fundos são de outros usuários: podem sair do ar.
+	-- Os fundos são de outros usuários: podem sair do ar.
 	places = {
-		safe = { music = { id = "rbxassetid://9046598930", volume = 0.35 } },
-		["1"] = { music = { id = "rbxassetid://111123041439399", volume = 0.5, from = 8 } },
-		["2"] = { music = { id = "rbxassetid://92392514560467", volume = 0.35 } },
+		safe = {
+			music = { id = "rbxassetid://9046598930", volume = 0.35 },
+			background = { id = "rbxassetid://139767023947424", volume = 0.7 },
+		},
+		["1"] = {
+			music = { id = "rbxassetid://111123041439399", volume = 0.5, from = 8 },
+			background = { id = "rbxassetid://9056670230", volume = 0.45 },
+			loose = { { id = "rbxassetid://9119447936", volume = 1.3 } }, -- brilho mágico
+		},
+		["2"] = {
+			music = { id = "rbxassetid://92392514560467", volume = 0.35 },
+			background = { id = "rbxassetid://91607717418883", volume = 0.6 },
+			loose = { { id = "rbxassetid://9113807062", volume = 0.2, speed = 0.6, skip = 0.4 } }, -- pedra arrastando
+		},
 		["3"] = {
 			music = { id = "rbxassetid://1843349274", volume = 0.33 },
 			background = { id = "rbxassetid://86649987668458", volume = 0.2 },
 			loose = { { id = "rbxassetid://9120017350", volume = 1.1, speed = 0.8 } }, -- trovão
 		},
-		["4"] = { music = { id = "rbxassetid://123150573629544", volume = 0.4, from = 16 } },
+		["4"] = {
+			music = { id = "rbxassetid://123150573629544", volume = 0.4, from = 16 },
+			background = { id = "rbxassetid://83938810594130", volume = 1.3 },
+			loose = { { id = "rbxassetid://9113605885", volume = 0.33, skip = 0.7 } }, -- bolhas passando
+		},
 		["5"] = {
 			music = { id = "rbxassetid://87811127181639", volume = 0.33, from = 4 },
 			background = { id = "rbxassetid://92743692809299", volume = 0.2 },
@@ -233,8 +248,16 @@ return table.freeze({
 				{ id = "rbxassetid://9120790308", volume = 0.85, skip = 2.5 },
 			},
 		},
-		["6"] = { music = { id = "rbxassetid://1841821367", volume = 0.43, from = 6 } },
-		["7"] = { music = { id = "rbxassetid://137172521077350", volume = 0.5, from = 16 } },
+		["6"] = {
+			music = { id = "rbxassetid://1841821367", volume = 0.43, from = 6 },
+			background = { id = "rbxassetid://92743692809299", volume = 0.2, speed = 1.25 },
+		},
+		["7"] = {
+			music = { id = "rbxassetid://137172521077350", volume = 0.5, from = 16 },
+			background = { id = "rbxassetid://6967024398", volume = 1.3 },
+			loose = { { id = "rbxassetid://9119036416", volume = 0.45, skip = 0.5 } }, -- flauta
+		},
+		boss = { music = { id = "rbxassetid://118687095739479", volume = 0.4, from = 28 } },
 	} :: { [string]: Place },
 	-- `looseSeconds`: espera entre dois sons soltos; `margin`: studs para dentro do lugar antes de trocar. [TESTAR]
 	ambience = { fadeSeconds = 1.5, looseSeconds = { 12, 28 }, margin = 4 },
