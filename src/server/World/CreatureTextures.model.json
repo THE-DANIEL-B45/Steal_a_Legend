@@ -36,6 +36,15 @@
         "EmissiveMaskContent": "rbxassetid://111508813477084",
         "EmissiveStrength": 0
       }
+    },
+    {
+      "name": "grifo",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://91291466646598",
+        "EmissiveMaskContent": "rbxassetid://91291466646598",
+        "EmissiveStrength": 0
+      }
     }
   ]
 }

@@ -685,6 +685,11 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Modelo da Mantícora | asset 125613687616207, textura 111508813477084 | Enviado em 28/12/2026 |
 | Tamanho da Mantícora | 0,85 stud por unidade do Blender, 4,4 de altura e 7,4 de comprimento, com a cauda | [TESTAR] |
 | Garras do ataque da Mantícora (`ClawSlash`) | 3 riscos, 0,27 s depois do começo da patada | [TESTAR] |
+| Modelo do Grifo | asset 138944653562410, textura 91291466646598 | Enviado em 28/12/2026 |
+| Tamanho do Grifo | 2,2 studs por unidade do Blender, 5 de altura e 7 de asa a asa | [TESTAR] |
+| Altura do voo do Grifo (`flyHeight`) | 1 stud, mais 1,2 da animação; as outras voam a 3 | [TESTAR] |
+| Ataque do Grifo (`TalonStrike`) | 3 riscos aos 0,36 s e 8 penas aos 0,42 s | [TESTAR] |
+| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4 | [TESTAR] Para o golpe não sair dentro do caixote |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 

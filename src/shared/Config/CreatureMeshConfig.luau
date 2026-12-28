@@ -5,7 +5,9 @@ export type CreatureMesh = {
 	assetId: number, -- modelo enviado ao Roblox
 	scale: number, -- studs por unidade do Blender
 	slotScale: number?, -- vezes maior só no slot do templo (6 x 6 studs); não muda quem segue nem a mão
-	attackEffect: "HoofStomp" | "MagicOrb" | "VenomBite" | "ClawSlash", -- módulo em client/World/AttackEffects
+	attackEffect: "HoofStomp" | "MagicOrb" | "VenomBite" | "ClawSlash" | "TalonStrike", -- módulo em client/World/AttackEffects
+	attackGap: number?, -- studs a mais entre ela e o que ataca, para o golpe não sair dentro do caixote
+	flyHeight: number?, -- studs acima do chão ao seguir o jogador, sem contar a altura que já vem na animação
 	transparency: { [string]: number }?, -- por peça
 }
 
@@ -20,16 +22,26 @@ return {
 		assetId = 121865049482454,
 		scale = 0.7, -- [TESTAR] uns 5 studs de altura
 		slotScale = 1.35, -- [TESTAR] 6,7 studs na base: um pouco maior que o jogador
+		attackGap = 0.8, -- [TESTAR]
 		attackEffect = "HoofStomp",
 	},
 	basilisco = {
 		assetId = 84560655834896,
 		scale = 0.95, -- [TESTAR] uns 5 studs de altura
+		attackGap = 3, -- [TESTAR]
 		attackEffect = "VenomBite",
 	},
 	manticora = {
 		assetId = 125613687616207,
 		scale = 0.85, -- [TESTAR] uns 4 studs de altura e 7 de comprimento, com a cauda
+		attackGap = 2.4, -- [TESTAR]
 		attackEffect = "ClawSlash",
+	},
+	grifo = {
+		assetId = 138944653562410,
+		scale = 2.2, -- [TESTAR] uns 5 studs de altura e 7 de asa a asa
+		attackGap = 2.4, -- [TESTAR]
+		flyHeight = 1, -- [TESTAR] a animação já o levanta 1,2: baixo o bastante para as garras acertarem o caixote
+		attackEffect = "TalonStrike",
 	},
 } :: { [string]: CreatureMesh }

@@ -3,9 +3,13 @@
 -- demoram um instante para reagir, passeiam em volta dele e correm até o que atacam.
 -- É só visual: cada cliente move a própria cópia, e nenhuma regra depende da posição.
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
+
+local CreatureMeshConfig =
+	require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("CreatureMeshConfig"))
 
 local CreatureAnimator = require(script.Parent:WaitForChild("CreatureAnimator"))
 local EffectParts = require(script.Parent.EffectParts)
@@ -25,7 +29,7 @@ local TURN_SPEED = 9
 local HOP_HEIGHT = 0.35
 local HOP_LENGTH = 3
 -- Quem tem o atributo Flies
-local FLY_HEIGHT = 3
+local FLY_HEIGHT = 3 -- CreatureMeshConfig.flyHeight muda a de uma criatura
 local FLY_BOB = 0.4
 local FLY_BOB_SECONDS = 1.8
 local FLY_CLIMB_RATE = 6 -- suaviza degraus e caixotes no caminho
@@ -38,6 +42,8 @@ type Follower = {
 	model: Model,
 	position: Vector3?, -- no chão, mesmo para quem voa; nil até o dono aparecer
 	flies: boolean,
+	flyHeight: number,
+	attackGap: number, -- studs a mais entre ela e o que ataca
 	flightY: number?, -- altura atual de quem voa, sem o balanço
 	phase: number, -- para elas não balançarem juntas
 	yaw: number,
@@ -111,7 +117,7 @@ end
 local function pose(follower: Follower, ground: Vector3, hop: number, dt: number)
 	local y = ground.Y + hop
 	if follower.flies then
-		local goal = ground.Y + FLY_HEIGHT
+		local goal = ground.Y + follower.flyHeight
 		local current = follower.flightY or goal
 		-- Teleporte para outro andar: vai direto.
 		current = if math.abs(goal - current) > SNAP_DISTANCE
@@ -161,8 +167,9 @@ end
 local function attack(follower: Follower, position: Vector3, from: CFrame, dt: number)
 	follower.following = true -- ao terminar, volta direto para o dono
 	follower.wanderGoal = nil
-	if (flat(from.Position - position)).Magnitude > 0.1 then
-		walk(follower, position, from.Position, ATTACK_SPEED, dt)
+	local goal = from.Position - flat(from.LookVector) * follower.attackGap
+	if (flat(goal - position)).Magnitude > 0.1 then
+		walk(follower, position, goal, ATTACK_SPEED, dt)
 		return
 	end
 	CreatureAnimator.play(follower.model, "attack")
@@ -239,10 +246,14 @@ function Followers.start()
 	local folder = Workspace:WaitForChild("Followers")
 	local function add(model: Instance)
 		if model:IsA("Model") then
+			local id = model:GetAttribute("Rig")
+			local mesh = if type(id) == "string" then CreatureMeshConfig[id] else nil
 			followers[model] = {
 				model = model,
 				position = nil,
 				flies = model:GetAttribute("Flies") == true,
+				flyHeight = if mesh and mesh.flyHeight then mesh.flyHeight else FLY_HEIGHT,
+				attackGap = if mesh and mesh.attackGap then mesh.attackGap else 0,
 				flightY = nil,
 				phase = random:NextNumber(0, 2 * math.pi),
 				yaw = 0,

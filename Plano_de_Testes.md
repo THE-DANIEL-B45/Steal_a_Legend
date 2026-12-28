@@ -394,6 +394,12 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Os riscos de garra à frente dela; a Mantícora na mão, na barra de itens e no Índice; o veneno do Basilisco verde.
 - [ ] [Você] Aparência, tamanho e animações da Mantícora.
 
+## Grifo da artista (28/12/2026)
+- [x] [Claude] De pé na base, com os quatro modificadores; voando ao seguir e parado no ar; garras e penas ao atacar; na mão, na barra de itens e no Índice.
+- [x] [Claude] Centauro, Basilisco, Mantícora e Grifo param à distância do próprio golpe, sem entrar num bloco do tamanho do caixote.
+- [ ] [Você] Aparência, tamanho, altura do voo e animações do Grifo.
+- [ ] [Você] O ataque das criaturas num caixote de verdade e no chefe.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:
