@@ -1,5 +1,6 @@
 --!strict
 -- Labirinto de Creta: o palácio de Cnossos ao sol. As quantidades, cores e velocidades ficam em Config/Places/Crete.
+local Arches = require(script.Parent.Parent:WaitForChild("Arches"))
 local Behaviors = require(script.Parent.Parent:WaitForChild("Behaviors"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
 local Props = require(script.Parent.Parent:WaitForChild("Props"))
@@ -1019,6 +1020,7 @@ function Crete.build(kit: Kit.Kit, config: any)
 	for side = -1, 1, 2 do
 		buildPortal(kit, config, colors, side)
 	end
+	Arches.crete(kit, colors, config.portal.z)
 	for _, spot in config.torches do
 		buildTorch(kit, config, colors, spot)
 	end

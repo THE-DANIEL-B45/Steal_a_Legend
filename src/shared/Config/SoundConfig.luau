@@ -320,6 +320,7 @@ return table.freeze({
 		vampireHit = { id = "rbxassetid://9126267639", volume = 1.1, speed = 1.15, endSpeed = 1.3 }, -- a pancada
 		crateBreak = { id = "rbxassetid://9120801590", volume = 0.8 },
 		crateCrack = { id = "rbxassetid://9120801590", volume = 0.35, speed = 1.5, endSpeed = 1.8 }, -- um pedaço se solta
+		eggCrack = { id = "rbxassetid://9120801590", volume = 0.7, speed = 1.7, endSpeed = 1.9 }, -- o ovo caiu vezes demais
 		crateLand = { id = "rbxassetid://9113535176", volume = 1.2, speed = 0.6 }, -- chega do céu
 	} :: { [string]: Settings },
 })

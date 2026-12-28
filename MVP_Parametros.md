@@ -31,7 +31,7 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Largura do corredor | 120 | Pedido do dono (era 80) [TESTAR] |
 | Comprimento de cada região | 90 | Provisório |
 | Espaço entre bases vizinhas, de centro a centro | 40 | Provisório |
-| Altura da parede da noite e das faixas das regiões | 30 | Provisório |
+| Altura da parede da noite | 30 | Provisório |
 | Distância do meio do corredor ao guardião | 30 | Acompanha a largura do corredor [TESTAR] |
 | Distância do começo da região ao guardião | 58 | Provisório |
 | Distância do guardião a cada ovo | 14, em arco de 200° na frente e nos lados | Provisório |
@@ -113,6 +113,7 @@ Renda = base da região × raridade × modificador × qualidade. Na simulação,
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Tempo do ovo caído no chão | 10 s | GDD |
+| Quedas que um ovo aguenta (`maxDrops`) | 5, somando todos os jogadores; na 6ª ele racha e some até a noite. A conta zera quando ele volta ao ninho | Pedido do dono, 28/12/2026 |
 | Tempo segurando o botão para pegar um ovo | 1,5 s | GDD |
 | Distância para pegar um ovo | 10 | Provisório |
 | Folga do servidor nessa distância, por causa da latência | 4 | Provisório |

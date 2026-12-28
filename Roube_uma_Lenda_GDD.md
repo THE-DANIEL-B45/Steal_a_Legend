@@ -273,6 +273,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
   O Divino é sempre o último. O golpe deixa um arco de luz, e o acerto, uma explosão, nas cores do bastão.
 - **Alcance justo:** o golpe acerta quem o arco de luz toca na tela de quem bate, durante todo o arco, mesmo com os dois correndo **[TESTAR]**.
 - O alvo sofre o mesmo knockback do guardião, fica caído por um instante e solta o ovo. ovos caidos voltam ao ninho após 10 s.
+- Um ovo aguenta **5 quedas**, somando todos os jogadores. Na sexta ele racha: um balão vermelho com uma carinha triste avisa "O ovo rachou!", e o ninho fica vazio até a noite. Isso impede que jogadores levem um ovo até a base passando de mão em mão. A conta zera se o ovo voltar ao ninho, e o ovo do tutorial não racha.
 - O atacante pode pegar o ovo. O guardião passa a persegui-lo e chega rapidamente.
 - Proibido na zona segura. Templos nunca podem ser roubados.
 - A recarga do bastão existe para evitar que alguém fique sendo derrubado sem parar.

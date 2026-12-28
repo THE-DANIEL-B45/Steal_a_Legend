@@ -164,7 +164,7 @@ end
 
 ---------------------------------------------------------------- Construções
 
--- Torii gigante: a trave passa por cima da faixa com o nome da região.
+-- Torii gigante na entrada da região.
 local function buildGate(kit: Kit.Kit, colors: any)
 	local pieces: Pieces = {
 		piece(127, 2.6, 3, 0, 32.8, 0, colors.red),

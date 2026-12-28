@@ -48,7 +48,7 @@ local function refresh()
 	end)
 	local entries: { Board.Entry } = {}
 	for index, player in ranked do
-		entries[index] = { name = player.DisplayName, value = states[player].velocidade }
+		entries[index] = { userId = player.UserId, name = player.DisplayName, value = states[player].velocidade }
 	end
 	drawBoard(entries)
 	drawPodium(ranked)
@@ -81,7 +81,7 @@ function LeaderboardService.init(given: Contracts.Services)
 end
 
 function LeaderboardService.start()
-	drawBoard = Board.create(services.WorldService.getBoard(), "MAIORES VELOCISTAS", Format.number)
+	drawBoard = Board.create(services.WorldService.getBoard(), "MAIORES VELOCISTAS", LeaderboardConfig.velocidadeIcon, Format.number)
 	drawPodium = Podium.create(services.WorldService.getPodium())
 	task.spawn(function()
 		while true do

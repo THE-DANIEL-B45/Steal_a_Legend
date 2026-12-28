@@ -1,6 +1,7 @@
 --!strict
 -- Reinos Nórdicos: vale de gelo, castelos, drácares e a aurora. As quantidades, cores e velocidades ficam em Config/Places/Nordic.
 local Life = script.Parent.Parent
+local Arches = require(Life:WaitForChild("Arches"))
 local Behaviors = require(Life:WaitForChild("Behaviors"))
 local Kit = require(Life:WaitForChild("Kit"))
 local Path = require(Life:WaitForChild("Path"))
@@ -144,7 +145,7 @@ end
 
 -- ===== Rodapé =====
 
--- Coluna esculpida com cabeça de dragão, que segura a faixa do nome. Devolve as runas.
+-- Coluna esculpida com cabeça de dragão, que segura as vigas de Life/Arches. Devolve as runas.
 local function buildPortal(kit: Kit.Kit, config: any, side: number): { BasePart }
 	local colors = config.colors
 	local gold, wood, dark = colors.gold, colors.wood, colors.woodDark
@@ -1255,6 +1256,7 @@ function Nordic.build(kit: Kit.Kit, config: any)
 	local cores: { BasePart } = {}
 
 	buildFloor(kit, config)
+	Arches.nordic(kit, colors, config.portal.z)
 	for _, side in { -1, 1 } do
 		table.insert(runeGroups, buildPortal(kit, config, side))
 		buildBrazier(kit, config, side)

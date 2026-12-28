@@ -269,6 +269,21 @@ function MenuKit.image(parent: Instance, image: string, options: Place & { rotat
 	})
 end
 
+-- Cenário de uma região (RegionArtConfig) cobrindo o fundo de uma placa. `shade`: quanto escurece, para o texto aparecer.
+function MenuKit.scene(plate: GuiObject, image: string, shade: number)
+	local scene = Instance.new("ImageLabel")
+	scene.BackgroundTransparency = 1
+	scene.Image = image
+	scene.ScaleType = Enum.ScaleType.Crop
+	scene.Position = UDim2.fromOffset(2, 2)
+	scene.Size = UDim2.new(1, -4, 1, -4)
+	scene.Name = "Scene"
+	scene.ZIndex = 1
+	scene.ImageColor3 = WHITE:Lerp(Color3.fromRGB(20, 18, 48), shade)
+	MenuKit.corner(scene, 10)
+	scene.Parent = plate
+end
+
 -- Estrelinhas piscando em volta de um ícone.
 function MenuKit.sparkles(parent: Instance, center: Vector2, radius: number)
 	for index, point in { Vector2.new(-0.9, -0.55), Vector2.new(0.95, -0.7), Vector2.new(0.8, 0.6), Vector2.new(-0.75, 0.7) } do

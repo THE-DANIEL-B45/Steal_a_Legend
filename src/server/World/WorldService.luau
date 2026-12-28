@@ -18,6 +18,7 @@ local StoreConfig = require(Config.StoreConfig)
 local TextStyle = require(ReplicatedStorage.Shared.TextStyle)
 local WorldConfig = require(Config.WorldConfig)
 
+local BoardFrame = require(script.Parent.BoardFrame)
 local Cliffs = require(script.Parent.Cliffs)
 local PodiumPillars = require(script.Parent.PodiumPillars)
 local Scenery = require(script.Parent.Scenery)
@@ -87,7 +88,6 @@ local OWNER_Z = -12 * SCALE
 -- Placar de Velocidade, na parede da frente, à esquerda da entrada do corredor, e o pódio diante dele.
 local BOARD_SIZE = Vector3.new(24, 18, 1)
 local BOARD_POSITION = Vector3.new(-81, 18, 0.5) -- acima da cabeça de quem está no pódio
-local BOARD_POST = 1.6
 local PODIUM_Z = 6
 
 -- As três lojas, encostadas na parede da frente. O modelo fica de frente para a praça.
@@ -176,24 +176,6 @@ local function block(parent: Instance, name: string, size: Vector3, cframe: CFra
 	part.BottomSurface = Enum.SurfaceType.Smooth
 	part.Parent = parent
 	return part
-end
-
-local function label(part: BasePart, face: Enum.NormalId, text: string): TextLabel
-	local gui = Instance.new("SurfaceGui")
-	gui.Face = face
-	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-	gui.PixelsPerStud = 20
-	gui.Parent = part
-	local textLabel = Instance.new("TextLabel")
-	textLabel.Size = UDim2.fromScale(1, 1)
-	textLabel.BackgroundTransparency = 1
-	textLabel.TextScaled = true
-	textLabel.Font = Enum.Font.GothamBold
-	textLabel.TextColor3 = Color3.new(1, 1, 1)
-	textLabel.TextStrokeTransparency = 0
-	textLabel.Text = text
-	textLabel.Parent = gui
-	return textLabel
 end
 
 -- Peça invisível de colisão; aparece se o modelo da artista não carregou.
@@ -359,12 +341,7 @@ local function buildPlaza(parent: Instance)
 	end
 
 	board = block(parent, "BoardVelocidade", BOARD_SIZE, CFrame.new(BOARD_POSITION), COLORS.board)
-	-- O penhasco recua em cima: postes seguram o placar.
-	for _, side in { -1, 1 } do
-		local x = BOARD_POSITION.X + side * (BOARD_SIZE.X + BOARD_POST) / 2
-		local size = Vector3.new(BOARD_POST, BOARD_POSITION.Y + BOARD_SIZE.Y + 1, BOARD_POST)
-		block(parent, "BoardPost", size, CFrame.new(x, 0, BOARD_POSITION.Z), COLORS.sign)
-	end
+	BoardFrame.build(parent, CFrame.new(BOARD_POSITION.X, 0, BOARD_POSITION.Z), BOARD_SIZE, BOARD_POSITION.Y)
 	podium = PodiumPillars.build(parent, CFrame.new(BOARD_POSITION.X, 0, PODIUM_Z))
 end
 
@@ -385,9 +362,8 @@ end
 local function buildCorridor(parent: Instance)
 	local width, length = WorldConfig.corridorWidth, WorldConfig.regionLength
 	local height = WorldConfig.wallHeight
-	local bannerWidth = width + (CliffConfig.tiers[2].setback + 3) * 2 -- as pontas entram no penhasco
 
-	for regionId, region in RegionConfig do
+	for regionId in RegionConfig do
 		local folder = Instance.new("Folder")
 		folder.Name = `Region{regionId}`
 		folder.Parent = parent
@@ -418,13 +394,6 @@ local function buildCorridor(parent: Instance)
 			local corner = if regionId == 1 then { side = -side, gap = 3.5 } else nil
 			Cliffs.build(folder, "Cliff", frame, length + extra, theme, clear, corner)
 		end
-
-		-- Faixa alta com o nome, na entrada da região. Não bloqueia a passagem.
-		-- Na primeira, mais para dentro: a quina com a praça é recuada.
-		local bannerZ = startZ - (if regionId == 1 then 13 else 5)
-		local banner =
-			block(folder, "Banner", Vector3.new(bannerWidth, 8, 1), CFrame.new(0, height - 8, bannerZ), color:Lerp(Color3.new(), 0.6))
-		label(banner, Enum.NormalId.Back, `{regionId}. {region.name}`)
 
 		for index, cframe in WorldService.getEggCFrames(regionId) do
 			local nest = block(folder, `Nest{index}`, Vector3.new(5, 0.2, 5), cframe, COLORS.nest)

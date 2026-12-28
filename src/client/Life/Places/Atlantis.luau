@@ -1,6 +1,7 @@
 --!strict
 -- Atlantis, a cidade afundada: mosaico, corais, templos e bichos que nadam no ar.
 -- As quantidades, cores e velocidades ficam em Config/Places/Atlantis.
+local Arches = require(script.Parent.Parent:WaitForChild("Arches"))
 local Behaviors = require(script.Parent.Parent:WaitForChild("Behaviors"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
 local Path = require(script.Parent.Parent:WaitForChild("Path"))
@@ -215,7 +216,7 @@ local function treasure(colors: any): { Kit.Piece }
 	}
 end
 
--- Pilar da entrada: parece segurar a faixa com o nome. Coral enrolado e uma pérola no alto.
+-- Pilar da entrada: segura o arco de Life/Arches. Coral enrolado e uma pérola no alto.
 local function portal(colors: any): { Kit.Piece }
 	local marble, gold = colors.marble, colors.gold
 	local shell = Color3.fromRGB(255, 150, 176)
@@ -993,6 +994,7 @@ function Atlantis.build(kit: Kit.Kit, config: any)
 	buildWaterfall(kit, colors, -1, config.pools[1])
 	buildWaterfall(kit, colors, 1, config.pools[3])
 	buildFoot(kit, colors)
+	Arches.atlantis(kit, colors, -5)
 	buildLedges(kit, colors)
 
 	buildDolphins(kit, config.dolphins, config.pools, createSplash(kit, colors))

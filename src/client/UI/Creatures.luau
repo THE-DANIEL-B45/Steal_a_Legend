@@ -8,6 +8,8 @@ local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
 local NameTagConfig = require(Shared.Config.NameTagConfig)
+local RegionArtConfig = require(Shared.Config.RegionArtConfig)
+local RegionConfig = require(Shared.Config.RegionConfig)
 local Types = require(Shared.Types)
 
 local Icons = require(script.Parent:WaitForChild("Icons"))
@@ -18,7 +20,9 @@ local listCreatures = require(script.Parent.listCreatures)
 local request = require(script.Parent.request)
 
 local SIZE = Vector2.new(900, 620)
-local ROW_HEIGHT = 110
+local ROW_HEIGHT = 138
+local EMPTY_HEIGHT = 84
+local LEFT = 142 -- do texto, depois da foto
 
 local Creatures = {}
 
@@ -42,13 +46,25 @@ local function describe(current: Types.PlayerState): string
 end
 
 local function addRow(theme: MenuKit.Theme, item: Types.Item?): Frame
-	local page, width = Kit.page(window, ROW_HEIGHT)
-	local plate = MenuKit.plate(page, { size = Vector2.new(width, ROW_HEIGHT), theme = theme })
+	local height = if item then ROW_HEIGHT else EMPTY_HEIGHT
+	local page, width = Kit.page(window, height)
+	local plate = MenuKit.plate(page, { size = Vector2.new(width, height), theme = theme })
 	if item then
+		-- O cenário e o nome da região de onde ela veio.
+		local exclusive = item.kind == "creature" and Formulas.isExclusive(item.creatureId)
+		MenuKit.scene(plate, if exclusive then RegionArtConfig.exclusive else RegionArtConfig.regions[item.regionId], 0.3)
+		MenuKit.text(plate, if exclusive then "Exclusiva da Loja" else RegionConfig[item.regionId].name, {
+			name = "Region",
+			size = Vector2.new(520, 34),
+			at = Vector2.new(LEFT, 98),
+			max = 28,
+			outline = 4,
+			align = Enum.TextXAlignment.Left,
+		})
 		itemTile(plate, item, ROW_HEIGHT - 16, Vector2.new(8, 8))
 		MenuKit.text(plate, ItemText.title(item), {
-			size = Vector2.new(318, 44),
-			at = Vector2.new(116, 6),
+			size = Vector2.new(294, 44),
+			at = Vector2.new(LEFT, 5),
 			max = 36,
 			colors = NameTagConfig.rarities[if item.kind == "creature"
 				then ItemText.rarity(item.creatureId, item.rarity)
@@ -61,20 +77,20 @@ end
 
 local function addChips(plate: Frame, creature: Types.Creature)
 	local income = Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
-	local left = 116
+	local left = LEFT
 	local function add(text: string, icon: string, width: number)
 		MenuKit.chip(plate, text, {
-			size = Vector2.new(width, 42),
-			at = Vector2.new(left, 58),
+			size = Vector2.new(width, 40),
+			at = Vector2.new(left, 53),
 			theme = "night",
 			icon = icon,
 			max = 26,
 		})
 		left += width + 8
 	end
-	add(`${Format.number(income)}/s`, MenuKit.icons.money, 200)
-	add(Format.number(Formulas.creatureDamage(creature)), MenuKit.icons.damage, 170)
-	add(`x{Formulas.followerMultiplier(creature)}`, MenuKit.icons.velocidade, 160)
+	add(`${Format.number(income)}/s`, MenuKit.icons.money, 190)
+	add(Format.number(Formulas.creatureDamage(creature)), MenuKit.icons.damage, 160)
+	add(`x{Formulas.followerMultiplier(creature)}`, MenuKit.icons.velocidade, 152)
 
 	-- Qualidade e modificador ao lado do nome.
 	MenuKit.chip(plate, creature.quality, {
@@ -105,12 +121,12 @@ local function addSlot(slot: number, item: Types.Item?, followerId: string?)
 		local plate = addRow("night")
 		MenuKit.image(plate, MenuKit.icons.egg, {
 			size = Vector2.new(64, 64),
-			at = Vector2.new(26, 22),
+			at = Vector2.new(38, 10),
 			color = Color3.fromRGB(70, 74, 100),
 		})
 		MenuKit.text(plate, `Slot {slot} vazio`, {
 			size = Vector2.new(500, 48),
-			at = Vector2.new(116, 30),
+			at = Vector2.new(LEFT, 18),
 			max = 32,
 			color = MenuKit.colors.soft,
 			align = Enum.TextXAlignment.Left,
@@ -119,7 +135,7 @@ local function addSlot(slot: number, item: Types.Item?, followerId: string?)
 		local plate = addRow("slate", item)
 		local label = MenuKit.chip(plate, describeEgg(item), {
 			size = Vector2.new(190, 38),
-			at = Vector2.new(116, 58),
+			at = Vector2.new(LEFT, 54),
 			theme = "night",
 			icon = MenuKit.icons.clock,
 			max = 26,
@@ -132,8 +148,8 @@ local function addSlot(slot: number, item: Types.Item?, followerId: string?)
 		local width = plate.Size.X.Offset
 		MenuKit.button(plate, {
 			name = "Follow",
-			size = Vector2.new(168, 48),
-			at = Vector2.new(width - 180, 7),
+			size = Vector2.new(168, 54),
+			at = Vector2.new(width - 180, 14),
 			theme = if following then "red" else "green",
 			text = if following then "Parar" else "Seguir",
 			onActivated = function()
@@ -142,8 +158,8 @@ local function addSlot(slot: number, item: Types.Item?, followerId: string?)
 		})
 		MenuKit.button(plate, {
 			name = "Store",
-			size = Vector2.new(168, 42),
-			at = Vector2.new(width - 180, 61),
+			size = Vector2.new(168, 48),
+			at = Vector2.new(width - 180, 77),
 			theme = "blue",
 			text = "Guardar",
 			max = 24,

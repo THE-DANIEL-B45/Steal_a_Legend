@@ -105,7 +105,6 @@ if theme and nearZ <= 0 then
 		box("Egg", Vector3.new(3, 4, 3), spot.Position + Vector3.yAxis * 2, Color3.fromRGB(240, 240, 240)).Transparency = 0.5
 	end
 	box("Player", Vector3.new(4, 5, 1), Vector3.new(0, 2.5, nearZ - 20), Color3.fromRGB(60, 120, 255))
-	box("Banner", Vector3.new(150, 8, 1), Vector3.new(0, 26, nearZ - (if region == 1 then 13 else 5)), Color3.fromRGB(40, 40, 50)).Transparency = 0.4
 end
 
 local startedAt = os.clock()

@@ -1,5 +1,6 @@
 --!strict
 -- Deserto Egípcio. As quantidades, cores e velocidades ficam em Config/Places/Egypt.
+local Arches = require(script.Parent.Parent:WaitForChild("Arches"))
 local Behaviors = require(script.Parent.Parent:WaitForChild("Behaviors"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
 local Props = require(script.Parent.Parent:WaitForChild("Props"))
@@ -1025,6 +1026,7 @@ end
 function Egypt.build(kit: Kit.Kit, config: any)
 	buildFloor(kit, config)
 	buildPortal(kit, config)
+	Arches.egypt(kit, config.colors, config.portalZ)
 	buildOasis(kit, config)
 	buildLedges(kit, config)
 	buildBraziers(kit, config)

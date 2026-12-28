@@ -29,6 +29,7 @@ type Egg = {
 	owner: Player?, -- de quem é a fuga atual
 	character: Model?, -- quem segura o ovo
 	reservedFor: Player?, -- ovo do tutorial: só esse jogador pega
+	drops: number, -- quedas desde que saiu do ninho, com qualquer jogador
 	returnsAt: number, -- os.clock(), só no chão
 	countdown: TextLabel?, -- só no chão
 	model: Model?,
@@ -220,6 +221,7 @@ end
 
 local function putInNest(nest: Nest, egg: Egg)
 	egg.state = "nest"
+	egg.drops = 0
 	-- O evento acabou com ele na mão ou no chão.
 	if not raise then
 		restore(egg)
@@ -247,6 +249,7 @@ local function newEgg(regionId: number, rarity: string, modifier: string): Egg
 		owner = nil,
 		character = nil,
 		reservedFor = nil,
+		drops = 0,
 		returnsAt = 0,
 		countdown = nil,
 		model = nil,
@@ -322,6 +325,15 @@ local function updateDropped(nest: Nest, egg: Egg)
 	end
 end
 
+-- Caiu vezes demais: o ninho fica vazio até a noite, como se o ovo tivesse sido entregue.
+local function crack(nest: Nest, egg: Egg, position: Vector3)
+	egg.state = "gone"
+	nest.egg = nil
+	clearModel(egg)
+	endRun(egg)
+	Remotes.event("EggCracked"):FireAllClients(position)
+end
+
 function EggService.init(allServices: Contracts.Services)
 	services = allServices
 end
@@ -388,6 +400,14 @@ function EggService.dropEgg(player: Player)
 		nest.cframe.Y,
 		math.clamp(position.Z, -length + EggConfig.dropMargin, -EggConfig.dropMargin)
 	)
+	-- O do tutorial é de um jogador só: não há com quem fazer escadinha.
+	if not egg.reservedFor then
+		egg.drops += 1
+		if egg.drops > EggConfig.maxDrops then
+			crack(nest, egg, ground)
+			return
+		end
+	end
 	egg.state = "dropped"
 	egg.character = nil
 	egg.returnsAt = os.clock() + EggConfig.droppedSeconds

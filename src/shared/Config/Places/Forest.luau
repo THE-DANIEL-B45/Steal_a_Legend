@@ -56,7 +56,7 @@ return {
 	},
 
 	-- Enfeites do chão
-	portalZ = -13, -- as duas árvores que seguram a faixa com o nome da região
+	portalZ = -13, -- as duas árvores do portal
 	tiles = 15, -- lado de cada quadrado do xadrez
 	path = { groups = 20, sway = 9 }, -- trilha de pedras: grupos e quanto ela serpenteia
 	lamps = { { side = -1, z = -22 }, { side = 1, z = -33 }, { side = -1, z = -45 }, { side = 1, z = -54 }, { side = -1, z = -68 }, { side = 1, z = -74 } },

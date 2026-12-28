@@ -52,6 +52,7 @@ return table.freeze({
 	rarities = rarities,
 	modifiers = modifiers,
 	qualities = qualities,
+	maxDrops = 5, -- quedas que um ovo aguenta, somando todos os jogadores; na seguinte ele racha e some
 	droppedSeconds = 10, -- ovo no chão antes de voltar ao ninho
 	pickupHoldSeconds = 1.5, -- segurar o botão para pegar
 	pickupDistance = 10, -- [TESTAR]

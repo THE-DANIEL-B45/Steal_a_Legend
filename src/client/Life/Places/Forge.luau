@@ -1,5 +1,6 @@
 --!strict
 -- Forja Vulcânica: a oficina de Hefesto dentro do vulcão. As quantidades, cores e velocidades ficam em Config/Places/Forge.
+local Arches = require(script.Parent.Parent:WaitForChild("Arches"))
 local Behaviors = require(script.Parent.Parent:WaitForChild("Behaviors"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
 local Props = require(script.Parent.Parent:WaitForChild("Props"))
@@ -1034,6 +1035,7 @@ function Forge.build(kit: Kit.Kit, config: any)
 	buildSlabs(kit, colors)
 	buildRivers(kit, config, flows)
 	buildSeal(kit, colors)
+	Arches.forge(kit, colors, -5)
 	buildPool(kit, config, flows)
 	for _, side in { -1, 1 } do
 		buildPortal(kit, colors, side)

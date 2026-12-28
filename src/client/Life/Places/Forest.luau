@@ -1,5 +1,6 @@
 --!strict
 -- Floresta Encantada. As quantidades, cores e velocidades ficam em Config/Places/Forest.
+local Arches = require(script.Parent.Parent:WaitForChild("Arches"))
 local Behaviors = require(script.Parent.Parent:WaitForChild("Behaviors"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
 local Props = require(script.Parent.Parent:WaitForChild("Props"))
@@ -934,6 +935,7 @@ end
 
 function Forest.build(kit: Kit.Kit, config: any)
 	buildPortal(kit, config)
+	Arches.forest(kit, config.colors, config.portalZ)
 	buildFloor(kit, config)
 	buildWater(kit, config)
 	buildPlants(kit, config)

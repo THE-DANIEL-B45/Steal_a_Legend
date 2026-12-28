@@ -8,6 +8,7 @@ local CreatureConfig = require(Shared.Config.CreatureConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
+local RegionArtConfig = require(Shared.Config.RegionArtConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local RewardConfig = require(Shared.Config.RewardConfig)
 local Types = require(Shared.Types)
@@ -26,7 +27,7 @@ local COLUMNS = 3
 local CARD = Vector2.new(188, 172)
 local GAP = 12
 local GRID_WIDTH = CARD.X * COLUMNS + GAP * (COLUMNS - 1)
-local HEADING_HEIGHT = 64
+local HEADING_HEIGHT = 94 -- a proporção das imagens de RegionArtConfig
 local DETAIL = Vector2.new(300, 446)
 local NORMAL = "Normal"
 local UNKNOWN = Color3.new() -- pinta a foto toda de preto
@@ -66,6 +67,10 @@ local detailButton: MenuKit.Button
 
 local function getSection(creature: CreatureConfig.Creature): number
 	return if creature.exclusiveQuality then EXCLUSIVE else creature.regionId
+end
+
+local function getScene(section: number): string
+	return if section == EXCLUSIVE then RegionArtConfig.exclusive else RegionArtConfig.regions[section]
 end
 
 local function claim(name: string, ...: any)
@@ -240,15 +245,17 @@ local function addHeading(parent: Instance, id: number, y: number)
 		at = Vector2.new(4, y),
 		theme = if exclusive then "exclusive" else "blue",
 	})
+	MenuKit.scene(plate, getScene(id), 0.18)
 	MenuKit.text(plate, if exclusive then "Exclusivas da Loja" else RegionConfig[id].name, {
-		size = Vector2.new(276, 48),
-		at = Vector2.new(14, 7),
-		max = 30,
+		size = Vector2.new(276, 60),
+		at = Vector2.new(16, 16),
+		max = 34,
+		outline = 4,
 		align = Enum.TextXAlignment.Left,
 	})
 	local setProgress = MenuKit.progress(plate, {
 		size = Vector2.new(138, 40),
-		at = Vector2.new(if exclusive then GRID_WIDTH - 152 else 298, 12),
+		at = Vector2.new(if exclusive then GRID_WIDTH - 152 else 298, 27),
 		theme = "gold",
 	})
 	local prize: MenuKit.Button? = nil
@@ -256,7 +263,7 @@ local function addHeading(parent: Instance, id: number, y: number)
 		prize = MenuKit.button(plate, {
 			name = "ClaimRegion",
 			size = Vector2.new(136, 48),
-			at = Vector2.new(GRID_WIDTH - 146, 8),
+			at = Vector2.new(GRID_WIDTH - 146, 23),
 			theme = "slate",
 			text = "",
 			max = 28,

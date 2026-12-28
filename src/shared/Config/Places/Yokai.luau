@@ -105,7 +105,7 @@ return {
 		mane = rgb(255, 168, 24), -- neon
 		pearl = rgb(130, 220, 255), -- neon
 		sparks = 90, -- faíscas quando passa pela lua
-		-- Sempre acima de y = 14 no corredor, e sem cruzar a faixa do nome (z = -5).
+		-- Sempre acima de y = 14 no corredor, e sem cruzar o torii (z = -5).
 		path = {
 			Vector3.new(0, 21, -17), Vector3.new(30, 23, -25), Vector3.new(43, 28, -46), Vector3.new(36, 35, -68),
 			Vector3.new(16, 36, -86), Vector3.new(-12, 39, -88), Vector3.new(-25, 52, -94), Vector3.new(-9, 69, -101),

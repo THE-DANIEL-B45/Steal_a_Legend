@@ -338,6 +338,17 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Ritmo no celular: tocar na tela, o botão de pular e sair andando.
 - [ ] [2+] O destaque de um jogador visto por outro.
 
+## Ovo rachado, cenários e portais (28/12/2026)
+- [x] [Claude] O ovo aguenta 5 quedas e racha na sexta, com o balão vermelho; o ninho fica vazio.
+- [ ] [2+] O ovo racha com quedas de jogadores diferentes, e os dois veem o balão.
+- [ ] [Claude] A conta de quedas zera quando o ovo volta ao ninho.
+- [ ] [Claude] O balão dos prêmios do caixote continua igual.
+- [x] [Claude] Índice com o cenário atrás do nome de cada região; Criaturas com o cenário e o nome da região.
+- [x] [Claude] Placar da tela com "/s"; mural novo; portais no lugar das faixas com o nome.
+- [ ] [2+] O mural com vários jogadores: fotos, nomes e medalhas.
+- [ ] [Você] Portais, mural e janelas no celular: aparência e fluidez.
+- [ ] [Você] O som do ovo rachando.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:
