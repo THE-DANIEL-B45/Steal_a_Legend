@@ -97,6 +97,12 @@ return table.freeze({
 		},
 		entranceBoom = { id = "rbxassetid://9113535176", volume = 1.8, speed = 0.45, voices = 2 },
 
+		-- Cenas de abertura da Fúria e do Eclipse
+		eventBolt = { id = "rbxassetid://9120729973", volume = 0.7, speed = 0.8, endSpeed = 1.15, skip = 0.33, interval = 0.12, voices = 6 }, -- um raio cai longe
+
+		oilOut = { id = "rbxassetid://9113085764", volume = 0.9, speed = 0.8 }, -- o óleo da lanterna acabou
+		oilFull = { id = BELL, volume = 0.45, speed = 1.5 }, -- encheu de novo
+
 		-- Revelação da criatura
 		hatchAppear = { id = "rbxassetid://9125635426", volume = 0.7, skip = 0.15 }, -- a criatura salta
 		hatchCount = { id = "rbxassetid://15675032796", volume = 1.2, endSpeed = 1.6, interval = 0.085, voices = 4 }, -- a chance sobe
@@ -279,6 +285,11 @@ return table.freeze({
 		boss = { music = { id = "rbxassetid://118687095739479", volume = 0.4, from = 28 } },
 	} :: { [string]: Place },
 	entranceMusic = { id = "rbxassetid://9039607561", volume = 0.7, from = 0 } :: Track, -- harpa do paraíso, na cena de entrada
+	-- Música da Fúria e do Eclipse: começa na cena de abertura e toca em qualquer lugar até o evento acabar.
+	events = {
+		fury = { id = "rbxassetid://1846428560", volume = 0.6 }, -- Forces Of Nature B
+		eclipse = { id = "rbxassetid://1836763583", volume = 0.85 }, -- Possessed Souls
+	} :: { [string]: Track },
 	volumeCurve = 2, -- barra das configurações: o volume é a posição elevada a isto
 	-- `looseSeconds`: espera entre dois sons soltos; `margin`: studs para dentro do lugar antes de trocar. [TESTAR]
 	ambience = { fadeSeconds = 1.5, looseSeconds = { 12, 28 }, margin = 4 },
@@ -288,6 +299,10 @@ return table.freeze({
 	world = {
 		crateHit = { id = "rbxassetid://9126267639", volume = 1.1, speed = 0.95, endSpeed = 1.08 },
 		lightning = { id = "rbxassetid://9120729973", volume = 0.9, speed = 0.92, endSpeed = 1.08, skip = 0.1 }, -- raio da Fúria
+		-- Vampiros do Eclipse
+		vampireHiss = { id = "rbxassetid://9113991080", volume = 0.7, speed = 0.8, endSpeed = 0.95 }, -- viu um jogador
+		vampireScared = { id = "rbxassetid://9125474229", volume = 0.6, speed = 0.95, endSpeed = 1.15 }, -- a luz o assusta
+		vampireHit = { id = "rbxassetid://9126267639", volume = 1.1, speed = 1.15, endSpeed = 1.3 }, -- a pancada
 		crateBreak = { id = "rbxassetid://9120801590", volume = 0.8 },
 		crateCrack = { id = "rbxassetid://9120801590", volume = 0.35, speed = 1.5, endSpeed = 1.8 }, -- um pedaço se solta
 		crateLand = { id = "rbxassetid://9113535176", volume = 1.2, speed = 0.6 }, -- chega do céu

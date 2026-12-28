@@ -16,7 +16,7 @@ local CombatService = {}
 local services: Contracts.Services
 -- O personagem que caiu: quem renasce não continua caído.
 local down: { [Player]: Model } = {}
-local protectedUntil: { [Player]: number } = {} -- os.clock(); contra o bastão, os raios e os morcegos, não contra guardiões
+local protectedUntil: { [Player]: number } = {} -- os.clock(); contra o bastão, os raios e os vampiros, não contra guardiões
 local parriedAt: { [Player]: number } = {} -- os.clock() em que levantou a defesa
 local swungAt: { [Player]: number } = {} -- os.clock()
 local swingCount: { [Player]: number } = {}
@@ -69,6 +69,10 @@ end
 -- Acabou de se levantar.
 function CombatService.isProtected(player: Player): boolean
 	return os.clock() < (protectedUntil[player] or 0)
+end
+
+function CombatService.protect(player: Player, seconds: number)
+	protectedUntil[player] = math.max(protectedUntil[player] or 0, os.clock() + seconds)
 end
 
 function CombatService.isHeld(player: Player): boolean

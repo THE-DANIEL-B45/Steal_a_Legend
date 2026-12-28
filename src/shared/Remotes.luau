@@ -62,7 +62,7 @@ local EVENTS = {
 	"Purchased", -- () compra com Robux entregue; só para o som
 	"EventChanged", -- (status: Types.EventStatus)
 	"LightningFalling", -- (landsAt: number, spot: Vector3) um raio da Fúria dos Deuses
-	"BatsMoved", -- (bats: { BatMath.Bat }) todos os morcegos do Eclipse; vazia = acabou
+	"VampiresMoved", -- (vampires: { VampireMath.Vampire }) os do Eclipse que mudaram; vazia = acabou
 	"BossChanged", -- (status: Types.BossStatus)
 	"BossFight", -- (fight: Types.BossFight?) nil = acabou; só para quem luta, como os de baixo
 	"BossAttack", -- (attack: Types.BossAttack)

@@ -9,7 +9,6 @@ local EntranceConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForC
 local EffectParts = require(script.Parent:WaitForChild("EffectParts"))
 local EntranceParadise = require(script.Parent:WaitForChild("EntranceParadise"))
 
-local CONFIG = EntranceConfig.rift
 local NEON = Enum.Material.Neon
 local HIDDEN = CFrame.new(0, -500, 0)
 
@@ -68,8 +67,11 @@ function EntranceRift.setTriangle(triangle: Triangle, a: Vector3, b: Vector3, c:
 	triangle.second.CFrame = CFrame.fromMatrix((a + c) / 2, -right, up, -back)
 end
 
--- `eye`: de onde a câmera olha.
-function EntranceRift.create(center: Vector3, eye: Vector3, parent: Instance): Rift
+-- `eye`: de onde a câmera olha. `look`: outro rasgo no formato de EntranceConfig.rift; com `empty`, sem o paraíso dentro,
+-- e `scale` engrossa a borda, as rachaduras e os pedaços.
+function EntranceRift.create(center: Vector3, eye: Vector3, parent: Instance, look: any?): Rift
+	local CONFIG: any = look or EntranceConfig.rift
+	local scale: number = CONFIG.scale or 1
 	local frame = CFrame.lookAlong(center, center - eye)
 	local folder = Instance.new("Folder")
 	folder.Name = "EntranceRift"
@@ -81,7 +83,7 @@ function EntranceRift.create(center: Vector3, eye: Vector3, parent: Instance): R
 		local along = index / columns
 		local open = math.sin(along * math.pi) ^ 0.65 * CONFIG.height / 2
 		local spike = if index % 2 == 0 then 1.08 else 0.82
-		table.insert(xs, (along - 0.5) * CONFIG.width + (if index % columns == 0 then 0 else random:NextNumber(-1.6, 1.6)))
+		table.insert(xs, (along - 0.5) * CONFIG.width + (if index % columns == 0 then 0 else random:NextNumber(-1.6, 1.6) * scale))
 		table.insert(tops, open * spike * random:NextNumber(0.92, 1.08))
 		table.insert(bottoms, -open * (1.9 - spike) * random:NextNumber(0.92, 1.08))
 	end
@@ -89,7 +91,7 @@ function EntranceRift.create(center: Vector3, eye: Vector3, parent: Instance): R
 	local function edge(index: number, level: number): Vector3 -- nos eixos do rasgo
 		-- `level`: 0 embaixo, 1 em cima. Mesmo quase fechada, a rachadura é torta.
 		local x = xs[index] * length
-		local crooked = (if index % 2 == 0 then 2.2 else -2.2) * (1 - height) * (if index == 1 or index > columns then 0 else 1)
+		local crooked = (if index % 2 == 0 then 2.2 else -2.2) * scale * (1 - height) * (if index == 1 or index > columns then 0 else 1)
 		local y = if level == 0 then bottoms[index] else tops[index]
 		return Vector3.new(x, y * height + crooked + x * CONFIG.slope, 0)
 	end
@@ -132,7 +134,7 @@ function EntranceRift.create(center: Vector3, eye: Vector3, parent: Instance): R
 			beam.Color = ColorSequence.new(CONFIG.glow)
 			beam.LightEmission, beam.LightInfluence = 0.6, 0
 			beam.Segments = 1
-			beam.Width0, beam.Width1 = spread, spread
+			beam.Width0, beam.Width1 = math.min(spread * scale, 10), math.min(spread * scale, 10)
 			beam.Transparency = NumberSequence.new(0.45 + index * 0.17)
 			beam.Parent = part
 		end
@@ -162,8 +164,8 @@ function EntranceRift.create(center: Vector3, eye: Vector3, parent: Instance): R
 		local direction = Vector3.new(xs[column] / CONFIG.width * 1.6 + random:NextNumber(-0.5, 0.5), if level == 1 then 1 else -1, 0).Unit
 		local offsets, lines = { Vector3.zero }, {}
 		for step = 1, 4 do
-			local side = Vector3.new(-direction.Y, direction.X, 0) * random:NextNumber(-3, 3)
-			table.insert(offsets, direction * step * random:NextNumber(3.4, 5.4) + side)
+			local side = Vector3.new(-direction.Y, direction.X, 0) * random:NextNumber(-3, 3) * scale
+			table.insert(offsets, direction * step * scale * random:NextNumber(3.4, 5.4) + side)
 			local line = EffectParts.new(CONFIG.rim, NEON, folder)
 			line.CastShadow = false
 			line.CFrame = HIDDEN
@@ -172,25 +174,25 @@ function EntranceRift.create(center: Vector3, eye: Vector3, parent: Instance): R
 		table.insert(cracks, { column = column, level = level, offsets = offsets, lines = lines })
 	end
 
-	local scenery = EntranceParadise.build(frame, folder)
+	local scenery = if CONFIG.empty then {} else EntranceParadise.build(frame, folder)
 	local eyeSpot = frame:PointToObjectSpace(eye)
 	local storm = 0
 
 	-- Quanto sobra em volta de um ponto até a borda do rasgo, vista da câmera e medida à distância dele.
 	local function room(x: number, y: number, z: number): number
-		local scale = eyeSpot.Z / (eyeSpot.Z - z)
-		local bottom, top = range(eyeSpot.X + (x - eyeSpot.X) * scale)
-		local seen = eyeSpot.Y + (y - eyeSpot.Y) * scale
-		return math.min(top - seen, seen - bottom) / scale
+		local closer = eyeSpot.Z / (eyeSpot.Z - z)
+		local bottom, top = range(eyeSpot.X + (x - eyeSpot.X) * closer)
+		local seen = eyeSpot.Y + (y - eyeSpot.Y) * closer
+		return math.min(top - seen, seen - bottom) / closer
 	end
 	local function drawInside()
 		if eyeSpot.Z < 5 then
 			return -- a câmera passou para o lado de lá
 		end
 		-- O céu do fundo, faixa por faixa.
-		local scale = (eyeSpot.Z + CONFIG.depth) / eyeSpot.Z
+		local farther = (eyeSpot.Z + CONFIG.depth) / eyeSpot.Z
 		local function far(index: number, level: number): Vector3
-			return eyeSpot + (edge(index, level) - eyeSpot) * scale
+			return eyeSpot + (edge(index, level) - eyeSpot) * farther
 		end
 		for column, triangles in sky do
 			local lowA, highA = far(column, 0), far(column, 1)
@@ -236,8 +238,8 @@ function EntranceRift.create(center: Vector3, eye: Vector3, parent: Instance): R
 	local function set(newLength: number, newHeight: number)
 		length, height = newLength, newHeight
 		for column = 1, columns do
-			setLine(rim[column], frame * edge(column, 1), frame * edge(column + 1, 1), 0.7)
-			setLine(rim[columns + column], frame * edge(column, 0), frame * edge(column + 1, 0), 0.7)
+			setLine(rim[column], frame * edge(column, 1), frame * edge(column + 1, 1), 0.7 * scale)
+			setLine(rim[columns + column], frame * edge(column, 0), frame * edge(column + 1, 0), 0.7 * scale)
 		end
 		local grown = math.clamp(length * 1.3 - 0.3, 0, 1)
 		for _, crack in cracks do
@@ -245,7 +247,8 @@ function EntranceRift.create(center: Vector3, eye: Vector3, parent: Instance): R
 			for step, line in crack.lines do
 				local from = origin + frame:VectorToWorldSpace(crack.offsets[step] * grown)
 				local to = origin + frame:VectorToWorldSpace(crack.offsets[step + 1] * grown)
-				line.Size = Vector3.new(0.5 - step * 0.09, 0.5 - step * 0.09, (to - from).Magnitude + 0.1)
+				local width = (0.5 - step * 0.09) * scale
+				line.Size = Vector3.new(width, width, (to - from).Magnitude + 0.1)
 				line.CFrame = if grown > 0 then CFrame.lookAt((from + to) / 2, to + Vector3.yAxis * 0.001) else HIDDEN
 			end
 		end
@@ -263,13 +266,13 @@ function EntranceRift.create(center: Vector3, eye: Vector3, parent: Instance): R
 			part.CastShadow = false
 			part.Material = NEON
 			part.Color = if index % 4 == 0 then CONFIG.glow else CONFIG.sky[random:NextInteger(2, bands)]
-			part.Size = Vector3.new(0.3, random:NextNumber(1.5, 5), random:NextNumber(1.5, 4))
+			part.Size = Vector3.new(0.3, random:NextNumber(1.5, 5), random:NextNumber(1.5, 4)) * scale
 			part.Parent = folder
 			local x = random:NextNumber(-0.42, 0.42) * CONFIG.width
 			table.insert(shards, {
 				part = part,
 				position = Vector3.new(x, x * CONFIG.slope + random:NextNumber(-3, 3), 1),
-				speed = Vector3.new(x * 0.3, random:NextNumber(-10, 22), random:NextNumber(12, 34)),
+				speed = Vector3.new(x * 0.3, random:NextNumber(-10, 22), random:NextNumber(12, 34)) * scale,
 				turn = Vector3.new(random:NextNumber(-5, 5), random:NextNumber(-5, 5), random:NextNumber(-5, 5)),
 			})
 		end
@@ -285,7 +288,7 @@ function EntranceRift.create(center: Vector3, eye: Vector3, parent: Instance): R
 				return
 			end
 			for _, shard in shards do
-				shard.speed -= Vector3.yAxis * 26 * deltaTime
+				shard.speed -= Vector3.yAxis * 26 * scale * deltaTime
 				shard.position += shard.speed * deltaTime
 				local turn = shard.turn * elapsed
 				shard.part.CFrame = frame * CFrame.new(shard.position) * CFrame.Angles(turn.X, turn.Y, turn.Z)

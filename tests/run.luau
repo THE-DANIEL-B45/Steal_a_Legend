@@ -5,6 +5,7 @@ local BossMath = require("../src/shared/BossMath")
 local CreatureConfig = require("../src/shared/Config/CreatureConfig")
 local EconomyConfig = require("../src/shared/Config/EconomyConfig")
 local EggConfig = require("../src/shared/Config/EggConfig")
+local EventConfig = require("../src/shared/Config/EventConfig")
 local Format = require("../src/shared/Format")
 local Formulas = require("../src/shared/Formulas")
 local GuardianConfig = require("../src/shared/Config/GuardianConfig")
@@ -39,6 +40,32 @@ end
 local function near(actual, expected, tolerance)
 	assert(math.abs(actual - expected) <= (tolerance or 1e-9), `esperado {expected}, veio {actual}`)
 end
+
+test("Eclipse: em toda região dá para buscar qualquer ovo e voltar à luz com 2 s de óleo de sobra", function()
+	local eclipse = EventConfig.eclipse
+	for regionId, region in RegionConfig do
+		local speed = Formulas.walkSpeed(SpeedConfig.walkPoints[regionId].velocidade)
+		local reach = (eclipse.oilSeconds - 2) * speed
+		local side = if region.eggSide == "Left" then -1 else 1
+		local guardianZ = -((regionId - 1) * WorldConfig.regionLength + WorldConfig.guardianOffsetInRegion)
+		for index = 1, region.eggCount do
+			local angle = math.rad(((index - 1) / (region.eggCount - 1) - 0.5) * WorldConfig.eggArcDegrees)
+			local x = side * WorldConfig.guardianSideOffset + math.sin(angle) * WorldConfig.eggRadius
+			local z = guardianZ + math.cos(angle) * WorldConfig.eggRadius
+			local nearest = -z -- a praça
+			if regionId > 1 then
+				for _, lamp in eclipse.lamps do
+					local home = -lamp.z - eclipse.lampDistance
+					if home <= reach then
+						nearest = math.min(nearest, math.sqrt((lamp.x - x) ^ 2 + (lamp.z - z) ^ 2) - eclipse.lampDistance)
+					end
+				end
+			end
+			local left = eclipse.oilSeconds - EggConfig.pickupHoldSeconds - 2 * nearest / speed
+			assert(left >= 2, `região {regionId}, ovo {index}: sobram {left} s`)
+		end
+	end
+end)
 
 test("cada compra de slots tem um templo, e os slots do passe cabem sem se sobrepor", function()
 	for stage = 1, #EconomyConfig.slotUpgrades + 1 do

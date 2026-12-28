@@ -98,22 +98,29 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 ## Etapa 6: eventos sorteados
 - [x] [Claude] Em muitos sorteios, um evento nunca repete o anterior, e os três aparecem.
 - [x] [Claude] A espera é a do evento sorteado e começa no fim do anterior.
-- [x] [Claude] Fúria: os ovos nos ninhos sobem 1 raridade e continuam assim depois.
-- [x] [Claude] Eclipse: os ovos nos ninhos sobem 1 modificador e continuam assim depois.
+- [x] [Claude] Fúria: os ovos nos ninhos sobem 1 raridade e voltam ao normal no fim.
+- [x] [Claude] Eclipse: os ovos nos ninhos sobem 1 modificador e voltam ao normal no fim.
+- [x] [Claude] Ovo na mão no fim do evento: entregue, continua melhorado; de volta ao ninho, volta ao normal.
 - [x] [Claude] O ovo do tutorial não muda.
 - [ ] [Claude] Ovos carregados e caídos não mudam (conferido só no código).
-- [x] [Claude] Noite durante um evento: os ovos novos também sobem.
+- [x] [Claude] A noite que cairia no evento vem 30 s depois do fim.
 - [x] [Claude] O raio respeita o aviso no chão e conta como golpe de guardião.
 - [x] [Claude] O segundo raio devolve o ovo ao ninho. Quem está fora do círculo não é atingido.
 - [x] [Claude] A Medusa abre inscrição, luta e, no fim, outro evento é sorteado.
 - [ ] [Você] A cor de cada modificador deixa clara a diferença.
-- [ ] [Você] Dá para fugir dos raios, e o Eclipse é escuro sem ser injogável.
+- [ ] [Você] Dá para fugir dos raios, e a noite dos dois eventos está clara o bastante.
 - [x] [Claude] Os raios caem em momentos diferentes, e o espaço entre os círculos se mantém.
-- [x] [Claude] Eclipse: 2 morcegos por região. Encostar em um derruba, solta o ovo e, no segundo golpe, o devolve ao ninho; ele some e outro nasce na mesma região.
-- [x] [Claude] Andar para longe do morcego basta para escapar.
-- [x] [Claude] No fim do Eclipse, a visão volta ao normal e os morcegos somem.
-- [ ] [Você] A cegueira e os morcegos estão na medida, no computador e no celular.
-- [ ] [2+] Cada jogador vê os mesmos morcegos nos mesmos lugares.
+- [x] [Claude] Eclipse: os vampiros se assustam com a luz e, sem óleo, dão uma pancada no jogador, que cai e renasce na base.
+- [x] [Claude] Nas 7 regiões, dá para buscar o ovo mais distante e voltar à luz com 2 s de óleo de sobra (guardiões parados).
+- [x] [Claude] No fim do Eclipse, a luz volta ao normal, e a lua, os vampiros, os postes e as lanternas somem.
+- [x] [Claude] Abertura da Fúria e do Eclipse: todos voltam à base, o ovo na mão se perde sem ser entregue, o paredão fecha com o nome do evento e cai no fim.
+- [x] [Claude] O aviso do evento só aparece depois da cena. A noite não cai durante ela, e a cena espera a noite acabar.
+- [ ] [Você] As duas cenas de abertura: ritmo, música e sons.
+- [ ] [Você] As cenas no celular: travam? Cabem na tela?
+- [ ] [2+] Todos veem a mesma cena ao mesmo tempo, e quem entra no meio dela vê o paredão fechado.
+- [ ] [Você] O óleo, a velocidade e o número de vampiros estão na medida, no computador e no celular.
+- [ ] [Você] Os sons dos vampiros e da lanterna.
+- [ ] [2+] Cada jogador vê os mesmos vampiros, a lanterna dos outros e a pancada em outro jogador.
 - [ ] [2+] O chefe continua funcionando com o novo sorteio.
 
 ## Etapa 7: trocas
@@ -277,7 +284,7 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Os 9 lugares (praça, 7 regiões e céu) montam sem erro no jogo.
 - [x] [Claude] No computador, 60 quadros por segundo correndo pelas 7 regiões.
 - [x] [Claude] Os coelhos fogem do jogador e se escondem.
-- [x] [Claude] Noite: postes, vaga-lumes, constelações e meteoros. O Eclipse continua escuro.
+- [x] [Claude] Noite: postes, vaga-lumes, constelações e meteoros.
 - [x] [Claude] A cena de entrada termina com a câmera no lugar e o cenário montado.
 - [ ] [Você] A aparência de cada região, da praça e do céu, de dia e de noite.
 - [ ] [Você] No celular: quadros por segundo e tempo para abrir o jogo.

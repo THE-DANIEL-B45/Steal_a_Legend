@@ -1,7 +1,6 @@
 --!strict
--- Luz do dia, da noite e do Eclipse. Cada cliente calcula a sua pelo horário que o servidor avisa.
+-- Luz do dia, da noite, da Fúria e do Eclipse. Cada cliente calcula a sua pelo horário que o servidor avisa.
 local Lighting = game:GetService("Lighting")
-local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -11,7 +10,7 @@ local LightingConfig = require(ReplicatedStorage.Shared.Config:WaitForChild("Lig
 local Formulas = require(ReplicatedStorage.Shared.Formulas)
 local Types = require(ReplicatedStorage.Shared.Types)
 
-type Light = {
+export type Light = {
 	Brightness: number,
 	Ambient: Color3,
 	OutdoorAmbient: Color3,
@@ -28,17 +27,6 @@ local NIGHT: Light = {
 	ExposureCompensation = 0,
 }
 
-local ECLIPSE: Light = {
-	Brightness = 0.4,
-	-- Claro de perto: quem esconde o resto é a neblina.
-	Ambient = Color3.fromRGB(105, 120, 165),
-	OutdoorAmbient = Color3.fromRGB(105, 120, 165),
-	ColorShift_Top = Color3.new(),
-	ExposureCompensation = 0.3,
-}
-local FOG_COLOR = Color3.fromRGB(3, 4, 10)
-local CLEAR_DISTANCE = 600 -- da neblina, no começo e no fim do Eclipse
-
 local Sky = {}
 
 local dayClock = LightingConfig.clockTime
@@ -46,12 +34,12 @@ local day: Light = LightingConfig.day
 local isNight = false
 local changesAt: number?
 local fighting = false
-local eclipse: { startsAt: number, endsAt: number }?
+local event: { light: Light, startsAt: number, endsAt: number }? -- Fúria ou Eclipse: de noite até acabar
 local daylight = 0
 local shown = ""
-local blind = false
-local atmosphere: Atmosphere?
-local stars = 0
+local scene: Light? -- cena de abertura de um evento
+local sceneAmount = 0
+local showsBodies = true -- o sol e a lua
 local correction: ColorCorrectionEffect
 
 local function mix(from: Light, to: Light, amount: number): Light
@@ -65,58 +53,35 @@ local function mix(from: Light, to: Light, amount: number): Light
 	}
 end
 
-local function draw(darkness: number, dawning: boolean, covered: number)
+local function draw(darkness: number, dawning: boolean, eventAmount: number)
 	-- Anoitece até a meia-noite e amanhece seguindo em frente, sem o sol voltar.
 	local clock = if dawning
 		then (NIGHT_CLOCK + dayClock * (1 - darkness)) % 24
 		else dayClock + (NIGHT_CLOCK - dayClock) * darkness
-	-- No Eclipse, o céu vai para a meia-noite mais próxima.
+	local amount = math.max(eventAmount, sceneAmount)
+	-- Nos eventos e nas cenas de abertura deles, o céu vai para a meia-noite mais próxima.
 	local midnight = if clock < NIGHT_CLOCK / 2 then 0 else NIGHT_CLOCK
-	Lighting.ClockTime = (clock + (midnight - clock) * covered) % 24
-	local light = mix(mix(day, NIGHT, darkness), ECLIPSE, covered)
+	Lighting.ClockTime = (clock + (midnight - clock) * amount) % 24
+	local light = mix(day, NIGHT, darkness)
+	local other = scene or (event and event.light)
+	if other then
+		light = mix(light, other, amount)
+	end
 	Lighting.Brightness = light.Brightness
 	Lighting.Ambient = light.Ambient
 	Lighting.OutdoorAmbient = light.OutdoorAmbient
 	Lighting.ColorShift_Top = light.ColorShift_Top
 	Lighting.ExposureCompensation = light.ExposureCompensation
 	-- No escuro, o contraste apagaria o que ainda se vê.
-	correction.Contrast = LightingConfig.colorCorrection.Contrast * (1 - math.max(darkness, covered))
+	correction.Contrast = LightingConfig.colorCorrection.Contrast * (1 - math.max(darkness, amount))
 end
 
--- Com uma Atmosphere, o Roblox ignora a neblina comum: ela sai durante o Eclipse.
-local function setBlind(value: boolean)
-	if blind == value then
-		return
-	end
-	blind = value
+local function showBodies(value: boolean)
 	local sky = Lighting:FindFirstChildOfClass("Sky")
-	if sky then
-		stars = if value then sky.StarCount else stars
-		sky.StarCount = if value then 0 else stars
-		sky.CelestialBodiesShown = not value
+	if sky and showsBodies ~= value then
+		showsBodies = value
+		sky.CelestialBodiesShown = value
 	end
-	if value then
-		atmosphere = Lighting:FindFirstChildOfClass("Atmosphere")
-		Lighting.FogColor = FOG_COLOR
-	else
-		Lighting.FogStart = 0
-		Lighting.FogEnd = 100000
-	end
-	if atmosphere then
-		atmosphere.Parent = if value then nil else Lighting
-	end
-end
-
--- A neblina conta da câmera: afastar o zoom não pode esconder o próprio personagem nem mostrar mais longe.
-local function drawFog(covered: number)
-	local character = Players.LocalPlayer.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
-	local toCharacter = if root and root:IsA("BasePart")
-		then (root.Position - Workspace.CurrentCamera.CFrame.Position).Magnitude
-		else 0
-	local vision = EventConfig.eclipse.vision
-	Lighting.FogStart = toCharacter
-	Lighting.FogEnd = toCharacter + vision * (CLEAR_DISTANCE / vision) ^ (1 - covered)
 end
 
 -- Ajusta o efeito que o lugar já tem, ou cria um.
@@ -140,22 +105,19 @@ function Sky.start()
 		if changesAt then
 			local now = Workspace:GetServerTimeNow()
 			local darkness, dawning = Formulas.nightDarkness(isNight, changesAt - now)
-			local covered = if eclipse
-				then math.clamp(math.min(now - eclipse.startsAt, eclipse.endsAt - now) / EventConfig.eclipse.fadeSeconds, 0, 1)
+			local eventAmount = if event
+				then math.clamp(math.min(now - event.startsAt, event.endsAt - now) / EventConfig.fadeSeconds, 0, 1)
 				else 0
 			if fighting then
-				darkness, dawning, covered = 0, false, 0 -- na arena é sempre dia
+				darkness, dawning, eventAmount = 0, false, 0 -- na arena é sempre dia
 			end
 			darkness *= 1 - daylight
-			covered *= 1 - daylight
-			local description = `{darkness}|{covered}`
+			eventAmount *= 1 - daylight
+			local description = `{darkness}|{eventAmount}|{sceneAmount}`
 			if description ~= shown then
 				shown = description
-				draw(darkness, dawning, covered)
-			end
-			setBlind(covered > 0)
-			if blind then
-				drawFog(covered)
+				draw(darkness, dawning, eventAmount)
+				showBodies(eventAmount == 0 and sceneAmount == 0)
 			end
 		end
 	end)
@@ -175,9 +137,14 @@ function Sky.setDaylight(amount: number)
 	daylight = amount
 end
 
--- nil = sem eclipse.
-function Sky.setEclipse(startsAt: number?, endsAt: number?)
-	eclipse = if startsAt and endsAt then { startsAt = startsAt, endsAt = endsAt } else nil
+-- Cena de abertura de um evento (EventScene): leva a luz do mapa a `light`, com o céu da meia-noite e sem sol nem lua.
+function Sky.setScene(light: Light?, amount: number)
+	scene, sceneAmount = light, if light then amount else 0
+end
+
+-- A luz da Fúria ou do Eclipse, do começo ao fim do evento. nil = nenhum.
+function Sky.setEvent(light: Light?, startsAt: number?, endsAt: number?)
+	event = if light and startsAt and endsAt then { light = light, startsAt = startsAt, endsAt = endsAt } else nil
 end
 
 return Sky

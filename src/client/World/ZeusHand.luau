@@ -10,8 +10,7 @@ local EntranceRift = require(script.Parent:WaitForChild("EntranceRift"))
 
 local CONFIG = EntranceConfig.zeus
 local MATTE, NEON = Enum.Material.SmoothPlastic, Enum.Material.Neon
-local SCALE = CONFIG.scale
-local GRIP = Vector3.new(-1.2, 0, -31.2) * SCALE -- onde o raio passa
+local GRIP = Vector3.new(-1.2, 0, -31.2) -- onde o raio passa
 -- Raio em zigue-zague, desenhado em X e Y, com a ponta embaixo.
 local SHAPE = {
 	Vector2.new(-1, 20),
@@ -48,8 +47,9 @@ export type Bolt = {
 
 local ZeusHand = {}
 
--- `frame`: a do rasgo.
-function ZeusHand.create(frame: CFrame, parent: Instance): Hand
+-- `frame`: a do rasgo. `scale`: outro tamanho (EventScene).
+function ZeusHand.create(frame: CFrame, parent: Instance, scale: number?): Hand
+	local SCALE = scale or CONFIG.scale
 	local folder = Instance.new("Folder")
 	folder.Name = "ZeusHand"
 
@@ -146,7 +146,7 @@ function ZeusHand.create(frame: CFrame, parent: Instance): Hand
 				last = spot
 			end
 		end
-		return arm * CFrame.new(GRIP)
+		return arm * CFrame.new(GRIP * SCALE)
 	end
 	return {
 		set = function(from, to, amount, shake, grip)

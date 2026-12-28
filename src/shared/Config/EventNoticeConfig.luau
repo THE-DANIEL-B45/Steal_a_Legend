@@ -1,5 +1,5 @@
 --!strict
--- Aviso grande no começo da Fúria dos Deuses e do Eclipse: o que mudou nos ovos e do que fugir.
+-- Aviso grande no começo da Fúria dos Deuses e do Eclipse: o que mudou nos ovos e com o que tomar cuidado.
 -- `effect` precisa dizer o mesmo que o EventService faz com os ovos dos ninhos. Tudo aqui é [TESTAR].
 local rgb = Color3.fromRGB
 
@@ -27,7 +27,7 @@ local notices: { [string]: Notice } = {
 		sparkles = false,
 		danger = "Desvie dos raios!",
 		dangerIcon = "rbxassetid://127328968787687",
-		reminder = "Ovos com +1 raridade! Desvie dos raios",
+		reminder = "Ovos com +1 raridade! Pegue enquanto dá tempo",
 	},
 	eclipse = {
 		title = "ECLIPSE!",
@@ -37,14 +37,17 @@ local notices: { [string]: Notice } = {
 		effect = "+1 MODIFICADOR",
 		eggs = { { rgb(175, 182, 200), rgb(110, 116, 138) }, { rgb(255, 130, 240), rgb(165, 90, 255), rgb(90, 150, 255) } },
 		sparkles = true,
-		danger = "Fuja dos olhos vermelhos!",
-		dangerIcon = "rbxassetid://72630628697267",
-		reminder = "Ovos com +1 modificador! Fuja dos olhos vermelhos",
+		danger = "Não deixe o óleo da sua lanterna acabar!",
+		dangerIcon = "rbxassetid://132160586991855",
+		reminder = "Ovos com +1 modificador! Não deixe o óleo acabar",
 	},
 }
 
 return table.freeze({
 	notices = notices,
+	hurry = "Pegue enquanto dá tempo!", -- porque no fim os ovos voltam ao que eram
+	ended = "Todos os ovos voltaram ao normal!",
+	endedSeconds = 6,
 	seconds = 7, -- na tela
 	flashSeconds = 0.9,
 })

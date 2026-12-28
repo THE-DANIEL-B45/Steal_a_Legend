@@ -20,6 +20,7 @@ local Life = {}
 
 local kits: { Kit.Kit } = {}
 local folder: Folder
+local heavens: Instance?
 
 -- De 0 (dia) a 1 (noite), pelo relógio que o Sky move.
 function Life.getNight(): number
@@ -101,6 +102,14 @@ function Life.start(whenSkyIsFree: (callback: () -> ()) -> ())
 		end
 		Kit.flush()
 	end)
+end
+
+-- Na cena de abertura de um evento (EventScene), o céu é dela.
+function Life.setSkyVisible(visible: boolean)
+	heavens = heavens or folder:FindFirstChild("Heavens")
+	if heavens then
+		heavens.Parent = if visible then folder else nil
+	end
 end
 
 return Life

@@ -8,7 +8,6 @@ local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local StarterGui = game:GetService("StarterGui")
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
@@ -17,6 +16,7 @@ local EntranceConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForC
 local SoundConfig = require(ReplicatedStorage.Shared.Config:WaitForChild("SoundConfig"))
 
 local Ambience = require(script.Parent:WaitForChild("Ambience"))
+local Cinema = require(script.Parent:WaitForChild("Cinema"))
 local EntranceEffects = require(script.Parent:WaitForChild("EntranceEffects"))
 local EntranceRift = require(script.Parent:WaitForChild("EntranceRift"))
 local GameSounds = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("GameSounds"))
@@ -32,7 +32,6 @@ local HIDDEN_OFFSET = Vector3.new(0, 600, 0) -- o corpo espera aqui em cima, for
 local PLACE_WAIT = 12 -- segundos até o jogador estar no chão da própria base
 local MAX_MOVE = 12 -- mais longe que isto, o servidor levou o jogador embora: a cena acaba
 local CIRCLE_RISE = 0.1 -- do centro do Spawn ao topo do círculo de pedra
-local BAR = 0.09 -- faixas de cinema, em parte da altura da tela
 local SECONDS = EntranceConfig.seconds
 local CAMERA = EntranceConfig.camera
 local ZEUS = EntranceConfig.zeus
@@ -49,7 +48,6 @@ local cancelled = false
 local view = CFrame.identity
 local fieldOfView = CAMERA.wideFieldOfView
 local shake = 0
-local hidden: { [any]: boolean } = {}
 
 local function smooth(progress: number): number
 	return progress * progress * (3 - 2 * progress)
@@ -71,69 +69,6 @@ local function animate(seconds: number, draw: (progress: number) -> ())
 	until elapsed >= seconds
 end
 
-local function createScreen(): (ScreenGui, Frame, { Frame })
-	local screen = Instance.new("ScreenGui")
-	screen.Name = "Entrance"
-	screen.IgnoreGuiInset = true
-	screen.ResetOnSpawn = false
-	screen.DisplayOrder = 900 -- abaixo da tela de carregamento
-	local bars: { Frame } = {}
-	for index = 0, 1 do
-		local bar = Instance.new("Frame")
-		bar.BackgroundColor3 = Color3.new()
-		bar.BorderSizePixel = 0
-		bar.AnchorPoint = Vector2.new(0, index)
-		bar.Position = UDim2.fromScale(0, index)
-		bar.Size = UDim2.fromScale(1, BAR)
-		bar.Parent = screen
-		table.insert(bars, bar)
-	end
-	local flash = Instance.new("Frame")
-	flash.BackgroundColor3 = Color3.fromRGB(225, 238, 255)
-	flash.BackgroundTransparency = 1
-	flash.BorderSizePixel = 0
-	flash.Size = UDim2.fromScale(1, 1)
-	flash.ZIndex = 2
-	flash.Parent = screen
-	return screen, flash, bars
-end
-
-local function flashScreen(flash: Frame, transparency: number, seconds: number)
-	flash.BackgroundTransparency = transparency
-	TweenService:Create(flash, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-		BackgroundTransparency = 1,
-	}):Play()
-end
-
--- As telas do jogo ligam e desligam sozinhas: confere a cada quadro e guarda as que devem voltar.
-local function hideScreens(own: ScreenGui)
-	for _, screen in (player:WaitForChild("PlayerGui")):GetChildren() do
-		if screen:IsA("LayerCollector") and screen ~= own and screen.Name ~= "Loading" and screen.Enabled then
-			hidden[screen] = true
-			screen.Enabled = false
-		end
-	end
-	-- A foto do dono em cima do templo.
-	local base = findBase()
-	local sign: any = base and base:FindFirstChild("OwnerSign", true)
-	if sign and sign.Enabled then
-		hidden[sign] = true
-		sign.Enabled = false
-	end
-	-- A seta e a linha do tutorial.
-	local mark = Workspace:FindFirstChild("TutorialTarget")
-	for _, object: any in if mark then mark:GetChildren() else {} do
-		if (object:IsA("Beam") or object:IsA("BillboardGui")) and object.Enabled then
-			hidden[object] = true
-			object.Enabled = false
-		end
-	end
-end
-
-local function setChat(visible: boolean)
-	pcall(StarterGui.SetCoreGuiEnabled, StarterGui, Enum.CoreGuiType.Chat, visible)
-end
-
 local function lookUp(eye: Vector3, degrees: number): CFrame
 	-- Da frente do jogador para o templo, que fica atrás dele.
 	return CFrame.lookAt(eye, Vector3.new(0, eye.Y, 0)) * CFrame.Angles(math.rad(degrees), 0, 0)
@@ -149,7 +84,7 @@ local function newMusic(): Sound
 	return music
 end
 
-local function play(character: Model, root: BasePart, own: ScreenGui, flash: Frame, bars: { Frame })
+local function play(character: Model, root: BasePart, own: Cinema.Screen)
 	local base = findBase()
 	local spawnPart = base and base:FindFirstChild("Spawn")
 	-- O spawn olha para o templo; a cena termina com o jogador olhando para o corredor.
@@ -194,7 +129,7 @@ local function play(character: Model, root: BasePart, own: ScreenGui, flash: Fra
 	local music = newMusic()
 
 	local watch = RunService.RenderStepped:Connect(function(deltaTime)
-		hideScreens(own)
+		Cinema.hide(own)
 		shake = math.max(shake - deltaTime / EntranceConfig.shake.seconds * math.max(shake, 0.2), 0)
 		if not character.Parent or (root.Position - stage.Position).Magnitude > MAX_MOVE + 5 then
 			cancelled = true
@@ -203,8 +138,8 @@ local function play(character: Model, root: BasePart, own: ScreenGui, flash: Fra
 	view = stage * lookUp(CAMERA.wide, CAMERA.horizonPitch)
 	Sky.setDaylight(1)
 	Ambience.setQuiet(true)
-	hideScreens(own)
-	setChat(false)
+	Cinema.hide(own)
+	Cinema.hideChat()
 
 	local ok, message = pcall(function()
 		-- A tela de carregamento começa a sumir.
@@ -328,7 +263,7 @@ local function play(character: Model, root: BasePart, own: ScreenGui, flash: Fra
 		-- Ele e o raio batem no chão no mesmo instante.
 		hero.offset, hero.land = Vector3.zero, 1
 		shake = EntranceConfig.shake.strike
-		flashScreen(flash, 0.1, 0.45)
+		Cinema.flash(own, 0.1, 0.45)
 		GameSounds.play("entranceStrike")
 		EntranceEffects.bolt(held.Position, spot, folder)
 		EntranceEffects.impact(spot, floor, folder)
@@ -352,9 +287,7 @@ local function play(character: Model, root: BasePart, own: ScreenGui, flash: Fra
 		local startDistance = (from * Vector3.new(1, 0, 1)).Magnitude
 		local endDistance, endHeight = CAMERA.playDistance * math.cos(pitch), focus + CAMERA.playDistance * math.sin(pitch)
 		local normalFieldOfView = 70
-		for _, bar in bars do
-			TweenService:Create(bar, TweenInfo.new(SECONDS.rise), { Size = UDim2.fromScale(1, 0) }):Play()
-		end
+		Cinema.openBars(own, SECONDS.rise)
 		animate(SECONDS.rise, function(progress)
 			local eased = smooth(progress)
 			local angle = mix(startAngle, math.pi, eased)
@@ -445,9 +378,7 @@ local function run()
 		done()
 		return
 	end
-	local own, flash, bars = createScreen()
-	own.Parent = player:WaitForChild("PlayerGui")
-	local chat = StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Chat)
+	local own = Cinema.createScreen("Entrance")
 	ProximityPromptService.Enabled = false
 
 	RunService:BindToRenderStep("EntranceHold", AFTER_CONTROLS, function()
@@ -465,7 +396,7 @@ local function run()
 		camera.FieldOfView = fieldOfView
 	end)
 
-	local ok, message = pcall(play, character, root, own, flash, bars)
+	local ok, message = pcall(play, character, root, own)
 	if not ok then
 		warn(`[Entrance] {message}`)
 		root.Anchored = false
@@ -480,12 +411,7 @@ local function run()
 	camera.FieldOfView = 70
 	camera.CameraType = Enum.CameraType.Custom
 	ProximityPromptService.Enabled = true
-	setChat(chat)
-	for screen in hidden do
-		screen.Enabled = true
-	end
-	table.clear(hidden)
-	own:Destroy()
+	Cinema.show(own)
 	player:SetAttribute("EntranceSet", true)
 	done()
 end
@@ -497,6 +423,10 @@ function Entrance.whenDone(callback: () -> ())
 	else
 		callback()
 	end
+end
+
+function Entrance.isPlaying(): boolean
+	return playing
 end
 
 function Entrance.start()

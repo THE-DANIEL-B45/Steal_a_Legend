@@ -63,6 +63,8 @@ local more: MenuKit.Button
 local moreHolder: Frame
 local nameLabel: TextLabel
 local detailsLabel: TextLabel
+local barRoot: Frame
+local aboveHeight = 0
 
 local order: { Tool } = {}
 local slots: { [Tool]: Slot } = {}
@@ -409,6 +411,7 @@ function Hotbar.start()
 	detailsLabel = MenuKit.text(root, "", { size = Vector2.new(600, 26), at = Vector2.new(0, 500 - SLOT - 46), max = 22 })
 	nameLabel.Visible, detailsLabel.Visible = false, false
 	root.Parent = screen
+	barRoot = root
 	screen.Parent = player:WaitForChild("PlayerGui")
 
 	HudKit.onResize(function()
@@ -439,6 +442,21 @@ end
 function Hotbar.update(state: Types.PlayerState)
 	items = state.items
 	queueRefresh()
+end
+
+-- Põe `object` logo acima da barra, na mesma escala; o nome do item sobe para dar lugar. nil = tira.
+function Hotbar.setAbove(object: GuiObject?)
+	local height = 0
+	if object then
+		object.AnchorPoint = Vector2.new(0.5, 1)
+		object.Position = UDim2.new(0.5, 0, 1, -(SLOT + 14))
+		object.Parent = barRoot
+		height = object.Size.Y.Offset + 6
+	end
+	for _, label in { nameLabel, detailsLabel } do
+		label.Position += UDim2.fromOffset(0, aboveHeight - height)
+	end
+	aboveHeight = height
 end
 
 -- Com uma janela aberta a barra some: os toques passariam por baixo dela.

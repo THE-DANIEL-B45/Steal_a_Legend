@@ -331,22 +331,30 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 ### Sorteio dos eventos
 - Existem três eventos: **Medusa Colossal**, **Fúria dos Deuses** e **Eclipse**. Quando um termina, o jogo sorteia o próximo, que **nunca é igual ao anterior**.
 - O jogo sorteia um evento, espera o tempo dele e só então ele acontece: Medusa 15 min, Fúria 4 min e Eclipse 6 min **[TESTAR]**. Quando acaba, sorteia outro e mostra o tempo dele.
-- O HUD mostra o próximo evento e quanto falta. Eventos podem acontecer junto com a noite.
+- O HUD mostra o próximo evento e quanto falta.
+- **A noite nunca cai durante a Fúria ou o Eclipse.** Ela espera e só vem pelo menos **30 s [TESTAR]** depois do fim, renovando os ovos como sempre. Com a Medusa ela pode coincidir.
 
-- **Aviso de começo:** quando a Fúria ou o Eclipse começa, um aviso grande mostra o nome, o que mudou nos ovos e do que fugir. Depois, um lembrete fica no topo até o evento acabar.
+- **Cena de abertura:** só os eventos que mudam o mapa (Fúria e Eclipse, não a Medusa). Todos voltam para a própria base, quem está com um ovo na mão o perde (ele volta ao ninho), e o paredão da noite fecha o corredor com o nome do evento. Durante **14 s [TESTAR]** a câmera mostra o céu sobre o corredor, com música dramática, que continua até o evento acabar. Depois o paredão cai, a câmera volta para trás do jogador e o evento começa.
+  - **Eclipse:** escurece e uma lua gigante brilha no céu. Uma sombra a cobre aos poucos até sobrar um anel fino. No eclipse total, um estrondo derruba o paredão.
+  - **Fúria dos Deuses:** o céu se rasga, muito maior que na cena de entrada, ao som da harpa, e dentro só se vê luz. Zeus rosna, e só a mão dele aparece, lançando raios. O último derruba o paredão.
+  - Se for noite, a cena espera o corredor reabrir. Quem entra no jogo no meio da cena vê só o paredão fechado.
+- **Aviso de começo:** quando a cena da Fúria ou do Eclipse acaba, um aviso grande mostra o nome, o que mudou nos ovos, o perigo e "Pegue enquanto dá tempo!". Depois, um lembrete fica no topo até o evento acabar.
+- **Fim:** todos os ovos voltam ao que eram antes do evento, e um aviso no topo diz isso. O ovo que está com um jogador ou caído no chão continua melhorado: se for entregue, fica assim para sempre; se voltar ao ninho, volta ao normal.
+- **É noite durante todo o evento**, para os raios e as luzes do mapa brilharem mais.
 
 ### Fúria dos Deuses
 - Dura **1 minuto** **[TESTAR]**. Caem raios em pontos sorteados do corredor inteiro, um de cada vez em cada região, com 0,5 a 1,8 s entre um e outro **[TESTAR]**. Um círculo no chão mostra cada ponto 1,5 segundo antes **[TESTAR]**, e sempre sobra chão livre entre os círculos para desviar.
 - Um raio vale como um golpe de guardião: derruba e solta o ovo, e o **segundo golpe devolve o ovo ao ninho**, somando raios e guardião. Quem está caído, acabou de se levantar (2 s) ou está no tutorial não é atingido.
-- No começo, todos os ovos nos ninhos sobem **1 raridade** e continuam assim depois do evento. Mítico não sobe.
+- No começo, todos os ovos nos ninhos sobem **1 raridade**, só até o evento acabar. Mítico não sobe.
 
 ### Eclipse
-- Dura **1 minuto** **[TESTAR]**. O jogador fica **quase cego**: tudo escurece e ele só enxerga uns 28 studs em volta do personagem **[TESTAR]**. Não há lanterna.
-- **Morcegos:** 2 em cada região, só durante o Eclipse, com olhos vermelhos e brilhantes que aparecem na escuridão antes do corpo. Voam devagar (metade da velocidade de quem anda) e vão atrás de quem chega perto **[TESTAR]**.
-- Encostar em um morcego vale como um **golpe de guardião**, com as mesmas regras do raio. Ele some, e outro nasce em um ponto sorteado da mesma região, longe dos jogadores.
-- No começo, todos os ovos nos ninhos sobem **1 modificador** e continuam assim depois do evento. Divino não sobe.
+- Dura **1 minuto** **[TESTAR]**. É noite, mas dá para ver o mapa, e a lua do eclipse, com o anel vermelho, fica no céu até o fim.
+- **Lanterna:** cada jogador ganha uma lanterna que flutua atrás dele. O óleo dura **11,5 s [TESTAR]** e aparece em uma barra acima da barra de itens. Ele enche sozinho na zona segura e perto dos dois **postes de óleo**, que brotam no corredor na 2ª e na 4ª região, do lado esquerdo, e somem no fim. Quem está no tutorial não tem lanterna, nem é perseguido.
+- **Regra do óleo:** com a Velocidade esperada em cada região, quem joga perfeito busca o ovo mais distante e volta à luz com **pelo menos 2 s de sobra**. O novato faz isso na região 1 sem usar poste; da 2 em diante, é preciso passar por um.
+- **Vampiros:** 2 em cada região **[TESTAR]**. Vão sempre atrás dos jogadores, no máximo 3 por jogador. Quando chegam perto da luz de uma lanterna acesa ou de um poste, se assustam ("AAAH!") e recuam. Não morrem e não entram na zona segura.
+- **Sem óleo**, um aviso no topo manda voltar para a base ou reabastecer. Os vampiros são um pouco mais rápidos que o jogador **[TESTAR]**. O que alcança dá **uma pancada**: o jogador cai e renasce na base, e o ovo que ele carregava volta ao ninho. Sem mordida, sangue ou tela vermelha, por causa da classificação de idade (decisão do dono).
+- No começo, todos os ovos nos ninhos sobem **1 modificador**, só até o evento acabar. Divino não sobe.
 
-Se a noite renovar os ovos no meio de um desses dois eventos, os novos também sobem.
 
 ### Chefe
 
@@ -627,7 +635,7 @@ Toda ação precisa de uma reação visual e sonora.
 | Coletar dinheiro | Moedas voando e número na tela |
 | Noite | Sino, escurecimento e paredão |
 | Parry | Bolha azul em volta do jogador; ao defender, brilho dourado, faíscas e som de metal |
-| Morcego do Eclipse | Olhos vermelhos brilhantes, asas batendo e uma nuvem ao sumir |
+| Vampiro do Eclipse | Capa voando na perseguição, chiado; susto com balão "AAAH!" diante da luz; pancada com um clarão e um som curto |
 | Raio da Fúria dos Deuses | Círculo no chão, clarão e trovão |
 | Fusão | Na janela, as duas fotos tremem ("tim, tim, tim"), se batem ("pum") e viram a nova, com confete e a chance subindo |
 

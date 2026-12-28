@@ -12,6 +12,10 @@ local events: { Event } = {
 return table.freeze({
 	events = events,
 	warningSeconds = 30, -- [TESTAR] o contador fica em destaque
+	-- [TESTAR] cena de abertura: todos na base e o paredão fechado. As partes de cada uma ficam no EventSceneConfig.
+	sceneSeconds = table.freeze({ fury = 14, eclipse = 14 }) :: { [string]: number },
+	nightGapSeconds = 30, -- decidido: a noite que cairia no evento espera isto depois do fim dele
+	fadeSeconds = 1, -- [TESTAR] a luz do evento chega e vai embora
 
 	fury = table.freeze({
 		seconds = 60, -- decidido
@@ -25,13 +29,29 @@ return table.freeze({
 
 	eclipse = table.freeze({
 		seconds = 60, -- decidido
-		fadeSeconds = 2, -- [TESTAR] para escurecer e para clarear
-		vision = 28, -- [TESTAR] studs que se enxerga em volta do personagem
-		batsPerRegion = 2, -- decidido
-		batSpeed = 8, -- [TESTAR] o jogador sem seguidor anda a 16
-		batSight = 24, -- [TESTAR] a esta distância, o morcego vai atrás do jogador
-		batHitDistance = 3, -- [TESTAR]
-		batSpawnDistance = 40, -- [TESTAR] do jogador mais próximo
-		batSteerSeconds = 0.5, -- [TESTAR] entre uma correção de rota e a próxima
+		-- Óleo e postes saem de uma conta: com a Velocidade esperada em cada região (SpeedConfig.walkPoints), quem joga
+		-- perfeito busca o ovo mais distante e volta à luz com 2 s ou mais de sobra. Na região 1, sem usar poste.
+		-- Ao mudar velocidades, ninhos ou postes, rode os testes (tests/run.luau). [TESTAR]
+		oilSeconds = 11.5,
+		refillSeconds = 0.8, -- [TESTAR] para encher, na zona segura ou em um poste
+		-- Do lado oposto ao dos ovos da região 2: chegar neles custa um desvio.
+		lamps = { { x = -46, z = -118 }, { x = -46, z = -300 } },
+		lampDistance = 10, -- [TESTAR] do poste até onde ele enche a lanterna e assusta os vampiros
+
+		vampiresPerRegion = 2, -- [TESTAR]
+		maxChasers = 3, -- [TESTAR] vampiros atrás do mesmo jogador
+		sight = 75, -- [TESTAR]
+		wanderSpeed = 7, -- [TESTAR] studs/s
+		-- [TESTAR] em relação ao jogador que perseguem: sempre mais rápidos, mas quem corre tem alguns segundos.
+		chaseScale = 1.15,
+		minChaseSpeed = 18.5,
+		lanternDistance = 12, -- [TESTAR] a esta distância, a luz os assusta
+		scaredSeconds = 1.5, -- [TESTAR]
+		scaredDistance = 16, -- [TESTAR] quanto recuam
+		hitDistance = 3.5, -- [TESTAR]
+		hitDelay = 0.3, -- [TESTAR] do braço erguido até o golpe
+		hitSeconds = 1, -- [TESTAR] até o vampiro voltar a andar
+		respawnSeconds = 2, -- [TESTAR] da morte até voltar à base
+		steerSeconds = 0.1, -- entre uma correção de rota e a próxima
 	}),
 })

@@ -17,6 +17,8 @@ local SETTINGS = SoundConfig.ambience
 
 type Track = { sound: Sound, volume: number, from: number, playing: boolean, started: boolean, fade: Tween? }
 
+local EVENT = "event_"
+
 local Ambience = {}
 
 local random = Random.new()
@@ -26,6 +28,7 @@ local current = "safe"
 local chased = false
 local fighting = false
 local quiet = false
+local event: string? -- Fúria ou Eclipse: a música do evento toca em qualquer lugar
 local looseAt = 0
 
 local function newTrack(name: string, config: SoundConfig.Track, group: SoundGroup): Track
@@ -76,8 +79,9 @@ end
 
 local function refresh()
 	local place = if quiet then "" elseif fighting then "boss" else current
+	local song = if event and not quiet and not fighting then EVENT .. event else place
 	for name, track in music do
-		setPlaying(track, name == place and not (chased and not fighting))
+		setPlaying(track, name == song and not (chased and not fighting))
 	end
 	for name, track in background do
 		setPlaying(track, name == place)
@@ -150,6 +154,19 @@ function Ambience.setQuiet(value: boolean)
 	refresh()
 end
 
+-- nil = nenhum. A música do evento começa sempre do início.
+function Ambience.setEvent(id: string?)
+	local new = if id and SoundConfig.events[id] then id else nil
+	if new == event then
+		return
+	end
+	event = new
+	if new then
+		music[EVENT .. new].started = false
+	end
+	refresh()
+end
+
 function Ambience.setFight(fight: Types.BossFight?)
 	local now = fight ~= nil
 	if now ~= fighting then
@@ -166,6 +183,9 @@ function Ambience.start()
 		if place.background then
 			background[name] = newTrack(`Background_{name}`, place.background, SoundMixer.groups.ambience)
 		end
+	end
+	for id, track in SoundConfig.events do
+		music[EVENT .. id] = newTrack(`Music_{id}`, track, SoundMixer.groups.music)
 	end
 	waitForLoose()
 	refresh()

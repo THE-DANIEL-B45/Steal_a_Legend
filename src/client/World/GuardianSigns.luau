@@ -66,7 +66,6 @@ local function create(regionId: number, guardian: CFrame)
 	for _, part in model:GetChildren() do
 		(part :: BasePart).CanQuery = false -- não atrapalha pegar os ovos
 	end
-	-- No mundo, e não no PlayerGui, para o Eclipse escondê-la de longe (Blindness).
 	gui.Parent = gui.Adornee
 	local toMiddle = -math.sign(guardian.X)
 	local position = guardian.Position + Vector3.new(toMiddle * TO_MIDDLE, 0, -BACK)

@@ -24,6 +24,7 @@ type Egg = {
 	regionId: number,
 	rarity: string,
 	modifier: string,
+	normal: { rarity: string, modifier: string }?, -- como era antes do evento que o melhorou
 	state: "nest" | "carried" | "dropped" | "gone",
 	owner: Player?, -- de quem é a fuga atual
 	character: Model?, -- quem segura o ovo
@@ -209,8 +210,20 @@ local function addCountdown(egg: Egg, model: Model, textTop: number)
 	egg.countdown = label
 end
 
+-- O que um evento melhorou volta a ser como era.
+local function restore(egg: Egg)
+	if egg.normal then
+		egg.rarity, egg.modifier = egg.normal.rarity, egg.normal.modifier
+		egg.normal = nil
+	end
+end
+
 local function putInNest(nest: Nest, egg: Egg)
 	egg.state = "nest"
+	-- O evento acabou com ele na mão ou no chão.
+	if not raise then
+		restore(egg)
+	end
 	showOnGround(egg, nest.cframe)
 	endRun(egg)
 end
@@ -229,6 +242,7 @@ local function newEgg(regionId: number, rarity: string, modifier: string): Egg
 		regionId = regionId,
 		rarity = rarity,
 		modifier = modifier,
+		normal = nil,
 		state = "nest",
 		owner = nil,
 		character = nil,
@@ -240,6 +254,10 @@ local function newEgg(regionId: number, rarity: string, modifier: string): Egg
 end
 
 local function applyRaise(egg: Egg)
+	restore(egg)
+	if raise then
+		egg.normal = { rarity = egg.rarity, modifier = egg.modifier }
+	end
 	if raise == "rarity" then
 		egg.rarity = Formulas.raiseRarity(egg.rarity)
 	elseif raise == "modifier" then
@@ -443,9 +461,9 @@ end
 
 function EggService.setRaise(kind: "rarity" | "modifier" | nil)
 	raise = kind
-	for _, nest in if kind then nests else {} do
+	for _, nest in nests do
 		local egg = nest.egg
-		if egg and egg.state == "nest" and not egg.reservedFor then
+		if egg and egg.state == "nest" and not egg.reservedFor and (kind or egg.normal) then
 			applyRaise(egg)
 			showOnGround(egg, nest.cframe)
 		end

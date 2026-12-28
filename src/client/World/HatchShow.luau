@@ -55,6 +55,7 @@ local player = Players.LocalPlayer
 local show: Show?
 local queue: { Entry } = {}
 local running = false
+local paused = false
 
 local function getRoot(): BasePart?
 	local character = player.Character
@@ -438,6 +439,12 @@ local function runQueue()
 	running = true
 	ProximityPromptService.Enabled = false
 	while true do
+		if paused then
+			repeat
+				task.wait()
+			until not paused
+			ProximityPromptService.Enabled = false
+		end
 		local entry = table.remove(queue, 1)
 		if not entry then
 			break
@@ -469,6 +476,14 @@ function HatchShow.show(creature: Types.Creature, isNew: boolean)
 	table.insert(queue, { creature = creature, isNew = isNew })
 	if not running then
 		task.spawn(runQueue)
+	end
+end
+
+-- Na cena de abertura de um evento: corta a revelação que estiver acontecendo e segura as próximas.
+function HatchShow.setPaused(value: boolean)
+	paused = value
+	if value and show then
+		show.cancelled = true
 	end
 end
 

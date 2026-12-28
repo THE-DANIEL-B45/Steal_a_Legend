@@ -95,7 +95,8 @@ export type PlayerState = PlayerData & {
 export type EventStatus = {
 	id: string, -- EventConfig
 	active: boolean,
-	startsAt: number,
+	startsAt: number, -- durante a cena de abertura, quando ela acaba e o paredão abre
+	sceneAt: number?, -- só durante a cena de abertura (Fúria e Eclipse): quando ela começou
 	endsAt: number?, -- só durante o evento; a luta da Medusa não tem
 }
 

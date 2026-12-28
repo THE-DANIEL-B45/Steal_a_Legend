@@ -99,7 +99,7 @@ export type EggService = Service & {
 	dropEgg: (player: Player) -> (), -- cai no chão com contador
 	returnEgg: (player: Player) -> (), -- volta ao ninho
 	renewAll: () -> (), -- só a noite chama
-	setRaise: (kind: "rarity" | "modifier" | nil) -> (), -- sobe já os ovos dos ninhos e os que nascerem até voltar a nil
+	setRaise: (kind: "rarity" | "modifier" | nil) -> (), -- sobe os ovos dos ninhos; nil = voltam ao que eram, e os que estão fora voltam ao chegar ao ninho
 	getModifiedEggs: () -> { Types.NestEgg }, -- os dos ninhos que têm modificador
 	getEggState: (player: Player) -> string?, -- "carried", "dropped" ou nil
 	getTutorialEgg: (player: Player) -> Vector3, -- ovo que só esse jogador vê; cria se faltar
@@ -108,7 +108,7 @@ export type EggService = Service & {
 export type GuardianService = Service & {
 	eggStolen: (player: Player, regionId: number) -> (), -- roubo ou troca de dono; recuperar o próprio ovo não avisa
 	eggGone: (player: Player, regionId: number) -> (), -- ninho, zona segura ou saída
-	strike: (player: Player, direction: Vector3) -> (), -- raio ou morcego: vale como golpe de guardião
+	strike: (player: Player, direction: Vector3) -> (), -- raio: vale como golpe de guardião
 	resetAll: () -> (),
 }
 
@@ -118,7 +118,8 @@ export type CombatService = Service & {
 	releaseHold: (player: Player) -> (),
 	knockDown: (player: Player, direction: Vector3, seconds: number?) -> (),
 	isDown: (player: Player) -> boolean,
-	isProtected: (player: Player) -> boolean, -- acabou de se levantar
+	isProtected: (player: Player) -> boolean, -- acabou de se levantar, ou protect
+	protect: (player: Player, seconds: number) -> (), -- contra o bastão, os raios e os vampiros
 	equipBat: (player: Player) -> (), -- troca o que estiver na mão pelo bastão
 	giveBat: (player: Player) -> (), -- o do rebirth atual, no lugar do antigo
 }
@@ -141,6 +142,8 @@ export type EventService = Service & {
 
 export type NightService = Service & {
 	isNight: () -> boolean,
+	holdCorridor: (eventEndsAt: number) -> (), -- abertura de um evento: tira os ovos das mãos, manda todos para a base e fecha o corredor. A noite só cai depois do fim dele
+	releaseCorridor: () -> (),
 }
 
 -- `seconds` = quantos segundos de ganho o prêmio vale. Os give devolvem o valor entregue.

@@ -1,5 +1,5 @@
 --!strict
--- O personagem do jogador, se um raio ou um morcego puder acertá-lo agora.
+-- O personagem do jogador, se um raio ou um vampiro puder acertá-lo agora.
 local Contracts = require(script.Parent.Parent.Contracts)
 local getLiving = require(script.Parent.Parent.Chase.getLiving)
 

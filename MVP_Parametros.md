@@ -363,7 +363,7 @@ O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 che
 | Aviso no HUD, e tempo que o céu leva para escurecer | Últimos 30 s | GDD |
 | Tempo para amanhecer | 6 s | GDD [TESTAR] |
 
-Luz do dia (sol, sombras azuladas, céu, brilho e saturação das cores): tudo em `LightingConfig` [TESTAR]. A cor da noite e a do Eclipse ficam em `client/World/Sky`. A grama é ajustada por `grassTint`, em `SceneryConfig`.
+Luz do dia (sol, sombras azuladas, céu, brilho e saturação das cores): tudo em `LightingConfig` [TESTAR]. A cor da noite fica em `client/World/Sky`; a da Fúria e a do Eclipse, em `EventSceneConfig.lights`. A grama é ajustada por `grassTint`, em `SceneryConfig`.
 
 ## 11. Salvamento (`DataConfig`)
 
@@ -516,11 +516,28 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 | Raios | um por vez em cada região, a cada 0,5 a 1,8 s, com aviso de 1,5 s | Provisório |
 | Círculo do raio | 10 studs, com 8 livres até o próximo | Provisório |
 | Contador em destaque | últimos 30 s | Provisório |
-| Eclipse: escurecer e clarear | 2 s | Provisório |
-| Eclipse: visão | 28 studs em volta do personagem | Provisório |
-| Morcegos | 2 por região | GDD |
-| Morcego: velocidade / visão / acerto | 8 studs por segundo / 24 / 3 studs | Provisório |
-| Morcego: nasce longe dos jogadores | 40 studs, quando dá | Provisório |
+| Cena de abertura da Fúria e do Eclipse | 14 s, mais 0,9 s do paredão caindo e 1 s da câmera voltando | [TESTAR] |
+| Noite que cairia na Fúria ou no Eclipse | 30 s depois do fim (`nightGapSeconds`) | Dono [TESTAR] |
+| Óleo da lanterna | dura 11,5 s; enche em 0,8 s | Medido [TESTAR] |
+| Postes de óleo | X = -46, em Z = -118 (região 2) e Z = -300 (região 4); alcance de 10 studs | Medido [TESTAR] |
+| Vampiros | 2 por região, até 3 atrás do mesmo jogador, visão de 75 studs | [TESTAR] |
+| Vampiro: velocidade | 7 passeando; perseguindo, 1,15x a do jogador, no mínimo 18,5 studs por segundo | [TESTAR] |
+| Vampiro: susto | a 12 studs da lanterna; recua 16 studs por 1,5 s | [TESTAR] |
+| Vampiro: pancada | a 3,5 studs; acerta em 0,3 s; renasce 2 s depois | [TESTAR] |
+
+Óleo que sobra ao voltar à luz com o ovo mais distante de cada região, na Velocidade esperada (`walkPoints`), jogando perfeito. "Medido" é no Studio, em 28/12/2026, com os guardiões parados. `tests/run.luau` confere que nunca fica abaixo de 2 s.
+
+| Região | Velocidade | Usa poste | Conta | Medido |
+|---|---|---|---|---|
+| 1 | 16 studs/s | não | 2,4 s | 2,3 s |
+| 2 | 24 | 1º | 2,9 s | 3,2 s |
+| 3 | 32 | 1º ou 2º | 5,8 s no 2º | 3,0 s no 1º |
+| 4 | 43,2 | 2º | 6,1 s | 6,2 s |
+| 5 | 54,4 | 2º | 5,8 s | 6,0 s |
+| 6 | 67,2 | 2º | 3,5 s | 3,7 s |
+| 7 | 80 | 2º | 2,7 s | 2,8 s |
+
+As regiões 3 a 5 sobram mais porque o poste que a região 7 precisa alcançar fica perto delas.
 
 Avisos grandes na tela (`AnnouncementConfig`) [TESTAR]: até 5 ovos com modificador depois da noite, por 7 s; faixa da região por 3 s, com texto de 32 (`Announcements`); emoji e cores de cada região.
 
@@ -532,7 +549,9 @@ Sons do jogo (`SoundConfig`), escolhidos pelo dono em 27/12/2026, todos da bibli
 
 Contagem (`countdown`): um sino por segundo nos últimos 10 s antes da noite, da Fúria e do Eclipse, em três tons. Anoitecer (`nightfall`): vinheta de harpa. Escolhidos pelo dono em 27/12/2026.
 
-Aviso de evento (`event`): vinheta de suspense, no começo da Fúria e do Eclipse.
+Aviso de evento (`event`): vinheta de suspense, no começo da Fúria e do Eclipse. Sons do Eclipse, escolhidos pelo Claude por medição, falta o dono aprovar de ouvido: `oilOut` (acabou o óleo), `oilFull` (encheu) e, no mundo, `vampireHiss`, `vampireScared` e `vampireHit`.
+
+Cenas de abertura: tempos, câmera, cores e luz ficam no `EventSceneConfig` [TESTAR]. Músicas (`SoundConfig.events`), da cena até o fim do evento: "Forces Of Nature B" na Fúria e "Possessed Souls" no Eclipse, da biblioteca oficial da Roblox (APM). Escolhidas pelo Claude por medição, falta o dono aprovar de ouvido.
 
 Raio da Fúria (`lightning`): vento e impacto, ouvido até 90 studs. O som começa 0,23 s antes, para o impacto cair junto com o raio.
 
