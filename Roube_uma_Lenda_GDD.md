@@ -50,6 +50,19 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 - O guardião dorme no meio dos ovos, que ficam em arco na frente e nos lados dele. Atrás dele não há ovos.
 - Caixotes caem do céu nas regiões (seção 11).
 
+### Cenário vivo
+Só visual: não colide, não dá prêmio e não muda a fuga. Os enfeites ficam nas laterais, e o meio do corredor fica livre.
+
+- **Zona segura:** coelhos que fogem do jogador, pombas, cisnes, pavão e o carneiro dourado; fontes, lagos, jardins, Zeus no trono e postes que acendem ao anoitecer.
+- **Floresta Encantada:** cervos, sapos, borboletas, vaga-lumes e um alce do tamanho de um morro; moinhos, cogumelos gigantes, cachoeira e folhas caindo.
+- **Labirinto de Creta:** cabras, corujas, andorinhas, abelhas e o voo de Dédalo e Ícaro; palácios e bustos de touro.
+- **Forja Vulcânica:** caranguejos de magma, peixes de lava, aves do Estínfalo e a tartaruga-vulcão; vulcões que cospem fogo e rios de lava.
+- **Atlântida:** golfinhos, águas-vivas de neon, cardumes, gaivotas, tartarugas e arraia; piscinas e templos.
+- **Reinos Nórdicos:** corvos, focas, ursos-polares, narvais e Sleipnir com a aurora; castelos e barcos vikings.
+- **Deserto Egípcio:** camelos, hipopótamo azul, suricatos, falcões e a Barca de Rá; pirâmides, Anúbis e oásis.
+- **Floresta dos Yokais:** dragão Ryūjin, carpas, garças, macacos e lanternas flutuantes; torii gigante, pagodes e lagos.
+- **Céu:** bando de gansos, pégasos, arraias, a baleia Ceto com o filhote e, à noite, meteoros e constelações.
+
 ### Arena do chefe
 - Fica longe do mapa principal. Só se chega nela pelo teleporte do evento (seção 10).
 - Ninguém pode usar o bastão contra outro jogador lá.

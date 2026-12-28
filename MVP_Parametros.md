@@ -613,9 +613,13 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Lugar dos slots | o do arquivo × 1,25, por estágio | Arquivo da artista |
 | Espaço mínimo entre slots com o passe | 6,2 de centro a centro | Provisório |
 | Imagem da grama da zona segura | 105130767125228, repetida a cada 40 studs | Molde da artista [TESTAR] |
-| Penhascos (degraus, cores e plantas de cada lugar) | `CliffConfig`: topos em 13, 29 e 41 studs, recuos de 0, 6 e 13, para fora do mapa | Pedido do dono [TESTAR] |
+| Penhascos (degraus) | `CliffConfig`: topos em 13, 29 e 41 studs, recuos de 0, 6 e 13, para fora do mapa | Pedido do dono [TESTAR] |
 | Cascatas da praça | X = -122 e 148, 10 studs de largura | [TESTAR] |
-| Pedras da praça | 46 grupos, 5x o tamanho do molde | [TESTAR] |
+| Cores, chão e plantas de cada lugar | `Config/Places`, um arquivo por lugar, em `cliff` | Vídeo de referência do dono [TESTAR] |
+| Pedras da praça | 20 grupos (eram 46), 5x o tamanho do molde | Abre espaço para o cenário vivo [TESTAR] |
+| Enfeites, bichos e céu | `Config/Places`, um arquivo por lugar | Vídeo de referência do dono [TESTAR] |
+| Alcance do cenário vivo (`LifeConfig`) | bichos e partículas a até 130 studs da região; enfeites pequenos a até 190 | [TESTAR] |
+| Aparelho lento (`LifeConfig`) | abaixo de 40 quadros por segundo, os bichos se mexem 24 vezes por segundo; abaixo de 24, 12 vezes; tenta de novo o completo após 15 s | [TESTAR] |
 | Brilho de chamas, cristais e luzes | 1 | [TESTAR] |
 | Distância da lona para subir na esteira | 1,2 stud | [TESTAR] |
 | Velocidade da animação de corrida | 1,1x | [TESTAR] |

@@ -44,15 +44,6 @@ local COLORS = {
 	nest = Color3.fromRGB(110, 80, 50),
 	guardianNest = Color3.fromRGB(120, 50, 50),
 	night = Color3.fromRGB(30, 30, 60),
-	regions = {
-		Color3.fromRGB(86, 140, 80), -- Floresta Encantada
-		Color3.fromRGB(200, 180, 130), -- Labirinto de Creta
-		Color3.fromRGB(105, 60, 55), -- Forja Vulcânica
-		Color3.fromRGB(60, 130, 150), -- Atlantis
-		Color3.fromRGB(205, 220, 235), -- Reinos Nórdicos
-		Color3.fromRGB(230, 170, 85), -- Deserto Egípcio
-		Color3.fromRGB(190, 130, 155), -- Floresta dos Yokais
-	},
 }
 
 -- Medidas dentro da base: X para a direita, Z negativo para a frente (corredor).
@@ -140,7 +131,7 @@ local SHOPS: { Shop } = {
 }
 -- Pedras da praça: sorteadas sempre iguais, longe do caminho do corredor, das lojas e do pódio.
 local ROCK_SEED = 7
-local ROCK_AREA = { minZ = 15, maxZ = 37, clearHalfWidth = 50, wallMargin = 4, spacing = 9 }
+local ROCK_AREA = { minZ = 15, maxZ = 29, clearHalfWidth = 50, wallMargin = 4, spacing = 9 }
 local SHOP_Z = 5
 local SHOP_SIZE = Vector3.new(10.5, 9, 7.5) -- colisão; a borda do estrado fica de fora
 local SHOP_TITLE_HEIGHT = 14.5
@@ -270,6 +261,15 @@ local function addGrass(part: BasePart)
 	texture.Color3 = Color3.fromRGB(tint[1], tint[2], tint[3])
 end
 
+-- Onde client/Life põe um enfeite grande ou um lago.
+local function getClear(theme: CliffConfig.Theme, startZ: number): { Cliffs.Clear }
+	local clear: { Cliffs.Clear } = {}
+	for _, spot in theme.clear or {} do
+		table.insert(clear, { position = Vector3.new(spot.x, 0, startZ + spot.z), radius = spot.radius, ledges = true })
+	end
+	return clear
+end
+
 local function buildRocks(parent: Instance)
 	local folder = Instance.new("Folder")
 	folder.Name = "Rocks"
@@ -289,6 +289,9 @@ local function buildRocks(parent: Instance)
 			random:NextNumber(ROCK_AREA.minZ, ROCK_AREA.maxZ)
 		)
 		local free = true
+		for _, zone in getClear(CliffConfig.safe, 0) do
+			free = free and (zone.position - position).Magnitude >= zone.radius
+		end
 		for _, other in placed do
 			free = free and (other - position).Magnitude >= ROCK_AREA.spacing
 		end
@@ -311,7 +314,8 @@ local function buildPlaza(parent: Instance)
 	addGrass(floor)
 	buildRocks(parent)
 
-	local clear: { Cliffs.Clear } = { { position = Vector3.new(BOARD_POSITION.X, 0, 0), radius = 16 } }
+	local clear = getClear(CliffConfig.safe, 0)
+	table.insert(clear, { position = Vector3.new(BOARD_POSITION.X, 0, 0), radius = 16 })
 	for _, shop in SHOPS do
 		table.insert(clear, { position = Vector3.new(shop.x, 0, 0), radius = 9 })
 	end
@@ -398,7 +402,8 @@ local function buildCorridor(parent: Instance)
 
 		local startZ = -(regionId - 1) * length
 		local centerZ = startZ - length / 2
-		local color = COLORS.regions[regionId] or COLORS.plaza
+		local theme = CliffConfig.regions[regionId] or CliffConfig.safe
+		local color = theme.floor or COLORS.plaza
 		local floor = block(
 			folder,
 			"Floor",
@@ -408,9 +413,10 @@ local function buildCorridor(parent: Instance)
 		)
 		if regionId == 1 then
 			addGrass(floor)
-		else
+		elseif theme.patches then
 			buildFloorPatches(folder, centerZ, color, regionId)
 		end
+		local clear = getClear(theme, startZ)
 		for _, side in { -1, 1 } do
 			-- Na última, passa do canto com o penhasco do fundo, para não sobrar uma fresta.
 			local extra = if regionId == #RegionConfig then CliffConfig.depth else 0
@@ -418,7 +424,7 @@ local function buildCorridor(parent: Instance)
 			local frame = CFrame.lookAt(foot, foot - Vector3.xAxis * side)
 			-- Na primeira região, a quina com a praça.
 			local corner = if regionId == 1 then { side = -side, gap = 3.5 } else nil
-			Cliffs.build(folder, "Cliff", frame, length + extra, CliffConfig.regions[regionId] or CliffConfig.safe, nil, corner)
+			Cliffs.build(folder, "Cliff", frame, length + extra, theme, clear, corner)
 		end
 
 		-- Faixa alta com o nome, na entrada da região. Não bloqueia a passagem.
@@ -444,12 +450,14 @@ local function buildCorridor(parent: Instance)
 	end
 
 	local endZ = -#RegionConfig * length
+	local lastTheme = CliffConfig.regions[#RegionConfig] or CliffConfig.safe
 	Cliffs.build(
 		parent,
 		"CliffEnd",
 		CFrame.lookAt(Vector3.new(0, 0, endZ), Vector3.zero),
 		width + CliffConfig.depth * 2,
-		CliffConfig.regions[#RegionConfig] or CliffConfig.safe
+		lastTheme,
+		getClear(lastTheme, endZ + length)
 	)
 
 	nightWall = block(
@@ -712,6 +720,7 @@ function WorldService.init()
 	map.Name = "Map"
 	buildPlaza(map)
 	buildCorridor(map)
+	Cliffs.publishTops()
 	for index = 1, WorldConfig.baseCount do
 		table.insert(bases, buildBase(map, index))
 	end

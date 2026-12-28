@@ -273,6 +273,18 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] A corrida com a Velocidade no máximo (5x).
 - [ ] [Você] O golpe com um ovo na outra mão.
 
+## Cenário vivo (28/12/2026)
+- [x] [Claude] Os 9 lugares (praça, 7 regiões e céu) montam sem erro no jogo.
+- [x] [Claude] No computador, 60 quadros por segundo correndo pelas 7 regiões.
+- [x] [Claude] Os coelhos fogem do jogador e se escondem.
+- [x] [Claude] Noite: postes, vaga-lumes, constelações e meteoros. O Eclipse continua escuro.
+- [x] [Claude] A cena de entrada termina com a câmera no lugar e o cenário montado.
+- [ ] [Você] A aparência de cada região, da praça e do céu, de dia e de noite.
+- [ ] [Você] No celular: quadros por segundo e tempo para abrir o jogo.
+- [ ] [Você] Roubar e fugir em cada região: nenhum enfeite atrapalha a visão do ovo ou do guardião.
+- [ ] [Você] A Fúria dos Deuses com o cenário novo.
+- [ ] [2+] Dois jogadores perto dos mesmos bichos.
+
 ## Antes do lançamento
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.
