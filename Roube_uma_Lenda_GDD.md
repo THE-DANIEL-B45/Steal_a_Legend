@@ -34,6 +34,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 ### Spawn (zona segura)
 - Praça retangular com **8 templos** lado a lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
 - Cada base tem templo, slots, esteira e botão verde de coleta. O jogador nasce no círculo do pátio, entre a esteira e o botão.
+- **Destaque:** na frente do pátio, do lado do botão de coleta (à direita de quem sai do templo), um slot roxo sem número mostra a **criatura mais rara** do dono, com o título "Melhor criatura" (a de menor chance, do templo ou da mochila), com o mesmo texto dos slots. É só para ver: ninguém interage com ela. As exclusivas da loja, que não têm chance, só aparecem se não houver outra.
 - **O templo muda de aparência a cada upgrade de slots:** são 6, de ruína a templo grego de mármore.
 - **O templo nunca segura a câmera:** o lado que fica entre ela e o jogador (colunas, paredes ou telhado) fica transparente.
 - Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão**. A loja é uma barraca medieval; a de amuletos, uma barraca de rituais.
@@ -245,13 +246,16 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 ### Esteira
 - Cada base tem uma. Em cima dela, o jogador ganha Velocidade por segundo.
 - **As esteiras têm vida própria:** a lona rola devagar mesmo vazia, e cada modelo tem as suas animações (a gárgula e o unicórnio batem as asas, o dragão mexe a cabeça, o relógio e as engrenagens giram). Com alguém correndo, tudo acelera e saem partículas da lona.
-- **Quem chega perto sobe sozinho** e corre no lugar, de frente para o corredor, sem parar. As teclas de andar não o tiram dali; **pular sai da esteira**, para o lado do círculo.
+- **Quem chega perto sobe sozinho** e corre no lugar, de frente para o corredor, sem parar. Para sair, é só **andar por um instante**: pular é o toque do jogo de ritmo.
 - Pode ser usada AFK.
 - Cada um dos 7 níveis tem o próprio modelo: madeira, ouro, diamante, vulcânica, arco-íris, dragão de jade e galáxia.
 - **Ganho visível:** quem corre vê a Velocidade saltar do corpo em números que, somados, dão o ganho real. Uma placa em cima da esteira mostra o ganho por segundo e o bônus ativo. Quanto maior o ganho, mais bonito o texto, nas cores das raridades. Só o dono vê.
-- Bolhas **2x** aparecem de tempos em tempos, em um lugar diferente da tela a cada vez. Clicar dá ganho dobrado, premiando quem está ativo. Duração do bônus: 10s
+- **Jogo de ritmo** (substituiu as bolhas de 2x): enquanto o jogador corre, tênis caem por uma linha branca até uma moldura vazada, um pouco abaixo do meio da tela. Ele aperta espaço, F, clica ou toca na tela quando o tênis entra na moldura.
+  - Cada acerto toca uma nota e enche a **barra de perfeição**, em pé ao lado: Bom (1,2x), Craque (1,5x), Perfeito (2x), Perfeitíssimo (3x) e **Divino (5x)**. Acertando sem parar, chega-se ao Divino em uns 30 segundos.
+  - O ritmo acelera com a barra, até um limite. Um erro tira só um pouco dela e deixa o ritmo mais calmo: o objetivo é manter o jogador no ritmo, não fazê-lo perder.
+  - Quem não aperta nada treina normalmente, sem avisos de erro. Fora da esteira, a barra zera.
 - Upgrades aumentam o ganho por segundo. São comprados em uma **placa com botão ao lado da esteira**.
-- Tempo de esteira até cada região, com o nível feito para ela e sem bolhas **[TESTAR]**: 3 min até a região 3, 8 min até a 4, 22 min até a 5, 40 min até a 6 e 1 h até a 7.
+- Tempo de esteira até cada região, com o nível feito para ela e sem o jogo de ritmo **[TESTAR]**: 3 min até a região 3, 8 min até a 4, 22 min até a 5, 40 min até a 6 e 1 h até a 7.
 
 ## 7. Disputa entre jogadores
 
@@ -495,7 +499,7 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
   | 7 | Ovo Mítico aleatório + dinheiro (20 min de renda) + Velocidade (10 min de esteira) **[TESTAR]** |
 
 - **Região dos ovos e criaturas dados como prêmio:** a mais distante entre as criaturas que o jogador tem; sem criaturas, a região 1. Vêm sem modificador, e a qualidade é sorteada como em qualquer ovo.
-- **Bônus de 2x:** o tempo só corre com o jogador no jogo. Soma com a bolha da esteira (as duas juntas dão 3x) e não aumenta o valor dos outros prêmios.
+- **Bônus de 2x:** o tempo só corre com o jogador no jogo. Soma com o jogo de ritmo da esteira (o Divino e ele juntos dão 6x) e não aumenta o valor dos outros prêmios.
 - Com a mochila cheia, prêmios com ovo ou criatura esperam o jogador liberar espaço. O Ovo Épico do chefe é a exceção. Nenhum prêmio é resgatado durante o tutorial.
 - **Placares:** para os jogadores verem até onde podem chegar.
   - **Quadro no mapa**, na parede da entrada do corredor: maiores Velocidades. Mostra **somente os jogadores daquele servidor**, do maior para o menor.
@@ -636,7 +640,7 @@ Toda ação precisa de uma reação visual e sonora.
 | Chocar | Rachaduras, explosão de partículas e roleta |
 | Coletar dinheiro | Moedas voando e número na tela |
 | Noite | Sino, escurecimento e paredão |
-| Parry | Bolha azul em volta do jogador; ao defender, brilho dourado, faíscas e som de metal |
+| Parry | O jogador cruza o bastão na frente do rosto, com as duas mãos, sem parar de correr; bolha azul em volta. Ao defender, o corpo recua e empurra de volta, com brilho dourado, faíscas e som de metal |
 | Vampiro do Eclipse | Capa voando na perseguição, chiado; susto com balão "AAAH!" diante da luz; pancada com um clarão e um som curto |
 | Raio da Fúria dos Deuses | Círculo no chão, clarão e trovão |
 | Fusão | Na janela, as duas fotos tremem ("tim, tim, tim"), se batem ("pum") e viram a nova, com confete e a chance subindo |

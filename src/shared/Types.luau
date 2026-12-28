@@ -84,7 +84,6 @@ export type PlayerState = PlayerData & {
 	velocidadePerSecond: number,
 	boostEndsAt: number?, -- workspace:GetServerTimeNow(); nil = sem bônus
 	playtimeStartedAt: number?, -- como se todo o tempo de hoje fosse seguido
-	bubbleBonusEndsAt: number?, -- workspace:GetServerTimeNow()
 	passes: { [string]: boolean }, -- StoreConfig.passes que o jogador tem
 	extraSlots: number, -- somados a slotCount
 	hasFriend: boolean, -- há um amigo no servidor: FriendConfig

@@ -64,6 +64,9 @@ local moreHolder: Frame
 local nameLabel: TextLabel
 local detailsLabel: TextLabel
 local barRoot: Frame
+local rowFrame: Frame
+local barScale: UIScale
+local above: { [number]: GuiObject } = {} -- de baixo para cima
 local aboveHeight = 0
 
 local order: { Tool } = {}
@@ -385,7 +388,9 @@ function Hotbar.start()
 	root.Size = UDim2.fromOffset(600, 500)
 	local scale = Instance.new("UIScale")
 	scale.Parent = root
+	barScale = scale
 	local row = newList(root, "Row")
+	rowFrame = row
 	row.AnchorPoint = Vector2.new(0.5, 1)
 	row.Position = UDim2.fromScale(0.5, 1)
 	bar = newList(row, "Bar")
@@ -444,19 +449,42 @@ function Hotbar.update(state: Types.PlayerState)
 	queueRefresh()
 end
 
--- Põe `object` logo acima da barra, na mesma escala; o nome do item sobe para dar lugar. nil = tira.
-function Hotbar.setAbove(object: GuiObject?)
+-- Põe `object` acima da barra, na mesma escala; o nome do item sobe para dar lugar. nil = tira.
+-- `place`: 1 fica colado na barra (bastão), 2 em cima dele (lanterna).
+function Hotbar.setAbove(place: number, object: GuiObject?)
+	local old = above[place]
+	if old and old ~= object then
+		old.Parent = nil
+	end
+	above[place] = object :: any
 	local height = 0
-	if object then
-		object.AnchorPoint = Vector2.new(0.5, 1)
-		object.Position = UDim2.new(0.5, 0, 1, -(SLOT + 14))
-		object.Parent = barRoot
-		height = object.Size.Y.Offset + 6
+	for index = 1, 2 do
+		local item = above[index]
+		if item then
+			local position = UDim2.new(0.5, 0, 1, -(SLOT + 14 + height))
+			if item.Parent == barRoot then
+				TweenService:Create(item, PRESS, { Position = position }):Play()
+			else
+				item.AnchorPoint = Vector2.new(0.5, 1)
+				item.Position = position
+				item.Parent = barRoot
+			end
+			height += item.Size.Y.Offset + 10
+		end
 	end
 	for _, label in { nameLabel, detailsLabel } do
 		label.Position += UDim2.fromOffset(0, aboveHeight - height)
 	end
 	aboveHeight = height
+end
+
+-- Largura da fileira de itens, na escala da barra.
+function Hotbar.getWidth(): number
+	return rowFrame.AbsoluteSize.X / barScale.Scale
+end
+
+function Hotbar.isVisible(): boolean
+	return screen ~= nil and screen.Enabled
 end
 
 -- Com uma janela aberta a barra some: os toques passariam por baixo dela.

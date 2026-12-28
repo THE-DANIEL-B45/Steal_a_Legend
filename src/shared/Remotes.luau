@@ -19,7 +19,7 @@ local FUNCTIONS = {
 	"Rebirth", -- RebirthService ()
 	"BuyAmulet", -- AmuletService (id: string) AmuletConfig
 	"EquipAmulet", -- AmuletService (id: string) o que já está equipado é tirado
-	"ClickBubble", -- SpeedService (bubbleId: number)
+	"HitBeat", -- SpeedService (hit: RhythmMath.Hit) toque no jogo de ritmo da esteira; devolve também `meter`
 	"SwingBat", -- CombatService ()
 	"HitWithBat", -- CombatService (userId: number) quem o arco do último golpe tocou na tela de quem bate
 	"Parry", -- CombatService ()
@@ -57,7 +57,6 @@ local EVENTS = {
 	"SpiritsRising", -- (targetId: number, risesAt: number, spots: { Vector3 }) yokais que brotam do chão
 	"Parried", -- (userId: number, blocked: boolean) levantou a defesa, ou defendeu um golpe
 	"EggHatched", -- (creature: Types.Creature, isNew: boolean)
-	"BubbleSpawned", -- (bubbleId: number, expiresAt: number)
 	"Notify", -- (message: string)
 	"CratePrize", -- (position: Vector3, regionId: number, gains: Types.Gains) o caixote quebrou e o jogador ganhou
 	"CrateTooStrong", -- (creatureId: string, modifier: string) a seguidora é de uma região anterior à do caixote

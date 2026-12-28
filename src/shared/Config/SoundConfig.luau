@@ -49,6 +49,21 @@ return table.freeze({
 		purchase = { id = "rbxassetid://10066947742", volume = 1.2 }, -- loja de Robux e amuletos
 		collect = { id = COINS, volume = 0.5 }, -- subiu no botão de coletar
 		step = { id = "rbxassetid://9114523345", volume = 0.8, speed = 0.97, endSpeed = 1.1, interval = 0.1, voices = 4 }, -- esteira
+		-- Jogo de ritmo da esteira: o bumbo no tempo certo, uma nota da melodia por acerto e o acorde de cada nível.
+		beat = { id = "rbxassetid://9113535176", volume = 0.45, speed = 1.3, voices = 2 },
+		beatHit = { id = BELL, volume = 0.45, speed = 1, endSpeed = 2, voices = 6 }, -- Rhythm escolhe o tom
+		beatMiss = { id = "rbxassetid://9113085764", volume = 0.3, speed = 0.5, interval = 0.2 },
+		rhythmLevel = { id = FANFARE, volume = 0.4, speed = 0.9, endSpeed = 1.5, voices = 2, also = { { sound = "fanfareBell", delay = 0.05, speed = 1 } } },
+		rhythmDivine = {
+			id = FANFARE,
+			volume = 0.45,
+			also = {
+				{ sound = "fanfare", delay = 0.14, speed = 1.26 },
+				{ sound = "fanfare", delay = 0.28, speed = 1.498 },
+				{ sound = "fanfare", delay = 0.44, speed = 2 },
+				{ sound = "fanfareBell", delay = 0.46 },
+			},
+		},
 		upgrade = { id = "rbxassetid://9120798134", volume = 0.35, also = { { sound = "upgradeBell", delay = 0.12 } } }, -- templo e esteira
 		upgradeBell = { id = BELL, volume = 0.5, speed = 1.2 },
 		sell = { id = "rbxassetid://9113849445", volume = 2.4, speed = 1.2 },

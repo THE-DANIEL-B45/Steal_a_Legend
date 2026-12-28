@@ -24,10 +24,18 @@ local NameTag = require(script.Parent.Parent.World.NameTag)
 -- O que está desenhado em um slot. Só ovos que ainda não estão prontos têm timer.
 type Display = { itemId: string, model: Model, timer: TextLabel? }
 
+-- No destaque: a criatura e desde quando outra mais rara espera a vez.
+type Showcase = { id: string?, model: Model?, waiting: string?, since: number }
+
+local SHOWCASE_SCALE = 1.25 -- [TESTAR] em relação ao slot
+local SHOWCASE_TITLE = "★ MELHOR CRIATURA ★"
+local SHOWCASE_DELAY = 9 -- a revelação do ovo termina antes de o destaque mostrar a qualidade
+
 local TempleService = {}
 
 local services: Contracts.Services
 local displays: { [Player]: { [number]: Display } } = {}
+local showcases: { [Player]: Showcase } = {}
 local characterAdded: { [Player]: RBXScriptConnection } = {}
 local fighters: { [Player]: Types.Creature } = {} -- quem luta com o chefe leva esta no lugar da seguidora
 local folder: Folder
@@ -95,6 +103,63 @@ local function syncTools(player: Player, data: Types.PlayerData)
 	InventoryTools.sync(player, data.items, createModel)
 end
 
+local function getSlotScale(item: Types.Item, model: Model): number
+	local mesh = if item.kind == "creature" then CreatureMeshConfig[item.creatureId] else nil
+	return if mesh and mesh.slotScale then mesh.slotScale else model:GetScale()
+end
+
+-- A de menor chance; no empate, a de maior renda. As exclusivas da loja não têm chance: só entram se não houver outra.
+local function findRarest(data: Types.PlayerData): Types.Creature?
+	local best: Types.Creature? = nil
+	local bestChance, bestIncome = math.huge, 0
+	for _, item in data.items do
+		if item.kind == "creature" then
+			local chance = Formulas.creatureChance(item) or 1
+			local income = Formulas.incomePerSecond(item.regionId, item.rarity, item.modifier, item.quality)
+			if chance < bestChance or (chance == bestChance and income > bestIncome) then
+				best, bestChance, bestIncome = item, chance, income
+			end
+		end
+	end
+	return best
+end
+
+-- Só para ver: sem ItemId nem prompt, ninguém interage com ela.
+local function refreshShowcase(player: Player, data: Types.PlayerData, now: boolean)
+	local showcase = showcases[player]
+	local rarest = findRarest(data)
+	local id = if rarest then rarest.id else nil
+	if not showcase or showcase.id == id then
+		return
+	end
+	if showcase.waiting ~= id then
+		showcase.waiting, showcase.since = id, os.clock()
+	end
+	local gone = showcase.id ~= nil and data.items[showcase.id] == nil
+	if gone and showcase.model then
+		showcase.model:Destroy()
+		showcase.model = nil
+	end
+	if id and not now and os.clock() - showcase.since < SHOWCASE_DELAY then
+		return
+	end
+	if showcase.model then
+		showcase.model:Destroy()
+		showcase.model = nil
+	end
+	showcase.id = id
+	local cframe = services.WorldService.getShowcaseCFrame(player)
+	if rarest and cframe then
+		local model = createModel(rarest)
+		model.Name = "Showcase"
+		model:ScaleTo(getSlotScale(rarest, model) * SHOWCASE_SCALE)
+		model:PivotTo(cframe)
+		NameTag.addToSlot(model, rarest, SHOWCASE_TITLE)
+		model.Parent = folder
+		showcase.model = model
+	end
+end
+
 local function showItem(player: Player, item: Types.Item)
 	local slot = item.slot
 	local slots = displays[player]
@@ -105,10 +170,7 @@ local function showItem(player: Player, item: Types.Item)
 	clearSlot(player, slot)
 
 	local model = createModel(item)
-	local mesh = if item.kind == "creature" then CreatureMeshConfig[item.creatureId] else nil
-	if mesh and mesh.slotScale then
-		model:ScaleTo(mesh.slotScale)
-	end
+	model:ScaleTo(getSlotScale(item, model))
 	model:PivotTo(cframe)
 	model:SetAttribute("ItemId", item.id) -- client/World/HatchShow
 	local display: Display = { itemId = item.id, model = model }
@@ -481,6 +543,7 @@ function TempleService.start()
 			for player, slots in displays do
 				local data = services.DataService.get(player)
 				if data then
+					refreshShowcase(player, data, false)
 					for _, display in slots do
 						local item = data.items[display.itemId]
 						if item and item.kind == "egg" then
@@ -503,6 +566,8 @@ function TempleService.playerReady(player: Player)
 	for _, item in data.items do
 		showItem(player, item)
 	end
+	showcases[player] = { since = 0 }
+	refreshShowcase(player, data, true)
 	characterAdded[player] = player.CharacterAdded:Connect(function()
 		InventoryTools.rebuild(player, data.items, createModel)
 	end)
@@ -518,6 +583,11 @@ function TempleService.playerRemoving(player: Player)
 	InventoryTools.clear(player)
 	fighters[player] = nil
 	FollowerModel.clear(player)
+	local showcase = showcases[player]
+	showcases[player] = nil
+	if showcase and showcase.model then
+		showcase.model:Destroy()
+	end
 	local slots = displays[player]
 	displays[player] = nil
 	if slots then

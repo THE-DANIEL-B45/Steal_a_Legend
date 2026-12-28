@@ -32,6 +32,7 @@ local COLORS = {
 	plaza = Color3.fromRGB(84, 151, 34), -- a cor média da grama
 	temple = Color3.fromRGB(235, 226, 200),
 	slot = Color3.fromRGB(120, 170, 220),
+	showcase = Color3.fromRGB(150, 85, 230),
 	treadmill = Color3.fromRGB(50, 50, 55),
 	collect = Color3.fromRGB(60, 200, 80),
 	autoCollect = { -- de baixo para cima
@@ -74,6 +75,10 @@ local SIGN_OFFSETS = {
 	TreadmillSign = CFrame.new(-15, 0, -17.6) * CFrame.Angles(0, -math.pi / 2, 0),
 	TempleSign = CFrame.new(9 * SCALE, 0, -11.94 * SCALE),
 }
+-- Slot de destaque, na frente do pátio e do lado do botão de coleta: à direita de quem sai do templo.
+local SHOWCASE_OFFSET = CFrame.new(12, 0, -36)
+local SHOWCASE_STEP = Vector3.new(7.4, 1, 7.4) -- degrau embaixo dele
+local SHOWCASE_FRAME = "PassFrame6" -- a moldura roxa dos slots do passe
 local TREADMILL_SIGN_ART = CFrame.new(-9 * SCALE, 0, -11.94 * SCALE) -- onde ela está no modelo
 -- Foto e nome do dono acima da entrada, por estágio do templo.
 local OWNER_SIZE = Vector2.new(10, 6.5) * SCALE
@@ -135,6 +140,7 @@ type Base = {
 	model: Model,
 	center: CFrame,
 	slots: { BasePart }, -- só os abertos ficam no modelo
+	showcase: BasePart, -- slot de destaque: TempleService põe nele a criatura mais rara do dono
 	templeCenter: CFrame, -- origem do templo da artista
 	temple: Folder?, -- estágio atual: modelo, colisão e molduras dos slots
 	templeKey: string?,
@@ -648,6 +654,13 @@ local function buildBase(parent: Instance, index: number): Base
 		sign.Transparency = 1
 	end
 
+	block(model, "ShowcaseStep", SHOWCASE_STEP, templeCenter * SHOWCASE_OFFSET, COLORS.temple)
+	local showcaseCenter = templeCenter * SHOWCASE_OFFSET * CFrame.new(0, SHOWCASE_STEP.Y, 0)
+	local showcase = block(model, "Showcase", Vector3.new(6, 0.5, 6), showcaseCenter, COLORS.showcase)
+	if Scenery.placePiece("slots", SHOWCASE_FRAME, showcaseCenter, model) then
+		showcase.Transparency = 1
+	end
+
 	local spawnLocation = Instance.new("SpawnLocation")
 	spawnLocation.Name = "Spawn"
 	spawnLocation.Anchored = true
@@ -666,6 +679,7 @@ local function buildBase(parent: Instance, index: number): Base
 		center = center,
 		templeCenter = templeCenter,
 		slots = slots,
+		showcase = showcase,
 		treadmill = block(
 			model,
 			"Treadmill",
@@ -750,6 +764,11 @@ function WorldService.getSlotCFrame(player: Player, slot: number): CFrame?
 	local base = findBase(player)
 	local pad = base and base.slots[slot]
 	return pad and pad.Parent and pad.CFrame * CFrame.new(0, pad.Size.Y / 2, 0)
+end
+
+function WorldService.getShowcaseCFrame(player: Player): CFrame?
+	local base = findBase(player)
+	return base and base.showcase.CFrame * CFrame.new(0, base.showcase.Size.Y / 2, 0)
 end
 
 function WorldService.setTemple(player: Player, slotCount: number, openSlots: number)

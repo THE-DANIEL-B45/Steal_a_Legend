@@ -31,9 +31,4 @@ return table.freeze({
 	walkPoints = walkPoints,
 	templeWalkMultiplier = 1, -- movimento máximo dentro dos templos, decidido
 	treadmillLevels = treadmillLevels,
-	bubbleMultiplier = 2,
-	bubbleBonusSeconds = 10,
-	bubbleMinInterval = 20, -- [TESTAR]
-	bubbleMaxInterval = 35, -- [TESTAR]
-	bubbleVisibleSeconds = 6, -- [TESTAR]
 })

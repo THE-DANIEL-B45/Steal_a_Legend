@@ -69,6 +69,7 @@ local function createBat(level: number): Tool
 	tool.ToolTip = "Clique: bate. Botão direito: defende. Só no corredor"
 	tool.CanBeDropped = false
 	tool:SetAttribute("IsBat", true)
+	tool:SetAttribute("Cooldown", CombatConfig.bats[level].cooldownSeconds) -- client/UI/BatBar
 
 	local add = ToolParts.builder(tool)
 	local handle = add("Handle", Vector3.new(0.34, 1.7, 0.34), CFrame.new(0, -1.3, 0), look.grip)

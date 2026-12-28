@@ -323,6 +323,17 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] O botão Cheat e o aviso do modo de teste no celular.
 - [ ] [Você] O aviso da Fúria e o do Eclipse por 5 segundos dão tempo de ler.
 
+## Bastão, esteira e destaque (28/12/2026)
+- [x] [Claude] A barra de recarga do bastão só aparece depois do golpe, fica abaixo da barra da lanterna e some quando enche.
+- [x] [Claude] Ritmo da esteira: acertando tudo, o Divino chega em 28 segundos; errar ou apertar sem parar derruba a barra.
+- [x] [Claude] O servidor recusa acertos mais rápidos que o ritmo.
+- [x] [Claude] O destaque troca quando a criatura mais rara muda e esvazia quando não há nenhuma.
+- [x] [Claude] Defesa: o bastão cruza na frente do rosto, parado e correndo, com as pernas no passo.
+- [ ] [2+] Defesa: levar um golpe de verdade e ver o corpo recuar e devolver.
+- [ ] [Você] Ritmo: dificuldade, sons e aparência, com alguém jogando de verdade.
+- [ ] [Você] Ritmo no celular: tocar na tela, o botão de pular e sair andando.
+- [ ] [2+] O destaque de um jogador visto por outro.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:

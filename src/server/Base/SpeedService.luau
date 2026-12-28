@@ -1,5 +1,5 @@
 --!strict
--- Único dono de velocidade, treadmillLevel e da bolha 2x. Também aplica o movimento real.
+-- Único dono de velocidade, treadmillLevel e da barra de perfeição do jogo de ritmo. Também aplica o movimento real.
 -- O movimento depende só da Velocidade do jogador; a criatura seguidora a multiplica contra os guardiões.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -8,7 +8,8 @@ local Shared = ReplicatedStorage.Shared
 local Contracts = require(script.Parent.Parent.Contracts)
 local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
-local Remotes = require(Shared.Remotes)
+local RhythmConfig = require(Shared.Config.RhythmConfig)
+local RhythmMath = require(Shared.RhythmMath)
 local SpeedConfig = require(Shared.Config.SpeedConfig)
 local StoreConfig = require(Shared.Config.StoreConfig)
 local Types = require(Shared.Types)
@@ -18,14 +19,13 @@ local setMoveAnimations = require(script.Parent.setMoveAnimations)
 
 local TICK_SECONDS = 0.25
 
--- Horários em Workspace:GetServerTimeNow(), porque o cliente recebe alguns deles.
 type State = {
 	steppedAt: number,
 	trainedSeconds: number, -- tempo na esteira ainda não convertido em Velocidade
-	nextBubbleAt: number?, -- nil fora da esteira
-	bubbleId: number,
-	bubbleExpiresAt: number?, -- nil = nenhuma bolha para clicar
-	bonusEndsAt: number,
+	onBeltAt: number, -- última vez em cima da esteira
+	meter: number, -- barra de perfeição; RhythmMath
+	reportedAt: number, -- último toque
+	credit: number, -- segundos de ritmo que o jogador ainda pode gastar em acertos
 	characterAdded: RBXScriptConnection,
 }
 
@@ -34,7 +34,11 @@ local SpeedService = {}
 local services: Contracts.Services
 local states: { [Player]: State } = {}
 local fixedWalkSpeed: { [Player]: number } = {}
-local rng = Random.new()
+
+local function setMeter(player: Player, state: State, meter: number)
+	state.meter = meter
+	player:SetAttribute("TreadmillBonus", RhythmMath.multiplier(meter)) -- client/World/TreadmillGain
+end
 
 local function step(player: Player, state: State)
 	local now = Workspace:GetServerTimeNow()
@@ -42,15 +46,18 @@ local function step(player: Player, state: State)
 	state.steppedAt = now
 	local data = services.DataService.get(player)
 	if not data or not isStandingOn(player, services.WorldService.getTreadmill(player)) then
-		state.nextBubbleAt = nil
+		if state.meter > 0 and now - state.onBeltAt > RhythmConfig.leaveSeconds then
+			setMeter(player, state, 0)
+		end
 		return
 	end
-
-	-- Os bônus se somam: bolha 2x com bônus 2x dá 3x.
-	local multiplier = services.BoostService.getMultiplier(player)
-	if now < state.bonusEndsAt then
-		multiplier += SpeedConfig.bubbleMultiplier - 1
+	state.onBeltAt = now
+	if state.meter > 0 and now - state.reportedAt > RhythmConfig.silenceSeconds then
+		setMeter(player, state, math.max(0, state.meter - RhythmConfig.drainPerSecond * elapsed))
 	end
+
+	-- Os bônus se somam: ritmo de 5x com bônus 2x dá 6x.
+	local multiplier = services.BoostService.getMultiplier(player) + RhythmMath.multiplier(state.meter) - 1
 	-- Segundos inteiros, para a Velocidade subir em valores redondos.
 	state.trainedSeconds += elapsed
 	local seconds = math.floor(state.trainedSeconds)
@@ -59,33 +66,29 @@ local function step(player: Player, state: State)
 		data.velocidade += SpeedService.getGainPerSecond(player) * multiplier * seconds
 		services.DataService.markChanged(player)
 	end
-
-	local nextBubbleAt = state.nextBubbleAt
-	if nextBubbleAt and now >= nextBubbleAt then
-		local expiresAt = now + SpeedConfig.bubbleVisibleSeconds
-		state.bubbleId += 1
-		state.bubbleExpiresAt = expiresAt
-		Remotes.event("BubbleSpawned"):FireClient(player, state.bubbleId, expiresAt)
-		nextBubbleAt = nil
-	end
-	state.nextBubbleAt = nextBubbleAt
-		or now + rng:NextNumber(SpeedConfig.bubbleMinInterval, SpeedConfig.bubbleMaxInterval)
 end
 
-local function clickBubble(player: Player, bubbleId: any): Types.Result
+-- A tela do jogador julga o toque; aqui os acertos não passam do ritmo das notas.
+local function hitBeat(player: Player, hit: any): Types.Result & { meter: number? }
 	local state = states[player]
-	if not state then
-		return { ok = false, message = "Seu progresso ainda está carregando." }
+	if not state or (hit ~= "perfect" and hit ~= "good" and hit ~= "miss") then
+		return { ok = false }
 	end
 	local now = Workspace:GetServerTimeNow()
-	local expiresAt = state.bubbleExpiresAt
-	if not expiresAt or bubbleId ~= state.bubbleId or now > expiresAt then
-		return { ok = false, message = "Essa bolha já sumiu." }
+	if now - state.onBeltAt > RhythmConfig.leaveSeconds then
+		return { ok = false, meter = state.meter }
 	end
-	state.bubbleExpiresAt = nil
-	state.bonusEndsAt = now + SpeedConfig.bubbleBonusSeconds
-	services.DataService.markChanged(player)
-	return { ok = true }
+	state.credit = math.min(state.credit + now - state.reportedAt, RhythmConfig.maxCreditSeconds)
+	state.reportedAt = now
+	if hit ~= "miss" then
+		local cost = RhythmMath.interval(state.meter) * RhythmConfig.paceTolerance
+		if state.credit < cost then
+			return { ok = false, meter = state.meter }
+		end
+		state.credit -= cost
+	end
+	setMeter(player, state, RhythmMath.apply(state.meter, hit))
+	return { ok = true, meter = state.meter }
 end
 
 local function buyTreadmill(player: Player): Types.Result
@@ -111,7 +114,7 @@ function SpeedService.init(given: Contracts.Services)
 end
 
 function SpeedService.start()
-	bindRemote("ClickBubble", clickBubble)
+	bindRemote("HitBeat", hitBeat)
 	bindRemote("BuyTreadmill", buyTreadmill)
 	task.spawn(function()
 		while true do
@@ -128,8 +131,10 @@ function SpeedService.playerReady(player: Player)
 	states[player] = {
 		steppedAt = Workspace:GetServerTimeNow(),
 		trainedSeconds = 0,
-		bubbleId = 0,
-		bonusEndsAt = 0,
+		onBeltAt = 0,
+		meter = 0,
+		reportedAt = 0,
+		credit = 0,
 		characterAdded = player.CharacterAdded:Connect(function(character: Model)
 			character:WaitForChild("Humanoid", 10)
 			SpeedService.refreshWalkSpeed(player)
@@ -199,11 +204,6 @@ function SpeedService.getGainPerSecond(player: Player): number
 	local data = services.DataService.get(player)
 	local level = SpeedConfig.treadmillLevels[if data then data.treadmillLevel else 1]
 	return level.gainPerSecond * SpeedService.getMultiplier(player)
-end
-
-function SpeedService.getBubbleBonusEndsAt(player: Player): number?
-	local state = states[player]
-	return if state and state.bonusEndsAt > Workspace:GetServerTimeNow() then state.bonusEndsAt else nil
 end
 
 function SpeedService.getWalkSpeed(player: Player): number

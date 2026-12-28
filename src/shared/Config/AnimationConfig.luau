@@ -9,7 +9,8 @@ export type Pose = { [string]: { number } }
 export type Key = { at: number, ease: string?, hop: number?, pose: Pose }
 -- Arco de luz: graus do começo ao fim (negativo = direita), `tilt` deita ou põe em pé.
 export type Arc = { at: number, seconds: number, from: number, to: number, tilt: number, radius: number, pieces: number }
-export type Swing = { keys: { Key }, arc: Arc, slam: boolean? }
+export type Motion = { keys: { Key } }
+export type Swing = Motion & { arc: Arc, slam: boolean? }
 
 local swings: { Swing } = {
 	-- 1: tacada, da direita para a esquerda, com o corpo todo.
@@ -236,6 +237,23 @@ local swings: { Swing } = {
 	},
 }
 
+-- Defesa: o bastão atravessado na frente do rosto, com a mão esquerda segurando a outra ponta.
+-- Sem quadril nem pernas, para o jogador continuar correndo enquanto defende.
+local GUARD_ARMS: Pose = {
+	RightUpperArm = { 80, -60, 71 },
+	RightLowerArm = { 67, 0, 0 },
+	RightHand = { -13, 0, 0 },
+	LeftUpperArm = { 100, -14, -23 },
+	LeftLowerArm = { 36, 0, 0 },
+	LeftHand = { 50, 0, 0 },
+}
+local function guardPose(torso: number, head: number): Pose
+	local pose = table.clone(GUARD_ARMS)
+	pose.UpperTorso = { torso, 14, 0 }
+	pose.Head = { head, -14, 0 }
+	return pose
+end
+
 return table.freeze({
 	-- Por pasta do script Animate, na ordem das animações dela.
 	movement = {
@@ -256,6 +274,23 @@ return table.freeze({
 	carryBob = 7, -- graus que o braço balança com a corrida
 
 	swings = swings, -- tocam em sequência
+	-- Levanta depressa, encolhido atrás do bastão, e segura até o fim da defesa (CombatConfig.parrySeconds).
+	guard = {
+		keys = {
+			{ at = 0.09, ease = "out", pose = guardPose(-16, 2) },
+			{ at = 0.18, ease = "out", pose = guardPose(-10, 4) },
+			{ at = 0.5, pose = guardPose(-10, 4) },
+		},
+	} :: Motion,
+	-- Defendeu: o golpe empurra o corpo para trás, e ele devolve com o bastão para a frente.
+	block = {
+		keys = {
+			{ at = 0, pose = guardPose(-10, 4) }, -- continua da defesa, sem passar pelo ombro
+			{ at = 0.05, ease = "out", pose = guardPose(14, -12) },
+			{ at = 0.17, ease = "in", pose = guardPose(-24, 14) },
+			{ at = 0.4, ease = "out", pose = guardPose(-16, 8) },
+		},
+	} :: Motion,
 	swingIn = 0.05, -- segundos até a pose do golpe tomar o corpo
 	swingOut = 0.22, -- e para devolvê-lo
 	legsSpeed = 10, -- acima desta velocidade, em studs/s, as pernas continuam correndo durante o golpe

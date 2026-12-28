@@ -1,6 +1,6 @@
 --!strict
 -- Corpo de quem está com o bastão, visto por todos: apoiado no ombro e, a cada golpe, uma das sequências de
--- AnimationConfig. Gira as juntas depois da animação do Roblox. Só R15: o R6 usa o golpe padrão (Input/Bat).
+-- AnimationConfig; na defesa, atravessado na frente do rosto. Gira as juntas depois da animação do Roblox. Só R15: o R6 usa o golpe padrão (Input/Bat).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
@@ -13,7 +13,7 @@ type Body = {
 	root: BasePart,
 	joints: { BodyJoints.Joint },
 	carried: number, -- 0 a 1
-	swing: AnimationConfig.Swing?,
+	swing: AnimationConfig.Motion?, -- golpe ou defesa
 	time: number,
 	pause: number,
 	stride: number,
@@ -66,7 +66,7 @@ local function eased(progress: number, ease: string?): number
 end
 
 -- Entre quais poses o golpe está, e quanto já andou de uma para a outra.
-local function getMoment(swing: AnimationConfig.Swing, time: number): (AnimationConfig.Key, AnimationConfig.Key, number)
+local function getMoment(swing: AnimationConfig.Motion, time: number): (AnimationConfig.Key, AnimationConfig.Key, number)
 	local keys = swing.keys
 	if time <= keys[1].at then
 		return keys[1], keys[1], 1
@@ -80,7 +80,7 @@ local function getMoment(swing: AnimationConfig.Swing, time: number): (Animation
 	return keys[#keys], keys[#keys], 1
 end
 
-local function drawSwing(body: Body, swing: AnimationConfig.Swing)
+local function drawSwing(body: Body, swing: AnimationConfig.Motion)
 	local last = swing.keys[#swing.keys].at
 	local time = body.time
 	-- A primeira pose é alcançada junto com a entrada: o preparo é rápido, e o golpe sai logo.
@@ -167,7 +167,7 @@ function BatPose.hold(character: Model)
 end
 
 -- false se o avatar não tem as juntas para isso.
-function BatPose.swing(character: Model, swing: AnimationConfig.Swing): boolean
+function BatPose.swing(character: Model, swing: AnimationConfig.Motion): boolean
 	local body = getBody(character)
 	if not body then
 		return false

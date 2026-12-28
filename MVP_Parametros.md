@@ -273,7 +273,7 @@ O ganho é multiplicado pelo rebirth (seção 8.1).
 
 Todos os níveis são provisórios. Do 3 em diante, cada nível serve para treinar até o requisito da região de mesmo número, e o preço sobe junto com a renda, já com os rebirths.
 
-| Até a região | Nível | Rebirths feitos | Tempo, sem bolhas |
+| Até a região | Nível | Rebirths feitos | Tempo, sem o jogo de ritmo |
 |---|---|---|---|
 | 3 | 3 | 0 | 4 min |
 | 4 | 4 | 1 | 7 min |
@@ -283,20 +283,27 @@ Todos os níveis são provisórios. Do 3 em diante, cada nível serve para trein
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Bônus da bolha | 2× por 10 s | GDD |
-| Intervalo entre bolhas | 20 a 35 s | Provisório |
-| Tempo da bolha na tela | 6 s | Provisório |
-| Lugar da bolha | sorteado no meio da tela (28% a 72% da largura, 30% a 68% da altura), longe da anterior | [TESTAR] |
+| Níveis do ritmo (`RhythmConfig`) | Bom 1,2x, Craque 1,5x, Perfeito 2x, Perfeitíssimo 3x, Divino 5x | Pedido do dono; do 2x ao 3x, [TESTAR] |
+| Onde cada nível começa na barra | 12%, 32%, 53%, 74% e 95% | [TESTAR] |
+| Tempo até o Divino | cerca de 28 s só com "NA MOSCA!"; um "BOA!" enche 75% disso | Pedido do dono (30 s) |
+| Tempo entre dois tênis | de 1 s a 0,55 s, conforme a barra; no fim, não acelera mais | [TESTAR] |
+| Queda de cada tênis | de 1,9 s a 1,25 s | [TESTAR] |
+| Margem do toque | 0,075 s para "NA MOSCA!" e 0,17 s para "BOA!" | [TESTAR] |
+| Cada erro tira | 7% da barra | [TESTAR] |
+| Sair da esteira andando | 0,3 s segurando para andar | [TESTAR] |
 | Cor do texto do ganho (`TreadmillGainConfig`) | muda em 4, 12, 30, 70, 150 e 300 por segundo | [TESTAR] |
-| Números que saltam | até 4 por segundo; 7 com bônus de 2x | [TESTAR] |
+| Números que saltam | até 4 por segundo; 7 com o ritmo ou o bônus de 2x | [TESTAR] |
 
-No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
+Os tempos acima são de quem só fica parado na esteira: no Divino, caem para um quinto.
+
+No nível 1 e sem o jogo de ritmo, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 
 ## 8. Templo e economia (`EconomyConfig`)
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Slots iniciais | 2 | GDD |
+| Destaque na frente do templo | criatura 1,25x maior que no slot; troca 9 s depois, para não estragar a revelação do ovo | [TESTAR] |
 | Primeiro upgrade | 4 slots | GDD |
 | Preço do primeiro upgrade | 300 | Provisório |
 | Preço de 4 para 6 slots | 25.000 | GDD [TESTAR] |

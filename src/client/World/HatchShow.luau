@@ -28,7 +28,7 @@ local findBase = require(UI:WaitForChild("findBase"))
 local MODEL_WAIT = 3 -- segundos até o modelo chegar do servidor
 local AFTER_CONTROLS = Enum.RenderPriority.Character.Value + 1
 local AFTER_CAMERA = Enum.RenderPriority.Camera.Value + 1
-local HIDDEN_SCREENS = { "Hud", "HudTop", "Hotbar", "Leaderboard", "Bubble", "Announcements", "Spectate" }
+local HIDDEN_SCREENS = { "Hud", "HudTop", "Hotbar", "Leaderboard", "Announcements", "Spectate" }
 
 type Show = {
 	creature: Types.Creature,

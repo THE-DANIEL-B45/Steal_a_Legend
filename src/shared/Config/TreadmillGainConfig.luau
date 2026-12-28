@@ -1,5 +1,5 @@
 --!strict
--- Como o jogador vê o ganho da esteira: números que saltam do corpo, a placa em cima dela e a bolha. Tudo aqui é [TESTAR].
+-- Como o jogador vê o ganho da esteira: números que saltam do corpo e a placa em cima dela. Tudo aqui é [TESTAR].
 -- Cada lista de cores é um degradê, de cima para baixo.
 local rgb = Color3.fromRGB
 
@@ -26,7 +26,7 @@ local TreadmillGainConfig = {
 
 	-- Números que saltam. Juntos, somam exatamente o ganho do segundo.
 	popsPerSecond = 4,
-	bonusPopsPerSecond = 7, -- com a bolha ou o bônus de 2x
+	bonusPopsPerSecond = 7, -- com o ritmo ou o bônus de 2x
 	popSeconds = 1.1,
 	popHeight = 0.75, -- altura da letra, em studs
 	popRise = 2, -- studs para cima
@@ -35,11 +35,6 @@ local TreadmillGainConfig = {
 	-- Placa em cima da esteira.
 	boardHeight = 1.15, -- altura da letra, em studs
 	boardDistance = 70, -- studs
-
-	-- Bolha: parte da tela em que o centro dela pode cair, longe dos botões dos lados.
-	bubbleMin = Vector2.new(0.28, 0.3),
-	bubbleMax = Vector2.new(0.72, 0.68),
-	bubbleMinDistance = 0.18, -- parte da tela entre uma e a seguinte
 }
 
 function TreadmillGainConfig.tierFor(gainPerSecond: number): Tier

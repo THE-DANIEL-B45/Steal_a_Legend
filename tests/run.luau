@@ -20,6 +20,8 @@ local PrizeText = require("../src/shared/PrizeText")
 local CombatConfig = require("../src/shared/Config/CombatConfig")
 local RebirthConfig = require("../src/shared/Config/RebirthConfig")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
+local RhythmConfig = require("../src/shared/Config/RhythmConfig")
+local RhythmMath = require("../src/shared/RhythmMath")
 local RewardConfig = require("../src/shared/Config/RewardConfig")
 local SpeedConfig = require("../src/shared/Config/SpeedConfig")
 local Settlement = require("../src/server/Data/Settlement")
@@ -1095,6 +1097,27 @@ test("bastão: alcance e direção do golpe", function()
 	for _, swing in AnimationConfig.swings do
 		assert(CombatConfig.batRange >= swing.arc.radius + 1.5)
 	end
+end)
+
+test("ritmo da esteira: níveis, tempo e erros", function()
+	local function play(hit)
+		local meter, seconds = 0, 0
+		while RhythmMath.multiplier(meter) < 5 do
+			seconds += RhythmMath.interval(meter)
+			meter = RhythmMath.apply(meter, hit)
+			assert(seconds < 60)
+		end
+		return seconds
+	end
+	local perfect, good = play("perfect"), play("good")
+	assert(perfect > 25 and perfect < 32 and good > perfect and good < 42)
+	assert(RhythmMath.multiplier(0) == 1 and RhythmMath.multiplier(1) == 5)
+	assert(RhythmMath.apply(0, "miss") == 0 and RhythmMath.apply(1, "perfect") == 1)
+	-- Um erro no topo não tira mais que um nível.
+	assert(RhythmMath.level(RhythmMath.apply(1, "miss")) >= #RhythmConfig.levels - 1)
+	assert(RhythmMath.judge(0.05) == "perfect" and RhythmMath.judge(-0.15) == "good" and RhythmMath.judge(0.2) == nil)
+	-- Dois tênis nunca aceitam o mesmo toque.
+	assert(RhythmConfig.interval.fast > RhythmConfig.goodSeconds * 2)
 end)
 
 test("códigos do playtest: leitura", function()

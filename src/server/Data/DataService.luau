@@ -285,7 +285,6 @@ local function sendState(player: Player, session: Session)
 	state.pendingTrade = nil
 	state.incomePerSecond = services.EconomyService.getIncome(player)
 	state.velocidadePerSecond = services.SpeedService.getGainPerSecond(player)
-	state.bubbleBonusEndsAt = services.SpeedService.getBubbleBonusEndsAt(player)
 	state.passes = services.StoreService.getPasses(player)
 	state.extraSlots = services.StoreService.getExtraSlots(player)
 	state.hasFriend = services.FriendService.hasFriend(player)

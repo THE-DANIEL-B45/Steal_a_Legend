@@ -18,6 +18,7 @@ export type Service = {
 export type WorldService = Service & {
 	getBase: (player: Player) -> Model?,
 	getSlotCFrame: (player: Player, slot: number) -> CFrame?,
+	getShowcaseCFrame: (player: Player) -> CFrame?, -- slot de destaque, na frente do templo
 	setTemple: (player: Player, slotCount: number, openSlots: number) -> (), -- estágio pelos slots comprados; os do passe só entram no segundo. Muda os slots de lugar
 	setTreadmillLevel: (player: Player, level: number) -> (), -- só o visual
 	getTreadmill: (player: Player) -> BasePart?,
@@ -90,7 +91,6 @@ export type SpeedService = Service & {
 	getGainPerSecond: (player: Player) -> number, -- com o rebirth e os passes, sem os bônus temporários
 	getMultiplier: (player: Player) -> number, -- só a parte do rebirth e dos passes
 	reset: (player: Player) -> (), -- Velocidade e nível da esteira
-	getBubbleBonusEndsAt: (player: Player) -> number?,
 	getWalkSpeed: (player: Player) -> number,
 	refreshWalkSpeed: (player: Player) -> (), -- após nascer, cair ou levantar
 	setFixedWalkSpeed: (player: Player, speed: number?) -> (), -- ignora a Velocidade; nil = volta ao normal

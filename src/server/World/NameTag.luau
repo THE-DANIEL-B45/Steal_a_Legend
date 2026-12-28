@@ -91,9 +91,18 @@ local function eggLines(rarity: string, modifier: string): { Line }
 end
 
 -- Em todas as funções, o modelo já precisa estar no tamanho final.
-function NameTag.addToSlot(model: Model, creature: Types.Creature)
+-- `title`: linha a mais, acima de todas.
+function NameTag.addToSlot(model: Model, creature: Types.Creature, title: string?)
 	local income = Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
 	local lines = modifierLines(creature.modifier)
+	if title then
+		table.insert(lines, 1, {
+			name = "Title",
+			text = title,
+			colors = NameTagConfig.title,
+			height = NameTagConfig.titleHeight,
+		})
+	end
 	for _, line in {
 		creatureName(creature),
 		{

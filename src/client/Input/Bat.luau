@@ -8,7 +8,10 @@ local Shared = ReplicatedStorage.Shared
 local BatMath = require(Shared:WaitForChild("BatMath"))
 local CombatConfig = require(Shared.Config.CombatConfig)
 
-local request = require(script.Parent.Parent.UI.request)
+local UI = script.Parent.Parent.UI
+local BatBar = require(UI:WaitForChild("BatBar"))
+local Rhythm = require(UI:WaitForChild("Rhythm"))
+local request = require(UI.request)
 
 local Bat = {}
 
@@ -45,9 +48,14 @@ local function findHits(tool: Tool)
 end
 
 local function swing(tool: Tool)
+	if Rhythm.isPlaying() then
+		return
+	end
+	local clickedAt = os.clock()
 	if not request("SwingBat") then
 		return
 	end
+	BatBar.show(clickedAt, tool:GetAttribute("Cooldown") :: number)
 	task.spawn(findHits, tool)
 	local humanoid = tool.Parent and tool.Parent:FindFirstChildOfClass("Humanoid")
 	if humanoid and humanoid.RigType == Enum.HumanoidRigType.R6 then

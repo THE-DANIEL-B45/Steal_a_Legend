@@ -37,10 +37,7 @@ local function setVisible(value: boolean)
 	end
 	visible = value
 	shown = 1
-	Hotbar.setAbove(if value then frame else nil)
-	if not value then
-		frame.Parent = nil
-	end
+	Hotbar.setAbove(2, if value then frame else nil)
 end
 
 local function setEmpty(value: boolean)
