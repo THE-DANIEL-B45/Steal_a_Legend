@@ -528,7 +528,7 @@ Aviso de evento (`event`): vinheta de suspense, no começo da Fúria e do Eclips
 
 Raio da Fúria (`lightning`): vento e impacto, ouvido até 90 studs. O som começa 0,23 s antes, para o impacto cair junto com o raio.
 
-Sons dos guardiões (`SoundConfig.guardians`), escolhidos pelo dono em 27/12/2026: Ent Ancestral, Minotauro e Ciclope. O ronco se ouve até 70 studs e o resto, até 180 [TESTAR]. A música entra em 0,4 s, sai em 1,5 s e continua de onde parou se a perseguição recomeçar em até 12 s [TESTAR]. Os passos do Ciclope ficaram 40% mais baixos que na opção ouvida, a pedido do dono.
+Sons dos guardiões (`SoundConfig.guardians`), escolhidos pelo dono em 27/12/2026: os sete. Da Jörmungandr ainda faltam o despertar e a corrida: o dono não gostou das primeiras opções. O ronco se ouve até 70 studs e o resto, até 180 [TESTAR]. A música entra em 0,4 s, sai em 1,5 s e continua de onde parou se a perseguição recomeçar em até 12 s [TESTAR]. Os passos do Ciclope ficaram 40% mais baixos que na opção ouvida, a pedido do dono.
 
 Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréola): tudo em `ModifierLookConfig` [TESTAR]. As luzes são fracas porque se somam com os 12 slots cheios.
 

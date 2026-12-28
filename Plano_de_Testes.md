@@ -211,7 +211,7 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] O aviso da Fúria e o do Eclipse aparecem por cima das janelas; o lembrete fica no topo.
 - [ ] [Você] Ler e tocar em tudo no celular.
 - [ ] [Você] Ver os preços na Loja quando os passes e pacotes estiverem à venda no Creator Hub.
-- [ ] [Você] O som do aviso dos eventos.
+- [x] [Você] O som do aviso dos eventos.
 - [ ] [2+] A janela de troca com o visual novo.
 
 ## Coleta automática, nome do seguidor e dia na arena (27/12/2026)

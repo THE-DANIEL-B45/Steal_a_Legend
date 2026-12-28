@@ -132,6 +132,72 @@ return table.freeze({
 			},
 			music = { id = "rbxassetid://1847008221", volume = 1.1, from = 0 },
 		},
+		-- Kraken
+		{
+			asleep = {
+				everySeconds = 6.5,
+				notes = {
+					{ id = "rbxassetid://9125409816", volume = 1, speed = 0.7 },
+					{ id = "rbxassetid://9114628620", volume = 0.9, speed = 0.55, delay = 0.8 },
+				},
+			},
+			wake = {
+				{ id = "rbxassetid://9119476512", volume = 0.9, speed = 0.7, skip = 0.15 },
+				{ id = "rbxassetid://9114628598", volume = 1.2, speed = 0.5, delay = 0.2 },
+			},
+			run = {
+				everySeconds = 0.5,
+				notes = {
+					{ id = "rbxassetid://9113535176", volume = 0.6, speed = 0.65 },
+					{ id = "rbxassetid://9113663473", volume = 0.3, speed = 0.9, skip = 0.22, seconds = 0.35 },
+				},
+			},
+			attack = {
+				{ id = "rbxassetid://9120585252", volume = 1, skip = 0.1 },
+				{ id = "rbxassetid://9126267420", volume = 0.9, speed = 0.5 },
+			},
+			music = { id = "rbxassetid://1835322563", volume = 0.8, from = 40 },
+		},
+		-- Jörmungandr. Faltam o despertar e a corrida.
+		{
+			asleep = { everySeconds = 5, notes = { { id = "rbxassetid://9114808927", volume = 1.1, speed = 0.6, skip = 1.8 } } },
+			attack = {
+				{ id = "rbxassetid://9119302862", volume = 0.6, speed = 1.2, skip = 3.4 },
+				{ id = "rbxassetid://9113535217", volume = 0.9, speed = 0.8, delay = 0.1 },
+			},
+			music = { id = "rbxassetid://9038842025", volume = 0.65, from = 4 },
+		},
+		-- Esfinge
+		{
+			asleep = { everySeconds = 4.5, notes = { { id = "rbxassetid://9125470377", volume = 1.1, speed = 0.5 } } },
+			wake = {
+				{ id = "rbxassetid://9118655385", volume = 0.3, speed = 0.9, skip = 2 },
+				{ id = "rbxassetid://9125629454", volume = 0.8, speed = 0.6, skip = 0.3, delay = 0.2 },
+			},
+			run = {
+				everySeconds = 0.42,
+				notes = {
+					{ id = "rbxassetid://9113535176", volume = 0.65, speed = 1.25 },
+					{ id = "rbxassetid://9113535176", volume = 0.5, speed = 1.05, delay = 0.12 },
+				},
+			},
+			attack = {
+				{ id = "rbxassetid://9126014020", volume = 0.6, speed = 0.8, skip = 0.03 },
+				{ id = "rbxassetid://9120040654", volume = 0.6, speed = 0.8, skip = 0.2, delay = 0.05, seconds = 1.6 },
+			},
+			music = { id = "rbxassetid://1836594385", volume = 0.5, from = 0 },
+		},
+		-- Oni
+		{
+			asleep = { everySeconds = 4.8, notes = { { id = "rbxassetid://9114628113", volume = 0.9, speed = 0.5 } } },
+			wake = { { id = "rbxassetid://9116239333", volume = 0.8, speed = 0.7, skip = 0.3 } },
+			run = { everySeconds = 0.5, notes = { { id = "rbxassetid://9125404769", volume = 0.6, speed = 0.9, seconds = 0.45 } } },
+			attack = {
+				{ id = "rbxassetid://9113225734", volume = 0.8, speed = 0.6, skip = 0.05 },
+				{ id = "rbxassetid://9125514674", volume = 0.7, speed = 0.5 },
+			},
+			music = { id = "rbxassetid://81644581161031", volume = 0.85, from = 4 },
+		},
 	} :: { [number]: Guardian },
 	-- Até onde se ouve, em studs. [TESTAR]
 	guardianHearing = { asleep = 70, awake = 180 },
