@@ -48,7 +48,7 @@ local function refresh()
 	end)
 	local entries: { Board.Entry } = {}
 	for index, player in ranked do
-		entries[index] = { name = player.DisplayName, value = states[player].velocidade }
+		entries[index] = { userId = player.UserId, name = player.DisplayName, value = states[player].velocidade }
 	end
 	drawBoard(entries)
 	drawPodium(ranked)
@@ -56,8 +56,8 @@ end
 
 -- Uma falha só atrasa o placar: a próxima gravação tenta de novo.
 local function saveGlobal(player: Player, state: State)
-	if player.UserId <= 0 then
-		return -- jogador de mentira do teste local do Studio
+	if player.UserId <= 0 or services.DataService.isTest(player) then
+		return -- jogador de mentira do teste local do Studio, ou no modo de teste
 	end
 	local velocidade = math.floor(services.SpeedService.getVelocidade(player))
 	if state.saving or velocidade == state.savedVelocidade or not services.DataService.isPersistent() then
@@ -81,7 +81,7 @@ function LeaderboardService.init(given: Contracts.Services)
 end
 
 function LeaderboardService.start()
-	drawBoard = Board.create(services.WorldService.getBoard(), "MAIORES VELOCISTAS", Format.number)
+	drawBoard = Board.create(services.WorldService.getBoard(), "MAIORES VELOCISTAS", LeaderboardConfig.velocidadeIcon, Format.number)
 	drawPodium = Podium.create(services.WorldService.getPodium())
 	task.spawn(function()
 		while true do

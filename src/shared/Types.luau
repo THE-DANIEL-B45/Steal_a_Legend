@@ -46,6 +46,9 @@ export type Daily = { nextStep: number, claimedOn: number }
 -- Uma troca do ponto de vista de um dos jogadores.
 export type PendingTrade = { id: string, give: { string }, receive: { Creature } }
 
+-- Configurações de som, de 0 a 1.
+export type Volumes = { music: number, effects: number, ambience: number }
+
 export type PlayerData = {
 	version: number,
 	money: number,
@@ -71,6 +74,7 @@ export type PlayerData = {
 	equippedAmulets: { [string]: string }, -- tipo -> id
 	items: { [string]: Item },
 	regionReached: number, -- a mais distante de onde já levou um ovo até a base; o rebirth não mexe
+	volumes: Volumes,
 	pendingTrade: PendingTrade?, -- troca sendo gravada; ainda não mudou `items`
 }
 
@@ -80,7 +84,6 @@ export type PlayerState = PlayerData & {
 	velocidadePerSecond: number,
 	boostEndsAt: number?, -- workspace:GetServerTimeNow(); nil = sem bônus
 	playtimeStartedAt: number?, -- como se todo o tempo de hoje fosse seguido
-	bubbleBonusEndsAt: number?, -- workspace:GetServerTimeNow()
 	passes: { [string]: boolean }, -- StoreConfig.passes que o jogador tem
 	extraSlots: number, -- somados a slotCount
 	hasFriend: boolean, -- há um amigo no servidor: FriendConfig
@@ -91,7 +94,8 @@ export type PlayerState = PlayerData & {
 export type EventStatus = {
 	id: string, -- EventConfig
 	active: boolean,
-	startsAt: number,
+	startsAt: number, -- durante a cena de abertura, quando ela acaba e o paredão abre
+	sceneAt: number?, -- só durante a cena de abertura (Fúria e Eclipse): quando ela começou
 	endsAt: number?, -- só durante o evento; a luta da Medusa não tem
 }
 
@@ -130,5 +134,8 @@ export type TradeStatus = {
 }
 
 export type Result = { ok: boolean, message: string? }
+
+-- O que saiu de um caixote para um jogador, já em quantidades.
+export type Gains = { money: number?, velocidade: number?, diamonds: number? }
 
 return nil

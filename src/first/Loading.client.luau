@@ -14,6 +14,7 @@ local FILL = Color3.fromRGB(255, 215, 40)
 local MODELS_TIMEOUT = 15 -- modelos que demoram mais aparecem depois, já com o jogo aberto
 local SLOW_SECONDS = 20
 local FADE_SECONDS = 0.5
+local ENTRANCE_TIMEOUT = 14 -- até o jogador estar na base e a cena de entrada pôr a câmera no lugar
 local TIPS = {
 	"Quem para de correr é alcançado pelo guardião.",
 	"A esteira aumenta sua Velocidade e abre regiões mais difíceis.",
@@ -115,6 +116,12 @@ end
 
 setStep("Pronto!", 1)
 task.wait(0.4)
+-- A cena de entrada (client/World/Entrance) se prepara por baixo desta tela.
+player:SetAttribute("LoadingDone", true)
+limitAt = os.clock() + ENTRANCE_TIMEOUT
+while not player:GetAttribute("EntranceSet") and os.clock() < limitAt do
+	task.wait()
+end
 local fade = TweenService:Create(group, TweenInfo.new(FADE_SECONDS), { GroupTransparency = 1 })
 fade:Play()
 fade.Completed:Wait()

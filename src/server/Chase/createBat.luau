@@ -69,6 +69,7 @@ local function createBat(level: number): Tool
 	tool.ToolTip = "Clique: bate. Botão direito: defende. Só no corredor"
 	tool.CanBeDropped = false
 	tool:SetAttribute("IsBat", true)
+	tool:SetAttribute("Cooldown", CombatConfig.bats[level].cooldownSeconds) -- client/UI/BatBar
 
 	local add = ToolParts.builder(tool)
 	local handle = add("Handle", Vector3.new(0.34, 1.7, 0.34), CFrame.new(0, -1.3, 0), look.grip)
@@ -123,8 +124,9 @@ local function createBat(level: number): Tool
 	trail.Attachment1 = tip
 	trail.Color = ColorSequence.new(look.trail[1], look.trail[2])
 	trail.LightEmission = if look.shine then 1 else 0.4
-	trail.Transparency = NumberSequence.new(0.15, 1)
-	trail.Lifetime = 0.25
+	trail.Transparency = NumberSequence.new(0.6, 1)
+	trail.Lifetime = 0.16
+	trail.MinLength = 0 -- os golpes são rápidos: sem isto, o rastro sai em quinas
 	trail.FaceCamera = false
 	trail.Enabled = false
 	trail.Parent = handle

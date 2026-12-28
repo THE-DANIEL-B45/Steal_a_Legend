@@ -4,24 +4,16 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage.Shared
 local CombatConfig = require(Shared.Config.CombatConfig)
 local Types = require(Shared.Types)
 
-local Kit = require(script.Parent.Parent.UI.Kit)
+local ParryButton = require(script.Parent.Parent.UI:WaitForChild("ParryButton"))
 local request = require(script.Parent.Parent.UI.request)
-
-local LABELS = {
-	[Enum.PreferredInput.KeyboardAndMouse] = "Parry\n(botão direito)",
-	[Enum.PreferredInput.Gamepad] = "Parry\n(L2)",
-	[Enum.PreferredInput.Touch] = "Parry",
-}
 
 local Parry = {}
 
-local button: TextButton
 local readyAt = 0 -- os.clock()
 local unlocked = false -- fim do tutorial
 
@@ -61,28 +53,12 @@ local function newAction(context: InputContext, name: string, keys: { Enum.KeyCo
 end
 
 local function refreshButton()
-	button.Visible = canParry()
-	if button.Visible then
-		local left = readyAt - os.clock()
-		button.Text = if left > 0
-			then tostring(math.ceil(left))
-			else LABELS[UserInputService.PreferredInput] or "Parry"
-		button.BackgroundColor3 = if left > 0 then Kit.colors.row else Kit.colors.button
-	end
+	local left = math.max(0, readyAt - os.clock())
+	ParryButton.update(canParry(), 1 - left / CombatConfig.parryCooldownSeconds)
 end
 
 function Parry.start()
-	button = Kit.button(
-		Kit.screen("Parry", 5),
-		"Parry",
-		UDim2.fromOffset(92, 92),
-		Kit.colors.button,
-		function() end
-	)
-	button.TextSize = Kit.textSize.small
-	-- À esquerda do botão de pular e acima do tempo até a noite.
-	button.AnchorPoint = Vector2.new(1, 1)
-	button.Position = UDim2.new(1, -126, 1, -72)
+	local button = ParryButton.create()
 
 	local context = Instance.new("InputContext")
 	context.Name = "ParryContext"
@@ -104,7 +80,7 @@ function Parry.start()
 	end)
 	context.Parent = ReplicatedStorage
 
-	RunService.Heartbeat:Connect(refreshButton)
+	RunService.RenderStepped:Connect(refreshButton)
 end
 
 function Parry.update(state: Types.PlayerState)

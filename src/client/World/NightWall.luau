@@ -1,13 +1,17 @@
 --!strict
--- Tela no paredão que fecha o corredor à noite: avisa que é noite e quanto falta para ele abrir.
+-- Tela no paredão que fecha o corredor. À noite, avisa que é noite e quanto falta para ele abrir; na cena de abertura de um
+-- evento, mostra o nome dele, e depois o paredão cai.
+local Debris = game:GetService("Debris")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Format = require(Shared:WaitForChild("Format"))
+local EventSceneConfig = require(Shared.Config:WaitForChild("EventSceneConfig"))
 local NightConfig = require(Shared.Config.NightConfig)
 local TextStyle = require(Shared:WaitForChild("TextStyle"))
+local Types = require(Shared:WaitForChild("Types"))
 
 local rgb = Color3.fromRGB
 local PIXELS_PER_STUD = 12 -- o texto do Roblox vai só até 100 pixels: aqui, 8 studs de altura
@@ -26,6 +30,10 @@ local NightWall = {}
 local gui: SurfaceGui?
 local timer: TextLabel
 local fill: Frame
+local back: UIGradient
+local nightOnly: { GuiObject } = {}
+local eventTitle: TextLabel
+local scene: string? -- evento que está abrindo
 local isNight = false
 local changesAt = 0
 
@@ -80,6 +88,7 @@ local function build(wall: BasePart): SurfaceGui
 	gradient.Color = SKY
 	gradient.Rotation = 90
 	gradient.Parent = sky
+	back = gradient
 
 	local random = Random.new(7)
 	for _ = 1, STARS do
@@ -89,16 +98,21 @@ local function build(wall: BasePart): SurfaceGui
 	end
 	for _, side in { -1, 1 } do
 		local at = UDim2.new(0.5, side * 540, 0.42, 0)
-		circle(sky, at, 210, rgb(255, 240, 170)).BackgroundTransparency = 0.85
+		local halo = circle(sky, at, 210, rgb(255, 240, 170))
+		halo.BackgroundTransparency = 0.85
+		table.insert(nightOnly, halo)
 		local moon = circle(sky, at, 160, rgb(255, 240, 175))
+		table.insert(nightOnly, moon)
 		for _, crater in { Vector3.new(0.32, 0.35, 34), Vector3.new(0.65, 0.28, 20), Vector3.new(0.6, 0.66, 42) } do
 			circle(moon, UDim2.fromScale(crater.X, crater.Y), crater.Z, rgb(235, 210, 130))
 		end
 	end
 
-	text(sky, "ESTÁ DE NOITE!", 62, 92, WHITE)
-	text(sky, "O caminho abre em", 146, 48, WHITE)
+	table.insert(nightOnly, text(sky, "ESTÁ DE NOITE!", 62, 92, WHITE))
+	table.insert(nightOnly, text(sky, "O caminho abre em", 146, 48, WHITE))
 	timer = text(sky, "", 225, 100, GOLD)
+	table.insert(nightOnly, timer)
+	eventTitle = text(sky, "", 180, 100, GOLD)
 
 	local bar = Instance.new("Frame")
 	bar.Name = "Bar"
@@ -107,6 +121,7 @@ local function build(wall: BasePart): SurfaceGui
 	bar.Size = UDim2.fromOffset(BAR.X, BAR.Y)
 	bar.BackgroundColor3 = rgb(15, 12, 45)
 	bar.Parent = sky
+	table.insert(nightOnly, bar)
 	round(bar)
 	local border = Instance.new("UIStroke")
 	border.Color = Color3.new(1, 1, 1)
@@ -128,7 +143,22 @@ local function draw()
 	if not surface then
 		return
 	end
-	surface.Enabled = isNight
+	surface.Enabled = isNight or scene ~= nil
+	local wall = if scene then EventSceneConfig.walls[scene] else nil
+	eventTitle.Visible = wall ~= nil
+	for _, object in nightOnly do
+		object.Visible = wall == nil
+	end
+	back.Color = SKY
+	if wall then
+		eventTitle.Text = wall.text
+		eventTitle.TextSize = wall.pixels
+		back.Color = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, wall.sky[1]),
+			ColorSequenceKeypoint.new(0.6, wall.sky[2]),
+			ColorSequenceKeypoint.new(1, wall.sky[3]),
+		})
+	end
 	if isNight then
 		local left = math.max(0, changesAt - Workspace:GetServerTimeNow())
 		fill.Size = UDim2.fromScale(math.clamp(1 - left / NightConfig.wallSeconds, 0, 1), 1)
@@ -146,6 +176,32 @@ end
 
 function NightWall.set(night: boolean, at: number)
 	isNight, changesAt = night, at
+	draw()
+end
+
+-- O paredão de verdade some na hora, no servidor: quem cai é uma cópia.
+local function fall()
+	local wall = gui and gui.Parent
+	if not wall or not wall:IsA("BasePart") then
+		return
+	end
+	local copy = wall:Clone()
+	copy.Name = "FallingWall"
+	copy.Transparency = 0
+	copy.CanCollide, copy.CanQuery, copy.CanTouch = false, false, false
+	copy.Parent = Workspace
+	local seconds = EventSceneConfig.wallSeconds
+	TweenService:Create(copy, TweenInfo.new(seconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
+		CFrame = wall.CFrame - Vector3.yAxis * (wall.Size.Y + 2),
+	}):Play()
+	Debris:AddItem(copy, seconds)
+end
+
+function NightWall.setEvent(status: Types.EventStatus)
+	if scene and status.active and not isNight then
+		fall()
+	end
+	scene = if status.sceneAt then status.id else nil
 	draw()
 end
 

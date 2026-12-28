@@ -59,9 +59,9 @@ No começo de cada etapa: resumo do que será feito e perguntas. No fim: testes,
 
 ## Etapa 6: eventos sorteados
 - Um sorteador escolhe o próximo evento, nunca igual ao anterior. A espera é a do evento sorteado e começa quando o anterior termina: Medusa 15 min, Fúria 4 min, Eclipse 6 min. A Medusa fica mais rara que hoje.
-- **Fúria dos Deuses (1 min):** raios no corredor inteiro, com aviso no chão. Acertam como golpe de guardião. Os ovos nos ninhos sobem 1 raridade no começo e ficam assim.
-- **Eclipse (1 min):** o jogador fica quase cego e desvia de 2 morcegos por região, que valem como golpe de guardião. Os ovos nos ninhos sobem 1 modificador e ficam assim.
-- Se a noite renovar os ovos durante um evento, os novos também sobem.
+- **Fúria dos Deuses (1 min):** raios no corredor inteiro, com aviso no chão. Acertam como golpe de guardião. Os ovos nos ninhos sobem 1 raridade até o fim do evento.
+- **Eclipse (1 min):** de noite, com uma lanterna a óleo que afasta os vampiros (refeito em 28/12/2026, a pedido do dono; antes eram cegueira e morcegos). Os ovos nos ninhos sobem 1 modificador até o fim do evento.
+- A noite espera a Fúria e o Eclipse: vem 30 s depois do fim.
 
 ## Etapa 7: trocas (por último, é a mais arriscada)
 - Na zona segura, **E** perto de um jogador envia o pedido, e ele aceita. A tela mostra os dois nomes, 6 espaços de cada lado e todas as suas criaturas, da base e da mochila.

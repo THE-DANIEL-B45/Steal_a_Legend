@@ -28,7 +28,7 @@ return table.freeze({
 	grassTile = 40, -- [TESTAR] studs de cada repetição
 	grassTint = { 150, 182, 255 }, -- [TESTAR] tira o amarelo da imagem, que ficava quase neon
 	rockScale = 5, -- [TESTAR] as pedras do molde têm menos de 1 stud
-	rockGroups = 46, -- [TESTAR]
+	rockGroups = 20, -- [TESTAR]
 	glow = 1, -- [TESTAR] força do brilho de chamas, cristais e luzes
 	minSlotSpacing = 6.2, -- entre os centros de dois slots de 6 studs, quando os do passe apertam o templo
 	fadeTransparency = 0.8, -- [TESTAR] do lado do templo que tapa a câmera

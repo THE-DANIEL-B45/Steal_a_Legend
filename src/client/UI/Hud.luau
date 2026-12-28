@@ -21,6 +21,7 @@ local Kit = require(script.Parent.Kit)
 local StudUI = require(script.Parent:WaitForChild("StudUI"))
 
 local EDGE = 10 -- da borda da tela, em pixels
+local TOPBAR_LEFT = 60 -- depois dos ícones do Roblox: o botão das configurações (Settings)
 local NARROW = 600 -- telas mais estreitas não têm espaço para o evento entre os botões do Roblox
 local EVENT_SIZE = 32
 local NIGHT_SPACE = 44 -- em pixels, para o tempo até a noite
@@ -158,13 +159,20 @@ local function createEvent()
 	-- Separado do texto, para o degradê não pintar o emoji.
 	eventEmoji = HudKit.text(eventGroup, "", EVENT_SIZE, HudKit.colors.white)
 	eventLabel = HudKit.text(eventGroup, "", EVENT_SIZE, HudKit.colors.event)
-	HudKit.onResize(function()
-		local camera = Workspace.CurrentCamera
-		local narrow = camera ~= nil and camera.ViewportSize.X < NARROW
+	local function placeEvent()
+		local width = screen.AbsoluteSize.X
+		local narrow = width < NARROW
 		local bar = GuiService:GetGuiInset().Y
-		eventGroup.Position = UDim2.new(0.5, 0, 0, if narrow then bar + 14 else bar / 2)
+		-- No centro, ou mais à direita se encostar nos botões do topo.
+		local least = GuiService.TopbarInset.Min.X + TOPBAR_LEFT + eventGroup.AbsoluteSize.X / 2
+		local x = if narrow then width / 2 else math.max(width / 2, least)
+		eventGroup.Position = UDim2.fromOffset(x, if narrow then bar + 14 else bar / 2)
 		top.Position = UDim2.fromOffset(0, if narrow then 34 else 4)
-	end)
+	end
+	placeEvent()
+	screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeEvent)
+	eventGroup:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeEvent)
+	GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(placeEvent)
 end
 
 function Hud.start(left: { MenuEntry }, right: { MenuEntry })
@@ -243,7 +251,7 @@ function Hud.update(state: Types.PlayerState)
 	boostEndsAt = state.boostEndsAt
 	local multiplier = if boostEndsAt then RewardConfig.boostMultiplier else 1
 	incomeLabel.Text = `+${Format.number(state.incomePerSecond * multiplier)}/s`
-	pendingLabel.Visible = not state.passes.autoCollect
+	pendingLabel.Visible = not Formulas.collectsAlone(state.passes.autoCollect == true, state.tutorialStep)
 	pendingLabel.Text = `A coletar: ${Format.number(math.floor(state.pendingMoney))}`
 	velocidadeLabel.Text = Format.number(state.velocidade)
 	local follower = if state.followerId then state.items[state.followerId] else nil

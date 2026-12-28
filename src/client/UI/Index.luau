@@ -8,6 +8,7 @@ local CreatureConfig = require(Shared.Config.CreatureConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
+local RegionArtConfig = require(Shared.Config.RegionArtConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local RewardConfig = require(Shared.Config.RewardConfig)
 local Types = require(Shared.Types)
@@ -26,7 +27,7 @@ local COLUMNS = 3
 local CARD = Vector2.new(188, 172)
 local GAP = 12
 local GRID_WIDTH = CARD.X * COLUMNS + GAP * (COLUMNS - 1)
-local HEADING_HEIGHT = 64
+local HEADING_HEIGHT = 94 -- a proporção das imagens de RegionArtConfig
 local DETAIL = Vector2.new(300, 446)
 local NORMAL = "Normal"
 local UNKNOWN = Color3.new() -- pinta a foto toda de preto
@@ -59,12 +60,17 @@ local detailPhoto: ViewportFrame
 local detailName: TextLabel
 local detailRarity: TextLabel
 local detailIncome: TextLabel
+local detailDamage: TextLabel
 local detailPlace: TextLabel
 local detailReward: TextLabel
 local detailButton: MenuKit.Button
 
 local function getSection(creature: CreatureConfig.Creature): number
 	return if creature.exclusiveQuality then EXCLUSIVE else creature.regionId
+end
+
+local function getScene(section: number): string
+	return if section == EXCLUSIVE then RegionArtConfig.exclusive else RegionArtConfig.regions[section]
 end
 
 local function claim(name: string, ...: any)
@@ -98,6 +104,7 @@ local function drawDetail(current: Types.PlayerState)
 	local income =
 		Formulas.incomePerSecond(creature.regionId, creature.rarity, "Nenhum", creature.exclusiveQuality or NORMAL)
 	detailIncome.Text = `${Format.number(income)}/s`
+	detailDamage.Text = Format.number(Formulas.crateDamage(income))
 	detailPlace.Text = if creature.exclusiveQuality then "Loja" else RegionConfig[creature.regionId].name
 	local reward = Formulas.moneyReward(current.incomePerSecond, RewardConfig.discoverySeconds)
 	detailReward.Text = `+${Format.number(reward)}`
@@ -238,15 +245,17 @@ local function addHeading(parent: Instance, id: number, y: number)
 		at = Vector2.new(4, y),
 		theme = if exclusive then "exclusive" else "blue",
 	})
+	MenuKit.scene(plate, getScene(id), 0.18)
 	MenuKit.text(plate, if exclusive then "Exclusivas da Loja" else RegionConfig[id].name, {
-		size = Vector2.new(276, 48),
-		at = Vector2.new(14, 7),
-		max = 30,
+		size = Vector2.new(276, 60),
+		at = Vector2.new(16, 16),
+		max = 34,
+		outline = 4,
 		align = Enum.TextXAlignment.Left,
 	})
 	local setProgress = MenuKit.progress(plate, {
 		size = Vector2.new(138, 40),
-		at = Vector2.new(if exclusive then GRID_WIDTH - 152 else 298, 12),
+		at = Vector2.new(if exclusive then GRID_WIDTH - 152 else 298, 27),
 		theme = "gold",
 	})
 	local prize: MenuKit.Button? = nil
@@ -254,7 +263,7 @@ local function addHeading(parent: Instance, id: number, y: number)
 		prize = MenuKit.button(plate, {
 			name = "ClaimRegion",
 			size = Vector2.new(136, 48),
-			at = Vector2.new(GRID_WIDTH - 146, 8),
+			at = Vector2.new(GRID_WIDTH - 146, 23),
 			theme = "slate",
 			text = "",
 			max = 28,
@@ -309,24 +318,32 @@ local function addDetail(body: Instance)
 		theme = "gray",
 		rays = true,
 	})
-	detailPhoto = addPhoto(detail, Vector2.new(DETAIL.X - 40, 186), Vector2.new(20, 8))
+	detailPhoto = addPhoto(detail, Vector2.new(DETAIL.X - 40, 150), Vector2.new(20, 6))
 	detailName = MenuKit.text(detail, "", {
 		size = Vector2.new(DETAIL.X - 24, 46),
-		at = Vector2.new(12, 190),
+		at = Vector2.new(12, 154),
 		max = 38,
 	})
 	local half = Vector2.new((DETAIL.X - 36) / 2, 40)
-	detailRarity = MenuKit.chip(detail, "", { size = half, at = Vector2.new(12, 240), theme = "night", max = 24 })
+	local wide = Vector2.new(DETAIL.X - 24, 36)
+	detailRarity = MenuKit.chip(detail, "", { size = wide, at = Vector2.new(12, 202), theme = "night", max = 24 })
 	detailIncome = MenuKit.chip(detail, "", {
 		size = half,
-		at = Vector2.new(24 + half.X, 240),
+		at = Vector2.new(12, 244),
 		theme = "night",
 		icon = ICONS.money,
 		max = 24,
 	})
+	detailDamage = MenuKit.chip(detail, "", {
+		size = half,
+		at = Vector2.new(24 + half.X, 244),
+		theme = "night",
+		icon = ICONS.damage,
+		max = 24,
+	})
 	detailPlace = MenuKit.chip(detail, "", {
-		size = Vector2.new(DETAIL.X - 24, 36),
-		at = Vector2.new(12, 288),
+		size = wide,
+		at = Vector2.new(12, 290),
 		theme = "night",
 		icon = ICONS.egg,
 		max = 22,

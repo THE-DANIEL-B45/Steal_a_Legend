@@ -16,6 +16,7 @@ local Hud = require(script.Parent.Hud)
 local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
+local Toast = require(script.Parent.Toast)
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 local fillPhoto = require(script.Parent:WaitForChild("fillPhoto"))
 
@@ -405,6 +406,8 @@ function Store.buy(key: string)
 	local offer, state = offers[key], current
 	if not state or not offer.price or offer.isOwned(state) or state.tutorialStep ~= "done" then
 		return
+	elseif Players.LocalPlayer:GetAttribute("TestMode") then
+		Toast.show("No modo de teste não dá para comprar. Entre de novo no jogo.")
 	elseif offer.infoType == Enum.InfoType.GamePass then
 		MarketplaceService:PromptGamePassPurchase(player, offer.id)
 	else

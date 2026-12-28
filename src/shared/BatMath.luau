@@ -1,17 +1,20 @@
 --!strict
--- Voo dos morcegos do Eclipse, igual no servidor (acertos) e no cliente (desenho).
--- Um trecho é uma linha reta. `startsAt` em workspace:GetServerTimeNow().
-export type Leg = { from: Vector3, to: Vector3, startsAt: number, speed: number }
-export type Bat = { id: number, leg: Leg }
+-- Até onde o golpe do bastão chega, na tela de quem bate. Sem serviços do Roblox, para rodar nos testes.
+local CombatConfig = require("./Config/CombatConfig")
 
 local BatMath = {}
 
-function BatMath.position(leg: Leg, now: number): Vector3
-	local distance = (leg.to - leg.from).Magnitude
-	if distance < 0.01 then
-		return leg.to
+-- `offset`: de quem bate até o alvo. Devolve a distância na horizontal, ou nil se o golpe não alcança.
+function BatMath.getReach(look: Vector3, offset: Vector3): number?
+	local distance = math.sqrt(offset.X ^ 2 + offset.Z ^ 2)
+	if distance > CombatConfig.batRange or math.abs(offset.Y) > CombatConfig.batHeight then
+		return nil
+	elseif distance <= CombatConfig.batCloseRange then
+		return distance
 	end
-	return leg.from:Lerp(leg.to, math.clamp((now - leg.startsAt) * leg.speed / distance, 0, 1))
+	local length = math.sqrt(look.X ^ 2 + look.Z ^ 2)
+	local ahead = if length > 0.01 then (offset.X * look.X + offset.Z * look.Z) / (distance * length) else 1
+	return if ahead >= -math.cos(math.rad(CombatConfig.batBackDegrees)) then distance else nil
 end
 
 return BatMath

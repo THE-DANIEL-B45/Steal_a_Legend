@@ -1,6 +1,6 @@
 --!strict
 -- Aviso grande de que um evento começou, com o efeito nos ovos e o perigo. Depois dele, um lembrete
--- fica no topo da tela até o evento acabar. Não segura toques: o jogador continua jogando.
+-- fica no topo da tela até o evento acabar, e outro avisa que os ovos voltaram ao normal. Não segura toques: o jogador continua jogando.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
@@ -12,11 +12,12 @@ local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local Kit = require(script.Parent.Kit)
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 
-local SIZE = Vector2.new(880, 300)
+local SIZE = Vector2.new(880, 368)
 local BAND_HEIGHT = 116
 local CARD = Vector2.new(433, 160)
 local TOP = 0.15 -- parte da altura da tela
-local MAX_HEIGHT = 0.52
+local HURRY = Vector2.new(560, 60)
+local MAX_HEIGHT = 0.6
 local POP = TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 local LEAVE = TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.In)
 
@@ -27,6 +28,7 @@ local flash: Frame
 local fitScale: UIScale
 local holder: Frame
 local reminders: { [string]: HudKit.Alert } = {}
+local ended: HudKit.Alert
 local shown: Frame?
 local active: string?
 
@@ -113,6 +115,17 @@ local function build(notice: EventNoticeConfig.Notice): Frame
 	MenuKit.text(danger, notice.danger, { size = Vector2.new(CARD.X - 24, 48), at = Vector2.new(12, 106), max = 38 })
 	centerAnchor(danger)
 	pop(danger, 0.6)
+
+	local hurry = MenuKit.plate(frame, {
+		name = "Hurry",
+		size = HURRY,
+		at = Vector2.new((SIZE.X - HURRY.X) / 2, SIZE.Y - HURRY.Y),
+		theme = "orange",
+	})
+	MenuKit.image(hurry, MenuKit.icons.clock, { size = Vector2.new(72, 72), at = Vector2.new(-20, -8), rotation = -10, z = 7 })
+	MenuKit.text(hurry, EventNoticeConfig.hurry, { size = Vector2.new(HURRY.X - 80, 48), at = Vector2.new(60, 5), max = 40 })
+	centerAnchor(hurry)
+	pop(hurry, 0.85)
 	return frame
 end
 
@@ -156,6 +169,8 @@ function EventNotice.start()
 		Hud.addToTop(alert.frame)
 		reminders[id] = alert
 	end
+	ended = HudKit.alert("EventEnded", MenuKit.icons.egg, "lime", Color3.fromRGB(20, 60, 15))
+	Hud.addToTop(ended.frame)
 end
 
 -- `id`: o evento que está acontecendo; nil quando nenhum está.
@@ -165,6 +180,11 @@ function EventNotice.set(id: string?)
 	end
 	if active and reminders[active] then
 		reminders[active].set(nil)
+	end
+	if active and not id then
+		ended.set(EventNoticeConfig.ended)
+		GameSounds.play("claim")
+		task.delay(EventNoticeConfig.endedSeconds, ended.set, nil)
 	end
 	active = id
 	hide()

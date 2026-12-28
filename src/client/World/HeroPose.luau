@@ -1,0 +1,144 @@
+--!strict
+-- Pose de herói (um joelho e um punho no chão), a queda e a volta à posição normal, só na tela do jogador local.
+-- Gira as juntas depois da animação do Roblox. O personagem não sai do lugar: quem sobe e desce é o corpo
+-- desenhado, a partir da junta do quadril. Um avatar R6 cai em pé, porque não tem joelhos nem cotovelos.
+local RunService = game:GetService("RunService")
+
+local BodyJoints = require(script.Parent:WaitForChild("BodyJoints"))
+
+type Joint = BodyJoints.Joint
+type Pose = BodyJoints.Pose
+
+export type Hero = {
+	offset: Vector3, -- do corpo até o lugar da pose, nos eixos da raiz; some de vista quando é muito longe
+	land: number, -- 0 = caindo, 1 = pose no chão
+	weight: number, -- 0 = animação normal, 1 = pose
+	getCenter: () -> Vector3,
+	stop: () -> (),
+}
+
+local ROOT = "HumanoidRootPart"
+local HAND = "RightHand"
+local KNEE = { "RightLowerLeg", "RightFoot" } -- a perna ajoelhada, que marca o chão da pose
+local PELVIS = -22 -- graus; negativo inclina para a frente
+local LEAN = { -5, -80 } -- da cintura: a conta acha a que encosta o punho no chão
+local THIGH = { 110, 35 } -- da perna da frente: a que encosta o pé no chão
+
+local HeroPose = {}
+
+local function turn(x: number, y: number?, z: number?): CFrame
+	return CFrame.Angles(math.rad(x), math.rad(y or 0), math.rad(z or 0))
+end
+
+local function kneel(lean: number, thigh: number): Pose
+	local back = -(PELVIS + lean) -- desfaz a inclinação do tronco
+	return {
+		LowerTorso = turn(PELVIS),
+		UpperTorso = turn(lean, 14, -10),
+		Head = turn(back + 22, -10, 6),
+		-- Punho direito no chão.
+		RightUpperArm = turn(back + 6, 0, 12),
+		RightLowerArm = turn(6),
+		RightHand = turn(0),
+		-- Braço esquerdo aberto para trás.
+		LeftUpperArm = turn(back - 100, 0, -52),
+		LeftLowerArm = turn(24),
+		LeftHand = turn(-10),
+		-- Perna esquerda na frente, com o pé inteiro no chão.
+		LeftUpperLeg = turn(thigh - PELVIS, 0, -14),
+		LeftLowerLeg = turn(-thigh - 4),
+		LeftFoot = turn(4),
+		-- Joelho direito no chão.
+		RightUpperLeg = turn(-6 - PELVIS, 0, 16),
+		RightLowerLeg = turn(-68),
+		RightFoot = turn(-70),
+	}
+end
+
+local FALLING: Pose = {
+	LowerTorso = turn(-14),
+	UpperTorso = turn(-12, 8),
+	Head = turn(18),
+	RightUpperArm = turn(165, 0, 14),
+	RightLowerArm = turn(35),
+	LeftUpperArm = turn(-30, 0, -70),
+	LeftLowerArm = turn(30),
+	LeftUpperLeg = turn(80, 0, -8),
+	LeftLowerLeg = turn(-95),
+	LeftFoot = turn(-20),
+	RightUpperLeg = turn(5, 0, 6),
+	RightLowerLeg = turn(-50),
+	RightFoot = turn(-30),
+}
+
+-- Procura entre os dois ângulos, do mais alto ao mais baixo, o que põe `name` na altura do joelho.
+local function search(character: Model, joints: { Joint }, name: string, range: { number }, getPose: (angle: number) -> Pose): number
+	local high, low = range[1], range[2]
+	for _ = 1, 14 do
+		local middle = (high + low) / 2
+		local placed = BodyJoints.place(joints, getPose(middle))
+		if BodyJoints.lowest(character, placed, { name }) > BodyJoints.lowest(character, placed, KNEE) then
+			high = middle
+		else
+			low = middle
+		end
+	end
+	return (high + low) / 2
+end
+
+-- Serve para qualquer tamanho de avatar. Devolve também a altura do chão da pose, em relação à raiz.
+local function solve(character: Model, joints: { Joint }): (Pose, number)
+	local thigh = search(character, joints, "LeftFoot", THIGH, function(angle)
+		return kneel(LEAN[1], angle)
+	end)
+	local lean = search(character, joints, HAND, LEAN, function(angle)
+		return kneel(angle, thigh)
+	end)
+	local pose = kneel(lean, thigh)
+	return pose, BodyJoints.lowest(character, BodyJoints.place(joints, pose), KNEE)
+end
+
+-- `ground`: altura do chão, no mundo.
+function HeroPose.start(character: Model, root: BasePart, ground: number): Hero
+	local joints = BodyJoints.get(character)
+	local bends = character:FindFirstChild("RightLowerLeg") ~= nil
+	local landed: Pose, feet = {}, 0
+	if bends then
+		landed, feet = solve(character, joints)
+	end
+	-- Quanto o corpo desce para a pose encostar no chão.
+	local drop = if bends then ground - root.Position.Y - feet else 0
+
+	local hero: any = { offset = Vector3.zero, land = 0, weight = 1 }
+	local function draw()
+		for _, joint in joints do
+			local object = joint.object
+			local own = object.Transform
+			local pose = own
+			if bends then
+				pose = (FALLING[joint.to] or CFrame.identity):Lerp(landed[joint.to] or CFrame.identity, hero.land)
+			end
+			if joint.from == ROOT then
+				-- No R6 a junta já vem girada: a distância é aplicada nos eixos da raiz.
+				local toJoint = joint.c0.Rotation:Inverse()
+				local body = own:Lerp(pose + toJoint * (Vector3.yAxis * drop * hero.land), hero.weight)
+				object.Transform = body + toJoint * hero.offset
+			else
+				object.Transform = own:Lerp(pose, hero.weight)
+			end
+		end
+	end
+	-- Depois da animação, que roda antes da simulação.
+	local connection = RunService.PreSimulation:Connect(draw)
+
+	hero.getCenter = function(): Vector3
+		local torso = character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso")
+		return if torso and torso:IsA("BasePart") then torso.Position else root.Position
+	end
+	hero.stop = function()
+		connection:Disconnect()
+	end
+	return hero
+end
+
+return HeroPose

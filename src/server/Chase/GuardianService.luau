@@ -148,7 +148,7 @@ local function hit(run: Run, direction: Vector3)
 	services.CombatService.knockDown(run.player, direction)
 end
 
--- Golpe do próprio guardião ou da habilidade dele, e não de um raio ou morcego.
+-- Golpe do próprio guardião ou da habilidade dele, e não de um raio.
 local function attack(guardian: Guardian, run: Run, direction: Vector3)
 	guardian.model:SetAttribute("AttackedAt", os.clock())
 	hit(run, direction)

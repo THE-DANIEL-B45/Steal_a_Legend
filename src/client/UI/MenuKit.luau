@@ -115,6 +115,7 @@ MenuKit.icons = table.freeze({
 	storm = "rbxassetid://103129368324258",
 	trade = "rbxassetid://91526512763195",
 	gift = "rbxassetid://117389287600152",
+	damage = "rbxassetid://115124820780410", -- espada
 	arrow = HatchShowConfig.images.arrow,
 	sparkle = HatchShowConfig.images.sparkle,
 })
@@ -266,6 +267,21 @@ function MenuKit.image(parent: Instance, image: string, options: Place & { rotat
 		Color = options.color,
 		ZIndex = options.z or 5,
 	})
+end
+
+-- Cenário de uma região (RegionArtConfig) cobrindo o fundo de uma placa. `shade`: quanto escurece, para o texto aparecer.
+function MenuKit.scene(plate: GuiObject, image: string, shade: number)
+	local scene = Instance.new("ImageLabel")
+	scene.BackgroundTransparency = 1
+	scene.Image = image
+	scene.ScaleType = Enum.ScaleType.Crop
+	scene.Position = UDim2.fromOffset(2, 2)
+	scene.Size = UDim2.new(1, -4, 1, -4)
+	scene.Name = "Scene"
+	scene.ZIndex = 1
+	scene.ImageColor3 = WHITE:Lerp(Color3.fromRGB(20, 18, 48), shade)
+	MenuKit.corner(scene, 10)
+	scene.Parent = plate
 end
 
 -- Estrelinhas piscando em volta de um ícone.

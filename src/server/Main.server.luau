@@ -35,6 +35,8 @@ local SERVICES = {
 	{ "Progress", "PlaytimeService" },
 	{ "Progress", "DailyService" },
 	{ "Progress", "OfflineService" },
+	{ "Progress", "SettingsService" },
+	{ "Progress", "CheatService" },
 	{ "Progress", "LeaderboardService" },
 }
 

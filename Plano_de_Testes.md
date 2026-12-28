@@ -98,22 +98,29 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 ## Etapa 6: eventos sorteados
 - [x] [Claude] Em muitos sorteios, um evento nunca repete o anterior, e os três aparecem.
 - [x] [Claude] A espera é a do evento sorteado e começa no fim do anterior.
-- [x] [Claude] Fúria: os ovos nos ninhos sobem 1 raridade e continuam assim depois.
-- [x] [Claude] Eclipse: os ovos nos ninhos sobem 1 modificador e continuam assim depois.
+- [x] [Claude] Fúria: os ovos nos ninhos sobem 1 raridade e voltam ao normal no fim.
+- [x] [Claude] Eclipse: os ovos nos ninhos sobem 1 modificador e voltam ao normal no fim.
+- [x] [Claude] Ovo na mão no fim do evento: entregue, continua melhorado; de volta ao ninho, volta ao normal.
 - [x] [Claude] O ovo do tutorial não muda.
 - [ ] [Claude] Ovos carregados e caídos não mudam (conferido só no código).
-- [x] [Claude] Noite durante um evento: os ovos novos também sobem.
+- [x] [Claude] A noite que cairia no evento vem 30 s depois do fim.
 - [x] [Claude] O raio respeita o aviso no chão e conta como golpe de guardião.
 - [x] [Claude] O segundo raio devolve o ovo ao ninho. Quem está fora do círculo não é atingido.
 - [x] [Claude] A Medusa abre inscrição, luta e, no fim, outro evento é sorteado.
 - [ ] [Você] A cor de cada modificador deixa clara a diferença.
-- [ ] [Você] Dá para fugir dos raios, e o Eclipse é escuro sem ser injogável.
+- [ ] [Você] Dá para fugir dos raios, e a noite dos dois eventos está clara o bastante.
 - [x] [Claude] Os raios caem em momentos diferentes, e o espaço entre os círculos se mantém.
-- [x] [Claude] Eclipse: 2 morcegos por região. Encostar em um derruba, solta o ovo e, no segundo golpe, o devolve ao ninho; ele some e outro nasce na mesma região.
-- [x] [Claude] Andar para longe do morcego basta para escapar.
-- [x] [Claude] No fim do Eclipse, a visão volta ao normal e os morcegos somem.
-- [ ] [Você] A cegueira e os morcegos estão na medida, no computador e no celular.
-- [ ] [2+] Cada jogador vê os mesmos morcegos nos mesmos lugares.
+- [x] [Claude] Eclipse: os vampiros se assustam com a luz e, sem óleo, dão uma pancada no jogador, que cai e renasce na base.
+- [x] [Claude] Nas 7 regiões, dá para buscar o ovo mais distante e voltar à luz com 2 s de óleo de sobra (guardiões parados).
+- [x] [Claude] No fim do Eclipse, a luz volta ao normal, e a lua, os vampiros, os postes e as lanternas somem.
+- [x] [Claude] Abertura da Fúria e do Eclipse: todos voltam à base, o ovo na mão se perde sem ser entregue, o paredão fecha com o nome do evento e cai no fim.
+- [x] [Claude] O aviso do evento só aparece depois da cena. A noite não cai durante ela, e a cena espera a noite acabar.
+- [ ] [Você] As duas cenas de abertura: ritmo, música e sons.
+- [ ] [Você] As cenas no celular: travam? Cabem na tela?
+- [ ] [2+] Todos veem a mesma cena ao mesmo tempo, e quem entra no meio dela vê o paredão fechado.
+- [ ] [Você] O óleo, a velocidade e o número de vampiros estão na medida, no computador e no celular.
+- [ ] [Você] Os sons dos vampiros e da lanterna.
+- [ ] [2+] Cada jogador vê os mesmos vampiros, a lanterna dos outros e a pancada em outro jogador.
 - [ ] [2+] O chefe continua funcionando com o novo sorteio.
 
 ## Etapa 7: trocas
@@ -121,7 +128,7 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Se um dos dois sair em qualquer momento antes do fim, nada muda.
 - [x] [Claude] Se o save falhar, nenhum dos dois perde nem duplica criaturas.
 - [x] [Claude] Mudar a oferta desfaz as confirmações e a contagem.
-- [x] [Claude] Cancelar durante os 10 segundos funciona para os dois.
+- [x] [Claude] Cancelar durante a contagem funciona para os dois.
 - [x] [Claude] Recusa: mais de 6, ovos, Fênix, criatura de outro jogador, criatura vendida ou fundida no meio, mochila sem espaço.
 - [x] [Claude] Criatura 2 ou mais regiões à frente é bloqueada, com o motivo na tela.
 - [x] [Claude] Criatura recebida não dá o prêmio do Índice.
@@ -211,7 +218,7 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] O aviso da Fúria e o do Eclipse aparecem por cima das janelas; o lembrete fica no topo.
 - [ ] [Você] Ler e tocar em tudo no celular.
 - [ ] [Você] Ver os preços na Loja quando os passes e pacotes estiverem à venda no Creator Hub.
-- [ ] [Você] O som do aviso dos eventos.
+- [x] [Você] O som do aviso dos eventos.
 - [ ] [2+] A janela de troca com o visual novo.
 
 ## Coleta automática, nome do seguidor e dia na arena (27/12/2026)
@@ -239,7 +246,133 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Os 4 bastões, a recarga de cada um e a janela de Rebirth com as fotos.
 - [ ] [Você] Bater com cada bastão e ver se a recarga está boa.
 
+## Músicas, ambientes e clima (27/12/2026)
+- [x] [Claude] Cada lugar troca de música aos poucos; na perseguição, a do lugar para e depois volta.
+- [x] [Claude] Os lobos e o trovão tocam em horários sorteados.
+- [x] [Claude] Neve, areia com rajada e pétalas aparecem na região certa, a 60 quadros por segundo no computador.
+- [ ] [Você] O volume das músicas junto com os outros sons.
+- [ ] [Você] A neve, a areia e as pétalas no celular, sem travar.
+
+## Configurações de som (27/12/2026)
+- [x] [Claude] O botão fica na linha dos ícones do Roblox, no computador e em um iPhone simulado.
+- [x] [Claude] Arrastar, tocar na barra e silenciar mudam o volume certo, com mouse e com toque.
+- [x] [Claude] O servidor guarda os volumes, e um save antigo começa em 100%.
+- [ ] [Você] Mudar os volumes, sair, entrar de novo e conferir que ficaram.
+- [ ] [Você] Ver o botão em um celular de verdade.
+
+## Cena de entrada (27/12/2026)
+- [x] [Claude] A cena inteira: rasgo, paraíso, mão de Zeus, queda dentro do raio, impacto único, energia saindo do corpo e câmera atrás do jogador, a 60 quadros por segundo no computador.
+- [x] [Claude] O paraíso com profundidade: a câmera entra no rasgo, e o braço de Zeus não atravessa nada.
+- [x] [Claude] Entrar durante a noite: a cena fica de dia, e a noite volta no fim.
+- [x] [Claude] No fim, câmera, tela e botões voltam, e a marca preta some.
+- [x] [Claude] Quem nasce antes de o chão chegar volta para a base, e a cena acontece.
+- [x] [Claude] A janela "Você voltou!" só abre depois da cena.
+- [ ] [Você] Os sons: céu rachando, harpa, raiva de Zeus, lançamento e impacto.
+- [ ] [Você] A cena no celular: quadros por segundo e enquadramento, deitado e em pé.
+- [ ] [2+] Entrar em um servidor com outros jogadores, e durante o Eclipse.
+
+## Animações do personagem (27/12/2026)
+- [x] [Claude] Corrida, pulo e os três golpes em sequência, parado e correndo.
+- [x] [Claude] Com 2 jogadores: o outro vê o golpe, e quem apanha cai e se levanta.
+- [x] [Você] Os golpes e o pulo.
+- [x] [Você] A corrida nova, no lugar da que parecia patinação.
+- [ ] [Você] A pose parada neutra.
+- [ ] [Você] A corrida com a Velocidade no máximo (5x).
+- [ ] [Você] O golpe com um ovo na outra mão.
+
+## Cenário vivo (28/12/2026)
+- [x] [Claude] Os 9 lugares (praça, 7 regiões e céu) montam sem erro no jogo.
+- [x] [Claude] No computador, 60 quadros por segundo correndo pelas 7 regiões.
+- [x] [Claude] Os coelhos fogem do jogador e se escondem.
+- [x] [Claude] Noite: postes, vaga-lumes, constelações e meteoros.
+- [x] [Claude] A cena de entrada termina com a câmera no lugar e o cenário montado.
+- [ ] [Você] A aparência de cada região, da praça e do céu, de dia e de noite.
+- [ ] [Você] No celular: quadros por segundo e tempo para abrir o jogo.
+- [ ] [Você] Roubar e fugir em cada região: nenhum enfeite atrapalha a visão do ovo ou do guardião.
+- [ ] [Você] A Fúria dos Deuses com o cenário novo.
+- [ ] [2+] Dois jogadores perto dos mesmos bichos.
+
+## Ajustes do teste com amigos (28/12/2026)
+- [x] [Claude] Os três pilares, com as poses e os objetos na mão (2º e 3º com cópias do avatar).
+- [x] [Claude] Menos partículas na Floresta Encantada, nos Reinos Nórdicos e na Floresta dos Yokais.
+- [x] [Claude] Na Floresta dos Yokais só toca a música.
+- [x] [Claude] Cena da fusão na janela: fotos tremendo, batida, chance subindo, elogio, e a lista volta com a criatura nova.
+- [x] [Claude] Adiantar a cena com toques e fechar a janela no meio: nada se perde, e a janela reabre normal.
+- [x] [Claude] A roleta do ovo continua com os anéis, brilhos e confete.
+- [x] [Claude] Os 7 caixotes novos: rachaduras, pedaços caindo, quebra e balões com dinheiro, Velocidade e diamantes.
+- [x] [Claude] Criatura de região anterior não causa dano e abre o aviso; a da região e a de uma mais avançada quebram.
+- [x] [Claude] Com 14 caixotes no mapa, 60 quadros por segundo no computador.
+- [x] [Claude] Prêmio do caixote 30% maior em dinheiro e Velocidade, com os mesmos diamantes.
+- [x] [Claude] "Melhor seguidor" tira a melhor da mochila, põe no slot e ela passa a seguir.
+- [x] [Claude] Dano nas janelas Criaturas, Índice e Troca, e fotos na lista da Troca.
+- [ ] [Você] A gaveta de criatura fraca durante uma fuga, e o som dela.
+- [ ] [Você] A aparência dos 7 caixotes e os sons deles.
+- [ ] [Você] Os caixotes no celular: quadros por segundo e tamanho dos balões.
+- [ ] [2+] Dois jogadores no mesmo caixote: os dois veem as rachaduras, e cada um só os seus balões.
+- [ ] [Você] Os sons e o ritmo da cena da fusão, e a cena no celular.
+- [ ] [Você] As poses do pódio e a quantidade de partículas.
+- [ ] [2+] O pódio com três jogadores de verdade, com avatares de tamanhos diferentes.
+
+## Pedidos dos testadores (28/12/2026)
+- [x] [Claude] Bastão com 2 jogadores: distâncias, lados e corrida a 43 e 80 studs/s.
+- [x] [Claude] Códigos do playtest, com o save parado no momento do primeiro código.
+- [x] [Claude] No modo de teste, a troca aberta fecha, as novas são recusadas e uma compra só é entregue na próxima visita.
+- [x] [Claude] A troca acontece 5 segundos depois de os dois confirmarem.
+- [x] [Claude] O dano salta do caixote a cada golpe.
+- [ ] [2+] O bastão está justo para quem bate e para quem apanha, pela internet.
+- [ ] [Você] O botão Cheat e o aviso do modo de teste no celular.
+- [ ] [Você] O aviso da Fúria e o do Eclipse por 5 segundos dão tempo de ler.
+
+## Bastão, esteira e destaque (28/12/2026)
+- [x] [Claude] A barra de recarga do bastão só aparece depois do golpe, fica abaixo da barra da lanterna e some quando enche.
+- [x] [Claude] Ritmo da esteira: acertando tudo, o Divino chega em 28 segundos; errar ou apertar sem parar derruba a barra.
+- [x] [Claude] O servidor recusa acertos mais rápidos que o ritmo.
+- [x] [Claude] O destaque troca quando a criatura mais rara muda e esvazia quando não há nenhuma.
+- [x] [Claude] Defesa: o bastão cruza na frente do rosto, parado e correndo, com as pernas no passo.
+- [ ] [2+] Defesa: levar um golpe de verdade e ver o corpo recuar e devolver.
+- [x] [Claude] Coleta Automática no tutorial: o botão só fica azul depois do passo de coletar, já coletando sozinho.
+- [x] [Claude] Botão de defender: escudo, dica do mouse e relógio da recarga.
+- [x] [Claude] Aura da esteira: cinco níveis, vista pelos dois jogadores, some ao zerar.
+- [ ] [Você] Aura e botão de defender no celular: aparência e fluidez.
+- [ ] [Você] Ritmo: dificuldade, sons e aparência, com alguém jogando de verdade.
+- [ ] [Você] Ritmo no celular: tocar na tela, o botão de pular e sair andando.
+- [ ] [2+] O destaque de um jogador visto por outro.
+
+## Ovo rachado, cenários e portais (28/12/2026)
+- [x] [Claude] O ovo aguenta 5 quedas e racha na sexta, com o balão vermelho; o ninho fica vazio.
+- [ ] [2+] O ovo racha com quedas de jogadores diferentes, e os dois veem o balão.
+- [ ] [Claude] A conta de quedas zera quando o ovo volta ao ninho.
+- [ ] [Claude] O balão dos prêmios do caixote continua igual.
+- [x] [Claude] Índice com o cenário atrás do nome de cada região; Criaturas com o cenário e o nome da região.
+- [x] [Claude] Placar da tela com "/s"; mural novo; portais no lugar das faixas com o nome.
+- [ ] [2+] O mural com vários jogadores: fotos, nomes e medalhas.
+- [ ] [Você] Portais, mural e janelas no celular: aparência e fluidez.
+- [ ] [Você] O som do ovo rachando.
+
+## Ovos e ninhos das regiões (28/12/2026)
+- [x] [Claude] Os 7 ninhos e os 42 ovos (7 regiões, 6 raridades) aparecem no corredor, maiores e mais enfeitados a cada raridade.
+- [x] [Claude] Pegar, derrubar e devolver ao ninho; o ovo na mão, na barra de itens e no templo, com a aura.
+- [x] [Claude] A noite renova os ovos e o ovo do templo choca normalmente.
+- [x] [Claude] Os caixotes continuam rachando e quebrando.
+- [x] [Claude] Fúria e Eclipse: os ovos melhorados trocam de aparência e voltam ao normal no fim.
+- [ ] [Você] Aparência de cada ovo e ninho.
+- [ ] [Você] Fluidez no celular, com um templo cheio de ovos raros.
+- [ ] [2+] O ovo na mão de um jogador, visto por outro correndo.
+
+## Modificador nos ovos e chances maiores (28/12/2026)
+- [x] [Claude] O ovo com modificador tem o mesmo efeito da criatura, sem a pedra em cima, no ninho, na mão, na barra de itens e no templo.
+- [x] [Claude] A janela Chances mostra os valores novos.
+- [ ] [Claude] `luau tests/run.luau` com as chances novas.
+- [ ] [Você] Aparência dos ovos com modificador.
+- [ ] [Você] Ritmo do jogo com as chances novas.
+
+## Volume e câmera das cenas (28/12/2026)
+- [x] [Claude] Cena de entrada: a rachadura inteira na tela, do começo ao lançamento do raio.
+- [x] [Claude] Sons da entrada e da Fúria no nível dos outros sons do jogo, medidos no Studio.
+- [ ] [Você] Ouvir as duas cenas: volume bom?
+
 ## Antes do lançamento
+- [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.
 - [ ] [2+] A etiqueta VIP no chat, vista por outro jogador.

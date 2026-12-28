@@ -8,6 +8,8 @@ local Workspace = game:GetService("Workspace")
 
 local SoundConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("SoundConfig"))
 
+local SoundMixer = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("SoundMixer"))
+
 local RED = Color3.fromRGB(255, 50, 40)
 
 local EffectParts = {}
@@ -76,6 +78,7 @@ end
 function EffectParts.sound(position: Vector3, id: string, volume: number, pitch: number, skip: number?)
 	local sound = Instance.new("Sound")
 	sound.SoundId = id
+	sound.SoundGroup = SoundMixer.groups.effects
 	sound.Volume = volume
 	sound.PlaybackSpeed = pitch
 	sound.RollOffMaxDistance = 90

@@ -8,6 +8,7 @@ local EventConfig = require(Shared.Config.EventConfig)
 local Format = require(Shared.Format)
 local Types = require(Shared.Types)
 
+local EventScene = require(script.Parent.Parent:WaitForChild("World"):WaitForChild("EventScene"))
 local EventNotice = require(script.Parent:WaitForChild("EventNotice"))
 local Hud = require(script.Parent.Hud)
 
@@ -26,7 +27,16 @@ end
 
 function EventBanner.set(new: Types.EventStatus)
 	status = new
-	EventNotice.set(if new.active then new.id else nil)
+	if new.active then
+		-- O aviso espera a cena acabar.
+		EventScene.whenDone(function()
+			if status == new then
+				EventNotice.set(new.id)
+			end
+		end)
+	else
+		EventNotice.set(nil)
+	end
 	EventBanner.tick()
 end
 

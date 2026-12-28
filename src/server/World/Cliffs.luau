@@ -2,6 +2,7 @@
 -- Penhascos em degraus no lugar de paredes lisas. Sempre iguais: o sorteio parte de CliffConfig.seed.
 --
 -- `frame` fica no pé da parede, no meio dela: X ao longo da parede, Z positivo para dentro da rocha.
+local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local CliffConfig = require(ReplicatedStorage.Shared.Config.CliffConfig)
@@ -16,11 +17,13 @@ local FOAM = Color3.fromRGB(240, 252, 255)
 -- Ponta do trecho que faz uma quina para fora: os degraus de cima começam mais longe dela.
 -- `side` é -1 ou 1 (ponta do X negativo ou positivo) e `gap`, um recuo a mais.
 export type Corner = { side: number, gap: number }
-export type Clear = { position: Vector3, radius: number } -- sem plantas no pé da parede
+-- Sem plantas no pé da parede e, com `ledges`, também nos degraus.
+export type Clear = { position: Vector3, radius: number, ledges: boolean? }
 
 local Cliffs = {}
 
 local random = Random.new(CliffConfig.seed)
+local tops: { { number } } = {} -- x, z, giro, largura, fundo e altura de cada degrau
 
 local function between(range: { number }): number
 	return random:NextNumber(range[1], range[2])
@@ -47,7 +50,21 @@ local function part(parent: Instance, name: string, size: Vector3, cframe: CFram
 	return item
 end
 
-local function buildColumn(folder: Instance, frame: CFrame, theme: CliffConfig.Theme, tier: number, x: number, width: number)
+local function round(value: number): number
+	return math.round(value * 100) / 100
+end
+
+local function isClear(position: Vector3, clear: { Clear }?, onLedge: boolean): boolean
+	local flat = position * Vector3.new(1, 0, 1)
+	for _, zone in clear or {} do
+		if (zone.ledges or not onLedge) and (zone.position - flat).Magnitude < zone.radius then
+			return false
+		end
+	end
+	return true
+end
+
+local function buildColumn(folder: Instance, frame: CFrame, theme: CliffConfig.Theme, tier: number, x: number, width: number, clear: { Clear }?)
 	local tiers = CliffConfig.tiers
 	local step, above = tiers[tier], tiers[tier + 1]
 	local bottom = if tier == 1 then -1 else tiers[tier - 1].top - CliffConfig.topJitter - SINK
@@ -90,6 +107,16 @@ local function buildColumn(folder: Instance, frame: CFrame, theme: CliffConfig.T
 		capColor,
 		false
 	)
+	local middle = column * CFrame.new(0, 0, (depth - overhang) / 2)
+	local _, yaw = middle:ToOrientation()
+	table.insert(tops, {
+		round(middle.X),
+		round(middle.Z),
+		round(yaw),
+		round(width + 1.4),
+		round(depth + overhang),
+		round(top + capHeight - 0.4),
+	})
 	for _ = 1, random:NextInteger(1, CliffConfig.drips) do
 		local size = Vector3.new(random:NextNumber(1, 2.8), between(CliffConfig.dripLength), overhang + 0.3)
 		local limit = (width - size.X) / 2
@@ -101,21 +128,18 @@ local function buildColumn(folder: Instance, frame: CFrame, theme: CliffConfig.T
 	if above then
 		if random:NextNumber() < CliffConfig.ledgeChance then
 			local spot = ground * CFrame.new(random:NextNumber(-0.3, 0.3) * width, 0, 2.4)
-			Flora.build(pick(theme.bushes), folder, spot, random:NextNumber(4, 6.5), theme, random)
+			local kind, size = pick(theme.bushes), random:NextNumber(4, 6.5)
+			if isClear(spot.Position, clear, true) then
+				Flora.build(kind, folder, spot, size, theme, random)
+			end
 		end
 	elseif random:NextNumber() < CliffConfig.treeChance then
 		local spot = ground * CFrame.new(random:NextNumber(-0.2, 0.2) * width, 0, random:NextNumber(3.5, 7))
-		Flora.build(pick(theme.trees), folder, spot, random:NextNumber(11, 17), theme, random)
-	end
-end
-
-local function isClear(position: Vector3, clear: { Clear }?): boolean
-	for _, zone in clear or {} do
-		if (zone.position - position).Magnitude < zone.radius then
-			return false
+		local kind, size = pick(theme.trees), random:NextNumber(11, 17)
+		if isClear(spot.Position, clear, true) then
+			Flora.build(kind, folder, spot, size, theme, random)
 		end
 	end
-	return true
 end
 
 function Cliffs.build(parent: Instance, name: string, frame: CFrame, length: number, theme: CliffConfig.Theme, clear: { Clear }?, corner: Corner?)
@@ -162,10 +186,10 @@ function Cliffs.build(parent: Instance, name: string, frame: CFrame, length: num
 			if left - width < CliffConfig.columnWidth[1] then
 				width = if left > CliffConfig.columnWidth[2] then left / 2 else left
 			end
-			buildColumn(folder, frame, theme, tier, x + width / 2, width)
-			if tier == 1 and random:NextNumber() < CliffConfig.footChance then
+			buildColumn(folder, frame, theme, tier, x + width / 2, width, clear)
+			if tier == 1 and random:NextNumber() < (theme.footChance or CliffConfig.footChance) then
 				local spot = frame * CFrame.new(x + width / 2, 0, -0.6)
-				if isClear(spot.Position, clear) then
+				if isClear(spot.Position, clear, false) then
 					Flora.build(pick(theme.bushes), folder, spot, random:NextNumber(3.5, 5), theme, random)
 				end
 			end
@@ -222,6 +246,19 @@ function Cliffs.buildWaterfall(parent: Instance, frame: CFrame, theme: CliffConf
 	source.Transparency = 1
 	mist.Parent = source
 	folder.Parent = parent
+end
+
+-- A altura de cada degrau já montado.
+function Cliffs.encodeTops(): string
+	return HttpService:JSONEncode(tops)
+end
+
+-- Para client/Life apoiar os enfeites nos degraus. Depois de todos os penhascos.
+function Cliffs.publishTops()
+	local value = Instance.new("StringValue")
+	value.Name = "CliffTops"
+	value.Value = Cliffs.encodeTops()
+	value.Parent = ReplicatedStorage
 end
 
 return Cliffs

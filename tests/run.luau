@@ -1,10 +1,14 @@
 -- Testes das regras puras, fora do Studio. Uso: luau tests/run.luau
 local AmuletConfig = require("../src/shared/Config/AmuletConfig")
+local AnimationConfig = require("../src/shared/Config/AnimationConfig")
+local BatMath = require("../src/shared/BatMath")
 local BossConfig = require("../src/shared/Config/BossConfig")
 local BossMath = require("../src/shared/BossMath")
+local CheatCode = require("../src/shared/CheatCode")
 local CreatureConfig = require("../src/shared/Config/CreatureConfig")
 local EconomyConfig = require("../src/shared/Config/EconomyConfig")
 local EggConfig = require("../src/shared/Config/EggConfig")
+local EventConfig = require("../src/shared/Config/EventConfig")
 local Format = require("../src/shared/Format")
 local Formulas = require("../src/shared/Formulas")
 local GuardianConfig = require("../src/shared/Config/GuardianConfig")
@@ -16,6 +20,8 @@ local PrizeText = require("../src/shared/PrizeText")
 local CombatConfig = require("../src/shared/Config/CombatConfig")
 local RebirthConfig = require("../src/shared/Config/RebirthConfig")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
+local RhythmConfig = require("../src/shared/Config/RhythmConfig")
+local RhythmMath = require("../src/shared/RhythmMath")
 local RewardConfig = require("../src/shared/Config/RewardConfig")
 local SpeedConfig = require("../src/shared/Config/SpeedConfig")
 local Settlement = require("../src/server/Data/Settlement")
@@ -39,6 +45,32 @@ end
 local function near(actual, expected, tolerance)
 	assert(math.abs(actual - expected) <= (tolerance or 1e-9), `esperado {expected}, veio {actual}`)
 end
+
+test("Eclipse: em toda região dá para buscar qualquer ovo e voltar à luz com 2 s de óleo de sobra", function()
+	local eclipse = EventConfig.eclipse
+	for regionId, region in RegionConfig do
+		local speed = Formulas.walkSpeed(SpeedConfig.walkPoints[regionId].velocidade)
+		local reach = (eclipse.oilSeconds - 2) * speed
+		local side = if region.eggSide == "Left" then -1 else 1
+		local guardianZ = -((regionId - 1) * WorldConfig.regionLength + WorldConfig.guardianOffsetInRegion)
+		for index = 1, region.eggCount do
+			local angle = math.rad(((index - 1) / (region.eggCount - 1) - 0.5) * WorldConfig.eggArcDegrees)
+			local x = side * WorldConfig.guardianSideOffset + math.sin(angle) * WorldConfig.eggRadius
+			local z = guardianZ + math.cos(angle) * WorldConfig.eggRadius
+			local nearest = -z -- a praça
+			if regionId > 1 then
+				for _, lamp in eclipse.lamps do
+					local home = -lamp.z - eclipse.lampDistance
+					if home <= reach then
+						nearest = math.min(nearest, math.sqrt((lamp.x - x) ^ 2 + (lamp.z - z) ^ 2) - eclipse.lampDistance)
+					end
+				end
+			end
+			local left = eclipse.oilSeconds - EggConfig.pickupHoldSeconds - 2 * nearest / speed
+			assert(left >= 2, `região {regionId}, ovo {index}: sobram {left} s`)
+		end
+	end
+end)
 
 test("cada compra de slots tem um templo, e os slots do passe cabem sem se sobrepor", function()
 	for stage = 1, #EconomyConfig.slotUpgrades + 1 do
@@ -262,11 +294,20 @@ end)
 test("chance da criatura multiplica raridade, modificador e qualidade", function()
 	local creature: any =
 		{ kind = "creature", id = "a", creatureId = "unicornio", regionId = 1, rarity = "Mítico", modifier = "Divino", quality = "Imaculado" }
-	near(1 / Formulas.creatureChance(creature) :: number, 20_000_000, 1)
-	near(1 / Formulas.chanceBeforeQuality(creature) :: number, 200_000, 1)
+	near(1 / Formulas.creatureChance(creature) :: number, 1_000_000, 1)
+	near(1 / Formulas.chanceBeforeQuality(creature) :: number, 20_000, 1)
 	creature.creatureId = "fenix_celestial"
 	assert(Formulas.creatureChance(creature) == nil)
 	assert(Formulas.chanceBeforeQuality(creature) == nil)
+
+	-- A contagem na tela começa em 1, nunca desce e para no número exato.
+	assert(Formulas.countUp(150, 0) == 1 and Formulas.countUp(150, 1) == 150)
+	local last = 0
+	for step = 0, 100 do
+		local value = Formulas.countUp(57_000, step / 100)
+		assert(value >= last and value <= 57_000)
+		last = value
+	end
 
 	-- Somando tudo o que os ovos de uma região podem dar, chega a 100%.
 	local total = 0
@@ -425,6 +466,33 @@ test("caixote: Comum da região leva 15 s; mais forte, menos", function()
 	near(Formulas.crateDamage(1000), 100)
 end)
 
+test("caixote só quebra com criatura da região dele ou mais avançada", function()
+	assert(not Formulas.canAttackCrate(1, 2) and Formulas.canAttackCrate(2, 2) and Formulas.canAttackCrate(7, 2))
+end)
+
+test("melhor seguidor: maior multiplicador e, no empate, maior dano", function()
+	local function creature(id: string, regionId: number, rarity: string, quality: string, slot: number?)
+		return {
+			kind = "creature" :: "creature",
+			id = id,
+			creatureId = id,
+			regionId = regionId,
+			rarity = rarity,
+			modifier = "Nenhum",
+			quality = quality,
+			slot = slot,
+		}
+	end
+	assert(Formulas.bestFollower({}, nil) == nil)
+	local items: { [string]: any } = { a = creature("a", 1, "Mítico", "Normal", 1), b = creature("b", 5, "Comum", "Normal") }
+	assert((Formulas.bestFollower(items, "a") :: any).id == "b")
+	items.c = creature("c", 5, "Comum", "Perfeito")
+	assert((Formulas.bestFollower(items, "b") :: any).id == "c")
+	items.d = creature("d", 5, "Comum", "Perfeito")
+	assert((Formulas.bestFollower(items, "d") :: any).id == "d")
+	assert((Formulas.bestFollower(items, "c") :: any).id == "c")
+end)
+
 test("prêmio do caixote cresce com a região", function()
 	local previousMoney, previousGain = 0, 0
 	for regionId in RegionConfig do
@@ -487,6 +555,9 @@ test("todo prêmio tem texto e raridade válida", function()
 end)
 
 test("tutorial avança e volta conforme o estado do jogador", function()
+	for step, automatic in { steal = false, hatch = false, collect = false, upgrade = true, train = true, done = true } do
+		assert(Formulas.collectsAlone(true, step) == automatic and not Formulas.collectsAlone(false, step))
+	end
 	local data = { tutorialStep = "steal", money = 0, pendingMoney = 0, slotCount = 2, items = {} }
 	local function expect(step, eggState, trained)
 		data.tutorialStep = Formulas.nextTutorialStep(data, eggState, trained or 0)
@@ -1016,8 +1087,63 @@ test("troca: falha, queda ou saída em qualquer gravação não some nem duplica
 	end
 end)
 
+test("bastão: alcance e direção do golpe", function()
+	local look = { X = 0, Y = 0, Z = -1 }
+	local function reaches(distance, degrees, height)
+		local angle = math.rad(degrees)
+		local offset = { X = math.sin(angle) * distance, Y = height or 0, Z = -math.cos(angle) * distance }
+		return BatMath.getReach(look, offset) ~= nil
+	end
+	assert(reaches(8.9, 0) and reaches(8.9, 115) and reaches(8.9, -115) and reaches(3.9, 180) and reaches(6, 0, 6))
+	assert(not reaches(9.1, 0) and not reaches(8.9, 125) and not reaches(4.1, 180) and not reaches(6, 0, 8))
+	-- O arco de luz que o jogador vê, mais meio corpo do alvo.
+	for _, swing in AnimationConfig.swings do
+		assert(CombatConfig.batRange >= swing.arc.radius + 1.5)
+	end
+end)
+
+test("ritmo da esteira: níveis, tempo e erros", function()
+	local function play(hit)
+		local meter, seconds = 0, 0
+		while RhythmMath.multiplier(meter) < 5 do
+			seconds += RhythmMath.interval(meter)
+			meter = RhythmMath.apply(meter, hit)
+			assert(seconds < 60)
+		end
+		return seconds
+	end
+	local perfect, good = play("perfect"), play("good")
+	assert(perfect > 25 and perfect < 32 and good > perfect and good < 42)
+	assert(RhythmMath.multiplier(0) == 1 and RhythmMath.multiplier(1) == 5)
+	assert(RhythmMath.apply(0, "miss") == 0 and RhythmMath.apply(1, "perfect") == 1)
+	-- Um erro no topo não tira mais que um nível.
+	assert(RhythmMath.level(RhythmMath.apply(1, "miss")) >= #RhythmConfig.levels - 1)
+	assert(RhythmMath.judge(0.05) == "perfect" and RhythmMath.judge(-0.15) == "good" and RhythmMath.judge(0.2) == nil)
+	-- Dois tênis nunca aceitam o mesmo toque.
+	assert(RhythmConfig.interval.fast > RhythmConfig.goodSeconds * 2)
+end)
+
+test("códigos do playtest: leitura", function()
+	local function check(text, kind, value, name)
+		local code = CheatCode.parse(text)
+		assert(code and code.kind == kind and code.value == value and code.playerName == name, text)
+	end
+	check("dinheiro 1000000", "money", 1000000)
+	check("  Dinheiro   1.5M ", "money", 1500000)
+	check("dinheiro 1,5m", "money", 1500000)
+	check("DINHEIRO 1.000.000", "money", 1000000)
+	check("velocidade 5K", "velocidade", 5000)
+	check("diamante 1", "diamonds", 1)
+	check("diamantes 100", "diamonds", 100)
+	check("rachar 2", "hatch", 2)
+	check("rachar 2 Nome Dele", "hatch", 2, "Nome Dele")
+	for _, text in { "", "dinheiro", "dinheiro -5", "dinheiro 0", "dinheiro 1x", "dinheiro nan", "dinheiro inf", "dinheiro 1..2k", "evento 1", "dinheiro 5 Nome" } do
+		assert(CheatCode.parse(text) == nil, text)
+	end
+end)
+
 test("troca: limites da configuração", function()
-	assert(TradeConfig.maxOffer == 6 and TradeConfig.countdownSeconds == 10 and TradeConfig.regionsAhead == 1)
+	assert(TradeConfig.maxOffer == 6 and TradeConfig.countdownSeconds == 5 and TradeConfig.regionsAhead == 1)
 end)
 
 print(`{passed} passaram, {failed} falharam`)

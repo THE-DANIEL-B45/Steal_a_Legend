@@ -1,5 +1,6 @@
 --!strict
--- Quem chega perto da própria esteira sobe nela e corre no lugar, de frente para o painel, até pular.
+-- Quem chega perto da própria esteira sobe nela e corre no lugar, de frente para o painel, até andar.
+-- O pulo é o toque do jogo de ritmo (UI/Rhythm); sem ele na tela, também tira o jogador da esteira.
 -- Só mexe no personagem local; o servidor confere sozinho quem está em cima da esteira.
 -- Também diz a TreadmillMotion quais esteiras estão em uso, de qualquer jogador, e garante que os outros apareçam correndo.
 local Players = game:GetService("Players")
@@ -8,6 +9,7 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
+local RhythmConfig = require(Config:WaitForChild("RhythmConfig"))
 local SceneryConfig = require(Config:WaitForChild("SceneryConfig"))
 local SoundConfig = require(Config:WaitForChild("SoundConfig"))
 local GameSounds = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("GameSounds"))
@@ -31,6 +33,10 @@ local exitUntil = 0
 local nextStepAt = 0
 local random = Random.new()
 local exitDirection = Vector3.zero
+local onJump: (() -> ())?
+local wasJumping = false
+local canWalkOff = false -- só depois de soltar as teclas com que subiu
+local walkingSince: number?
 local othersTracks: { [Humanoid]: AnimationTrack } = {}
 
 local function getBody(owner: Player): (Humanoid?, BasePart?)
@@ -75,6 +81,7 @@ local function stop()
 	local current = run
 	run = nil
 	armed = false
+	walkingSince = nil
 	if current then
 		if current.track then
 			current.track:Stop(0.15)
@@ -91,6 +98,7 @@ local function start(belt: BasePart, humanoid: Humanoid, root: BasePart)
 		height += 2 -- no R6, HipHeight não conta as pernas
 	end
 	humanoid.AutoRotate = false
+	canWalkOff = false
 	run = {
 		humanoid = humanoid,
 		root = root,
@@ -139,21 +147,45 @@ local function update()
 	root.AssemblyAngularVelocity = Vector3.zero
 end
 
--- Passos, só para quem corre.
+-- Passos, só para quem corre. No jogo de ritmo, é ele que os toca.
 local function step()
-	if run and os.clock() >= nextStepAt then
+	if run and not onJump and os.clock() >= nextStepAt then
 		nextStepAt = os.clock() + SoundConfig.stepSeconds
 		GameSounds.play("step", random:NextNumber())
 	end
 end
 
--- Depois dos controles, para as teclas de andar não tirarem o jogador da esteira.
+-- Segurando para andar por um instante, o jogador sai.
+local function checkWalkOff(walking: boolean)
+	if not walking then
+		canWalkOff = true
+		walkingSince = nil
+	elseif canWalkOff then
+		walkingSince = walkingSince or os.clock()
+		if os.clock() - (walkingSince :: number) >= RhythmConfig.walkOffSeconds then
+			stop()
+		end
+	end
+end
+
+-- Depois dos controles, para um toque nas teclas de andar não tirar o jogador da esteira.
 local function control()
 	local humanoid = getBody(player)
 	if not humanoid then
 		return
 	elseif run then
+		local jumping = humanoid.Jump
+		if onJump then
+			humanoid.Jump = false
+			if jumping and not wasJumping then
+				onJump()
+			end
+		end
+		wasJumping = jumping
+		-- Aqui ainda está a direção que os controles pediram neste quadro.
+		local walking = humanoid.MoveDirection.Magnitude > 0.5
 		humanoid:Move(Vector3.zero)
+		checkWalkOff(walking)
 	elseif os.clock() < exitUntil and humanoid.MoveDirection.Magnitude < 0.1 then
 		humanoid:Move(exitDirection)
 	end
@@ -216,6 +248,24 @@ local function animate(deltaTime: number)
 	end
 	showOthersRunning(running)
 	TreadmillMotion.update(map, inUse, deltaTime)
+end
+
+function TreadmillRun.isRunning(): boolean
+	return run ~= nil
+end
+
+-- `callback` recebe o pulo no lugar da saída. nil = o pulo volta a sair.
+function TreadmillRun.setOnJump(callback: (() -> ())?)
+	onJump = callback
+	wasJumping = true -- um pulo que já vinha não conta
+end
+
+-- Velocidade da animação de correr.
+function TreadmillRun.setPace(pace: number)
+	local track = run and run.track
+	if track and math.abs(track.Speed - SceneryConfig.runAnimationSpeed * pace) > 0.01 then
+		track:AdjustSpeed(SceneryConfig.runAnimationSpeed * pace)
+	end
 end
 
 -- O jogador está ganhando Velocidade na própria esteira?

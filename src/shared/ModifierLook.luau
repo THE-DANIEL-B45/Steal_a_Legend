@@ -1,6 +1,6 @@
 --!strict
 -- Aplica a aparência de um modificador (ModifierLookConfig) a uma criatura já montada, de blocos ou
--- da artista. Os efeitos ficam dentro do modelo, então ScaleTo e PivotTo valem para eles também.
+-- da artista, ou a um ovo. Os efeitos ficam dentro do modelo, então ScaleTo e PivotTo valem para eles também.
 local ModifierLookConfig = require(script.Parent.Config.ModifierLookConfig)
 
 local TEXTURES = {
@@ -62,7 +62,7 @@ local function addParticles(config: ModifierLookConfig.Particles, parent: BasePa
 end
 
 -- Um anel de quatro feixes, que aparece de qualquer ângulo.
-local function addHalo(color: Color3, model: Model)
+local function addHalo(color: Color3, model: Model, centered: boolean?)
 	local highest: BasePart?, top = nil, -math.huge
 	for _, part in model:GetChildren() do
 		if part:IsA("BasePart") and part.Transparency < 1 then
@@ -80,10 +80,11 @@ local function addHalo(color: Color3, model: Model)
 	if not highest then
 		return
 	end
+	local middle = if centered then model:GetPivot().Position else highest.Position
 	local halo = addPart(
 		"Halo",
 		Vector3.one * 0.2,
-		CFrame.new(highest.Position.X, top + HALO_HEIGHT, highest.Position.Z),
+		CFrame.new(middle.X, top + HALO_HEIGHT, middle.Z),
 		model
 	)
 	-- Nas criaturas animadas, a auréola acompanha a cabeça (client/World/CreatureAnimator).
@@ -117,8 +118,8 @@ local function addHalo(color: Color3, model: Model)
 	end
 end
 
--- Só as cores, sem luz, partículas nem contorno: para as fotos.
-function ModifierLook.paint(model: Model, modifier: string?)
+-- Só as cores, sem luz, partículas nem contorno: para as fotos e para o que gira em volta dos ovos.
+function ModifierLook.paint(model: Instance, modifier: string?)
 	local look = modifier and ModifierLookConfig[modifier]
 	if not look then
 		return
@@ -135,7 +136,8 @@ function ModifierLook.paint(model: Model, modifier: string?)
 	end
 end
 
-function ModifierLook.apply(model: Model, modifier: string?)
+-- `centered`: a auréola fica no meio do modelo (ovos), e não sobre a peça mais alta, que nas criaturas é a cabeça.
+function ModifierLook.apply(model: Model, modifier: string?, centered: boolean?)
 	local look = modifier and ModifierLookConfig[modifier]
 	if not look then
 		return
@@ -165,7 +167,7 @@ function ModifierLook.apply(model: Model, modifier: string?)
 		highlight.Parent = model
 	end
 	if look.halo then
-		addHalo(look.halo, model)
+		addHalo(look.halo, model, centered)
 	end
 end
 

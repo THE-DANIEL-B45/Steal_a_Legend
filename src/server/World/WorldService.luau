@@ -4,6 +4,7 @@
 --
 -- Eixos: a linha segura fica em Z = 0. A praça ocupa Z positivo e o corredor, Z negativo.
 -- O chão fica em Y = 0. Para quem entra no corredor, esquerda é X negativo.
+local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -18,7 +19,9 @@ local StoreConfig = require(Config.StoreConfig)
 local TextStyle = require(ReplicatedStorage.Shared.TextStyle)
 local WorldConfig = require(Config.WorldConfig)
 
+local BoardFrame = require(script.Parent.BoardFrame)
 local Cliffs = require(script.Parent.Cliffs)
+local PodiumPillars = require(script.Parent.PodiumPillars)
 local Scenery = require(script.Parent.Scenery)
 local slotLayout = require(script.Parent.slotLayout)
 
@@ -31,6 +34,7 @@ local COLORS = {
 	plaza = Color3.fromRGB(84, 151, 34), -- a cor média da grama
 	temple = Color3.fromRGB(235, 226, 200),
 	slot = Color3.fromRGB(120, 170, 220),
+	showcase = Color3.fromRGB(150, 85, 230),
 	treadmill = Color3.fromRGB(50, 50, 55),
 	collect = Color3.fromRGB(60, 200, 80),
 	autoCollect = { -- de baixo para cima
@@ -44,15 +48,6 @@ local COLORS = {
 	nest = Color3.fromRGB(110, 80, 50),
 	guardianNest = Color3.fromRGB(120, 50, 50),
 	night = Color3.fromRGB(30, 30, 60),
-	regions = {
-		Color3.fromRGB(86, 140, 80), -- Floresta Encantada
-		Color3.fromRGB(200, 180, 130), -- Labirinto de Creta
-		Color3.fromRGB(105, 60, 55), -- Forja Vulcânica
-		Color3.fromRGB(60, 130, 150), -- Atlantis
-		Color3.fromRGB(205, 220, 235), -- Reinos Nórdicos
-		Color3.fromRGB(230, 170, 85), -- Deserto Egípcio
-		Color3.fromRGB(190, 130, 155), -- Floresta dos Yokais
-	},
 }
 
 -- Medidas dentro da base: X para a direita, Z negativo para a frente (corredor).
@@ -82,6 +77,10 @@ local SIGN_OFFSETS = {
 	TreadmillSign = CFrame.new(-15, 0, -17.6) * CFrame.Angles(0, -math.pi / 2, 0),
 	TempleSign = CFrame.new(9 * SCALE, 0, -11.94 * SCALE),
 }
+-- Slot de destaque, na frente do pátio e do lado do botão de coleta: à direita de quem sai do templo.
+local SHOWCASE_OFFSET = CFrame.new(12, 0, -36)
+local SHOWCASE_STEP = Vector3.new(7.4, 1, 7.4) -- degrau embaixo dele
+local SHOWCASE_FRAME = "PassFrame6" -- a moldura roxa dos slots do passe
 local TREADMILL_SIGN_ART = CFrame.new(-9 * SCALE, 0, -11.94 * SCALE) -- onde ela está no modelo
 -- Foto e nome do dono acima da entrada, por estágio do templo.
 local OWNER_SIZE = Vector2.new(10, 6.5) * SCALE
@@ -89,15 +88,8 @@ local OWNER_HEIGHTS = { 16, 16, 18, 17.5, 17.5, 17.5 }
 local OWNER_Z = -12 * SCALE
 -- Placar de Velocidade, na parede da frente, à esquerda da entrada do corredor, e o pódio diante dele.
 local BOARD_SIZE = Vector3.new(24, 18, 1)
-local BOARD_POSITION = Vector3.new(-81, 11, 0.5) -- acima da cabeça de quem está no pódio
-local BOARD_POST = 1.6
+local BOARD_POSITION = Vector3.new(-81, 18, 0.5) -- acima da cabeça de quem está no pódio
 local PODIUM_Z = 6
-local PODIUM_STEPS = { -- 1º, 2º e 3º
-	{ x = 0, height = 3 },
-	{ x = -7, height = 2 },
-	{ x = 7, height = 1.2 },
-}
-local PODIUM_WIDTH = 6
 
 -- As três lojas, encostadas na parede da frente. O modelo fica de frente para a praça.
 type Shop = {
@@ -140,7 +132,7 @@ local SHOPS: { Shop } = {
 }
 -- Pedras da praça: sorteadas sempre iguais, longe do caminho do corredor, das lojas e do pódio.
 local ROCK_SEED = 7
-local ROCK_AREA = { minZ = 15, maxZ = 37, clearHalfWidth = 50, wallMargin = 4, spacing = 9 }
+local ROCK_AREA = { minZ = 15, maxZ = 29, clearHalfWidth = 50, wallMargin = 4, spacing = 9 }
 local SHOP_Z = 5
 local SHOP_SIZE = Vector3.new(10.5, 9, 7.5) -- colisão; a borda do estrado fica de fora
 local SHOP_TITLE_HEIGHT = 14.5
@@ -149,6 +141,7 @@ type Base = {
 	model: Model,
 	center: CFrame,
 	slots: { BasePart }, -- só os abertos ficam no modelo
+	showcase: BasePart, -- slot de destaque: TempleService põe nele a criatura mais rara do dono
 	templeCenter: CFrame, -- origem do templo da artista
 	temple: Folder?, -- estágio atual: modelo, colisão e molduras dos slots
 	templeKey: string?,
@@ -184,24 +177,6 @@ local function block(parent: Instance, name: string, size: Vector3, cframe: CFra
 	part.BottomSurface = Enum.SurfaceType.Smooth
 	part.Parent = parent
 	return part
-end
-
-local function label(part: BasePart, face: Enum.NormalId, text: string): TextLabel
-	local gui = Instance.new("SurfaceGui")
-	gui.Face = face
-	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
-	gui.PixelsPerStud = 20
-	gui.Parent = part
-	local textLabel = Instance.new("TextLabel")
-	textLabel.Size = UDim2.fromScale(1, 1)
-	textLabel.BackgroundTransparency = 1
-	textLabel.TextScaled = true
-	textLabel.Font = Enum.Font.GothamBold
-	textLabel.TextColor3 = Color3.new(1, 1, 1)
-	textLabel.TextStrokeTransparency = 0
-	textLabel.Text = text
-	textLabel.Parent = gui
-	return textLabel
 end
 
 -- Peça invisível de colisão; aparece se o modelo da artista não carregou.
@@ -270,6 +245,15 @@ local function addGrass(part: BasePart)
 	texture.Color3 = Color3.fromRGB(tint[1], tint[2], tint[3])
 end
 
+-- Onde client/Life põe um enfeite grande ou um lago.
+local function getClear(theme: CliffConfig.Theme, startZ: number): { Cliffs.Clear }
+	local clear: { Cliffs.Clear } = {}
+	for _, spot in theme.clear or {} do
+		table.insert(clear, { position = Vector3.new(spot.x, 0, startZ + spot.z), radius = spot.radius, ledges = true })
+	end
+	return clear
+end
+
 local function buildRocks(parent: Instance)
 	local folder = Instance.new("Folder")
 	folder.Name = "Rocks"
@@ -289,6 +273,9 @@ local function buildRocks(parent: Instance)
 			random:NextNumber(ROCK_AREA.minZ, ROCK_AREA.maxZ)
 		)
 		local free = true
+		for _, zone in getClear(CliffConfig.safe, 0) do
+			free = free and (zone.position - position).Magnitude >= zone.radius
+		end
 		for _, other in placed do
 			free = free and (other - position).Magnitude >= ROCK_AREA.spacing
 		end
@@ -311,7 +298,8 @@ local function buildPlaza(parent: Instance)
 	addGrass(floor)
 	buildRocks(parent)
 
-	local clear: { Cliffs.Clear } = { { position = Vector3.new(BOARD_POSITION.X, 0, 0), radius = 16 } }
+	local clear = getClear(CliffConfig.safe, 0)
+	table.insert(clear, { position = Vector3.new(BOARD_POSITION.X, 0, 0), radius = 16 })
 	for _, shop in SHOPS do
 		table.insert(clear, { position = Vector3.new(shop.x, 0, 0), radius = 9 })
 	end
@@ -354,22 +342,8 @@ local function buildPlaza(parent: Instance)
 	end
 
 	board = block(parent, "BoardVelocidade", BOARD_SIZE, CFrame.new(BOARD_POSITION), COLORS.board)
-	-- O penhasco recua em cima: postes seguram o placar.
-	for _, side in { -1, 1 } do
-		local x = BOARD_POSITION.X + side * (BOARD_SIZE.X + BOARD_POST) / 2
-		local size = Vector3.new(BOARD_POST, BOARD_POSITION.Y + BOARD_SIZE.Y + 1, BOARD_POST)
-		block(parent, "BoardPost", size, CFrame.new(x, 0, BOARD_POSITION.Z), COLORS.sign)
-	end
-	for place, step in PODIUM_STEPS do
-		podium[place] = block(
-			parent,
-			`PodiumStep{place}`,
-			Vector3.new(PODIUM_WIDTH, step.height, PODIUM_WIDTH),
-			CFrame.new(BOARD_POSITION.X + step.x, 0, PODIUM_Z),
-			COLORS.board
-		)
-		label(podium[place], Enum.NormalId.Back, `{place}º`)
-	end
+	BoardFrame.build(parent, CFrame.new(BOARD_POSITION.X, 0, BOARD_POSITION.Z), BOARD_SIZE, BOARD_POSITION.Y)
+	podium = PodiumPillars.build(parent, CFrame.new(BOARD_POSITION.X, 0, PODIUM_Z))
 end
 
 -- Manchas rasas mais claras e mais escuras, para o chão não ser uma cor só. Cada tom tem a sua altura, para não piscarem.
@@ -389,16 +363,16 @@ end
 local function buildCorridor(parent: Instance)
 	local width, length = WorldConfig.corridorWidth, WorldConfig.regionLength
 	local height = WorldConfig.wallHeight
-	local bannerWidth = width + (CliffConfig.tiers[2].setback + 3) * 2 -- as pontas entram no penhasco
 
-	for regionId, region in RegionConfig do
+	for regionId in RegionConfig do
 		local folder = Instance.new("Folder")
 		folder.Name = `Region{regionId}`
 		folder.Parent = parent
 
 		local startZ = -(regionId - 1) * length
 		local centerZ = startZ - length / 2
-		local color = COLORS.regions[regionId] or COLORS.plaza
+		local theme = CliffConfig.regions[regionId] or CliffConfig.safe
+		local color = theme.floor or COLORS.plaza
 		local floor = block(
 			folder,
 			"Floor",
@@ -408,9 +382,10 @@ local function buildCorridor(parent: Instance)
 		)
 		if regionId == 1 then
 			addGrass(floor)
-		else
+		elseif theme.patches then
 			buildFloorPatches(folder, centerZ, color, regionId)
 		end
+		local clear = getClear(theme, startZ)
 		for _, side in { -1, 1 } do
 			-- Na última, passa do canto com o penhasco do fundo, para não sobrar uma fresta.
 			local extra = if regionId == #RegionConfig then CliffConfig.depth else 0
@@ -418,19 +393,16 @@ local function buildCorridor(parent: Instance)
 			local frame = CFrame.lookAt(foot, foot - Vector3.xAxis * side)
 			-- Na primeira região, a quina com a praça.
 			local corner = if regionId == 1 then { side = -side, gap = 3.5 } else nil
-			Cliffs.build(folder, "Cliff", frame, length + extra, CliffConfig.regions[regionId] or CliffConfig.safe, nil, corner)
+			Cliffs.build(folder, "Cliff", frame, length + extra, theme, clear, corner)
 		end
-
-		-- Faixa alta com o nome, na entrada da região. Não bloqueia a passagem.
-		-- Na primeira, mais para dentro: a quina com a praça é recuada.
-		local bannerZ = startZ - (if regionId == 1 then 13 else 5)
-		local banner =
-			block(folder, "Banner", Vector3.new(bannerWidth, 8, 1), CFrame.new(0, height - 8, bannerZ), color:Lerp(Color3.new(), 0.6))
-		label(banner, Enum.NormalId.Back, `{regionId}. {region.name}`)
 
 		for index, cframe in WorldService.getEggCFrames(regionId) do
 			local nest = block(folder, `Nest{index}`, Vector3.new(5, 0.2, 5), cframe, COLORS.nest)
 			nest.CanCollide = false
+			-- Só marca o lugar: quem desenha o ninho é client/World/EggNests.
+			nest.Transparency = 1
+			nest:SetAttribute("RegionId", regionId)
+			CollectionService:AddTag(nest, "EggNest")
 		end
 		local guardianNest = block(
 			folder,
@@ -444,12 +416,14 @@ local function buildCorridor(parent: Instance)
 	end
 
 	local endZ = -#RegionConfig * length
+	local lastTheme = CliffConfig.regions[#RegionConfig] or CliffConfig.safe
 	Cliffs.build(
 		parent,
 		"CliffEnd",
 		CFrame.lookAt(Vector3.new(0, 0, endZ), Vector3.zero),
 		width + CliffConfig.depth * 2,
-		CliffConfig.regions[#RegionConfig] or CliffConfig.safe
+		lastTheme,
+		getClear(lastTheme, endZ + length)
 	)
 
 	nightWall = block(
@@ -654,6 +628,13 @@ local function buildBase(parent: Instance, index: number): Base
 		sign.Transparency = 1
 	end
 
+	block(model, "ShowcaseStep", SHOWCASE_STEP, templeCenter * SHOWCASE_OFFSET, COLORS.temple)
+	local showcaseCenter = templeCenter * SHOWCASE_OFFSET * CFrame.new(0, SHOWCASE_STEP.Y, 0)
+	local showcase = block(model, "Showcase", Vector3.new(6, 0.5, 6), showcaseCenter, COLORS.showcase)
+	if Scenery.placePiece("slots", SHOWCASE_FRAME, showcaseCenter, model) then
+		showcase.Transparency = 1
+	end
+
 	local spawnLocation = Instance.new("SpawnLocation")
 	spawnLocation.Name = "Spawn"
 	spawnLocation.Anchored = true
@@ -672,6 +653,7 @@ local function buildBase(parent: Instance, index: number): Base
 		center = center,
 		templeCenter = templeCenter,
 		slots = slots,
+		showcase = showcase,
 		treadmill = block(
 			model,
 			"Treadmill",
@@ -712,6 +694,7 @@ function WorldService.init()
 	map.Name = "Map"
 	buildPlaza(map)
 	buildCorridor(map)
+	Cliffs.publishTops()
 	for index = 1, WorldConfig.baseCount do
 		table.insert(bases, buildBase(map, index))
 	end
@@ -755,6 +738,11 @@ function WorldService.getSlotCFrame(player: Player, slot: number): CFrame?
 	local base = findBase(player)
 	local pad = base and base.slots[slot]
 	return pad and pad.Parent and pad.CFrame * CFrame.new(0, pad.Size.Y / 2, 0)
+end
+
+function WorldService.getShowcaseCFrame(player: Player): CFrame?
+	local base = findBase(player)
+	return base and base.showcase.CFrame * CFrame.new(0, base.showcase.Size.Y / 2, 0)
 end
 
 function WorldService.setTemple(player: Player, slotCount: number, openSlots: number)

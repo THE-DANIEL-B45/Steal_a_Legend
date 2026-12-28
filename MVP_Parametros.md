@@ -31,7 +31,7 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 | Largura do corredor | 120 | Pedido do dono (era 80) [TESTAR] |
 | Comprimento de cada região | 90 | Provisório |
 | Espaço entre bases vizinhas, de centro a centro | 40 | Provisório |
-| Altura da parede da noite e das faixas das regiões | 30 | Provisório |
+| Altura da parede da noite | 30 | Provisório |
 | Distância do meio do corredor ao guardião | 30 | Acompanha a largura do corredor [TESTAR] |
 | Distância do começo da região ao guardião | 58 | Provisório |
 | Distância do guardião a cada ovo | 14, em arco de 200° na frente e nos lados | Provisório |
@@ -65,12 +65,14 @@ Os requisitos subiram junto (eram 200, 1.000, 5.000, 25.000, 120.000 e 600.000),
 ### Raridade (GDD [TESTAR])
 | Raridade | Multiplicador | Chance |
 |---|---|---|
-| Comum | 1 | 55% |
+| Comum | 1 | 48% |
 | Incomum | 1,5 | 25% |
-| Raro | 2 | 12% |
-| Épico | 3,5 | 5% |
-| Lendário | 5 | 2,5% |
-| Mítico | 8 | 0,5% |
+| Raro | 2 | 15% |
+| Épico | 3,5 | 7% |
+| Lendário | 5 | 4% |
+| Mítico | 8 | 1% |
+
+Chances de raridade, modificador e qualidade aumentadas em 28/12/2026, a pedido do dono, porque os testadores acharam difícil demais. Mítico, Lendário, Secreto, Diamante, Divino e Normal são valores dele; os outros completam a conta [TESTAR]. Em média, um ovo rende 43% mais que antes. As simulações de ritmo deste documento são anteriores a isso.
 
 ### Tempo para chocar (`EggConfig.hatchSeconds`, GDD [TESTAR])
 | Região | Comum | Incomum | Raro | Épico | Lendário | Mítico (máximo) |
@@ -88,11 +90,11 @@ Na simulação, o ritmo até a região 7 não mudou: cerca de 3 horas (minuto 17
 ### Modificador
 | Modificador | Multiplicador (GDD [TESTAR]) | Chance (GDD [TESTAR]) | Tempo de choque (Provisório) |
 |---|---|---|---|
-| Nenhum | 1x | cerca de 94,17% (restante) | × 1 |
-| Secreto | 2x | 1 em 25 | × 1,25 |
-| Diamante | 3x | 1 em 75 | × 1,5 |
-| Cósmico | 5x | 1 em 250 | × 2 |
-| Divino | 10x | 1 em 1.000 | × 3 |
+| Nenhum | 1x | 82,5% (restante) | × 1 |
+| Secreto | 2x | 10% | × 1,25 |
+| Diamante | 3x | 5% | × 1,5 |
+| Cósmico | 5x | 2% | × 2 |
+| Divino | 10x | 0,5% | × 3 |
 
 O tempo com modificador nunca passa do máximo da região.
 
@@ -101,11 +103,11 @@ Cada ovo recebe no máximo um modificador (Provisório).
 ### Qualidade (GDD [TESTAR])
 | Qualidade | Multiplicador | Chance |
 |---|---|---|
-| Normal | 1x | 60% |
-| Bom | 1,25x | 25% |
-| Ótimo | 1,5x | 10% |
-| Perfeito | 2x | 4% |
-| Imaculado | 4x | 1% |
+| Normal | 1x | 50% |
+| Bom | 1,25x | 30% |
+| Ótimo | 1,5x | 13% |
+| Perfeito | 2x | 5% |
+| Imaculado | 4x | 2% |
 
 Renda = base da região × raridade × modificador × qualidade. Na simulação, já com os caixotes por região, um jogador ativo chega à região 7 em cerca de 2 h 50 min (minuto 170).
 
@@ -113,11 +115,24 @@ Renda = base da região × raridade × modificador × qualidade. Na simulação,
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Tempo do ovo caído no chão | 10 s | GDD |
+| Quedas que um ovo aguenta (`maxDrops`) | 5, somando todos os jogadores; na 6ª ele racha e some até a noite. A conta zera quando ele volta ao ninho | Pedido do dono, 28/12/2026 |
 | Tempo segurando o botão para pegar um ovo | 1,5 s | GDD |
 | Distância para pegar um ovo | 10 | Provisório |
 | Folga do servidor nessa distância, por causa da latência | 4 | Provisório |
 | Distância do ovo caído até as bordas do corredor | 4 | Provisório |
 | O choque continua com o jogador offline | Sim | Provisório |
+
+### Aparência dos ovos (`EggLookConfig`)
+
+Provisório. Tamanho 1 = casca de 2,8 studs, sem os enfeites.
+
+| | Comum | Incomum | Raro | Épico | Lendário | Mítico |
+|---|---|---|---|---|---|---|
+| Tamanho no ninho e no chão | 1,25 | 1,35 | 1,5 | 1,65 | 1,72 | 1,8 |
+| Tamanho na mão e no templo | 1,05 | 1,1 | 1,15 | 1,2 | 1,22 | 1,25 |
+| Altura do feixe de luz (studs) | – | – | – | 9 | 20 | 45 |
+
+O ninho some a mais de 190 studs da câmera, e a aura a mais de 150.
 
 ## 5. Criaturas (`CreatureConfig`)
 
@@ -273,7 +288,7 @@ O ganho é multiplicado pelo rebirth (seção 8.1).
 
 Todos os níveis são provisórios. Do 3 em diante, cada nível serve para treinar até o requisito da região de mesmo número, e o preço sobe junto com a renda, já com os rebirths.
 
-| Até a região | Nível | Rebirths feitos | Tempo, sem bolhas |
+| Até a região | Nível | Rebirths feitos | Tempo, sem o jogo de ritmo |
 |---|---|---|---|
 | 3 | 3 | 0 | 4 min |
 | 4 | 4 | 1 | 7 min |
@@ -283,20 +298,27 @@ Todos os níveis são provisórios. Do 3 em diante, cada nível serve para trein
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Bônus da bolha | 2× por 10 s | GDD |
-| Intervalo entre bolhas | 20 a 35 s | Provisório |
-| Tempo da bolha na tela | 6 s | Provisório |
-| Lugar da bolha | sorteado no meio da tela (28% a 72% da largura, 30% a 68% da altura), longe da anterior | [TESTAR] |
+| Níveis do ritmo (`RhythmConfig`) | Bom 1,2x, Craque 1,5x, Perfeito 2x, Perfeitíssimo 3x, Divino 5x | Pedido do dono; do 2x ao 3x, [TESTAR] |
+| Onde cada nível começa na barra | 12%, 32%, 53%, 74% e 95% | [TESTAR] |
+| Tempo até o Divino | cerca de 28 s só com "NA MOSCA!"; um "BOA!" enche 75% disso | Pedido do dono (30 s) |
+| Tempo entre dois tênis | de 1 s a 0,55 s, conforme a barra; no fim, não acelera mais | [TESTAR] |
+| Queda de cada tênis | de 1,9 s a 1,25 s | [TESTAR] |
+| Margem do toque | 0,075 s para "NA MOSCA!" e 0,17 s para "BOA!" | [TESTAR] |
+| Cada erro tira | 7% da barra | [TESTAR] |
+| Sair da esteira andando | 0,3 s segurando para andar | [TESTAR] |
 | Cor do texto do ganho (`TreadmillGainConfig`) | muda em 4, 12, 30, 70, 150 e 300 por segundo | [TESTAR] |
-| Números que saltam | até 4 por segundo; 7 com bônus de 2x | [TESTAR] |
+| Números que saltam | até 4 por segundo; 7 com o ritmo ou o bônus de 2x | [TESTAR] |
 
-No nível 1 e sem bolhas, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
+Os tempos acima são de quem só fica parado na esteira: no Divino, caem para um quinto.
+
+No nível 1 e sem o jogo de ritmo, ir de 5 a 200 de Velocidade leva cerca de 3 min 15 s.
 
 ## 8. Templo e economia (`EconomyConfig`)
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Slots iniciais | 2 | GDD |
+| Destaque na frente do templo | criatura 1,25x maior que no slot; troca 9 s depois, para não estragar a revelação do ovo | [TESTAR] |
 | Primeiro upgrade | 4 slots | GDD |
 | Preço do primeiro upgrade | 300 | Provisório |
 | Preço de 4 para 6 slots | 25.000 | GDD [TESTAR] |
@@ -342,7 +364,10 @@ O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 che
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Recarga: Madeira / Prata / Ouro / Divino (0 a 3 rebirths) | 3 / 2,5 / 2 / 1,5 s | GDD [TESTAR] |
-| Alcance | 7, só à frente | Provisório |
+| Alcance | 9 studs na horizontal, entre os centros dos corpos (era 7); até 7 de diferença de altura | [TESTAR] |
+| Direção do golpe | tudo, menos 60° para cada lado de trás; a até 4 studs, qualquer direção | [TESTAR] |
+| Tempo em que o golpe acerta | 0,4 s, enquanto o arco de luz está na tela (era só o instante do clique) | [TESTAR] |
+| Quem decide | a tela de quem bate; o servidor confere se o alvo passou a até 14 studs (9 + 5 de folga) nos últimos 0,6 s | [TESTAR] |
 | Tempo do alvo caído | 1,5 s | Provisório |
 | Proteção contra o bastão ao se levantar | 2 s | GDD [TESTAR] |
 | Empurrão: velocidade horizontal / vertical | 18 / 14 studs/s, desloca cerca de 7 studs | Provisório |
@@ -363,7 +388,7 @@ O rebirth não mexe no templo. Quando ele ainda zerava os slots, a região 7 che
 | Aviso no HUD, e tempo que o céu leva para escurecer | Últimos 30 s | GDD |
 | Tempo para amanhecer | 6 s | GDD [TESTAR] |
 
-Luz do dia (sol, sombras azuladas, céu, brilho e saturação das cores): tudo em `LightingConfig` [TESTAR]. A cor da noite e a do Eclipse ficam em `client/World/Sky`. A grama é ajustada por `grassTint`, em `SceneryConfig`.
+Luz do dia (sol, sombras azuladas, céu, brilho e saturação das cores): tudo em `LightingConfig` [TESTAR]. A cor da noite fica em `client/World/Sky`; a da Fúria e a do Eclipse, em `EventSceneConfig.lights`. A grama é ajustada por `grassTint`, em `SceneryConfig`.
 
 ## 11. Salvamento (`DataConfig`)
 
@@ -383,7 +408,7 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | Renda mínima considerada no cálculo | 10/s | Provisório |
 | Índice: prêmio por criatura nova | 15 s de renda (mínimo $150) | GDD |
 | Índice: prêmio por completar a região, da 1 à 7 | 25, 50, 90, 150, 220, 300 e 400 diamantes, uma vez cada | [TESTAR] |
-| Aviso de começo da Fúria e do Eclipse | 7 s na tela; depois, um lembrete no topo até o fim | [TESTAR] |
+| Aviso de começo da Fúria e do Eclipse | 5 s na tela (eram 7); depois, um lembrete no topo até o fim | [TESTAR] |
 | Bônus temporário | 2x dinheiro e Velocidade | GDD |
 | Virada do dia dos prêmios | 03:00 UTC (meia-noite em Brasília) | Provisório |
 
@@ -472,6 +497,8 @@ Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amulet
 
 **Máquina de fusão:** sem valores próprios. Segue a ordem dos modificadores e das qualidades do `EggConfig` e usa a distância da loja do spawn (14 studs, folga de 4).
 
+Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [TESTAR]: fotos entram em 0,35 s, tremem por 1,9 s (um "tim" a cada 0,24 s no começo e 0,07 s no fim, com o tom de 0,8 a 2,2), recuam por 0,16 s e se batem em 0,1 s. A chance sobe em 0,9 s mais 0,15 s por zero, até 2,2 s, e o resultado fica 2 s (tempo do dono). Elogio pelo modificador: Secreto "Que legal!", Diamante "Ótimo!", Cósmico "Parabéns!", Divino "Inacreditável!".
+
 **Caixotes (`CrateConfig`)**
 
 | Parâmetro | Valor | Origem |
@@ -480,13 +507,19 @@ Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amulet
 | Intervalo entre quedas, por região | 60 a 90 s | GDD [TESTAR] |
 | Dano por segundo | 10% da renda da criatura | GDD [TESTAR] |
 | Tempo de uma Comum da região, sozinha | 15 s (vida: 15, 75 e 375 nas regiões 1, 2 e 3) | GDD [TESTAR] |
-| Prêmio | 60 s de renda (50%) ou de esteira (50%) de um jogador típico da região, vezes o rebirth e os passes de quem ganha | GDD [TESTAR] |
-| Renda típica (`typicalCommons`) | 8 Comuns da região: $4.800 na região 1, $24 mil na 2, $120 mil na 3, $600 mil na 4, $3 mi na 5, $15 mi na 6 e $75 mi na 7 | GDD [TESTAR] |
-| Esteira típica | o nível de mesmo número da região: 60, 120, 180, 300, 480, 840 e 1.800 de Velocidade | GDD [TESTAR] |
+| Prêmio | 78 s (era 60) de renda (50%) ou de esteira (50%) de um jogador típico da região, vezes o rebirth e os passes de quem ganha | GDD [TESTAR] |
+| Renda típica (`typicalCommons`) | 8 Comuns da região: $6.240 na região 1, $31,2 mil na 2, $156 mil na 3, $780 mil na 4, $3,9 mi na 5, $19,5 mi na 6 e $97,5 mi na 7 | GDD [TESTAR] |
+| Esteira típica | o nível de mesmo número da região: 78, 156, 234, 390, 624, 1.092 e 2.340 de Velocidade | GDD [TESTAR] |
 | Participação mínima para ganhar | 15% do dano | GDD [TESTAR] |
 | Distância para escolher "Atacar" | 14 | Provisório |
 | Distância em que o ataque para | 25 | Provisório |
 | Distância mínima do guardião | 28 | Provisório |
+| Distância mínima entre caixotes | 24 (era 14: os novos têm anéis em volta) | Provisório |
+| Distância das bordas da região | 11 (era 8) | Provisório |
+| Lado do caixote, sem os enfeites | 4,4 / 4,8 / 5,2 / 5,6 / 6 / 6,5 / 7,2 studs, da região 1 à 7 | Provisório |
+| Criatura que consegue quebrar | da região do caixote ou de uma mais avançada | Dono, 28/12/2026 |
+| Balões do prêmio (`CratePrizes`) | sobem 6 studs em 2,8 s | Provisório |
+| Aviso de criatura fraca (`WeakCreature`) | gaveta no alto da tela, 2,5 s | Dono, 28/12/2026 (tempo provisório) |
 
 **Trocas (`TradeConfig`)**
 
@@ -494,7 +527,7 @@ Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amulet
 |---|---|---|
 | Criaturas de cada lado | até 6 | GDD |
 | Regiões à frente da alcançada | 1 | GDD |
-| Contagem | 10 s | GDD |
+| Contagem | 5 s (eram 10) | GDD |
 | Distância do pedido | 10 studs, segurando E por 0,5 s | Provisório |
 | Tempo para responder | 15 s | Provisório |
 | Novo pedido a quem recusou | 30 s depois | Provisório |
@@ -508,11 +541,28 @@ Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amulet
 | Raios | um por vez em cada região, a cada 0,5 a 1,8 s, com aviso de 1,5 s | Provisório |
 | Círculo do raio | 10 studs, com 8 livres até o próximo | Provisório |
 | Contador em destaque | últimos 30 s | Provisório |
-| Eclipse: escurecer e clarear | 2 s | Provisório |
-| Eclipse: visão | 28 studs em volta do personagem | Provisório |
-| Morcegos | 2 por região | GDD |
-| Morcego: velocidade / visão / acerto | 8 studs por segundo / 24 / 3 studs | Provisório |
-| Morcego: nasce longe dos jogadores | 40 studs, quando dá | Provisório |
+| Cena de abertura da Fúria e do Eclipse | 14 s, mais 0,9 s do paredão caindo e 1 s da câmera voltando | [TESTAR] |
+| Noite que cairia na Fúria ou no Eclipse | 30 s depois do fim (`nightGapSeconds`) | Dono [TESTAR] |
+| Óleo da lanterna | dura 11,5 s; enche em 0,8 s | Medido [TESTAR] |
+| Postes de óleo | X = 12, Z = -104 (região 2) e X = -16, Z = -290 (região 4), a 24 studs ou mais de qualquer caixote; alcance de 10 studs | Medido [TESTAR] |
+| Vampiros | 2 por região, até 3 atrás do mesmo jogador, visão de 75 studs | [TESTAR] |
+| Vampiro: velocidade | 7 passeando; perseguindo, 1,15x a do jogador, no mínimo 18,5 studs por segundo | [TESTAR] |
+| Vampiro: susto | a 12 studs da lanterna; recua 16 studs por 1,5 s | [TESTAR] |
+| Vampiro: pancada | a 3,5 studs; acerta em 0,3 s; renasce 2 s depois | [TESTAR] |
+
+Óleo que sobra ao voltar à luz com o ovo mais distante de cada região, na Velocidade esperada (`walkPoints`), jogando perfeito. "Medido" é no Studio, em 28/12/2026, com os guardiões parados; as regiões 2 a 6 só têm a conta, porque os postes mudaram de lugar depois. `tests/run.luau` confere que nunca fica abaixo de 2 s.
+
+| Região | Velocidade | Usa poste | Conta | Medido |
+|---|---|---|---|---|
+| 1 | 16 studs/s | não | 2,4 s | 2,3 s |
+| 2 | 24 | 1º | 6,1 s | |
+| 3 | 32 | 2º | 6,4 s | |
+| 4 | 43,2 | 2º | 7,1 s | |
+| 5 | 54,4 | 2º | 5,5 s | |
+| 6 | 67,2 | 2º | 3,5 s | |
+| 7 | 80 | 2º | 2,5 s | 2,3 s |
+
+As regiões 2 a 5 sobram mais porque os postes ficam perto delas: o dono preferiu os postes no meio do corredor.
 
 Avisos grandes na tela (`AnnouncementConfig`) [TESTAR]: até 5 ovos com modificador depois da noite, por 7 s; faixa da região por 3 s, com texto de 32 (`Announcements`); emoji e cores de cada região.
 
@@ -524,11 +574,19 @@ Sons do jogo (`SoundConfig`), escolhidos pelo dono em 27/12/2026, todos da bibli
 
 Contagem (`countdown`): um sino por segundo nos últimos 10 s antes da noite, da Fúria e do Eclipse, em três tons. Anoitecer (`nightfall`): vinheta de harpa. Escolhidos pelo dono em 27/12/2026.
 
-Aviso de evento (`event`): vinheta de suspense, no começo da Fúria e do Eclipse.
+Aviso de evento (`event`): vinheta de suspense, no começo da Fúria e do Eclipse. Sons do Eclipse, escolhidos pelo Claude por medição, falta o dono aprovar de ouvido: `oilOut` (acabou o óleo), `oilFull` (encheu) e, no mundo, `vampireHiss`, `vampireScared` e `vampireHit`.
+
+Cenas de abertura: tempos, câmera, cores e luz ficam no `EventSceneConfig` [TESTAR]. Músicas (`SoundConfig.events`), da cena até o fim do evento: "Forces Of Nature B" na Fúria e "Possessed Souls" no Eclipse, da biblioteca oficial da Roblox (APM). Escolhidas pelo Claude por medição, falta o dono aprovar de ouvido.
 
 Raio da Fúria (`lightning`): vento e impacto, ouvido até 90 studs. O som começa 0,23 s antes, para o impacto cair junto com o raio.
 
-Sons dos guardiões (`SoundConfig.guardians`), escolhidos pelo dono em 27/12/2026: Ent Ancestral, Minotauro e Ciclope. O ronco se ouve até 70 studs e o resto, até 180 [TESTAR]. A música entra em 0,4 s, sai em 1,5 s e continua de onde parou se a perseguição recomeçar em até 12 s [TESTAR]. Os passos do Ciclope ficaram 40% mais baixos que na opção ouvida, a pedido do dono.
+Sons dos guardiões (`SoundConfig.guardians`), escolhidos pelo dono em 27/12/2026: os sete. O ronco se ouve até 70 studs e o resto, até 180 [TESTAR]. A música entra em 0,4 s, sai em 1,5 s e continua de onde parou se a perseguição recomeçar em até 12 s [TESTAR]. Os passos do Ciclope ficaram 40% mais baixos que na opção ouvida, a pedido do dono.
+
+Música e ambiente de cada lugar (`SoundConfig.places` e `ambience`), escolhidos pelo dono em 27/12/2026: música e ambiente das regiões 1 a 6, só música na Floresta dos Yokais (os grilos e a flauta saíram em 28/12/2026, depois do teste com amigos), música da luta com a Medusa e, na zona segura, só música. Troca em 1,5 s, som solto a cada 12 a 28 s, 4 studs para dentro da região antes de trocar [TESTAR]. No jogo, tocam mais baixo que no painel de escolha.
+
+Configurações de som: música, efeitos e ambiente, de 0% a 100% em passos de 5%; começam em 100% e ficam salvas (`volumes`, versão 10 do save). O volume real é a posição da barra ao quadrado (`SoundConfig.volumeCurve` = 2) [TESTAR].
+
+Clima (`WeatherConfig`) [TESTAR], visto a até 140 studs da região: neve nos Reinos Nórdicos, areia ao vento no Deserto Egípcio, com rajada de 3,5 s a cada 6 a 12 s, e pétalas de cerejeira na Floresta dos Yokais, 10 delas de verdade, que pousam no chão por 4 s. Em 28/12/2026, depois do teste com amigos, as partículas da neve, das pétalas e das folhas da Floresta Encantada (`Places/Forest`, `leaves`) caíram cerca de 60% e, a pedido do dono, mais 30% sobre o que restava, duas vezes: ficou perto de 20% do original.
 
 Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréola): tudo em `ModifierLookConfig` [TESTAR]. As luzes são fracas porque se somam com os 12 slots cheios.
 
@@ -561,6 +619,8 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 |---|---|---|
 | Bônus com um amigo no servidor (`FriendConfig`) | 1,1x em dinheiro e esteira, sem acumular | GDD [TESTAR] |
 | Atualização do quadro, do pódio e do placar da tela | 1 s | Provisório |
+| Pódio (`PodiumConfig`): altura dos pilares do 1º, 2º e 3º | 9,4, 7,7 e 6,3 studs | Provisório [TESTAR] |
+| Pódio: sequência de poses do 1º, 2º e 3º | 6,4 s, 9 s e 8 s | Provisório [TESTAR] |
 | Placar da tela: cores do dinheiro/s | mudam em 10K, 1M e 1B | Provisório |
 | Placar da tela: cores da Velocidade | mudam em 25K e 600K (regiões 5 e 7) | Provisório |
 | Gravação do placar global | A cada 120 s, na entrada e na saída | Provisório |
@@ -607,9 +667,13 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Lugar dos slots | o do arquivo × 1,25, por estágio | Arquivo da artista |
 | Espaço mínimo entre slots com o passe | 6,2 de centro a centro | Provisório |
 | Imagem da grama da zona segura | 105130767125228, repetida a cada 40 studs | Molde da artista [TESTAR] |
-| Penhascos (degraus, cores e plantas de cada lugar) | `CliffConfig`: topos em 13, 29 e 41 studs, recuos de 0, 6 e 13, para fora do mapa | Pedido do dono [TESTAR] |
+| Penhascos (degraus) | `CliffConfig`: topos em 13, 29 e 41 studs, recuos de 0, 6 e 13, para fora do mapa | Pedido do dono [TESTAR] |
 | Cascatas da praça | X = -122 e 148, 10 studs de largura | [TESTAR] |
-| Pedras da praça | 46 grupos, 5x o tamanho do molde | [TESTAR] |
+| Cores, chão e plantas de cada lugar | `Config/Places`, um arquivo por lugar, em `cliff` | Vídeo de referência do dono [TESTAR] |
+| Pedras da praça | 20 grupos (eram 46), 5x o tamanho do molde | Abre espaço para o cenário vivo [TESTAR] |
+| Enfeites, bichos e céu | `Config/Places`, um arquivo por lugar | Vídeo de referência do dono [TESTAR] |
+| Alcance do cenário vivo (`LifeConfig`) | bichos e partículas a até 130 studs da região; enfeites pequenos a até 190 | [TESTAR] |
+| Aparelho lento (`LifeConfig`) | abaixo de 40 quadros por segundo, os bichos se mexem 24 vezes por segundo; abaixo de 24, 12 vezes; tenta de novo o completo após 15 s | [TESTAR] |
 | Brilho de chamas, cristais e luzes | 1 | [TESTAR] |
 | Distância da lona para subir na esteira | 1,2 stud | [TESTAR] |
 | Velocidade da animação de corrida | 1,1x | [TESTAR] |
@@ -618,3 +682,7 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 
 1. **O Ent só alcança quem para ou erra o caminho.** Todos começam com 5 de Velocidade, que já é o requisito da região 1. Isso garante a primeira fuga para quem continua correndo.
 2. **Ovos das últimas regiões demoram.** Para testá-los no Studio, use `hatchSlot` (`Comandos_de_Teste.md`).
+
+Animações do personagem (`AnimationConfig`), 27/12/2026: corrida 616117076, caminhada 616122287, pulo 18537367238, queda 616108001 e parado 18537376492 e 18537371272, todas oficiais do Roblox. Golpes do bastão de 0,36 a 0,58 s, mais 0,22 s para voltar; travada de 0,07 s ao acertar [TESTAR].
+
+Cena de entrada (`EntranceConfig`), 27/12/2026: cerca de 12 s (`seconds`, uma duração por parte), rasgo de 120 x 62 studs a 92 studs de altura, céu do paraíso 300 studs atrás dele, mão de Zeus em escala 1,4, queda de 1,1 s, 2 s de pose enquanto a energia sai do corpo, explosão de 34 studs, marca preta de 17 studs que fica 9 s e some em 4 s [TESTAR]. Sons (`entrance*`, em `SoundConfig`): harpa da APM Music e efeitos da Pro Sound Effects. Em 28/12/2026, a pedido dos testadores, os efeitos baixaram para 30% a 58% do volume (valem também nas cenas da Fúria e do Eclipse), e a câmera passou a mostrar o rasgo inteiro: chega só até 86 studs dele, com campo de visão fixo de 70.

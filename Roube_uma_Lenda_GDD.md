@@ -34,6 +34,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 ### Spawn (zona segura)
 - Praça retangular com **8 templos** lado a lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
 - Cada base tem templo, slots, esteira e botão verde de coleta. O jogador nasce no círculo do pátio, entre a esteira e o botão.
+- **Destaque:** na frente do pátio, do lado do botão de coleta (à direita de quem sai do templo), um slot roxo sem número mostra a **criatura mais rara** do dono, com o título "Melhor criatura" (a de menor chance, do templo ou da mochila), com o mesmo texto dos slots. É só para ver: ninguém interage com ela. As exclusivas da loja, que não têm chance, só aparecem se não houver outra.
 - **O templo muda de aparência a cada upgrade de slots:** são 6, de ruína a templo grego de mármore.
 - **O templo nunca segura a câmera:** o lado que fica entre ela e o jogador (colunas, paredes ou telhado) fica transparente.
 - Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão**. A loja é uma barraca medieval; a de amuletos, uma barraca de rituais.
@@ -49,6 +50,19 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 - Os ovos ficam no final de cada região, alternando entre o lado esquerdo e o direito.
 - O guardião dorme no meio dos ovos, que ficam em arco na frente e nos lados dele. Atrás dele não há ovos.
 - Caixotes caem do céu nas regiões (seção 11).
+
+### Cenário vivo
+Só visual: não colide, não dá prêmio e não muda a fuga. Os enfeites ficam nas laterais, e o meio do corredor fica livre.
+
+- **Zona segura:** coelhos que fogem do jogador, pombas, cisnes, pavão e o carneiro dourado; fontes, lagos, jardins, Zeus no trono e postes que acendem ao anoitecer.
+- **Floresta Encantada:** cervos, sapos, borboletas, vaga-lumes e um alce do tamanho de um morro; moinhos, cogumelos gigantes, cachoeira e folhas caindo.
+- **Labirinto de Creta:** cabras, corujas, andorinhas, abelhas e o voo de Dédalo e Ícaro; palácios e bustos de touro.
+- **Forja Vulcânica:** caranguejos de magma, peixes de lava, aves do Estínfalo e a tartaruga-vulcão; vulcões que cospem fogo e rios de lava.
+- **Atlântida:** golfinhos, águas-vivas de neon, cardumes, gaivotas, tartarugas e arraia; piscinas e templos.
+- **Reinos Nórdicos:** corvos, focas, ursos-polares, narvais e Sleipnir com a aurora; castelos e barcos vikings.
+- **Deserto Egípcio:** camelos, hipopótamo azul, suricatos, falcões e a Barca de Rá; pirâmides, Anúbis e oásis.
+- **Floresta dos Yokais:** dragão Ryūjin, carpas, garças, macacos e lanternas flutuantes; torii gigante, pagodes e lagos.
+- **Céu:** bando de gansos, pégasos, arraias, a baleia Ceto com o filhote e, à noite, meteoros e constelações.
 
 ### Arena do chefe
 - Fica longe do mapa principal. Só se chega nela pelo teleporte do evento (seção 10).
@@ -67,6 +81,7 @@ O comprimento do corredor e o movimento de cada Velocidade devem ser calibrados 
 ### Regras
 - Cada região tem **6 ovos**.
 - A aparência do ovo indica **bioma e raridade**. Ele nunca revela a criatura.
+- Cada região tem o seu ovo e o seu ninho, no tema dela. O ninho é igual para todos os ovos da região. A cada raridade o ovo fica maior, mais enfeitado e com mais aura, do Comum simples ao Mítico absurdo. Pedras na cor da raridade, iguais em todas as regiões, ajudam a reconhecê-la.
 - Um ovo gera qualquer criatura da sua raridade naquele bioma.
 - Para pegar um ovo, no ninho ou caído no chão, o jogador segura o botão por **1,5 s**.
 - Durante a fuga, o jogador carrega **um ovo roubado por vez**, na mão.
@@ -79,12 +94,12 @@ O comprimento do corredor e o movimento de cada Velocidade devem ser calibrados 
 ### Raridades
 | Raridade | Multiplicador de renda **[TESTAR]** | Chance no ovo **[TESTAR]** |
 |---|---|---|
-| Comum | 1 | 55% |
+| Comum | 1 | 48% |
 | Incomum | 1,5 | 25% |
-| Raro | 2 | 12% |
-| Épico | 3,5 | 5% |
-| Lendário | 5 | 2,5% |
-| Mítico | 8 | 0,5% |
+| Raro | 2 | 15% |
+| Épico | 3,5 | 7% |
+| Lendário | 5 | 4% |
+| Mítico | 8 | 1% |
 
 ### Tempo para chocar **[TESTAR]**
 Depende da região e da raridade: rápido no começo, para o jogador novo não desistir, e longo no fim.
@@ -102,7 +117,7 @@ Depende da região e da raridade: rápido no começo, para o jogador novo não d
 Os modificadores aumentam o tempo, mas nunca além do máximo da região. O choque continua com o jogador fora.
 
 ### Modificadores
-Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **multiplicam** a renda e alteram o tempo de choque. Cada um deixa a criatura mais especial que o anterior **[TESTAR]**:
+Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **multiplicam** a renda e alteram o tempo de choque. O ovo já mostra o mesmo efeito da criatura. Cada um é mais especial que o anterior **[TESTAR]**:
 - **Secreto:** tom azul-noite, fumaça escura e pequenas faíscas.
 - **Diamante:** azul-gelo brilhante, com contorno, luz fraca e faíscas.
 - **Cósmico:** contorno, brilho e luz que mudam entre roxo, rosa e azul, com faíscas e névoa coloridas.
@@ -110,16 +125,17 @@ Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **m
 
 | Modificador | Multiplicador da renda **[TESTAR]** | Chance **[TESTAR]** |
 | ----------- | ------------------------- | ------------------- |
-| Secreto     | 2x                        | 1 em 25             |
-| Diamante    | 3x                        | 1 em 75             |
-| Cósmico     | 5x                        | 1 em 250            |
-| Divino      | 10x                       | 1 em 1.000          |
+| Secreto     | 2x                        | 10%                 |
+| Diamante    | 3x                        | 5%                  |
+| Cósmico     | 5x                        | 2%                  |
+| Divino      | 10x                       | 0,5%                |
 
 **Máquina de fusão:** fica ao lado da loja de amuletos.
 - Duas criaturas iguais, com o mesmo modificador, viram uma com o próximo: Nenhum → Secreto → Diamante → Cósmico → Divino. Um Divino custa 16 criaturas iguais sem modificador.
 - Valem as da mochila e as dos slots. É de graça, e a nova fica com a melhor qualidade das duas.
 - A nova vai sempre para a **mão do jogador**, mesmo que as duas estivessem em slots, que ficam vazios. Se uma delas seguia o jogador, deixa de seguir. Com as duas em slots e a mochila cheia, a fusão é recusada.
 - A janela junta as criaturas iguais, propõe a de melhor com a de pior qualidade e mostra o resultado e as rendas antes de confirmar. A Fênix Celestial não pode ser fundida.
+- Ao fundir, a janela se limpa e mostra a cena: as fotos das duas tremem com um som cada vez mais agudo, se batem e viram a nova, com partículas, o nome, a chance subindo de 1 até a dela e um elogio conforme o modificador. Depois de 2 segundos, a lista volta com a criatura nova no alto. Um toque adianta a cena.
 - Fundir é uma escolha. Por slot sempre rende mais, mas as duas somadas às vezes rendiam mais: dois Secretos somam 4x e viram um Diamante de 3x.
 
 ### Qualidade
@@ -127,11 +143,11 @@ Sorteada quando o ovo racha.
 
 | Qualidade | Multiplicador da renda **[TESTAR]** | Chance **[TESTAR]** |
 | --------- | ------------------------- | ------------------- |
-| Normal    | 1x                        | 60%                 |
-| Bom       | 1,25x                     | 25%                 |
-| Ótimo     | 1,5x                      | 10%                 |
-| Perfeito  | 2x                        | 4%                  |
-| Imaculado | 4x                        | 1%                  |
+| Normal    | 1x                        | 50%                 |
+| Bom       | 1,25x                     | 30%                 |
+| Ótimo     | 1,5x                      | 13%                 |
+| Perfeito  | 2x                        | 5%                  |
+| Imaculado | 4x                        | 2%                  |
 
 ### Cálculo da renda
 Tudo **se multiplica**, porque modificadores e qualidades são difíceis de conseguir e precisam valer a pena:
@@ -231,13 +247,17 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 ### Esteira
 - Cada base tem uma. Em cima dela, o jogador ganha Velocidade por segundo.
 - **As esteiras têm vida própria:** a lona rola devagar mesmo vazia, e cada modelo tem as suas animações (a gárgula e o unicórnio batem as asas, o dragão mexe a cabeça, o relógio e as engrenagens giram). Com alguém correndo, tudo acelera e saem partículas da lona.
-- **Quem chega perto sobe sozinho** e corre no lugar, de frente para o corredor, sem parar. As teclas de andar não o tiram dali; **pular sai da esteira**, para o lado do círculo.
+- **Quem chega perto sobe sozinho** e corre no lugar, de frente para o corredor, sem parar. Para sair, é só **andar por um instante**: pular é o toque do jogo de ritmo.
 - Pode ser usada AFK.
 - Cada um dos 7 níveis tem o próprio modelo: madeira, ouro, diamante, vulcânica, arco-íris, dragão de jade e galáxia.
 - **Ganho visível:** quem corre vê a Velocidade saltar do corpo em números que, somados, dão o ganho real. Uma placa em cima da esteira mostra o ganho por segundo e o bônus ativo. Quanto maior o ganho, mais bonito o texto, nas cores das raridades. Só o dono vê.
-- Bolhas **2x** aparecem de tempos em tempos, em um lugar diferente da tela a cada vez. Clicar dá ganho dobrado, premiando quem está ativo. Duração do bônus: 10s
+- **Jogo de ritmo** (substituiu as bolhas de 2x): enquanto o jogador corre, tênis caem por uma linha branca até uma moldura vazada, um pouco abaixo do meio da tela. Ele aperta espaço, F, clica ou toca na tela quando o tênis entra na moldura.
+  - Cada acerto toca uma nota e enche a **barra de perfeição**, em pé ao lado: Bom (1,2x), Craque (1,5x), Perfeito (2x), Perfeitíssimo (3x) e **Divino (5x)**. Acertando sem parar, chega-se ao Divino em uns 30 segundos.
+  - O ritmo acelera com a barra, até um limite. Um erro tira só um pouco dela e deixa o ritmo mais calmo: o objetivo é manter o jogador no ritmo, não fazê-lo perder.
+  - **Aura:** o corpo de quem joga pega fogo, e todos veem. Cresce a cada nível: fogo pequeno, fogo no corpo todo, fogo roxo, fogo rosa com raios e, no Divino, fogo dourado com feixes de luz e auréola.
+  - Quem não aperta nada treina normalmente, sem avisos de erro. Fora da esteira, a barra zera.
 - Upgrades aumentam o ganho por segundo. São comprados em uma **placa com botão ao lado da esteira**.
-- Tempo de esteira até cada região, com o nível feito para ela e sem bolhas **[TESTAR]**: 3 min até a região 3, 8 min até a 4, 22 min até a 5, 40 min até a 6 e 1 h até a 7.
+- Tempo de esteira até cada região, com o nível feito para ela e sem o jogo de ritmo **[TESTAR]**: 3 min até a região 3, 8 min até a 4, 22 min até a 5, 40 min até a 6 e 1 h até a 7.
 
 ## 7. Disputa entre jogadores
 
@@ -252,7 +272,9 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
   | 3 | Divino: mármore e ouro, com auréola, asas e runas de luz | 1,5 s **[TESTAR]** |
 
   O Divino é sempre o último. O golpe deixa um arco de luz, e o acerto, uma explosão, nas cores do bastão.
+- **Alcance justo:** o golpe acerta quem o arco de luz toca na tela de quem bate, durante todo o arco, mesmo com os dois correndo **[TESTAR]**.
 - O alvo sofre o mesmo knockback do guardião, fica caído por um instante e solta o ovo. ovos caidos voltam ao ninho após 10 s.
+- Um ovo aguenta **5 quedas**, somando todos os jogadores. Na sexta ele racha: um balão vermelho com uma carinha triste avisa "O ovo rachou!", e o ninho fica vazio até a noite. Isso impede que jogadores levem um ovo até a base passando de mão em mão. A conta zera se o ovo voltar ao ninho, e o ovo do tutorial não racha.
 - O atacante pode pegar o ovo. O guardião passa a persegui-lo e chega rapidamente.
 - Proibido na zona segura. Templos nunca podem ser roubados.
 - A recarga do bastão existe para evitar que alguém fique sendo derrubado sem parar.
@@ -296,7 +318,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 ### Renda e coleta
 - Criaturas em slots animam e geram dinheiro por segundo.
 - O dinheiro é coletado no botão verde da base. Em cima dele, o dono vê o dinheiro, o multiplicador e os diamantes que esperam.
-- **Coleta Automática:** com esse passe, dinheiro e diamantes vão direto para o jogador, onde ele estiver. O botão fica azul e mostra a renda. Quem não tem o passe vê uma plaquinha de compra ao lado do botão. Só vale depois do tutorial.
+- **Coleta Automática:** com esse passe, dinheiro e diamantes vão direto para o jogador, onde ele estiver. O botão fica azul e mostra a renda. Quem não tem o passe vê uma plaquinha de compra ao lado do botão. No tutorial, só começa a valer depois do passo de coletar.
 - Criaturas no inventário não geram dinheiro e podem ser vendidas na loja do spawn por 5x o valor que ela gera por segundo.
 - A loja do spawn tem as abas **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação.
 
@@ -308,6 +330,7 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **F**.
 - Ela continua no slot, marcada como "Seguindo", e continua gerando dinheiro.
 - Multiplica a Velocidade contra os guardiões (seção 6), quebra caixotes e luta no evento de chefe.
+- **Melhor seguidor:** um botão na janela Criaturas escolhe a de maior multiplicador de Velocidade e, no empate, a de maior dano. Se ela está na mochila, vai para um slot vazio ou troca de lugar com a de menor renda.
 - Anda solto do jogador, no chão ou voando: demora um instante para segui-lo e passeia em volta quando ele para. O giro e o empurrão do jogador não o afetam.
 - **Voam** as criaturas com asas e o Djinn: Fada, Grifo, Pégaso, Harpia, Fênix, Dragão de Fogo, Dragão de Gelo, Valquíria, Tengu e Fênix Celestial. Ficam a uns 3 studs do chão **[TESTAR]**, também ao atacar um caixote ou o chefe. É só visual: não muda a velocidade nem o dano.
 
@@ -316,22 +339,30 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 ### Sorteio dos eventos
 - Existem três eventos: **Medusa Colossal**, **Fúria dos Deuses** e **Eclipse**. Quando um termina, o jogo sorteia o próximo, que **nunca é igual ao anterior**.
 - O jogo sorteia um evento, espera o tempo dele e só então ele acontece: Medusa 15 min, Fúria 4 min e Eclipse 6 min **[TESTAR]**. Quando acaba, sorteia outro e mostra o tempo dele.
-- O HUD mostra o próximo evento e quanto falta. Eventos podem acontecer junto com a noite.
+- O HUD mostra o próximo evento e quanto falta.
+- **A noite nunca cai durante a Fúria ou o Eclipse.** Ela espera e só vem pelo menos **30 s [TESTAR]** depois do fim, renovando os ovos como sempre. Com a Medusa ela pode coincidir.
 
-- **Aviso de começo:** quando a Fúria ou o Eclipse começa, um aviso grande mostra o nome, o que mudou nos ovos e do que fugir. Depois, um lembrete fica no topo até o evento acabar.
+- **Cena de abertura:** só os eventos que mudam o mapa (Fúria e Eclipse, não a Medusa). Todos voltam para a própria base, quem está com um ovo na mão o perde (ele volta ao ninho), e o paredão da noite fecha o corredor com o nome do evento. Durante **14 s [TESTAR]** a câmera mostra o céu sobre o corredor, com música dramática, que continua até o evento acabar. Depois o paredão cai, a câmera volta para trás do jogador e o evento começa.
+  - **Eclipse:** escurece e uma lua gigante brilha no céu. Uma sombra a cobre aos poucos até sobrar um anel fino. No eclipse total, um estrondo derruba o paredão.
+  - **Fúria dos Deuses:** o céu se rasga, muito maior que na cena de entrada, ao som da harpa, e dentro só se vê luz. Zeus rosna, e só a mão dele aparece, lançando raios. O último derruba o paredão.
+  - Se for noite, a cena espera o corredor reabrir. Quem entra no jogo no meio da cena vê só o paredão fechado.
+- **Aviso de começo:** quando a cena da Fúria ou do Eclipse acaba, um aviso grande mostra o nome, o que mudou nos ovos, o perigo e "Pegue enquanto dá tempo!". Depois, um lembrete fica no topo até o evento acabar.
+- **Fim:** todos os ovos voltam ao que eram antes do evento, e um aviso no topo diz isso. O ovo que está com um jogador ou caído no chão continua melhorado: se for entregue, fica assim para sempre; se voltar ao ninho, volta ao normal.
+- **É noite durante todo o evento**, para os raios e as luzes do mapa brilharem mais.
 
 ### Fúria dos Deuses
 - Dura **1 minuto** **[TESTAR]**. Caem raios em pontos sorteados do corredor inteiro, um de cada vez em cada região, com 0,5 a 1,8 s entre um e outro **[TESTAR]**. Um círculo no chão mostra cada ponto 1,5 segundo antes **[TESTAR]**, e sempre sobra chão livre entre os círculos para desviar.
 - Um raio vale como um golpe de guardião: derruba e solta o ovo, e o **segundo golpe devolve o ovo ao ninho**, somando raios e guardião. Quem está caído, acabou de se levantar (2 s) ou está no tutorial não é atingido.
-- No começo, todos os ovos nos ninhos sobem **1 raridade** e continuam assim depois do evento. Mítico não sobe.
+- No começo, todos os ovos nos ninhos sobem **1 raridade**, só até o evento acabar. Mítico não sobe.
 
 ### Eclipse
-- Dura **1 minuto** **[TESTAR]**. O jogador fica **quase cego**: tudo escurece e ele só enxerga uns 28 studs em volta do personagem **[TESTAR]**. Não há lanterna.
-- **Morcegos:** 2 em cada região, só durante o Eclipse, com olhos vermelhos e brilhantes que aparecem na escuridão antes do corpo. Voam devagar (metade da velocidade de quem anda) e vão atrás de quem chega perto **[TESTAR]**.
-- Encostar em um morcego vale como um **golpe de guardião**, com as mesmas regras do raio. Ele some, e outro nasce em um ponto sorteado da mesma região, longe dos jogadores.
-- No começo, todos os ovos nos ninhos sobem **1 modificador** e continuam assim depois do evento. Divino não sobe.
+- Dura **1 minuto** **[TESTAR]**. É noite, mas dá para ver o mapa, e a lua do eclipse, com o anel vermelho, fica no céu até o fim.
+- **Lanterna:** cada jogador ganha uma lanterna que flutua atrás dele. O óleo dura **11,5 s [TESTAR]** e aparece em uma barra acima da barra de itens. Ele enche sozinho na zona segura e perto dos dois **postes de óleo**, que brotam perto do meio do corredor, um pouco à direita na 2ª região e um pouco à esquerda na 4ª, e somem no fim. Cada um tem um círculo de luz no chão, que mostra até onde protege, e a placa "Recarregue a lanterna aqui!" em cima. Quem está no tutorial não tem lanterna, nem é perseguido.
+- **Regra do óleo:** com a Velocidade esperada em cada região, quem joga perfeito busca o ovo mais distante e volta à luz com **pelo menos 2 s de sobra**. O novato faz isso na região 1 sem usar poste; da 2 em diante, é preciso passar por um.
+- **Vampiros:** 2 em cada região **[TESTAR]**. Vão sempre atrás dos jogadores, no máximo 3 por jogador. Quando chegam perto da luz de uma lanterna acesa ou de um poste, se assustam ("AAAH!") e recuam. Não morrem e não entram na zona segura.
+- **Sem óleo**, um aviso no topo manda voltar para a base ou reabastecer. Os vampiros são um pouco mais rápidos que o jogador **[TESTAR]**. O que alcança dá **uma pancada**: o jogador cai e renasce na base, e o ovo que ele carregava volta ao ninho. Sem mordida, sangue ou tela vermelha, por causa da classificação de idade (decisão do dono).
+- No começo, todos os ovos nos ninhos sobem **1 modificador**, só até o evento acabar. Divino não sobe.
 
-Se a noite renovar os ovos no meio de um desses dois eventos, os novos também sobem.
 
 ### Chefe
 
@@ -377,11 +408,16 @@ Depois das serpentes, a sequência recomeça.
 ## 11. Caixotes
 
 - Cai um novo a cada **60 a 90 segundos** **[TESTAR]** em cada região, com no máximo **2 ativos por região**. Nunca em cima dos ovos ou do guardião.
+- **Só quebra quem é forte:** a criatura seguidora precisa ser da região do caixote ou de uma mais avançada. Se for de uma anterior, o ataque nem começa, e uma gaveta pequena desce do alto da tela com a foto dela e "Criatura fraca demais!", sem tampar o jogo de quem está fugindo. Antes, os jogadores ficavam batendo nos caixotes das regiões avançadas só pelo prêmio.
+- **Aparência:** um caixote por região, cada um maior e mais imponente que o anterior: baú vivo com raízes (Floresta), templo com chifres (Creta), vulcão acorrentado (Forja), concha nos braços do Kraken (Atlantis), dragões e Mjölnir (Nórdicos), tesouro com as asas de Ísis (Egito) e santuário do Oni com nove caudas (Yokais).
+- **Quebra aos poucos:** ele racha, treme e perde pedaços conforme o dano, e a energia de dentro aparece. No fim, explode em pedaços.
 - O jogador chega perto, escolhe "Atacar", e o seguidor vai até o caixote. Se o jogador se afastar, trocar de seguidor ou escolher outro caixote, o ataque é interrompido. O caixote guarda o dano já sofrido.
 - O dano é proporcional à renda da criatura: 1.000/s causa 100 de dano por segundo **[TESTAR]**.
 - **Vida:** uma criatura Comum da região, sem bônus, leva cerca de **15 segundos** **[TESTAR]** sozinha. As mais fortes quebram mais rápido.
-- **Recompensa:** dinheiro ou Velocidade, sorteado meio a meio. O prêmio depende da **região do caixote**: **1 minuto** **[TESTAR]** da renda, ou da esteira, de um jogador típico dali (a renda de 8 criaturas Comuns da região). O rebirth e os outros multiplicadores de cada jogador continuam valendo. Antes, todas as regiões pagavam igual, e ninguém tinha motivo para avançar. Em dinheiro, a região 5 paga 625 vezes a região 1.
+- **Recompensa:** dinheiro ou Velocidade, sorteado meio a meio. O prêmio depende da **região do caixote**: **78 segundos** **[TESTAR]** (30% a mais que antes, porque os testadores acharam pouco) da renda, ou da esteira, de um jogador típico dali (a renda de 8 criaturas Comuns da região). O rebirth e os outros multiplicadores de cada jogador continuam valendo. Antes, todas as regiões pagavam igual, e ninguém tinha motivo para avançar. Em dinheiro, a região 5 paga 625 vezes a região 1.
 - Também há **20%** **[TESTAR]** de chance de vir 2 diamantes.
+- O que o jogador ganhou sai de dentro do caixote em balões que sobem e somem, sem aviso na tela. Cada um vê só os seus.
+- A cada golpe, o dano salta para fora do caixote ("-250"). Todos por perto veem.
 - **Vários jogadores:** quem causou pelo menos **15% do dano** **[TESTAR]** ganha o prêmio inteiro, sem dividir. Quem ficou abaixo recebe um aviso. Se ninguém chegar a 15%, por haver muita gente no mesmo caixote, todos que ajudaram ganham.
 - Bloqueado durante o tutorial. Os caixotes continuam no lugar depois da noite.
 
@@ -428,7 +464,7 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 - A tela mostra os dois nomes, 6 espaços de cada lado e todas as criaturas do jogador, da base e da mochila. Cada oferta mostra foto, modificador, qualidade e a renda somada. As criaturas que não podem ir ficam no fim da lista, com o motivo.
 - Dá para dar sem receber nada; a tela avisa quando o outro não está oferecendo nada.
 - Sair da zona segura, sair do jogo ou fechar a tela cancela a troca, e nada muda.
-- Os dois confirmam. Começa uma contagem de **10 segundos** com o aviso "Cuidado: a troca é irreversível" e um botão de cancelar. Qualquer mudança na oferta desfaz as confirmações.
+- Os dois confirmam. Começa uma contagem de **5 segundos** com o aviso "Cuidado: a troca é irreversível" e um botão de cancelar. Qualquer mudança na oferta desfaz as confirmações.
 - **Limite de região:** só dá para receber criaturas de até **1 região à frente** da mais distante que o jogador já alcançou, mesmo que tenha feito rebirth depois. Região alcançada é a mais distante de onde ele já **levou um ovo até a base**.
 - Ficam fora: ovos, diamantes e a Fênix Celestial. Uma criatura recebida em troca não dá o prêmio do Índice.
 - O servidor confere tudo de novo no fim e salva os dois jogadores juntos.
@@ -466,11 +502,11 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
   | 7 | Ovo Mítico aleatório + dinheiro (20 min de renda) + Velocidade (10 min de esteira) **[TESTAR]** |
 
 - **Região dos ovos e criaturas dados como prêmio:** a mais distante entre as criaturas que o jogador tem; sem criaturas, a região 1. Vêm sem modificador, e a qualidade é sorteada como em qualquer ovo.
-- **Bônus de 2x:** o tempo só corre com o jogador no jogo. Soma com a bolha da esteira (as duas juntas dão 3x) e não aumenta o valor dos outros prêmios.
+- **Bônus de 2x:** o tempo só corre com o jogador no jogo. Soma com o jogo de ritmo da esteira (o Divino e ele juntos dão 6x) e não aumenta o valor dos outros prêmios.
 - Com a mochila cheia, prêmios com ovo ou criatura esperam o jogador liberar espaço. O Ovo Épico do chefe é a exceção. Nenhum prêmio é resgatado durante o tutorial.
 - **Placares:** para os jogadores verem até onde podem chegar.
   - **Quadro no mapa**, na parede da entrada do corredor: maiores Velocidades. Mostra **somente os jogadores daquele servidor**, do maior para o menor.
-  - **Pódio**, na frente do quadro: os avatares do 1º, 2º e 3º do servidor, com a aparência que estão usando.
+  - **Pódio**, na frente do quadro: os avatares do 1º, 2º e 3º do servidor, com a aparência que estão usando, em cima de pilares gregos de ouro, prata e bronze. O 1º segura um raio, em pose de arremesso; o 2º, um cálice de vinho, em pose arrogante; o 3º, uma moeda, em pose gananciosa.
   - **Placar na tela**, no canto de cima à direita, no lugar da lista de jogadores do Roblox: dinheiro por segundo, Velocidade e rebirths de quem está no servidor. Primeiro quem fez mais rebirths; no empate, quem tem mais Velocidade. O nome do próprio jogador fica em amarelo, e os ícones mudam de cor conforme o valor **[TESTAR]**. O troféu do topo e a tecla Tab mostram e escondem; no celular, começa escondido.
 - **Ganho offline:** com o jogador fora, suas criaturas geram **10% da renda normal, por até 8 horas**. Com o VIP, 20% por até 12 horas.
   - Ao entrar, uma janela mostra o valor, com o botão "Resgatar". Só conta a partir de 5 minutos fora.
@@ -568,6 +604,8 @@ Loja do spawn (venda), revelação do ovo, ganho offline, convite do chefe, tela
 - **Chance da criatura:** a de um ovo da região dela dar aquela criatura, com aquele modificador e aquela qualidade. São sorteios separados, então as chances se multiplicam. Uma criatura da loja mostra "Exclusiva".
 - Criar a interface como um **kit único** de botões, janelas, fontes e cores.
 - **Tela de carregamento:** ao entrar, cobre o jogo até o mapa, o progresso salvo do jogador e os modelos das criaturas chegarem. Mostra a etapa atual, uma barra e uma dica. Só abre depois que o progresso chegou; se demorar mais de 20 s, avisa.
+- **Cena de entrada**, toda vez que alguém entra no jogo (não ao renascer), com uns 12 segundos **[TESTAR]**: a câmera sobe para o céu, sempre de dia, e ele racha e se rasga. Do outro lado aparece o paraíso dos deuses gregos, com profundidade, e a câmera se aproxima um pouco, sempre com a rachadura inteira na tela: um mar de nuvens, uma pérgula com cachos de uva, a escadaria de um templo, ilhas flutuantes com cascatas e montanhas ao longe, com música de harpa. De uma nuvem escura sai a mão gigante de Zeus com um raio; ela treme de raiva e o lança, como se expulsasse o jogador do paraíso. **O jogador é o raio:** cai dentro dele, tomado pela energia, e os dois batem juntos no círculo da base, em um impacto só. A explosão levanta pedras, faíscas e poeira e deixa uma marca preta rachada, que some depois. Ele fica em pose de herói, com a câmera na frente e na mesma altura, enquanto a energia deixa o corpo; depois se levanta, a câmera vai para trás dele e o jogo começa, virado para o corredor. Cada um vê só a própria cena.
+- **Animações do personagem:** todos usam as mesmas, no lugar das do próprio avatar: corrida de verdade, com joelhos altos e braços dobrados (nada que lembre patinação, a pedido do dono), pose parada neutra, que sirva para qualquer personagem, e pulo com cambalhota. O bastão descansa no ombro, e os golpes se alternam em três: tacada com o corpo todo, giro completo e pancada de cima com um salto **[TESTAR]**.
 - Priorizar o celular: botões grandes e telas com poucos toques.
 
 ## 16. Arte
@@ -605,10 +643,10 @@ Toda ação precisa de uma reação visual e sonora.
 | Chocar | Rachaduras, explosão de partículas e roleta |
 | Coletar dinheiro | Moedas voando e número na tela |
 | Noite | Sino, escurecimento e paredão |
-| Parry | Bolha azul em volta do jogador; ao defender, brilho dourado, faíscas e som de metal |
-| Morcego do Eclipse | Olhos vermelhos brilhantes, asas batendo e uma nuvem ao sumir |
+| Parry | O jogador cruza o bastão na frente do rosto, com as duas mãos, sem parar de correr; bolha azul em volta. Ao defender, o corpo recua e empurra de volta, com brilho dourado, faíscas e som de metal |
+| Vampiro do Eclipse | Capa voando na perseguição, chiado; susto com balão "AAAH!" diante da luz; pancada com um clarão e um som curto |
 | Raio da Fúria dos Deuses | Círculo no chão, clarão e trovão |
-| Fusão | As duas criaturas se juntam em um clarão |
+| Fusão | Na janela, as duas fotos tremem ("tim, tim, tim"), se batem ("pum") e viram a nova, com confete e a chance subindo |
 
 A biblioteca de áudio gratuita do Roblox pode ser usada.
 

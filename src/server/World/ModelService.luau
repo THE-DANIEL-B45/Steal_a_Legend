@@ -1,19 +1,26 @@
 --!strict
 -- Monta os modelos simples de teste a partir de ModelShapes.
+local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = ReplicatedStorage.Shared.Config
 local BossConfig = require(Config.BossConfig)
 local CreatureConfig = require(Config.CreatureConfig)
+local EggConfig = require(Config.EggConfig)
+local EggLookConfig = require(Config.EggLookConfig)
 local GuardianConfig = require(Config.GuardianConfig)
-local ModifierLookConfig = require(Config.ModifierLookConfig)
 local RegionConfig = require(Config.RegionConfig)
 
 local CreatureMeshes = require(script.Parent.CreatureMeshes)
 local ModelShapes = require(script.Parent.ModelShapes)
+local EggLooks = require(ReplicatedStorage.Shared.Eggs.EggLooks)
+local EggShape = require(ReplicatedStorage.Shared.Eggs.EggShape)
 local ModifierLook = require(ReplicatedStorage.Shared.ModifierLook)
+local PieceBuilder = require(ReplicatedStorage.Shared.PieceBuilder)
 
 local ModelService = {}
+
+local eggs: { [string]: Model } = {} -- um molde de cada, porque a noite refaz todos de uma vez
 
 -- Um modelo de cada criatura, para o cliente montar as fotos do Índice.
 function ModelService.start()
@@ -84,22 +91,57 @@ local function build(name: string, shape: ModelShapes.Shape, scale: number): Mod
 	return model
 end
 
-function ModelService.createEgg(regionId: number, rarity: string, modifier: string): Model
-	local egg = ModelShapes.egg
-	local look = ModifierLookConfig[modifier]
-	local modifierColor = look and look.eggColor
-	local groups = { egg.pieces }
-	if modifierColor then
-		table.insert(groups, egg.modifierPieces)
+local function buildEgg(regionId: number, rarity: string, modifier: string): Model
+	local model = Instance.new("Model")
+	model.Name = "Egg"
+	-- Invisível, do tamanho da casca: dá o centro, o tamanho e o apoio do ovo a quem precisar (client/World/EggAuras).
+	local root = Instance.new("Part")
+	root.Name = "Root"
+	root.Anchored = true
+	root.CanCollide = false
+	root.CanTouch = false
+	root.CanQuery = false
+	root.CastShadow = false
+	root.Massless = true
+	root.Transparency = 1
+	root.Size = Vector3.new(EggShape.width, EggShape.height, EggShape.width)
+	root.CFrame = CFrame.new(0, EggShape.height / 2, 0)
+	root.PivotOffset = root.CFrame:Inverse()
+	root.Parent = model
+	model.PrimaryPart = root
+
+	local level = 1
+	for index, entry in EggConfig.rarities do
+		if entry.id == rarity then
+			level = index
+		end
 	end
-	return build("Egg", {
-		palette = {
-			biome = egg.regionColors[regionId],
-			rarity = egg.rarityColors[rarity],
-			modifier = modifierColor,
-		},
-		groups = groups,
-	}, 1)
+	local builder = PieceBuilder.new(model, regionId)
+	EggLooks[regionId].body(builder, level, EggLookConfig.looks[rarity].tone)
+	for _, piece in builder.pieces do
+		piece.part.CFrame = piece.offset
+		piece.part.Massless = true
+	end
+	ModifierLook.apply(model, modifier, true)
+	model:SetAttribute("RegionId", regionId)
+	model:SetAttribute("Rarity", rarity)
+	CollectionService:AddTag(model, "Egg")
+	return model
+end
+
+-- `wild`: no ninho ou no chão, onde o ovo é maior e tem mais aura. Senão, na mão ou no templo.
+function ModelService.createEgg(regionId: number, rarity: string, modifier: string, wild: boolean): Model
+	local key = `{regionId} {rarity} {modifier}`
+	local template = eggs[key]
+	if not template then
+		template = buildEgg(regionId, rarity, modifier)
+		eggs[key] = template
+	end
+	local model = template:Clone()
+	local look = EggLookConfig.looks[rarity]
+	model:ScaleTo(if wild then look.size else look.heldSize)
+	model:SetAttribute("Wild", wild)
+	return model
 end
 
 function ModelService.createCreature(creatureId: string, modifier: string?): Model
@@ -115,10 +157,6 @@ function ModelService.createCreature(creatureId: string, modifier: string?): Mod
 	end
 	ModifierLook.apply(model, modifier)
 	return model
-end
-
-function ModelService.createCrate(): Model
-	return build("Crate", ModelShapes.crate, 1)
 end
 
 -- A cabeça é um modelo à parte, para o cliente abaixá-la.

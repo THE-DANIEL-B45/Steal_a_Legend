@@ -226,7 +226,7 @@ function Leaderboard.tick()
 		local income, velocidade = get(player, "Income"), get(player, "Velocidade")
 		setCell(
 			row.income,
-			Format.number(income),
+			`{Format.number(income)}/s`,
 			getLook(INCOME_LOOKS, LeaderboardConfig.incomeTiers, income)
 		)
 		setCell(

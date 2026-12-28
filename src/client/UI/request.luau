@@ -8,7 +8,7 @@ local Types = require(ReplicatedStorage.Shared.Types)
 local GameSounds = require(script.Parent:WaitForChild("GameSounds"))
 local Toast = require(script.Parent.Toast)
 
--- SoundConfig.sounds. A fusão toca o dela em FusionView, no clarão.
+-- SoundConfig.sounds. A fusão toca os dela em FusionShow.
 local SOUNDS: { [string]: string } = {
 	ClaimOffline = "offline",
 	ClaimDaily = "claim",
@@ -21,6 +21,7 @@ local SOUNDS: { [string]: string } = {
 	BuyTreadmill = "upgrade",
 	SellItem = "sell",
 	Rebirth = "rebirth",
+	UseCheat = "claim",
 }
 
 local function request(name: string, ...: any): boolean

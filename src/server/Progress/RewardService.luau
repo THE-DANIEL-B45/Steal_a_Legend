@@ -53,7 +53,7 @@ function RewardService.claimPrize(player: Player, prize: Types.Prize, markClaime
 	return { ok = true }
 end
 
-function RewardService.givePrize(player: Player, prize: Types.Prize, crateRegion: number?): string
+function RewardService.givePrize(player: Player, prize: Types.Prize): string
 	local data = services.DataService.get(player)
 	if not data then
 		return ""
@@ -61,10 +61,6 @@ function RewardService.givePrize(player: Player, prize: Types.Prize, crateRegion
 	local regionId = Formulas.farthestRegion(data.items)
 	local economy, speed = services.EconomyService, services.SpeedService
 	local income, gain = economy.getIncome(player), speed.getGainPerSecond(player)
-	if crateRegion then
-		local typicalIncome, typicalGain = Formulas.crateGains(crateRegion)
-		income, gain = typicalIncome * economy.getMultiplier(player), typicalGain * speed.getMultiplier(player)
-	end
 	local text = PrizeText.describe(prize, income, gain, regionId)
 	if prize.moneySeconds then
 		economy.addMoney(player, Formulas.moneyReward(income, prize.moneySeconds))
@@ -90,6 +86,31 @@ function RewardService.givePrize(player: Player, prize: Types.Prize, crateRegion
 	services.DataService.markChanged(player)
 	Remotes.event("Notify"):FireClient(player, `Você recebeu: {text}`)
 	return text
+end
+
+function RewardService.giveCratePrize(player: Player, prize: Types.Prize, regionId: number): Types.Gains
+	local gains: Types.Gains = {}
+	if not services.DataService.get(player) then
+		return gains
+	end
+	local economy, speed = services.EconomyService, services.SpeedService
+	local income, gain = Formulas.crateGains(regionId)
+	if prize.moneySeconds then
+		local amount = Formulas.moneyReward(income * economy.getMultiplier(player), prize.moneySeconds)
+		economy.addMoney(player, amount)
+		gains.money = amount
+	end
+	if prize.velocidadeSeconds then
+		local amount = Formulas.velocidadeReward(gain * speed.getMultiplier(player), prize.velocidadeSeconds)
+		speed.addVelocidade(player, amount)
+		gains.velocidade = amount
+	end
+	if prize.diamonds then
+		services.DiamondService.add(player, prize.diamonds)
+		gains.diamonds = prize.diamonds
+	end
+	services.DataService.markChanged(player)
+	return gains
 end
 
 return RewardService

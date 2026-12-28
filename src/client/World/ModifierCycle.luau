@@ -1,5 +1,5 @@
 --!strict
--- Muda aos poucos a cor das criaturas cujo modificador tem `cycle`. É só visual.
+-- Muda aos poucos a cor das criaturas e dos ovos cujo modificador tem `cycle`. É só visual.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -16,7 +16,7 @@ local function paint(model: Instance, color: Color3)
 		if object:IsA("Highlight") then
 			object.OutlineColor = color
 			object.FillColor = color
-		elseif object:IsA("PointLight") then
+		elseif object:IsA("PointLight") and object.Parent and object.Parent.Name == "Aura" then -- a outra luz do ovo é da raridade
 			object.Color = color
 		elseif object:IsA("SurfaceAppearance") then
 			object.EmissiveTint = color
@@ -25,7 +25,7 @@ local function paint(model: Instance, color: Color3)
 end
 
 function ModifierCycle.start()
-	local folders = { Workspace:WaitForChild("Followers"), Workspace:WaitForChild("TempleItems") }
+	local folders = { Workspace:WaitForChild("Followers"), Workspace:WaitForChild("TempleItems"), Workspace:WaitForChild("Eggs") }
 	task.spawn(function()
 		while true do
 			for _, folder in folders do

@@ -110,6 +110,11 @@ function Formulas.chanceBeforeQuality(creature: Types.Creature): number?
 	return if chance then chance / find(EggConfig.qualities :: any, creature.quality).chance else nil
 end
 
+-- O número que sobe de 1 até `goal` na tela: começa de 1 em 1 e dispara. `progress`: de 0 a 1.
+function Formulas.countUp(goal: number, progress: number): number
+	return if progress >= 1 then goal else math.floor(goal ^ (1 - (1 - progress) ^ 1.5) + 1e-6)
+end
+
 local function indexOf(list: { { id: string } }, id: string): number
 	for index, entry in list do
 		if entry.id == id then
@@ -284,6 +289,18 @@ function Formulas.crateDamage(incomePerSecond: number): number
 	return incomePerSecond * CrateConfig.damagePerIncome
 end
 
+-- Dano por segundo de uma criatura, no caixote e no chefe: o número mostrado nas janelas.
+function Formulas.creatureDamage(creature: Types.Creature): number
+	return Formulas.crateDamage(
+		Formulas.incomePerSecond(creature.regionId, creature.rarity, creature.modifier, creature.quality)
+	)
+end
+
+-- Só quem é da região do caixote, ou de uma mais avançada, consegue quebrá-lo.
+function Formulas.canAttackCrate(creatureRegion: number, crateRegion: number): boolean
+	return creatureRegion >= crateRegion
+end
+
 -- O que uma criatura Comum da região, sem bônus, tira em `breakSeconds`.
 function Formulas.crateHealth(regionId: number): number
 	return Formulas.crateDamage(RegionConfig[regionId].baseIncome) * CrateConfig.breakSeconds
@@ -374,6 +391,11 @@ function Formulas.offlineMoney(incomePerSecond: number, awaySeconds: number, isV
 	return math.floor(incomePerSecond * share * math.min(awaySeconds, maxSeconds))
 end
 
+-- Passe Coleta Automática. No tutorial, só depois do passo de coletar, que ele pularia.
+function Formulas.collectsAlone(ownsPass: boolean, tutorialStep: string): boolean
+	return ownsPass and (tutorialStep == "upgrade" or tutorialStep == "train" or tutorialStep == "done")
+end
+
 -- `eggState` é o do ovo roubado por ele: "carried", "dropped" ou nil.
 -- Passo do tutorial conforme o que o jogador já tem. Volta atrás se ele perder o ovo ou guardar a criatura.
 function Formulas.nextTutorialStep(data: Types.PlayerData, eggState: string?, trained: number): string
@@ -447,6 +469,35 @@ function Formulas.followerMultiplier(follower: { regionId: number, rarity: strin
 	end
 	local scale = find(EggConfig.rarities :: any, follower.rarity).velocidadeScale
 	return math.round(RegionConfig[follower.regionId].velocidadeMultiplier * scale * 10) / 10
+end
+
+-- A que mais multiplica a Velocidade; no empate, a de maior dano. Em empate total, fica quem já segue
+-- e depois quem já está em um slot.
+function Formulas.bestFollower(items: { [string]: Types.Item }, followerId: string?): Types.Creature?
+	local best: Types.Creature? = nil
+	local bestScore: { number } = {}
+	for _, item in items do
+		if item.kind ~= "creature" then
+			continue
+		end
+		local score = {
+			Formulas.followerMultiplier(item),
+			Formulas.creatureDamage(item),
+			if item.id == followerId then 1 else 0,
+			if item.slot then 1 else 0,
+		}
+		local wins = best == nil
+		for index, value in score do
+			if best and value ~= bestScore[index] then
+				wins = value > bestScore[index]
+				break
+			end
+		end
+		if wins then
+			best, bestScore = item, score
+		end
+	end
+	return best
 end
 
 -- Movimento em relação ao inicial. `velocidade` é a do jogador, sem a criatura seguidora.

@@ -54,7 +54,7 @@ end
 
 -- A Medusa não afeta o mapa, então não tem contagem.
 function Countdown.setEvent(status: Types.EventStatus)
-	setTarget("event", if status.active or status.id == "medusa" then nil else status.startsAt)
+	setTarget("event", if status.active or status.sceneAt or status.id == "medusa" then nil else status.startsAt)
 end
 
 function Countdown.setFight(fight: Types.BossFight?)

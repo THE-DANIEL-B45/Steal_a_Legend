@@ -18,6 +18,7 @@ export type Service = {
 export type WorldService = Service & {
 	getBase: (player: Player) -> Model?,
 	getSlotCFrame: (player: Player, slot: number) -> CFrame?,
+	getShowcaseCFrame: (player: Player) -> CFrame?, -- slot de destaque, na frente do templo
 	setTemple: (player: Player, slotCount: number, openSlots: number) -> (), -- estágio pelos slots comprados; os do passe só entram no segundo. Muda os slots de lugar
 	setTreadmillLevel: (player: Player, level: number) -> (), -- só o visual
 	getTreadmill: (player: Player) -> BasePart?,
@@ -40,9 +41,8 @@ export type WorldService = Service & {
 -- Modelos simples de teste. Todos: PrimaryPart definido, ancorados, sem colisão, sem Parent,
 -- pivô no centro da base e frente em -Z.
 export type ModelService = Service & {
-	createEgg: (regionId: number, rarity: string, modifier: string) -> Model, -- não revela a criatura
+	createEgg: (regionId: number, rarity: string, modifier: string, wild: boolean) -> Model, -- não revela a criatura; `wild` = no ninho ou no chão
 	createCreature: (creatureId: string, modifier: string?) -> Model, -- cabe em 5 x 5 studs; o modificador tinge as cores
-	createCrate: () -> Model,
 	createBoss: () -> Model, -- altura de BossConfig.bossHeight; o filho Head tem o pivô na mesma base
 	createGuardian: (regionId: number) -> Model, -- altura de GuardianConfig.height
 }
@@ -55,6 +55,8 @@ export type DataService = Service & {
 	save: (player: Player) -> boolean, -- grava agora; true só com a gravação confirmada
 	decideTrade: (id: string, committed: boolean) -> boolean?, -- grava a decisão, se ainda não houver; devolve a que vale, ou nil se não deu para saber
 	forgetTrade: (id: string) -> (), -- só quando nenhum save depende mais dela
+	startTest: (player: Player) -> (), -- só CheatService: o save fica como está agora até o jogador sair
+	isTest: (player: Player) -> boolean, -- nada dele é salvo: não pode trocar, comprar nem entrar no placar global
 	markChanged: (player: Player) -> (), -- reenvia StateChanged, juntando chamadas próximas
 }
 
@@ -89,7 +91,6 @@ export type SpeedService = Service & {
 	getGainPerSecond: (player: Player) -> number, -- com o rebirth e os passes, sem os bônus temporários
 	getMultiplier: (player: Player) -> number, -- só a parte do rebirth e dos passes
 	reset: (player: Player) -> (), -- Velocidade e nível da esteira
-	getBubbleBonusEndsAt: (player: Player) -> number?,
 	getWalkSpeed: (player: Player) -> number,
 	refreshWalkSpeed: (player: Player) -> (), -- após nascer, cair ou levantar
 	setFixedWalkSpeed: (player: Player, speed: number?) -> (), -- ignora a Velocidade; nil = volta ao normal
@@ -100,7 +101,7 @@ export type EggService = Service & {
 	dropEgg: (player: Player) -> (), -- cai no chão com contador
 	returnEgg: (player: Player) -> (), -- volta ao ninho
 	renewAll: () -> (), -- só a noite chama
-	setRaise: (kind: "rarity" | "modifier" | nil) -> (), -- sobe já os ovos dos ninhos e os que nascerem até voltar a nil
+	setRaise: (kind: "rarity" | "modifier" | nil) -> (), -- sobe os ovos dos ninhos; nil = voltam ao que eram, e os que estão fora voltam ao chegar ao ninho
 	getModifiedEggs: () -> { Types.NestEgg }, -- os dos ninhos que têm modificador
 	getEggState: (player: Player) -> string?, -- "carried", "dropped" ou nil
 	getTutorialEgg: (player: Player) -> Vector3, -- ovo que só esse jogador vê; cria se faltar
@@ -109,7 +110,7 @@ export type EggService = Service & {
 export type GuardianService = Service & {
 	eggStolen: (player: Player, regionId: number) -> (), -- roubo ou troca de dono; recuperar o próprio ovo não avisa
 	eggGone: (player: Player, regionId: number) -> (), -- ninho, zona segura ou saída
-	strike: (player: Player, direction: Vector3) -> (), -- raio ou morcego: vale como golpe de guardião
+	strike: (player: Player, direction: Vector3) -> (), -- raio: vale como golpe de guardião
 	resetAll: () -> (),
 }
 
@@ -119,7 +120,8 @@ export type CombatService = Service & {
 	releaseHold: (player: Player) -> (),
 	knockDown: (player: Player, direction: Vector3, seconds: number?) -> (),
 	isDown: (player: Player) -> boolean,
-	isProtected: (player: Player) -> boolean, -- acabou de se levantar
+	isProtected: (player: Player) -> boolean, -- acabou de se levantar, ou protect
+	protect: (player: Player, seconds: number) -> (), -- contra o bastão, os raios e os vampiros
 	equipBat: (player: Player) -> (), -- troca o que estiver na mão pelo bastão
 	giveBat: (player: Player) -> (), -- o do rebirth atual, no lugar do antigo
 }
@@ -142,6 +144,8 @@ export type EventService = Service & {
 
 export type NightService = Service & {
 	isNight: () -> boolean,
+	holdCorridor: (eventEndsAt: number) -> (), -- abertura de um evento: tira os ovos das mãos, manda todos para a base e fecha o corredor. A noite só cai depois do fim dele
+	releaseCorridor: () -> (),
 }
 
 -- `seconds` = quantos segundos de ganho o prêmio vale. Os give devolvem o valor entregue.
@@ -150,8 +154,10 @@ export type RewardService = Service & {
 	getVelocidade: (player: Player, seconds: number) -> number,
 	giveMoney: (player: Player, seconds: number) -> number,
 	giveVelocidade: (player: Player, seconds: number) -> number,
-	-- Entrega e avisa, sem conferir nada; devolve o texto. Com `crateRegion`, os segundos são do ganho típico daquela região.
-	givePrize: (player: Player, prize: Types.Prize, crateRegion: number?) -> string,
+	-- Entrega e avisa, sem conferir nada; devolve o texto.
+	givePrize: (player: Player, prize: Types.Prize) -> string,
+	-- Os segundos são do ganho típico da região do caixote. Não avisa: devolve as quantidades, que saltam do caixote na tela.
+	giveCratePrize: (player: Player, prize: Types.Prize, regionId: number) -> Types.Gains,
 	-- Resgate pelo jogador: confere tutorial e espaço, e entrega tudo ou nada. `markClaimed` roda antes da entrega, para nunca pagar duas vezes.
 	claimPrize: (player: Player, prize: Types.Prize, markClaimed: () -> ()) -> Types.Result,
 }
@@ -219,6 +225,12 @@ export type IndexService = Service
 -- Só atende o cliente.
 export type OfflineService = Service
 
+-- Só atende o cliente.
+export type SettingsService = Service
+
+-- Códigos do playtest. Só atende o cliente.
+export type CheatService = Service
+
 -- Só mostra dados dos outros serviços.
 export type LeaderboardService = Service
 
@@ -249,6 +261,8 @@ export type Services = {
 	PlaytimeService: PlaytimeService,
 	DailyService: DailyService,
 	OfflineService: OfflineService,
+	SettingsService: SettingsService,
+	CheatService: CheatService,
 	LeaderboardService: LeaderboardService,
 }
 

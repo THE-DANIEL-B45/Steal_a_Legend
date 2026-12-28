@@ -22,5 +22,12 @@ return table.freeze({
 	warning = "rbxassetid://82000746005868",
 	danger = "rbxassetid://72630628697267",
 	objective = "rbxassetid://125727545883099",
+	settings = "rbxassetid://75107759162473",
+	musicOn = "rbxassetid://108003472672350",
+	musicOff = "rbxassetid://99926533331624",
+	soundOn = "rbxassetid://94399002149221",
+	soundOff = "rbxassetid://127695951438714",
+	ambience = "rbxassetid://134887518393689", -- folha
+	sadEgg = "rbxassetid://97664210576452", -- tools/desenhar_regioes.mjs
 	plus = "rbxassetid://94273476598142",
 })

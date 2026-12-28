@@ -28,7 +28,7 @@ local findBase = require(UI:WaitForChild("findBase"))
 local MODEL_WAIT = 3 -- segundos até o modelo chegar do servidor
 local AFTER_CONTROLS = Enum.RenderPriority.Character.Value + 1
 local AFTER_CAMERA = Enum.RenderPriority.Camera.Value + 1
-local HIDDEN_SCREENS = { "Hud", "HudTop", "Hotbar", "Leaderboard", "Bubble", "Announcements", "Spectate" }
+local HIDDEN_SCREENS = { "Hud", "HudTop", "Hotbar", "Leaderboard", "Announcements", "Spectate" }
 
 type Show = {
 	creature: Types.Creature,
@@ -55,6 +55,7 @@ local player = Players.LocalPlayer
 local show: Show?
 local queue: { Entry } = {}
 local running = false
+local paused = false
 
 local function getRoot(): BasePart?
 	local character = player.Character
@@ -235,8 +236,7 @@ local function revealChance(current: Show): boolean
 	local shown, shownStep = 0, 1
 	if not animate(current, seconds, function(progress)
 		turn(popSeconds + progress * seconds)
-		-- Começa de 1 em 1 e dispara.
-		local value = if progress >= 1 then goal else math.floor(goal ^ (1 - (1 - progress) ^ 1.5) + 1e-6)
+		local value = Formulas.countUp(goal, progress)
 		scale.Scale = math.max(0.75 + 0.25 * progress, scale.Scale - 0.02)
 		if value ~= shown then
 			shown = value
@@ -439,6 +439,12 @@ local function runQueue()
 	running = true
 	ProximityPromptService.Enabled = false
 	while true do
+		if paused then
+			repeat
+				task.wait()
+			until not paused
+			ProximityPromptService.Enabled = false
+		end
 		local entry = table.remove(queue, 1)
 		if not entry then
 			break
@@ -470,6 +476,14 @@ function HatchShow.show(creature: Types.Creature, isNew: boolean)
 	table.insert(queue, { creature = creature, isNew = isNew })
 	if not running then
 		task.spawn(runQueue)
+	end
+end
+
+-- Na cena de abertura de um evento: corta a revelação que estiver acontecendo e segura as próximas.
+function HatchShow.setPaused(value: boolean)
+	paused = value
+	if value and show then
+		show.cancelled = true
 	end
 end
 

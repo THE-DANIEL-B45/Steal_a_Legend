@@ -10,6 +10,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage.Shared
 local EggConfig = require(Shared.Config.EggConfig)
+local EggLookConfig = require(Shared.Config.EggLookConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
 local Types = require(Shared.Types)
@@ -24,10 +25,12 @@ type Egg = {
 	regionId: number,
 	rarity: string,
 	modifier: string,
+	normal: { rarity: string, modifier: string }?, -- como era antes do evento que o melhorou
 	state: "nest" | "carried" | "dropped" | "gone",
 	owner: Player?, -- de quem é a fuga atual
 	character: Model?, -- quem segura o ovo
 	reservedFor: Player?, -- ovo do tutorial: só esse jogador pega
+	drops: number, -- quedas desde que saiu do ninho, com qualquer jogador
 	returnsAt: number, -- os.clock(), só no chão
 	countdown: TextLabel?, -- só no chão
 	model: Model?,
@@ -64,9 +67,9 @@ local function clearModel(egg: Egg)
 	egg.countdown = nil
 end
 
-local function newModel(egg: Egg): Model
+local function newModel(egg: Egg, wild: boolean): Model
 	clearModel(egg)
-	local model = services.ModelService.createEgg(egg.regionId, egg.rarity, egg.modifier)
+	local model = services.ModelService.createEgg(egg.regionId, egg.rarity, egg.modifier, wild)
 	if egg.reservedFor then
 		model:SetAttribute("OnlyFor", egg.reservedFor.UserId) -- EggPrompts esconde dos outros
 	end
@@ -86,7 +89,7 @@ end
 
 -- Mão esquerda: a direita fica livre para o item equipado da mochila.
 local function showInHand(egg: Egg, character: Model)
-	local model = newModel(egg)
+	local model = newModel(egg, false)
 	local size = model:GetExtentsSize()
 	local hand = (
 		character:FindFirstChild("LeftHand")
@@ -168,7 +171,7 @@ end
 
 -- Devolve também a altura do topo do texto (NameTag.addToEgg).
 local function showOnGround(egg: Egg, cframe: CFrame): (Model, number)
-	local model = newModel(egg)
+	local model = newModel(egg, true)
 	model:PivotTo(cframe)
 	local textTop = NameTag.addToEgg(model, egg.rarity, egg.modifier)
 
@@ -185,6 +188,11 @@ local function showOnGround(egg: Egg, cframe: CFrame): (Model, number)
 
 	model.Parent = folder
 	return model, textTop
+end
+
+-- O ovo do tutorial fica no chão: não há ninho no lugar dele.
+local function showInNest(nest: Nest, egg: Egg)
+	showOnGround(egg, nest.cframe * CFrame.new(0, if egg.reservedFor then 0 else EggLookConfig.nestHeight, 0))
 end
 
 -- Logo acima do nome do ovo.
@@ -209,9 +217,22 @@ local function addCountdown(egg: Egg, model: Model, textTop: number)
 	egg.countdown = label
 end
 
+-- O que um evento melhorou volta a ser como era.
+local function restore(egg: Egg)
+	if egg.normal then
+		egg.rarity, egg.modifier = egg.normal.rarity, egg.normal.modifier
+		egg.normal = nil
+	end
+end
+
 local function putInNest(nest: Nest, egg: Egg)
 	egg.state = "nest"
-	showOnGround(egg, nest.cframe)
+	egg.drops = 0
+	-- O evento acabou com ele na mão ou no chão.
+	if not raise then
+		restore(egg)
+	end
+	showInNest(nest, egg)
 	endRun(egg)
 end
 
@@ -229,10 +250,12 @@ local function newEgg(regionId: number, rarity: string, modifier: string): Egg
 		regionId = regionId,
 		rarity = rarity,
 		modifier = modifier,
+		normal = nil,
 		state = "nest",
 		owner = nil,
 		character = nil,
 		reservedFor = nil,
+		drops = 0,
 		returnsAt = 0,
 		countdown = nil,
 		model = nil,
@@ -240,6 +263,10 @@ local function newEgg(regionId: number, rarity: string, modifier: string): Egg
 end
 
 local function applyRaise(egg: Egg)
+	restore(egg)
+	if raise then
+		egg.normal = { rarity = egg.rarity, modifier = egg.modifier }
+	end
 	if raise == "rarity" then
 		egg.rarity = Formulas.raiseRarity(egg.rarity)
 	elseif raise == "modifier" then
@@ -302,6 +329,15 @@ local function updateDropped(nest: Nest, egg: Egg)
 	elseif egg.countdown then
 		egg.countdown.Text = tostring(math.ceil(remaining))
 	end
+end
+
+-- Caiu vezes demais: o ninho fica vazio até a noite, como se o ovo tivesse sido entregue.
+local function crack(nest: Nest, egg: Egg, position: Vector3)
+	egg.state = "gone"
+	nest.egg = nil
+	clearModel(egg)
+	endRun(egg)
+	Remotes.event("EggCracked"):FireAllClients(position)
 end
 
 function EggService.init(allServices: Contracts.Services)
@@ -370,6 +406,14 @@ function EggService.dropEgg(player: Player)
 		nest.cframe.Y,
 		math.clamp(position.Z, -length + EggConfig.dropMargin, -EggConfig.dropMargin)
 	)
+	-- O do tutorial é de um jogador só: não há com quem fazer escadinha.
+	if not egg.reservedFor then
+		egg.drops += 1
+		if egg.drops > EggConfig.maxDrops then
+			crack(nest, egg, ground)
+			return
+		end
+	end
 	egg.state = "dropped"
 	egg.character = nil
 	egg.returnsAt = os.clock() + EggConfig.droppedSeconds
@@ -404,7 +448,7 @@ function EggService.getTutorialEgg(player: Player): Vector3
 	local nest: Nest = { regionId = TutorialConfig.regionId, cframe = cframe, egg = egg }
 	table.insert(nests, nest)
 	table.insert(reserved, { player = player, nest = nest })
-	showOnGround(egg, cframe)
+	showInNest(nest, egg)
 	return cframe.Position
 end
 
@@ -426,7 +470,7 @@ function EggService.renewAll()
 		)
 		applyRaise(egg)
 		nest.egg = egg
-		showOnGround(egg, nest.cframe)
+		showInNest(nest, egg)
 	end
 end
 
@@ -443,11 +487,11 @@ end
 
 function EggService.setRaise(kind: "rarity" | "modifier" | nil)
 	raise = kind
-	for _, nest in if kind then nests else {} do
+	for _, nest in nests do
 		local egg = nest.egg
-		if egg and egg.state == "nest" and not egg.reservedFor then
+		if egg and egg.state == "nest" and not egg.reservedFor and (kind or egg.normal) then
 			applyRaise(egg)
-			showOnGround(egg, nest.cframe)
+			showInNest(nest, egg)
 		end
 	end
 end
