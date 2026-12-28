@@ -2,6 +2,9 @@
 return table.freeze({
 	height = 15, -- 3x o jogador
 	wakeSeconds = 1, -- [TESTAR]
+	-- Região -> modelo da artista em CreatureMeshConfig; os outros são de blocos.
+	models = table.freeze({ [1] = "ent_ancestral" }) :: { [number]: string },
+	attackSeconds = 0.6, -- [TESTAR] só os da artista: ficam parados até o golpe terminar
 	hitsToReturnEgg = 2,
 
 	-- Jogador atingiu o requisito: um pouco mais lento que ele. Só alcança quem para ou perde tempo.

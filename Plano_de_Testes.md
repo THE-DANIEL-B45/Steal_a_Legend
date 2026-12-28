@@ -412,6 +412,12 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Na base, com os quatro modificadores; voando ao seguir; bola negra com onda, encostando num bloco do tamanho do caixote; fumaça; na mão, na barra de itens e no Índice.
 - [ ] [Você] Aparência, tamanho, fumaça e animações da Fada das Trevas.
 
+## Ent Ancestral da artista (28/12/2026)
+- [x] [Claude] Dormindo no ninho, despertando, correndo atrás do ladrão, golpeando, voltando e dormindo de novo.
+- [ ] [Você] Aparência, tamanho, passadas e golpe do Ent Ancestral, e se a parada de 0,6 s depois do golpe deixa a região fácil demais.
+- [ ] [Você] O segundo golpe, a noite no meio da perseguição e o Ent Ancestral no celular.
+- [ ] [2+] Dois ladrões seguidos na região 1.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:

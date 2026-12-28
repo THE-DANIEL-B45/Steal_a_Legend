@@ -1,5 +1,5 @@
 --!strict
--- Criaturas com modelo 3D da artista. As outras usam os blocos de ModelShapes.
+-- Criaturas e guardiões com modelo 3D da artista. As outras usam os blocos de ModelShapes.
 -- Cada uma precisa também do módulo de movimento em Shared/Animations, com o mesmo id.
 local ModifierLookConfig = require(script.Parent.ModifierLookConfig)
 
@@ -14,7 +14,8 @@ export type CreatureMesh = {
 		| "TalonStrike"
 		| "SkyCharge"
 		| "HornMagic"
-		| "DarkOrb", -- módulo em client/World/AttackEffects
+		| "DarkOrb"
+		| "RootSlam", -- módulo em client/World/AttackEffects
 	attackGap: number?, -- studs a mais entre ela e o que ataca, para o golpe não sair dentro do caixote
 	flyHeight: number?, -- studs acima do chão ao seguir o jogador, sem contar a altura que já vem na animação
 	transparency: { [string]: number }?, -- por peça
@@ -82,5 +83,11 @@ return {
 			transparency = 0.1,
 			glow = 0,
 		},
+	},
+	-- Guardião da região 1 (GuardianConfig.models).
+	ent_ancestral = {
+		assetId = 122489434848513,
+		scale = 4.3, -- 15 studs de altura de pé, como GuardianConfig.height
+		attackEffect = "RootSlam",
 	},
 } :: { [string]: CreatureMesh }

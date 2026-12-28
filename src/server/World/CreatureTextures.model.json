@@ -72,6 +72,15 @@
         "EmissiveMaskContent": "rbxassetid://87198631740660",
         "EmissiveStrength": 0
       }
+    },
+    {
+      "name": "ent_ancestral",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://74677421394023",
+        "EmissiveMaskContent": "rbxassetid://74677421394023",
+        "EmissiveStrength": 0
+      }
     }
   ]
 }

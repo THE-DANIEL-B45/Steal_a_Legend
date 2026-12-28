@@ -630,6 +630,7 @@ Os prompts de criaturas e mapas seguem o arquivo `Guia_Gerador_de_Prompts_3D.md`
 - **Voando ou andando:** quando a criatura se move.
 - **Atacando:** uma vez por segundo, enquanto ataca o caixote ou o chefe. A Fada lança uma bola de magia; o Centauro empina e pisa, levantando terra; o Basilisco dá um bote e espirra veneno; a Mantícora se ergue e desce as patas, com três riscos de garra; o Grifo se ergue no ar e desce as garras da frente, soltando penas; o Pégaso investe com a cabeça, abrindo um anel de vento e soltando penas; o Unicórnio junta magia na ponta do chifre e golpeia com ela, com estilhaços nas cores do arco-íris; a Fada das Trevas lança uma bola preta e roxa, com uma onda.
 - Na base, o Centauro é um pouco maior que o jogador; ao seguir, continua pequeno.
+- **Guardião da região 1 (Ent Ancestral):** também usa o modelo e as animações da artista. Dorme encolhido no ninho, desperta e fica de pé quando roubam um ovo, corre na perseguição e golpeia com um braço de árvore que cresce e bate no chão, levantando terra e folhas. Depois do golpe, fica 0,6 s parado **[TESTAR]**. Os outros guardiões ainda são de blocos.
 - O modificador muda a cor e o brilho da textura do modelo. Se o modelo não carregar, aparece a versão de blocos.
 
 ## 17. Som e feedback
