@@ -170,7 +170,7 @@ end
 
 -- O que estava pendente virou dinheiro: a coleta. No rebirth o pendente também some, mas o dinheiro não sobe.
 local function celebrate(before: Types.PlayerState, state: Types.PlayerState)
-	local automatic = state.passes[PASS_KEY] == true and state.tutorialStep == "done"
+	local automatic = Formulas.collectsAlone(state.passes[PASS_KEY] == true, state.tutorialStep)
 	local base = findBase()
 	local button = base and base:FindFirstChild("CollectButton")
 	if
@@ -208,7 +208,7 @@ function CollectSpot.tick()
 	local owned = state.passes[PASS_KEY] == true
 	boardGui.Adornee = button
 	boardGui.Enabled = true
-	drawBoard(state, owned and not inTutorial)
+	drawBoard(state, Formulas.collectsAlone(owned, state.tutorialStep))
 
 	local forSale = not owned and not inTutorial
 	signGui.Enabled = forSale

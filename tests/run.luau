@@ -555,6 +555,9 @@ test("todo prêmio tem texto e raridade válida", function()
 end)
 
 test("tutorial avança e volta conforme o estado do jogador", function()
+	for step, automatic in { steal = false, hatch = false, collect = false, upgrade = true, train = true, done = true } do
+		assert(Formulas.collectsAlone(true, step) == automatic and not Formulas.collectsAlone(false, step))
+	end
 	local data = { tutorialStep = "steal", money = 0, pendingMoney = 0, slotCount = 2, items = {} }
 	local function expect(step, eggState, trained)
 		data.tutorialStep = Formulas.nextTutorialStep(data, eggState, trained or 0)

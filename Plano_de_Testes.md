@@ -330,6 +330,10 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] O destaque troca quando a criatura mais rara muda e esvazia quando não há nenhuma.
 - [x] [Claude] Defesa: o bastão cruza na frente do rosto, parado e correndo, com as pernas no passo.
 - [ ] [2+] Defesa: levar um golpe de verdade e ver o corpo recuar e devolver.
+- [x] [Claude] Coleta Automática no tutorial: o botão só fica azul depois do passo de coletar, já coletando sozinho.
+- [x] [Claude] Botão de defender: escudo, dica do mouse e relógio da recarga.
+- [x] [Claude] Aura da esteira: cinco níveis, vista pelos dois jogadores, some ao zerar.
+- [ ] [Você] Aura e botão de defender no celular: aparência e fluidez.
 - [ ] [Você] Ritmo: dificuldade, sons e aparência, com alguém jogando de verdade.
 - [ ] [Você] Ritmo no celular: tocar na tela, o botão de pular e sair andando.
 - [ ] [2+] O destaque de um jogador visto por outro.

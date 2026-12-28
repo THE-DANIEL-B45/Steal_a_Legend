@@ -50,8 +50,6 @@ local function apply(player: Player, key: string, owned: boolean)
 		end
 	elseif key == "extraSlots" then
 		services.TempleService.refreshSlots(player)
-	elseif key == "autoCollect" then
-		services.WorldService.setAutoCollect(player, owned)
 	end
 	services.DataService.markChanged(player)
 end

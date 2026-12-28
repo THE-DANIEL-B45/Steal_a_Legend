@@ -391,6 +391,11 @@ function Formulas.offlineMoney(incomePerSecond: number, awaySeconds: number, isV
 	return math.floor(incomePerSecond * share * math.min(awaySeconds, maxSeconds))
 end
 
+-- Passe Coleta Automática. No tutorial, só depois do passo de coletar, que ele pularia.
+function Formulas.collectsAlone(ownsPass: boolean, tutorialStep: string): boolean
+	return ownsPass and (tutorialStep == "upgrade" or tutorialStep == "train" or tutorialStep == "done")
+end
+
 -- `eggState` é o do ovo roubado por ele: "carried", "dropped" ou nil.
 -- Passo do tutorial conforme o que o jogador já tem. Volta atrás se ele perder o ovo ou guardar a criatura.
 function Formulas.nextTutorialStep(data: Types.PlayerData, eggState: string?, trained: number): string

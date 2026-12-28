@@ -253,6 +253,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - **Jogo de ritmo** (substituiu as bolhas de 2x): enquanto o jogador corre, tênis caem por uma linha branca até uma moldura vazada, um pouco abaixo do meio da tela. Ele aperta espaço, F, clica ou toca na tela quando o tênis entra na moldura.
   - Cada acerto toca uma nota e enche a **barra de perfeição**, em pé ao lado: Bom (1,2x), Craque (1,5x), Perfeito (2x), Perfeitíssimo (3x) e **Divino (5x)**. Acertando sem parar, chega-se ao Divino em uns 30 segundos.
   - O ritmo acelera com a barra, até um limite. Um erro tira só um pouco dela e deixa o ritmo mais calmo: o objetivo é manter o jogador no ritmo, não fazê-lo perder.
+  - **Aura:** o corpo de quem joga pega fogo, e todos veem. Cresce a cada nível: fogo pequeno, fogo no corpo todo, fogo roxo, fogo rosa com raios e, no Divino, fogo dourado com feixes de luz e auréola.
   - Quem não aperta nada treina normalmente, sem avisos de erro. Fora da esteira, a barra zera.
 - Upgrades aumentam o ganho por segundo. São comprados em uma **placa com botão ao lado da esteira**.
 - Tempo de esteira até cada região, com o nível feito para ela e sem o jogo de ritmo **[TESTAR]**: 3 min até a região 3, 8 min até a 4, 22 min até a 5, 40 min até a 6 e 1 h até a 7.
@@ -315,7 +316,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 ### Renda e coleta
 - Criaturas em slots animam e geram dinheiro por segundo.
 - O dinheiro é coletado no botão verde da base. Em cima dele, o dono vê o dinheiro, o multiplicador e os diamantes que esperam.
-- **Coleta Automática:** com esse passe, dinheiro e diamantes vão direto para o jogador, onde ele estiver. O botão fica azul e mostra a renda. Quem não tem o passe vê uma plaquinha de compra ao lado do botão. Só vale depois do tutorial.
+- **Coleta Automática:** com esse passe, dinheiro e diamantes vão direto para o jogador, onde ele estiver. O botão fica azul e mostra a renda. Quem não tem o passe vê uma plaquinha de compra ao lado do botão. No tutorial, só começa a valer depois do passo de coletar.
 - Criaturas no inventário não geram dinheiro e podem ser vendidas na loja do spawn por 5x o valor que ela gera por segundo.
 - A loja do spawn tem as abas **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação.
 
