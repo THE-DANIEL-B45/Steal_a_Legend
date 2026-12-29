@@ -47,7 +47,8 @@ local function rebirth(player: Player): Types.Result
 	local bat = CombatConfig.bats[data.rebirths + 1]
 	Remotes.event("Notify"):FireClient(
 		player,
-		`Rebirth {data.rebirths}! {nextRebirth.money}x dinheiro, {nextRebirth.treadmill}x esteira e {bat.name}`
+		`Rebirth {data.rebirths}! {nextRebirth.money}x dinheiro, {nextRebirth.treadmill}x esteira e {bat.name}`,
+		"rebirth"
 	)
 	return { ok = true }
 end

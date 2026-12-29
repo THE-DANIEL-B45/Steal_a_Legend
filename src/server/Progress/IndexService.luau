@@ -43,7 +43,8 @@ local function pay(player: Player, data: Types.PlayerData, creatureIds: { string
 		services.DiamondService.add(player, diamonds)
 		table.insert(parts, `{Format.number(diamonds)} diamantes`)
 	end
-	Remotes.event("Notify"):FireClient(player, "Prêmio do Índice: " .. table.concat(parts, " + "))
+	local look = if #parts > 1 then "gift" elseif diamonds > 0 then "diamonds" else "money"
+	Remotes.event("Notify"):FireClient(player, "Prêmio do Índice: " .. table.concat(parts, " + "), look)
 	return { ok = true }
 end
 

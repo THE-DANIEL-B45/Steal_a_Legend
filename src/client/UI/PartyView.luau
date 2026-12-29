@@ -192,7 +192,7 @@ function PartyView.start()
 	timeLabel = HudKit.text(texts, "", 30, HudKit.colors.bonus)
 	nameLabel = HudKit.text(texts, "", 22, HudKit.colors.white)
 	nameLabel.AutoLocalize = false
-	Hud.addToResources(row)
+	Hud.addToTimed(row)
 end
 
 function PartyView.show(id: number, name: string, seconds: number)
@@ -215,7 +215,7 @@ function PartyView.tick()
 	local left = if party then party.endsAt - Workspace:GetServerTimeNow() else 0
 	row.Visible = left > 0
 	if left > 0 then
-		timeLabel.Text = `Festa {RewardConfig.boostMultiplier}x {Format.duration(left)}`
+		timeLabel.Text = `Festa: {RewardConfig.boostMultiplier}x dinheiro {Format.duration(left)}`
 	end
 end
 

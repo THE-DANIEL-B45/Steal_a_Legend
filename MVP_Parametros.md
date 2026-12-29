@@ -439,7 +439,7 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | Renda mínima considerada no cálculo | 10/s | Provisório |
 | Índice: prêmio por criatura nova | 15 s de renda (mínimo $150) | GDD |
 | Índice: prêmio por completar a região, da 1 à 7 | 25, 50, 90, 150, 220, 300 e 400 diamantes, uma vez cada | [TESTAR] |
-| Aviso de começo da Fúria e do Eclipse | 5 s na tela (eram 7); depois, um lembrete no topo até o fim | [TESTAR] |
+| Aviso de começo da Fúria e do Eclipse | os cartões chegam em 0,9 s, ficam mais 2 s e saem (eram 5 s no total); depois, um lembrete no topo até o fim | Pedido do dono (29/12/2026) |
 | Bônus temporário | 2x dinheiro e Velocidade | GDD |
 | Virada do dia dos prêmios | 03:00 UTC (meia-noite em Brasília) | Provisório |
 
@@ -600,9 +600,9 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Espera: Fúria / Eclipse | 5 / 5 min | Pedido do dono (29/12/2026) |
+| Espera: Fúria / Eclipse | 20 / 20 min (eram 5) | Playtest, pedido do dono (29/12/2026) |
 | Medusa Colossal | fora do sorteio (`enabled = false`), até ficar pronta; a espera dela é de 15 min | Pedido do dono (29/12/2026) |
-| Duração da Fúria e do Eclipse | 60 s | GDD [TESTAR] |
+| Duração da Fúria e do Eclipse | 90 s (eram 60) | Playtest, pedido do dono (29/12/2026) |
 | Raios | um por vez em cada região, a cada 0,5 a 1,8 s, com aviso de 1,5 s | Provisório |
 | Círculo do raio | 10 studs, com 8 livres até o próximo | Provisório |
 | Contador em destaque | últimos 30 s | Provisório |
@@ -804,6 +804,22 @@ Trilha de setinhas (`TutorialTrailConfig`), pedida pelo dono em 29/12/2026. Medi
 | Brilho de chamas, cristais e luzes | 1 | [TESTAR] |
 | Distância da lona para subir na esteira | 1,2 stud | [TESTAR] |
 | Velocidade da animação de corrida | 1,1x | [TESTAR] |
+
+**Multiplicador de dinheiro na tela (`MultiplierLookConfig`), 29/12/2026**
+
+| De onde vem | Valor |
+|---|---|
+| Rebirth 1 / 2 / 3 | x2 / x4 / x8 |
+| Amuleto de Dinheiro | x1,2 a x2 |
+| Passe 2x Dinheiro, ou o teste do Cervo Celestial (nunca os dois) | x2 |
+| Amigo no servidor | x1,1 |
+| Bônus de 2x com tempo | x2 |
+| Festa do Servidor | x2; com o bônus de 2x, os dois juntos dão x3 |
+| **Máximo, tudo junto** | **x105,6** (aparece x106) |
+
+Cores do selo: branco até 3, amarelo de 3, laranja de 6, vermelho de 12, rosa de 24, roxo de 48 e arco-íris só no máximo [TESTAR].
+
+Aura da esteira (`AuraConfig`): as chamas são desenhadas 3 studs atrás do corpo, 45% transparentes no ponto mais forte, para a skin aparecer [TESTAR].
 
 ## 14. Pontos para observar no teste
 

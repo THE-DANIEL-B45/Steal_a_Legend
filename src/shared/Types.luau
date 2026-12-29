@@ -103,6 +103,7 @@ export type PlayerData = {
 export type PlayerState = PlayerData & {
 	incomePerSecond: number, -- com o rebirth e os passes, sem bônus temporários, como o de baixo
 	velocidadePerSecond: number,
+	moneyMultiplier: number, -- já incluído em incomePerSecond
 	boostEndsAt: number?, -- workspace:GetServerTimeNow(); nil = sem bônus
 	deerEndsAt: number?, -- fim do teste do Cervo Celestial, que dobra o dinheiro; nil = sem ele
 	playtimeStartedAt: number?, -- como se todo o tempo de hoje fosse seguido

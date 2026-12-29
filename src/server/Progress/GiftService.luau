@@ -71,7 +71,7 @@ local function claim(player: Player): Types.Result
 	services.TempleService.addEgg(player, data.regionReached, GiftConfig.rarity, GiftConfig.modifier)
 	refresh(player)
 	local region = RegionConfig[data.regionReached].name
-	Remotes.event("Notify"):FireClient(player, `Você recebeu: Ovo {GiftConfig.rarity} {GiftConfig.modifier} ({region})`)
+	Remotes.event("Notify"):FireClient(player, `Você recebeu: Ovo {GiftConfig.rarity} {GiftConfig.modifier} ({region})`, "egg")
 	return { ok = true }
 end
 

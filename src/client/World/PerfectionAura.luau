@@ -77,7 +77,7 @@ local function newBeam(from: Attachment, to: Attachment, color: ColorSequence, w
 	return beam
 end
 
-local function addFlames(stage: Part, colors: ColorSequence, size: number, rate: number, transparency: number, behind: number)
+local function addFlames(stage: Part, colors: ColorSequence, size: number, rate: number)
 	local emitter = Instance.new("ParticleEmitter")
 	emitter.Texture = FIRE
 	emitter.Color = colors
@@ -89,19 +89,19 @@ local function addFlames(stage: Part, colors: ColorSequence, size: number, rate:
 	emitter.Rotation = NumberRange.new(-180, 180)
 	emitter.RotSpeed = NumberRange.new(-50, 50)
 	emitter.LightEmission = 0.4
-	emitter.Brightness = 2.4
+	emitter.Brightness = AuraConfig.flameBrightness
 	emitter.LightInfluence = 0
 	emitter.LockedToPart = true
-	emitter.ZOffset = -behind -- atrás do corpo, para não tapar o personagem
+	emitter.ZOffset = -AuraConfig.behind
 	emitter.Size = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, size * 0.6),
 		NumberSequenceKeypoint.new(0.3, size),
 		NumberSequenceKeypoint.new(1, size * 0.15),
 	})
 	emitter.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, 0.7),
-		NumberSequenceKeypoint.new(0.15, transparency),
-		NumberSequenceKeypoint.new(0.6, transparency + 0.1),
+		NumberSequenceKeypoint.new(0, 0.85),
+		NumberSequenceKeypoint.new(0.15, AuraConfig.flameTransparency),
+		NumberSequenceKeypoint.new(0.6, AuraConfig.flameTransparency + 0.1),
 		NumberSequenceKeypoint.new(1, 1),
 	})
 	emitter.Parent = stage
@@ -118,7 +118,8 @@ local function addSparks(stage: Part, color: Color3, rate: number)
 	emitter.SpreadAngle = Vector2.new(35, 35)
 	emitter.LightEmission = 1
 	emitter.LightInfluence = 0
-	emitter.Size = NumberSequence.new(0.4, 0)
+	emitter.ZOffset = -AuraConfig.behind
+	emitter.Size = NumberSequence.new(0.3, 0)
 	emitter.Parent = stage
 end
 
@@ -149,8 +150,8 @@ local function addRays(spin: Part, count: number, radius: number, color: Color3)
 		local height = AuraConfig.rayHeight * (if index % 2 == 0 then 1 else 0.65)
 		local bottom = newPoint(spin, turn * CFrame.new(0, 0, radius))
 		local top = newPoint(spin, turn * CFrame.new(0, height, radius * 1.35))
-		local beam = newBeam(bottom, top, ColorSequence.new(color), 0.6, NumberSequence.new(0.6, 1))
-		beam.Width1 = 1.7
+		local beam = newBeam(bottom, top, ColorSequence.new(color), 0.6, NumberSequence.new(0.75, 1))
+		beam.Width1 = 1.2
 	end
 end
 
@@ -198,8 +199,8 @@ local function create(level: number): View
 	folder.Name = "PerfectionAura"
 	local stage = newPart("Stage", Vector3.new(2.6 + level * 0.25, 3.4, 1.8 + level * 0.2), folder)
 	local spin = newPart("Spin", Vector3.one * 0.2, folder)
-	addFlames(stage, toSequence(aura.flames), aura.flameSize, aura.flameRate, 0.1, 1)
-	addFlames(stage, ColorSequence.new(aura.core, aura.flames[1]), aura.flameSize * 0.55, aura.flameRate * 0.5, 0.2, 0.6)
+	addFlames(stage, toSequence(aura.flames), aura.flameSize, aura.flameRate)
+	addFlames(stage, ColorSequence.new(aura.core, aura.flames[1]), aura.flameSize * 0.55, aura.flameRate * 0.5)
 	addSparks(stage, aura.sparks, aura.sparkRate)
 
 	local light = Instance.new("PointLight")

@@ -41,8 +41,8 @@ local function fail(message: string): Types.Result
 	return { ok = false, message = message }
 end
 
-local function notify(player: Player, message: string)
-	Remotes.event("Notify"):FireClient(player, message)
+local function notify(player: Player, message: string, look: string?)
+	Remotes.event("Notify"):FireClient(player, message, look)
 end
 
 local function getPartner(trade: Trade, player: Player): Player
@@ -109,12 +109,12 @@ local function offersChanged(trade: Trade)
 	send(trade)
 end
 
-local function close(trade: Trade, message: string)
+local function close(trade: Trade, message: string, look: string?)
 	for _, player in trade.players do
 		if trades[player] == trade then
 			trades[player] = nil
 			Remotes.event("TradeChanged"):FireClient(player, nil)
-			notify(player, message)
+			notify(player, message, look)
 		end
 	end
 end
@@ -216,7 +216,7 @@ local function settle(trade: Trade)
 		end
 		return
 	end
-	close(trade, if committed then "Troca feita!" else "Não foi possível salvar a troca. Nada mudou.")
+	close(trade, if committed then "Troca feita!" else "Não foi possível salvar a troca. Nada mudou.", if committed then "done" else nil)
 end
 
 local function begin(first: Player, second: Player)

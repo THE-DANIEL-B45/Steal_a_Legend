@@ -18,6 +18,8 @@ local Format = require(ReplicatedStorage.Shared.Format)
 local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
+local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
+local MultiplierBadge = require(script.Parent:WaitForChild("MultiplierBadge"))
 local StoreConfig = require(Shared.Config.StoreConfig)
 local StudUI = require(script.Parent:WaitForChild("StudUI"))
 
@@ -43,6 +45,8 @@ local pendingLabel: TextLabel
 local velocidadeLabel: TextLabel
 local diamondLabel: TextLabel
 local pendingDiamondLabel: TextLabel
+local multiplierBadge: MultiplierBadge.Badge
+local timedRow: Frame -- bônus de dinheiro que acabam
 local boostLabel: TextLabel
 local deerLabel: TextLabel -- tempo do Cervo Celestial
 local chaseAlert: HudKit.Alert
@@ -57,7 +61,9 @@ local eventLabel: TextLabel
 local bossBar: Frame
 local boostEndsAt: number?
 local deerEndsAt: number?
-local followerLabel: TextLabel -- multiplicador da criatura seguidora
+local baseLabel: TextLabel -- a Velocidade sem a criatura seguidora
+local permanentMultiplier = 1
+local party: Types.Party?
 local menuButtons: { [string]: HudKit.IconButton } = {}
 local nightChangesAt: number?
 local isNight = false
@@ -95,6 +101,30 @@ local function addResource(parent: Frame, order: number, icon: string, colors: {
 	return HudKit.text(row, "0", 46, colors), row
 end
 
+-- Ícone e tempo de um bônus que acaba.
+local function addTimed(icon: string, colors: { Color3 }): TextLabel
+	local group = HudKit.group(timedRow, "Bonus", Enum.FillDirection.Horizontal, 6)
+	HudKit.icon(group, icon, 40)
+	return HudKit.text(group, "", 28, colors)
+end
+
+-- Tudo o que multiplica o dinheiro agora, junto.
+local function getMoneyMultiplier(): (number, number)
+	local timed = Formulas.boostMultiplier(boostEndsAt, party, Workspace:GetServerTimeNow())
+	timed *= if deerEndsAt and deerEndsAt > Workspace:GetServerTimeNow() then StoreConfig.moneyMultiplier else 1
+	return permanentMultiplier * timed, timed
+end
+
+-- `text` recebe o tempo que resta.
+local function setTimed(label: TextLabel, endsAt: number?, text: string): boolean
+	local left = if endsAt then endsAt - Workspace:GetServerTimeNow() else 0
+	(label.Parent :: Frame).Visible = left > 0
+	if left > 0 then
+		label.Text = `{text} {Format.duration(left)}`
+	end
+	return left > 0
+end
+
 local function createColumns(screen: ScreenGui, left: { MenuEntry }, right: { MenuEntry })
 	leftColumn = HudKit.group(screen, "Left", Enum.FillDirection.Vertical, 6)
 	leftColumn.AnchorPoint = Vector2.new(0, 1)
@@ -107,19 +137,21 @@ local function createColumns(screen: ScreenGui, left: { MenuEntry }, right: { Me
 	space.LayoutOrder = 2
 	space.Parent = leftColumn
 
-	-- 3 fica para o bônus de amigos (Friends).
+	-- 3: os bônus com tempo, a festa entre eles (PartyView), e depois o bônus de amigos (Friends).
+	timedRow = HudKit.group(leftColumn, "Timed", Enum.FillDirection.Horizontal, 16)
+	timedRow.LayoutOrder = 3
+	boostLabel = addTimed(MenuKit.icons.boost, HudKit.colors.warning)
+	deerLabel = addTimed(MenuKit.icons.paw, HudKit.colors.money)
+
 	local diamondRow, moneyRow
 	diamondLabel, diamondRow = addResource(leftColumn, 4, Icons.diamond, HudKit.colors.diamond)
 	pendingDiamondLabel = HudKit.text(diamondRow, "", 28, HudKit.colors.bonus)
 	local velocidadeRow
 	velocidadeLabel, velocidadeRow = addResource(leftColumn, 5, Icons.velocidade, HudKit.colors.white)
-	followerLabel = HudKit.text(velocidadeRow, "", 34, HudKit.colors.bonus)
+	baseLabel = HudKit.text(velocidadeRow, "", 28, HudKit.colors.white)
 	moneyLabel, moneyRow = addResource(leftColumn, 6, Icons.money, HudKit.colors.money)
+	multiplierBadge = MultiplierBadge.create(moneyRow)
 	incomeLabel = HudKit.text(moneyRow, "", 28, HudKit.colors.bonus)
-	boostLabel = HudKit.text(moneyRow, "", 28, HudKit.colors.warning)
-	boostLabel.Visible = false
-	deerLabel = HudKit.text(moneyRow, "", 28, HudKit.colors.money)
-	deerLabel.Visible = false
 	pendingLabel = HudKit.text(leftColumn, "", 26, HudKit.colors.white)
 	pendingLabel.LayoutOrder = 7
 
@@ -274,6 +306,12 @@ function Hud.addToResources(object: GuiObject)
 	object.Parent = leftColumn
 end
 
+-- Na linha dos bônus com tempo: todos lado a lado, porque no celular falta altura.
+function Hud.addToTimed(object: GuiObject)
+	object.LayoutOrder = 1
+	object.Parent = timedRow
+end
+
 -- Um "+" ao lado do dinheiro e dos diamantes, que abre a loja nos pacotes deles.
 function Hud.addBuyButtons(open: (section: string) -> ())
 	for section, label in { money = moneyLabel, diamonds = diamondLabel } do
@@ -300,15 +338,19 @@ function Hud.update(state: Types.PlayerState)
 	moneyLabel.Text = `${Format.number(state.money)}`
 	boostEndsAt = state.boostEndsAt
 	deerEndsAt = state.deerEndsAt
-	local multiplier = Formulas.boostMultiplier(boostEndsAt, state.party, Workspace:GetServerTimeNow())
-	multiplier *= if deerEndsAt then StoreConfig.moneyMultiplier else 1
-	incomeLabel.Text = `+${Format.number(state.incomePerSecond * multiplier)}/s`
+	party = state.party
+	permanentMultiplier = state.moneyMultiplier
+	local total, timed = getMoneyMultiplier()
+	multiplierBadge.set(total)
+	incomeLabel.Text = `+${Format.number(state.incomePerSecond * timed)}/s`
 	pendingLabel.Visible = not Formulas.collectsAlone(state.passes.autoCollect == true, state.tutorialStep)
 	pendingLabel.Text = `A coletar: ${Format.number(math.floor(state.pendingMoney))}`
-	velocidadeLabel.Text = Format.number(state.velocidade)
+	-- Com uma seguidora, o total já pronto e, ao lado, o que sobra sem ela.
 	local follower = if state.followerId then state.items[state.followerId] else nil
-	followerLabel.Visible = follower ~= nil
-	followerLabel.Text = `x{Formulas.followerMultiplier(follower)}`
+	velocidadeLabel.Text = Format.number(state.velocidade * Formulas.followerMultiplier(follower))
+	TextStyle.setColors(velocidadeLabel, if follower then HudKit.colors.followed else HudKit.colors.white)
+	baseLabel.Visible = follower ~= nil
+	baseLabel.Text = `({Format.number(state.velocidade)})`
 	diamondLabel.Text = Format.number(state.diamonds)
 	pendingDiamondLabel.Visible = state.pendingDiamonds > 0
 	pendingDiamondLabel.Text = `+{Format.number(state.pendingDiamonds)} a coletar`
@@ -368,16 +410,11 @@ function Hud.setNight(night: boolean, changesAt: number)
 end
 
 function Hud.tick()
-	local boostLeft = if boostEndsAt then boostEndsAt - Workspace:GetServerTimeNow() else 0
-	boostLabel.Visible = boostLeft > 0
-	if boostLeft > 0 then
-		boostLabel.Text = `{RewardConfig.boostMultiplier}x {Format.duration(boostLeft)}`
-	end
-	local deerLeft = if deerEndsAt then deerEndsAt - Workspace:GetServerTimeNow() else 0
-	deerLabel.Visible = deerLeft > 0
-	if deerLeft > 0 then
-		deerLabel.Text = `Cervo {StoreConfig.moneyMultiplier}x {Format.duration(deerLeft)}`
-	end
+	local boosted = setTimed(boostLabel, boostEndsAt, `{RewardConfig.boostMultiplier}x dinheiro`)
+	local deer = setTimed(deerLabel, deerEndsAt, `Cervo: {StoreConfig.moneyMultiplier}x dinheiro`)
+	local hasParty = party ~= nil and party.endsAt > Workspace:GetServerTimeNow()
+	timedRow.Visible = boosted or deer or hasParty
+	multiplierBadge.set((getMoneyMultiplier()))
 	if nightChangesAt then
 		local seconds = nightChangesAt - Workspace:GetServerTimeNow()
 		-- Curto no celular, onde divide o topo com os avisos.

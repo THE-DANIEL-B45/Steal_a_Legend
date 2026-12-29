@@ -321,7 +321,6 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] O dano salta do caixote a cada golpe.
 - [ ] [2+] O bastão está justo para quem bate e para quem apanha, pela internet.
 - [ ] [Você] O botão Cheat e o aviso do modo de teste no celular.
-- [ ] [Você] O aviso da Fúria e o do Eclipse por 5 segundos dão tempo de ler.
 
 ## Bastão, esteira e destaque (28/12/2026)
 - [x] [Claude] A barra de recarga do bastão só aparece depois do golpe, fica abaixo da barra da lanterna e some quando enche.
@@ -488,7 +487,7 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [2+] Outro jogador vê o ovo, mas não o texto nem a opção de pegar.
 
 ## Medusa fora do sorteio (29/12/2026)
-- [x] [Claude] Só a Fúria e o Eclipse são sorteados, cada um com 5 minutos de espera.
+- [x] [Claude] Só a Fúria e o Eclipse são sorteados, cada um com 20 minutos de espera.
 
 ## Setinhas do tutorial (29/12/2026)
 
@@ -517,3 +516,15 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] O Ent Ancestral, que usa o mesmo código, continua despertando, perseguindo e golpeando.
 - [ ] [Você] Aparência, tamanho, passadas e poeira do Minotauro, e se a parada de 0,6 s depois do golpe deixa a região fácil demais.
 - [ ] [Você] O segundo golpe, a noite no meio da investida e o Minotauro no celular.
+
+## Pedidos dos playtesters (29/12/2026)
+- [x] [Claude] Aura da esteira nos níveis PERFEITO, PERFEITÍSSIMO e DIVINO: a skin aparece inteira de frente, de lado e de costas.
+- [x] [Claude] Fúria e Eclipse: 20 min de espera e 90 s de duração, medidos no jogo; o aviso fica 3,2 s na tela.
+- [x] [Claude] Selo do multiplicador de x1,4 a x106, igual à conta do servidor, com a cor de cada nível e o arco-íris no máximo.
+- [x] [Claude] Velocidade com a seguidora em laranja e a base ao lado; sem ela, só a base em branco.
+- [x] [Claude] Bônus de 2x, Cervo e Festa ao mesmo tempo cabem na tela do celular (simulador).
+- [x] [Claude] Janela da criatura ganha, com foto, renda e dano.
+- [x] [Claude] Avisos de baixo com a cor e o ícone do ganho (dinheiro, diamantes, ovo, 2x, vários juntos); os que não são ganho seguem escuros.
+- [ ] [Você] A aura no celular e com a sua skin. As cores do selo agradam?
+- [ ] [Você] O aviso do evento, agora mais curto, dá tempo de ler?
+- [ ] [Você] Enviar `Traducao/textos.csv` de novo ao Creator Hub: há textos novos.

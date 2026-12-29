@@ -56,6 +56,7 @@ HudKit.colors = table.freeze({
 	bonus = { rgb(255, 235, 130), rgb(255, 175, 40) },
 	event = { rgb(190, 255, 170), rgb(90, 225, 120) },
 	night = { rgb(255, 255, 255), rgb(195, 210, 255) },
+	followed = { rgb(255, 190, 90), rgb(255, 90, 30) }, -- a Velocidade com a criatura seguidora
 	warning = { rgb(255, 205, 120), rgb(255, 120, 50) },
 })
 

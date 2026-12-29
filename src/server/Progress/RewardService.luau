@@ -9,7 +9,32 @@ local PrizeText = require(ReplicatedStorage.Shared.PrizeText)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Types = require(ReplicatedStorage.Shared.Types)
 
+-- Partes de um prêmio e o aviso de cada uma (client/UI/Toast).
+local LOOKS: { [string]: string } = {
+	moneySeconds = "money",
+	velocidadeSeconds = "velocidade",
+	egg = "egg",
+	creature = "creature",
+	diamonds = "diamonds",
+	boostSeconds = "boost",
+	exclusive = "creature",
+	partySeconds = "party",
+}
+
 local RewardService = {}
+
+local function getLook(prize: Types.Prize): string
+	local found: string? = nil
+	for part, look in LOOKS do
+		if (prize :: any)[part] then
+			if found then
+				return "gift"
+			end
+			found = look
+		end
+	end
+	return found or "gift"
+end
 
 local services: Contracts.Services
 
@@ -88,7 +113,7 @@ function RewardService.givePrize(player: Player, prize: Types.Prize): string
 		services.BoostService.addParty(player, prize.partySeconds)
 	end
 	services.DataService.markChanged(player)
-	Remotes.event("Notify"):FireClient(player, `Você recebeu: {text}`)
+	Remotes.event("Notify"):FireClient(player, `Você recebeu: {text}`, getLook(prize))
 	return text
 end
 
@@ -109,7 +134,7 @@ function RewardService.giveRegionPack(player: Player, regionId: number)
 	services.SpeedService.addVelocidade(player, pack.velocidade)
 	services.DiamondService.add(player, pack.diamonds)
 	local text = `${Format.number(pack.money)} + {Format.number(pack.velocidade)} de Velocidade + {Format.number(pack.diamonds)} diamantes`
-	Remotes.event("Notify"):FireClient(player, `Você recebeu: {text}`)
+	Remotes.event("Notify"):FireClient(player, `Você recebeu: {text}`, "gift")
 end
 
 function RewardService.giveCratePrize(player: Player, prize: Types.Prize, regionId: number): Types.Gains

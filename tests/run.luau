@@ -161,6 +161,13 @@ test("eventos: nunca repete, só saem os ligados, e todos têm a mesma chance", 
 	assert(Formulas.pickEvent("medusa", 0).enabled and Formulas.pickEvent("medusa", 0.9999).enabled)
 end)
 
+test("multiplicador de dinheiro: o máximo junta tudo o que existe, e a festa soma com o 2x", function()
+	near(Formulas.maxMoneyMultiplier(), 8 * 1.1 * 2 * 2 * 3, 1e-6)
+	local party = { endsAt = 10, giverId = 1, giverName = "a" }
+	near(Formulas.boostMultiplier(10, party, 0), 3)
+	near(Formulas.boostMultiplier(10, party, 10), 1)
+end)
+
 test("eventos: ovos sobem um nível, sem passar do último", function()
 	assert(Formulas.raiseRarity("Comum") == "Incomum" and Formulas.raiseRarity("Mítico") == "Mítico")
 	assert(Formulas.raiseModifier("Nenhum") == "Secreto" and Formulas.raiseModifier("Divino") == "Divino")

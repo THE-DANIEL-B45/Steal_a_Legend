@@ -84,8 +84,12 @@ local levels: { Aura } = {
 
 return table.freeze({
 	levels = levels,
+	-- A aura é um contorno: o jogador precisa ver a própria skin (pedido do dono).
+	behind = 3, -- studs para trás do corpo, vistos da câmera; menos que isso, o fogo cobre o personagem
+	flameTransparency = 0.45, -- no ponto mais forte
+	flameBrightness = 1.4,
 	maxDistance = 170, -- studs da câmera; mais longe, a aura some
 	spinSpeed = 1.1, -- voltas dos feixes e do círculo, em radianos por segundo
 	orbitSpeed = 5.5,
-	rayHeight = 11, -- studs
+	rayHeight = 6, -- studs
 })

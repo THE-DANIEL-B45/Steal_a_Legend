@@ -285,6 +285,7 @@ local function sendState(player: Player, session: Session)
 	state.receipts = {} -- só interessam ao servidor
 	state.pendingTrade = nil
 	state.incomePerSecond = services.EconomyService.getIncome(player)
+	state.moneyMultiplier = services.EconomyService.getMultiplier(player)
 	state.velocidadePerSecond = services.SpeedService.getGainPerSecond(player)
 	state.passes = services.StoreService.getPasses(player)
 	state.extraSlots = services.StoreService.getExtraSlots(player)

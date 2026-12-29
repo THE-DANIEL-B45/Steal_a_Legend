@@ -19,6 +19,7 @@ local TOP = 0.15 -- parte da altura da tela
 local HURRY = Vector2.new(560, 60)
 local MAX_HEIGHT = 0.6
 local POP = TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+local LAST_STEP = 3 -- o último cartão a chegar
 local LEAVE = TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.In)
 
 local EventNotice = {}
@@ -102,7 +103,7 @@ local function build(notice: EventNoticeConfig.Notice): Frame
 		color = MenuKit.colors.gold,
 	})
 	centerAnchor(eggs)
-	pop(eggs, 0.35)
+	pop(eggs, EventNoticeConfig.stepSeconds)
 
 	local danger = MenuKit.plate(frame, {
 		name = "Danger",
@@ -114,7 +115,7 @@ local function build(notice: EventNoticeConfig.Notice): Frame
 	MenuKit.image(danger, notice.dangerIcon, { size = Vector2.new(100, 100), at = Vector2.new(CARD.X / 2 - 50, 4) })
 	MenuKit.text(danger, notice.danger, { size = Vector2.new(CARD.X - 24, 48), at = Vector2.new(12, 106), max = 38 })
 	centerAnchor(danger)
-	pop(danger, 0.6)
+	pop(danger, 2 * EventNoticeConfig.stepSeconds)
 
 	local hurry = MenuKit.plate(frame, {
 		name = "Hurry",
@@ -125,7 +126,7 @@ local function build(notice: EventNoticeConfig.Notice): Frame
 	MenuKit.image(hurry, MenuKit.icons.clock, { size = Vector2.new(72, 72), at = Vector2.new(-20, -8), rotation = -10, z = 7 })
 	MenuKit.text(hurry, EventNoticeConfig.hurry, { size = Vector2.new(HURRY.X - 80, 48), at = Vector2.new(60, 5), max = 40 })
 	centerAnchor(hurry)
-	pop(hurry, 0.85)
+	pop(hurry, LAST_STEP * EventNoticeConfig.stepSeconds)
 	return frame
 end
 
@@ -199,7 +200,8 @@ function EventNotice.set(id: string?)
 	flash.BackgroundTransparency = 0.25
 	TweenService:Create(flash, TweenInfo.new(EventNoticeConfig.flashSeconds), { BackgroundTransparency = 1 }):Play()
 	GameSounds.play("event")
-	task.delay(EventNoticeConfig.seconds, function()
+	local arrived = LAST_STEP * EventNoticeConfig.stepSeconds + POP.Time
+	task.delay(arrived + EventNoticeConfig.readSeconds, function()
 		if shown == frame then
 			hide()
 			reminders[id].set(notice.reminder)

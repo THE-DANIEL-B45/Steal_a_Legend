@@ -189,7 +189,9 @@ Key,Source,Context,Example,en
 ,acaba em 1 minuto,,,ends in 1 minute
 ,acaba em {s:int} segundos,,,ends in {s:int} seconds
 ,acaba em 1 segundo,,,ends in 1 second
-,Cervo {n}x {time},,,Stag {n}x {time}
+,Cervo: {n}x dinheiro {time},,,Stag: {n}x money {time}
+,{n}x dinheiro {time},,,{n}x money {time}
+,NOVA!,,,NEW!
 ,Ent Ancestral está atrás de você!,,,The Ancient Ent is chasing you!
 ,Minotauro está atrás de você!,,,The Minotaur is chasing you!
 ,Ciclope está atrás de você!,,,The Cyclops is chasing you!
@@ -618,7 +620,7 @@ your progress will not be saved"
 ,FESTA DO SERVIDOR,,,SERVER PARTY
 ,deu {1}x dinheiro e Velocidade para todos por {2} minutos!,,,gave everyone {1}x money and Speed for {2} minutes!
 ,{1} deu {2}x para todos por {3} minutos!,,,{1} gave everyone {2}x for {3} minutes!
-,Festa {1}x {2},,,Party {1}x {2}
+,Festa: {1}x dinheiro {2},,,Party: {1}x money {2}
 ,Festa do Servidor por {1} min,,,Server Party for {1} min
 ,EM USO,,,IN USE
 ,Todos veem quando você corre!,,,Everyone sees it when you run!

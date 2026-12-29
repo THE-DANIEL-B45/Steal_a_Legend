@@ -237,7 +237,7 @@ A **Velocidade** vem da esteira e das recompensas e faz duas coisas:
 
 **Dentro dos templos**, da escada ao fundo, todos andam a 1x, para ninguém ficar desenfreado lá.
 
-A criatura seguidora **não** muda o andar. O multiplicador dela aparece ao lado da Velocidade na tela ("600K x10"). Ele depende da região e da raridade: vai de x1.2 (Fada) a x10 (Kitsune, a melhor do jogo).
+A criatura seguidora **não** muda o andar. A tela mostra a Velocidade já multiplicada, em laranja, e ao lado, menor e em branco, a que sobra sem ela: "6M (600K)". Sem seguidora, só a Velocidade, em branco. Ele depende da região e da raridade: vai de x1.2 (Fada) a x10 (Kitsune, a melhor do jogo).
 
 ### Regra da perseguição
 - O guardião não tem uma velocidade fixa: cada um exige um **requisito de Velocidade**, comparado com a Velocidade já multiplicada pela criatura.
@@ -268,7 +268,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - **Jogo de ritmo** (substituiu as bolhas de 2x): enquanto o jogador corre, tênis caem por uma linha branca até uma moldura vazada, um pouco abaixo do meio da tela. Ele aperta espaço, F, clica ou toca na tela quando o tênis entra na moldura.
   - Cada acerto toca uma nota e enche a **barra de perfeição**, em pé ao lado: Bom (1,2x), Craque (1,5x), Perfeito (2x), Perfeitíssimo (3x) e **Divino (5x)**. Acertando sem parar, chega-se ao Divino em uns 30 segundos.
   - O ritmo acelera com a barra, até um limite. Um erro tira só um pouco dela e deixa o ritmo mais calmo: o objetivo é manter o jogador no ritmo, não fazê-lo perder.
-  - **Aura:** o corpo de quem joga pega fogo, e todos veem. Cresce a cada nível: fogo pequeno, fogo no corpo todo, fogo roxo, fogo rosa com raios e, no Divino, fogo dourado com feixes de luz e auréola.
+  - **Aura:** o corpo de quem joga pega fogo, e todos veem. Cresce a cada nível: fogo pequeno, fogo no corpo todo, fogo roxo, fogo rosa com raios e, no Divino, fogo dourado com feixes de luz e auréola. O fogo fica atrás do corpo: a skin sempre aparece.
   - Quem não aperta nada treina normalmente, sem avisos de erro. Fora da esteira, a barra zera.
 - Upgrades aumentam o ganho por segundo. São comprados em uma **placa com botão ao lado da esteira**.
 - Tempo de esteira até cada região, com o nível feito para ela e sem o jogo de ritmo **[TESTAR]**: 3 min até a região 3, 8 min até a 4, 22 min até a 5, 40 min até a 6 e 1 h até a 7.
@@ -353,7 +353,7 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 ### Sorteio dos eventos
 - Existem três eventos: **Medusa Colossal**, **Fúria dos Deuses** e **Eclipse**. Quando um termina, o jogo sorteia o próximo, que **nunca é igual ao anterior**.
 - **Por enquanto a Medusa está fora do sorteio**, porque ainda não está pronta. Com só dois eventos, a Fúria e o Eclipse se alternam.
-- O jogo sorteia um evento, espera o tempo dele e só então ele acontece: Medusa 15 min, Fúria 5 min e Eclipse 5 min **[TESTAR]**. Quando acaba, sorteia outro e mostra o tempo dele.
+- O jogo sorteia um evento, espera o tempo dele e só então ele acontece: Medusa 15 min, Fúria 20 min e Eclipse 20 min. Quando acaba, sorteia outro e mostra o tempo dele.
 - O HUD mostra o próximo evento e quanto falta.
 - **A noite nunca cai durante a Fúria ou o Eclipse.** Ela espera e só vem pelo menos **30 s [TESTAR]** depois do fim, renovando os ovos como sempre. Com a Medusa ela pode coincidir.
 
@@ -366,12 +366,12 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - **É noite durante todo o evento**, para os raios e as luzes do mapa brilharem mais.
 
 ### Fúria dos Deuses
-- Dura **1 minuto** **[TESTAR]**. Caem raios em pontos sorteados do corredor inteiro, um de cada vez em cada região, com 0,5 a 1,8 s entre um e outro **[TESTAR]**. Um círculo no chão mostra cada ponto 1,5 segundo antes **[TESTAR]**, e sempre sobra chão livre entre os círculos para desviar.
+- Dura **1 minuto e meio**. Caem raios em pontos sorteados do corredor inteiro, um de cada vez em cada região, com 0,5 a 1,8 s entre um e outro **[TESTAR]**. Um círculo no chão mostra cada ponto 1,5 segundo antes **[TESTAR]**, e sempre sobra chão livre entre os círculos para desviar.
 - Um raio vale como um golpe de guardião: derruba e solta o ovo, e o **segundo golpe devolve o ovo ao ninho**, somando raios e guardião. Quem está caído, acabou de se levantar (2 s) ou está no tutorial não é atingido.
 - No começo, todos os ovos nos ninhos sobem **1 raridade**, só até o evento acabar. Mítico não sobe.
 
 ### Eclipse
-- Dura **1 minuto** **[TESTAR]**. É noite, mas dá para ver o mapa, e a lua do eclipse, com o anel vermelho, fica no céu até o fim.
+- Dura **1 minuto e meio**. É noite, mas dá para ver o mapa, e a lua do eclipse, com o anel vermelho, fica no céu até o fim.
 - **Lanterna:** cada jogador ganha uma lanterna que flutua atrás dele. O óleo dura **11,5 s [TESTAR]** e aparece em uma barra acima da barra de itens. Ele enche sozinho na zona segura e perto dos dois **postes de óleo**, que brotam perto do meio do corredor, um pouco à direita na 2ª região e um pouco à esquerda na 4ª, e somem no fim. Cada um tem um círculo de luz no chão, que mostra até onde protege, e a placa "Recarregue a lanterna aqui!" em cima. Quem está no tutorial não tem lanterna, nem é perseguido.
 - **Regra do óleo:** com a Velocidade esperada em cada região, quem joga perfeito busca o ovo mais distante e volta à luz com **pelo menos 2 s de sobra**. O novato faz isso na região 1 sem usar poste; da 2 em diante, é preciso passar por um.
 - **Vampiros:** 2 em cada região **[TESTAR]**. Vão sempre atrás dos jogadores, no máximo 3 por jogador. Quando chegam perto da luz de uma lanterna acesa ou de um poste, se assustam ("AAAH!") e recuam. Não morrem e não entram na zona segura.
@@ -600,7 +600,7 @@ Proteções do tutorial:
 
 ### HUD
 Textos com contorno e ícones, soltos sobre o jogo, sem painéis. As medidas encolhem junto com a tela.
-- **Embaixo à esquerda:** bônus de amigo com o botão de convidar (depois do tutorial), diamantes, Velocidade e dinheiro. Ao lado do dinheiro, a renda por segundo e o tempo do bônus de 2x; embaixo, quanto há a coletar.
+- **Embaixo à esquerda:** bônus de amigo com o botão de convidar (depois do tutorial), diamantes, Velocidade e dinheiro. Ao lado do dinheiro, um selo com tudo o que o multiplica junto ("x8"), de cor mais forte quanto maior (branco, amarelo, laranja, vermelho, rosa, roxo e, no máximo possível do jogo, arco-íris), e a renda por segundo; embaixo, quanto há a coletar. Acima dos recursos, os bônus que acabam (2x, Cervo e Festa), com o tempo de cada um.
 - **Embaixo à direita:** uma lua e o tempo até a noite. No celular fica no topo, ao lado do troféu, porque o de baixo é do botão de pular.
 - **No topo, no centro:** o próximo evento e quanto falta, pequeno. Abaixo, só o que exige atenção, como a perseguição (vermelho), em um cartão com ícone.
 - **No canto esquerdo, acima dos botões:** o passo do tutorial (azul) e, embaixo dele, a noite caindo (laranja). Entram deslizando da esquerda, como uma gaveta, e saem de volta. No celular, sem altura ali, ficam ao lado dos botões.

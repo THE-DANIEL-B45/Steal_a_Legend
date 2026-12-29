@@ -30,8 +30,8 @@ local StoreService = {}
 local services: Contracts.Services
 local states: { [Player]: State } = {}
 
-local function notify(player: Player, message: string)
-	Remotes.event("Notify"):FireClient(player, message)
+local function notify(player: Player, message: string, look: string?)
+	Remotes.event("Notify"):FireClient(player, message, look)
 end
 
 -- Nos testes sem save todos entram sem passes; o dono do jogo teria todos. Use Dev:Invoke("setPass").
@@ -187,7 +187,7 @@ function StoreService.start()
 				if pass.key == "fastHatch" then
 					services.TempleService.shortenEggs(player) -- os que já estão chocando também
 				end
-				notify(player, `{pass.name}: compra ativada. Obrigado!`)
+				notify(player, `{pass.name}: compra ativada. Obrigado!`, "done")
 				Remotes.event("Purchased"):FireClient(player)
 			end
 		end

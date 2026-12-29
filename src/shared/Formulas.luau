@@ -1,5 +1,6 @@
 --!strict
 -- Regras puras: sem serviços do Roblox, para rodar em tests/run.luau.
+local AmuletConfig = require("./Config/AmuletConfig")
 local BossConfig = require("./Config/BossConfig")
 local CrateConfig = require("./Config/CrateConfig")
 local CreatureConfig = require("./Config/CreatureConfig")
@@ -7,6 +8,7 @@ local DiamondConfig = require("./Config/DiamondConfig")
 local EconomyConfig = require("./Config/EconomyConfig")
 local EggConfig = require("./Config/EggConfig")
 local EventConfig = require("./Config/EventConfig")
+local FriendConfig = require("./Config/FriendConfig")
 local GiftConfig = require("./Config/GiftConfig")
 local GuardianConfig = require("./Config/GuardianConfig")
 local NightConfig = require("./Config/NightConfig")
@@ -307,6 +309,19 @@ end
 function Formulas.boostMultiplier(boostEndsAt: number?, party: Types.Party?, now: number): number
 	local extra = RewardConfig.boostMultiplier - 1
 	return 1 + (if boostEndsAt and boostEndsAt > now then extra else 0) + (if party and party.endsAt > now then extra else 0)
+end
+
+-- O maior multiplicador de dinheiro que um jogador pode juntar. O Cervo emprestado não entra: quem tem o passe já tem o dele.
+function Formulas.maxMoneyMultiplier(): number
+	local amulet = 1
+	for _, entry in AmuletConfig.amulets do
+		if entry.kind == "money" then
+			amulet = math.max(amulet, entry.multiplier)
+		end
+	end
+	local rebirth = RebirthConfig.rebirths[#RebirthConfig.rebirths].money
+	local timed = 1 + 2 * (RewardConfig.boostMultiplier - 1) -- o bônus do jogador e a festa
+	return rebirth * FriendConfig.multiplier * amulet * StoreConfig.moneyMultiplier * timed
 end
 
 -- Prêmios valem alguns segundos do ganho do jogador, nunca uma parte do saldo.

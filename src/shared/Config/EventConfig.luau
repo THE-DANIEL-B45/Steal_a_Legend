@@ -6,8 +6,8 @@ export type Event = { id: string, name: string, emoji: string, waitSeconds: numb
 -- `enabled`: false = nunca é sorteado; só acontece pelos comandos de teste. Um ou mais precisam ficar ligados.
 local events: { Event } = {
 	{ id = "medusa", name = "Medusa Colossal", emoji = "🐍", waitSeconds = 15 * 60, enabled = false }, -- ainda não está pronta
-	{ id = "fury", name = "Fúria dos Deuses", emoji = "⚡", waitSeconds = 5 * 60, enabled = true },
-	{ id = "eclipse", name = "Eclipse", emoji = "🌑", waitSeconds = 5 * 60, enabled = true },
+	{ id = "fury", name = "Fúria dos Deuses", emoji = "⚡", waitSeconds = 20 * 60, enabled = true },
+	{ id = "eclipse", name = "Eclipse", emoji = "🌑", waitSeconds = 20 * 60, enabled = true },
 }
 
 return table.freeze({
@@ -19,7 +19,7 @@ return table.freeze({
 	fadeSeconds = 1, -- [TESTAR] a luz do evento chega e vai embora
 
 	fury = table.freeze({
-		seconds = 60, -- decidido
+		seconds = 90, -- decidido
 		-- Entre um raio e o próximo, em cada região; sorteado a cada raio. [TESTAR]
 		minIntervalSeconds = 0.5,
 		maxIntervalSeconds = 1.8,
@@ -29,7 +29,7 @@ return table.freeze({
 	}),
 
 	eclipse = table.freeze({
-		seconds = 60, -- decidido
+		seconds = 90, -- decidido
 		-- Óleo e postes saem de uma conta: com a Velocidade esperada em cada região (SpeedConfig.walkPoints), quem joga
 		-- perfeito busca o ovo mais distante e volta à luz com 2 s ou mais de sobra. Na região 1, sem usar poste.
 		-- Ao mudar velocidades, ninhos ou postes, rode os testes (tests/run.luau). [TESTAR]
