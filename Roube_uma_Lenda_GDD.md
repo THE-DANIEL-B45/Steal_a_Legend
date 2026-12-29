@@ -732,8 +732,8 @@ A primeira versão sai com as **7 regiões** e todos os sistemas já prontos. An
 - [x] Jörmungandr: linhas de poças de veneno, com abertura
 - [x] Esfinge: três portais, um azul e dois vermelhos
 - [x] Oni: exército de yokais, com o círculo que fecha e a emboscada
-- [ ] Raridade de cada criatura
-- [ ] Balanceamento: velocidade, esteira, renda, preços, chances, tempos e dificuldade do chefe
+- [x] Raridade de cada criatura
+- [x] Balanceamento: velocidade, esteira, renda, preços, chances, tempos e dificuldade do chefe
 - [x] Renda de 5x por região mantida; o ritmo foi ajustado pelos preços
 - [x] Ritmo revisto com o rebirth
 - [x] Rebirth: 3, na tela, com preços do jogo ajustados para eles
@@ -741,5 +741,5 @@ A primeira versão sai com as **7 regiões** e todos os sistemas já prontos. An
 - [x] Chefe: Medusa Colossal, até 3 minutos, vida pela força dos inscritos
 - [x] Benefícios do VIP e conteúdo do pacote inicial
 - [x] Compra de sorte com dinheiro: cortada
-- [ ] Sereia e Sirena parecem repetidas: diferenciar ou trocar uma
+- [x] Sereia e Sirena parecem repetidas: diferenciar ou trocar uma
 - [x] Escopo da primeira versão: as 7 regiões
