@@ -79,6 +79,12 @@ game.ServerStorage.Dev:Invoke("deer", game.Players:GetPlayers()[1], "trial", 20)
 ```
 Para simular a compra, ligue o passe `doubleMoney` com o comando acima enquanto a tela da despedida está aberta.
 
+### Ovo de presente dos novatos
+Põe o ovo de volta no pedestal. O número é quantos segundos faltam para poder pegar; `86400` são 24 horas. Termine o tutorial para conseguir pegar.
+```lua
+game.ServerStorage.Dev:Invoke("gift", game.Players:GetPlayers()[1], 20)
+```
+
 ## Testar sem mexer no save
 Com o jogo **parado**, antes do Play, cole:
 ```lua

@@ -81,6 +81,42 @@
         "EmissiveMaskContent": "rbxassetid://74677421394023",
         "EmissiveStrength": 0
       }
+    },
+    {
+      "name": "cervo_celestial",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://76908177794964",
+        "EmissiveMaskContent": "rbxassetid://76908177794964",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "satiro",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://95901529350652",
+        "EmissiveMaskContent": "rbxassetid://95901529350652",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "quimera",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://77970869089461",
+        "EmissiveMaskContent": "rbxassetid://77970869089461",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "harpia",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://82614409061999",
+        "EmissiveMaskContent": "rbxassetid://82614409061999",
+        "EmissiveStrength": 0
+      }
     }
   ]
 }

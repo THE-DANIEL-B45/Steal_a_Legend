@@ -120,6 +120,11 @@ function DevTools.create(services: { [string]: any })
 		services.DeerService.setForTest(player, stage, seconds)
 	end
 
+	-- Ovo de presente dos novatos: volta ao pedestal, com esses segundos de espera.
+	function commands.gift(player: Player, secondsLeft: number)
+		services.GiftService.setForTest(player, secondsLeft)
+	end
+
 	-- Antecipa a próxima troca entre dia e noite.
 	function commands.nightIn(seconds: number)
 		services.NightService.changeIn(seconds)

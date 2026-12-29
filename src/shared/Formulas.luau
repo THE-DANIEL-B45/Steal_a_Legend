@@ -7,6 +7,7 @@ local DiamondConfig = require("./Config/DiamondConfig")
 local EconomyConfig = require("./Config/EconomyConfig")
 local EggConfig = require("./Config/EggConfig")
 local EventConfig = require("./Config/EventConfig")
+local GiftConfig = require("./Config/GiftConfig")
 local GuardianConfig = require("./Config/GuardianConfig")
 local NightConfig = require("./Config/NightConfig")
 local OfflineConfig = require("./Config/OfflineConfig")
@@ -349,6 +350,11 @@ end
 
 function Formulas.canClaimDaily(daily: Types.Daily, today: number): boolean
 	return today > daily.claimedOn
+end
+
+-- Quanto falta para o ovo de presente dos novatos; 0 = já dá para pegar.
+function Formulas.giftSecondsLeft(startedAt: number, now: number): number
+	return math.max(0, startedAt + GiftConfig.waitSeconds - now)
 end
 
 -- Região dos ovos e criaturas dados como prêmio: a mais distante entre as criaturas do jogador.

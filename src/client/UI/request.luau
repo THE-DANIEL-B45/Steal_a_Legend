@@ -13,6 +13,7 @@ local Toast = require(script.Parent.Toast)
 local SOUNDS: { [string]: string } = {
 	ClaimOffline = "offline",
 	ClaimReplaced = "claim",
+	ClaimGift = "claim",
 	ClaimDaily = "claim",
 	ClaimPlaytime = "claim",
 	ClaimDiscovery = "claim",

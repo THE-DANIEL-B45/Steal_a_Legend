@@ -58,8 +58,8 @@ local function build(creatureId: string, config: CreatureMeshConfig.CreatureMesh
 	end
 	root.CFrame = CFrame.identity
 	CreatureRig.apply(rig, model, CreatureRig.pose(rig, "idle", 0))
-	if config.particles then
-		ModifierLook.addParticles(config.particles, model:FindFirstChild("Body") :: BasePart)
+	for _, particles in config.particles or {} do
+		ModifierLook.addParticles(particles, model:FindFirstChild("Body") :: BasePart)
 	end
 	model:SetAttribute("Rig", creatureId) -- client/World/CreatureAnimator
 	return model

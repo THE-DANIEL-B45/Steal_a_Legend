@@ -1,8 +1,8 @@
 // Desenha a imagem de cada passe e produto de Robux (StoreConfig) em build/loja/<chave>.png, e build/loja/folha.png com todas.
-// Uso: node tools/desenhar_loja.mjs   (precisa do Chrome). Depois, subir cada PNG no item dele, com o OK do dono.
+// Uso: node tools/desenhar_loja.mjs [chave...]   (precisa do Chrome; sem chave, desenha todas). Depois, subir cada PNG no item dele, com o OK do dono.
 // O Roblox corta a imagem em círculo: tudo o que importa fica a menos de 240 do centro. Sem palavras: só números, "min" e "h".
 import { execFile } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -86,14 +86,9 @@ const chevrons = () => [0, 62].map((x) => poly([[x - 40, -58], [x - 4, -58], [x 
 const temple = () => poly([[0, -132], [150, -52], [-150, -52]], "#fff") + poly([[0, -106], [96, -62], [-96, -62]], "#b98cff") + `<rect x="-140" y="-54" width="280" height="26" fill="#ffd24a"/>` +
 	[-112, -24, 64].map((x) => `<rect x="${x}" y="-30" width="48" height="116" fill="#f4f0ff"/><rect x="${x + 30}" y="-30" width="18" height="116" fill="#b9aee0"/><rect x="${x + 10}" y="-30" width="7" height="116" fill="#d6cdf4"/>`).join("") + `<rect x="-140" y="84" width="280" height="24" fill="#fff"/><rect x="-158" y="106" width="316" height="26" fill="#cfc4f2"/>`;
 const magnet = () => path("M-104 96V-14A104 104 0 0 1 104 -14V96H44V-14A44 44 0 0 0 -44 -14V96Z", "#ff4455") + path("M44 96V-14A44 44 0 0 0 0 -58V-118A104 104 0 0 1 104 -14V96Z", "#c9143f") + path("M-88 40V-14A88 88 0 0 1 -30 -96", "none", `stroke="#ffb0a8" stroke-width="13" stroke-linecap="round"`) + `<rect x="-104" y="56" width="60" height="44" fill="#fff"/><rect x="44" y="56" width="60" height="44" fill="#cdd6ee"/>`;
-// Cabeça do Cervo Celestial, de frente, com os chifres de cristal.
-function deer() {
-	const antler = `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M34 -62Q58 -112 118 -124Q142 -132 142 -178M70 -104Q66 -142 88 -176M112 -124Q150 -122 172 -146" stroke="#17b95c" stroke-width="25"/><path d="M34 -66Q58 -114 116 -128M70 -108Q66 -142 88 -176" stroke="#9dffb0" stroke-width="9"/></g>`;
-	const ear = path("M52 -40Q112 -66 134 -30Q104 6 58 -2Z", "#fff") + path("M70 -32Q104 -46 118 -28Q96 -10 70 -12Z", "#ffc1cf");
-	const side = antler + ear;
-	return side + `<g transform="scale(-1 1)">${side}</g>` + path("M0 -84C48 -84 70 -52 64 -8C58 34 44 56 40 88Q34 126 0 126Q-34 126 -40 88C-44 56 -58 34 -64 -8C-70 -52 -48 -84 0 -84Z", "#fff") + path("M64 -8C58 34 44 56 40 88Q34 126 0 126V104Q26 70 34 20Q42 -34 34 -74Q72 -54 64 -8Z", "#cfe0ee") +
-		`<ellipse cx="0" cy="98" rx="21" ry="15" fill="${INK}"/><ellipse cx="-6" cy="93" rx="6" ry="4" fill="#fff"/>` + [-34, 34].map((x) => `<ellipse cx="${x}" cy="6" rx="12" ry="17" fill="${INK}"/><circle cx="${x - 3}" cy="-1" r="5" fill="#fff"/>`).join("") + poly([[0, -70], [15, -48], [0, -20], [-15, -48]], "#ffc928") + poly([[0, -70], [0, -20], [-15, -48]], "#fff0a0");
-}
+// Cabeça do Cervo Celestial: foto do modelo da artista (tools/foto_cervo.py).
+const DEER = readFileSync("tools/cervo.png").toString("base64");
+const deer = () => `<image x="-200" y="-200" width="400" height="400" href="data:image/png;base64,${DEER}"/>`;
 // Fênix Celestial de asas abertas.
 function phoenix() {
 	const wing = [["#ff9d1c", 1], ["#ffcf3a", 0.8], ["#fff7cf", 0.58]].map(([fill, s]) => at(24, 10, s, 0, path("M0 0Q50 -40 60 -128Q92 -112 96 -76Q124 -98 146 -92Q152 -58 134 -34Q160 -34 168 -18Q150 22 112 28Q124 38 122 50Q60 78 0 44Z", fill))).join("");
@@ -128,7 +123,7 @@ const pack = (draw, theme, level, text) => background(level === 6 ? "gold" : the
 const two = (y, size) => label("2x", y, size, ["#ffffff", "#8dff5a"]);
 
 const images = {
-	doubleMoney: background("teal") + at(120, 330, 0.62, -8, sticker(bills())) + at(396, 330, 0.62, 8, sticker(bills())) + at(C, 244, 0.88, 0, sticker(deer())) + glints([92, 206, 24], [424, 218, 28]) + two(452, 118),
+	doubleMoney: background("teal") + at(120, 330, 0.62, -8, sticker(bills())) + at(396, 330, 0.62, 8, sticker(bills())) + at(C, 212, 0.98, 0, sticker(deer())) + glints([92, 206, 24], [424, 218, 28]) + two(452, 118),
 	vip: background("red") + at(C, 224, 1.12, -6, sticker(crown())) + glints([92, 316, 24], [424, 300, 30], [330, 92, 22]) + label("VIP", 440, 116),
 	fastHatch: background("orange") + at(200, 256, 1.1, -8, sticker(egg())) + at(342, 300, 0.96, 0, sticker(chevrons())) + glints([92, 128, 26], [388, 150, 34], [330, 92, 18]),
 	extraSlots: background("purple") + at(C, 214, 1.08, 0, sticker(temple())) + glints([86, 300, 22], [430, 296, 26], [400, 108, 22]) + label("+2", 442, 124),
@@ -157,7 +152,9 @@ const AT_ONCE = 4;
 const run = promisify(execFile);
 const shoot = (page, png, w, h, worker = 0) => run(CHROME, ["--headless", `--user-data-dir=${join(tmpdir(), `desenhar_loja_${worker}`)}`, "--disable-gpu", "--allow-file-access-from-files", "--hide-scrollbars", `--window-size=${w},${h}`, `--screenshot=${png}`, pathToFileURL(page).href]);
 mkdirSync(OUT, { recursive: true });
-const waiting = Object.entries(images);
+const only = process.argv.slice(2);
+const waiting = Object.entries(images).filter(([name]) => only.length === 0 || only.includes(name));
+const total = waiting.length;
 async function work(worker) {
 	for (let entry = waiting.shift(); entry; entry = waiting.shift()) {
 		const [name, body] = entry;
@@ -170,4 +167,4 @@ await Promise.all(Array.from({ length: AT_ONCE }, (_, worker) => work(worker)));
 const sheet = `${OUT}/folha.html`;
 writeFileSync(sheet, `<!doctype html><style>body{margin:20px;background:#22253a;display:grid;grid-template-columns:repeat(7,200px);gap:18px}img{width:200px;height:200px;border-radius:50%}</style>${Object.keys(images).map((n) => `<img src="${n}.png">`).join("")}`);
 await shoot(sheet, `${OUT}/folha.png`, 1550, 910);
-console.log(`${Object.keys(images).length} imagens em ${OUT}`);
+console.log(`${total} imagens em ${OUT}`);

@@ -1,9 +1,10 @@
 --!strict
 -- As cenas do Cervo Celestial, na frente da base do jogador. Só ele vê. Números em DeerConfig.
---   arrive: o cervo vem trotando pelo céu, desce em espiral, o jogador faz carinho e o doma por alguns minutos.
+--   arrive: o cervo vem galopando pelo céu, desce em espiral, o jogador faz carinho e o doma por alguns minutos.
 --   leave: ele vem do templo, se despede e tenta ir embora. Se o jogador compra o passe, ganha uma fruta e fica; senão, sobe para
 --   as nuvens.
 -- O servidor diz quando começar (DeerService) e muda o jogo quando a cena responde com FinishDeerScene.
+local ContentProvider = game:GetService("ContentProvider")
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -45,6 +46,7 @@ local SECONDS = DeerConfig.seconds
 local GREEN = DeerConfig.colors.trail
 local NORMAL_FIELD_OF_VIEW = 70
 local WAIT_LIMIT = 60 -- espera uma janela fechar ou outra cena acabar
+local LOAD_LIMIT = 6 -- espera o modelo do cervo baixar; sem isto, ele pode entrar em cena sem as pernas
 local BUY_LIMIT = 280 -- a compra pode ficar aberta na tela do Roblox; o servidor espera um pouco mais que isto
 local SHOWCASE_RANGE = 22 -- só o pedestal da própria base
 local MAX_MOVE = 12 -- mais longe que isto, o servidor levou o jogador embora
@@ -291,7 +293,7 @@ end
 local function pet(stage: Stage, seconds: number)
 	local deer = stage.deer
 	deer.head = -38
-	look(stage, Vector3.new(-9.3, 5.2, -7), Vector3.new(0.4, 4.5, -3.4), 3.5, true) -- corte: o caminho até lá atravessaria o jogador
+	look(stage, Vector3.new(9, 5.6, 0.6), Vector3.new(0, 4.9, -2.6), 3.5, true) -- corte: o caminho até lá atravessaria o jogador
 	local nextHeart = 0.7
 	run(stage, seconds, function(_, now)
 		local stroke = math.sin(now * 5.5)
@@ -447,12 +449,12 @@ local function stay(stage: Stage)
 	stage.actor.set(nil)
 	deer.head, deer.headYaw = 0, 0
 	-- Chega com o focinho em cima da fruta.
-	walkTo(stage, spot - Vector3.zAxis * 3.6, 1)
-	deer.head = -108
+	walkTo(stage, spot - Vector3.zAxis * DeerConfig.eatDistance, 1)
+	deer.head = -90
 	run(stage, 0.7)
 	local bites = 0
 	run(stage, SECONDS.bite, function(progress)
-		deer.head = -108 + math.abs(math.sin(progress * math.pi * 3)) * 12
+		deer.head = -90 + math.abs(math.sin(progress * math.pi * 3)) * 9
 		local bite = math.floor(progress * 3)
 		if bite > bites then
 			bites = bite
@@ -666,6 +668,16 @@ function DeerScene.play(kind: Kind)
 		return
 	end
 	playing = true
+	local loaded = false
+	task.spawn(function()
+		local model = ReplicatedStorage:WaitForChild("CreatureModels"):WaitForChild(DeerConfig.creatureId)
+		pcall(ContentProvider.PreloadAsync, ContentProvider, { model })
+		loaded = true
+	end)
+	local loadDeadline = os.clock() + LOAD_LIMIT
+	while not loaded and os.clock() < loadDeadline do
+		task.wait(0.1)
+	end
 	local deadline = os.clock() + WAIT_LIMIT
 	while isBusy() and os.clock() < deadline do
 		task.wait(0.2)

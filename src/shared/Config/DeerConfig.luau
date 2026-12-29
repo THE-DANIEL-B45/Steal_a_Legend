@@ -16,11 +16,12 @@ return table.freeze({
 	-- Quanto o lugar da cena fica à frente do ponto onde o jogador nasce.
 	stageForward = 5,
 	scale = 1.75, -- em relação ao modelo do templo
-	distance = 7.9, -- do jogador ao meio do cervo, no carinho
+	distance = 5.9, -- do jogador ao meio do cervo, no carinho: a mão alcança o focinho
+	eatDistance = 2.7, -- do meio do cervo à fruta, para o focinho chegar nela
 
 	-- Duração de cada parte, em segundos.
 	seconds = {
-		fly = 3.4, -- vem trotando pelo céu
+		fly = 3.4, -- vem galopando pelo céu
 		spiral = 5, -- desce em espiral
 		walk = 1.6, -- dá os últimos passos até o jogador
 		enter = 4, -- na despedida, do templo até o jogador
@@ -46,7 +47,8 @@ return table.freeze({
 	leaveSteps = { 4, 7.5 }, -- quanto se afasta em cada trecho
 	fruitSpot = Vector3.new(0.5, 0, -8),
 
-	trot = { hertz = 1.7, legDegrees = 36, bob = 0.28 },
+	-- Do passo e do galope, na unidade do Blender. `reach`: metade do passo, devagar e depressa.
+	gait = { reach = { 0.24, 0.38 }, reachPerSpeed = 0.07, minSpeed = 0.55, maxSpeed = 6, gallopSpeed = 1 },
 	leaves = { everySeconds = 0.035, seconds = 2.6, limit = 110 },
 	colors = {
 		trail = Color3.fromRGB(45, 235, 60),

@@ -100,6 +100,11 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 		data.regionPacks = {}
 		data.trails = {}
 	end,
+	-- 15: ovo de presente dos novatos. Não há registro de quando cada um começou: só conta como novato, a partir
+	-- de agora, quem ainda está no tutorial.
+	[14] = function(data)
+		data.giftStartedAt = if data.tutorialStep ~= "done" then os.time() else nil
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -152,6 +157,7 @@ function Profile.new(): Types.PlayerData
 		luck = 0,
 		replaced = {},
 		deer = { stage = "waiting", seconds = 0 },
+		giftStartedAt = os.time(),
 		pendingTrade = nil,
 	}
 end
@@ -292,6 +298,8 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 		data.deer.stage = raw.deer.stage
 		data.deer.seconds = math.min(amountOr(raw.deer.seconds, 0), DeerConfig.trialSeconds)
 	end
+	-- nil também vale: o perfil novo traz a hora de agora, que não pode devolver o ovo a quem já o pegou.
+	data.giftStartedAt = if type(raw.giftStartedAt) == "number" then math.min(raw.giftStartedAt, os.time()) else nil
 	local pending = raw.pendingTrade
 	if
 		type(pending) == "table"

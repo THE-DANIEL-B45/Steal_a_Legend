@@ -19,6 +19,8 @@ export type WorldService = Service & {
 	getBase: (player: Player) -> Model?,
 	getSlotCFrame: (player: Player, slot: number) -> CFrame?,
 	getShowcaseCFrame: (player: Player) -> CFrame?, -- slot de destaque, na frente do templo
+	setGift: (player: Player, egg: Model?) -> (), -- pedestal do ovo de presente, com esse ovo em cima; nil = sem pedestal
+	getGiftPosition: (player: Player) -> Vector3?, -- nil sem pedestal
 	setTemple: (player: Player, slotCount: number, openSlots: number) -> (), -- estágio pelos slots comprados; os do passe só entram no segundo. Muda os slots de lugar
 	setTreadmillLevel: (player: Player, level: number) -> (), -- só o visual
 	getTreadmill: (player: Player) -> BasePart?,
@@ -200,6 +202,11 @@ export type DeerService = Service & {
 	setForTest: (player: Player, stage: string, seconds: number?) -> (),
 }
 
+-- Ovo de presente dos novatos, um dia depois da primeira entrada.
+export type GiftService = Service & {
+	setForTest: (player: Player, secondsLeft: number) -> (), -- devolve o ovo, com esse tempo de espera
+}
+
 -- Bônus por ter um amigo no servidor. Já está nos multiplicadores de renda e de esteira.
 export type FriendService = Service & {
 	hasFriend: (player: Player) -> boolean,
@@ -274,6 +281,7 @@ export type Services = {
 	BoostService: BoostService,
 	RebirthService: RebirthService,
 	DeerService: DeerService,
+	GiftService: GiftService,
 	FriendService: FriendService,
 	DiamondService: DiamondService,
 	AmuletService: AmuletService,

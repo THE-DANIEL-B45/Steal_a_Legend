@@ -1,24 +1,26 @@
 --!strict
--- O Cervo Celestial das cenas (DeerScene): uma cópia do modelo que trota, mexe a cabeça e deixa um rastro verde com
--- folhas caindo. Usa as peças com nome de ModelShapes (Head, LegFront, LegBack e Tail).
+-- O Cervo Celestial das cenas (DeerScene): uma cópia do modelo que galopa, anda, mexe a cabeça (DeerMotion) e deixa um
+-- rastro verde com folhas caindo. Se o modelo da artista não carregou, os blocos de ModelShapes só deslizam.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local DeerConfig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("DeerConfig"))
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local CreatureRig = require(Shared:WaitForChild("CreatureRig"))
+local DeerConfig = require(Shared:WaitForChild("Config"):WaitForChild("DeerConfig"))
+local DeerMotion = require(script.Parent:WaitForChild("DeerMotion"))
 local EffectParts = require(script.Parent:WaitForChild("EffectParts"))
 
 local COLORS = DeerConfig.colors
 local LEAVES = DeerConfig.leaves
--- Onde cada parte gira, no modelo de tamanho normal. As pernas têm um lado: o X vem da própria peça.
-local HEAD = Vector3.new(0, 2.7, -1.1)
-local TAIL = Vector3.new(0, 2.7, 1.7)
-local LEGS = { LegFront = Vector3.new(0.42, 1.85, -0.95), LegBack = Vector3.new(0.42, 1.85, 1.3) }
+local GAIT = DeerConfig.gait
+local FOREHEAD = Vector3.new(0, 0.1, -0.25) -- a partir da junta da cabeça, na unidade do Blender
+local BLOCK_FOREHEAD = Vector3.new(0, 4.3, -2) -- no modelo de blocos, em studs
 
-type Piece = { part: BasePart, offset: CFrame, name: string, side: number }
+type Piece = { part: BasePart, transparency: number }
 type Leaf = { part: Part, velocity: Vector3, spin: Vector3, age: number, turn: CFrame }
 
 export type Body = {
 	cframe: CFrame, -- no chão, embaixo do meio do corpo; a frente é -Z
-	stride: number, -- 0 = parado, 1 = trote
+	stride: number, -- 0 = parado, até 0.7 = passo, 1 = galope
 	head: number, -- graus; negativo abaixa
 	headYaw: number, -- graus; positivo olha para a esquerda dele
 	trailing: boolean, -- rastro e folhas
@@ -31,10 +33,6 @@ export type Body = {
 local DeerBody = {}
 
 local random = Random.new()
-
-local function around(pivot: Vector3, turn: CFrame): CFrame
-	return CFrame.new(pivot) * turn * CFrame.new(-pivot)
-end
 
 local function newTrail(anchor: Part, height: number, half: number, seconds: number): Trail
 	local a, b = Instance.new("Attachment"), Instance.new("Attachment")
@@ -58,12 +56,13 @@ function DeerBody.create(parent: Instance): Body
 	local model = source:Clone()
 	local scale = DeerConfig.scale
 	model:ScaleTo(scale)
-	model:PivotTo(CFrame.identity)
+	local rig = if model:GetAttribute("Rig") then CreatureRig.get(DeerConfig.creatureId) else nil
+	local unit = if rig then CreatureRig.getScale(rig, model) else scale
 	local pieces: { Piece } = {}
 	for _, part in model:GetDescendants() do
 		if part:IsA("BasePart") then
 			part.Anchored = true
-			table.insert(pieces, { part = part, offset = part.CFrame, name = part.Name, side = math.sign(part.Position.X) })
+			table.insert(pieces, { part = part, transparency = part.Transparency })
 		end
 	end
 	model.Parent = parent
@@ -89,7 +88,10 @@ function DeerBody.create(parent: Instance): Body
 	light.Parent = anchor
 
 	local body = { cframe = CFrame.new(0, -500, 0), stride = 0, head = 0, headYaw = 0, trailing = true } :: any
-	local phase, shownStride, shownHead, shownYaw = 0, 0, 0, 0
+	local motion: DeerMotion.Motion =
+		{ idle = 0, gallop = 0, walk = 0, walking = 0, galloping = 0, reach = GAIT.reach[1], head = 0, headYaw = 0 }
+	local shownSpeed = 0 -- na unidade do Blender por segundo
+	local lastPosition: Vector3? = nil
 	local leaves: { Leaf } = {}
 	local leafDebt = 0
 	local visible = true
@@ -137,31 +139,30 @@ function DeerBody.create(parent: Instance): Body
 
 	function body.step(dt: number)
 		local ease = 1 - math.exp(-7 * dt)
-		shownStride += (body.stride - shownStride) * ease
-		shownHead += (body.head - shownHead) * ease
-		shownYaw += (body.headYaw - shownYaw) * ease
-		phase = (phase + dt * DeerConfig.trot.hertz * 2 * math.pi) % (2 * math.pi)
-		local breath = math.sin(os.clock() * 2)
-		local bob = math.abs(math.sin(phase)) * DeerConfig.trot.bob * shownStride * scale
-		local frame = body.cframe * CFrame.new(0, bob, 0)
-		local head = around(HEAD * scale, CFrame.Angles(math.rad(shownHead + breath * 1.5 + math.sin(phase * 2) * 4 * shownStride), math.rad(shownYaw), 0))
-		local tail = around(TAIL * scale, CFrame.Angles(0, math.sin(os.clock() * 6) * 0.3, 0))
-		local swing = math.rad(DeerConfig.trot.legDegrees) * shownStride
-		for _, piece in pieces do
-			local turn = CFrame.identity
-			local leg = LEGS[piece.name]
-			if leg then
-				-- No trote, as pernas andam em diagonal.
-				local offbeat = if (piece.name == "LegFront") == (piece.side > 0) then 0 else math.pi
-				turn = around(leg * Vector3.new(piece.side, 1, 1) * scale, CFrame.Angles(math.sin(phase + offbeat) * swing, 0, 0))
-			elseif piece.name == "Head" then
-				turn = head
-			elseif piece.name == "Tail" then
-				turn = tail
-			end
-			piece.part.CFrame = frame * turn * piece.offset
+		local position = body.cframe.Position
+		if lastPosition and dt > 0 then
+			-- Um corte da cena não é velocidade.
+			local speed = math.min((position - lastPosition).Magnitude / dt / unit, GAIT.maxSpeed)
+			shownSpeed += (speed - shownSpeed) * ease
 		end
-		anchor.CFrame = frame
+		lastPosition = position
+		local galloping = body.stride >= 1
+		motion.walking += ((if body.stride > 0 and not galloping then 1 else 0) - motion.walking) * ease
+		motion.galloping += ((if galloping then 1 else 0) - motion.galloping) * ease
+		motion.head += (body.head - motion.head) * ease
+		motion.headYaw += (body.headYaw - motion.headYaw) * ease
+		motion.idle += dt
+		motion.gallop += dt * GAIT.gallopSpeed
+		-- O passo acompanha o chão, para os cascos não deslizarem; ao girar no lugar, ele marca passo.
+		local pace = math.max(shownSpeed, GAIT.minSpeed)
+		motion.reach = math.clamp(GAIT.reach[1] + (pace - GAIT.minSpeed) * GAIT.reachPerSpeed, GAIT.reach[1], GAIT.reach[2])
+		motion.walk = (motion.walk + dt * pace / DeerMotion.getCycleLength(motion.reach)) % 1
+
+		model:PivotTo(body.cframe)
+		if rig then
+			CreatureRig.apply(rig, model, DeerMotion.getPose(rig, motion))
+		end
+		anchor.CFrame = body.cframe
 		for _, trail in trails do
 			trail.Enabled = body.trailing and visible
 		end
@@ -173,14 +174,17 @@ function DeerBody.create(parent: Instance): Body
 		visible = value
 		light.Enabled = value
 		for _, piece in pieces do
-			piece.part.Transparency = if value then 0 else 1
+			piece.part.Transparency = if value then piece.transparency else 1
 		end
 	end
 
 	function body.getHead(): Vector3
-		return (body.cframe * around(HEAD * scale, CFrame.Angles(math.rad(shownHead), math.rad(shownYaw), 0))):PointToWorldSpace(
-			Vector3.new(0, 4.3, -2) * scale
-		)
+		if not rig then
+			return body.cframe:PointToWorldSpace(BLOCK_FOREHEAD * scale)
+		end
+		local pose = DeerMotion.getPose(rig, motion)
+		local at = pose.Body * pose.Chest * pose.Neck * pose.Head * FOREHEAD
+		return body.cframe:PointToWorldSpace(at * unit)
 	end
 
 	function body.destroy()

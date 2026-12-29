@@ -10,7 +10,6 @@ export type Piece = {
 	angles: Vector3?, -- graus
 	mirror: boolean?, -- cria também a cópia do outro lado (X invertido)
 	color: string, -- nome na paleta do modelo
-	part: string?, -- nome da peça, para quem a anima (client/World/DeerBody)
 }
 export type Shape = {
 	palette: { [string]: Color3 },
@@ -456,7 +455,7 @@ local creatures: { [string]: Shape } = {
 		},
 	},
 
-	-- Provisório, até o modelo da artista. As peças com nome se mexem em client/World/DeerBody.
+	-- Só aparece se o modelo da artista não carregar.
 	cervo_celestial = {
 		palette = {
 			body = rgb(245, 244, 236),
@@ -482,31 +481,31 @@ local creatures: { [string]: Shape } = {
 				-- Folhas no lombo.
 				{ size = v3(0.5, 0.12, 0.7), at = v3(0.28, 3.05, -0.4), angles = v3(12, 25, -22), mirror = true, color = "leaf" },
 				{ size = v3(0.45, 0.12, 0.6), at = v3(0.25, 3.03, 0.3), angles = v3(12, 25, -22), mirror = true, color = "leaf" },
-				{ size = v3(0.3, 0.7, 0.4), at = v3(0, 2.8, 1.9), angles = v3(30, 0, 0), color = "belly", part = "Tail" },
-				{ size = v3(0.32, 1.7, 0.36), at = v3(0.42, 1, -0.95), mirror = true, color = "body", part = "LegFront" },
-				{ size = v3(0.4, 0.28, 0.5), at = v3(0.42, 0.14, -1), mirror = true, color = "crystal", part = "LegFront" },
-				{ size = v3(0.36, 1.7, 0.42), at = v3(0.42, 1, 1.3), mirror = true, color = "body", part = "LegBack" },
-				{ size = v3(0.4, 0.28, 0.5), at = v3(0.42, 0.14, 1.25), mirror = true, color = "crystal", part = "LegBack" },
-				{ size = v3(0.66, 1.8, 0.75), at = v3(0, 3.35, -1.45), angles = v3(-22, 0, 0), color = "body", part = "Head" },
-				{ size = v3(0.8, 0.5, 0.5), at = v3(0, 2.85, -1.75), angles = v3(-22, 0, 0), color = "leaf", part = "Head" },
-				{ size = v3(0.7, 0.68, 0.95), at = v3(0, 4.3, -1.95), color = "body", part = "Head" },
-				{ size = v3(0.44, 0.42, 0.65), at = v3(0, 4.17, -2.65), color = "belly", part = "Head" },
-				{ size = v3(0.28, 0.2, 0.12), at = v3(0, 4.28, -2.98), color = "dark", part = "Head" },
-				{ size = v3(0.1, 0.24, 0.2), at = v3(0.35, 4.42, -2.2), mirror = true, color = "dark", part = "Head" },
-				{ size = v3(0.6, 0.12, 0.3), at = v3(0.6, 4.55, -1.7), angles = v3(0, 20, 20), mirror = true, color = "body", part = "Head" },
-				{ size = v3(0.2, 0.2, 0.1), at = v3(0, 4.55, -2.42), angles = v3(0, 0, 45), color = "gold", part = "Head" },
+				{ size = v3(0.3, 0.7, 0.4), at = v3(0, 2.8, 1.9), angles = v3(30, 0, 0), color = "belly" },
+				{ size = v3(0.32, 1.7, 0.36), at = v3(0.42, 1, -0.95), mirror = true, color = "body" },
+				{ size = v3(0.4, 0.28, 0.5), at = v3(0.42, 0.14, -1), mirror = true, color = "crystal" },
+				{ size = v3(0.36, 1.7, 0.42), at = v3(0.42, 1, 1.3), mirror = true, color = "body" },
+				{ size = v3(0.4, 0.28, 0.5), at = v3(0.42, 0.14, 1.25), mirror = true, color = "crystal" },
+				{ size = v3(0.66, 1.8, 0.75), at = v3(0, 3.35, -1.45), angles = v3(-22, 0, 0), color = "body" },
+				{ size = v3(0.8, 0.5, 0.5), at = v3(0, 2.85, -1.75), angles = v3(-22, 0, 0), color = "leaf" },
+				{ size = v3(0.7, 0.68, 0.95), at = v3(0, 4.3, -1.95), color = "body" },
+				{ size = v3(0.44, 0.42, 0.65), at = v3(0, 4.17, -2.65), color = "belly" },
+				{ size = v3(0.28, 0.2, 0.12), at = v3(0, 4.28, -2.98), color = "dark" },
+				{ size = v3(0.1, 0.24, 0.2), at = v3(0.35, 4.42, -2.2), mirror = true, color = "dark" },
+				{ size = v3(0.6, 0.12, 0.3), at = v3(0.6, 4.55, -1.7), angles = v3(0, 20, 20), mirror = true, color = "body" },
+				{ size = v3(0.2, 0.2, 0.1), at = v3(0, 4.55, -2.42), angles = v3(0, 0, 45), color = "gold" },
 				-- Chifres de cristal.
-				{ size = v3(0.2, 0.9, 0.2), at = v3(0.4, 5, -1.75), angles = v3(12, 0, -30), mirror = true, color = "crystal", part = "Head" },
-				{ size = v3(0.18, 1.1, 0.18), at = v3(0.88, 5.75, -1.5), angles = v3(16, 0, -34), mirror = true, color = "crystal", part = "Head" },
-				{ size = v3(0.16, 1, 0.16), at = v3(1.1, 6.6, -1.3), angles = v3(8, 0, 6), mirror = true, color = "crystal", part = "Head" },
-				{ size = v3(0.14, 0.75, 0.14), at = v3(0.55, 5.6, -2.05), angles = v3(-35, 0, -5), mirror = true, color = "crystal", part = "Head" },
-				{ size = v3(0.14, 0.8, 0.14), at = v3(1.5, 5.95, -1.5), angles = v3(0, 0, -62), mirror = true, color = "crystal", part = "Head" },
-				{ size = v3(0.14, 0.7, 0.14), at = v3(0.72, 6.5, -1.35), angles = v3(0, 0, 32), mirror = true, color = "crystal", part = "Head" },
+				{ size = v3(0.2, 0.9, 0.2), at = v3(0.4, 5, -1.75), angles = v3(12, 0, -30), mirror = true, color = "crystal" },
+				{ size = v3(0.18, 1.1, 0.18), at = v3(0.88, 5.75, -1.5), angles = v3(16, 0, -34), mirror = true, color = "crystal" },
+				{ size = v3(0.16, 1, 0.16), at = v3(1.1, 6.6, -1.3), angles = v3(8, 0, 6), mirror = true, color = "crystal" },
+				{ size = v3(0.14, 0.75, 0.14), at = v3(0.55, 5.6, -2.05), angles = v3(-35, 0, -5), mirror = true, color = "crystal" },
+				{ size = v3(0.14, 0.8, 0.14), at = v3(1.5, 5.95, -1.5), angles = v3(0, 0, -62), mirror = true, color = "crystal" },
+				{ size = v3(0.14, 0.7, 0.14), at = v3(0.72, 6.5, -1.35), angles = v3(0, 0, 32), mirror = true, color = "crystal" },
 				-- Estrelas nas pontas e a lua de Ártemis.
-				{ size = v3(0.24, 0.24, 0.24), at = v3(1.03, 7.25, -1.2), angles = v3(45, 0, 45), mirror = true, color = "light", part = "Head" },
-				{ size = v3(0.2, 0.2, 0.2), at = v3(1.95, 6.2, -1.5), angles = v3(45, 0, 45), mirror = true, color = "light", part = "Head" },
-				{ size = v3(0.5, 0.14, 0.14), at = v3(0, 6.05, -1.6), color = "gold", part = "Head" },
-				{ size = v3(0.14, 0.45, 0.14), at = v3(0.3, 6.26, -1.6), angles = v3(0, 0, -20), mirror = true, color = "gold", part = "Head" },
+				{ size = v3(0.24, 0.24, 0.24), at = v3(1.03, 7.25, -1.2), angles = v3(45, 0, 45), mirror = true, color = "light" },
+				{ size = v3(0.2, 0.2, 0.2), at = v3(1.95, 6.2, -1.5), angles = v3(45, 0, 45), mirror = true, color = "light" },
+				{ size = v3(0.5, 0.14, 0.14), at = v3(0, 6.05, -1.6), color = "gold" },
+				{ size = v3(0.14, 0.45, 0.14), at = v3(0.3, 6.26, -1.6), angles = v3(0, 0, -20), mirror = true, color = "gold" },
 			},
 		},
 	},

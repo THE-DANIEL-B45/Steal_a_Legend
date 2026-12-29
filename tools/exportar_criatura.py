@@ -95,6 +95,30 @@ def guardian_tree():
     return {"Torso": body}
 
 
+def stag_leg(code, name):
+    return {
+        f"{code}_Leg": (f"Leg{name}", "Body"),
+        f"{code}_Lower_Leg": (f"Shin{name}", f"Leg{name}"),
+        f"{code}_Hoof": (f"Hoof{name}", f"Shin{name}"),
+    }
+
+
+# Chifre, orelha, trança e passarinho de um lado da cabeça do cervo.
+def stag_side(side):
+    bird, wing = f"Bird{side}", f"{side}_Bird_Wing"
+    return {
+        f"{side}_Ear": (f"Ear{side}", "Head"),
+        f"{side}_Braid": (f"Braid{side}", "Head"),
+        f"{side}_Bell": (f"Bell{side}", f"Braid{side}"),
+        f"{side}_Moon_Pendant": (f"Pendant{side}", "Head"),
+        f"{side}_Bird": (bird, "Head"),
+        f"{side}_Bird_Head": (f"{bird}Head", bird),
+        **{f"{wing}_{part}": (f"{bird}Wing{part}", bird) for part in ("Outer", "Inner")},
+        **{f"{wing}_{part}_Feather_{i}": (f"{bird}Feather{part}{i}", f"{bird}Wing{part}")
+           for part in ("Outer", "Inner") for i in (1, 2)},
+    }
+
+
 # pivots: pivô no Blender -> (nome no jogo, pivô pai no jogo), com os pais antes dos filhos.
 # actions: ação -> (nome no jogo, repete, quadros entre amostras). "idle" é a da base; "look", opcional, é a de
 # quem segue o jogador e está parado; "stop", opcional, toca uma vez entre "move" e a parada;
@@ -107,6 +131,11 @@ def guardian_tree():
 # lids: pálpebra que o exportador cria -> (objeto no Blender, lado que fica ou None, lugar dentro da cabeça onde se
 # esconde). No Blender elas somem com escala zero, que o jogo não tem. Vão com uma amostra por quadro (rates).
 # glow: imagem do brilho, somada à paleta (build/fada/<id>_paleta.png).
+# hides: pivô que some com escala zero -> lugar do modelo onde se esconde (eixos do Blender).
+# fast: outros pivôs que precisam de uma amostra por quadro, como asas batendo.
+# skip: malhas que ficam de fora, como faíscas que só mudam de tamanho.
+# flat: material sem imagem -> cor (0 a 255); ganha uma faixa na paleta (build/fada/<id>_paleta.png).
+# compact: para modelos com muitas peças. Uma linha por peça, e o lugar que não muda sai uma vez só ("at").
 CREATURES = {
     "fada": {
         "pivots": {
@@ -327,6 +356,85 @@ CREATURES = {
         "elbows": {},
         "glow": "Dark_Mystic_Fairy_Glow",
     },
+    "cervo_celestial": {
+        "pivots": {
+            "Main_Torso": ("Body", None),
+            "Chest": ("Chest", "Body"),
+            "Green_Coat": ("Coat", "Body"),
+            "Bark_Cloak": ("Cloak", "Body"),
+            "Left_Side_Tassel": ("TasselLeft", "Cloak"),
+            "Right_Side_Tassel": ("TasselRight", "Cloak"),
+            "Tail": ("Tail", "Body"),
+            "Neck": ("Neck", "Chest"),
+            "Head": ("Head", "Neck"),
+            "Mane": ("Mane", "Head"),
+            **stag_side("Left"),
+            **stag_side("Right"),
+            **stag_leg("Front_Left", "FrontLeft"),
+            **stag_leg("Front_Right", "FrontRight"),
+            **stag_leg("Hind_Left", "RearLeft"),
+            **stag_leg("Hind_Right", "RearRight"),
+            **{f"Falling_Leaf_{i}": (f"Leaf{i}", None) for i in (1, 2, 3)},
+        },
+        "actions": {
+            "1_Parada": ("idle", True, 4),
+            "2_Correndo": ("move", True, 1),
+            "3_Ataque": ("attack", False, 1),
+        },
+        "effects": {},
+        "elbows": {},
+        "hides": {f"Falling_Leaf_{i}": (0, 0, 1.25) for i in (1, 2, 3)},
+        "fast": [f"{side}_Bird_Wing_{part}" for side in ("Left", "Right") for part in ("Outer", "Inner")],
+        "compact": True,
+    },
+    "satiro": {
+        "pivots": {
+            "Torso": ("Body", None),
+            **mesh_pivots({
+                "Head": {"Left_Ear": {}, "Right_Ear": {}},
+                "Tail": {},
+                **{f"{side}_Upper_Arm": {f"{side}_Forearm": {f"{side}_Hand": {}}} for side in ("Left", "Right")},
+                **{f"{side}_Thigh": {f"{side}_Shank": {f"{side}_Cannon": {f"{side}_Hoof": {}}}}
+                   for side in ("Left", "Right")},
+            }, "Body"),
+        },
+        "actions": {
+            "1_Parada": ("idle", True, 4),
+            "2_Olhando": ("look", True, 4),
+            "3_Correndo": ("move", True, 1),
+            "4_Ataque": ("attack", False, 1),
+        },
+        "effects": {},
+        "elbows": {},
+        "compact": True,
+    },
+    "harpia": {
+        "pivots": {
+            "Torso": ("Body", None),
+            **mesh_pivots({
+                "Head": {"Hair_Cowlick": {}, "Left_Head_Tuft": {}, "Right_Head_Tuft": {}},
+                "Tail": {},
+                "Hip_Feathers": {},
+                **{f"{side}_Upper_Arm": {f"{side}_Forearm": {f"{side}_Hand": {}}} for side in ("Left", "Right")},
+                **{f"{side}_Thigh": {f"{side}_Shin": {f"{side}_Foot": {}}} for side in ("Left", "Right")},
+            }, "Body"),
+            "Lid_Left": ("EyelidLeft", "Head"),
+            "Lid_Right": ("EyelidRight", "Head"),
+            **{f"Falling_Feather_{i}": (f"Feather{i}", None) for i in (1, 2, 3)},
+        },
+        "actions": {
+            "1_Idle_na_base": ("idle", True, 3),
+            "2_Voando": ("move", True, 1),
+            "3_Atacando": ("attack", False, 1),
+        },
+        "effects": {},
+        "elbows": {},
+        "lids": {f"Lid_{side}": (f"{side}_Eyelid", None, (0, 0.1, 0)) for side in ("Left", "Right")},
+        "hides": {f"Falling_Feather_{i}": (0, 0, 0.62) for i in (1, 2, 3)},
+        "skip": [f"{side}_Wing_Spark_{i}" for side in ("Left", "Right") for i in range(1, 6)],
+        "flat": {"HH_Glow": (176, 92, 255)},
+        "compact": True,
+    },
     "ent_ancestral": {
         "pivots": mesh_pivots(guardian_tree()),
         "actions": {
@@ -350,6 +458,21 @@ TURN = Matrix.Rotation(3.141592653589793, 4, "Z")
 
 scene = bpy.context.scene
 objects = bpy.data.objects
+HIDES = CONFIG.get("hides", {})
+COMPACT = CONFIG.get("compact", False)
+
+# Imagem com o caminho do computador da artista: vale a que está ao lado do .blend, uma só.
+found = {}
+for image in list(bpy.data.images):
+    path = bpy.path.abspath("//" + image.filepath.replace("\\", "/").split("/")[-1])
+    if image.filepath and not image.packed_file and not os.path.exists(bpy.path.abspath(image.filepath)):
+        assert os.path.exists(path), path
+        if path in found:
+            image.user_remap(found[path])
+        else:
+            found[path] = image
+            image.filepath = path
+            image.reload()
 
 
 # Cada pálpebra vira um objeto próprio, sem escala.
@@ -369,6 +492,9 @@ for lid, (source, side, _) in LIDS.items():
         data.free()
 
 
+FAST = {*LIDS, *HIDES, *CONFIG.get("fast", ())}
+
+
 def use_action(name):
     action = bpy.data.actions[name]
     slots = {(s.target_id_type, s.name_display): s for s in action.slots}
@@ -384,6 +510,9 @@ def use_action(name):
 def local(name):
     pivot = objects[name]
     parent = PIVOTS[name][1]
+    if name in HIDES:
+        at, rotation, scale = pivot.matrix_world.decompose()
+        return Matrix.Translation(HIDES[name]) if scale.x < 0.5 else Matrix.LocRotScale(at, rotation, None)
     if parent is None:
         return pivot.matrix_world.copy()
     matrix = objects[BLENDER_NAME[parent]].matrix_world.inverted() @ pivot.matrix_world
@@ -398,7 +527,18 @@ def fmt(value):
 
 
 def row(values):
+    if COMPACT:
+        return "{" + ",".join(fmt(v).replace("0.", ".", 1) if abs(v) < 1 else fmt(v) for v in values) + "}"
     return "{ " + ", ".join(fmt(v) for v in values) + " }"
+
+
+# As linhas de uma peça no .luau.
+def track(game, samples):
+    if not COMPACT:
+        return [f"\t\t\t{game} = {{", *(f"\t\t\t\t{row(s)}," for s in samples), "\t\t\t},"]
+    still = all(max(abs(a - b) for a, b in zip(s[:3], samples[0][:3])) < 1e-4 for s in samples)
+    at = f"at={row(samples[0][:3])}," if still else ""
+    return [f"\t\t\t{game} = {{{at}{','.join(row(s[3:] if still else s) for s in samples)}}},"]
 
 
 # Só o primeiro ciclo de uma peça que se repete dentro da ação, como as asas; parada, uma amostra só.
@@ -422,11 +562,11 @@ for action_name, (name, looped, step) in CONFIG["actions"].items():
     effects = {game: [] for game in CONFIG["effects"].values()} if name == "attack" else {}
     for frame in range(1, last + 1):
         sampled = (frame - 1) % step == 0
-        if not sampled and not LIDS:
+        if not sampled and not FAST:
             continue
         scene.frame_set(frame)
         for pivot, (game, _) in PIVOTS.items():
-            if not sampled and pivot not in LIDS:
+            if not sampled and pivot not in FAST:
                 continue
             at, rotation, scale = (AXES @ local(pivot) @ AXES.inverted()).decompose()
             assert (scale - Vector((1, 1, 1))).length < 1e-3, pivot
@@ -437,12 +577,10 @@ for action_name, (name, looped, step) in CONFIG["actions"].items():
     lines.append(f"\t{name} = {{\n\t\tlooped = {str(looped).lower()},")
     lines.append(f"\t\tsampleRate = {fmt(scene.render.fps / step)},\n\t\ttracks = {{")
     for game, samples in tracks.items():
-        lines.append(f"\t\t\t{game} = {{")
-        lines += [f"\t\t\t\t{row(s)}," for s in one_cycle(samples, looped)]
-        lines.append("\t\t\t},")
+        lines += track(game, one_cycle(samples, looped))
     lines.append("\t\t},")
-    if LIDS and step > 1:
-        rates = ", ".join(f"{PIVOTS[lid][0]} = {step}" for lid in LIDS)
+    if FAST and step > 1:
+        rates = ", ".join(f"{game} = {step}" for pivot, (game, _) in PIVOTS.items() if pivot in FAST)
         lines.append(f"\t\trates = {{ {rates} }}, -- amostras a mais dessas peças")
     if effects:
         lines.append("\t\teffects = { -- x, y, z, escala")
@@ -488,6 +626,30 @@ def create_palette():
 
 
 os.makedirs(f"{ROOT}/build/fada", exist_ok=True)
+
+
+# A imagem da artista com uma faixa a mais em cima por cor lisa.
+def add_flat_colors(flat):
+    source = next(n.image for m in bpy.data.materials if m.node_tree for n in m.node_tree.nodes
+                  if n.type == "TEX_IMAGE" and n.image)
+    width, height = source.size
+    total = height + STRIP * len(flat)
+    image = bpy.data.images.new(CREATURE + "_paleta", width, total)
+    pixels = list(source.pixels)
+    for color in flat.values():
+        pixels += [*(c / 255 for c in color), 1] * (width * STRIP)
+    image.pixels = pixels
+    image.filepath_raw, image.file_format = f"{ROOT}/build/fada/{CREATURE}_paleta.png", "PNG"
+    image.save()
+    for material in bpy.data.materials:
+        for node in material.node_tree.nodes if material.node_tree else ():
+            if node.type == "TEX_IMAGE" and node.image == source:
+                node.image = image
+    return height / total, {name: (height + STRIP * (i + 0.5)) / total for i, name in enumerate(flat)}
+
+
+STRIP = 8  # altura de cada faixa, em pixels
+FLAT_SCALE, FLAT_ROWS = add_flat_colors(CONFIG["flat"]) if CONFIG.get("flat") else (1, {})
 PALETTE, COLUMNS = create_palette() if CONFIG.get("palette") else (None, {})
 
 
@@ -531,11 +693,27 @@ def paint(mesh):
     mesh.materials.append(PALETTE)
 
 
+# As cores da imagem descem para dar lugar às faixas; as faces de cor lisa vão para a delas.
+def paint_flat(mesh):
+    row = FLAT_ROWS.get(mesh.materials[0].name)
+    layer = mesh.uv_layers[0] if mesh.uv_layers else mesh.uv_layers.new(name="UVMap")
+    for loop in layer.data:
+        loop.uv = (0.5, row) if row else (loop.uv.x, loop.uv.y * FLAT_SCALE)
+    if row:
+        textured = next(m for m in bpy.data.materials if m.node_tree and m.name not in CONFIG["flat"]
+                        and any(n.type == "TEX_IMAGE" for n in m.node_tree.nodes))
+        mesh.materials.clear()
+        mesh.materials.append(textured)
+
+
 def copy_mesh(source, pivot):
     mesh = bpy.data.meshes.new_from_object(source.evaluated_get(graph), depsgraph=graph)
     if PALETTE:
         paint(mesh)
-    mesh.transform(objects[pivot].matrix_world.inverted() @ source.matrix_world)
+    if FLAT_ROWS:
+        paint_flat(mesh)
+    if source != objects[pivot]:
+        mesh.transform(objects[pivot].matrix_world.inverted() @ source.matrix_world)
     return mesh
 
 
@@ -586,7 +764,9 @@ for source in list(objects):
     while owner and owner.name not in PIVOTS:
         owner = owner.parent
     # Escala zero: efeitos que só aparecem durante a animação.
-    if source.type != "MESH" or source.hide_render or not owner or source.matrix_world.to_scale().x < 0.5:
+    if source.type != "MESH" or source.hide_render or not owner or source.name in CONFIG.get("skip", ()):
+        continue
+    if source.matrix_world.to_scale().x < 0.5 and source.name not in HIDES:
         continue
     elbow = next((e for e, shoulder in CONFIG["elbows"].items() if shoulder == owner.name), None)
     if not elbow:

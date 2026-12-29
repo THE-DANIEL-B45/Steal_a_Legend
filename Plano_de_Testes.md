@@ -449,6 +449,21 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] O ritmo de cada raridade, e se a do Mítico (7 s) não é longa demais.
 - [ ] [Você] A fluidez no celular.
 
+## Cervo Celestial da artista (28/12/2026)
+- [x] [Claude] Modelo novo no slot, no pedestal, na mão, seguindo, na barra de itens, na janela de Criaturas, na loja e nas telas do cervo.
+- [x] [Claude] Chegada inteira: galope no céu, espiral, passos com os cascos no chão, cabeça baixa no carinho.
+- [x] [Claude] Despedida pelos dois caminhos: ele vai embora voando e sai da mochila; com o passe ligado por comando, come a fruta e fica.
+- [x] [Claude] Cabeçada contra um caixote da região 1: os chifres encostam nele.
+- [ ] [Você] O tamanho do cervo e as três animações feitas por nós: andar, baixar a cabeça e comer.
+- [ ] [Você] As cenas em um celular de verdade (fluidez).
+
+## Criaturas da região 2 da artista (28/12/2026)
+- [x] [Claude] Raridades da lista: Sátiro Comum, Quimera Incomum, Harpia Rara, Cérbero Épico, Hidra Lendária, Medusa Mítica.
+- [x] [Claude] Quem já tinha uma que mudou recebe outra melhor, no mesmo slot.
+- [x] [Claude] Sátiro, Quimera e Harpia no slot, seguindo o jogador, no Índice e atacando um caixote da região 2.
+- [ ] [Você] O tamanho das três, a aura da Harpia e o pisão do Sátiro.
+- [ ] [Você] A fluidez no celular com várias Harpias na base (20 mil triângulos cada).
+
 ## Loja nova, rastros, polir e festa (28/12/2026)
 - [x] [Claude] Cada pacote entrega o que promete; o Pacote da Região vai da região mais distante para a primeira.
 - [x] [Claude] Festa do Servidor: banner, confete, foto, nome e tempo na tela; soma com o 2x pessoal (3x).
@@ -461,6 +476,16 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] O visual e a fluidez da loja no celular.
 - [x] [Claude] Rastros novos: bola grudada no corpo, partículas de cada tema e cauda na velocidade máxima; loja abre em Comprar, com as imagens.
 - [ ] [Você] Os 16 rastros: quais ficaram bons.
+
+## Ovo de presente dos novatos (29/12/2026)
+- [x] [Claude] Jogador novo vê o ovo Mítico Divino da região 1, com o tempo correndo e "Volte amanhã" em onda.
+- [x] [Claude] O ovo muda quando o jogador chega a outra região.
+- [x] [Claude] O servidor recusa: antes da hora, de longe, no tutorial e com a mochila cheia.
+- [x] [Claude] Com a espera zerada pelo comando de teste, a tecla E entrega o ovo certo e o pedestal some.
+- [x] [Claude] Com o save gravado e lido de novo, o pedestal não volta.
+- [ ] [Você] O tamanho do ovo, os textos e o visual em cada região.
+- [ ] [Você] No jogo publicado, sair, voltar no dia seguinte e pegar o ovo.
+- [ ] [2+] Outro jogador vê o ovo, mas não o texto nem a opção de pegar.
 
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
