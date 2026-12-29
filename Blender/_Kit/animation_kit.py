@@ -7,7 +7,7 @@ from mathutils import Vector as V, Matrix
 P = os.path.join(os.path.dirname(KIT), '..', '..', '.claude', 'skills', 'animacoes-no-mesmo-modelo', 'scripts')
 exec(open(os.path.join(P, "animacoes.py"), encoding="utf-8").read())
 O, sin, cos, pi, rad = bpy.data.objects, math.sin, math.cos, math.pi, math.radians
-bpy.context.scene.render.fps = FPS = 24
+bpy.context.scene.render.fps = FPS = globals().get('FPS', 24)       # set FPS before running this file to use another rate
 ID = Matrix.Identity(3)
 
 

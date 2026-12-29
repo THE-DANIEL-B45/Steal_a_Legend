@@ -1,7 +1,9 @@
 """Animations of the Ancient Neon Hydra. Run inside Blender with Ancient_Neon_Hydra.blend open; it replaces the three of them.
 1_Hydra_Idle, 5 s loop: breathes, each head looks around on its own; at 2.5 s the central head snaps at a tiny fly.
-2_Hydra_Flying, 2 s loop: two heavy wing beats, legs hanging, necks and tail react late.
-3_Hydra_Attack, 0.75 s: rears up and crushes the target with both front claws. Starts and ends on frame 1 of the idle."""
+2_Hydra_Flying, 2 s loop: four wing beats, legs hanging, necks and tail react late.
+3_Hydra_Attack, 0.75 s: three bites in a row, one per head: left, right, centre. Starts and ends on frame 1 of the idle.
+This file runs at 60 fps: at 24 the wings and the bites were not fluid."""
+FPS = 60
 KIT = r"C:\Users\ray83\Downloads\robloxgame\Steal_a_Legend\Blender\_Kit\animation_kit.py"
 exec(open(KIT, encoding="utf-8").read())
 
@@ -24,9 +26,11 @@ for s in ('Left', 'Right'):
     HINGE[s] = (a, b)
 
 
-def wing(p, s, lift, sweep=0, hand=0, tip=0, tilt=0):
-    """lift, hand and tip in degrees, positive = up and open; sweep positive = forward"""
+def wing(p, s, lift, sweep=0, hand=0, tip=0, tilt=0, flat=0):
+    """lift, hand and tip in degrees, positive = up and open; sweep positive = forward.
+    flat turns the arm on its own axis, so the membrane lies back instead of hanging"""
     k = 1 if s == 'Left' else -1
+    p.turn('Wing_' + s, turn(AT[f'Wing_{s}_Hand'] - AT['Wing_' + s], k * flat))
     p.add('Wing_' + s, tilt, -k * lift, -k * sweep)
     p.turn(f'Wing_{s}_Hand', turn(HINGE[s][0], hand))
     p.turn(f'Wing_{s}_Tip', turn(HINGE[s][1], tip))
@@ -98,77 +102,106 @@ def fly(t, p):
 
 
 def flying(t):
-    """2 s, two wing beats"""
+    """2 s, four wing beats"""
     p = Pose()
-    w = 2 * pi * t
+    w = 4 * pi * t
     slow = pi * t
 
     def up(lag):
         a = w - lag
-        return cos(a + .32 * sin(a))             # quick on the way down
+        return cos(a + .25 * sin(a))             # a little quicker on the way down
     push = -sin(w - .35)
-    p.add(BODY, 7 + 2.6 * cos(w - .9), 2.2 * sin(slow), 1.2 * sin(slow + .8), (.05 * sin(slow), -.06 * push, 1.25 + .22 * push))
+    p.add(BODY, 7 + 1.7 * cos(w - .9), 2.2 * sin(slow), 1.2 * sin(slow + .8), (.05 * sin(slow), -.04 * push, 1.25 + .16 * push + .05 * sin(2 * slow)))
     for s, d in (('Left', 0), ('Right', .06)):
-        wing(p, s, -13 + 40 * up(d), 8 + 9 * sin(w - d), 26 + 22 * up(.95 + d), 16 + 24 * up(1.5 + d), -8 * sin(w - d))
+        # a wave from the shoulder to the tip: flat while it pushes down, the tip a little late; it hangs loose while it rises
+        wing(p, s, -24 + 45 * up(d), 6 + 10 * sin(w - d), 10 + 21 * up(1.9 + d), 8 + 20 * up(2.5 + d), -4 * sin(w - d), 14 + 20 * up(2.4 + d))
     for j, (s, ch) in enumerate(NECK.items()):
         lag = (.7, 1.15, 1.75)[j]
         n = len(ch)
         for i, c in enumerate(ch):
-            wave = (14, 11, 12)[j] / n
+            wave = (7, 5.5, 6)[j] / n
             base = (17 if i < n * .55 else -20) / n * (1, .9, .75)[j]
-            p.add(c, base + wave * cos(w - lag - i * .28), 0, (0, 2, -2)[j] / n + (5, 9, 7)[j] / n * sin(slow + (0, 2.1, 4.0)[j] - i * .3))
-        p.add('Head_' + s, -4 - 7 * cos(w - lag - 2.6), 3 * sin(slow + j * 2), (4, 7, -6)[j] * sin(slow + (0, 1.4, 3.3)[j]))
-        jaw(p, s, (.5, .35, .7)[j] + (.12, .2, .15)[j] * sin(w + j * 2.2), 8 * sin(w - 1 - j))
+            p.add(c, base + wave * cos(w - lag - i * .28) + (4, 5, 4.5)[j] / n * sin(2 * slow + j * 1.9 - i * .25), 0, (0, 2, -2)[j] / n + (5, 9, 7)[j] / n * sin(slow + (0, 2.1, 4.0)[j] - i * .3))
+        p.add('Head_' + s, -4 - 3.5 * cos(w - lag - 2.6), 3 * sin(slow + j * 2), (4, 7, -6)[j] * sin(slow + (0, 1.4, 3.3)[j]))
+        jaw(p, s, (.5, .35, .7)[j] + (.12, .2, .15)[j] * sin(2 * slow + j * 2.2), 8 * sin(2 * slow - 1 - j))
     for i, c in enumerate(TAIL):
-        p.add(c, (-2.6 if i < 6 else 1.6) + 1.7 * cos(w - 1.2 - i * .33), 0, 4.2 * sin(slow - .5 - i * .32))
-    p.add('Tail_Blades', 6 * cos(w - 5), 0, 9 * sin(slow - 4))
+        p.add(c, (-2.6 if i < 6 else 1.6) + 1.1 * cos(w - 1.2 - i * .4), 0, 4.2 * sin(slow - .5 - i * .32))
+    p.add('Tail_Blades', 4 * cos(w - 5.6), 0, 9 * sin(slow - 4))
     for j, (a, b, c) in enumerate(LEGS):
-        k = 3.5 * cos(w - 1.1 - .5 * j) + 2 * sin(slow + 1.6 * j)
+        k = 2.2 * cos(w - 1.1 - .5 * j) + 2.5 * sin(slow + 1.6 * j)
         if j < 2:
             p.add(a, 34 + k, 0, 0)
-            p.add(b, -62 - 1.4 * k + 3 * cos(w - 2 - j), 0, 0)
-            p.add(c, 58 + 5 * cos(w - 2.6 - j), 0, 0)
+            p.add(b, -62 - 1.4 * k + 2 * cos(w - 2 - j), 0, 0)
+            p.add(c, 58 + 3 * cos(w - 2.6 - j), 0, 0)
         else:
             p.add(a, 24 + k, 0, 0)
             p.add(b, 14 + 1.3 * k, 0, 0)
-            p.add(c, 34 + 5 * cos(w - 2.6 - j), 0, 0)
+            p.add(c, 34 + 3 * cos(w - 2.6 - j), 0, 0)
     return p
 
 
-def attack(f):
-    """f = 0..17"""
+# ---------------------------------------------------------------- three bites
+SNAP = {'Left': .17, 'Right': .35, 'Center': .53}       # second in which each mouth shuts
+
+
+def stretched(s):
+    """joint rotations of a neck shot forward, straight at a target in front of the chest"""
+    p, ch = Pose(), NECK[s] + ['Head_' + s]
+    k = {'Left': 1, 'Right': -1, 'Center': 0}[s]
+    mouth = V(O['Jaw_' + s]['mouth'])
+    at, pts = AT[ch[0]].copy(), [AT[ch[0]].copy()]
+    n = len(ch)
+    for i, c in enumerate(ch):
+        x = i / (n - 1)
+        d = V((k * (.30 - .62 * x), -1, track(x, (0, .85), (.45, .12), (.85, -.32), (1, -.42)) - (.10 if k == 0 else 0))).normalized()
+        L = ((AT[ch[i + 1]] if i + 1 < n else mouth) - AT[c]).length
+        at = at + d * L
+        pts.append(at.copy())
+    follow(p, ch, pts, mouth)
+    return {c: p[c][1].to_quaternion() for c in ch}
+
+
+def strike(t, h):
+    """(coil, reach) of a head that bites at second h"""
+    coil = track(t, (h - .17, 0), (h - .075, 1), (h - .01, 0))
+    reach = track(t, (h - .095, 0), (h - .005, 1), (h + .045, .97), (h + .19, 0))
+    return coil, reach
+
+
+def attack(t):
+    """t = 0..0.733; the left head bites first, then the right one, and the centre one ends it with the longest reach"""
     p = Pose()
     p.update(IDLE0)
     for l in LEGS:
         for x in l:
             p.pop(x, None)
-    pitch = track(f, (0, 0), (2, 7), (6.5, -25), (9.5, 13), (11.5, 11), (17, 0))
-    twist = track(f, (0, 0), (2, 5), (6, -10), (9.5, 7), (12, 4), (17, 0))
-    p.add(BODY, pitch, track(f, (0, 0), (6, -4), (9.5, 4), (17, 0)), twist,
-          (0, track(f, (0, 0), (2, .10), (6.5, -.55), (9.5, -1.15), (11.5, -1.10), (17, 0)), track(f, (0, 0), (2, -.22), (6.5, .52), (9.5, -.42), (11.5, -.36), (17, 0))))
-    hit = track(f, (0, 0), (3, -1), (7, -.8), (10, 1), (12, .7), (17, 0))
-    for j, (s, ch) in enumerate(NECK.items()):
-        g = track(f - (0, .5, .8)[j], (0, 0), (3, -1), (7, -.9), (10, 1), (12, .75), (16, 0))
-        bend(p, ch[:len(ch) // 2], 22 * g)
-        bend(p, ch[len(ch) // 2:], -19 * g - .55 * pitch, 0, -twist * .5)
-        p.add('Head_' + s, -5 * g - .25 * pitch)
-        jaw(p, s, track(f, (0, 0), (4, -.85), (10, -1.15), (12.5, -.5), (17, 0)), track(f, (0, 0), (9, -12), (12, 8), (17, 0)))
+    g = {s: strike(t, h) for s, h in SNAP.items()}
+    L, R, C = (g[s][1] for s in ('Left', 'Right', 'Center'))
+    cl, cr, cc = (g[s][0] for s in ('Left', 'Right', 'Center'))
+    pitch = 7 * L + 7 * R + 11 * C - 4 * cl - 3 * cr - 9 * cc
+    p.add(BODY, pitch, 3 * (R - L), 7 * (R - L) + 4 * (cl - cr), (0, -.38 * L - .38 * R - .70 * C + .12 * cl + .22 * cc, -.13 * (L + R) - .22 * C + .10 * cc))
+    for s, ch in NECK.items():
+        coil, reach = g[s]
+        k = {'Left': 1, 'Right': -1, 'Center': 0}[s]
+        rest = max(0, 1 - coil - reach) * max(L, R, C)      # the heads that wait lean out of the way
+        bend(p, ch[:len(ch) // 2], -30 * coil - 7 * rest, 0, k * 6 * rest)
+        bend(p, ch[len(ch) // 2:], 32 * coil + 7 * rest - .5 * pitch * (1 - reach), 0, k * 5 * rest)
+        p.add('Head_' + s, -10 * coil)
+        for c in ch + ['Head_' + s]:
+            l, r, z = p.get(c, (V(), ID, 1))
+            p[c] = (l, r.to_quaternion().slerp(STRETCH[s][c], reach).to_matrix(), z)
+        h = SNAP[s]
+        jaw(p, s, track(t, (h - .17, 0), (h - .06, -1.25), (h - .022, -1.3), (h + .008, .45), (h + .085, .45), (h + .19, 0)), track(t, (h - .17, 0), (h - .05, -10), (h + .01, 0)))
+    flare = track(t, (0, 0), (.10, 1), (.17, -.7), (.27, .8), (.35, -.7), (.45, 1.2), (.53, -1.2), (.62, -.3), (.72, 0))
+    late = track(t - .03, (0, 0), (.10, 1), (.17, -.7), (.27, .8), (.35, -.7), (.45, 1.2), (.53, -1.2), (.62, -.3), (.69, 0))
     for s in ('Left', 'Right'):
-        wing(p, s, track(f, (0, 0), (2, -8), (6.5, 30), (10, -26), (12, -18), (17, 0)), track(f, (0, 0), (6, -10), (10, 14), (17, 0)),
-             track(f, (0, 0), (3, -8), (7.5, 28), (11, -6), (17, 0)), track(f, (0, 0), (4, -6), (8.5, 26), (12, -8), (17, 0)))
+        wing(p, s, 13 * flare, -7 * flare, 13 * late, 15 * late)
     for i, c in enumerate(TAIL):
-        g = f - i * .22
-        p.add(c, track(g, (0, 0), (3, -1.2), (7, 2.8), (10.5, -4), (14.4, 0)), 0, track(g, (0, 0), (5, 2.4), (10, -2.8), (14.4, 0)))
-    hold = {}
-    for s, k in (('Left', 1), ('Right', -1)):
-        d = .4 if k < 0 else 0                    # a hair later, so it is not mechanical
-        y = track(f - d, (0, 0), (1.5, .05), (6, -1.55), (8, -2.05), (9.4, -1.75), (12, -1.70), (16.6, 0))
-        zz = track(f - d, (0, 0), (1.2, 0), (6, 2.5), (7.4, 2.45), (9.4, 0), (12, 0), (14.2, .35), (16.6, 0))
-        tip = track(f - d, (0, 0), (5, -38), (7.4, -48), (9.4, 0), (12, 0), (14.2, 22), (16.6, 0))
-        hold[f'Front_{s}_Foot'] = (V((-k * .16 * track(f, (0, 0), (8, 1), (12, 1), (17, 0)), y, zz)), rot(tip, 0, 0))
-    plant(p, hold)
+        q = t - i * .009
+        side = track(q, (0, 0), (.17, 1), (.35, -1), (.53, .3), (.63, 0))
+        p.add(c, track(q, (0, 0), (.44, 0), (.53, -2.6), (.63, 0)), 0, 3.4 * side)
+    plant(p)
     return p
-
 
 def frames_of(fn, n):
     return [fn(i / FPS) for i in range(n)]
@@ -176,19 +209,21 @@ def frames_of(fn, n):
 
 # where the mouth is when it closes: the fly waits there
 GOAL = idle(BITE).point('Head_Center', MOUTH)
-I = frames_of(idle, 121)
+N5, N2, NA = 5 * FPS, 2 * FPS, round(.75 * FPS)
+I = frames_of(idle, N5 + 1)
 for i, p in enumerate(I):
     fly(i / FPS, p)
 IDLE0 = I[0]
-F = frames_of(flying, 49)
-A = [attack(i) for i in range(18)]
-result = {'1_Hydra_Idle': bake('1_Hydra_Idle', I[:120], BONES, ('Tiny_Fly',)), '2_Hydra_Flying': bake('2_Hydra_Flying', F[:48], BONES, ('Tiny_Fly',)),
+F = frames_of(flying, N2 + 1)
+STRETCH = {s: stretched(s) for s in NECK}
+A = frames_of(attack, NA)
+result = {'1_Hydra_Idle': bake('1_Hydra_Idle', I[:N5], BONES, ('Tiny_Fly',)), '2_Hydra_Flying': bake('2_Hydra_Flying', F[:N2], BONES, ('Tiny_Fly',)),
           '3_Hydra_Attack': bake('3_Hydra_Attack', A, BONES, ('Tiny_Fly',)),
-          'seams (studs, degrees)': [seam(I[0], I[120], BONES[:-1]), seam(F[0], F[48], BONES[:-1]), seam(I[0], A[0], BONES[:-1]), seam(I[0], A[17], BONES[:-1])]}
+          'seams (studs, degrees)': [seam(I[0], I[N5], BONES[:-1]), seam(F[0], F[N2], BONES[:-1]), seam(I[0], A[0], BONES[:-1]), seam(I[0], A[-1], BONES[:-1])]}
 FEET = [l[2] for l in LEGS]
 usar('1_Hydra_Idle')
-result['idle feet'] = lowest(FEET, (1, 40, 80))
+result['idle feet'] = lowest(FEET, (1, 100, 200))
 usar('3_Hydra_Attack')
-result['attack feet'] = lowest(FEET, range(1, 19, 2))
+result['attack feet'] = lowest(FEET, range(1, NA + 1, 6))
 usar('1_Hydra_Idle')
 result['conferir'], result['panel'] = conferir(), instalar_painel("Hydra")
