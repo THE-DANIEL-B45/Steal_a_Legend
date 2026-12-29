@@ -32,6 +32,8 @@ CREATURES = {
                       studio=dict(TARGET=(0, .75, 2.5), WIDE=10.4, WORLD=.62, HERO_AZ=52, HERO_UP=.10)),
     'mermaid': dict(folder=r'_Region4\Mermaid', build='build_mermaid.py', animate='animate_mermaid.py', name='Mermaid', idle='1_Mermaid_Idle',
                     studio=dict(TARGET=(0, .15, 3.1), WIDE=7.0, WORLD=.55, HERO_AZ=36, HERO_UP=.06)),
+    'triton': dict(folder=r'_Region4\Triton', build='build_arcane_merman.py', animate='animate_arcane_merman.py', name='Arcane_Merman', idle='1_Arcane_Merman_Idle',
+                   studio=dict(TARGET=(-.2, .2, 3.1), WIDE=7.2, WORLD=.6, HERO_AZ=36, HERO_UP=.06)),
 }
 
 
