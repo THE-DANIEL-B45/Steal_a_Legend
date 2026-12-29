@@ -40,6 +40,10 @@ CREATURES = {
                    studio=dict(TARGET=(0, .15, 2.4), WIDE=5.6, WORLD=.6, HERO_AZ=30, HERO_UP=.10)),
     'djinn': dict(folder=r'_Region6\Djinn', build='build_ancient_djinn.py', animate='animate_ancient_djinn.py', name='Ancient_Djinn', idle='1_Ancient_Djinn_Idle',
                   studio=dict(TARGET=(0, .1, 3.8), WIDE=8.4, WORLD=.6, HERO_AZ=28, HERO_UP=.06)),
+    'scarab': dict(folder=r'_Region6\Giant Scarab', build='build_giant_scarab.py', animate='animate_giant_scarab.py', name='Giant_Scarab', idle='1_Giant_Scarab_Idle',
+                   studio=dict(TARGET=(0, .05, 2.75), WIDE=7.7, WORLD=.6, HERO_AZ=36, HERO_UP=.16)),
+    'cat': dict(folder=r'_Region6\Sacred Cat', build='build_sacred_egyptian_cat.py', animate='animate_sacred_egyptian_cat.py', name='Sacred_Egyptian_Cat', idle='1_Sacred_Cat_Idle',
+                studio=dict(TARGET=(0, .1, 2.35), WIDE=6.1, WORLD=.6, HERO_AZ=32, HERO_UP=.08)),
 }
 
 
