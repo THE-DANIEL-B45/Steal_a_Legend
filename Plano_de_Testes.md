@@ -496,7 +496,9 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] As setinhas andam em direção ao destino; na fuga ficam verdes.
 - [x] [Claude] Com o destino às costas, a seta aos pés do jogador aponta para trás.
 - [x] [Claude] A trilha some enquanto o ovo racha e depois do último passo.
-- [ ] [Claude] Ovo caído na fuga, e a trilha a partir das bases das pontas.
+- [x] [Claude] Ovo caído na fuga e volta ao passo 1, e a trilha a partir das bases das pontas.
+- [x] [Claude] Cartões do tutorial e da noite no canto esquerdo: um embaixo do outro, e a cada passo um sai e outro entra, também depois do ovo rachar.
+- [x] [Claude] Sem altura acima dos botões (simulado), os cartões ficam ao lado deles.
 - [ ] [Você] Jogar o tutorial no celular: a trilha se entende sem ler o texto? Os sons agradam?
 
 ## Antes do lançamento

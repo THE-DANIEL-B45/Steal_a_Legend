@@ -577,7 +577,7 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 
 ## 14. Primeiros 5 minutos
 
-O jogador começa com **5 de Velocidade** e **0 de dinheiro**. Uma trilha de setinhas no chão, que andam até o destino, guia cada passo e aparece assim que ele entra. Uma seta maior fica aos pés do jogador, sempre virada para o destino, e outra pula em cima dele. Na fuga, a trilha fica verde e mais rápida. O aviso no topo mostra o número do passo, como "2/7", e cada passo concluído tem um som e faíscas. A trilha some enquanto o ovo racha.
+O jogador começa com **5 de Velocidade** e **0 de dinheiro**. Uma trilha de setinhas no chão, que andam até o destino, guia cada passo e aparece assim que ele entra. Uma seta maior fica aos pés do jogador, sempre virada para o destino, e outra pula em cima dele. Na fuga, a trilha fica verde e mais rápida. O passo atual fica em um cartão no canto esquerdo, com o número dele, como "2/7", e um ícone da ação. O texto diz o que fazer, nunca qual botão apertar. A cada passo concluído, o cartão sai pela esquerda e outro entra, com um som e faíscas. A trilha some enquanto o ovo racha.
 
 1. Ir até o primeiro ovo da região 1.
 2. Pegar o ovo e fugir.
@@ -602,7 +602,8 @@ Proteções do tutorial:
 Textos com contorno e ícones, soltos sobre o jogo, sem painéis. As medidas encolhem junto com a tela.
 - **Embaixo à esquerda:** bônus de amigo com o botão de convidar (depois do tutorial), diamantes, Velocidade e dinheiro. Ao lado do dinheiro, a renda por segundo e o tempo do bônus de 2x; embaixo, quanto há a coletar.
 - **Embaixo à direita:** uma lua e o tempo até a noite. No celular fica no topo, ao lado do troféu, porque o de baixo é do botão de pular.
-- **No topo, no centro:** o próximo evento e quanto falta, pequeno. Abaixo, só o que exige atenção: noite caindo (laranja), perseguição (vermelho) e passo do tutorial (azul), cada um em um cartão com ícone.
+- **No topo, no centro:** o próximo evento e quanto falta, pequeno. Abaixo, só o que exige atenção, como a perseguição (vermelho), em um cartão com ícone.
+- **No canto esquerdo, acima dos botões:** o passo do tutorial (azul) e, embaixo dele, a noite caindo (laranja). Entram deslizando da esquerda, como uma gaveta, e saem de volta. No celular, sem altura ali, ficam ao lado dos botões.
 
 Ao entrar em uma região, uma faixa mostra o nome dela e um emoji por 3 segundos **[TESTAR]**. Na luta, o contador do chefe vira a barra de vida dele, com o tempo restante. No celular, aparece o botão "Atirar".
 
