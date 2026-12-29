@@ -98,19 +98,21 @@ end
 
 local function buildFloor(kit: Kit.Kit, config: any)
 	local colors = config.colors
-	for column = 0, 7 do
-		for row = 0, 5 do
+	local columns, rows = math.round(Kit.half * 2 / 15), math.round(Kit.length / 15)
+	local width, length = Kit.half * 2 / columns, Kit.length / rows
+	for column = 0, columns - 1 do
+		for row = 0, rows - 1 do
 			local color = colors.slabs[(column + row) % 2 + 1]:Lerp(WHITE, kit:between(0, 0.12))
-			local x, z = -52.5 + column * 15, -7.5 - row * 15
-			kit:build({ piece(14.5, 0.12, 14.5, 0, 0.06, 0, color, { shadow = false }) }, kit:at(x, 0, z))
+			local x, z = (column + 0.5) * width - Kit.half, -(row + 0.5) * length
+			kit:build({ piece(width - 0.5, 0.12, length - 0.5, 0, 0.06, 0, color, { shadow = false }) }, kit:at(x, 0, z))
 		end
 	end
-	-- O rio congelado, em três trechos: placas em degraus com riscos de luz.
-	for index = 0, 9 do
-		if index == 3 or index == 6 then
+	-- O rio congelado, em quatro trechos: placas em degraus com riscos de luz.
+	for index = 0, 14 do
+		if index % 4 == 3 then
 			continue
 		end
-		local x, z = -21 + index * 5.2, -6 - index * 8.8
+		local x, z = -34 + index * 5.2, -6 - index * 8.8
 		kit:build({
 			piece(8, 0.15, 7, 0, 0.075, 0, colors.river, { shadow = false }),
 			piece(6, 0.15, 3.4, 4.6, 0.074, -5, colors.river, { shadow = false }),
@@ -176,7 +178,7 @@ end
 
 local function buildBrazier(kit: Kit.Kit, config: any, side: number)
 	local colors = config.colors
-	local at = kit:at(side * 55.5, 0, -10.5, side * 90)
+	local at = kit:at(side * 79.5, 0, -10.5, side * 90)
 	kit:build({
 		piece(1.8, 0.5, 1.8, 0, 0.25, 0, colors.stone),
 		piece(0.7, 2.8, 0.7, 0, 1.8, 0, colors.woodDark),
@@ -203,7 +205,7 @@ local function buildLamp(kit: Kit.Kit, config: any, side: number, z: number)
 	local pieces = Props.lamp(colors.wood, colors.gold, colors.torchDay)
 	table.insert(pieces, 1, piece(1.9, 0.35, 1.9, 0, 7.35, -2.5, colors.snow))
 	table.insert(pieces, 1, piece(0.9, 0.3, 1.8, 0, 8.3, -0.2, colors.snow))
-	local parts = kit:build(pieces, kit:at(side * 57, 0, z, side * 90))
+	local parts = kit:build(pieces, kit:at(side * 81, 0, z, side * 90))
 	kit:nightGlow({ parts[#parts] }, colors.torchDay, colors.torch)
 end
 
@@ -215,7 +217,7 @@ local function buildDoor(kit: Kit.Kit, config: any, side: number, z: number)
 		piece(1.4, 2, 0.6, -1.9, 0.8, -0.8, colors.iceLight, { turn = vec(0, 20, 12) }),
 		piece(1.3, 0.7, 0.3, 0.7, 5.6, 0, colors.torchDay, { neon = true }), -- lampião lá dentro
 	})
-	kit:build(pieces, kit:at(side * 59, 0, z, side * 90))
+	kit:build(pieces, kit:at(side * 83, 0, z, side * 90))
 end
 
 local function buildPine(kit: Kit.Kit, config: any, at: CFrame, height: number, color: Color3)
@@ -239,7 +241,7 @@ local function buildRunestone(kit: Kit.Kit, config: any, side: number, z: number
 		piece(3.1, 0.35, 1.3, 0, 5.95, 0, colors.snow, { turn = vec(0, 0, 26.6) }),
 	}
 	join(pieces, runes(0, 4.4, -0.55, 1.5, 1.05, colors.rune))
-	local at = kit:at(side * 56, 0, z, side * (90 + kit:between(8, 26))) * turn(0, 0, kit:between(-7, 7))
+	local at = kit:at(side * 80, 0, z, side * (90 + kit:between(8, 26))) * turn(0, 0, kit:between(-7, 7))
 	return lastParts(kit:build(pieces, at), 6)
 end
 
@@ -257,13 +259,13 @@ local function buildRack(kit: Kit.Kit, config: any, side: number, z: number)
 		table.insert(pieces, piece(0.25, 6, 0.25, x, 3, 0.5, colors.wood, { turn = vec(0, 0, -x * 2) }))
 		table.insert(pieces, piece(0.55, 1.3, 0.25, x * 1.1, 6.4, 0.5, colors.iceLight, { turn = vec(0, 0, 45) }))
 	end
-	kit:build(pieces, kit:at(side * 57, 0, z, side * 90))
+	kit:build(pieces, kit:at(side * 81, 0, z, side * 90))
 end
 
 -- Estandarte comprido pendurado na parede, acima do chão (tier 0) ou de um degrau.
 local function buildWallBanner(kit: Kit.Kit, config: any, side: number, tier: number, z: number, color: Color3)
 	local colors = config.colors
-	local at = if tier == 0 then kit:at(side * 58.9, 0, z, side * 90) else kit:ledge(side, tier, z, 5) + Vector3.yAxis * 2
+	local at = if tier == 0 then kit:at(side * 82.9, 0, z, side * 90) else kit:ledge(side, tier, z, 5) + Vector3.yAxis * 2
 	kit:build({
 		piece(4.4, 0.4, 0.4, 0, 10.6, 0, colors.gold),
 		piece(3.4, 6.4, 0.25, 0, 7.4, 0, color),
@@ -288,6 +290,14 @@ local function buildSnowman(kit: Kit.Kit, config: any)
 	}, kit:at(config.snowman.x, 0, config.snowman.z, -120))
 end
 
+local function buildFrostFlowers(kit: Kit.Kit, config: any)
+	local colors = config.colors
+	for _ = 1, config.frostFlowers do
+		local x = kit:pick({ -1, 1 }) * kit:between(62, 69)
+		kit:build(Props.tuft(colors.ice, 0.6), kit:at(x, 0.1, kit:between(-140, -4), kit:between(0, 360)), 1, true)
+	end
+end
+
 local function buildSmallThings(kit: Kit.Kit, config: any)
 	local colors = config.colors
 	for _, spot in config.mounds do
@@ -298,14 +308,10 @@ local function buildSmallThings(kit: Kit.Kit, config: any)
 			piece(1.1, 0.8, 1.1, 1.4, 0.4, -0.7, colors.snow, { turn = vec(0, 55, 8) }),
 		}, kit:at(spot[1], 0.1, spot[2], kit:between(0, 360)), size, true)
 	end
-	for _ = 1, config.frostFlowers do
-		local x = kit:pick({ -1, 1 }) * kit:between(38, 45)
-		kit:build(Props.tuft(colors.ice, 0.6), kit:at(x, 0.1, kit:between(-88, -4), kit:between(0, 360)), 1, true)
-	end
 	for _, spot in config.icicles do
 		local side, tier, z = spot[1], spot[2], spot[3]
 		local top = kit:ledge(side, tier, z, 1).Y
-		local x = side * (if tier == 1 then 59 else 65)
+		local x = side * (if tier == 1 then 83 else 89)
 		local pieces = {}
 		for index = -1, 1 do
 			local length = kit:between(2, 5)
@@ -453,7 +459,7 @@ local function buildFrozenFall(kit: Kit.Kit, config: any, side: number, z: numbe
 			piece(2, height * 0.5, 1.4, -4.4, height * 0.75, 0.1, colors.river),
 			piece(1.8, height * 0.78, 1, -1.2, height * 0.6, -0.8, colors.snow),
 			piece(9, 1.2, 3, 0.4, 0.3, -0.6, colors.snow, { turn = vec(0, 5, 0) }),
-		}, kit:at(side * ({ 59.4, 65.2, 72.2 })[tier], bottom, z, side * 90))
+		}, kit:at(side * ({ 83.4, 89.2, 96.2 })[tier], bottom, z, side * 90))
 		bottom = top
 	end
 end
@@ -511,8 +517,8 @@ local function buildAurora(kit: Kit.Kit, config: any, getShine: () -> number?)
 	local spots: { Vector3 } = {}
 	for index = 1, settings.blades do
 		local share = (index - 1) / (settings.blades - 1)
-		local x = (share - 0.5) * 150
-		local spot = vec(x, math.sin(share * math.pi * 3) * 3, -56 + math.sin(x / 24) * 20)
+		local x = (share - 0.5) * 204
+		local spot = vec(x, math.sin(share * math.pi * 3) * 3, -88 + math.sin(x / 24) * 20)
 		local color = if share < 0.5 then colors[1]:Lerp(colors[2], share * 2) else colors[2]:Lerp(colors[3], share * 2 - 1)
 		local name = `blade{index}`
 		spots[index] = spot
@@ -537,22 +543,22 @@ local function buildAurora(kit: Kit.Kit, config: any, getShine: () -> number?)
 end
 
 local function buildAir(kit: Kit.Kit)
-	kit:emitter(kit:at(0, 10, -45), vec(114, 1, 86), {
+	kit:emitter(kit:at(0, 10, -Kit.length / 2), vec(162, 1, 140), {
 		Texture = SPARKLE,
 		Color = ColorSequence.new(rgb(170, 225, 255)),
 		LightEmission = 1,
-		Rate = 5.5,
+		Rate = 12,
 		Lifetime = NumberRange.new(2, 3),
 		Speed = NumberRange.new(0.3, 0.9),
 		SpreadAngle = Vector2.new(180, 180),
 		Size = NumberSequence.new(0.5),
 		Transparency = fading(0.1),
 	})
-	kit:emitter(kit:at(-76, 45, -45), vec(6, 2, 80), {
+	kit:emitter(kit:at(-100, 45, -Kit.length / 2), vec(6, 2, 134), {
 		Texture = SMOKE,
 		Color = ColorSequence.new(WHITE),
 		EmissionDirection = Enum.NormalId.Right,
-		Rate = 5,
+		Rate = 8,
 		Lifetime = NumberRange.new(2, 3.2),
 		Speed = NumberRange.new(5, 8),
 		Size = NumberSequence.new(3, 6),
@@ -1001,7 +1007,7 @@ local function addFlakes(kit: Kit.Kit, config: any)
 			table.insert(pieces, piece(1.3, 0.17, 0.17, 0, 0, 0, color, { neon = true, joint = "flake", turn = vec(0, 0, arm * 60) }))
 		end
 		Behaviors.flutter(kit, kit:rig({ pieces = pieces, joints = { flake = { pivot = vec(0, 0, 0) } } }, kit:between(0.7, 1.1)), {
-			center = kit:at((if index % 2 == 0 then 1 else -1) * 52, 6, -index * 10).Position,
+			center = kit:at((if index % 2 == 0 then 1 else -1) * 76, 6, -index * 10).Position,
 			size = vec(10, 8, 22),
 			speed = settings.speed,
 			jitter = 0.5,
@@ -1260,54 +1266,76 @@ function Nordic.build(kit: Kit.Kit, config: any)
 	for _, side in { -1, 1 } do
 		table.insert(runeGroups, buildPortal(kit, config, side))
 		buildBrazier(kit, config, side)
-		buildCastle(kit, config, side)
-		buildHall(kit, config, side)
-		buildShip(kit, config, side)
 	end
-	for _, spot in config.lamps do
-		buildLamp(kit, config, spot[1], spot[2])
-	end
-	for _, spot in config.doors do
-		buildDoor(kit, config, spot[1], spot[2])
-	end
-	for index, spot in config.pines do
-		buildPine(kit, config, kit:at(spot[1] * 56, 0, spot[2], kit:between(0, 90)), spot[3], colors.pines[index % 2 + 1])
-	end
-	for _, spot in config.runestones do
-		table.insert(runeGroups, buildRunestone(kit, config, spot[1], spot[2]))
-	end
-	for _, spot in config.crystals do
-		local parts = kit:build(Props.crystal(colors.ice, colors.rune, spot[3], true), kit:at(spot[1] * 56.5, 0, spot[2], kit:between(-30, 30)))
-		table.insert(cores, parts[1])
-	end
-	for _, spot in config.ledgeCrystals do
-		local at = kit:ledge(spot[1], spot[2], spot[3], 2.6, 3) * turn(0, kit:between(-30, 30), 0)
-		table.insert(cores, kit:build(Props.crystal(colors.ice, colors.rune, spot[4], true), at)[1])
-	end
-	for _, spot in config.racks do
-		buildRack(kit, config, spot[1], spot[2])
-	end
-	for index, spot in config.wallBanners do
-		buildWallBanner(kit, config, spot[1], spot[2], spot[3], if index % 2 == 0 then colors.blue else colors.red)
-	end
-	buildFrozenFall(kit, config, config.frozenFall.side, config.frozenFall.z)
-	for _, spot in config.lampLights do
-		kit:light(kit:at(spot[1] * 53, 6, spot[2]), rgb(255, 165, 75), 18, 1.5, true)
-	end
-	buildSnowman(kit, config)
-	buildSmallThings(kit, config)
+	buildFrostFlowers(kit, config)
+	kit:stretches(config, function(part, spots)
+		for _, side in { -1, 1 } do
+			if spots.castles then
+				buildCastle(part, spots, side)
+			end
+			if spots.halls then
+				buildHall(part, spots, side)
+			end
+			if spots.ships then
+				buildShip(part, spots, side)
+			end
+		end
+		for _, spot in spots.lamps do
+			buildLamp(part, spots, spot[1], spot[2])
+		end
+		for _, spot in spots.doors do
+			buildDoor(part, spots, spot[1], spot[2])
+		end
+		for index, spot in spots.pines do
+			buildPine(part, spots, part:at(spot[1] * 80, 0, spot[2], part:between(0, 90)), spot[3], colors.pines[index % 2 + 1])
+		end
+		for _, spot in spots.runestones do
+			table.insert(runeGroups, buildRunestone(part, spots, spot[1], spot[2]))
+		end
+		for _, spot in spots.crystals do
+			local parts = part:build(Props.crystal(colors.ice, colors.rune, spot[3], true), part:at(spot[1] * 80.5, 0, spot[2], part:between(-30, 30)))
+			table.insert(cores, parts[1])
+		end
+		for _, spot in spots.ledgeCrystals do
+			local at = part:ledge(spot[1], spot[2], spot[3], 2.6, 3) * turn(0, part:between(-30, 30), 0)
+			table.insert(cores, part:build(Props.crystal(colors.ice, colors.rune, spot[4], true), at)[1])
+		end
+		for _, spot in spots.racks do
+			buildRack(part, spots, spot[1], spot[2])
+		end
+		for index, spot in spots.wallBanners do
+			buildWallBanner(part, spots, spot[1], spot[2], spot[3], if index % 2 == 0 then colors.blue else colors.red)
+		end
+		if spots.frozenFall then
+			buildFrozenFall(part, spots, spots.frozenFall.side, spots.frozenFall.z)
+		end
+		for _, spot in spots.lampLights do
+			part:light(part:at(spot[1] * 77, 6, spot[2]), rgb(255, 165, 75), 18, 1.5, true)
+		end
+		if spots.snowman then
+			buildSnowman(part, spots)
+		end
+		buildSmallThings(part, spots)
+
+		if spots.puffins then
+			part:animals(addPuffins, spots)
+		end
+		if spots.bears then
+			part:animals(addBears, spots)
+		end
+		for _, ends in spots.stoats.spots do
+			part:animals(addStoat, spots, ends)
+		end
+		if spots.narwhals then
+			part:animals(addNarwhals, spots)
+		end
+	end)
 
 	animateGlow(kit, config, runeGroups, cores)
 	buildAir(kit)
 	kit:animals(addRavens, config)
-	kit:animals(addPuffins, config)
 	kit:animals(addSeals, config)
-	kit:animals(addBears, config)
-	for _, ends in config.stoats.spots do
-		kit:animals(addStoat, config, ends)
-	end
 	kit:animals(addFlakes, config)
-	kit:animals(addNarwhals, config)
 	buildAurora(kit, config, (kit:animals(addSleipnir, config)))
 end
 

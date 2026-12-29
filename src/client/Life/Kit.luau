@@ -3,7 +3,7 @@
 -- Só visual e só no cliente: nada colide, nada atrapalha cliques nem a câmera.
 --
 -- A frente de todo desenho é Z negativo. Posições: `kit:at(x, y, z)` parte do começo do lugar; numa região,
--- z vai de 0 (entrada) a -90 (fundo) e x, de -60 a 60.
+-- z vai de 0 (entrada) a -144 (fundo) e x, de -84 a 84. Os enfeites que se repetem vão até -90 (`stretches`).
 local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -11,6 +11,7 @@ local Workspace = game:GetService("Workspace")
 local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
 local CliffConfig = require(Config:WaitForChild("CliffConfig"))
 local LifeConfig = require(Config:WaitForChild("LifeConfig"))
+local Stretches = require(ReplicatedStorage.Shared:WaitForChild("Stretches"))
 local WorldConfig = require(Config:WaitForChild("WorldConfig"))
 
 local HIDDEN = CFrame.new(0, -500, 0)
@@ -52,6 +53,8 @@ type Column = { inverse: CFrame, width: number, depth: number, top: number }
 
 local Kit = {}
 Kit.__index = Kit
+Kit.half = WorldConfig.corridorWidth / 2 -- do meio do corredor à parede
+Kit.length = WorldConfig.regionLength
 
 local columns: { Column }?
 local movedParts: { BasePart } = {}
@@ -115,6 +118,17 @@ function Kit.new(name: string, parent: Instance, origin: CFrame, nearZ: number, 
 		detailed = true,
 		partCount = 0,
 	} :: Fields, Kit)
+end
+
+-- Chama `build` para cada trecho da região (shared/Stretches), com o config só dos enfeites dele e um kit em que z
+-- começa no trecho. Tudo o que é montado nele fica neste kit.
+function Kit.stretches(self: Kit, config: any, build: (kit: Kit, config: any, stretch: number) -> ())
+	for stretch = 1, Stretches.count do
+		local part = setmetatable({
+			origin = self.origin * CFrame.new(0, 0, Stretches.getShift(stretch)),
+		}, { __index = self, __newindex = self })
+		build(part :: any, Stretches.pick(config, stretch), stretch)
+	end
 end
 
 -- Uma peça: tamanho, centro, cor e o resto. Com `scale` em build e rig, tudo cresce junto.
@@ -282,8 +296,10 @@ function Kit.rig(self: Kit, design: Design, scale: number?): Rig
 			return result
 		end
 		for index, part in parts do
+			-- Antes das listas: um erro aqui deixaria as duas com tamanhos diferentes e pararia o cenário inteiro.
+			local frame = base(names[index]) * offsets[index]
 			table.insert(movedParts, part)
-			table.insert(movedFrames, base(names[index]) * offsets[index])
+			table.insert(movedFrames, frame)
 		end
 	end
 	local none = {}

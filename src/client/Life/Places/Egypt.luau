@@ -63,15 +63,6 @@ local function buildFloor(kit: Kit.Kit, config: any)
 	end
 	kit:build(slabs, kit:at(0, 0, 0))
 
-	for index, ripple in config.ripples do
-		local color = if index % 2 == 0 then colors.sandDark else colors.sandLight
-		kit:build({
-			flat(ripple[3], 1.5, 0, 0, 0.03, color, 3),
-			flat(ripple[3] * 0.7, 1.1, 1.8, 2.7, 0.03, color, -4),
-			flat(ripple[3] * 0.5, 0.8, -1.6, -2.4, 0.03, color, 5),
-		}, kit:at(ripple[1], 0, ripple[2], ripple[4]))
-	end
-
 	-- Escaravelho segurando o sol, de cabeça para o fundo.
 	local scarab = {
 		flat(6, 7, 0, 1, 0.1, colors.lapis),
@@ -87,7 +78,9 @@ local function buildFloor(kit: Kit.Kit, config: any)
 		table.insert(scarab, flat(3.4, 0.7, side * 4.2, 4.6, 0.1, colors.gold, side * -36))
 		table.insert(scarab, flat(0.6, 5, side * 1.7, 1.6, 0.14, colors.turquoise))
 	end
-	kit:build(scarab, kit:at(0, 0, config.scarabZ))
+	for _, z in config.scarabs do
+		kit:build(scarab, kit:at(0, 0, z))
+	end
 
 	local sun = { disc(6.4, 0, 0, 0.1, colors.gold), disc(4.6, 0, 0, 0.14, colors.turquoise), disc(2.4, 0, 0, 0.18, colors.gold) }
 	for ray = 0, 7 do
@@ -95,16 +88,30 @@ local function buildFloor(kit: Kit.Kit, config: any)
 		local spot = turned(0, angle, 0) * Vector3.new(0, 0, -5.4)
 		table.insert(sun, flat(1, 3, spot.X, spot.Z, 0.1, if ray % 2 == 0 then colors.gold else colors.lapis, angle))
 	end
-	kit:build(sun, kit:at(0, 0, config.sunZ))
+	for _, z in config.suns do
+		kit:build(sun, kit:at(0, 0, z))
+	end
 
 	for index = 1, config.pebbles do
-		local x = (if index % 2 == 0 then 1 else -1) * kit:between(13, 43)
-		local z = -8 - (index - 0.5) * 78 / config.pebbles
+		local x = (if index % 2 == 0 then 1 else -1) * kit:between(16, 66)
+		local z = -8 - (index - 0.5) * (Kit.length - 12) / config.pebbles
 		if index % 3 == 0 then
 			kit:build(Props.tuft(colors.leaf, 0.6), kit:at(x, 0, z), 1, true)
 		else
 			kit:build(Props.pebbles(kit:pick({ colors.stoneDark, colors.turquoise, colors.lapis })), kit:at(x, 0, z, kit:between(0, 360)), 0.7, true)
 		end
+	end
+end
+
+local function buildRipples(kit: Kit.Kit, config: any)
+	local colors = config.colors
+	for index, ripple in config.ripples do
+		local color = if index % 2 == 0 then colors.sandDark else colors.sandLight
+		kit:build({
+			flat(ripple[3], 1.5, 0, 0, 0.03, color, 3),
+			flat(ripple[3] * 0.7, 1.1, 1.8, 2.7, 0.03, color, -4),
+			flat(ripple[3] * 0.5, 0.8, -1.6, -2.4, 0.03, color, 5),
+		}, kit:at(ripple[1], 0, ripple[2], ripple[4]))
 	end
 end
 
@@ -153,7 +160,7 @@ end
 local function buildBraziers(kit: Kit.Kit, config: any)
 	local colors = config.colors
 	for index, spot in config.braziers do
-		local at = wall(kit, spot.side, 55.5, spot.z)
+		local at = wall(kit, spot.side, 79.5, spot.z)
 		kit:build({
 			piece(2, 0.6, 2, 0, 0.3, 0, colors.lapis),
 			piece(0.8, 4.4, 0.8, 0, 2.7, 0, colors.stone),
@@ -175,7 +182,7 @@ local function buildBraziers(kit: Kit.Kit, config: any)
 				high = CFrame.new(0, math.sin(time * 11) * 0.25, 0) * turned(math.sin(time * 8) * 9, time * -140, math.cos(time * 6) * 9),
 			})
 		end)
-		if table.find(config.litBraziers, index) then
+		if spot.lit then
 			kit:light(at * CFrame.new(0, 7, 0), Color3.fromRGB(255, 175, 70), 18, 1.6, true)
 		end
 	end
@@ -187,7 +194,7 @@ local function buildDoors(kit: Kit.Kit, config: any)
 		local pieces = Props.door(if index % 2 == 0 then colors.stoneDark else colors.stone, colors.gold)
 		table.insert(pieces, piece(5.6, 0.8, 0.3, 0, 7.1, -0.75, if index % 2 == 0 then colors.turquoise else colors.lapis))
 		table.insert(pieces, piece(7.4, 0.6, 3.4, 0, 8.1, 0.6, if index % 2 == 0 then colors.lapis else colors.brick))
-		kit:build(pieces, wall(kit, spot.side, 59, spot.z), kit:between(1, 1.12))
+		kit:build(pieces, wall(kit, spot.side, 83, spot.z), kit:between(1, 1.12))
 	end
 end
 
@@ -208,7 +215,7 @@ local function buildObelisks(kit: Kit.Kit, config: any)
 			local width = if index == 3 then 1.95 else 2.35
 			table.insert(pieces, piece(width, 0.7, width, 0, 1.4 + index * 2.4, 0, color))
 		end
-		kit:build(pieces, wall(kit, spot.side, 56, spot.z), kit:between(0.92, 1.08))
+		kit:build(pieces, wall(kit, spot.side, 80, spot.z), kit:between(0.92, 1.08))
 	end
 end
 
@@ -229,7 +236,7 @@ local function buildCats(kit: Kit.Kit, config: any)
 			piece(0.45, 0.28, 0.2, -0.45, 5.3, -1.12, colors.turquoise, { neon = true }),
 			piece(0.45, 0.28, 0.2, 0.45, 5.3, -1.12, colors.turquoise, { neon = true }),
 			piece(0.5, 0.5, 2.4, 1.3, 1.3, 0.4, fur),
-		}, wall(kit, spot.side, 56, spot.z))
+		}, wall(kit, spot.side, 80, spot.z))
 	end
 end
 
@@ -324,7 +331,7 @@ local function buildStalls(kit: Kit.Kit, config: any)
 		for good, color in { colors.brick, colors.leafLight, colors.gold, colors.pink } do
 			table.insert(pieces, piece(1.2, 0.8, 1.1, -3.7 + good * 1.5, 3, -0.9, color, { turn = Vector3.new(0, good * 25, 0) }))
 		end
-		kit:build(pieces, wall(kit, spot.side, 56.6, spot.z))
+		kit:build(pieces, wall(kit, spot.side, 80.6, spot.z))
 	end
 end
 
@@ -340,7 +347,7 @@ local function buildTreasures(kit: Kit.Kit, config: any)
 			piece(0.8, 0.8, 0.8, 0.3, 2.1, 0.2, colors.lapis, { turn = Vector3.new(45, 0, 45) }),
 			piece(0.35, 3, 0.35, 1.5, 1.8, 0.7, colors.gold, { turn = Vector3.new(0, 0, -22) }),
 			piece(1.1, 0.35, 0.35, 1.95, 2.9, 0.7, colors.turquoise, { turn = Vector3.new(0, 0, -22) }),
-		}, wall(kit, spot.side, 56, spot.z))
+		}, wall(kit, spot.side, 80, spot.z))
 	end
 	for index, spot in config.ruins do
 		kit:build({
@@ -348,7 +355,7 @@ local function buildTreasures(kit: Kit.Kit, config: any)
 			piece(3.4, 1, 1, 2.6, 0.35, 0.8, colors.cream, { turn = Vector3.new(0, 28, 9) }),
 			piece(1.3, 0.9, 1.3, -1.8, 0.2, 1.2, colors.stoneDark, { turn = Vector3.new(0, 40, -16) }),
 			piece(1.05, 0.3, 1.05, 2.6, 0.9, 0.8, if index % 2 == 0 then colors.lapis else colors.brick, { turn = Vector3.new(0, 28, 9) }),
-		}, wall(kit, spot.side, 50.5, spot.z), 1, true)
+		}, wall(kit, spot.side, 74.5, spot.z), 1, true)
 	end
 end
 
@@ -391,7 +398,7 @@ local function buildOasis(kit: Kit.Kit, config: any)
 
 	-- Cachoeira que desce do primeiro degrau.
 	local top = kit:ledge(-1, 1, config.oasis.z, 3.5, 5).Position.Y
-	local fall = kit:at(-58.9, 0, config.oasis.z, -90)
+	local fall = kit:at(-82.9, 0, config.oasis.z, -90)
 	kit:build({
 		piece(5, top + 0.5, 1.4, 0, (top + 0.5) / 2, 0.4, colors.water),
 		piece(5, 0.5, 6, 0, top + 0.3, 2.8, colors.water),
@@ -548,7 +555,7 @@ local function buildLedges(kit: Kit.Kit, config: any)
 		for diamond = -1, 1 do
 			table.insert(pieces, piece(1.3, 1.3, 3.2, diamond * 2.9, 0, 0, if diamond == 0 then colors.gold else colors.brick, { turn = Vector3.new(0, 0, 45) }))
 		end
-		kit:build(pieces, kit:at(spot.side * 66.6, 21.5, spot.z, spot.side * 90))
+		kit:build(pieces, kit:at(spot.side * 90.6, 21.5, spot.z, spot.side * 90))
 	end
 end
 
@@ -735,7 +742,7 @@ local function startFalcons(kit: Kit.Kit, config: any)
 		local points = {}
 		for step = 1, 8 do
 			local angle = step / 8 * math.pi * 2 * (if index % 2 == 0 then 1 else -1)
-			table.insert(points, kit:at(math.cos(angle) * options.radius, height, -45 + math.sin(angle) * options.radius).Position)
+			table.insert(points, kit:at(math.cos(angle) * options.radius, height, -72 + math.sin(angle) * options.radius).Position)
 		end
 		Behaviors.circuit(kit, kit:rig(design, options.scale), {
 			points = points,
@@ -1027,34 +1034,41 @@ function Egypt.build(kit: Kit.Kit, config: any)
 	buildFloor(kit, config)
 	buildPortal(kit, config)
 	Arches.egypt(kit, config.colors, config.portalZ)
-	buildOasis(kit, config)
-	buildLedges(kit, config)
-	buildBraziers(kit, config)
-	buildDoors(kit, config)
-	buildObelisks(kit, config)
-	buildCats(kit, config)
-	buildStalls(kit, config)
-	buildTreasures(kit, config)
-	buildVases(kit, config)
-	buildPlants(kit, config)
+	kit:stretches(config, function(part, spots)
+		buildRipples(part, spots)
+		buildLedges(part, spots)
+		buildBraziers(part, spots)
+		buildDoors(part, spots)
+		buildObelisks(part, spots)
+		buildCats(part, spots)
+		buildStalls(part, spots)
+		buildTreasures(part, spots)
+		buildVases(part, spots)
+		buildPlants(part, spots)
 
-	kit:animals(startIbises, config)
-	kit:animals(startCamels, config)
-	kit:animals(startHippo, config)
-	kit:animals(startMeerkats, config)
-	kit:animals(startJerboas, config)
-	kit:animals(startInsects, config)
+		if spots.oasis then
+			buildOasis(part, spots)
+			part:animals(startIbises, spots)
+			part:animals(startHippo, spots)
+		end
+		if spots.creatures.camels then
+			part:animals(startCamels, spots)
+		end
+		part:animals(startMeerkats, spots)
+		part:animals(startJerboas, spots)
+		part:animals(startInsects, spots)
+	end)
 	kit:animals(startFalcons, config)
 	kit:animals(startBarge, config)
 
-	kit:emitter(kit:at(0, 1, -45), Vector3.new(114, 1, 86), {
+	kit:emitter(kit:at(0, 1, -Kit.length / 2), Vector3.new(162, 1, 140), {
 		Texture = SPARKLES,
 		Color = ColorSequence.new(Color3.fromRGB(255, 210, 80)),
 		LightEmission = 1,
 		Size = NumberSequence.new(0.35),
 		Transparency = fading(0.1),
 		Lifetime = NumberRange.new(2, 3),
-		Rate = 16,
+		Rate = 36,
 		Speed = NumberRange.new(0.4, 0.9),
 	})
 end

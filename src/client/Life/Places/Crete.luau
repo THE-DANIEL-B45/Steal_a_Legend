@@ -54,8 +54,8 @@ local function buildFloor(kit: Kit.Kit, config: any, colors: Colors)
 		return piece(width, 0.2, length, x, top - 0.1, z, color, { turn = Vector3.new(0, turn or 0, 0) })
 	end
 	local slabs = {}
-	for line = -3, 3 do
-		for row = 0, 7 do
+	for line = -5, 5 do
+		for row = 0, 12 do
 			if (line + row) % 2 == 0 and kit.random:NextNumber() > config.slabMissing then
 				table.insert(slabs, flat(0.05, line * 11, -6.5 - row * 11, config.slabSize, config.slabSize, kit:pick(colors.slabs)))
 			end
@@ -67,9 +67,9 @@ local function buildFloor(kit: Kit.Kit, config: any, colors: Colors)
 	local border = {}
 	for side = -1, 1, 2 do
 		local x = side * config.border
-		table.insert(border, flat(0.1, x + 2, -45, 0.6, 90, colors.cobalt))
-		table.insert(border, flat(0.1, x - 2, -45, 0.6, 90, colors.cobalt))
-		for index = 0, 8 do
+		table.insert(border, flat(0.1, x + 2, -Kit.length / 2, 0.6, Kit.length, colors.cobalt))
+		table.insert(border, flat(0.1, x - 2, -Kit.length / 2, 0.6, Kit.length, colors.cobalt))
+		for index = 0, 13 do
 			local z = -5 - index * 10
 			table.insert(border, flat(0.1, x - side * 0.6, z + 3.4, 2.4, 0.7, colors.cobalt))
 			table.insert(border, flat(0.1, x + side * 0.6, z, 0.7, 7.4, colors.cobalt))
@@ -99,10 +99,12 @@ local function buildFloor(kit: Kit.Kit, config: any, colors: Colors)
 		flat(0.14, 0, 0, 3, 3, colors.gold, 45),
 		flat(0.18, 0, 0, 1.4, 1.4, colors.red, 45),
 	})
-	kit:build(seal, kit:at(config.seal.x, 0, config.seal.z))
+	for _, z in config.seals do
+		kit:build(seal, kit:at(0, 0, z))
+	end
 
 	-- Machado de duas lâminas, em ouro e cobalto.
-	kit:build({
+	local axe = {
 		flat(0.1, 0, 0, 15, 15, colors.cobalt, 45),
 		flat(0.14, 0, 0, 13, 13, colors.cream, 45),
 		flat(0.18, 0, 0, 0.9, 14, colors.goldDark),
@@ -110,11 +112,14 @@ local function buildFloor(kit: Kit.Kit, config: any, colors: Colors)
 		flat(0.16, 2, 2, 3.4, 3.4, colors.gold),
 		flat(0.17, -4, 2, 1.4, 6, colors.gold),
 		flat(0.17, 4, 2, 1.4, 6, colors.gold),
-	}, kit:at(config.axe.x, 0, config.axe.z))
+	}
+	for _, z in config.axes do
+		kit:build(axe, kit:at(0, 0, z))
+	end
 
 	for _ = 1, config.tufts do
 		local side = if kit.random:NextNumber() < 0.5 then -1 else 1
-		local spot = kit:at(side * kit:between(30, 39), 0, kit:between(-12, -40), kit:between(0, 360))
+		local spot = kit:at(side * kit:between(54, 63), 0, kit:between(-130, -12), kit:between(0, 360))
 		kit:build(Props.tuft(kit:pick(colors.olive), 0.55), spot, 1, true)
 	end
 end
@@ -179,7 +184,7 @@ local function buildPortal(kit: Kit.Kit, config: any, colors: Colors, side: numb
 end
 
 local function buildTorch(kit: Kit.Kit, config: any, colors: Colors, spot: any)
-	local at = foot(kit, spot.side, spot.z, 57)
+	local at = foot(kit, spot.side, spot.z, 81)
 	kit:build({
 		piece(1.8, 0.8, 1.8, 0, 0.4, 0, colors.cobalt),
 		drum(6.4, 0.7, 0, 3.8, 0, colors.goldDark),
@@ -220,7 +225,7 @@ local function buildLoggia(kit: Kit.Kit, colors: Colors, spot: any)
 	add(pieces, dolphin(colors, -2.8, 5.2, 1.8, 1))
 	add(pieces, dolphin(colors, 2.9, 3.6, 1.8, -1))
 	add(pieces, horns(colors.white, 0, 9.3, 0, 1.9))
-	kit:build(pieces, foot(kit, spot.side, spot.z, 57.4))
+	kit:build(pieces, foot(kit, spot.side, spot.z, 81.4))
 end
 
 local function buildStall(kit: Kit.Kit, colors: Colors, spot: any)
@@ -238,7 +243,7 @@ local function buildStall(kit: Kit.Kit, colors: Colors, spot: any)
 	for index, color in { colors.clay, colors.gold, colors.sky, colors.bougainvillea[1], colors.clay } do
 		table.insert(pieces, piece(0.8, 0.8, 0.8, index * 1.3 - 3.9, 2.95, -0.5, color, { turn = Vector3.new(0, index * 25, 0) }))
 	end
-	kit:build(pieces, foot(kit, spot.side, spot.z, 56.6))
+	kit:build(pieces, foot(kit, spot.side, spot.z, 80.6))
 end
 
 -- Pedaço alto do labirinto, com hera e uma quina quebrada.
@@ -252,7 +257,7 @@ local function buildRuin(kit: Kit.Kit, colors: Colors, spot: any)
 		piece(1.8, 3.4, 0.4, 1.7, 4.9, 0.2, colors.hedge),
 		piece(1.4, 1.6, 0.5, 1.4, 2.8, 0.15, colors.bougainvillea[1]),
 		piece(1.8, 1, 0.6, 2, 6.5, 0.4, colors.bougainvillea[3]),
-	}, foot(kit, spot.side, spot.z, 57))
+	}, foot(kit, spot.side, spot.z, 81))
 end
 
 local function buildOlive(kit: Kit.Kit, colors: Colors, at: CFrame, size: number)
@@ -308,19 +313,19 @@ local function buildHive(kit: Kit.Kit, colors: Colors, spot: any)
 		drum(1.1, 2.1, 0, 2.9, 0, colors.gold),
 		drum(0.9, 1.4, 0, 3.8, 0, colors.goldDark),
 		piece(0.6, 0.6, 0.3, 0, 2, -1.25, colors.black),
-	}, foot(kit, spot.side, spot.z, 55))
+	}, foot(kit, spot.side, spot.z, 79))
 end
 
 -- Muretes alternados; o novelo passa pelas pontas abertas. Devolve o caminho dele.
 local function buildLowMaze(kit: Kit.Kit, config: any, colors: Colors): { Vector3 }
 	local maze = config.lowMaze
 	local pieces, path = {}, {}
-	local far, near = maze.side * 52.4, maze.side * 46.1
+	local far, near = maze.side * 76.4, maze.side * 70.1
 	table.insert(path, kit:at(near, 0, maze.z + maze.gap / 2).Position)
 	for index = 0, maze.walls - 1 do
 		local z = maze.z - index * maze.gap
 		local opensAtWall = index % 2 == 0
-		local middle = maze.side * (if opensAtWall then 48.1 else 50.4)
+		local middle = maze.side * (if opensAtWall then 72.1 else 74.4)
 		add(pieces, {
 			piece(5.6, 1, 0.9, middle, 0.5, z, colors.cream),
 			piece(5.8, 0.25, 1.2, middle, 1.1, z, colors.cobalt),
@@ -453,7 +458,7 @@ end
 
 -- Estandarte pendurado na parede do segundo degrau.
 local function buildBanner(kit: Kit.Kit, colors: Colors, spot: any)
-	local top = kit:ground(spot.side * 68, spot.z)
+	local top = kit:ground(spot.side * 92, spot.z)
 	kit:build({
 		piece(5.6, 0.5, 0.5, 0, 0, 0, colors.gold),
 		piece(4.4, 8, 0.25, 0, -4.2, 0, colors.cobalt),
@@ -463,7 +468,7 @@ local function buildBanner(kit: Kit.Kit, colors: Colors, spot: any)
 		piece(2.4, 1.1, 0.36, 0, -4, -0.1, colors.gold),
 		piece(0.6, 2.4, 0.36, -1.3, -4, -0.1, colors.gold),
 		piece(0.6, 2.4, 0.36, 1.3, -4, -0.1, colors.gold),
-	}, kit:at(spot.side * 65, top - 2, spot.z, spot.side * 90))
+	}, kit:at(spot.side * 89, top - 2, spot.z, spot.side * 90))
 end
 
 local function buildCypress(kit: Kit.Kit, colors: Colors, spot: any)
@@ -477,7 +482,7 @@ local function buildCypress(kit: Kit.Kit, colors: Colors, spot: any)
 end
 
 local function buildVine(kit: Kit.Kit, colors: Colors, spot: any)
-	local edge = if spot.tier == 1 then 59.3 else 65.3
+	local edge = if spot.tier == 1 then 83.3 else 89.3
 	local top = kit:ground(spot.side * (edge + 2.6), spot.z)
 	local first = kit.random:NextInteger(1, 3)
 	local function tint(index: number): Color3
@@ -493,7 +498,7 @@ local function buildVine(kit: Kit.Kit, colors: Colors, spot: any)
 end
 
 local function addOwl(kit: Kit.Kit, config: any, colors: Colors, spot: any)
-	local base = foot(kit, spot.side, spot.z, 54)
+	local base = foot(kit, spot.side, spot.z, 78)
 	local pieces = column(colors, 0, 0, 0, 8.4, 1.5)
 	table.insert(pieces, piece(2, 0.4, 2, 0, 8.6, 0, colors.cobalt))
 	kit:build(pieces, base)
@@ -539,7 +544,7 @@ local function addSwallows(kit: Kit.Kit, config: any, colors: Colors)
 		local angle = index / 12 * TURN
 		local lift = 0.5 + 0.5 * math.sin(angle * 2 + 1)
 		local y = settings.low + (settings.high - settings.low) * lift
-		table.insert(points, kit:at(44 * math.sin(angle * 2), y, -47 + 32 * math.cos(angle)).Position)
+		table.insert(points, kit:at(68 * math.sin(angle * 2), y, -72 + 55 * math.cos(angle)).Position)
 	end
 	local blue = colors.cobaltDark
 	for index = 1, settings.count do
@@ -644,7 +649,7 @@ end
 -- Enxame em volta da colmeia; de tempos em tempos desenha um oito no ar.
 local function addBees(kit: Kit.Kit, config: any, colors: Colors, hive: any)
 	local settings = config.bees
-	local center = foot(kit, hive.side, hive.z, 55) * CFrame.new(0, 4.2, 0)
+	local center = foot(kit, hive.side, hive.z, 79) * CFrame.new(0, 4.2, 0)
 	local bees = {}
 	for index = 1, settings.perHive do
 		bees[index] = kit:rig({
@@ -910,7 +915,7 @@ local function addIcarus(kit: Kit.Kit, config: any, colors: Colors)
 	local function route(progress: number): Vector3
 		local across = progress * 2 - 1
 		local y = settings.low + (settings.high - settings.low) * across * across
-		return kit:at(90 * across, y, -5 - 80 * progress).Position
+		return kit:at(114 * across, y, -5 - 134 * progress).Position
 	end
 	local function heading(progress: number): CFrame
 		return CFrame.lookAt(route(progress), route(progress + 0.01))
@@ -983,7 +988,7 @@ local function addParticles(kit: Kit.Kit, config: any, colors: Colors)
 		NumberSequenceKeypoint.new(0.8, 0.15),
 		NumberSequenceKeypoint.new(1, 1),
 	})
-	kit:emitter(kit:at(0, 6, -45), Vector3.new(114, 8, 86), {
+	kit:emitter(kit:at(0, 6, -Kit.length / 2), Vector3.new(162, 8, 140), {
 		Texture = "rbxasset://textures/whiteCircle.png",
 		Color = ColorSequence.new(Color3.fromRGB(255, 214, 96)),
 		LightEmission = 1,
@@ -996,7 +1001,7 @@ local function addParticles(kit: Kit.Kit, config: any, colors: Colors)
 		Rate = config.pollenRate,
 	})
 	for side = -1, 1, 2 do
-		kit:emitter(kit:at(side * 58, 25, -45), Vector3.new(12, 1, 82), {
+		kit:emitter(kit:at(side * 82, 25, -Kit.length / 2), Vector3.new(12, 1, 136), {
 			Texture = "rbxasset://textures/whiteCircle.png",
 			Color = ColorSequence.new(colors.bougainvillea[1], colors.bougainvillea[3]),
 			Size = NumberSequence.new(0.42),
@@ -1021,65 +1026,69 @@ function Crete.build(kit: Kit.Kit, config: any)
 		buildPortal(kit, config, colors, side)
 	end
 	Arches.crete(kit, colors, config.portal.z)
-	for _, spot in config.torches do
-		buildTorch(kit, config, colors, spot)
-	end
-	for _, spot in config.loggias do
-		buildLoggia(kit, colors, spot)
-	end
-	for _, spot in config.stalls do
-		buildStall(kit, colors, spot)
-	end
-	for _, spot in config.doors do
-		kit:build(Props.door(colors.cobalt, colors.gold), foot(kit, spot.side, spot.z, 58.6))
-	end
-	for _, spot in config.ruins do
-		buildRuin(kit, colors, spot)
-	end
-	for _, spot in config.olives do
-		buildOlive(kit, colors, foot(kit, spot.side, spot.z, 56.6, kit:between(-40, 40)), kit:between(1, 1.2))
-	end
-	for index, spot in config.amphoras do
-		buildAmphora(kit, colors, spot, index)
-	end
-	for _, spot in config.planters do
-		buildPlanter(kit, colors, spot)
-	end
-	for _, spot in config.palaces do
-		buildPalace(kit, colors, spot)
-	end
-	for _, spot in config.bulls do
-		buildBull(kit, config, colors, spot)
-	end
-	for _, spot in config.pergolas do
-		buildPergola(kit, colors, spot)
-	end
-	for _, spot in config.banners do
-		buildBanner(kit, colors, spot)
-	end
-	for _, spot in config.cypresses do
-		buildCypress(kit, colors, spot)
-	end
-	for _, spot in config.vines do
-		buildVine(kit, colors, spot)
-	end
+	kit:stretches(config, function(part, spots)
+		for _, spot in spots.torches do
+			buildTorch(part, spots, colors, spot)
+		end
+		for _, spot in spots.loggias do
+			buildLoggia(part, colors, spot)
+		end
+		for _, spot in spots.stalls do
+			buildStall(part, colors, spot)
+		end
+		for _, spot in spots.doors do
+			part:build(Props.door(colors.cobalt, colors.gold), foot(part, spot.side, spot.z, 82.6))
+		end
+		for _, spot in spots.ruins do
+			buildRuin(part, colors, spot)
+		end
+		for _, spot in spots.olives do
+			buildOlive(part, colors, foot(part, spot.side, spot.z, 80.6, part:between(-40, 40)), part:between(1, 1.2))
+		end
+		for index, spot in spots.amphoras do
+			buildAmphora(part, colors, spot, index)
+		end
+		for _, spot in spots.planters do
+			buildPlanter(part, colors, spot)
+		end
+		for _, spot in spots.palaces do
+			buildPalace(part, colors, spot)
+		end
+		for _, spot in spots.bulls do
+			buildBull(part, spots, colors, spot)
+		end
+		for _, spot in spots.pergolas do
+			buildPergola(part, colors, spot)
+		end
+		for _, spot in spots.banners do
+			buildBanner(part, colors, spot)
+		end
+		for _, spot in spots.cypresses do
+			buildCypress(part, colors, spot)
+		end
+		for _, spot in spots.vines do
+			buildVine(part, colors, spot)
+		end
 
-	for _, spot in config.owlColumns do
-		kit:animals(addOwl, config, colors, spot)
-	end
+		for _, spot in spots.owlColumns do
+			part:animals(addOwl, spots, colors, spot)
+		end
+		for _, home in spots.goats.homes do
+			part:animals(addGoat, spots, home)
+		end
+		for _, hive in spots.hives do
+			buildHive(part, colors, hive)
+			part:animals(addBees, spots, colors, hive)
+		end
+		for _, home in spots.hedgehogs.homes do
+			part:animals(addHedgehog, spots, home)
+		end
+		if spots.lowMaze then
+			part:animals(addYarn, spots, colors, buildLowMaze(part, spots, colors))
+		end
+		part:animals(addButterflies, spots)
+	end)
 	kit:animals(addSwallows, config, colors)
-	for _, home in config.goats.homes do
-		kit:animals(addGoat, config, home)
-	end
-	for _, hive in config.hives do
-		buildHive(kit, colors, hive)
-		kit:animals(addBees, config, colors, hive)
-	end
-	for _, home in config.hedgehogs.homes do
-		kit:animals(addHedgehog, config, home)
-	end
-	kit:animals(addYarn, config, colors, buildLowMaze(kit, config, colors))
-	kit:animals(addButterflies, config)
 	kit:animals(addIcarus, config, colors)
 	addParticles(kit, config, colors)
 end

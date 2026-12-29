@@ -16,6 +16,7 @@ local RegionConfig = require(Config.RegionConfig)
 local SceneryConfig = require(Config.SceneryConfig)
 local SpeedConfig = require(Config.SpeedConfig)
 local StoreConfig = require(Config.StoreConfig)
+local Stretches = require(ReplicatedStorage.Shared.Stretches)
 local TextStyle = require(ReplicatedStorage.Shared.TextStyle)
 local WorldConfig = require(Config.WorldConfig)
 
@@ -90,7 +91,7 @@ local OWNER_HEIGHTS = { 16, 16, 18, 17.5, 17.5, 17.5 }
 local OWNER_Z = -12 * SCALE
 -- Placar de Velocidade, na parede da frente, à esquerda da entrada do corredor, e o pódio diante dele.
 local BOARD_SIZE = Vector3.new(24, 18, 1)
-local BOARD_POSITION = Vector3.new(-81, 18, 0.5) -- acima da cabeça de quem está no pódio
+local BOARD_POSITION = Vector3.new(-105, 18, 0.5) -- acima da cabeça de quem está no pódio
 local PODIUM_Z = 6
 
 -- As três lojas, encostadas na parede da frente. O modelo fica de frente para a praça.
@@ -107,7 +108,7 @@ local SHOPS: { Shop } = {
 	{
 		name = "Shop",
 		scenery = "loja",
-		x = 74,
+		x = 98,
 		title = "LOJA",
 		colors = { Color3.fromRGB(255, 236, 170), Color3.fromRGB(240, 160, 70) },
 		action = "Vender e comprar",
@@ -116,7 +117,7 @@ local SHOPS: { Shop } = {
 	{
 		name = "Amulet",
 		scenery = "amuletos",
-		x = 98,
+		x = 122,
 		title = "AMULETOS",
 		colors = { Color3.fromRGB(230, 200, 255), Color3.fromRGB(150, 90, 230) },
 		action = "Ver amuletos",
@@ -125,7 +126,7 @@ local SHOPS: { Shop } = {
 	{
 		name = "Fusion",
 		scenery = "fusao",
-		x = 122,
+		x = 146,
 		title = "FUSÃO",
 		colors = { Color3.fromRGB(190, 255, 240), Color3.fromRGB(60, 200, 190) },
 		action = "Fundir",
@@ -134,7 +135,7 @@ local SHOPS: { Shop } = {
 }
 -- Pedras da praça: sorteadas sempre iguais, longe do caminho do corredor, das lojas e do pódio.
 local ROCK_SEED = 7
-local ROCK_AREA = { minZ = 15, maxZ = 29, clearHalfWidth = 50, wallMargin = 4, spacing = 9 }
+local ROCK_AREA = { minZ = 15, maxZ = 58, clearHalfWidth = 74, wallMargin = 4, spacing = 9 }
 local SHOP_Z = 5
 local SHOP_SIZE = Vector3.new(10.5, 9, 7.5) -- colisão; a borda do estrado fica de fora
 local SHOP_TITLE_HEIGHT = 14.5
@@ -252,7 +253,13 @@ end
 local function getClear(theme: CliffConfig.Theme, startZ: number): { Cliffs.Clear }
 	local clear: { Cliffs.Clear } = {}
 	for _, spot in theme.clear or {} do
-		table.insert(clear, { position = Vector3.new(spot.x, 0, startZ + spot.z), radius = spot.radius, ledges = true })
+		-- Os enfeites da região se repetem em dois trechos.
+		for stretch = 1, if theme.seam then Stretches.count else 1 do
+			if not theme.seam or Stretches.has(stretch, theme.seam, spot.z) then
+				local z = startZ + spot.z + (if theme.seam then Stretches.getShift(stretch) else 0)
+				table.insert(clear, { position = Vector3.new(spot.x, 0, z), radius = spot.radius, ledges = true })
+			end
+		end
 	end
 	return clear
 end

@@ -13,6 +13,7 @@ export type Theme = {
 	floor: Color3?, -- chão da região
 	patches: boolean?, -- manchas no chão
 	footChance: number?, -- no lugar da geral, abaixo
+	seam: number?, -- onde os dois trechos de enfeites da região se encontram (shared/Stretches)
 	clear: { Spot }?, -- sem plantas, no pé e nos degraus: lugar para um enfeite grande de client/Life
 }
 
@@ -50,9 +51,9 @@ return table.freeze({
 	treeChance = 0.6, -- de cada bloco do topo ter uma árvore
 	footChance = 0.4, -- de haver uma planta no pé, junto de cada bloco
 	barrierHeight = 60, -- parede invisível: ninguém sobe nos degraus
-	waterfalls = { -122, 148 }, -- X, na parede da frente da zona segura
+	waterfalls = { -146, 172 }, -- X, na parede da frente da zona segura
 	waterfallWidth = 10,
-	floorPatches = 24, -- manchas no chão de cada região
+	floorPatches = 54, -- manchas no chão de cada região
 	safe = require(script.Parent.Places.Safe).cliff :: Theme,
 	regions = regions,
 })

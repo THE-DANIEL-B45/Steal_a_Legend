@@ -96,9 +96,9 @@ return {
 		[5] = {
 			layers = {
 				{ -- flocos pequenos, na região toda
-					size = Vector3.new(114, 1, 86),
+					size = Vector3.new(162, 1, 140),
 					center = Vector3.new(0, 38, 0),
-					properties = with(falling(rgb(255, 255, 255), 42, { 0.18, 0.34 }, { 7, 10 }, 5, 0.1), { Acceleration = Vector3.new(0.9, 0, 0.3) }),
+					properties = with(falling(rgb(255, 255, 255), 88, { 0.18, 0.34 }, { 7, 10 }, 5, 0.1), { Acceleration = Vector3.new(0.9, 0, 0.3) }),
 				},
 				{ -- flocos grandes, perto do jogador
 					size = Vector3.new(60, 1, 60),
@@ -107,9 +107,9 @@ return {
 					properties = with(falling(rgb(240, 248, 255), 8, { 0.26, 0.42 }, { 4.5, 6.5 }, 5, 0.05), { Acceleration = Vector3.new(-0.5, 0, 0.4) }),
 				},
 				{ -- névoa gelada rente ao chão
-					size = Vector3.new(80, 1, 80),
-					center = Vector3.new(-15, 1.5, 0),
-					properties = with(blowing(SMOKE, rgb(235, 245, 255), 2, NumberSequence.new(7, 13), { 4, 8 }, { 4, 6 }, 0.88), { RotSpeed = NumberRange.new(-12, 12), Rotation = NumberRange.new(0, 360) }),
+					size = Vector3.new(112, 1, 128),
+					center = Vector3.new(-21, 1.5, 0),
+					properties = with(blowing(SMOKE, rgb(235, 245, 255), 4, NumberSequence.new(7, 13), { 4, 8 }, { 4, 6 }, 0.88), { RotSpeed = NumberRange.new(-12, 12), Rotation = NumberRange.new(0, 360) }),
 				},
 			},
 		},
@@ -117,22 +117,22 @@ return {
 		[6] = {
 			layers = {
 				{ -- grãos, riscos finos que cruzam a região
-					size = Vector3.new(70, 15, 86),
-					center = Vector3.new(-24, 8, 0),
-					properties = with(blowing(CIRCLE, rgb(255, 238, 190), 260, NumberSequence.new(0.2), { 40, 60 }, { 0.8, 1.3 }, 0.15), {
+					size = Vector3.new(98, 15, 140),
+					center = Vector3.new(-34, 8, 0),
+					properties = with(blowing(CIRCLE, rgb(255, 238, 190), 480, NumberSequence.new(0.2), { 40, 60 }, { 0.8, 1.3 }, 0.15), {
 						Orientation = Enum.ParticleOrientation.VelocityParallel,
 						Squash = NumberSequence.new(-2.4), -- negativo estica na direção do vento
 					}),
 				},
 				{ -- nuvens de poeira
-					size = Vector3.new(60, 8, 80),
-					center = Vector3.new(-28, 5, 0),
-					properties = with(blowing(SMOKE, rgb(226, 178, 100), 20, NumberSequence.new(6, 14), { 16, 26 }, { 2, 3 }, 0.72), { RotSpeed = NumberRange.new(-20, 20), Rotation = NumberRange.new(0, 360) }),
+					size = Vector3.new(84, 8, 128),
+					center = Vector3.new(-39, 5, 0),
+					properties = with(blowing(SMOKE, rgb(226, 178, 100), 38, NumberSequence.new(6, 14), { 16, 26 }, { 2, 3 }, 0.72), { RotSpeed = NumberRange.new(-20, 20), Rotation = NumberRange.new(0, 360) }),
 				},
 				{ -- areia que corre rente ao chão
-					size = Vector3.new(70, 0.5, 86),
-					center = Vector3.new(-24, 0.8, 0),
-					properties = with(blowing(SMOKE, rgb(255, 236, 185), 34, NumberSequence.new(1.8, 3.4), { 26, 38 }, { 1.2, 1.9 }, 0.6), {
+					size = Vector3.new(98, 0.5, 140),
+					center = Vector3.new(-34, 0.8, 0),
+					properties = with(blowing(SMOKE, rgb(255, 236, 185), 64, NumberSequence.new(1.8, 3.4), { 26, 38 }, { 1.2, 1.9 }, 0.6), {
 						Orientation = Enum.ParticleOrientation.VelocityParallel,
 						Squash = NumberSequence.new(-1.5),
 					}),
@@ -144,9 +144,9 @@ return {
 		[7] = {
 			layers = {
 				{
-					size = Vector3.new(114, 1, 86),
+					size = Vector3.new(162, 1, 140),
 					center = Vector3.new(0, 36, 0),
-					properties = with(falling(rgb(255, 158, 196), 8, { 0.3, 0.48 }, { 3.5, 5 }, 9, 0.05), {
+					properties = with(falling(rgb(255, 158, 196), 17, { 0.3, 0.48 }, { 3.5, 5 }, 9, 0.05), {
 						Acceleration = Vector3.new(0.35, 0, 0.1),
 						Squash = fluttering(),
 						Rotation = NumberRange.new(0, 360),
@@ -154,9 +154,9 @@ return {
 					}),
 				},
 				{
-					size = Vector3.new(114, 1, 86),
+					size = Vector3.new(162, 1, 140),
 					center = Vector3.new(0, 36, 0),
-					properties = with(falling(rgb(255, 214, 230), 7, { 0.26, 0.42 }, { 3.5, 5 }, 9, 0.05), {
+					properties = with(falling(rgb(255, 214, 230), 15, { 0.26, 0.42 }, { 3.5, 5 }, 9, 0.05), {
 						Acceleration = Vector3.new(0.2, 0, -0.15),
 						Squash = fluttering(),
 						Rotation = NumberRange.new(0, 360),

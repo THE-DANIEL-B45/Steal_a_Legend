@@ -106,23 +106,24 @@ local function buildSlabs(kit: Kit.Kit, config: any)
 		kit:build({ stone }, kit:at(x, kit:between(-0.05, 0), z, kit:between(-3, 3)), 1, true)
 	end
 	local half = config.pathHalfWidth
-	for row = 0, 1 do
+	-- Da linha segura à frente dos templos; o medalhão abre espaço no meio.
+	for row = 0, math.floor((config.rowsZ - 7.2) / 3.6) do
 		for column = 0, 4 do
 			slab(-half + (column + 0.5 + row % 2 * 0.25) * half / 2.5, 3.6 + row * 3.6, half / 2.5, 3.5)
 		end
 	end
 	-- Do medalhão às fontes.
 	for _, side in { -1, 1 } do
-		for column = 0, 4 do
-			slab(side * (17.5 + column * 8.4), 19.2, 8.4, 3.4)
-			slab(side * (18.8 + column * 8.4), 22.8, 8.4, 3.4)
+		for column = 0, 7 do
+			slab(side * (17.5 + column * 8.4), center.Z - 1.8, 8.4, 3.4)
+			slab(side * (18.8 + column * 8.4), center.Z + 1.8, 8.4, 3.4)
 		end
 	end
 	local length = 8.4
 	for row = 0, 1 do
 		local x = -config.rowsEnd + row * length / 2
 		while x < config.rowsEnd do
-			slab(x, 33 + row * 3.5, length, 3.4)
+			slab(x, config.rowsZ + row * 3.5, length, 3.4)
 			x += length
 		end
 	end
@@ -185,7 +186,7 @@ end
 local function buildGates(kit: Kit.Kit, config: any)
 	local colors = config.colors
 	for _, side in { -1, 1 } do
-		local cframe = kit:at(side * 57, 0, 2.2, 180)
+		local cframe = kit:at(side * 81, 0, 2.2, 180)
 		local pieces = {
 			piece(5, 2, 5, 0, 1, 0, colors.shade),
 			piece(4.2, 0.8, 4.2, 0, 2.3, 0, colors.gold),
@@ -392,21 +393,21 @@ end
 local function buildVines(kit: Kit.Kit, config: any)
 	-- Pé da parede, direção para dentro da rocha e giro de quem olha para a praça.
 	local walls = {
-		{ x = -66, z = 0, inward = -Vector3.zAxis, turn = 180 },
-		{ x = 63.5, z = 0, inward = -Vector3.zAxis, turn = 180 },
-		{ x = 86, z = 0, inward = -Vector3.zAxis, turn = 180 },
-		{ x = -110, z = 0, inward = -Vector3.zAxis, turn = 180 },
-		{ x = 134, z = 0, inward = -Vector3.zAxis, turn = 180 },
-		{ x = -148, z = 0, inward = -Vector3.zAxis, turn = 180 },
-		{ x = -164, z = 18, inward = -Vector3.xAxis, turn = -90 },
-		{ x = 164, z = 18, inward = Vector3.xAxis, turn = 90 },
-		{ x = -164, z = 34, inward = -Vector3.xAxis, turn = -90 },
-		{ x = 164, z = 34, inward = Vector3.xAxis, turn = 90 },
-		{ x = -164, z = 72, inward = -Vector3.xAxis, turn = -90 },
-		{ x = 164, z = 72, inward = Vector3.xAxis, turn = 90 },
-		{ x = -40, z = 135, inward = Vector3.zAxis, turn = 0 },
-		{ x = 40, z = 135, inward = Vector3.zAxis, turn = 0 },
-		{ x = 0, z = 135, inward = Vector3.zAxis, turn = 0 },
+		{ x = -90, z = 0, inward = -Vector3.zAxis, turn = 180 },
+		{ x = 87.5, z = 0, inward = -Vector3.zAxis, turn = 180 },
+		{ x = 110, z = 0, inward = -Vector3.zAxis, turn = 180 },
+		{ x = -134, z = 0, inward = -Vector3.zAxis, turn = 180 },
+		{ x = 158, z = 0, inward = -Vector3.zAxis, turn = 180 },
+		{ x = -172, z = 0, inward = -Vector3.zAxis, turn = 180 },
+		{ x = -188, z = 18, inward = -Vector3.xAxis, turn = -90 },
+		{ x = 188, z = 18, inward = Vector3.xAxis, turn = 90 },
+		{ x = -188, z = 56, inward = -Vector3.xAxis, turn = -90 },
+		{ x = 188, z = 56, inward = Vector3.xAxis, turn = 90 },
+		{ x = -188, z = 102, inward = -Vector3.xAxis, turn = -90 },
+		{ x = 188, z = 102, inward = Vector3.xAxis, turn = 90 },
+		{ x = -46, z = 165, inward = Vector3.zAxis, turn = 0 },
+		{ x = 46, z = 165, inward = Vector3.zAxis, turn = 0 },
+		{ x = 0, z = 165, inward = Vector3.zAxis, turn = 0 },
 	}
 	for index = 1, math.min(config.vines, #walls) do
 		local wall = walls[index]
@@ -893,7 +894,7 @@ local function addFireflies(kit: Kit.Kit, config: any)
 		})
 	end
 	-- O resto da nuvem de vagalumes é de partículas, na praça toda.
-	kit:emitter(kit:at(0, 4, 24), Vector3.new(310, 7, 30), {
+	kit:emitter(kit:at(0, 4, 35), Vector3.new(356, 7, 56), {
 		Texture = DOT,
 		Color = ColorSequence.new(Color3.fromRGB(214, 255, 90)),
 		Size = NumberSequence.new(0.32),
@@ -908,10 +909,10 @@ local function addFireflies(kit: Kit.Kit, config: any)
 		Speed = NumberRange.new(0.4, 1.4),
 		SpreadAngle = Vector2.new(180, 180),
 		LightEmission = 1,
-		Rate = 34,
+		Rate = 60,
 	}, "night")
 	-- De dia, pólen dourado no lugar deles.
-	kit:emitter(kit:at(0, 6, 24), Vector3.new(310, 10, 30), {
+	kit:emitter(kit:at(0, 6, 35), Vector3.new(356, 10, 56), {
 		Texture = DOT,
 		Color = ColorSequence.new(Color3.fromRGB(255, 240, 170)),
 		Size = NumberSequence.new(0.18),
@@ -921,7 +922,7 @@ local function addFireflies(kit: Kit.Kit, config: any)
 		SpreadAngle = Vector2.new(180, 180),
 		Acceleration = Vector3.new(0.25, 0, 0.1),
 		LightEmission = 0.6,
-		Rate = 14,
+		Rate = 25,
 	}, "day")
 end
 
@@ -1272,8 +1273,8 @@ local function buildTufts(kit: Kit.Kit, config: any, blocked: { Circle })
 		if placed == config.tufts then
 			return
 		end
-		local x = kit:pick({ -1, 1 }) * kit:between(17, 134)
-		local z = if math.abs(x) < 50 then kit:between(8, 30) else kit:between(12, 30)
+		local x = kit:pick({ -1, 1 }) * kit:between(17, 158)
+		local z = if math.abs(x) < 74 then kit:between(8, 60) else kit:between(12, 60)
 		local spot = Vector3.new(x, 0, z)
 		local free = true
 		for _, circle in blocked do

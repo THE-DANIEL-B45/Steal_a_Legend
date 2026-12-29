@@ -47,10 +47,12 @@ end
 
 local function buildFloor(kit: Kit.Kit, config: any)
 	local colors = config.palette
-	for row = 0, 5 do
-		for column = 0, 7 do
+	local columns, rows = math.round(Kit.half * 2 / 15), math.round(Kit.length / 15)
+	local width, length = Kit.half * 2 / columns, Kit.length / rows
+	for row = 0, rows - 1 do
+		for column = 0, columns - 1 do
 			local color = colors.tiles[(row + column) % 2 + 1]:Lerp(WHITE, kit:between(0, 0.1))
-			kit:build({ piece(14.8, 0.12, 14.8, 0, 0.06, 0, color, { shadow = false }) }, kit:at(-52.5 + column * 15, 0, -7.5 - row * 15))
+			kit:build({ piece(width - 0.2, 0.12, length - 0.2, 0, 0.06, 0, color, { shadow = false }) }, kit:at((column + 0.5) * width - Kit.half, 0, -(row + 0.5) * length))
 		end
 	end
 	for _, flower in config.flowers do
@@ -70,14 +72,14 @@ local function buildFloor(kit: Kit.Kit, config: any)
 		local size = kit:between(0.6, 1.1)
 		kit:build(
 			{ piece(size, 0.05, size * 0.7, 0, 0.15, 0, kit:pick(colors.blossom), { shadow = false }) },
-			kit:at(kit:between(-44, 32), 0, kit:between(-10, -84), kit:between(0, 360)),
+			kit:at(kit:between(-66, 54), 0, kit:between(-138, -10), kit:between(0, 360)),
 			1,
 			true
 		)
 	end
 	for _ = 1, config.tufts do
 		local side = if kit:between(0, 1) < 0.5 then -1 else 1
-		kit:build(Props.tuft(colors.bamboo, kit:between(0.8, 1.3)), kit:at(side * kit:between(56, 59), 0.1, kit:between(-9, -88), kit:between(0, 360)), 1, true)
+		kit:build(Props.tuft(colors.bamboo, kit:between(0.8, 1.3)), kit:at(side * kit:between(80, 83), 0.1, kit:between(-140, -9), kit:between(0, 360)), 1, true)
 	end
 end
 
@@ -167,13 +169,13 @@ end
 -- Torii gigante na entrada da região.
 local function buildGate(kit: Kit.Kit, colors: any)
 	local pieces: Pieces = {
-		piece(127, 2.6, 3, 0, 32.8, 0, colors.red),
-		piece(134, 1.4, 4.2, 0, 34.8, 0, colors.roof),
+		piece(175, 2.6, 3, 0, 32.8, 0, colors.red),
+		piece(182, 1.4, 4.2, 0, 34.8, 0, colors.roof),
 		piece(5, 5, 0.6, 0, 33.6, 2, colors.gold, { turn = Vector3.new(0, 0, 45) }),
 		piece(3.4, 3.4, 0.6, 0, 33.6, 2.3, colors.red, { turn = Vector3.new(0, 0, 45) }),
 	}
 	for _, side in { -1, 1 } do
-		local x = side * 56
+		local x = side * 80
 		for _, item in {
 			piece(4.8, 2.2, 4.8, x, 1.1, 0, colors.black),
 			piece(3.4, 30, 3.4, x, 16.5, 0, colors.red),
@@ -182,7 +184,7 @@ local function buildGate(kit: Kit.Kit, colors: any)
 			piece(4.2, 1.1, 4.2, x, 17, 0, colors.cream), -- corda sagrada
 			piece(0.9, 2.6, 0.15, x - 0.9, 15.4, 2.1, colors.white),
 			piece(0.9, 2.6, 0.15, x + 0.9, 15.4, 2.1, colors.white),
-			piece(8, 1.5, 4.4, side * 69, 35.6, 0, colors.roof, { turn = Vector3.new(0, 0, side * 14) }),
+			piece(8, 1.5, 4.4, side * 93, 35.6, 0, colors.roof, { turn = Vector3.new(0, 0, side * 14) }),
 			piece(1.8, 2.4, 1.8, x, 11.6, 3.2, colors.lantern, NEON),
 			piece(2.2, 0.4, 2.2, x, 13, 3.2, colors.black),
 			piece(0.4, 0.4, 2, x, 13.6, 2.4, colors.black),
@@ -268,7 +270,7 @@ local function buildShrine(kit: Kit.Kit, config: any)
 			piece(3, 0.5, 3, side * 13, 6.5, -5.4, colors.black),
 		})
 	end
-	local at = kit:at(0, 0, -87.4, 180)
+	local at = kit:at(0, 0, config.shrineZ, 180)
 	glow(kit, colors, kit:build(pieces, at), "window")
 	glow(kit, colors, kit:build(lanterns, at), "lantern")
 
@@ -396,24 +398,21 @@ local function buildFoot(kit: Kit.Kit, config: any)
 	for _, side in { -1, 1 } do
 		local turn = side * 90
 		for _, z in config.lamps do
-			glow(kit, colors, kit:build(Props.lamp(colors.wood, colors.black, colors.window), kit:at(side * 57.4, 0, z, turn)), "window")
+			glow(kit, colors, kit:build(Props.lamp(colors.wood, colors.black, colors.window), kit:at(side * 81.4, 0, z, turn)), "window")
 		end
 		for _, z in config.doors do
-			kit:build(Props.door(colors.lightStone, colors.red), kit:at(side * 59, 0, z, turn))
+			kit:build(Props.door(colors.lightStone, colors.red), kit:at(side * 83, 0, z, turn))
 		end
 		for _, z in config.smallTorii do
-			kit:build(smallTorii(colors), kit:at(side * 55.6, 0, z, turn))
+			kit:build(smallTorii(colors), kit:at(side * 79.6, 0, z, turn))
 		end
 		for _, z in config.banners do
-			kit:build(wallBanner(colors), kit:at(side * 59, 0, z, turn))
+			kit:build(wallBanner(colors), kit:at(side * 83, 0, z, turn))
 		end
 		for _, z in config.wisterias do
-			local y = kit:ground(side * 62.5, z)
-			kit:build(wisteria(kit, colors), kit:at(side * 59.5, y - 0.2, z + kit:between(-1, 1), turn), kit:between(0.9, 1.2))
+			local y = kit:ground(side * 86.5, z)
+			kit:build(wisteria(kit, colors), kit:at(side * 83.5, y - 0.2, z + kit:between(-1, 1), turn), kit:between(0.9, 1.2))
 		end
-	end
-	for _, x in config.endBanners do
-		kit:build(wallBanner(colors), kit:at(x, -3, -88.6, 180), 1.35)
 	end
 	for _, spot in config.stoneLanterns do
 		glow(kit, colors, kit:build(stoneLantern(colors), kit:at(spot.x, 0, spot.z)), "window")
@@ -426,11 +425,18 @@ local function buildFoot(kit: Kit.Kit, config: any)
 	end
 end
 
+-- Panos na parede do fundo do corredor, dos dois lados do salão.
+local function buildEndBanners(kit: Kit.Kit, config: any)
+	for _, x in config.endBanners do
+		kit:build(wallBanner(config.palette), kit:at(x, -3, config.shrineZ - 1.2, 180), 1.35)
+	end
+end
+
 -- Cordão de lanternas entre dois postes, na beira do primeiro degrau.
 local function buildLanternString(kit: Kit.Kit, config: any, side: number)
 	local colors, from, to = config.palette, config.lanternString.from, config.lanternString.to
-	local x, middle, length = side * 60.8, (from + to) / 2, from - to
-	local y = kit:ground(side * 62.5, middle)
+	local x, middle, length = side * 84.8, (from + to) / 2, from - to
+	local y = kit:ground(side * 86.5, middle)
 	local pieces: Pieces = {}
 	for _, tip in { -1, 1 } do
 		append(pieces, {
@@ -455,6 +461,8 @@ local function buildLedges(kit: Kit.Kit, config: any)
 		glow(kit, colors, kit:build(teahouse(colors), kit:ledge(side, 2, config.teahouse, 3.8, 9)), "window")
 		buildGreatCherry(kit, colors, kit:ledge(side, 3, config.greatCherry, 6, 6))
 		buildLanternString(kit, config, side)
+		kit:light(kit:at(side * 82, 20, config.pagoda), config.light.warm, 26, 1.8, true)
+		kit:light(kit:at(side * 95, 48, config.greatCherry), config.light.warm, 30, 1.8, true)
 	end
 	for _, spot in config.ledgeBamboos do
 		kit:build(bamboo(kit, colors), kit:ledge(spot.side, spot.tier, spot.z, 2.5, 3), kit:between(1, 1.25))
@@ -550,7 +558,7 @@ local function buildDragon(kit: Kit.Kit, config: any)
 
 	-- Brasas que ficam no caminho do corpo.
 	for _, index in { 3, 12 } do
-		local embers = kit:emitter(kit:at(0, 0, -45), Vector3.one, {
+		local embers = kit:emitter(kit:at(0, 0, -Kit.length / 2), Vector3.one, {
 			Texture = DOT,
 			Color = ColorSequence.new(Color3.fromRGB(255, 190, 60), Color3.fromRGB(255, 60, 10)),
 			LightEmission = 1,
@@ -697,7 +705,7 @@ local function crane(colors: any): Kit.Design
 	}
 end
 
-local function buildCranes(kit: Kit.Kit, config: any)
+local function buildStandingCranes(kit: Kit.Kit, config: any)
 	local cranes, colors = config.cranes, config.palette
 	for index, spot in cranes.standing do
 		local rig = kit:rig(crane(colors))
@@ -724,8 +732,12 @@ local function buildCranes(kit: Kit.Kit, config: any)
 			})
 		end)
 	end
+end
+
+local function buildFlyingCrane(kit: Kit.Kit, config: any)
+	local cranes, colors = config.cranes, config.palette
 	local points = {}
-	for _, spot in { Vector3.new(38, 17, -14), Vector3.new(50, 23, -40), Vector3.new(44, 28, -70), Vector3.new(4, 24, -72), Vector3.new(-44, 27, -66), Vector3.new(-50, 20, -34), Vector3.new(-30, 16, -14) } do
+	for _, spot in { Vector3.new(54, 17, -16), Vector3.new(74, 23, -62), Vector3.new(66, 28, -112), Vector3.new(6, 24, -118), Vector3.new(-66, 27, -108), Vector3.new(-74, 20, -54), Vector3.new(-42, 16, -16) } do
 		table.insert(points, kit:at(spot.X, spot.Y, spot.Z).Position)
 	end
 	Behaviors.circuit(kit, kit:rig(crane(colors), 1.15), {
@@ -780,7 +792,7 @@ end
 local function buildOrigami(kit: Kit.Kit, config: any)
 	local origami = config.origami
 	local points = {}
-	for _, spot in { Vector3.new(-46, 24, -30), Vector3.new(-24, 17, -46), Vector3.new(0, 15, -34), Vector3.new(26, 18, -48), Vector3.new(48, 25, -32), Vector3.new(28, 30, -20), Vector3.new(0, 27, -30), Vector3.new(-26, 30, -22) } do
+	for _, spot in { Vector3.new(-66, 24, -56), Vector3.new(-34, 17, -84), Vector3.new(0, 15, -62), Vector3.new(36, 18, -88), Vector3.new(68, 25, -58), Vector3.new(40, 30, -32), Vector3.new(0, 27, -52), Vector3.new(-36, 30, -36) } do
 		table.insert(points, kit:at(spot.X, spot.Y, spot.Z).Position)
 	end
 	for index = 1, origami.count do
@@ -799,7 +811,7 @@ local function buildOrigami(kit: Kit.Kit, config: any)
 		Behaviors.circuit(kit, rig, {
 			points = points,
 			speed = origami.speed,
-			start = index * 0.045,
+			start = index * 0.03,
 			bob = 0.8,
 			swings = {
 				{ joint = "left", turn = Vector3.new(0, 0, -32), rate = 1.5, rest = Vector3.new(0, 0, -12) },
@@ -869,28 +881,8 @@ end
 
 ---------------------------------------------------------------- Luz e ar
 
-local function buildAir(kit: Kit.Kit, config: any)
-	local light, spring, moon = config.light, config.ponds.spring, config.moon
-	for _, side in { -1, 1 } do
-		kit:light(kit:at(side * 58, 20, config.pagoda), light.warm, 26, 1.8, true)
-		kit:light(kit:at(side * 71, 48, config.greatCherry), light.warm, 30, 1.8, true)
-	end
-	kit:light(kit:at(0, moon.y - 8, moon.z + 9), light.moon, 50, 1.6, true)
-	kit:light(kit:at(0, 9, -78), light.warm, 26, 1.4, true)
-	for _, side in { -1, 1 } do -- fagulhas mornas do festival
-		kit:emitter(kit:at(side * 56, 10, -45), Vector3.new(12, 14, 84), {
-			Texture = DOT,
-			Color = ColorSequence.new(Color3.fromRGB(255, 170, 60)),
-			LightEmission = 1,
-			Size = NumberSequence.new(0.32),
-			Transparency = FADE,
-			Lifetime = NumberRange.new(3, 5),
-			Rate = 2.5,
-			Speed = NumberRange.new(0.4, 1),
-			Acceleration = Vector3.new(0, 0.3, 0),
-			SpreadAngle = Vector2.new(40, 40),
-		})
-	end
+-- O vapor da fonte termal.
+local function buildSteam(kit: Kit.Kit, spring: any)
 	kit:emitter(kit:at(spring.x, 0.5, spring.z), Vector3.new(spring.width - 3, 0.3, spring.depth - 3), {
 		Texture = SMOKE,
 		Color = ColorSequence.new(WHITE),
@@ -905,6 +897,26 @@ local function buildAir(kit: Kit.Kit, config: any)
 		Speed = NumberRange.new(1, 2),
 		SpreadAngle = Vector2.new(12, 12),
 	})
+end
+
+local function buildAir(kit: Kit.Kit, config: any)
+	local light, moon = config.light, config.moon
+	kit:light(kit:at(0, moon.y - 8, moon.z + 9), light.moon, 50, 1.6, true)
+	kit:light(kit:at(0, 9, config.shrineZ + 9.4), light.warm, 26, 1.4, true)
+	for _, side in { -1, 1 } do -- fagulhas mornas do festival
+		kit:emitter(kit:at(side * 80, 10, -Kit.length / 2), Vector3.new(12, 14, 138), {
+			Texture = DOT,
+			Color = ColorSequence.new(Color3.fromRGB(255, 170, 60)),
+			LightEmission = 1,
+			Size = NumberSequence.new(0.32),
+			Transparency = FADE,
+			Lifetime = NumberRange.new(3, 5),
+			Rate = 4,
+			Speed = NumberRange.new(0.4, 1),
+			Acceleration = Vector3.new(0, 0.3, 0),
+			SpreadAngle = Vector2.new(40, 40),
+		})
+	end
 	local pond = config.ponds.koi[1]
 	kit:emitter(kit:at(pond.x, 0.6, pond.z), Vector3.new(pond.width - 2, 0.3, pond.depth - 2), {
 		Texture = SPARKLE,
@@ -924,22 +936,29 @@ function Yokai.build(kit: Kit.Kit, config: any)
 	for _, pond in config.ponds.koi do
 		buildPond(kit, colors, pond, colors.water, true)
 	end
-	buildPond(kit, colors, config.ponds.spring, colors.spring, false)
 	for _, bridge in config.bridges do
 		buildBridge(kit, colors, bridge)
 	end
 	buildGate(kit, colors)
 	buildShrine(kit, config)
-	buildFoot(kit, config)
-	buildLedges(kit, config)
+	buildEndBanners(kit, config)
+	kit:stretches(config, function(part, spots)
+		buildFoot(part, spots)
+		buildLedges(part, spots)
+		if spots.ponds.spring then
+			buildPond(part, colors, spots.ponds.spring, colors.spring, false)
+			buildSteam(part, spots.ponds.spring)
+		end
+		part:animals(buildStandingCranes, spots)
+		part:animals(buildKodamas, spots)
+		part:animals(buildSkyLanterns, spots)
+		part:animals(buildMonkeys, spots)
+	end)
 
 	kit:animals(buildDragon, config)
 	kit:animals(buildKoi, config)
-	kit:animals(buildCranes, config)
-	kit:animals(buildKodamas, config)
+	kit:animals(buildFlyingCrane, config)
 	kit:animals(buildOrigami, config)
-	kit:animals(buildSkyLanterns, config)
-	kit:animals(buildMonkeys, config)
 	buildAir(kit, config)
 end
 

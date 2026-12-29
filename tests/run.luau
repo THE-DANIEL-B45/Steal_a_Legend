@@ -411,10 +411,11 @@ test("ovos anunciados: os mais especiais primeiro, até o limite", function()
 end)
 
 test("região pela distância da linha segura", function()
-	for depth, expected in { [0] = 1, [89] = 1, [90] = 2, [629] = 7 } do
+	local length = WorldConfig.regionLength
+	for depth, expected in { [0] = 1, [length - 1] = 1, [length] = 2, [length * 7 - 1] = 7 } do
 		assert(Formulas.regionAt(depth) == expected, tostring(depth))
 	end
-	assert(Formulas.regionAt(-1) == nil and Formulas.regionAt(630) == nil and Formulas.regionAt(-1000) == nil)
+	assert(Formulas.regionAt(-1) == nil and Formulas.regionAt(length * 7) == nil and Formulas.regionAt(-1000) == nil)
 end)
 
 test("ids de criatura não se repetem", function()

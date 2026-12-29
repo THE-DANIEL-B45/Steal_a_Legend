@@ -14,7 +14,7 @@ local rgb = Color3.fromRGB
 local WHITE, BLACK = Color3.new(1, 1, 1), Color3.new()
 local INK = rgb(24, 22, 34)
 local UPRIGHT = vec(0, 0, 90) -- cilindro em pé
-local GUARDIAN = vec(-30, 0, -58)
+local GUARDIAN = vec(-42, 0, -90)
 local GLOW_DOT = "rbxasset://textures/whiteCircle.png"
 local SPARKLE = "rbxasset://textures/particles/sparkles_main.dds"
 
@@ -46,19 +46,20 @@ end
 
 local function buildFloor(kit: KitType, config: any)
 	local colors = config.colors
-	local side = config.tiles
-	for column = 0, 120 / side - 1 do
-		for row = 0, 90 / side - 1 do
+	local columns, rows = math.round(Kit.half * 2 / config.tiles), math.round(Kit.length / config.tiles)
+	local width, length = Kit.half * 2 / columns, Kit.length / rows
+	for column = 0, columns - 1 do
+		for row = 0, rows - 1 do
 			if (column + row) % 2 == 0 then
 				local tint = colors.tile:Lerp(colors.leaves[1], kit:between(0, 0.35))
 				-- A imagem da grama cobre o que fica rente demais ao chão.
-				kit:build({ piece(side - 0.3, 0.2, side - 0.3, 0, 0, 0, tint) }, kit:at(-60 + (column + 0.5) * side, 0, -(row + 0.5) * side))
+				kit:build({ piece(width - 0.3, 0.2, length - 0.3, 0, 0, 0, tint) }, kit:at(-Kit.half + (column + 0.5) * width, 0, -(row + 0.5) * length))
 			end
 		end
 	end
 	local groups = config.path.groups
 	for index = 1, groups do
-		local z = -4 - (index - 0.5) * 84 / groups
+		local z = -4 - (index - 0.5) * (Kit.length - 6) / groups
 		local x = config.path.sway * math.sin(z / 14)
 		local big = kit:between(3, 4.2)
 		local color = kit:pick(colors.path)
@@ -72,8 +73,8 @@ end
 local function buildTufts(kit: KitType, config: any)
 	local placed = 0
 	while placed < config.tufts do
-		local x, z = kit:between(16, 50) * kit:pick({ -1, 1 }), kit:between(-87, -3)
-		if (vec(x, 0, z) - GUARDIAN).Magnitude < 22 or (x > 42 and z < -14 and z > -32) then
+		local x, z = kit:between(16, 74) * kit:pick({ -1, 1 }), kit:between(-141, -3)
+		if (vec(x, 0, z) - GUARDIAN).Magnitude < 22 or (x > 66 and z < -14 and z > -32) then
 			continue
 		end
 		placed += 1
@@ -153,8 +154,8 @@ local function buildPlants(kit: KitType, config: any)
 	end
 	for index, spot in config.mushrooms do
 		local cap = if index % 2 == 0 then colors.magenta else colors.red
-		local pieces = mushroom(cap, colors.cream, if math.abs(spot.x) < 53 then 1.3 else 2.6, 0, 0)
-		if math.abs(spot.x) >= 53 then
+		local pieces = mushroom(cap, colors.cream, if math.abs(spot.x) < 77 then 1.3 else 2.6, 0, 0)
+		if math.abs(spot.x) >= 77 then
 			pieces = join(pieces, mushroom(cap, colors.cream, 1.4, 2, -1.2))
 		end
 		kit:build(pieces, kit:at(spot.x, 0, spot.z, sideOf(spot.x) * 90 + kit:between(-25, 25)), 1, true)
@@ -212,7 +213,7 @@ local function buildWood(kit: KitType, config: any)
 	end
 	local glasses: { BasePart } = {}
 	for index, spot in config.lamps do
-		local at = kit:at(spot.side * 57, 0, spot.z, spot.side * 90)
+		local at = kit:at(spot.side * 81, 0, spot.z, spot.side * 90)
 		local parts = kit:build(Props.lamp(colors.wood, colors.woodDark, colors.lamp), at)
 		table.insert(glasses, parts[#parts])
 		if index <= config.lampLights then
@@ -221,7 +222,7 @@ local function buildWood(kit: KitType, config: any)
 	end
 	kit:nightGlow(glasses, colors.lamp, colors.lampNight)
 	for _, spot in config.doors do
-		local at = kit:at(spot.side * 59.2, 0, spot.z, spot.side * 90)
+		local at = kit:at(spot.side * 83.2, 0, spot.z, spot.side * 90)
 		kit:build(Props.door(colors.stone, colors.lamp, true), at)
 		kit:build({ piece(1.7, 1.7, 0.2, 0, 4.4, 0.02, colors.lampNight, { neon = true }) }, at, 1, true) -- janelinha
 	end
@@ -251,7 +252,7 @@ local function buildPortal(kit: KitType, config: any)
 			piece(0.2, 1.8, 0.2, -0.6, 18.6, -5.4, colors.woodDark),
 			piece(1.9, 0.4, 1.9, -0.6, 17.7, -5.4, colors.woodDark),
 			piece(1.3, 1.8, 1.3, -0.6, 16.6, -5.4, colors.fairy, { neon = true }),
-		}, kit:at(side * 56, 0, config.portalZ, side * 90))
+		}, kit:at(side * 80, 0, config.portalZ, side * 90))
 		table.insert(glowing, parts[#parts])
 	end
 	kit:nightGlow(glowing, colors.fairy, colors.fairyNight)
@@ -357,12 +358,12 @@ local function buildWater(kit: KitType, config: any)
 	local origin = kit:at(0, 0, fall.z)
 	local width = fall.width
 	kit:build({
-		piece(9, low, width, 63.4, low / 2, 0, colors.water),
-		piece(8, high - low + 1, width * 0.8, 69.2, (high + low) / 2 - 0.5, 0, colors.water),
-		piece(2.4, 1.2, width + 1.6, 59, 0.3, 0, colors.waterLight, { turn = vec(0, 0, 8) }),
-		piece(2, 1.1, width + 0.6, 65, low + 0.1, 0, colors.waterLight, { turn = vec(0, 0, 8) }),
-		piece(2.4, 2.6, 2.4, 60, low - 0.8, width / 2 + 1, colors.boulder, { turn = vec(10, 25, 0) }),
-		piece(2.6, 2.4, 2.4, 60, low - 0.8, -width / 2 - 1, colors.boulder, { turn = vec(-8, 50, 0) }),
+		piece(9, low, width, 87.4, low / 2, 0, colors.water),
+		piece(8, high - low + 1, width * 0.8, 93.2, (high + low) / 2 - 0.5, 0, colors.water),
+		piece(2.4, 1.2, width + 1.6, 83, 0.3, 0, colors.waterLight, { turn = vec(0, 0, 8) }),
+		piece(2, 1.1, width + 0.6, 89, low + 0.1, 0, colors.waterLight, { turn = vec(0, 0, 8) }),
+		piece(2.4, 2.6, 2.4, 84, low - 0.8, width / 2 + 1, colors.boulder, { turn = vec(10, 25, 0) }),
+		piece(2.6, 2.4, 2.4, 84, low - 0.8, -width / 2 - 1, colors.boulder, { turn = vec(-8, 50, 0) }),
 	}, origin)
 	local water = {
 		piece(0.3, pond.radius * 2, pond.radius * 2, 0, -0.02, 0, colors.water, { shape = "Cylinder", turn = UPRIGHT }),
@@ -386,10 +387,10 @@ local function buildWater(kit: KitType, config: any)
 		local across = (index - 2) * width * 0.3
 		kit:move(rig, function(_, context)
 			local drop = (context.time * fall.speed * (0.85 + index * 0.1) + index * 5) % (height - 1.5)
-			rig.pose(origin * CFrame.new(58.85, height - 1.6 - drop, across))
+			rig.pose(origin * CFrame.new(82.85, height - 1.6 - drop, across))
 		end)
 	end
-	kit:emitter(kit:at(58, 0.8, fall.z), vec(1, 0.5, width), {
+	kit:emitter(kit:at(82, 0.8, fall.z), vec(1, 0.5, width), {
 		Texture = GLOW_DOT,
 		Color = ColorSequence.new(rgb(226, 248, 255)),
 		Rate = 14,
@@ -408,7 +409,7 @@ local function buildAir(kit: KitType, config: any)
 	local settings = config.leaves
 	-- Folhas pequenas, em toda a região.
 	for index, color in { rgb(96, 196, 48), rgb(176, 226, 70) } do
-		kit:emitter(kit:at(0, 33, -45), vec(112, 1, 84), {
+		kit:emitter(kit:at(0, 33, -Kit.length / 2), vec(160, 1, 138), {
 			Texture = GLOW_DOT,
 			Color = ColorSequence.new(color),
 			LightEmission = 0.1,
@@ -431,7 +432,7 @@ local function buildAir(kit: KitType, config: any)
 			Transparency = fading(0),
 		})
 	end
-	kit:emitter(kit:at(0, 2, -45), vec(114, 2, 86), {
+	kit:emitter(kit:at(0, 2, -Kit.length / 2), vec(162, 2, 140), {
 		Texture = SPARKLE,
 		Color = ColorSequence.new(rgb(190, 255, 90)),
 		LightEmission = 1,
@@ -446,7 +447,7 @@ local function buildAir(kit: KitType, config: any)
 	for _ = 1, settings.count do
 		local color = kit:pick(config.colors.leaves)
 		local rig = kit:rig({ pieces = { piece(0.9, 0.08, 0.55, 0, 0, 0, color, { shadow = false }) } })
-		local x, z = kit:between(-52, 52), kit:between(-86, -4)
+		local x, z = kit:between(-76, 76), kit:between(-140, -4)
 		local speed, phase = kit:between(settings.fall[1], settings.fall[2]), kit:between(0, 30)
 		kit:move(nil, function(_, context)
 			local time = context.time + phase
@@ -485,12 +486,10 @@ end
 
 local function buildButterflies(kit: KitType, config: any)
 	local settings = config.butterflies
-	local function create(design: Kit.Design): Kit.Rig
-		return kit:rig(design, settings.scale * kit:between(0.88, 1.12))
-	end
 	for _, group in settings.groups do
 		for _ = 1, group.count do
-			Behaviors.flutter(kit, create(butterfly(kit:pick(settings.colors), false)), {
+			local rig = kit:rig(butterfly(kit:pick(settings.colors), false), settings.scale * kit:between(0.88, 1.12))
+			Behaviors.flutter(kit, rig, {
 				center = kit:at(group.at.X, group.at.Y, group.at.Z).Position,
 				size = group.size,
 				speed = settings.speed * kit:between(0.85, 1.15),
@@ -500,19 +499,22 @@ local function buildButterflies(kit: KitType, config: any)
 			})
 		end
 	end
-	-- A nuvem azul que atravessa o corredor.
-	local swarm = config.swarm
+end
+
+-- A nuvem azul que atravessa o corredor.
+local function buildSwarm(kit: KitType, config: any)
+	local settings, swarm = config.butterflies, config.swarm
 	local rigs, formation = {}, {}
 	for index = 1, swarm.count do
 		local design = butterfly(settings.glow, true)
 		design.pieces = { design.pieces[1], design.pieces[2], design.pieces[3] }
-		rigs[index] = create(design)
+		rigs[index] = kit:rig(design, settings.scale * kit:between(0.88, 1.12))
 		formation[index] = vec(kit:between(-3.5, 3.5), kit:between(-1.5, 2), (index - 1) * 2.6)
 	end
 	local function route(): (Vector3, Vector3)
 		local side = if math.random() < 0.5 then -1 else 1
 		local first, last = math.random() * (swarm.z[2] - swarm.z[1]) + swarm.z[1], math.random() * (swarm.z[2] - swarm.z[1]) + swarm.z[1]
-		return kit:at(side * 66, swarm.height + 4, first).Position, kit:at(-side * 66, swarm.height + 4, last).Position
+		return kit:at(side * 90, swarm.height + 4, first).Position, kit:at(-side * 90, swarm.height + 4, last).Position
 	end
 	local from, to = route()
 	Behaviors.cross(kit, rigs, {
@@ -531,7 +533,7 @@ end
 
 local function buildLights(kit: KitType, config: any)
 	local flies = config.fireflies
-	for index = 1, flies.count do
+	for index = 1, flies.perGroup * #flies.groups do
 		local group = flies.groups[index % #flies.groups + 1]
 		local rig = kit:rig({ pieces = { piece(0.42, 0.42, 0.42, 0, 0, 0, flies.color, { shape = "Ball", neon = true }) } })
 		Behaviors.flutter(kit, rig, {
@@ -548,11 +550,13 @@ local function buildLights(kit: KitType, config: any)
 			rig.parts[1].Transparency = math.min(1, wave * 0.75 + (1 - context.night) * 0.1)
 		end)
 	end
+end
 
-	-- Fogos-fátuos: uma fila por parede, que anda na frente de quem chega perto.
+-- Fogos-fátuos: uma fila por parede, que anda na frente de quem chega perto.
+local function buildWisps(kit: KitType, config: any)
 	local wisps = config.wisps
 	for _, side in { -1, 1 } do
-		local z, direction, hurry = kit:between(-80, -20), -1, 0
+		local z, direction, hurry = kit:between(-130, -20), -1, 0
 		for index = 1, wisps.count do
 			local rig = kit:rig({
 				pieces = {
@@ -563,20 +567,20 @@ local function buildLights(kit: KitType, config: any)
 			kit:move(rig, function(dt, context)
 				if index == 1 then
 					local spot = kit.origin:PointToObjectSpace(context.player)
-					local near = (vec(side * 55, 0, z) - spot * vec(1, 0, 1)).Magnitude < wisps.flee
+					local near = (vec(side * 79, 0, z) - spot * vec(1, 0, 1)).Magnitude < wisps.flee
 					if near then
 						hurry = 1
 						direction = if z < spot.Z then -1 else 1
 					end
 					hurry = math.max(0, hurry - dt * 0.4)
 					z += direction * (wisps.speed + hurry * 16) * dt
-					if z < -84 or z > -18 then
-						z = math.clamp(z, -84, -18)
+					if z < -138 or z > -18 then
+						z = math.clamp(z, -138, -18)
 						direction = -direction
 					end
 				end
 				local time = context.time + index * 1.1
-				local place = kit:at(side * (54.5 + math.sin(time * 0.6) * 2), 3.4 + math.sin(time * 1.1) * 1.1, z + (index - 1) * 3 * -direction)
+				local place = kit:at(side * (78.5 + math.sin(time * 0.6) * 2), 3.4 + math.sin(time * 1.1) * 1.1, z + (index - 1) * 3 * -direction)
 				rig.pose(place * CFrame.Angles(0, time * 1.5, 0))
 			end)
 		end
@@ -822,7 +826,7 @@ local function buildPeckers(kit: KitType, config: any)
 			},
 		}, 1.5)
 		-- Agarrado no tronco, do lado do corredor.
-		local at = kit:at(spot.side * 52.1, spot.y, config.portalZ + 0.4, -spot.side * 90)
+		local at = kit:at(spot.side * 76.1, spot.y, config.portalZ + 0.4, -spot.side * 90)
 		local startsAt = 0
 		kit:move(rig, function(_, context)
 			local time = context.time
@@ -937,22 +941,28 @@ function Forest.build(kit: Kit.Kit, config: any)
 	buildPortal(kit, config)
 	Arches.forest(kit, config.colors, config.portalZ)
 	buildFloor(kit, config)
-	buildWater(kit, config)
-	buildPlants(kit, config)
-	buildWood(kit, config)
-	buildMills(kit, config)
-	buildGiants(kit, config)
-	buildHouses(kit, config)
 	buildTufts(kit, config)
 	buildAir(kit, config)
-	kit:animals(buildButterflies, config)
-	kit:animals(buildLights, config)
-	for _, spot in config.deer do
-		kit:animals(buildDeer, config, spot)
-	end
-	kit:animals(buildFrogs, config)
-	kit:animals(buildDragonflies, config)
-	kit:animals(buildSnails, config)
+	kit:stretches(config, function(part, spots)
+		buildPlants(part, spots)
+		buildWood(part, spots)
+		buildMills(part, spots)
+		buildGiants(part, spots)
+		buildHouses(part, spots)
+		part:animals(buildButterflies, spots)
+		part:animals(buildLights, spots)
+		for _, spot in spots.deer do
+			part:animals(buildDeer, spots, spot)
+		end
+		if spots.pond and spots.waterfall then
+			buildWater(part, spots)
+			part:animals(buildFrogs, spots)
+			part:animals(buildDragonflies, spots)
+		end
+		part:animals(buildSnails, spots)
+	end)
+	kit:animals(buildSwarm, config)
+	kit:animals(buildWisps, config)
 	kit:animals(buildPeckers, config)
 	kit:animals(buildMoose, config)
 end

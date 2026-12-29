@@ -39,25 +39,24 @@ end
 
 ----- Chão -----
 
-local function buildFloor(kit: Kit.Kit, colors: any)
+local function buildFloor(kit: Kit.Kit, config: any)
+	local colors = config.colors
+	local columns, rows = math.round(Kit.half * 2 / 15), math.round(Kit.length / 15)
+	local width, length = Kit.half * 2 / columns, Kit.length / rows
 	local pieces = {}
-	for row = 0, 5 do
-		for column = 0, 7 do
+	for row = 0, rows - 1 do
+		for column = 0, columns - 1 do
 			if (row + column) % 2 == 0 then
 				local tint = lighter(colors.tile, kit:between(0, 0.1))
-				table.insert(pieces, flat(14.6, 14.6, column * 15 - 52.5, -7.5 - row * 15, TILE, tint))
+				table.insert(pieces, flat(width - 0.4, length - 0.4, (column + 0.5) * width - Kit.half, -(row + 0.5) * length, TILE, tint))
 			end
 		end
-	end
-	for _, spot in { { -48, -10 }, { -50, -51 }, { -46, -86 }, { 48, -9 }, { 50, -41 }, { 48, -84 } } do
-		table.insert(pieces, disc(kit:between(6, 7.5), spot[1], spot[2], SAND, colors.sand))
-		table.insert(pieces, disc(kit:between(3.5, 4.5), spot[1] - math.sign(spot[1]) * 4, spot[2] + kit:between(-2, 2), SAND, colors.sand))
 	end
 	kit:build(pieces, kit:at(0, 0, 0))
 
 	-- Selo do tridente.
 	local gold = colors.gold
-	kit:build({
+	local trident = {
 		flat(0.9, 9, 0, 2.5, SAND, gold),
 		flat(7, 0.9, 0, -2, SAND + 0.04, gold),
 		flat(0.9, 5, -3.05, -4.9, SAND, gold),
@@ -66,7 +65,10 @@ local function buildFloor(kit: Kit.Kit, colors: any)
 		flat(1.4, 1.4, -3.05, -7.4, SAND + 0.04, gold, 45),
 		flat(1.4, 1.4, 3.05, -7.4, SAND + 0.04, gold, 45),
 		flat(0.9, 5.4, 0, -4.7, SAND, gold),
-	}, kit:at(0, 0, -20), 1.15)
+	}
+	for _, z in config.tridents do
+		kit:build(trident, kit:at(0, 0, z), 1.15)
+	end
 end
 
 local function starfish(color: Color3): { Kit.Piece }
@@ -105,8 +107,8 @@ end
 
 -- Queda d'água que sai do primeiro degrau e corre até a poça.
 local function buildWaterfall(kit: Kit.Kit, colors: any, side: number, pool: any)
-	local top = kit:ground(side * 62, pool.z) + 0.4
-	local length = 60 - math.abs(pool.x) - pool.width / 2 + 1
+	local top = kit:ground(side * 86, pool.z) + 0.4
+	local length = Kit.half - math.abs(pool.x) - pool.width / 2 + 1
 	kit:build({
 		piece(5, top, 0.6, 0, top / 2, 0.2, colors.fall),
 		piece(5.4, 0.7, 3, 0, top + 0.1, 1.2, colors.fall),
@@ -116,11 +118,11 @@ local function buildWaterfall(kit: Kit.Kit, colors: any, side: number, pool: any
 		piece(1.8, 0.5, 1.2, -1.5, 0.2, -0.5, WHITE, { turn = Vector3.new(0, 20, 0) }),
 		piece(1.6, 0.6, 1.3, 0.3, 0.2, -0.7, lighter(colors.shine, 0.5)),
 		piece(1.6, 0.45, 1.1, 1.8, 0.2, -0.4, WHITE, { turn = Vector3.new(0, -25, 0) }),
-	}, kit:at(side * 59.4, 0, pool.z, side * 90))
+	}, kit:at(side * 83.4, 0, pool.z, side * 90))
 	for index = 1, 2 do
 		local streak = kit:rig({ pieces = { piece(0.5, 4, 0.2, 0, 0, 0, colors.shine, { neon = true }) } })
 		local x, start = index * 2.2 - 3.3, index * 0.47
-		local at = kit:at(side * 59.4, 0, pool.z, side * 90) * CFrame.new(x, 0, -0.18)
+		local at = kit:at(side * 83.4, 0, pool.z, side * 90) * CFrame.new(x, 0, -0.18)
 		kit:move(streak, function(_, context)
 			local progress = (context.time * 0.9 + start) % 1
 			streak.pose(at + Vector3.yAxis * (top - 2 - progress * (top - 3.5)))
@@ -242,46 +244,58 @@ local function portal(colors: any): { Kit.Piece }
 	return pieces
 end
 
-local function buildFoot(kit: Kit.Kit, colors: any)
+local function buildPortals(kit: Kit.Kit, colors: any)
+	for _, side in SIDES do
+		kit:build(portal(colors), kit:at(side * 80, 0, -5, 180))
+		kit:light(kit:at(side * 78, 34, -7), colors.cyan, 24, 1.6, true)
+	end
+end
+
+local function buildFoot(kit: Kit.Kit, config: any)
+	local colors = config.colors
+	local sand = {}
+	for _, spot in config.sandSpots do
+		table.insert(sand, disc(kit:between(6, 7.5), spot[1], spot[2], SAND, colors.sand))
+		table.insert(sand, disc(kit:between(3.5, 4.5), spot[1] - math.sign(spot[1]) * 4, spot[2] + kit:between(-2, 2), SAND, colors.sand))
+	end
+	kit:build(sand, kit:at(0, 0, 0))
 	local lamps: { BasePart } = {}
 	local function put(pieces: { Kit.Piece }, x: number, z: number, scale: number?, spread: number?, detail: boolean?)
 		local turn = math.sign(x) * 90 + kit:between(-1, 1) * (spread or 0)
 		return kit:build(pieces, kit:at(x, 0, z, turn), scale, detail)
 	end
-	for _, spot in { { -57, -19 }, { -57, -45 }, { -57, -77 }, { 57, -15 }, { 57, -44 }, { 57, -76 } } do
+	for _, spot in config.lamps do
 		local parts = put(Props.lamp(colors.bronze, colors.gold, colors.cyan), spot[1], spot[2])
 		table.insert(lamps, parts[#parts])
 	end
 	kit:nightGlow(lamps, colors.cyan, lighter(colors.cyan, 0.35))
-	for _, spot in { { -59.3, -52 }, { -59.3, -69 }, { 59.3, -33 }, { 59.3, -56 } } do
+	for _, spot in config.doors do
 		put(Props.door(colors.marble, colors.gold), spot[1], spot[2])
 	end
-	for index, spot in { { -56, -12 }, { -56, -60 }, { -56, -87 }, { 56, -40 }, { 56, -50 }, { 56, -65 }, { 56, -87 } } do
+	for index, spot in config.branchCorals do
 		put(branchCoral(kit, colors.coral[(index - 1) % 4 + 1]), spot[1], spot[2], kit:between(1, 1.35), 40)
 	end
-	for index, spot in { { -57, -24 }, { -56.5, -40 }, { -57, -64 }, { -57, -81 }, { 57, -19 }, { 57, -61 }, { 56.5, -80 } } do
+	for index, spot in config.tubeCorals do
 		put(tubeCoral(kit, colors.coral[(index + 1) % 4 + 1], if index % 2 == 0 then colors.cyan else colors.magenta), spot[1], spot[2], kit:between(1, 1.4), 40)
 	end
-	for index, spot in { { -51, -14 }, { -52, -46 }, { -50, -85 }, { 50, -35 }, { 52, -49 }, { 51, -84 } } do
+	for index, spot in config.anemones do
 		put(anemone(kit, colors.coral[(index + 2) % 4 + 1]), spot[1], spot[2], 1.1, 90, true)
 	end
-	for _, spot in { { -58, -9 }, { -58, -36 }, { -58, -48 }, { -58, -57 }, { -58, -74 }, { -58, -84 }, { 58, -9.5 }, { 58, -31 }, { 58, -47 }, { 58, -53 }, { 58, -60 }, { 58, -73 }, { 58, -84 } } do
+	for _, spot in config.weeds do
 		put(weed(kit, kit:pick(colors.weed)), spot[1], spot[2], kit:between(0.9, 1.3), 30)
 	end
-	put(clam(colors), -55, -55.5, 1.1, 15)
-	put(clam(colors), 55.5, -70, 1.2, 15)
-	put(treasure(colors), -55, -72, 1, 10)
-	put(treasure(colors), 55, -11, 1, 10)
+	for _, spot in config.clams do
+		put(clam(colors), spot[1], spot[2], 1.15, 15)
+	end
+	for _, spot in config.treasures do
+		put(treasure(colors), spot[1], spot[2], 1, 10)
+	end
 
-	for _, spot in { { -20, -11 }, { 24, -13 }, { -18, -62 }, { 26, -33 }, { 8, -52 }, { -24, -52 } } do
+	for _, spot in config.pebbles do
 		put(Props.pebbles(colors.marble), spot[1], spot[2], kit:between(1, 1.4), 180, true)
 	end
-	for index, spot in { { -30, -13 }, { 34, -10 }, { -48, -56 }, { 47, -39 }, { -14, -80 }, { 45, -86 } } do
+	for index, spot in config.starfish do
 		put(starfish(colors.coral[(index - 1) % 4 + 1]), spot[1], spot[2], kit:between(1.1, 1.5), 180, true)
-	end
-	for _, side in SIDES do
-		kit:build(portal(colors), kit:at(side * 56, 0, -5, 180))
-		kit:light(kit:at(side * 54, 34, -7), colors.cyan, 24, 1.6, true)
 	end
 end
 
@@ -328,30 +342,32 @@ local function ruin(colors: any): { Kit.Piece }
 	}
 end
 
-local function buildLedges(kit: Kit.Kit, colors: any)
+local function buildLedges(kit: Kit.Kit, config: any)
+	local colors = config.colors
 	for _, side in SIDES do
-		local at = kit:ledge(side, 1, -42, 4, 15)
-		kit:build(temple(colors), at)
-		kit:light(at * CFrame.new(0, 5, -1), colors.cyan, 22, 1.6, true)
-		for _, z in { -22, -58 } do
+		for _, z in config.temples do
+			local at = kit:ledge(side, 1, z, 4, 15)
+			kit:build(temple(colors), at)
+			kit:light(at * CFrame.new(0, 5, -1), colors.cyan, 22, 1.6, true)
+		end
+		for _, z in config.ruins do
 			kit:build(ruin(colors), kit:ledge(side, 2, z, 3, 8) * CFrame.Angles(0, math.rad(kit:between(-10, 10)), 0), 1.15)
 		end
-		for _, spot in { { tier = 1, z = -17 }, { tier = 1, z = -78 }, { tier = 2, z = -84 }, { tier = 2, z = -40 } } do
+		for _, spot in config.ledgeCrystals do
 			local at2 = kit:ledge(side, spot.tier, spot.z, 3, 4)
 			kit:build(Props.crystal(colors.crystal, colors.cyan, kit:between(5.5, 8), true), at2 * CFrame.new(0, -0.6, 0))
 		end
 		-- Corais na beira do primeiro degrau.
-		for index, z in { -29, -53, -64, -87 } do
+		for index, z in config.ledgeCorals do
 			kit:build(tubeCoral(kit, colors.coral[(index + side) % 4 + 1], colors.magenta), kit:ledge(side, 1, z, 2.5, 4) * CFrame.new(0, -0.4, 0), 1.1, true)
 		end
-		-- Longe das portas e das quedas d'água.
-		for _, z in if side == -1 then { -12, -22, -38, -47, -60, -75, -84 } else { -12, -17.5, -38, -47, -63, -73, -83 } do
-			local top = kit:ground(side * 62, z) + 0.3
-			kit:build(Props.hanging(kit:pick(colors.weed), kit:between(4.5, 7.5)), kit:at(side * 59.3, top, z, side * 90), 1.25)
+		for _, z in if side == -1 then config.hangingLeft else config.hangingRight do
+			local top = kit:ground(side * 86, z) + 0.3
+			kit:build(Props.hanging(kit:pick(colors.weed), kit:between(4.5, 7.5)), kit:at(side * 83.3, top, z, side * 90), 1.25)
 		end
-		for _, z in { -14, -50, -74 } do
-			local top = kit:ground(side * 68.5, z) + 0.3
-			kit:build(Props.hanging(kit:pick(colors.weed), kit:between(5, 8)), kit:at(side * 65.2, top, z, side * 90), 1.25)
+		for _, z in config.hangingHigh do
+			local top = kit:ground(side * 92.5, z) + 0.3
+			kit:build(Props.hanging(kit:pick(colors.weed), kit:between(5, 8)), kit:at(side * 89.2, top, z, side * 90), 1.25)
 		end
 	end
 end
@@ -494,7 +510,7 @@ local function buildDolphins(kit: Kit.Kit, config: any, pools: { any }, splash: 
 
 	local jumps: { Jump } = {}
 	local nextJump: number, nextWow: number = 0, 0
-	local forward = true
+	local forward, sides, crossings = true, 0, 0
 	local function between(range: { number }): number
 		return kit:between(range[1], range[2])
 	end
@@ -517,7 +533,8 @@ local function buildDolphins(kit: Kit.Kit, config: any, pools: { any }, splash: 
 		})
 	end
 	local function jumpAlongSide(time: number)
-		local first, second = pools[1], pools[2]
+		local route = common.routes[sides % #common.routes + 1]
+		local first, second = pools[route[1]], pools[route[2]]
 		for index = 1, common.together do
 			local x = first.x - 8.5 + (index - 1) * 5
 			local from = kit:at(x, WATER, first.z + 3).Position
@@ -527,10 +544,16 @@ local function buildDolphins(kit: Kit.Kit, config: any, pools: { any }, splash: 
 			end
 			add(index, from, to, common, time, 2, 0)
 		end
+		-- Vai e volta em cada rota.
+		if not forward then
+			sides += 1
+		end
 		forward = not forward
 	end
 	local function jumpOverCorridor(time: number)
-		local first, last = pools[1], pools[3]
+		local route = wow.routes[crossings % #wow.routes + 1]
+		crossings += 1
+		local first, last = pools[route[1]], pools[route[2]]
 		for index = 1, #divers do
 			local lane = index - (#divers + 1) / 2
 			local from = kit:at(first.x - 11, WATER, first.z - lane * 3).Position
@@ -708,12 +731,12 @@ end
 
 -- O cardume segue um circuito e se abre em volta de quem chega perto.
 local function buildSchool(kit: Kit.Kit, school: any, config: any)
-	local side, far = school.side, school.far
+	local side, near, far = school.side, school.near, school.far
 	local function spot(x: number, y: number, z: number): Vector3
 		return kit:at(side * x, y, z).Position
 	end
-	local middle = (far - 9) / 2
-	local path = Path.new({ spot(47, 5, -9), spot(53, 8, middle), spot(47, 6, far), spot(50, 9, far + 4), spot(46, 4, middle), spot(52, 7, -13) }, true)
+	local middle = (far + near) / 2
+	local path = Path.new({ spot(71, 5, near), spot(77, 8, middle), spot(71, 6, far), spot(74, 9, far + 4), spot(70, 4, middle), spot(76, 7, near - 4) }, true)
 	local members = {}
 	for index = 1, school.count do
 		table.insert(members, {
@@ -769,15 +792,15 @@ local function buildGulls(kit: Kit.Kit, config: any)
 	}
 	for index = 1, config.count do
 		local y = 27 + index * 3
-		local width, far = 48 - index * 3, -86 + index * 3
+		local width, far = 72 - index * 3, -138 + index * 3
 		local points = {
-			Vector3.new(-width, y, -14),
+			Vector3.new(-width, y, -20),
 			Vector3.new(-width - 3, if index == 1 then 4 else y + 3, -31), -- a primeira mergulha na poça
-			Vector3.new(-width, y + 2, -62),
-			Vector3.new(-14, y - 2, far),
+			Vector3.new(-width, y + 2, -100),
+			Vector3.new(-20, y - 2, far),
 			Vector3.new(width - 8, y + 3, far + 4),
-			Vector3.new(width, y, -44),
-			Vector3.new(18, y + 4, -12),
+			Vector3.new(width, y, -72),
+			Vector3.new(26, y + 4, -14),
 		}
 		for point, position in points do
 			points[point] = kit:at(position.X, position.Y, position.Z).Position
@@ -827,10 +850,11 @@ local function buildTurtles(kit: Kit.Kit, config: any)
 		{ joint = "backLeft", turn = Vector3.new(0, 0, -16), rate = 0.5, phase = 0.4 },
 		{ joint = "backRight", turn = Vector3.new(0, 0, 16), rate = 0.5, phase = 0.4 },
 	}
-	-- Uma cruza o meio, à vista de quem chega; a outra ronda a parede da esquerda.
+	-- Uma cruza o meio, à vista de quem chega; as outras rondam as paredes.
 	for index, loop in {
-		{ x = -2, y = 17, z = -57, width = 30, depth = 22 },
-		{ x = -53, y = 23, z = -35, width = 4, depth = 24 },
+		{ x = -3, y = 17, z = -85, width = 42, depth = 36 },
+		{ x = -77, y = 23, z = -45, width = 4, depth = 34 },
+		{ x = 77, y = 23, z = -100, width = 4, depth = 34 },
 	} do
 		local points = {}
 		for step = 0, 5 do
@@ -934,7 +958,7 @@ local function buildManta(kit: Kit.Kit, config: any, glow: Color3)
 	local points = {}
 	for step = 0, 7 do
 		local angle = step * math.pi / 4
-		points[step + 1] = kit:at(math.sin(angle) * 34, 31 + math.cos(angle) * 2, -64 + math.sin(angle * 2) * 15).Position
+		points[step + 1] = kit:at(math.sin(angle) * 50, 31 + math.cos(angle) * 2, -98 + math.sin(angle * 2) * 24).Position
 	end
 	Behaviors.circuit(kit, kit:rig(manta(glow), config.size), {
 		points = points,
@@ -968,12 +992,12 @@ local function buildParticles(kit: Kit.Kit, config: any)
 			LightEmission = 0.4,
 		})
 	end
-	bubbles(kit:at(0, 0.5, -45), Vector3.new(114, 1, 86), rates.region, 0.45, 6)
+	bubbles(kit:at(0, 0.5, -Kit.length / 2), Vector3.new(162, 1, 140), rates.region, 0.45, 6)
 	for _, pool in config.pools do
 		bubbles(kit:at(pool.x, 0.3, pool.z), Vector3.new(pool.width * 0.7, 0.2, pool.depth * 0.7), rates.pool, 0.4, 3)
 	end
 	for _, side in SIDES do
-		kit:emitter(kit:at(side * 61, 14, -45), Vector3.new(14, 12, 84), {
+		kit:emitter(kit:at(side * 85, 14, -Kit.length / 2), Vector3.new(14, 12, 138), {
 			Texture = "rbxasset://textures/particles/sparkles_main.dds",
 			Color = ColorSequence.new(Color3.fromRGB(120, 240, 255)),
 			Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.5, 0.7), NumberSequenceKeypoint.new(1, 0) }),
@@ -987,24 +1011,28 @@ end
 
 function Atlantis.build(kit: Kit.Kit, config: any)
 	local colors = config.colors
-	buildFloor(kit, colors)
+	buildFloor(kit, config)
 	for _, pool in config.pools do
 		buildPool(kit, colors, pool)
+		if pool.fall then
+			buildWaterfall(kit, colors, math.sign(pool.x), pool)
+		end
 	end
-	buildWaterfall(kit, colors, -1, config.pools[1])
-	buildWaterfall(kit, colors, 1, config.pools[3])
-	buildFoot(kit, colors)
+	buildPortals(kit, colors)
 	Arches.atlantis(kit, colors, -5)
-	buildLedges(kit, colors)
+	kit:stretches(config, function(part, spots)
+		buildFoot(part, spots)
+		buildLedges(part, spots)
+		part:animals(buildJellyfish, spots.jellyfish)
+		part:animals(buildPuffers, spots.puffers)
+	end)
 
 	kit:animals(buildDolphins, config.dolphins, config.pools, createSplash(kit, colors))
-	kit:animals(buildJellyfish, config.jellyfish)
 	for _, school in config.fish.schools do
 		kit:animals(buildSchool, school, config.fish)
 	end
 	kit:animals(buildGulls, config.gulls)
 	kit:animals(buildTurtles, config.turtles)
-	kit:animals(buildPuffers, config.puffers)
 	kit:animals(buildManta, config.manta, colors.cyan)
 	buildParticles(kit, config)
 end

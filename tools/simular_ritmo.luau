@@ -8,6 +8,10 @@ local Formulas = require("../src/shared/Formulas")
 local RebirthConfig = require("../src/shared/Config/RebirthConfig")
 local RegionConfig = require("../src/shared/Config/RegionConfig")
 local SpeedConfig = require("../src/shared/Config/SpeedConfig")
+local WorldConfig = require("../src/shared/Config/WorldConfig")
+
+-- Do começo da região ao ovo mais perto, e os 30 studs que a zona segura ganhou entre o templo e a linha.
+local EGG_DISTANCE = WorldConfig.guardianOffsetInRegion - WorldConfig.eggRadius + 30
 
 local GAMES, HOURS = 41, 8
 local LAST = #RegionConfig
@@ -215,7 +219,7 @@ local function run(player, seed)
 			if best then
 				table.remove(bestList, bestIndex)
 				target, task = best, "steal"
-				busy = math.ceil(2 * ((best.region - 1) * 90 + 44) / Formulas.walkSpeed(velocidade) + player.extra)
+				busy = math.ceil(2 * ((best.region - 1) * WorldConfig.regionLength + EGG_DISTANCE) / Formulas.walkSpeed(velocidade) + player.extra)
 			else
 				task, busy = "train", 15
 			end

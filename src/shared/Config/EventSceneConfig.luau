@@ -8,7 +8,7 @@ return table.freeze({
 	wallSeconds = 0.9, -- o paredão cai
 	returnSeconds = 1, -- a câmera chega perto do jogador e o jogo volta
 	maxLateSeconds = 2, -- quem recebe o aviso depois disto (acabou de entrar) não vê a cena
-	eye = Vector3.new(0, 13, 56), -- de onde todos assistem; o cipreste do meio da praça fica em Z = 62
+	eye = Vector3.new(0, 13, 80), -- de onde todos assistem; o cipreste do meio da praça fica em Z = 92
 
 	-- O que o paredão mostra.
 	walls = {
@@ -36,7 +36,7 @@ return table.freeze({
 
 	eclipse = {
 		darkSeconds = 2, -- para escurecer
-		center = Vector3.new(0, 278, -360),
+		center = Vector3.new(0, 278, -336),
 		width = 230, -- da lua
 		playOffset = Vector3.new(0, 172, -458), -- da câmera até a lua depois da cena: mais baixa, para aparecer durante o jogo
 		lowerSeconds = 2.5,
@@ -79,7 +79,7 @@ return table.freeze({
 		boltGlow = rgb(255, 190, 50),
 		-- Mesmo formato de EntranceConfig.rift. Dentro dele não há nada: só o brilho do outro lado.
 		rift = {
-			center = Vector3.new(0, 230, -240),
+			center = Vector3.new(0, 230, -216),
 			width = 620,
 			height = 210,
 			columns = 14,
@@ -113,7 +113,7 @@ return table.freeze({
 			throw = { elbow = Vector3.new(56, 0, 0), direction = Vector3.new(-0.42, -0.62, 0.66) },
 		},
 		-- Onde os raios caem no corredor.
-		halfWidth = 52,
-		depths = { 25, 260 },
+		halfWidth = 76,
+		depths = { 25, 300 },
 	},
 })

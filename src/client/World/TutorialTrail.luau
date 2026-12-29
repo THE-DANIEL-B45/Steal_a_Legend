@@ -27,7 +27,7 @@ local FRONT_Z = 17 -- passa entre os dois pedestais
 local TEMPLE_Z = -11
 local STAIRS_BOTTOM, STAIRS_TOP = Vector3.new(0, 0, -6), Vector3.new(0, 3.75, -15)
 -- Entrada do corredor: quem vem das bases da ponta contorna as lojas e o pódio.
-local ENTRANCE_X, ENTRANCE_Z = 48, 14
+local ENTRANCE_X, ENTRANCE_Z = 72, 14
 
 local TutorialTrail = {}
 

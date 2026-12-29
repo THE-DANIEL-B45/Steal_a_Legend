@@ -24,27 +24,30 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Praça (largura × profundidade) | 328 × 135 | O maior templo termina uns 3 studs antes da parede |
+| Praça (largura × profundidade) | 376 × 165 (era 328 × 135) | O maior templo termina uns 3 studs antes da parede |
 | Tamanho do templo e do pátio (`templeScale`) | 1,25x o arquivo da artista; slots e esteira ficam em 1x | Pedido dos jogadores [TESTAR] |
 | Largura da base de cada jogador | 32,5 | 26 do arquivo × 1,25 |
-| Centro das bases | 78,25 da linha segura, com o pátio começando em 40 | Provisório |
-| Largura do corredor | 120 | Pedido do dono (era 80) [TESTAR] |
-| Comprimento de cada região | 90 | Provisório |
-| Espaço entre bases vizinhas, de centro a centro | 40 | Provisório |
+| Centro das bases | 108,25 da linha segura, com o pátio começando em 70 (era 40): espaço livre para lojas | Pedido do dono (29/12/2026) [TESTAR] |
+| Largura do corredor | 168 | Pedido do dono, 40% a mais (era 120) (29/12/2026) [TESTAR] |
+| Comprimento de cada região | 144 | Pedido do dono, 60% a mais (era 90) (29/12/2026) [TESTAR] |
+| Trecho de enfeites (`decorLength`) | 90, repetido até o fim da região (`shared/Stretches`) | Pedido do dono: replicar a decoração que já existe |
+| Espaço entre bases vizinhas, de centro a centro | 46 (era 40) | Provisório |
 | Altura da parede da noite | 30 | Provisório |
-| Distância do meio do corredor ao guardião | 30 | Acompanha a largura do corredor [TESTAR] |
-| Distância do começo da região ao guardião | 58 | Provisório |
+| Distância do meio do corredor ao guardião | 42 | Acompanha a largura do corredor [TESTAR] |
+| Distância do começo da região ao guardião | 90 (era 58) | Provisório |
 | Distância do guardião a cada ovo | 14, em arco de 200° na frente e nos lados | Provisório |
-| Espaço livre atrás do guardião | 25 | Provisório |
-| Distância da linha segura aos ovos da região 1 | 45 a 60, lado esquerdo | Provisório |
-| Distância da linha segura aos ovos da região 2 | 135 a 150, lado direito | Provisório |
-| Distância da linha segura aos ovos da região 3 | 225 a 240, lado esquerdo | Provisório |
-| Distância da linha segura aos ovos da região 4 | 315 a 330, lado direito | Provisório |
-| Distância da linha segura aos ovos da região 5 | 405 a 420, lado esquerdo | Provisório |
-| Distância da linha segura aos ovos da região 6 | 495 a 510, lado direito | Provisório |
-| Distância da linha segura aos ovos da região 7 | 585 a 600, lado esquerdo | Provisório |
+| Espaço livre atrás do guardião | 54 | Provisório |
+| Distância da linha segura aos ovos da região 1 | 76 a 92, lado esquerdo | Provisório |
+| Distância da linha segura aos ovos da região 2 | 220 a 236, lado direito | Provisório |
+| Distância da linha segura aos ovos da região 3 | 364 a 380, lado esquerdo | Provisório |
+| Distância da linha segura aos ovos da região 4 | 508 a 524, lado direito | Provisório |
+| Distância da linha segura aos ovos da região 5 | 652 a 668, lado esquerdo | Provisório |
+| Distância da linha segura aos ovos da região 6 | 796 a 812, lado direito | Provisório |
+| Distância da linha segura aos ovos da região 7 | 940 a 956, lado esquerdo | Provisório |
 
-Com 7 regiões de 90 studs e movimento de 5x, ir e voltar pelo corredor inteiro leva cerca de 16 s, abaixo da meta de 1 minuto do GDD, que está marcada como [TESTAR].
+Medido no Studio: do ovo mais distante da região 1, andando a 16 studs/s, a fuga até a linha leva 6 s.
+
+Com 7 regiões de 144 studs e movimento de 5x, ir e voltar pelo corredor inteiro leva cerca de 25 s, abaixo da meta de 1 minuto do GDD, que está marcada como [TESTAR].
 
 ## 3. Regiões (`RegionConfig`)
 
@@ -608,26 +611,26 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 | Contador em destaque | últimos 30 s | Provisório |
 | Cena de abertura da Fúria e do Eclipse | 14 s, mais 0,9 s do paredão caindo e 1 s da câmera voltando | [TESTAR] |
 | Noite que cairia na Fúria ou no Eclipse | 30 s depois do fim (`nightGapSeconds`) | Dono [TESTAR] |
-| Óleo da lanterna | dura 11,5 s; enche em 0,8 s | Medido [TESTAR] |
-| Postes de óleo | X = 12, Z = -104 (região 2) e X = -16, Z = -290 (região 4), a 24 studs ou mais de qualquer caixote; alcance de 10 studs | Medido [TESTAR] |
+| Óleo da lanterna | dura 15,5 s (era 11,5; o corredor cresceu); enche em 0,8 s | Medido [TESTAR] |
+| Postes de óleo | X = 17, Z = -202 (região 2) e X = -22, Z = -486 (região 4), a 24 studs ou mais de qualquer caixote; alcance de 10 studs | Medido [TESTAR] |
 | Vampiros | 2 por região, até 3 atrás do mesmo jogador, visão de 75 studs | [TESTAR] |
 | Vampiro: velocidade | 7 passeando; perseguindo, 1,15x a do jogador, no mínimo 18,5 studs por segundo | [TESTAR] |
 | Vampiro: susto | a 12 studs da lanterna; recua 16 studs por 1,5 s | [TESTAR] |
 | Vampiro: pancada | a 3,5 studs; acerta em 0,3 s; renasce 2 s depois | [TESTAR] |
 
-Óleo que sobra ao voltar à luz com o ovo mais distante de cada região, na Velocidade esperada (`walkPoints`), jogando perfeito. "Medido" é no Studio, em 28/12/2026, com os guardiões parados; as regiões 2 a 6 só têm a conta, porque os postes mudaram de lugar depois. `tests/run.luau` confere que nunca fica abaixo de 2 s.
+Óleo que sobra ao voltar à luz com o ovo mais distante de cada região, na Velocidade esperada (`walkPoints`), jogando perfeito. Só a conta: o corredor cresceu em 29/12/2026 e falta medir de novo no Studio. `tests/run.luau` confere que nunca fica abaixo de 2 s.
 
-| Região | Velocidade | Usa poste | Conta | Medido |
-|---|---|---|---|---|
-| 1 | 16 studs/s | não | 2,4 s | 2,3 s |
-| 2 | 24 | 1º | 6,1 s | |
-| 3 | 32 | 2º | 6,4 s | |
-| 4 | 43,2 | 2º | 7,1 s | |
-| 5 | 54,4 | 2º | 5,5 s | |
-| 6 | 67,2 | 2º | 3,5 s | |
-| 7 | 80 | 2º | 2,5 s | 2,3 s |
+| Região | Velocidade | Usa poste | Conta |
+|---|---|---|---|
+| 1 | 16 studs/s | não | 2,4 s |
+| 2 | 24 | 1º | 10,5 s |
+| 3 | 32 | 1º | 2,5 s |
+| 4 | 43,2 | 2º | 10,4 s |
+| 5 | 54,4 | 2º | 7,5 s |
+| 6 | 67,2 | 2º | 4,3 s |
+| 7 | 80 | 2º | 2,4 s |
 
-As regiões 2 a 5 sobram mais porque os postes ficam perto delas: o dono preferiu os postes no meio do corredor.
+As regiões 2, 4 e 5 sobram mais porque os postes ficam perto delas: o dono preferiu os postes no meio do corredor.
 
 Avisos grandes na tela (`AnnouncementConfig`) [TESTAR]: até 5 ovos com modificador depois da noite, por 7 s (no celular deitado, um de cada vez, 1,8 s cada: `shortEggSeconds`); faixa da região por 3 s, com texto de 32 (`Announcements`); emoji e cores de cada região.
 

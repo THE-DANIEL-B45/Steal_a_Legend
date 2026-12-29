@@ -1,21 +1,22 @@
 --!strict
 -- Forja Vulcânica: tudo o que se ajusta neste lugar, do penhasco aos bichos. Quem desenha é client/Life/Places/Forge. Tudo [TESTAR].
--- Posições: x de -60 (esquerda) a 60 e z de 0 (entrada) a -90 (fundo). `side`: -1 esquerda, 1 direita.
+-- Posições: x de -84 (esquerda) a 84 e z de 0 (entrada) a -90 (fundo). `side`: -1 esquerda, 1 direita.
 local rgb = Color3.fromRGB
 
 return {
 	cliff = {
+		seam = -80, -- shared/Stretches
 		floor = rgb(50, 36, 40),
 		patches = false, -- o chão tem lajes
 		footChance = 0, -- o pé da parede é dos enfeites de client/Life
 		clear = { -- sem plantas em volta: a partir da entrada da região
-			{ x = -67, z = -36, radius = 14 }, -- vulcões
-			{ x = 67, z = -36, radius = 14 },
-			{ x = -80, z = -70, radius = 11 }, -- fornalhas
-			{ x = 80, z = -70, radius = 11 },
-			{ x = 80, z = -45, radius = 13 }, -- tartaruga-vulcão
-			{ x = -62, z = -60, radius = 5 }, -- toupeiras
-			{ x = 62, z = -60, radius = 5 },
+			{ x = -91, z = -36, radius = 14 }, -- vulcões
+			{ x = 91, z = -36, radius = 14 },
+			{ x = -104, z = -70, radius = 11 }, -- fornalhas
+			{ x = 104, z = -70, radius = 11 },
+			{ x = 104, z = -43, radius = 13 }, -- tartaruga-vulcão
+			{ x = -86, z = -60, radius = 5 }, -- toupeiras
+			{ x = 86, z = -60, radius = 5 },
 		},
 		rock = { rgb(96, 50, 48), rgb(78, 42, 47), rgb(112, 58, 50) },
 		stone = rgb(50, 38, 50),
@@ -24,6 +25,32 @@ return {
 		trees = { "spike", "spike", "ember" },
 		bushes = { "ember", "rock", "spike" },
 		leaves = { rgb(230, 84, 10), rgb(216, 66, 6), rgb(236, 120, 16) },
+	},
+
+	-- Onde está o z de cada enfeite que se repete no segundo trecho (shared/Stretches).
+	stretches = {
+		pebbles = 2,
+		cracks = 2,
+		lamps = 2,
+		doors = 2,
+		anvils = 2,
+		weapons = 2,
+		crystals = 3,
+		ledgeCrystals = 3,
+		trees = 3,
+		needles = 3,
+		basalt = 3,
+		chains = 2,
+		cauldrons = 2,
+		trickles = 2,
+		volcano = "z",
+		furnaceZ = "self",
+		pool = "z",
+		["crabs.areas"] = 2,
+		["moths.spots"] = 3,
+		["birds.perches"] = 2,
+		["armadillos.tracks"] = 2,
+		["moles.spots"] = 2,
 	},
 
 	colors = {
@@ -55,12 +82,16 @@ return {
 		width = 7,
 		core = 4.2, -- largura da parte clara
 		speed = 3.2, -- studs por segundo
-		plates = 8, -- placas claras em cada rio
+		plates = 13, -- placas claras em cada rio
 		-- x do meio do rio, a cada 9 studs a partir da entrada.
-		{ -46, -44, -42, -45, -49, -52, -52, -51, -48, -45, -44 },
-		{ 46, 43, 40, 37, 40, 44, 42, 38, 42, 46, 45 },
+		{ -70, -68, -66, -69, -73, -76, -76, -75, -72, -69, -73, -76, -76, -75, -72, -69, -68 },
+		{ 70, 67, 64, 61, 64, 68, 66, 62, 66, 61, 64, 68, 66, 62, 66, 70, 69 },
 	},
 	pulse = { rate = 0.35, wave = 24 }, -- clarão que corre na lava: vezes por segundo e studs entre dois
+
+	-- Chão: { x, z }
+	pebbles = { { -13, -17 }, { 41, -8 }, { -42, -20 }, { 17, -52 }, { -8, -66 }, { 39, -79 }, { -46, -84 } },
+	cracks = { { -29, -14 }, { 34, -22 }, { -36, -31 }, { 29, -47 }, { 38, -66 }, { -28, -80 }, { 22, -83 } },
 
 	-- Enfeites do rodapé (x positivo) e dos degraus: { side, z, ... }
 	lamps = { { -1, -13 }, { -1, -43 }, { -1, -64 }, { -1, -86 }, { 1, -14 }, { 1, -43 }, { 1, -63 }, { 1, -85 } },
@@ -68,12 +99,12 @@ return {
 	anvils = { { -1, -19 }, { 1, -57 } },
 	weapons = { { -1, -70 }, { 1, -68 } },
 	crystals = { -- side, x, z, altura, obsidiana?
-		{ -1, 55, -31, 5 },
-		{ -1, 57, -57, 6, true },
-		{ -1, 55.5, -82, 6 },
-		{ 1, 55.5, -9, 6 },
-		{ 1, 56.5, -31, 4.5, true },
-		{ 1, 55.5, -79, 6 },
+		{ -1, 79, -31, 5 },
+		{ -1, 81, -57, 6, true },
+		{ -1, 79.5, -82, 6 },
+		{ 1, 79.5, -9, 6 },
+		{ 1, 80.5, -31, 4.5, true },
+		{ 1, 79.5, -79, 6 },
 	},
 	ledgeCrystals = { -- side, degrau, z, altura, obsidiana?
 		{ -1, 1, -17, 7 },
@@ -96,7 +127,7 @@ return {
 		{ 1, 2, -82, 1.3 },
 	},
 	needles = { { -1, 1, -8 }, { -1, 1, -88 }, { 1, 1, -88 }, { 1, 2, -50 }, { -1, 2, -88 }, { 1, 2, -74 } },
-	basalt = { { -1, 57, -7.5 }, { -1, 57, -46 }, { -1, 57, -89 }, { 1, 57.5, -19 }, { 1, 57, -46 }, { 1, 56.5, -88.5 } },
+	basalt = { { -1, 81, -7.5 }, { -1, 81, -46 }, { -1, 81, -89 }, { 1, 81.5, -19 }, { 1, 81, -46 }, { 1, 80.5, -88.5 } },
 	chains = { { -1, -20 }, { -1, -57 }, { -1, -70 }, { 1, -10 }, { 1, -56 }, { 1, -67 }, { 1, -80 } },
 	cauldrons = { { -1, -56 }, { -1, -86 }, { 1, -56 }, { 1, -86 } }, -- side, z
 	trickles = { { -1, -72 }, { 1, -72 } }, -- fios de lava entre os degraus
@@ -107,7 +138,7 @@ return {
 		every = { 1.2, 3 }, -- segundos entre a queda e o próximo lançamento
 		seconds = 1.8, -- de voo
 		height = { 8, 12 }, -- acima da boca
-		x = { 53, 58 }, -- onde caem: sempre junto da parede
+		x = { 77, 82 }, -- onde caem: sempre junto da parede
 		spread = 13, -- studs para cada lado do vulcão
 		colors = { rgb(255, 176, 30), rgb(255, 140, 16), rgb(244, 96, 8), rgb(214, 60, 8) }, -- a bola e o rastro
 	},
@@ -121,21 +152,21 @@ return {
 		flee = { distance = 11, speed = 26 },
 		pause = { 1, 4 },
 		areas = { -- x, z, largura e comprimento de onde cada um anda
-			{ -52, -20, 5, 18 },
-			{ -52, -83, 5, 11 },
-			{ 50.5, -48, 7, 16 },
-			{ 51, -80, 6, 14 },
+			{ -76, -20, 5, 18 },
+			{ -76, -83, 5, 11 },
+			{ 74.5, -48, 7, 16 },
+			{ 75, -80, 6, 14 },
 		},
 		shell = rgb(92, 58, 72),
 		claw = rgb(206, 78, 44),
 	},
-	pool = { x = 51, z = -24 },
+	pool = { x = 75, z = -24 },
 	fish = { count = 4, scale = 1.5, height = 7, seconds = 1.15, every = { 2.5, 7 } },
 	moths = {
 		perGroup = 3,
 		scale = 1.6,
 		speed = 6,
-		spots = { { 54, 8.5, -14 }, { -54, 8.5, -13 }, { 54, 8.5, -63 } }, -- em volta dos postes
+		spots = { { 78, 8.5, -14 }, { -78, 8.5, -13 }, { 78, 8.5, -63 } }, -- em volta dos postes
 	},
 	birds = {
 		count = 3,
@@ -151,7 +182,7 @@ return {
 		roll = 24,
 		distance = 11, -- o jogador mais perto que isto: vira bola e rola para longe
 		every = { 7, 14 }, -- de vez em quando rola sem susto
-		tracks = { { 52, -52, -74 }, { -53, -8, -30 } }, -- x, e z de uma ponta à outra
+		tracks = { { 76, -52, -74 }, { -77, -8, -30 } }, -- x, e z de uma ponta à outra
 	},
 	moles = {
 		scale = 1.7,
@@ -160,14 +191,14 @@ return {
 		spots = { { -1, -60 }, { 1, -60 } },
 	},
 	turtle = {
-		x = 92,
+		x = 116,
 		y = 38.5,
-		z = -45,
+		z = -97,
 		scale = 1.1,
 		rise = 9,
 		every = { 30, 50 }, -- segundos entre uma erupção e outra
 		first = 10,
 		seconds = 4, -- de erupção
 	},
-	embers = 40, -- brasas por segundo na região toda
+	embers = 90, -- brasas por segundo na região toda
 }

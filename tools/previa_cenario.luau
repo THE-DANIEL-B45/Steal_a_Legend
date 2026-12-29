@@ -64,6 +64,9 @@ root.Name = "Previa_" .. PLACE
 root.Archivable = false
 root.Parent = workspace
 
+local WorldConfig = require(RS.Shared.Config.WorldConfig:Clone())
+local WIDTH, LENGTH = WorldConfig.corridorWidth, WorldConfig.regionLength
+local Stretches = require(RS.Shared.Stretches)
 local config = require(RS.Shared.Config.Places[PLACE]:Clone())
 local life = ClientLife:Clone()
 local Kit = require(life.Kit)
@@ -84,19 +87,24 @@ if theme and nearZ <= 0 then
 	World.Cliffs:Clone().Parent = folder
 	World.Flora:Clone().Parent = folder
 	local Cliffs = require(folder.Cliffs)
-	box("Floor", Vector3.new(120, 2, 90), Vector3.new(0, -1, nearZ - 45), theme.floor)
+	box("Floor", Vector3.new(WIDTH, 2, LENGTH), Vector3.new(0, -1, nearZ - LENGTH / 2), theme.floor)
 	local clear = {}
 	for _, spot in theme.clear or {} do
-		table.insert(clear, { position = Vector3.new(spot.x, 0, nearZ + spot.z), radius = spot.radius, ledges = true })
+		for stretch = 1, Stretches.count do
+			if Stretches.has(stretch, theme.seam, spot.z) then
+				local z = nearZ + spot.z + Stretches.getShift(stretch)
+				table.insert(clear, { position = Vector3.new(spot.x, 0, z), radius = spot.radius, ledges = true })
+			end
+		end
 	end
 	for _, side in { -1, 1 } do
-		local foot = Vector3.new(side * 60, 0, nearZ - 45)
-		Cliffs.build(root, "Cliff", CFrame.lookAt(foot, foot - Vector3.xAxis * side), 90, theme, clear)
+		local foot = Vector3.new(side * WIDTH / 2, 0, nearZ - LENGTH / 2)
+		Cliffs.build(root, "Cliff", CFrame.lookAt(foot, foot - Vector3.xAxis * side), LENGTH, theme, clear)
 	end
 	Kit.readTops(Cliffs.encodeTops())
 	-- Bonecos: guardião, ovos e um jogador, só para conferir o espaço.
-	local region = -nearZ / 90 + 1
-	local guardian = CFrame.new(if region % 2 == 1 then -30 else 30, 0, nearZ - 58)
+	local region = -nearZ / LENGTH + 1
+	local guardian = CFrame.new(WorldConfig.guardianSideOffset * (if region % 2 == 1 then -1 else 1), 0, nearZ - WorldConfig.guardianOffsetInRegion)
 	box("Guardian", Vector3.new(8, 14, 6), guardian.Position + Vector3.yAxis * 7, Color3.fromRGB(150, 150, 150)).Transparency = 0.5
 	for index = 0, 5 do
 		local spot = guardian * CFrame.Angles(0, math.rad((index / 5 - 0.5) * 200), 0) * CFrame.new(0, 0, 14)

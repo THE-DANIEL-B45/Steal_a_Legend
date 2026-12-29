@@ -33,10 +33,10 @@ return table.freeze({
 		-- Óleo e postes saem de uma conta: com a Velocidade esperada em cada região (SpeedConfig.walkPoints), quem joga
 		-- perfeito busca o ovo mais distante e volta à luz com 2 s ou mais de sobra. Na região 1, sem usar poste.
 		-- Ao mudar velocidades, ninhos ou postes, rode os testes (tests/run.luau). [TESTAR]
-		oilSeconds = 11.5,
+		oilSeconds = 15.5,
 		refillSeconds = 0.8, -- [TESTAR] para encher, na zona segura ou em um poste
 		-- Perto do meio do corredor, na 2ª e na 4ª região, um de cada lado. Pedido do dono.
-		lamps = { { x = 12, z = -104 }, { x = -16, z = -290 } },
+		lamps = { { x = 17, z = -202 }, { x = -22, z = -486 } },
 		lampDistance = 10, -- [TESTAR] do poste até onde ele enche a lanterna e assusta os vampiros
 
 		vampiresPerRegion = 2, -- [TESTAR]

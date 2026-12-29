@@ -5,7 +5,7 @@
 local rgb = Color3.fromRGB
 
 return {
-	limits = { near = 330, far = -720 }, -- z do mundo em que as travessias podem passar
+	limits = { near = 330, far = -1160 }, -- z do mundo em que as travessias podem passar
 	dark = 0.35, -- escuridão (0 a 1) em que quem é do dia para de sair e os da noite começam
 
 	-- Duas filas: em cada uma, um grupo atravessa por vez, na ordem, com `pause` segundos de céu vazio entre eles.
@@ -103,7 +103,7 @@ return {
 	eagle = {
 		scale = 1.7,
 		speed = 22,
-		center = Vector3.new(0, 88, -185),
+		center = Vector3.new(0, 88, -260),
 		radius = 58,
 		body = rgb(125, 75, 35),
 		wing = rgb(155, 98, 45),
@@ -124,8 +124,8 @@ return {
 		-- Posição no mundo e tamanho.
 		flock = {
 			{ position = Vector3.new(-110, 155, -330), scale = 3 },
-			{ position = Vector3.new(150, 220, -610), scale = 4 },
-			{ position = Vector3.new(-60, 195, -760), scale = 5 },
+			{ position = Vector3.new(150, 220, -900), scale = 4 },
+			{ position = Vector3.new(-60, 195, -1240), scale = 5 },
 			{ position = Vector3.new(30, 140, 290), scale = 3.2 },
 		},
 	},
@@ -145,16 +145,16 @@ return {
 		tail = rgb(120, 60, 230),
 	},
 	constellations = { -- só à noite, bem acima do paredão
-		z = -540,
-		scale = 1.75,
+		z = -864,
+		scale = 2.8,
 		star = rgb(120, 180, 255),
 		line = rgb(50, 95, 235),
 		lineAlpha = 0.2,
 		-- Estrelas em x e y a partir do meio da figura; linhas pelo número das estrelas.
 		figures = {
 			{ -- Lira de Orfeu
-				x = -200,
-				y = 270,
+				x = -320,
+				y = 432,
 				stars = {
 					{ 0, -34 }, { -20, -16 }, { -25, 10 }, { -14, 36 }, { 20, -16 }, { 25, 10 }, { 14, 36 }, { 0, 10 },
 				},
@@ -162,15 +162,15 @@ return {
 			},
 			{ -- Leão de Nemeia
 				x = 0,
-				y = 305,
+				y = 488,
 				stars = {
 					{ -48, 10 }, { -34, 32 }, { -22, 6 }, { 8, 12 }, { 34, 14 }, { 54, 38 }, { 32, -26 }, { -20, -28 },
 				},
 				lines = { { 1, 2 }, { 2, 3 }, { 1, 3 }, { 3, 4 }, { 4, 5 }, { 5, 6 }, { 5, 7 }, { 3, 8 } },
 			},
 			{ -- Escorpião de Ártemis
-				x = 200,
-				y = 270,
+				x = 320,
+				y = 432,
 				stars = {
 					{ -46, 28 }, { -46, -4 }, { -24, 10 }, { -2, 0 }, { 16, -18 }, { 36, -18 }, { 48, 4 }, { 34, 24 },
 				},

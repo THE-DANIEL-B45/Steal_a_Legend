@@ -7,7 +7,7 @@ local Props = require(script.Parent.Parent:WaitForChild("Props"))
 
 local piece = Kit.piece
 local rgb = Color3.fromRGB
-local LENGTH = 90
+local LENGTH = Kit.length
 local SEGMENT = 4.5 -- comprimento de cada trecho dos rios
 local CIRCLE = "rbxasset://textures/whiteCircle.png"
 local SMOKE = "rbxasset://textures/particles/smoke_main.dds"
@@ -72,15 +72,21 @@ end
 ---------------------------------------------------------------- chão
 
 local function buildSlabs(kit: Kit.Kit, colors: any)
-	for row = 1, 6 do
-		for column = -2, 2 do
+	local rows = 10
+	local length = LENGTH / rows
+	for row = 1, rows do
+		for column = -4, 4 do
 			kit:build(
-				{ piece(13.4, 0.12, 14.3, 0, 0, 0, kit:pick(colors.slabs)) },
-				kit:at(column * 14, if (row + column) % 2 == 0 then 0 else -0.02, -(row - 0.5) * 15)
+				{ piece(13.4, 0.12, length - 0.7, 0, 0, 0, kit:pick(colors.slabs)) },
+				kit:at(column * 14, if (row + column) % 2 == 0 then 0 else -0.02, -(row - 0.5) * length)
 			)
 		end
 	end
-	for _, spot in { { -9, -17 }, { 29, -8 }, { -30, -20 }, { 12, -52 }, { -6, -66 }, { 28, -79 }, { -33, -84 } } do
+end
+
+local function buildFloorDetails(kit: Kit.Kit, config: any)
+	local colors = config.colors
+	for _, spot in config.pebbles do
 		kit:build(Props.pebbles(kit:pick({ colors.basalt, colors.basaltLight })), kit:at(spot[1], 0, spot[2], kit:between(0, 360)), 1, true)
 	end
 	local function crack(x: number, z: number)
@@ -89,7 +95,7 @@ local function buildSlabs(kit: Kit.Kit, colors: any)
 			piece(2, 0.18, 0.26, 1.9, 0, -0.62, colors.lava, { neon = true, turn = Vector3.new(0, 40, 0) }),
 		}, kit:at(x, 0, z, kit:between(0, 360)), kit:between(0.8, 1.4), true)
 	end
-	for _, spot in { { -21, -14 }, { 24, -22 }, { -26, -31 }, { 21, -47 }, { 27, -66 }, { -20, -80 }, { 16, -83 } } do
+	for _, spot in config.cracks do
 		crack(spot[1], spot[2])
 	end
 end
@@ -189,7 +195,7 @@ end
 ---------------------------------------------------------------- enfeites
 
 local function buildPortal(kit: Kit.Kit, colors: any, side: number)
-	local base = kit:at(side * 56.3, 0, -5)
+	local base = kit:at(side * 80.3, 0, -5)
 	local pieces = {
 		piece(6.4, 3, 6.4, 0, 1.5, 0, colors.basaltLight),
 		piece(4.4, 10, 4.4, 0, 7, 0, colors.basalt, { turn = Vector3.new(0, 6, 0) }),
@@ -235,7 +241,7 @@ local function buildLamps(kit: Kit.Kit, config: any)
 	local colors = config.colors
 	local glass = {}
 	for index, spot in config.lamps do
-		local cframe = atWall(kit, spot[1], 57, spot[2])
+		local cframe = atWall(kit, spot[1], 81, spot[2])
 		local parts = kit:build(Props.lamp(colors.iron, colors.gold, colors.glass), cframe)
 		table.insert(glass, parts[#parts])
 		if index == 2 or index == 7 then
@@ -251,7 +257,7 @@ local function buildDoors(kit: Kit.Kit, config: any)
 		local pieces = Props.door(colors.brick, colors.lavaHot, true)
 		table.insert(pieces, piece(2.8, 0.5, 0.2, 0, 1, 0.05, colors.lava, { neon = true }))
 		table.insert(pieces, piece(1.6, 1, 2.9, 0, 7.4, 0.62, colors.brickDark))
-		kit:build(pieces, atWall(kit, spot[1], 59.2, spot[2]), 1.1)
+		kit:build(pieces, atWall(kit, spot[1], 83.2, spot[2]), 1.1)
 	end
 end
 
@@ -357,7 +363,7 @@ end
 local function buildTrickle(kit: Kit.Kit, colors: any, side: number, z: number, flows: { Flow })
 	local top, bottom = kit:ledge(side, 2, z, 1.5).Position.Y, kit:ledge(side, 1, z, 3).Position.Y
 	local height = top - bottom + 0.4
-	local base = kit:at(side * 66.4, bottom, z, side * 90)
+	local base = kit:at(side * 90.4, bottom, z, side * 90)
 	local parts = kit:build({
 		piece(2.6, height, 2.4, 0, height / 2, 0, colors.lava, { neon = true }),
 		piece(1, height * 0.8, 2.6, -1.5, height * 0.6, 0, colors.crust, { neon = true }),
@@ -494,7 +500,7 @@ end
 -- A lava do vulcão desce a parede e cai numa poça.
 local function buildLavafall(kit: Kit.Kit, config: any, side: number, flows: { Flow })
 	local colors, z = config.colors, config.volcano.z
-	local base = atWall(kit, side, 59.4, z)
+	local base = atWall(kit, side, 83.4, z)
 	local parts = kit:build({
 		piece(5, 14.6, 1.6, 0, 7.2, 0.1, colors.lava, { neon = true }),
 		piece(1.4, 14.2, 1.8, -2.9, 7, 0.2, colors.crust, { neon = true }),
@@ -712,7 +718,7 @@ local function addBirds(kit: Kit.Kit, config: any)
 	end
 	local half = #perches / 2 -- a primeira metade fica na esquerda
 	local design = birdDesign(config.colors)
-	for number = 1, birds.count do
+	for number = 1, math.min(birds.count, half) do -- sempre sobra poleiro livre
 		local rig = kit:rig(design, birds.scale * kit:between(0.9, 1.1))
 		local here = number * 2 - 1
 		local goal: number? = nil
@@ -1036,62 +1042,87 @@ function Forge.build(kit: Kit.Kit, config: any)
 	buildRivers(kit, config, flows)
 	buildSeal(kit, colors)
 	Arches.forge(kit, colors, -5)
-	buildPool(kit, config, flows)
 	for _, side in { -1, 1 } do
 		buildPortal(kit, colors, side)
-		runFireballs(kit, config, side, buildVolcano(kit, config, side, flows))
-		buildLavafall(kit, config, side, flows)
-		local furnace = buildFurnace(kit, config, side, flows)
-		if side < 0 then
-			kit:emitter(furnace * CFrame.new(-3.4, 21.4, 1.4), Vector3.new(1.6, 0.3, 1.6), {
-				Texture = FIRE,
-				LightEmission = 0.8,
-				Size = NumberSequence.new(3, 0.5),
-				Transparency = fade(0.3),
-				Lifetime = NumberRange.new(0.8, 1.4),
-				Speed = NumberRange.new(4, 6),
-				Rate = 6,
-			})
-		end
 	end
+	local strike = sparks(kit, kit:at(0, -20, -LENGTH / 2), 0.5, 12)
+	kit:stretches(config, function(part, spots)
+		buildFloorDetails(part, spots)
+		if spots.pool then
+			buildPool(part, spots, flows)
+			part:animals(addFish, spots)
+		end
+		for _, side in { -1, 1 } do
+			runFireballs(part, spots, side, buildVolcano(part, spots, side, flows))
+			buildLavafall(part, spots, side, flows)
+			local furnace = buildFurnace(part, spots, side, flows)
+			if side < 0 then
+				part:emitter(furnace * CFrame.new(-3.4, 21.4, 1.4), Vector3.new(1.6, 0.3, 1.6), {
+					Texture = FIRE,
+					LightEmission = 0.8,
+					Size = NumberSequence.new(3, 0.5),
+					Transparency = fade(0.3),
+					Lifetime = NumberRange.new(0.8, 1.4),
+					Speed = NumberRange.new(4, 6),
+					Rate = 6,
+				})
+			end
+		end
+
+		buildLamps(part, spots)
+		buildDoors(part, spots)
+		for _, spot in spots.anvils do
+			buildAnvil(part, colors, atWall(part, spot[1], 79.8, spot[2]) * CFrame.Angles(0, 0.3, 0))
+		end
+		for _, spot in spots.weapons do
+			buildWeapons(part, colors, atWall(part, spot[1], 80, spot[2]))
+		end
+		for _, spot in spots.crystals do
+			buildCrystal(part, colors, atWall(part, spot[1], spot[2], spot[3]), spot[4], spot[5])
+		end
+		for _, spot in spots.ledgeCrystals do
+			buildCrystal(part, colors, part:ledge(spot[1], spot[2], spot[3], 2.6, 4), spot[4], spot[5])
+		end
+		for _, spot in spots.trees do
+			buildTree(part, colors, part:ledge(spot[1], spot[2], spot[3], 3.4, 3), spot[4])
+		end
+		for _, spot in spots.needles do
+			buildNeedle(part, colors, part:ledge(spot[1], spot[2], spot[3], 3, 3))
+		end
+		for _, spot in spots.basalt do
+			buildBasalt(part, colors, atWall(part, spot[1], spot[2], spot[3]))
+		end
+		for _, spot in spots.chains do
+			buildChain(part, colors, atWall(part, spot[1], 83, spot[2]) + Vector3.yAxis * 12.6)
+		end
+
+		for _, spot in spots.cauldrons do
+			local ledge = part:ledge(spot[1], 2, spot[2], 1.5)
+			buildCauldron(part, colors, ledge * CFrame.new(0, 0, -3.9))
+		end
+		for _, spot in spots.trickles do
+			buildTrickle(part, colors, spot[1], spot[2], flows)
+		end
+
+		for _, area in spots.crabs.areas do
+			part:animals(addCrab, spots, area)
+		end
+		for _, spot in spots.moths.spots do
+			for index = 1, spots.moths.perGroup do
+				part:animals(addMoth, spots, spot, index)
+			end
+		end
+		part:animals(addBirds, spots)
+		for _, track in spots.armadillos.tracks do
+			part:animals(addArmadillo, spots, track)
+		end
+		for _, spot in spots.moles.spots do
+			part:animals(addMole, spots, spot[1], spot[2], strike)
+		end
+	end)
 	runLava(kit, config, flows)
 
-	buildLamps(kit, config)
-	buildDoors(kit, config)
-	for _, spot in config.anvils do
-		buildAnvil(kit, colors, atWall(kit, spot[1], 55.8, spot[2]) * CFrame.Angles(0, 0.3, 0))
-	end
-	for _, spot in config.weapons do
-		buildWeapons(kit, colors, atWall(kit, spot[1], 56, spot[2]))
-	end
-	for _, spot in config.crystals do
-		buildCrystal(kit, colors, atWall(kit, spot[1], spot[2], spot[3]), spot[4], spot[5])
-	end
-	for _, spot in config.ledgeCrystals do
-		buildCrystal(kit, colors, kit:ledge(spot[1], spot[2], spot[3], 2.6, 4), spot[4], spot[5])
-	end
-	for _, spot in config.trees do
-		buildTree(kit, colors, kit:ledge(spot[1], spot[2], spot[3], 3.4, 3), spot[4])
-	end
-	for _, spot in config.needles do
-		buildNeedle(kit, colors, kit:ledge(spot[1], spot[2], spot[3], 3, 3))
-	end
-	for _, spot in config.basalt do
-		buildBasalt(kit, colors, atWall(kit, spot[1], spot[2], spot[3]))
-	end
-	for _, spot in config.chains do
-		buildChain(kit, colors, atWall(kit, spot[1], 59, spot[2]) + Vector3.yAxis * 12.6)
-	end
-
-	for _, spot in config.cauldrons do
-		local ledge = kit:ledge(spot[1], 2, spot[2], 1.5)
-		buildCauldron(kit, colors, ledge * CFrame.new(0, 0, -3.9))
-	end
-	for _, spot in config.trickles do
-		buildTrickle(kit, colors, spot[1], spot[2], flows)
-	end
-
-	kit:emitter(kit:at(0, 0.5, -LENGTH / 2), Vector3.new(114, 1, 86), {
+	kit:emitter(kit:at(0, 0.5, -LENGTH / 2), Vector3.new(162, 1, 140), {
 		Texture = CIRCLE,
 		Color = ColorSequence.new(rgb(255, 170, 50), rgb(255, 80, 10)),
 		LightEmission = 0.4,
@@ -1103,23 +1134,6 @@ function Forge.build(kit: Kit.Kit, config: any)
 		Rate = config.embers,
 	})
 
-	for _, area in config.crabs.areas do
-		kit:animals(addCrab, config, area)
-	end
-	kit:animals(addFish, config)
-	for _, spot in config.moths.spots do
-		for index = 1, config.moths.perGroup do
-			kit:animals(addMoth, config, spot, index)
-		end
-	end
-	kit:animals(addBirds, config)
-	for _, track in config.armadillos.tracks do
-		kit:animals(addArmadillo, config, track)
-	end
-	local strike = sparks(kit, kit:at(0, -20, -45), 0.5, 12)
-	for _, spot in config.moles.spots do
-		kit:animals(addMole, config, spot[1], spot[2], strike)
-	end
 	kit:animals(addTurtle, config)
 end
 
