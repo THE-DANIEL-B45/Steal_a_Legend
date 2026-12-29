@@ -35,6 +35,7 @@ local COLORS = {
 	temple = Color3.fromRGB(235, 226, 200),
 	slot = Color3.fromRGB(120, 170, 220),
 	showcase = Color3.fromRGB(150, 85, 230),
+	gift = Color3.fromRGB(235, 185, 60),
 	treadmill = Color3.fromRGB(50, 50, 55),
 	collect = Color3.fromRGB(60, 200, 80),
 	autoCollect = { -- de baixo para cima
@@ -78,8 +79,10 @@ local SIGN_OFFSETS = {
 }
 -- Slot de destaque, na frente do pátio e do lado do botão de coleta: à direita de quem sai do templo.
 local SHOWCASE_OFFSET = CFrame.new(12, 0, -36)
+local GIFT_OFFSET = CFrame.new(-12, 0, -36) -- o do ovo de presente, do outro lado do caminho
 local SHOWCASE_STEP = Vector3.new(7.4, 1, 7.4) -- degrau embaixo dele
 local SHOWCASE_FRAME = "PassFrame6" -- a moldura roxa dos slots do passe
+local GIFT_FRAME = "Frame6"
 local TREADMILL_SIGN_ART = CFrame.new(-9 * SCALE, 0, -11.94 * SCALE) -- onde ela está no modelo
 -- Foto e nome do dono acima da entrada, por estágio do templo.
 local OWNER_SIZE = Vector2.new(10, 6.5) * SCALE
@@ -141,6 +144,7 @@ type Base = {
 	center: CFrame,
 	slots: { BasePart }, -- só os abertos ficam no modelo
 	showcase: BasePart, -- slot de destaque: TempleService põe nele a criatura mais rara do dono
+	gift: Model, -- pedestal do ovo de presente; só fica na base de quem tem um
 	templeCenter: CFrame, -- origem do templo da artista
 	temple: Folder?, -- estágio atual: modelo, colisão e molduras dos slots
 	templeKey: string?,
@@ -588,6 +592,17 @@ local function showAutoCollect(base: Base, on: boolean)
 	base.autoCollect = model
 end
 
+-- Um degrau com a moldura de um slot em cima. Devolve a peça onde o modelo se apoia.
+local function buildPedestal(parent: Instance, name: string, center: CFrame, frame: string, color: Color3): BasePart
+	block(parent, `{name}Step`, SHOWCASE_STEP, center, COLORS.temple)
+	local top = center * CFrame.new(0, SHOWCASE_STEP.Y, 0)
+	local pad = block(parent, name, Vector3.new(6, 0.5, 6), top, color)
+	if Scenery.placePiece("slots", frame, top, parent) then
+		pad.Transparency = 1
+	end
+	return pad
+end
+
 local function buildBase(parent: Instance, index: number): Base
 	-- Lado a lado, de frente para o corredor. As primeiras ficam no meio,
 	-- ímpares para a esquerda e pares para a direita.
@@ -626,12 +641,10 @@ local function buildBase(parent: Instance, index: number): Base
 		sign.Transparency = 1
 	end
 
-	block(model, "ShowcaseStep", SHOWCASE_STEP, templeCenter * SHOWCASE_OFFSET, COLORS.temple)
-	local showcaseCenter = templeCenter * SHOWCASE_OFFSET * CFrame.new(0, SHOWCASE_STEP.Y, 0)
-	local showcase = block(model, "Showcase", Vector3.new(6, 0.5, 6), showcaseCenter, COLORS.showcase)
-	if Scenery.placePiece("slots", SHOWCASE_FRAME, showcaseCenter, model) then
-		showcase.Transparency = 1
-	end
+	local showcase = buildPedestal(model, "Showcase", templeCenter * SHOWCASE_OFFSET, SHOWCASE_FRAME, COLORS.showcase)
+	local gift = Instance.new("Model")
+	gift.Name = "GiftPedestal"
+	buildPedestal(gift, "Pad", templeCenter * GIFT_OFFSET, GIFT_FRAME, COLORS.gift)
 
 	local spawnLocation = Instance.new("SpawnLocation")
 	spawnLocation.Name = "Spawn"
@@ -652,6 +665,7 @@ local function buildBase(parent: Instance, index: number): Base
 		templeCenter = templeCenter,
 		slots = slots,
 		showcase = showcase,
+		gift = gift,
 		treadmill = block(
 			model,
 			"Treadmill",
@@ -717,6 +731,7 @@ end
 function WorldService.playerRemoving(player: Player)
 	local base = findBase(player)
 	if base then
+		WorldService.setGift(player, nil)
 		base.owner = nil
 		base.model:SetAttribute("OwnerUserId", nil)
 		showOwner(base, nil)
@@ -741,6 +756,28 @@ end
 function WorldService.getShowcaseCFrame(player: Player): CFrame?
 	local base = findBase(player)
 	return base and base.showcase.CFrame * CFrame.new(0, base.showcase.Size.Y / 2, 0)
+end
+
+function WorldService.setGift(player: Player, egg: Model?)
+	local base = findBase(player)
+	if not base then
+		return
+	end
+	local old = base.gift:FindFirstChild("Egg")
+	if old then
+		old:Destroy()
+	end
+	if egg then
+		local pad = base.gift:FindFirstChild("Pad") :: BasePart
+		egg:PivotTo(pad.CFrame * CFrame.new(0, pad.Size.Y / 2, 0))
+		egg.Parent = base.gift
+	end
+	base.gift.Parent = if egg then base.model else nil
+end
+
+function WorldService.getGiftPosition(player: Player): Vector3?
+	local base = findBase(player)
+	return if base and base.gift.Parent then (base.gift:FindFirstChild("Pad") :: BasePart).Position else nil
 end
 
 function WorldService.setTemple(player: Player, slotCount: number, openSlots: number)

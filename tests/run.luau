@@ -11,6 +11,7 @@ local EggConfig = require("../src/shared/Config/EggConfig")
 local EventConfig = require("../src/shared/Config/EventConfig")
 local Format = require("../src/shared/Format")
 local Formulas = require("../src/shared/Formulas")
+local GiftConfig = require("../src/shared/Config/GiftConfig")
 local GuardianConfig = require("../src/shared/Config/GuardianConfig")
 local DailyConfig = require("../src/shared/Config/DailyConfig")
 local ParadeMath = require("../src/shared/ParadeMath")
@@ -1257,6 +1258,19 @@ test("festa do servidor soma com o 2x do jogador", function()
 	assert(Formulas.boostMultiplier(nil, nil, 50) == 1 and Formulas.boostMultiplier(100, nil, 50) == 2)
 	assert(Formulas.boostMultiplier(nil, party, 50) == 2 and Formulas.boostMultiplier(100, party, 50) == 3)
 	assert(Formulas.boostMultiplier(100, party, 100) == 1)
+end)
+
+test("ovo de presente: só um dia depois de começar, com raridade e modificador que existem", function()
+	local start = 1000
+	near(GiftConfig.waitSeconds, 24 * 3600)
+	near(Formulas.giftSecondsLeft(start, start), GiftConfig.waitSeconds)
+	near(Formulas.giftSecondsLeft(start, start + GiftConfig.waitSeconds - 1), 1)
+	near(Formulas.giftSecondsLeft(start, start + GiftConfig.waitSeconds), 0)
+	near(Formulas.giftSecondsLeft(start, start + 30 * GiftConfig.waitSeconds), 0)
+	assert(Format.duration(Formulas.giftSecondsLeft(start, start)) == "24:00:00")
+	for regionId in RegionConfig do
+		assert(Formulas.hatchSeconds(regionId, GiftConfig.rarity, GiftConfig.modifier) > 0)
+	end
 end)
 
 print(`{passed} passaram, {failed} falharam`)

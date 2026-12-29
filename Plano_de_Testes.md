@@ -477,6 +477,16 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Rastros novos: bola grudada no corpo, partículas de cada tema e cauda na velocidade máxima; loja abre em Comprar, com as imagens.
 - [ ] [Você] Os 16 rastros: quais ficaram bons.
 
+## Ovo de presente dos novatos (29/12/2026)
+- [x] [Claude] Jogador novo vê o ovo Mítico Divino da região 1, com o tempo correndo e "Volte amanhã" em onda.
+- [x] [Claude] O ovo muda quando o jogador chega a outra região.
+- [x] [Claude] O servidor recusa: antes da hora, de longe, no tutorial e com a mochila cheia.
+- [x] [Claude] Com a espera zerada pelo comando de teste, a tecla E entrega o ovo certo e o pedestal some.
+- [x] [Claude] Com o save gravado e lido de novo, o pedestal não volta.
+- [ ] [Você] O tamanho do ovo, os textos e o visual em cada região.
+- [ ] [Você] No jogo publicado, sair, voltar no dia seguinte e pegar o ovo.
+- [ ] [2+] Outro jogador vê o ovo, mas não o texto nem a opção de pegar.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:

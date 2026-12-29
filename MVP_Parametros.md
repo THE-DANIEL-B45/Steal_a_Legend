@@ -323,6 +323,11 @@ No nível 1 e sem o jogo de ritmo, ir de 5 a 200 de Velocidade leva cerca de 3 m
 |---|---|---|
 | Slots iniciais | 2 | GDD |
 | Destaque na frente do templo | criatura 1,25x maior que no slot; troca 11,5 s depois, mais o tempo do ovo rachando, para não estragar a revelação | [TESTAR] |
+| Ovo de presente dos novatos (`GiftConfig`) | Mítico Divino, da região que o jogador alcançou na hora de pegar | Pedido do dono |
+| Espera do ovo de presente | 24 h desde a primeira entrada, também fora do jogo | Pedido do dono |
+| Tamanho do ovo de presente | 1,15x o do slot | [TESTAR] |
+| Distância para pegar o ovo de presente | 10 studs, mais 4 de folga no servidor | [TESTAR] |
+| Texto acima do ovo de presente | 9 studs de largura, visto a até 90 | [TESTAR] |
 | Primeiro upgrade | 4 slots | GDD |
 | Preço do primeiro upgrade | 300 | Provisório |
 | Preço de 4 para 6 slots | 25.000 | GDD [TESTAR] |
