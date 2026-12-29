@@ -1,0 +1,82 @@
+################################################################################
+# BLENDER CREATURE ANIMATOR — STYLIZED FACETED GAME ASSET
+################################################################################
+
+GOAL
+Rig and animate the Lava Elemental 3D model built from the reference sheet
+(`watermarked_img_7843472022005125237.jpg`) in Blender, producing three
+game-ready animations while preserving its chunky, faceted, voxel-inspired
+look, semi-amorphous heavy lava silhouette, and solid matte basalt + molten
+lava materials.
+
+CREATURE: Lava Elemental
+TARGET FPS: [30 OR 60 FPS — e.g., 30 FPS]
+OUTPUT FOLDER: [OUTPUT_FOLDER_PATH]
+
+REFERENCE & RIG REQUIREMENT:
+Use the existing Lava Elemental `.blend` asset and `watermarked_img_7843472022005125237.jpg`
+as the visual source of truth. Do not add unrequested armor, weapons, or
+re-sculpt the character into a clean golem. Keep lava drips, rock plates, and
+secondary debris aligned with the mesh during motion.
+
+################################################################################
+# TOOL AND FILE SAFETY
+################################################################################
+Use a current compatible Blender version via MCP/tool. Inspect the scene, save
+a backup copy to the output folder, and keep rig/actions organized in a
+dedicated collection. If Blender cannot be accessed, provide one self-contained
+`bpy` script without claiming execution.
+
+################################################################################
+# STYLE LOCK
+################################################################################
+Maintain stylized faceted low-poly / chunky geometric game-art motion:
+readable key poses, snappy anticipation/follow-through, no excessive organic
+smoothing, no noisy particle spam, and clean loop tangents where requested.
+
+################################################################################
+# ANIMATION 1 — IDLE (LOOP)
+################################################################################
+- Type: Looping action (seamless start/end).
+- Motion: Slow, heavy up-and-down breathing expansion/compression in the
+  torso, shoulders, and head mass, with subtle opposing weight shifts in the
+  hips and grounded feet.
+- Secondary FX: Small molten lava drips/droplets detaching and falling from
+  the body/arms, plus occasional small faceted rock chunks/pebbles flaking off
+  and dropping downward while breathing.
+
+################################################################################
+# ANIMATION 2 — RUN (LOOP)
+################################################################################
+- Type: Looping action (seamless start/end).
+- Motion: Clumsy, awkward, lumbering sprint ("desengonçado")—asymmetric
+  side-to-side sway, uneven shoulder roll, heavy off-balance forward lean,
+  and wide, slightly mismatched footfalls that still read clearly at game
+  scale.
+- Secondary FX: Continuous lava drips/splashes shedding off the limbs and
+  torso plus small rock chunks tumbling/falling behind the stride without
+  blocking the silhouette.
+
+################################################################################
+# ANIMATION 3 — ATTACK / DOUBLE PUNCH (MAX 0.75s)
+################################################################################
+- Type: One-shot action, TOTAL DURATION <= 0.75 seconds (e.g., 22–23 frames
+  at 30 FPS, or 45 frames at 60 FPS; verify exact frame count <= 0.75s).
+- Motion: Two rapid, clumsy, slightly off-balance forward punches thrown in
+  sequence—first punch lunges/swings forward with an awkward torso twist,
+  immediately followed by the second punch across/ahead before a brief
+  recovery back toward neutral.
+- Secondary FX: Brief lava whip/droplet fling and minor rock flake release
+  timed to the impacts without extending total clip length past 0.75s.
+
+################################################################################
+# VALIDATION & OUTPUT
+################################################################################
+- Verify loop continuity on Idle and Run (first/last frame match).
+- Verify Attack clip duration is strictly <= 0.75s and punches read cleanly
+  from front and 3/4 angles.
+- Export/save: `.blend` with named NLA/Action clips (`Anim_Idle`, `Anim_Run`,
+  `Anim_Attack_DoublePunch`), viewport/render preview strips (only report
+  saved/rendered files if confirmed by the tool), and any known limitations
+  (e.g., whether lava drips/rocks are baked meshes, bone-driven, or
+  engine-side particles).

@@ -1,0 +1,859 @@
+
+################################################################################
+# BLENDER CREATURE BUILDER — THE SERPENT QUEEN
+# STYLIZED FACETED LOW-POLY / CHUNKY GEOMETRIC GAME ASSET
+################################################################################
+
+GOAL
+
+Build a complete, detailed and organized 3D model of THE SERPENT QUEEN (MEDUSA), based on the attached approved reference image.
+
+The final model must preserve the creature's identity, silhouette, proportions, anatomy, colors, clothing, snake hair, golden accessories and distinctive companion serpent.
+
+This creature is intended to be a premium LEGENDARY creature for a Roblox simulator game.
+
+The result must be a polished stylized 3D game asset, suitable for use in Roblox.
+
+IMPORTANT:
+The approved generated reference sheet is the primary source of truth.
+
+Do not redesign the character or replace its defining features with your own interpretation.
+
+The initial Medusa inspiration image is not a substitute for the final approved reference sheet. If the approved reference cannot be accessed, stop and report that the reference is unavailable.
+
+CREATURE:
+The Serpent Queen — Medusa
+
+RARITY:
+LEGENDARY
+
+OUTPUT:
+Save the finished model in the project's established creature asset directory. Follow the existing project folder and naming conventions when available.
+
+Suggested filename:
+The_Serpent_Queen_Medusa.blend
+
+################################################################################
+# 1. TOOL AND FILE SAFETY
+################################################################################
+
+Use Blender through the connected Blender MCP tools whenever available.
+
+Before modifying an existing Blender project:
+
+1. Inspect the current scene and its contents.
+2. Save a backup before making changes.
+3. Create a dedicated collection for Medusa.
+4. Do not delete or overwrite unrelated project data.
+5. Keep the entire creature organized under one root object.
+
+If Blender MCP is unavailable, provide a complete, self-contained Python script using bpy.
+
+Do not claim that the model was built, rendered or saved unless the corresponding operations were actually completed.
+
+################################################################################
+# 2. DESIGN ANALYSIS — STUDY THE REFERENCE
+################################################################################
+
+Before building anything, inspect the reference image carefully.
+
+Write a concise construction plan identifying:
+
+- Overall body proportions.
+- Head and facial anatomy.
+- Green skin coloration.
+- Snake hair arrangement and number of visible snakes.
+- Individual snake head shapes.
+- Golden rings and ornaments.
+- White clothing and golden decorative details.
+- Large companion serpent position and proportions.
+- Serpentine lower body.
+- Golden tattoos and accessories.
+- Main materials and color palette.
+
+The most important design characteristics are:
+
+1. An emerald-green serpent goddess with a predominantly non-human appearance.
+2. A magnificent hairstyle formed entirely from living snakes.
+3. A large independent companion serpent draped across her shoulders and arms.
+4. A massive serpentine lower body instead of human legs.
+5. White modest clothing with golden ornaments.
+6. White pupil-less eyes, blue lips and a golden nose ring.
+
+Preserve the proportions and arrangement shown in the approved reference.
+
+If some details are hidden, make conservative interpretations consistent with the visible design.
+
+################################################################################
+# 3. STYLE LOCK — GEOMETRIC GAME ART
+################################################################################
+
+Use a stylized faceted low-poly / chunky geometric 3D game-art style.
+
+The model should look like a polished Roblox simulator creature asset.
+
+Use:
+
+- Large recognizable geometric masses.
+- Broad and deliberate forms.
+- Visible planar facets.
+- Restrained bevels.
+- Chunky geometric scales.
+- Clean silhouettes.
+- Solid matte colors.
+- Controlled metallic accents.
+- Carefully positioned decorative details.
+
+This is voxel-inspired geometry, NOT a traditional voxel sculpture.
+
+Avoid:
+
+- Minecraft-style cubes.
+- Thousands of tiny disconnected objects.
+- Excessively smooth organic sculpting.
+- Photorealistic skin.
+- Realistic hair strands.
+- Procedural noise.
+- Excessively complex textures.
+- Random decorative fragments.
+
+The character should look elaborate and legendary without becoming visually noisy.
+
+################################################################################
+# 4. ANATOMY — HUMANOID UPPER BODY AND SERPENT LOWER BODY
+################################################################################
+
+Use the following coordinate system:
+
++Z = UP
+-Y = FRONT
++X = RIGHT
+
+Create a root object named:
+
+The_Serpent_Queen_Root
+
+UPPER BODY:
+
+Create a stylized humanoid upper body with:
+
+- Head.
+- Neck.
+- Shoulders.
+- Chest.
+- Upper torso.
+- Arms.
+- Hands.
+
+Her anatomy should look elegant, powerful and slightly monstrous.
+
+Do not make her look like an ordinary human woman.
+
+Her entire exposed skin must have a rich emerald-green color.
+
+Use subtle reptilian details and large, clean scale patterns where appropriate.
+
+LOWER BODY — IMPORTANT:
+
+Medusa does NOT have human legs.
+
+She does NOT have human thighs, knees, calves or feet.
+
+Her lower body must consist entirely of ONE massive serpent tail emerging directly from the waist.
+
+The transition between the humanoid torso and the snake tail should look anatomically integrated.
+
+Create a thick, powerful and elongated serpent body with a natural serpentine curvature.
+
+The tail should be substantial enough to support the upper body naturally.
+
+Its construction should use large overlapping geometric scales, with dark green accents and a controlled emerald palette.
+
+The front, side and back views must clearly establish that her lower body is entirely serpentine.
+
+Do not accidentally create human legs or humanoid hips beneath the clothing.
+
+TAIL SURFACE:
+
+Use broad, chunky, overlapping scale plates.
+
+Vary the size of the scales according to the anatomy.
+
+Use larger plates along the main body and slightly smaller plates near tighter curves.
+
+Keep the scale arrangement consistent around the circumference.
+
+Add selected golden ornamental bands where supported by the reference.
+
+################################################################################
+# 5. FACE — MEDUSA
+################################################################################
+
+Create a distinct and recognizable mythical face.
+
+The facial structure should be slightly reptilian rather than completely human.
+
+Include:
+
+- Clearly defined cheekbones.
+- Angular jaw.
+- Reptilian facial proportions.
+- Completely white eyes without visible pupils.
+- Deep magical blue lips.
+- One prominent golden nose ring.
+
+EYES:
+
+The eyes must be entirely white and pupil-less.
+
+Use simple geometric eye shapes embedded properly into the face.
+
+Their expression should be mysterious, supernatural and intimidating.
+
+Do not add ordinary black or colored pupils.
+
+LIPS:
+
+Create distinct dark blue lips.
+
+They should remain readable at normal gameplay camera distances.
+
+NOSE RING:
+
+Create a clearly visible golden nose ring with appropriate thickness.
+
+Make sure it remains attached to the nose and does not float.
+
+The face should look impressive and mythical, but remain appropriate for a family-friendly Roblox game.
+
+################################################################################
+# 6. SNAKE HAIR — THE MAIN SIGNATURE FEATURE
+################################################################################
+
+The hair consists ENTIRELY of living snakes.
+
+There must be no ordinary human hair.
+
+This is one of the most important parts of the model.
+
+Create an elaborate arrangement of numerous individual snakes emerging from the scalp.
+
+The snakes should form a voluminous hairstyle with a distinctive crown-like silhouette.
+
+Each snake must have:
+
+- A recognizable head.
+- A neck.
+- An elongated serpentine body.
+- Clearly defined scales.
+- Distinct positioning.
+
+Some snakes should coil around the top and sides of her head.
+
+Others should extend outward in different directions, creating a dramatic silhouette.
+
+Their arrangement should feel like a beautiful but dangerous living hairstyle.
+
+SNAKE CONSTRUCTION:
+
+Build each major snake as a continuous organic geometric form using custom low-poly meshes, controlled mesh lofts or another appropriate method.
+
+Avoid making the snakes out of many unrelated small segments.
+
+Their bodies should have a consistent thickness and natural taper.
+
+Each snake head should be distinguishable from its body.
+
+SNAKE FACES:
+
+Use simplified but recognizable reptilian heads.
+
+Include visible eyes and a clean snout.
+
+The heads should have slightly different orientations to make the hairstyle feel alive.
+
+Do not make every snake face the same direction.
+
+GOLDEN RINGS:
+
+Add small golden rings around selected snakes.
+
+The rings must be properly attached to the snake bodies.
+
+Use a clean, consistent geometric design.
+
+Avoid random placement or floating jewelry.
+
+COLOR:
+
+Use emerald-green as the primary color.
+
+Use darker forest-green accents for some scale plates and anatomical details.
+
+Use a consistent scale material palette.
+
+The snakes must remain recognizable individually, even where their bodies overlap.
+
+IMPORTANT:
+
+Do not merge all the hair snakes into one solid mass.
+
+They must remain identifiable as individual creatures and be organized into separate logical components.
+
+################################################################################
+# 7. GREAT COMPANION SERPENT — SIGNATURE FEATURE
+################################################################################
+
+Create ONE large additional serpent that is completely separate from the snake hair.
+
+This creature is a major part of Medusa's identity and must be modeled with substantial detail.
+
+It should resemble an enormous living serpent draped around her shoulders and arms, similar to a large living cloak.
+
+POSITION AND SILHOUETTE:
+
+Its body emerges from behind her shoulders.
+
+It travels around the upper back and drapes across both arms.
+
+The serpent should create an elegant U-shaped or cloak-like silhouette around the upper body, following the approved reference.
+
+Medusa should appear to be gently holding and supporting it with her hands.
+
+The serpent's head must remain clearly visible near one of her forearms.
+
+The body must be thick, muscular and substantial.
+
+It should look like a second creature accompanying Medusa, not like a decorative accessory.
+
+ANATOMY:
+
+Create:
+
+- One clearly identifiable serpent head.
+- A long muscular body.
+- A natural taper toward the tail.
+- A recognizable neck and head transition.
+- Large geometric green scales.
+- Clearly defined facial features.
+
+GOLDEN DETAILS:
+
+Add selected golden rings and ornamental bands around the companion serpent.
+
+Make sure these elements are properly attached to its body.
+
+MATERIALS:
+
+Use the same emerald-green and dark-green palette as the hair snakes.
+
+The companion serpent can have slightly more pronounced scale plates to distinguish its body from the smaller snakes.
+
+HANDS AND INTERACTION:
+
+The companion serpent must appear physically supported by Medusa's arms.
+
+Position the arms and hands to create believable contact with the serpent.
+
+Avoid floating hands, disconnected fingers or accidental intersections.
+
+Do not simply place the serpent in front of her arms without considering how she holds it.
+
+The serpent's body must remain distinguishable from her clothing.
+
+################################################################################
+# 8. CLOTHING — WHITE ANCIENT GREEK-INSPIRED GARMENT
+################################################################################
+
+Create elegant white clothing with golden decorative details.
+
+The clothing should feel inspired by ancient Greek garments but adapted into a stylized mythical game character.
+
+IMPORTANT:
+The clothing must be modest and family-friendly.
+
+It must cover the entire chest, abdomen and torso.
+
+Do not create exposed cleavage, an exposed stomach or sexualized proportions.
+
+UPPER GARMENT:
+
+Create a white draped garment that fully covers the chest and abdomen.
+
+Use large, simplified fabric folds.
+
+The clothing should have a graceful layered appearance.
+
+Use a loose shoulder mantle resting around the back and hanging over the upper arms.
+
+This mantle should resemble a garment loosely draped behind the arms, without exposing the chest.
+
+The clothing must remain properly attached and must not float.
+
+WAIST AND SKIRT:
+
+Create a short white skirt-like fabric around the waist and upper beginning of the serpent body.
+
+It should reach approximately the region where human upper thighs would normally be.
+
+Because Medusa has no human thighs or legs, the fabric should transition naturally into the serpentine lower body.
+
+Do not create human leg openings.
+
+GOLDEN DETAILS:
+
+Add elegant golden borders and decorative elements around the white fabric.
+
+Use large readable ornamental shapes.
+
+Keep the gold accents consistent across the outfit.
+
+FABRIC STYLE:
+
+Represent folds using broad faceted forms.
+
+Do not use photorealistic fabric simulation.
+
+The clothing should be constructed from clean, organized mesh components that are easy to edit.
+
+################################################################################
+# 9. GOLDEN JEWELRY AND MYSTICAL TATTOOS
+################################################################################
+
+Create reusable golden materials and geometric accessory components.
+
+BRACELETS:
+
+Include multiple golden bracelets around both wrists and upper arms.
+
+Use clean geometric rings with appropriate thickness.
+
+NOSE RING:
+
+Create one clearly visible golden nose ring attached to the nose.
+
+SNAKE RINGS:
+
+Add golden rings to selected snakes in the hair and the large companion serpent.
+
+ORNAMENTAL TAIL BANDS:
+
+Add selected golden decorative bands along the serpent body, following the reference.
+
+GOLDEN TATTOOS:
+
+Create ornamental golden markings on her exposed green skin.
+
+Place them on:
+
+- Arms.
+- Shoulders.
+- Other visible body areas supported by the reference.
+
+The markings should resemble ancient mystical symbols.
+
+Use elegant spirals, curved lines, symmetrical motifs and serpent-inspired patterns.
+
+They must be intentionally positioned and follow the surface of the body.
+
+Do not use random floating curves or arbitrary decorative geometry.
+
+Use clean meshes, curves or carefully constructed surface details.
+
+Selected golden markings may use subtle emission, but most of the gold should remain metallic rather than glowing.
+
+################################################################################
+# 10. MAGICAL DETAILS AND MATERIALS
+################################################################################
+
+The creature should have a mystical legendary identity.
+
+Use the following controlled palette:
+
+- Emerald green: primary skin and snake color.
+- Deep forest green: scale accents and secondary anatomy.
+- Matte white: clothing.
+- Golden yellow: jewelry, tattoos and clothing ornaments.
+- Deep magical blue: lips.
+- White: eyes.
+- Subtle cyan: selected magical accents.
+
+MAGICAL EFFECTS:
+
+Add a few subtle cyan and emerald magical details between selected scale plates, especially on:
+
+- Hair snakes.
+- Companion serpent.
+- Serpent tail.
+
+Keep these effects restrained.
+
+Do not cover the entire creature with neon.
+
+MATERIALS:
+
+Create reusable materials for:
+
+1. Main emerald-green skin.
+2. Dark forest-green scales.
+3. Snake scale accents.
+4. White clothing.
+5. Golden metallic jewelry.
+6. Golden tattoos.
+7. White eyes.
+8. Blue lips.
+9. Subtle cyan magical accents.
+
+Use mostly matte or moderately rough materials.
+
+Use metallic shading for gold ornaments.
+
+Use emission only for selected magical details if required by the reference.
+
+Avoid photorealistic skin textures, procedural noise, excessive gloss and gradients across individual geometry pieces.
+
+################################################################################
+# 11. GEOMETRY AND MODEL ORGANIZATION
+################################################################################
+
+Build the creature from large forms to small forms.
+
+Recommended construction order:
+
+1. Main upper torso.
+2. Shoulders, arms and hands.
+3. Serpentine lower body.
+4. Neck and head.
+5. Facial features.
+6. Major snake hair structures.
+7. Individual snake heads and details.
+8. Large companion serpent.
+9. White clothing.
+10. Golden ornaments and tattoos.
+11. Scale plates.
+12. Final surface details.
+
+Use Blender mesh primitives and custom geometry through bpy.
+
+Suitable geometry:
+
+- Beveled cubes.
+- Low-sided cylinders.
+- Faceted spheres.
+- Tapered meshes.
+- Custom polygon meshes.
+- Curved mesh lofts.
+- Extruded geometric forms.
+- Controlled ring meshes.
+- Low-poly snake body meshes.
+
+Use reusable Python helper functions where appropriate.
+
+Do not depend on helper functions or libraries that have not been provided or verified.
+
+SUGGESTED COLLECTION HIERARCHY:
+
+The_Serpent_Queen_Root
+    Upper_Body
+    Head
+    Face
+        Eyes
+        Lips
+        Nose_Ring
+    Arms
+        Left_Arm
+        Right_Arm
+        Hands
+    Serpent_Tail
+        Tail_Main_Body
+        Tail_Scales
+        Tail_Ornaments
+    Snake_Hair
+        Snake_01
+        Snake_02
+        Snake_03
+        Additional_Snakes
+        Snake_Rings
+    Companion_Serpent
+        Body
+        Head
+        Scales
+        Golden_Ornaments
+    Clothing
+        Main_Garment
+        Shoulder_Mantle
+        Waist_Fabric
+        Golden_Borders
+    Jewelry
+        Bracelets
+        Nose_Ring
+        Golden_Accents
+    Tattoos
+    Magical_Effects
+    Cameras
+    Lighting
+
+Adapt the number of snake objects to the reference.
+
+Give every major anatomical component a descriptive name.
+
+The hair snakes and companion serpent must remain separate from the main body.
+
+################################################################################
+# 12. FUTURE RIGGING AND ANIMATION PREPARATION
+################################################################################
+
+Do not automatically create a complex animation rig unless requested.
+
+However, organize the geometry so that future rigging is practical.
+
+In particular:
+
+- Individual hair snakes should be independently identifiable.
+- Each major snake should have a clear body and head.
+- The companion serpent must remain independent from the hair snakes.
+- The companion serpent should be separable into logical body sections.
+- The arms and hands should be identifiable.
+- The main serpent tail should be identifiable and organized.
+- The head and upper torso should remain separate logical components.
+
+Avoid joining the entire creature into one unmanageable mesh.
+
+Do not destroy the ability to animate the major snakes independently.
+
+################################################################################
+# 13. POSE AND PRESENTATION
+################################################################################
+
+Use a confident and elegant display pose.
+
+Medusa should stand upright, supported by her massive serpent tail.
+
+Her upper body should face slightly toward the hero camera.
+
+Her arms should be positioned naturally, gently holding the enormous companion serpent around her shoulders.
+
+The companion serpent must be clearly visible.
+
+The snake hair should spread around the head, with several individual snake heads visible.
+
+Her facial features must remain unobstructed.
+
+The serpent tail must be fully visible and naturally coiled beneath her body.
+
+Avoid hiding important elements behind other body parts.
+
+Keep the character balanced and stable.
+
+The pose should communicate the identity of an ancient serpent queen.
+
+################################################################################
+# 14. CAMERAS AND RENDERING
+################################################################################
+
+Create four actual Blender cameras.
+
+HERO:
+
+Three-quarter view, approximately 40 degrees, slightly above eye level.
+
+This is the most important presentation view.
+
+Clearly show:
+
+- Face.
+- White eyes.
+- Blue lips.
+- Golden nose ring.
+- Voluminous snake hair.
+- Individual snake heads.
+- Golden rings.
+- Large companion serpent around the arms.
+- White clothing.
+- Golden bracelets and tattoos.
+- Full serpentine lower body.
+
+FRONT:
+
+True orthographic frontal view.
+
+Show the face, snake hair, clothing, arms, companion serpent and front silhouette of the tail.
+
+SIDE:
+
+True orthographic 90-degree profile.
+
+Show the full depth of the tail, upper body proportions, snake hair volume and companion serpent placement.
+
+BACK:
+
+True orthographic rear view.
+
+Show the arrangement of the hair snakes, back of the clothing, companion serpent body and rear scales of the tail.
+
+All four views must show the same model, pose, geometry, colors and details.
+
+The orthographic cameras must use actual orthographic projection.
+
+Use a neutral light-gray studio background and a simple floor.
+
+Use soft, balanced lighting.
+
+Make sure the gold ornaments are visible without excessive reflections.
+
+Render individual images for each camera and a combined reference sheet when practical.
+
+################################################################################
+# 15. ROBLOX GAME ASSET CONSIDERATIONS
+################################################################################
+
+The model must be suitable as a starting point for a Roblox simulator.
+
+Prioritize:
+
+- Clean geometry.
+- Logical object organization.
+- Recognizable silhouette.
+- Controlled polygon complexity.
+- Reusable materials.
+- Readable facial features.
+- Clear distinction between the individual snakes.
+- Easy future rigging and optimization.
+
+The character will be seen at different gameplay camera distances.
+
+Therefore, preserve the most recognizable elements:
+
+1. Emerald-green skin.
+2. Large snake hair.
+3. Golden rings.
+4. White eyes and blue lips.
+5. Large companion serpent.
+6. Massive serpent tail.
+7. White and gold clothing.
+
+Do not sacrifice the identity of the character to achieve an arbitrary polygon count.
+
+Keep major components easy to separate, edit and optimize.
+
+################################################################################
+# 16. VALIDATION AND CORRECTION
+################################################################################
+
+After building the creature, render all four camera views.
+
+Compare the results with the approved reference image.
+
+Check:
+
+ANATOMY:
+- Green skin across the entire exposed body.
+- No human legs.
+- No human thighs.
+- One continuous lower serpent body.
+- Natural transition between torso and tail.
+- Correct overall proportions.
+
+FACE:
+- Clearly visible white pupil-less eyes.
+- Blue lips.
+- Golden nose ring.
+- No unrequested facial features.
+
+SNAKE HAIR:
+- Hair made entirely of individual snakes.
+- Multiple distinguishable snake heads.
+- Clearly defined snake bodies.
+- Voluminous crown-like silhouette.
+- Golden rings properly attached.
+
+COMPANION SERPENT:
+- One additional large serpent.
+- Clearly separate from the hair snakes.
+- Draped around the shoulders and arms.
+- Naturally supported by both arms and hands.
+- Visible head and substantial body.
+
+CLOTHING:
+- White garment.
+- Entire chest covered.
+- Entire abdomen covered.
+- Shoulder mantle.
+- White waist fabric.
+- Golden decorative borders.
+- Modest family-friendly design.
+
+ACCESSORIES:
+- Golden bracelets.
+- Golden nose ring.
+- Golden snake rings.
+- Golden ornamental tattoos.
+- Properly attached decorative elements.
+
+GEOMETRY:
+- No floating components.
+- No unintended intersections.
+- No disconnected snake segments.
+- No accidental gaps.
+- No excessive tiny geometry.
+- No inconsistent proportions between views.
+
+Perform one focused correction pass.
+
+Prioritize the silhouette, snake hair, companion serpent and tail anatomy.
+
+Do not iterate endlessly.
+
+################################################################################
+# 17. FINAL OUTPUT
+################################################################################
+
+Save:
+
+1. The_Serpent_Queen_Medusa.blend
+2. The_Serpent_Queen_Hero.png
+3. The_Serpent_Queen_Front.png
+4. The_Serpent_Queen_Side.png
+5. The_Serpent_Queen_Back.png
+6. The_Serpent_Queen_Reference_Sheet.png
+
+Also provide a short report containing:
+
+- Main model components.
+- Number of individually modeled hair snakes.
+- Companion serpent construction.
+- Main material list.
+- Approximate polygon count.
+- Collection hierarchy.
+- Whether the model is organized for future rigging.
+- Known limitations.
+- Confirmation of successful file saving and rendering.
+
+Do not claim that an operation was completed unless it was actually confirmed.
+
+################################################################################
+# FINAL ART DIRECTION
+################################################################################
+
+The Serpent Queen must look like an exceptionally rare and powerful mythical creature.
+
+Her defining characteristics are:
+
+- Entirely emerald-green exposed skin.
+- Numerous living snakes forming her hair.
+- White pupil-less eyes.
+- Deep blue lips.
+- Golden nose ring.
+- Golden bracelets and mystical tattoos.
+- Elegant white clothing with golden details.
+- No human legs.
+- A massive green serpent tail.
+- One enormous companion serpent wrapped around her shoulders and arms.
+
+The overall impression should be:
+
+AN ANCIENT SERPENT GODDESS.
+A POWERFUL MYTHICAL CREATURE.
+THE LEGENDARY SERPENT QUEEN.
+
+Make her visually impressive, elegant, mysterious and unmistakably recognizable.

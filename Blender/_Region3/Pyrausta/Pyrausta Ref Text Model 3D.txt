@@ -1,0 +1,659 @@
+
+################################################################################
+# BLENDER CREATURE BUILDER — PIRAUSTA
+# STYLIZED FACETED LOW-POLY / CHUNKY GEOMETRIC GAME ASSET
+################################################################################
+
+GOAL
+
+Build a complete, polished and organized 3D model of PIRAUSTA, based on the attached approved reference image.
+
+Pirausta is a legendary mythical fire-forge insect inspired by a moth.
+
+The final model must preserve the reference's identity, silhouette, proportions, anatomy, colors, antennae, wings and distinctive fiery appearance.
+
+The creature is intended to be a LEGENDARY collectible creature for a Roblox simulator game.
+
+It should look magical, warm, bright and visually impressive, but also cute and friendly rather than frightening.
+
+IMPORTANT:
+The attached reference image is the primary source of truth.
+
+Do not redesign the creature or replace its defining characteristics with your own interpretation.
+
+CREATURE:
+Pirausta — Legendary Fire Moth
+
+RARITY:
+LEGENDARY
+
+OUTPUT:
+Use the existing project directory and folder conventions when available.
+
+Suggested filename:
+Pirausta.blend
+
+################################################################################
+# 1. TOOL AND FILE SAFETY
+################################################################################
+
+Use Blender through the connected Blender MCP tools whenever available.
+
+Before modifying an existing Blender project:
+
+1. Inspect the current scene and its contents.
+2. Save a backup before making changes.
+3. Create a dedicated collection for Pirausta.
+4. Do not delete or overwrite unrelated project objects.
+5. Keep the entire creature organized under one root object.
+
+If Blender MCP is unavailable, provide a complete, self-contained Python script using bpy.
+
+Do not claim that the model was built, rendered or saved unless the corresponding operation was actually completed.
+
+################################################################################
+# 2. DESIGN ANALYSIS — STUDY THE REFERENCE
+################################################################################
+
+Before building anything, inspect the attached reference carefully.
+
+Write a concise construction plan identifying:
+
+- Overall body proportions.
+- Head shape and facial features.
+- Thorax and abdomen proportions.
+- Six insect legs.
+- Two large fiery wings.
+- Two curved antennae.
+- Wing membrane construction.
+- Flame-shaped wing edges.
+- Main color palette.
+- Emissive areas.
+- Overall silhouette.
+
+The most important characteristics are:
+
+1. A cute moth-inspired insect.
+2. A predominantly red and orange body.
+3. Two large wings that look like living lava and fire.
+4. Two prominent curved antennae.
+5. A bright, luminous appearance.
+6. A friendly, approachable face.
+7. A stylized faceted geometric construction.
+
+Preserve these characteristics throughout the modeling process.
+
+################################################################################
+# 3. STYLE LOCK — GEOMETRIC GAME ART
+################################################################################
+
+Use a stylized faceted low-poly / chunky geometric 3D game-art style.
+
+This is a polished Roblox-style game asset.
+
+Use:
+
+- Large, recognizable geometric masses.
+- Rounded but visibly faceted forms.
+- Angular panels and broad shapes.
+- Restrained bevels.
+- Clean silhouettes.
+- Solid colors.
+- Controlled emissive materials.
+- Deliberate geometric details.
+
+This is voxel-inspired geometry, not a literal voxel sculpture.
+
+Do not use thousands of tiny cubes, Minecraft-like construction, excessive subdivision or photorealistic insect anatomy.
+
+The creature should have a strong, recognizable silhouette even at small gameplay camera distances.
+
+################################################################################
+# 4. PRIMARY ANATOMY — INSECT BODY
+################################################################################
+
+Use the following coordinate system:
+
++Z = UP
+-Y = FRONT
++X = RIGHT
+
+Create a root object named:
+
+Pirausta_Root
+
+Build the body using three recognizable insect anatomical regions:
+
+HEAD:
+
+Create a relatively large, rounded, faceted insect head.
+
+The head should have a friendly, cute and approachable appearance.
+
+Include two large, luminous yellow-orange eyes.
+
+The eyes should be prominent enough to remain readable at normal gameplay camera distances.
+
+Use a simple, clean face.
+
+Avoid aggressive mandibles, frightening facial details or unnecessarily sharp features.
+
+THORAX:
+
+Create a robust, compact central thorax connecting the head, wings and legs.
+
+It should have a slightly rounded but clearly faceted appearance.
+
+Use overlapping red-orange geometric plates to give the creature a mythical armored-insect appearance.
+
+ABDOMEN:
+
+Create an elongated, segmented abdomen extending behind the thorax.
+
+Use several broad, overlapping geometric segments.
+
+The abdomen should gradually taper toward the end.
+
+Use alternating deep red, bright orange and darker crimson tones.
+
+Keep the abdomen organic but geometrically clean.
+
+The body should look substantial enough to support the enormous fiery wings.
+
+################################################################################
+# 5. LEGS — INSECT ANATOMY
+################################################################################
+
+Create exactly SIX insect legs.
+
+Three legs on each side of the body.
+
+The legs should be relatively short, angular and sturdy.
+
+Use a simple construction:
+
+- Upper leg segment.
+- Middle joint.
+- Lower leg segment.
+- Small pointed insect foot.
+
+The legs should look consistent with the creature's chunky geometric style.
+
+Use dark crimson and red-orange tones.
+
+Keep the legs visually separated enough to be recognizable from the front and side views.
+
+Avoid creating excessively thin or fragile structures.
+
+The creature should stand naturally on its six legs.
+
+################################################################################
+# 6. WINGS — LIVING LAVA AND FIRE
+################################################################################
+
+The wings are the main signature feature of Pirausta.
+
+Create EXACTLY TWO large wings, one on each side of the body.
+
+These wings should resemble giant moth wings made from living lava and fire.
+
+They must be prominent and visually impressive.
+
+WING SILHOUETTE:
+
+Each wing should be broad, elegant and slightly angular.
+
+Use large geometric surfaces with irregular flame-inspired outer edges.
+
+The wings should spread outward and slightly upward from the thorax.
+
+Their shape should resemble moth wings, while their outer contours evoke tongues of fire.
+
+IMPORTANT:
+Preserve the two-wing design. Do not accidentally create four separate main wings.
+
+WING GEOMETRY:
+
+Construct each wing as a real 3D mesh surface.
+
+Create:
+
+- A strong wing base attached to the thorax.
+- A broad main membrane.
+- A clearly defined outer silhouette.
+- Angular flame-shaped extensions.
+- A small amount of geometric thickness around important structural areas.
+
+The wings should not be made from hundreds of tiny floating flames.
+
+Use large, meaningful geometric sections.
+
+FIRE PATTERN:
+
+Create broad flame-shaped patterns integrated into the wing surfaces.
+
+Use a controlled combination of:
+
+- Deep crimson.
+- Dark red.
+- Bright red.
+- Orange.
+- Golden yellow.
+
+The patterns should resemble glowing lava and flowing fire.
+
+Use darker red regions closer to the wing bases and progressively brighter orange and yellow accents toward selected outer edges.
+
+These should be clean geometric color regions, not procedural noise.
+
+EMISSIVE DETAILS:
+
+Use emissive materials for selected orange and yellow flame sections.
+
+The wings should appear to glow with internal heat.
+
+Keep the emission controlled so their geometric structure remains visible.
+
+The result should feel like two enormous living fire wings rather than ordinary insect wings with decorative flames attached.
+
+WING SUPPORT:
+
+Make sure each wing has a clear connection to the thorax.
+
+Use a simple geometric structural framework integrated into the main wing surface.
+
+Both wings should have consistent proportions and a balanced overall silhouette.
+
+Keep the wings separate as logical components for future animation.
+
+################################################################################
+# 7. ANTENNAE — TWO FLAMING ANTENNAE
+################################################################################
+
+Create EXACTLY TWO prominent antennae emerging from the top of the head.
+
+They are important identifying features of Pirausta.
+
+SHAPE:
+
+The antennae should be relatively long, curved and expressive.
+
+Each antenna should rise from the head and bend gracefully outward.
+
+Use a small number of deliberate geometric segments to construct the curves.
+
+Make them thick enough to remain visible at gameplay distance.
+
+FLAMING TIPS:
+
+Their ends should have distinctive orange and golden-yellow flame-shaped tips.
+
+The flame tips should look integrated into the antennae rather than appearing as unrelated floating particles.
+
+Use bright orange and yellow emissive materials for the hottest sections.
+
+The two antennae should have slightly different natural orientations while maintaining an overall balanced appearance.
+
+They must remain recognizable from the hero, front and side views.
+
+Do not create additional antennae.
+
+################################################################################
+# 8. COLORS AND MATERIALS
+################################################################################
+
+Pirausta should have a predominantly warm red-orange color palette.
+
+Create reusable materials for:
+
+1. Main crimson body.
+2. Bright red anatomical plates.
+3. Orange secondary body regions.
+4. Dark red wing regions.
+5. Orange wing flames.
+6. Golden-yellow wing extremities.
+7. Dark red legs.
+8. Luminous yellow-orange eyes.
+9. Orange antennae.
+10. Emissive yellow flame tips.
+
+BODY MATERIALS:
+
+Use mostly matte or moderately rough materials.
+
+Some red-orange surfaces may have subtle warm highlights.
+
+Do not make the entire body glossy.
+
+WING MATERIALS:
+
+Use a controlled combination of matte and emissive materials.
+
+Emissive areas should be concentrated around the fiery patterns and hottest wing edges.
+
+EYES:
+
+Use bright yellow-orange emissive materials.
+
+The eyes should feel luminous and magical without looking frightening.
+
+IMPORTANT:
+
+The creature should feel warm and radiant, not dark or sinister.
+
+Maintain strong contrast between dark red geometric bases and bright orange-yellow fiery areas.
+
+Avoid introducing unrelated blue, purple or green elements.
+
+################################################################################
+# 9. GEOMETRY AND MODEL ORGANIZATION
+################################################################################
+
+Build the creature from large forms to small forms.
+
+Recommended construction order:
+
+1. Main thorax.
+2. Head.
+3. Abdomen.
+4. Six legs.
+5. Two wing structures.
+6. Two wing membranes.
+7. Flame-shaped wing sections.
+8. Two antennae.
+9. Antenna flame tips.
+10. Eyes.
+11. Final scale plates and details.
+
+Use Blender mesh primitives and custom geometry through bpy.
+
+Suitable geometry includes:
+
+- Beveled cubes.
+- Faceted spheres.
+- Low-sided cylinders.
+- Tapered meshes.
+- Custom polygon meshes.
+- Extruded geometric panels.
+- Flat wing meshes.
+- Controlled mesh lofts.
+
+Use reusable Python helper functions when appropriate.
+
+Do not depend on helper libraries or functions that have not been provided or verified.
+
+SUGGESTED COLLECTION HIERARCHY:
+
+Pirausta_Root
+    Head
+        Eyes
+    Body
+        Thorax
+        Abdomen
+        Body_Plates
+    Legs
+        Front_Left
+        Middle_Left
+        Rear_Left
+        Front_Right
+        Middle_Right
+        Rear_Right
+    Wings
+        Left_Wing
+            Wing_Structure
+            Wing_Membrane
+            Fire_Patterns
+        Right_Wing
+            Wing_Structure
+            Wing_Membrane
+            Fire_Patterns
+    Antennae
+        Left_Antenna
+        Right_Antenna
+        Flame_Tips
+    Cameras
+    Lighting
+
+Use descriptive object names.
+
+Do not join the entire creature into one unmanageable mesh.
+
+Keep the wings and antennae as separate components that can be animated in a future workflow.
+
+################################################################################
+# 10. POSE AND SILHOUETTE
+################################################################################
+
+Use a stable, cute and confident display pose.
+
+The creature should stand on its six legs.
+
+Its body should be slightly elevated, with the head facing forward.
+
+Both wings should be spread outward and slightly upward, showcasing their enormous fiery surfaces.
+
+The two antennae should curve upward, with both flame tips clearly visible.
+
+The abdomen should extend naturally behind the thorax.
+
+Keep enough separation between the legs and body so the insect anatomy remains recognizable.
+
+The expression should remain friendly and approachable.
+
+The creature must feel like a magical fire creature that players would be excited to collect.
+
+Do not make it look aggressive, terrifying or dangerous.
+
+################################################################################
+# 11. FUTURE RIGGING AND ANIMATION PREPARATION
+################################################################################
+
+Do not automatically create a complex animation rig unless requested.
+
+However, organize the creature so future rigging is practical.
+
+In particular:
+
+- Each wing should remain independently identifiable.
+- The wing membranes should be organized with their corresponding structures.
+- Each antenna should remain a separate component.
+- The abdomen segments should be identifiable.
+- The six legs should be organized independently.
+- The head should be separate from the main thorax.
+
+Avoid joining the entire creature into one unmanageable mesh.
+
+Preserve the ability to animate wing flapping, antenna movement, leg movement and abdomen motion in a future animation workflow.
+
+################################################################################
+# 12. CAMERAS AND RENDERING
+################################################################################
+
+Create four actual Blender cameras.
+
+HERO:
+
+Three-quarter view, approximately 40 degrees, slightly above eye level.
+
+This should be the most visually impressive presentation.
+
+Clearly show:
+
+- Friendly insect face.
+- Two luminous eyes.
+- Both antennae.
+- Flame-shaped antenna tips.
+- Two enormous fiery wings.
+- Main body proportions.
+- Segmented abdomen.
+- Six legs.
+- Red-orange color palette.
+
+FRONT:
+
+True orthographic frontal view.
+
+Show the face, both antennae, two symmetrical wings and six legs.
+
+SIDE:
+
+True orthographic 90-degree profile.
+
+Show body proportions, head, abdomen, wing thickness and antenna curvature.
+
+BACK:
+
+True orthographic rear view.
+
+Show the back of the thorax, abdomen, wing structure, fire patterns and antenna placement.
+
+All four cameras must show exactly the same model, geometry, proportions and materials.
+
+The orthographic cameras must use actual orthographic projection.
+
+Use a neutral light-gray studio background and a simple floor.
+
+Use soft lighting that reveals the geometry and true material colors.
+
+The emissive elements should remain visible without overexposing the model.
+
+Render individual images for each view and a combined reference sheet when practical.
+
+################################################################################
+# 13. ROBLOX GAME ASSET CONSIDERATIONS
+################################################################################
+
+The creature must be suitable as a starting point for a Roblox simulator game.
+
+Prioritize:
+
+- Clean geometry.
+- Readable silhouette.
+- Controlled polygon complexity.
+- Reusable materials.
+- Separate wings.
+- Separate antennae.
+- Clearly identifiable insect anatomy.
+- Easy future rigging and optimization.
+
+The creature will be viewed at different gameplay camera distances.
+
+Preserve the most recognizable features:
+
+1. Red-orange insect body.
+2. Two enormous fiery wings.
+3. Two curved antennae with flame tips.
+4. Bright yellow-orange eyes.
+5. Cute and friendly expression.
+6. Chunky faceted geometry.
+
+Do not sacrifice the design's identity to achieve an arbitrary polygon count.
+
+Keep the model organized for future editing, rigging and Roblox optimization.
+
+################################################################################
+# 14. VALIDATION AND CORRECTION
+################################################################################
+
+After building the creature, render all four camera views.
+
+Compare them with the attached approved reference.
+
+Check:
+
+ANATOMY:
+- Correct moth-inspired insect structure.
+- One head.
+- One thorax.
+- One segmented abdomen.
+- Exactly six legs.
+- No unnecessary extra limbs.
+
+WINGS:
+- Exactly two main wings.
+- Both wings are substantial and clearly visible.
+- Real mesh membranes.
+- Integrated geometric flame patterns.
+- Appropriate red, orange and yellow palette.
+- Correct attachment to the thorax.
+
+ANTENNAE:
+- Exactly two antennae.
+- Both have curved geometric structures.
+- Both have visible flame-inspired tips.
+- Proper attachment to the head.
+
+FACE:
+- Two bright yellow-orange eyes.
+- Friendly, non-threatening expression.
+- No unnecessary aggressive details.
+
+MATERIALS:
+- Predominantly red and orange body.
+- Warm flame-colored wing accents.
+- Controlled emissive materials.
+- No excessive gloss or noise.
+
+GEOMETRY:
+- No floating components.
+- No accidental intersections.
+- No disconnected wing surfaces.
+- No hidden legs.
+- No inconsistent proportions between views.
+
+Perform one focused correction pass.
+
+Prioritize the wing silhouette, body proportions, antennae and friendly facial appearance.
+
+Do not iterate endlessly.
+
+################################################################################
+# 15. FINAL OUTPUT
+################################################################################
+
+Save:
+
+1. Pirausta.blend
+2. Pirausta_Hero.png
+3. Pirausta_Front.png
+4. Pirausta_Side.png
+5. Pirausta_Back.png
+6. Pirausta_Reference_Sheet.png
+
+Also provide a short report containing:
+
+- Main model components.
+- Approximate polygon count.
+- Material list.
+- Collection hierarchy.
+- Confirmation that both wings are separate components.
+- Confirmation that both antennae are separate components.
+- Whether the model is organized for future rigging.
+- Known limitations.
+- Confirmation of successful file saving and rendering.
+
+Do not claim that an operation was completed unless it was actually confirmed.
+
+################################################################################
+# FINAL ART DIRECTION
+################################################################################
+
+Pirausta must look like an adorable but powerful legendary fire insect.
+
+Its defining characteristics are:
+
+- Moth-inspired anatomy.
+- Red-orange faceted body.
+- Two enormous lava-like fiery wings.
+- Two curved antennae with glowing flame tips.
+- Bright yellow-orange eyes.
+- Chunky geometric construction.
+- Warm, radiant and magical appearance.
+
+The overall impression should be:
+
+A LEGENDARY FIRE-FORGE INSECT.
+A MAGICAL LAVA MOTH.
+A RARE AND ADORABLE ROBLOX CREATURE.
+
+Make it visually impressive, charming, luminous and unmistakably recognizable.

@@ -1,0 +1,109 @@
+# ANCIENT NEON HYDRA — ANIMATION PACK
+
+Create three animations for the existing Ancient Neon Hydra model in Blender.
+
+IMPORTANT: All three animations MUST be created and saved as separate Actions inside the SAME `.blend` file that contains the Hydra model, following the same organization and workflow used for the other creatures in this project.
+
+Do not create separate Blender files for individual animations.
+
+Do not rebuild or redesign the creature. Use the existing model, armature and animation workflow already established in the project.
+
+## ANIMATION 1 — IDLE (5 SECONDS)
+
+Create a natural and expressive idle animation.
+
+The Hydra remains standing in its normal position while its three heads independently look in different directions.
+
+- The left head casually looks toward one side.
+- The central head looks forward and occasionally moves slightly.
+- The right head looks toward another direction.
+- All three necks make subtle, organic movements.
+- The body has gentle breathing movements.
+- The tail moves slowly and naturally.
+- The wings make occasional subtle adjustments.
+
+**Special action — Fly-catching bite:**
+
+Once during the approximately 5-second animation, the central head suddenly notices something flying nearby, such as a small insect.
+
+It quickly turns its head, opens its mouth and makes a short snapping bite in the air, as if trying to catch a fly.
+
+After the bite, it returns to its original idle behavior.
+
+The other two heads continue their independent idle movements.
+
+The animation should feel alive, natural and slightly unpredictable.
+
+Make the animation loop seamlessly, with approximately 5 seconds per cycle and only one fly-catching bite per cycle.
+
+## ANIMATION 2 — FLYING / RUN (LOOP)
+
+Create a continuous flying animation.
+
+The Hydra flies forward using its enormous wings, with powerful and rhythmic wing movements.
+
+- Both wings flap continuously and naturally.
+- The body moves slightly up and down with each wingbeat.
+- The three necks and heads independently move up and down, reacting to the flight and gravity.
+- The three heads should have subtle secondary movements and maintain their individual personalities.
+- The tail swings naturally from side to side, helping balance the creature.
+- The legs remain slightly bent and move naturally during flight.
+- The entire creature should feel heavy, powerful and physically believable.
+
+The wing movements must drive the overall rhythm of the animation.
+
+The three heads should not move identically or mechanically. Each should have slightly different timing and movement.
+
+IMPORTANT: This animation must be a seamless LOOP, suitable for continuous playback while the creature is flying.
+
+## ANIMATION 3 — ATTACK (MAXIMUM 0.75 SECONDS)
+
+Create a fast, aggressive and powerful attack animation.
+
+The Hydra attacks an enemy directly in front of it using BOTH front claws simultaneously.
+
+The animation should follow this sequence:
+
+1. The creature quickly leans its upper body forward.
+2. Its torso rotates and twists slightly to generate momentum.
+3. Both front legs lift and move forward together.
+4. The Hydra strikes downward and forward with both claws simultaneously.
+5. The body follows through with the impact, creating a powerful and aggressive movement.
+6. The creature quickly recovers toward its normal position.
+
+The attack should feel heavy, brutal and impactful, as if the Hydra is crushing its target with both front claws.
+
+The three heads should react naturally to the movement, with slight forward movements and aggressive expressions.
+
+The wings may adjust slightly to maintain balance during the attack.
+
+**TIMING REQUIREMENT:**
+
+The entire attack animation must last NO MORE THAN 0.75 SECONDS.
+
+Prioritize a fast, readable and impactful strike. Avoid unnecessary anticipation or slow recovery.
+
+This is a one-shot animation, NOT a loop.
+
+## FINAL REQUIREMENTS
+
+Create exactly three separate animation Actions:
+
+- Hydra_Idle
+- Hydra_Flying
+- Hydra_Attack
+
+All three Actions must be stored inside the SAME existing `.blend` file as the Ancient Neon Hydra model.
+
+Follow the project's existing animation naming conventions and organization if they differ from the names above.
+
+Ensure that:
+- All animations use the existing Hydra armature.
+- The three heads can move independently.
+- The wings, tail, necks and legs are animated appropriately.
+- No animation causes unwanted deformation or separation of model parts.
+- The idle and flying animations loop correctly.
+- The attack animation is a one-shot action lasting at most 0.75 seconds.
+- All three animations are preserved when the Blender file is saved.
+
+Finally, save the updated `.blend` file and provide a short report confirming that all three Actions were successfully created and saved.

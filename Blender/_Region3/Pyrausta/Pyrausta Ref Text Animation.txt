@@ -1,0 +1,203 @@
+# PIRAUSTA — LEGENDARY FIRE MOTH ANIMATION PACK
+
+Create three animations for the existing Pirausta 3D model in Blender.
+
+IMPORTANT:
+All three animations MUST be created as separate Actions inside the SAME `.blend` file that contains the Pirausta model, following the same animation workflow and organization used for the other creatures in this project.
+
+Do not create separate Blender files for individual animations.
+
+Use the existing model, geometry and animation rig. Do not rebuild or redesign the creature.
+
+################################################################################
+## ANIMATION 1 — IDLE (LOOP)
+################################################################################
+
+Create a cute, lively and expressive idle animation.
+
+Pirausta remains standing on its six legs.
+
+WING MOVEMENT:
+
+At the beginning of the animation, both large fiery wings should be partially folded and resting close to the body.
+
+During the idle cycle:
+- Pirausta slowly opens both wings outward and slightly upward.
+- It briefly holds them open, displaying their beautiful lava-like patterns.
+- It then gradually folds both wings back toward the body.
+- The movement should feel gentle, natural and slightly playful.
+
+The wings should move together but with subtle organic secondary movements.
+
+HEAD AND ANTENNAE:
+
+Pirausta occasionally turns its head toward one side and then toward the other, as if curiously observing its surroundings.
+
+Both antennae should move independently and continuously.
+
+They should gently sway, bend and make small expressive movements.
+
+The flame-shaped antenna tips should follow their movement naturally.
+
+BODY:
+
+Add subtle breathing and gentle body movement.
+
+The abdomen can make small natural adjustments while the creature remains standing.
+
+The six legs should remain grounded and make only occasional subtle adjustments.
+
+The overall animation should communicate a cute, curious and magical fire insect.
+
+LOOP REQUIREMENT:
+
+This animation MUST loop seamlessly.
+
+The wings must return to their original partially folded position at the end of each cycle.
+
+The head, antennae and body must also return to compatible starting positions.
+
+Use an approximate 4–5 second cycle.
+
+################################################################################
+## ANIMATION 2 — FLY (LOOP)
+################################################################################
+
+Create a continuous flying animation.
+
+Pirausta lifts off the ground and flies forward using its two enormous fiery wings.
+
+WINGS:
+
+Both wings must flap continuously with a strong and rhythmic movement.
+
+The wingbeat should be energetic and fast enough to communicate flight.
+
+The wings must move through a convincing range, from raised to lowered positions.
+
+The body should react naturally to each wingbeat.
+
+BODY AND LEGS:
+
+Pirausta leans slightly forward while flying.
+
+Its body moves gently up and down in response to the wingbeats.
+
+The six legs should remain slightly bent and suspended beneath the body, making small secondary movements.
+
+The abdomen should move naturally with the flight.
+
+ANTENNAE:
+
+Both antennae should react to the airflow.
+
+They should bend and sway backward and sideways while Pirausta flies.
+
+Their flame tips should follow the movement naturally.
+
+LAVA DROPLETS:
+
+While flying, Pirausta should continuously release small glowing lava droplets from its body.
+
+Create small orange, red and golden-yellow emissive droplets that fall and trail beneath the creature as it moves forward.
+
+The droplets should look like tiny drops of molten lava.
+
+Their movement should feel natural, with the droplets falling downward and fading or disappearing after a short distance.
+
+Use a lightweight animated particle or geometry-based effect appropriate to the existing project workflow.
+
+The lava should remain a secondary visual effect and must not obscure Pirausta.
+
+LOOP REQUIREMENT:
+
+This animation MUST be a seamless LOOP.
+
+The wing flapping, body movement, antennae and leg movements must repeat continuously without visible snapping.
+
+The flying animation should be suitable for continuous playback in Roblox.
+
+################################################################################
+## ANIMATION 3 — ATTACK (MAXIMUM 0.75 SECONDS)
+################################################################################
+
+Create a very fast, energetic and impactful forward attack.
+
+Pirausta attacks by rapidly launching its body forward and striking with its front legs.
+
+ATTACK SEQUENCE:
+
+1. Pirausta quickly leans its entire body forward.
+2. Its body tilts slightly downward, preparing to accelerate.
+3. It rapidly launches forward with a powerful burst of movement.
+4. Both front legs extend forward together.
+5. Pirausta strikes its target with both front paws simultaneously.
+6. Its body follows through with the impact.
+7. It quickly recovers and returns to its normal position.
+
+BODY MOVEMENT:
+
+The torso should lean forward noticeably during the attack.
+
+The abdomen should follow the movement naturally.
+
+The middle and rear legs should help stabilize the body during the strike.
+
+WINGS AND ANTENNAE:
+
+The wings should make a quick balancing movement during the attack.
+
+The antennae should bend backward slightly because of the sudden acceleration.
+
+The flame tips should follow the movement.
+
+IMPACT:
+
+The attack should feel like a small but powerful fire creature charging directly into its target and striking with both front paws.
+
+The movement must be fast, energetic and easy to read.
+
+TIMING REQUIREMENT:
+
+The COMPLETE attack animation must last NO MORE THAN 0.75 SECONDS.
+
+Do not add a long anticipation or recovery phase.
+
+This is a ONE-SHOT animation, NOT a loop.
+
+The animation must finish with Pirausta returning to its original idle position.
+
+################################################################################
+## FINAL ANIMATION REQUIREMENTS
+################################################################################
+
+Create exactly three separate animation Actions:
+
+1. Pirausta_Idle
+2. Pirausta_Fly
+3. Pirausta_Attack
+
+IMPORTANT:
+
+All three Actions MUST be saved inside the SAME existing `.blend` file that contains the Pirausta model.
+
+Do not create separate Blender files.
+
+Follow the animation naming conventions and organizational structure already used by the other creatures in this project.
+
+Ensure that:
+
+- All animations use the existing Pirausta rig.
+- Both wings move correctly and independently where appropriate.
+- Both antennae have expressive secondary movement.
+- The six legs remain properly connected and move naturally.
+- The abdomen follows the body movements.
+- The lava droplets are visible during flight.
+- The idle animation loops seamlessly.
+- The flying animation loops seamlessly.
+- The attack animation is a one-shot action lasting no more than 0.75 seconds.
+- No body parts detach, float or deform unexpectedly.
+
+Save the updated `.blend` file.
+
+Finally, provide a short report confirming that all three animation Actions were successfully created and saved inside the same Blender file.

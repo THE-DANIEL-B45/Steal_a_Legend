@@ -1,0 +1,606 @@
+
+################################################################################
+# BLENDER CREATURE BUILDER — ANCIENT NEON HYDRA
+# STYLIZED FACETED LOW-POLY / CHUNKY GEOMETRIC GAME ASSET
+################################################################################
+
+GOAL
+
+Build a complete, detailed and organized 3D model of the Ancient Neon Hydra shown in the attached reference image.
+
+The final result must closely reproduce the reference's identity, silhouette, proportions, anatomy, colors, scales, wings, three heads and magical energy details.
+
+This creature is intended to be a premium LEGENDARY creature for a Roblox simulator game.
+
+It must look like a polished, impressive real-time 3D game asset that could be used in Roblox.
+
+IMPORTANT:
+The attached reference image is the primary source of truth.
+Do not redesign the creature or replace its defining features with your own interpretation.
+
+CREATURE:
+Ancient Neon Hydra
+
+RARITY:
+LEGENDARY
+
+OUTPUT FOLDER:
+Create a dedicated output folder for this creature. If the project already has an established asset output directory, inspect and use its existing structure instead of creating an unrelated location.
+
+################################################################################
+# 1. TOOL AND FILE SAFETY
+################################################################################
+
+Use Blender through the connected Blender MCP tools whenever available.
+
+Before modifying an existing Blender project:
+
+1. Inspect the current scene and its contents.
+2. Save a backup before making changes.
+3. Create a dedicated collection for the Hydra.
+4. Do not delete or overwrite unrelated project objects.
+5. Keep the entire creature organized under one root object.
+
+If Blender MCP is unavailable, provide a complete, self-contained Python script using bpy.
+
+Do not claim that the model was built, rendered or saved unless the corresponding operation was actually completed.
+
+################################################################################
+# 2. DESIGN ANALYSIS — STUDY THE REFERENCE FIRST
+################################################################################
+
+Before creating geometry, carefully inspect the attached image.
+
+Write a short construction plan identifying:
+
+- Overall body proportions.
+- Position and separation of the three heads.
+- Length and thickness of each neck.
+- Head shape and facial proportions.
+- Horn placement.
+- Eye placement and count.
+- Body and chest anatomy.
+- Leg structure.
+- Wing dimensions and membrane shape.
+- Tail shape and position.
+- Scale arrangement.
+- Magical energy details.
+- Main color palette.
+
+The Hydra must have exactly THREE heads.
+
+Each head must have:
+- Two large black curved horns.
+- Six amber-yellow eyes, three on each side.
+- An elongated reptilian dragon snout.
+- An aggressive dragon expression.
+- An open or slightly open mouth with visible teeth.
+- A long forked tongue.
+
+Pay special attention to the eyes.
+
+The six eyes per head must be deliberately placed along the two sides of the skull, following the reference. Do not accidentally create extra eyes or hide them behind other geometry.
+
+The three heads must remain visually independent.
+
+Do not merge their necks into one indistinguishable mass.
+
+################################################################################
+# 3. STYLE LOCK — GEOMETRIC GAME ART
+################################################################################
+
+The creature must follow a stylized faceted low-poly / chunky geometric 3D game-art style.
+
+This is NOT a traditional voxel model.
+
+Use:
+
+- Large, recognizable geometric masses.
+- Thick overlapping scales.
+- Angular and faceted anatomy.
+- Beveled geometric shapes.
+- Tapered neck segments.
+- Large readable wing membranes.
+- Clean silhouettes.
+- Controlled polygon complexity.
+- Matte materials with carefully placed emissive details.
+
+Avoid:
+
+- Minecraft-style construction.
+- Thousands of tiny cubes.
+- Excessively smooth organic sculpting.
+- Photorealistic textures.
+- Procedural noise.
+- Tiny disconnected geometry.
+- Random decorative fragments.
+
+The Hydra should feel massive, ancient, powerful and dangerous.
+
+It should have enough detail to look like an extremely valuable legendary creature, but its silhouette must remain readable at normal Roblox gameplay camera distances.
+
+################################################################################
+# 4. MODEL CONSTRUCTION — PRIMARY ANATOMY
+################################################################################
+
+Use the following coordinate system:
+
++Z = UP
+-Y = FRONT
++X = RIGHT
+
+Create a dedicated root object named:
+
+Ancient_Neon_Hydra_Root
+
+Organize the creature into logical collections and named components.
+
+BODY:
+
+Create one large, muscular dragon body.
+
+The torso should be broad, heavy and powerful, with a pronounced chest and strong shoulders.
+
+The body should use deep midnight blue and dark navy as its primary colors, with dark crimson and burgundy secondary regions.
+
+Build the anatomy from large faceted masses rather than smooth sculpted surfaces.
+
+CHEST:
+
+Create a powerful chest connecting the shoulders, front legs and three neck bases.
+
+The chest should be visually substantial and covered with thick overlapping armor-like scales.
+
+NECKS:
+
+Build exactly THREE long, muscular dragon necks.
+
+Each neck must emerge from the upper shoulder and chest region.
+
+The necks should curve upward and outward in a natural serpentine fashion.
+
+Use several large, carefully connected geometric segments to create controlled curves.
+
+Each neck should have:
+- A thick muscular base.
+- Gradually narrowing upper sections.
+- Large overlapping scales.
+- Clearly defined anatomical transitions.
+- Dark blue and crimson color variation.
+- Cyan energy veins integrated into selected scale gaps.
+
+The three necks must have enough separation to remain visually recognizable from the front and hero cameras.
+
+HEADS:
+
+Create three distinct dragon heads.
+
+Each head should feature:
+- Elongated reptilian skull.
+- Strong angular forehead.
+- Long dragon snout.
+- Defined jaw.
+- Open or slightly open mouth.
+- Visible pointed teeth.
+- Forked tongue.
+- Two prominent black curved horns.
+- Six glowing amber-yellow eyes.
+
+Use large geometric shapes for the skull, jaw and facial structure.
+
+The heads should look intimidating and ancient, not cute or cartoonishly simplified.
+
+Make the central head slightly more elevated than the side heads.
+
+Keep the side heads slightly angled outward.
+
+All three faces must remain visible in the hero camera.
+
+EYES:
+
+The eyes are one of the most important features.
+
+Create six eyes per head, eighteen eyes in total.
+
+Use clearly visible amber-yellow emissive materials.
+
+The eye geometry should be embedded into the skull rather than floating in front of it.
+
+Each eye should have a distinct shape and visible orientation.
+
+Horns must not obstruct the eyes.
+
+LEGS:
+
+Create four powerful dragon legs.
+
+Each leg must have:
+- Strong upper limb.
+- Clearly defined joints.
+- Muscular lower limb.
+- Large angular feet.
+- Visible claws.
+
+Use thick, sturdy geometry.
+
+The creature must stand naturally on all four legs.
+
+TAIL:
+
+Create one long, muscular dragon tail extending from the rear of the torso.
+
+Use a gradual taper toward the end.
+
+Construct the tail with a controlled sequence of connected faceted segments.
+
+Keep it clearly visible from the hero and side cameras.
+
+################################################################################
+# 5. WINGS — IMPORTANT VISUAL FEATURE
+################################################################################
+
+Create TWO enormous dragon wings extending from the upper back.
+
+The wings should be large enough to make the Hydra's silhouette impressive and unmistakable.
+
+Each wing must contain:
+
+- Strong structural bones.
+- Thick geometric supports.
+- Large reddish membrane sections.
+- Angular membrane edges.
+- Electric-blue glowing extremities.
+
+Use dark crimson and burgundy for the primary wing membranes.
+
+The supporting bones should use dark blue and charcoal tones.
+
+The outer wing tips should transition into vivid electric-blue emissive elements.
+
+The blue energy must look integrated into the wing structure, not like separate floating decorations.
+
+Construct the membranes as actual mesh surfaces with clear geometric boundaries.
+
+Do not simply create flat decorative planes.
+
+The wings should have enough thickness and structure to look like real 3D dragon wings.
+
+Make sure the wings do not completely hide the three necks or the torso.
+
+################################################################################
+# 6. SCALES AND ARMOR-LIKE SKIN
+################################################################################
+
+The Hydra must have distinctive thick dragon scales.
+
+This is one of the defining characteristics of the creature.
+
+Do not use tiny individual scales covering the entire body.
+
+Instead, create large, overlapping, chunky geometric scale plates.
+
+Use:
+
+- Broad angular plates along the necks.
+- Large armor-like scales across the shoulders.
+- Pronounced plates on the back.
+- Layered scales along the torso.
+- Smaller but still substantial plates around joints.
+
+The scales should have visible planar facets and subtle bevels.
+
+Alternate between deep navy, dark blue, muted crimson and burgundy.
+
+The result should resemble the heavily armored skin of an ancient dragon.
+
+Keep scale placement anatomically coherent.
+
+Avoid random floating plates or excessive fragmentation.
+
+################################################################################
+# 7. MYSTICAL ENERGY — NEON DETAILS
+################################################################################
+
+The Hydra must have a distinctive supernatural appearance.
+
+Its magical energy should be one of the main reasons players recognize it as a legendary creature.
+
+Create carefully positioned electric-blue and cyan energy details.
+
+ENERGY VEINS:
+
+Create glowing cyan veins between selected large scales.
+
+Prioritize:
+- Neck bases.
+- Neck sides.
+- Shoulder regions.
+- Upper chest.
+- Back.
+- Wing extremities.
+
+The veins should follow the anatomy and appear integrated into the creature's skin.
+
+CRYSTAL FORMATIONS:
+
+Create a small number of substantial angular cyan-blue crystal formations integrated into the upper back and shoulders.
+
+They should look like biological magical growths emerging from the Hydra's armor-like scales.
+
+Use clean geometric crystal shapes.
+
+Do not scatter dozens of tiny crystals around the body.
+
+WING ENERGY:
+
+Create stronger cyan emissive accents near the outer wing tips.
+
+EYE ENERGY:
+
+The eighteen amber-yellow eyes must have emissive materials.
+
+MATERIAL REQUIREMENTS:
+
+Use separate materials for:
+
+- Main dark blue scales.
+- Secondary crimson scales.
+- Dark charcoal horns.
+- Amber-yellow eyes.
+- Cyan energy veins.
+- Blue energy crystals.
+- Red wing membranes.
+- Blue wing extremities.
+
+Use emission shaders only for the magical elements.
+
+Keep the rest of the creature predominantly matte or moderately rough.
+
+The contrast between dark anatomy and bright magical energy must be strong.
+
+IMPORTANT:
+Do not cover the entire creature in glowing materials.
+
+The neon should emphasize its anatomy, not replace its base colors.
+
+################################################################################
+# 8. GEOMETRY AND MODEL ORGANIZATION
+################################################################################
+
+Build the model from large forms to small forms.
+
+Recommended construction order:
+
+1. Main torso.
+2. Chest and shoulders.
+3. Four legs and feet.
+4. Three neck bases.
+5. Three neck structures.
+6. Three dragon skulls.
+7. Horns and facial features.
+8. Wings and wing membranes.
+9. Tail.
+10. Large armor-like scales.
+11. Smaller anatomical scale groups.
+12. Magical energy veins.
+13. Crystal formations.
+14. Final facial and surface details.
+
+Use Blender mesh primitives and custom mesh construction through bpy.
+
+Suitable geometry includes:
+
+- Beveled cubes.
+- Low-sided cylinders.
+- Tapered cylinders.
+- Faceted spheres.
+- Custom polygon meshes.
+- Wedges.
+- Extruded geometric panels.
+- Controlled mesh lofts.
+
+Create reusable Python helper functions for repeated geometry where appropriate.
+
+Do not assume external helper libraries exist.
+
+Every major component must have a descriptive object name.
+
+Suggested collection hierarchy:
+
+Ancient_Neon_Hydra_Root
+    Body
+    Chest
+    Legs
+    Neck_Left
+    Neck_Center
+    Neck_Right
+    Head_Left
+    Head_Center
+    Head_Right
+    Horns
+    Eyes
+    Mouths
+    Teeth
+    Tongues
+    Wings
+    Wing_Membranes
+    Tail
+    Scale_Armor
+    Magical_Energy
+    Energy_Crystals
+    Cameras
+    Lighting
+
+Use mirroring where appropriate, but do not make the three heads identical copies if the reference shows different orientations.
+
+Keep all components properly connected.
+
+Avoid accidental intersections, floating objects and visible gaps between anatomical sections.
+
+################################################################################
+# 9. POSE AND PRESENTATION
+################################################################################
+
+Use an imposing standing pose.
+
+The Hydra should stand firmly on four legs.
+
+The three necks should rise from the torso and separate enough to reveal all three heads.
+
+The central head should be slightly elevated.
+
+The side heads should face slightly outward.
+
+The wings should be partially spread, showcasing their enormous size and blue glowing extremities.
+
+The tail should extend naturally behind the creature.
+
+Do not make the pose too symmetrical or static if that compromises the creature's imposing silhouette.
+
+The result should feel like a powerful legendary monster ready to attack.
+
+################################################################################
+# 10. CAMERAS AND RENDERING
+################################################################################
+
+Create four actual Blender cameras.
+
+HERO:
+Three-quarter perspective view, approximately 40 degrees, slightly above eye level.
+
+This is the most important presentation camera.
+
+It must clearly show:
+- All three heads.
+- The eighteen glowing eyes as far as the angle allows.
+- Both wings.
+- The muscular torso.
+- The thick scales.
+- The legs.
+- The tail.
+- The cyan magical energy.
+
+FRONT:
+True orthographic frontal view.
+
+Show the three heads clearly separated, the chest, front legs and wing structure.
+
+SIDE:
+True orthographic 90-degree profile.
+
+Show body depth, neck curvature, wing dimensions and tail.
+
+BACK:
+True orthographic rear view.
+
+Show the three neck bases, shoulder armor, back scales, wing structure and tail.
+
+Use consistent scale and ground alignment across all views.
+
+Create a neutral light-gray studio background.
+
+Use soft lighting that reveals the facets and materials.
+
+The emissive elements must remain visible without overexposing the model.
+
+Render individual images for each camera and a combined reference sheet if practical.
+
+################################################################################
+# 11. ROBLOX GAME ASSET CONSIDERATIONS
+################################################################################
+
+The model must be suitable as a starting point for a Roblox game asset.
+
+Prioritize:
+
+- Clean geometry.
+- Logical mesh organization.
+- Consistent proportions.
+- Readable silhouette.
+- Controlled polygon count.
+- Reusable materials.
+- Easy future editing.
+- Clear separation of major anatomical components.
+
+Do not sacrifice the visual identity to achieve an arbitrary polygon count.
+
+Keep the model's major parts organized so they can be separated, optimized or rigged later.
+
+Do not automatically create a complex animation rig unless requested.
+
+However, construct the necks, heads, wings, legs and tail as clearly identifiable components that can be rigged in a future animation workflow.
+
+################################################################################
+# 12. VALIDATION AND CORRECTION
+################################################################################
+
+After building the model, render the four camera views.
+
+Compare the result with the attached reference image.
+
+Check:
+
+- Exactly three heads.
+- Exactly two horns per head.
+- Exactly six eyes per head.
+- Eighteen eyes in total.
+- Correct head separation.
+- Correct neck proportions.
+- Four properly constructed legs.
+- Two large wings.
+- Correct wing membrane colors.
+- Visible electric-blue wing tips.
+- Thick overlapping dragon scales.
+- Dark blue and crimson body palette.
+- Visible amber-yellow eyes.
+- Integrated cyan magical energy.
+- Properly constructed tail.
+- No floating or disconnected components.
+- No accidental intersections.
+- Consistent anatomy and proportions.
+
+Perform one focused correction pass.
+
+Prioritize silhouette, head readability, wing proportions and scale construction.
+
+Do not endlessly iterate.
+
+################################################################################
+# 13. FINAL OUTPUT
+################################################################################
+
+Save:
+
+1. Ancient_Neon_Hydra.blend
+2. Ancient_Neon_Hydra_Hero.png
+3. Ancient_Neon_Hydra_Front.png
+4. Ancient_Neon_Hydra_Side.png
+5. Ancient_Neon_Hydra_Back.png
+6. Ancient_Neon_Hydra_Reference_Sheet.png
+
+Also provide a short report containing:
+
+- Main model components.
+- Material list.
+- Approximate polygon count.
+- Collection hierarchy.
+- Any known limitations.
+- Whether the renders and Blender file were successfully saved.
+
+Do not claim that any operation was completed unless it was actually confirmed.
+
+################################################################################
+# FINAL ART DIRECTION
+################################################################################
+
+The Ancient Neon Hydra must look like an exceptionally rare and powerful legendary creature.
+
+Its most recognizable features must be its three terrifying dragon heads, eighteen glowing yellow eyes, thick armored scales, enormous crimson wings and electric-blue magical energy.
+
+The overall impression should be:
+
+AN ANCIENT DRAGON MONSTER.
+A MYTHICAL LEGEND.
+A PREMIUM LEGENDARY ROBLOX CREATURE.
+
+Make it visually impressive, detailed, intimidating and unmistakably recognizable.

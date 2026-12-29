@@ -1,0 +1,36 @@
+################################################################################
+# BLENDER CREATURE BUILDER — STYLIZED FACETED GAME ASSET
+################################################################################
+
+GOAL
+Rebuild the Lava Elemental from `watermarked_img_7843472022005125237.jpg` as an organized 3D Blender asset in a stylized faceted, chunky, voxel-inspired game-art style (not literal voxels, photorealism, or smooth organic sculpting).
+
+CREATURE: Lava Elemental
+DESIGN BRIEF: Volcanic creature dominated by abundant crimson-red, scarlet, and molten orange lava spilling, dripping, and pooling around compact dark charcoal-basalt rock plates. Semi-amorphous, heavy upper silhouette with thick limbs, wide grounded feet, glowing amber-red eyes, diamond crest mark, and small floating embers/chunks.
+OUTPUT FOLDER: [OUTPUT_FOLDER_PATH]
+
+REFERENCE REQUIREMENT:
+Use `watermarked_img_7843472022005125237.jpg` as primary truth; stop and report if unavailable.
+
+################################################################################
+# TOOL AND FILE SAFETY
+################################################################################
+Use a current compatible Blender version via MCP/tool. Inspect scene, save backup to output folder, isolate in a dedicated collection/root, avoid overwriting unrelated data. If unavailable, return one self-contained `bpy` script without claiming execution.
+
+################################################################################
+# STYLE LOCK
+################################################################################
+Faceted low-poly / chunky geometric forms, restrained bevels, solid matte materials, limited palette (basalt, crimson, orange, bright core). No tiny cube spam, excessive subdivision, procedural noise, or unrequested gear.
+
+################################################################################
+# STEP 1–4 — PLAN, BUILD, MATERIALS, CAMERAS
+################################################################################
+1. Analyze reference: note silhouette, proportions, height/scale, BIG (torso, lava mass, limbs), MEDIUM (drips, rock plates, feet), SMALL (eyes, crest, embers), and reusable palette.
+2. Coordinates: +Z up, -Y front, X left/right. Build large-to-small using faceted meshes, beveled blocks, wedges, and mirrored pairs under a root object.
+3. Materials & face: solid matte basalt + emissive/bright lava zones matching the reference; preserve clean markings and drips.
+4. Pose & cameras: neutral stance on ground plane; orthographic FRONT, SIDE (90°), BACK cameras + ~40° HERO camera.
+
+################################################################################
+# STEP 5–8 — RENDER, VALIDATE, OUTPUT
+################################################################################
+Neutral light-gray studio, soft even lighting, contact shadows. Render individual views + combined sheet; run one focused correction pass against the reference. Save `.blend`, renders, component summary, and known limitations (only report saved/rendered if confirmed).

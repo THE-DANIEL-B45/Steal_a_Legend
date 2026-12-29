@@ -1,0 +1,242 @@
+# THE SERPENT QUEEN — MEDUSA ANIMATION PACK
+
+Create three animations for the existing The Serpent Queen (Medusa) 3D model in Blender.
+
+IMPORTANT:
+All three animations MUST be created as separate Actions inside the SAME `.blend` file that contains the Medusa model, following the same animation workflow and organization used for the other creatures in this project.
+
+Do not create separate Blender files for individual animations.
+
+Use the existing model and armature. Do not rebuild, redesign or modify the creature's identity.
+
+Create the animations using the existing animation workflow already established in this project.
+
+The animations must preserve the individual identities of the hair snakes, the large companion serpent, Medusa's arms and her main serpent tail.
+
+################################################################################
+## ANIMATION 1 — IDLE (LOOP)
+################################################################################
+
+Create a lively, expressive and slightly cartoon-like idle animation.
+
+Medusa remains in place, supported by her coiled serpent tail.
+
+Her body should move gently up and down, creating a subtle breathing and floating sensation, similar to an elegant cartoon character breathing while standing.
+
+BODY MOVEMENT:
+
+- The upper torso gently moves up and down.
+- The shoulders move subtly with the breathing.
+- The head makes small natural adjustments.
+- Her entire body has a gentle rhythmic movement.
+- Her serpent tail remains relatively coiled beneath her body, with subtle movements that make it feel alive.
+
+SNAKE HAIR:
+
+All the snakes forming her hair must move independently.
+
+- Each snake gently sways from side to side.
+- Some snakes occasionally raise their heads.
+- Others make small curling and uncoiling movements.
+- The snake heads look around in different directions.
+- Their movements should have slightly different timing.
+- Some snakes may briefly extend outward before returning to their original positions.
+
+The hair must never look completely static.
+
+The snakes should feel like living creatures constantly moving around her head.
+
+COMPANION SERPENT:
+
+The enormous serpent draped around Medusa's shoulders and arms must also move.
+
+Its body should slowly undulate and shift around her shoulders and arms, as if it were loosely circling her upper body.
+
+Medusa gently raises and lowers her arms in a coordinated but subtle movement, helping the companion serpent slide and curl around her.
+
+The serpent's head should occasionally move independently, looking around and making small curious movements.
+
+Maintain believable physical contact between the serpent and Medusa's arms.
+
+The serpent must remain wrapped around her throughout the animation. It must not detach or float.
+
+HEAD MOVEMENT:
+
+Medusa occasionally turns her head to look toward one side and then toward the other.
+
+Her movements should be smooth and deliberate.
+
+She should look around with a confident and mysterious expression.
+
+LOOP REQUIREMENT:
+
+This animation MUST loop seamlessly.
+
+All movements should return naturally to their starting positions at the end of the cycle.
+
+Use an approximate 4–5 second cycle, with continuous secondary movements in the snakes, arms, torso and tail.
+
+Avoid sudden transitions or noticeable jumps when the animation restarts.
+
+################################################################################
+## ANIMATION 2 — RUN (LOOP)
+################################################################################
+
+Create a continuous forward locomotion animation in which Medusa rapidly slithers across the ground.
+
+IMPORTANT:
+Medusa DOES NOT HAVE LEGS OR FEET.
+
+She must NOT run like a humanoid character.
+
+Her locomotion happens entirely through her massive serpent tail.
+
+BODY AND LOCOMOTION:
+
+Medusa leans her upper body slightly forward as she accelerates.
+
+Her serpent tail moves along the ground through a continuous serpentine slithering motion.
+
+The tail should create alternating lateral movements, pushing against the ground and propelling her forward.
+
+The lower body should produce a convincing wave-like movement, with the curves traveling along the tail.
+
+The upper torso should react naturally to this movement.
+
+Her body should have a slight forward and upward bouncing motion, following the rhythm of her slithering.
+
+Do not make her float or slide without physical movement.
+
+The tail must clearly communicate that it is the source of locomotion.
+
+ARMS AND COMPANION SERPENT:
+
+Medusa continues holding the large companion serpent throughout the entire animation.
+
+The serpent remains draped around her shoulders and arms.
+
+Her arms should react naturally to the speed of movement while maintaining their connection with the companion serpent.
+
+The companion serpent's body moves dynamically due to the running motion, with subtle undulations and secondary movements.
+
+Its head should remain active and react to the creature's movement.
+
+SNAKE HAIR:
+
+All the snakes in Medusa's hair must react to the running motion.
+
+Their bodies and heads should move backward and sideways due to momentum.
+
+Some snakes should make quick, energetic movements, almost like little kicks or whips in the air.
+
+Their heads should bounce, turn and sway independently.
+
+The movement should communicate speed and motion without making the snakes look disconnected from the scalp.
+
+HEAD AND TORSO:
+
+Medusa maintains a slightly forward-leaning posture.
+
+Her head should remain relatively stable while making subtle responsive movements.
+
+Her body should feel energetic, fast and coordinated.
+
+LOOP REQUIREMENT:
+
+This animation MUST be a seamless LOOP.
+
+The slithering movement must be continuous and suitable for repeated playback in Roblox.
+
+Make sure the tail, upper body, arms, companion serpent and hair snakes return to compatible positions at the end of each cycle.
+
+Avoid any visible snapping or interruption when the animation loops.
+
+################################################################################
+## ANIMATION 3 — ATTACK (MAXIMUM 0.75 SECONDS)
+################################################################################
+
+Create a very fast, aggressive and distinctive attack using the enormous companion serpent draped around Medusa's shoulders and arms.
+
+The companion serpent is the main weapon of this attack.
+
+The attack should feel like a fast snake strike, with Medusa using her right arm and upper-body rotation to launch the companion serpent toward an enemy.
+
+ATTACK SEQUENCE:
+
+1. Medusa quickly rotates her torso a few degrees, preparing the movement.
+
+2. She moves her RIGHT ARM forward, using her shoulder and torso rotation to generate momentum.
+
+3. As the right arm moves forward, the large companion serpent rapidly moves from its position behind and around her shoulders toward the front.
+
+4. The companion serpent extends its neck and launches its head forward in a fast, aggressive biting motion, as if striking an enemy directly in front of Medusa.
+
+5. The serpent makes a quick forward strike, with a clear and powerful snapping movement.
+
+6. Immediately after the strike, the companion serpent retracts its head and returns toward its original position around Medusa's arms and shoulders.
+
+7. Medusa returns her right arm and torso to their original positions.
+
+BODY REACTION:
+
+The upper body should twist slightly during the attack.
+
+Her shoulders and head should react naturally to the movement.
+
+The left arm should help maintain control of the companion serpent while the right arm drives the attack.
+
+The serpent tail can make a small balancing movement, but the main action must remain focused on the upper body and companion serpent.
+
+HAIR SNAKES:
+
+The snakes in Medusa's hair should react to the sudden movement.
+
+They may briefly move backward or sideways due to the attack's momentum.
+
+Keep these reactions subtle enough that the main strike remains clearly visible.
+
+TIMING REQUIREMENT:
+
+The COMPLETE attack animation must last NO MORE THAN 0.75 SECONDS.
+
+The strike must be fast and immediately readable.
+
+Do not add a long anticipation phase or a slow recovery.
+
+This is a ONE-SHOT animation, NOT a loop.
+
+The animation must finish with Medusa and the companion serpent returning to their normal idle-ready positions.
+
+################################################################################
+## FINAL ANIMATION REQUIREMENTS
+################################################################################
+
+Create exactly three separate animation Actions:
+
+1. Medusa_Idle
+2. Medusa_Run
+3. Medusa_Attack
+
+IMPORTANT:
+
+All three Actions MUST be saved inside the SAME existing `.blend` file that contains the Medusa model.
+
+Do not create separate Blender files.
+
+Follow the animation naming conventions and organizational structure already used by the other creatures in the project.
+
+Ensure that:
+
+- All three animations use the existing Medusa rig.
+- All hair snakes have independent movement where appropriate.
+- The companion serpent remains connected to the character and moves naturally.
+- The main serpent tail is animated correctly.
+- The idle animation loops seamlessly.
+- The run animation loops seamlessly.
+- The attack animation is a one-shot action lasting no more than 0.75 seconds.
+- The attack returns Medusa and her companion serpent to their original positions.
+- No body parts detach, float or deform unexpectedly.
+
+Save the updated `.blend` file.
+
+Finally, provide a short report confirming that all three animation Actions were successfully created and saved inside the same Blender file.
