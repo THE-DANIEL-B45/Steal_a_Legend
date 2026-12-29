@@ -136,9 +136,9 @@ return {
 
 	-- Coelhos: cada jardim tem os seus moradores e as moitas em que eles se escondem.
 	rabbit = {
-		gardens = {
+		gardens = { -- as moitas ficam fora dos aros das lojas (x 98, 122 e 146, z 16.5)
 			{ x = -114, z = 22.5, width = 27, depth = 14, count = 3, bushes = { { x = -125, z = 19 }, { x = -101, z = 17 }, { x = -117, z = 28 } } },
-			{ x = 114, z = 22.5, width = 27, depth = 14, count = 3, bushes = { { x = 125, z = 19 }, { x = 101, z = 17 }, { x = 117, z = 28 } } },
+			{ x = 114, z = 22.5, width = 27, depth = 14, count = 3, bushes = { { x = 110, z = 24 }, { x = 99, z = 28 }, { x = 117, z = 28 } } },
 			{ x = -173, z = 22, width = 20, depth = 24, count = 2, bushes = { { x = -181, z = 13 }, { x = -182, z = 28 }, { x = -165, z = 32 } } },
 		},
 		furs = { rgb(250, 246, 240), rgb(206, 142, 84), rgb(158, 158, 176), rgb(120, 78, 54) },
@@ -173,9 +173,9 @@ return {
 	swan = { speed = 1.6, radiusX = 7.5, radiusZ = 4.2, flapEvery = { 11, 18 }, notice = 14 },
 	peacock = {
 		x = 145,
-		z = 24,
+		z = 28, -- fora do aro da fusão
 		width = 17,
-		depth = 11,
+		depth = 9,
 		speed = 2.6,
 		openEvery = { 12, 20 },
 		openSeconds = 5,

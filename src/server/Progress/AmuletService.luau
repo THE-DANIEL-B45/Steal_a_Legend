@@ -5,10 +5,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage.Shared
 local AmuletConfig = require(Shared.Config.AmuletConfig)
 local Contracts = require(script.Parent.Parent.Contracts)
-local DiamondConfig = require(Shared.Config.DiamondConfig)
 local Types = require(Shared.Types)
 local bindRemote = require(script.Parent.Parent.Base.bindRemote)
-local isNear = require(script.Parent.Parent.Base.isNear)
 
 local AmuletService = {}
 
@@ -33,8 +31,7 @@ local function check(player: Player, id: any): (Types.PlayerData?, AmuletConfig.
 	elseif services.TutorialService.isActive(player) then
 		return nil, nil, fail("Termine o tutorial para usar amuletos.")
 	end
-	local counter = services.WorldService.getAmuletCounter().Position
-	if not isNear(player, counter, DiamondConfig.shopDistance + DiamondConfig.shopTolerance) then
+	if not services.WorldService.isAtShop(player, "Amulet") then
 		return nil, nil, fail("Chegue mais perto da loja de amuletos.")
 	end
 	return data, amulet, { ok = true }
@@ -56,6 +53,10 @@ local function buy(player: Player, id: any): Types.Result
 	local current = byId[data.equippedAmulets[amulet.kind] or ""]
 	if not current or amulet.multiplier > current.multiplier then
 		data.equippedAmulets[amulet.kind] = amulet.id
+		if amulet.kind == "hatch" then
+			-- Só na compra, que acontece uma vez: ao equipar, daria para repetir o corte tirando e pondo o anel.
+			services.TempleService.shortenEggs(player, (if current then current.multiplier else 1) / amulet.multiplier, amulet.multiplier)
+		end
 	end
 	services.DataService.markChanged(player)
 	return result

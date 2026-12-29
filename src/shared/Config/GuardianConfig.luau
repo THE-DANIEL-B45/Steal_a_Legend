@@ -75,9 +75,9 @@ return table.freeze({
 		staySeconds = 4,
 		aheadSeconds = 0.5, -- quem corre reto chega à linha este tempo depois de ela cair
 		minDistance = 12, -- da linha a quem está parado
-		width = 4, -- de cada poça
-		spacing = 3, -- entre os centros; menor que a largura, para não haver frestas
-		jitter = 0.75, -- quanto cada poça sai da linha, para cada lado
+		width = 6.4, -- de cada poça
+		spacing = 4.8, -- entre os centros; menor que a largura, para não haver frestas
+		jitter = 1, -- quanto cada poça sai da linha, para cada lado
 		gap = 12, -- abertura
 		gapReach = 40, -- do jogador à abertura, no máximo
 		height = 1, -- pés acima disso passam por cima
@@ -117,6 +117,8 @@ return table.freeze({
 			maxGapDegrees = 65,
 			spinDegrees = 10, -- por segundo; a abertura desliza para longe da saída
 			centerWidth = 12, -- mais longe que isso do meio do corredor, a abertura fica do lado do meio
+			sideRoom = 4, -- além do raio, o chão livre que a abertura pede até a parede; sem isso, ela troca de lado
+			turnSeconds = 0.7, -- depois de trocar de lado, o círculo só trava com pelo menos este tempo
 			count = 22, -- yokais
 		}),
 

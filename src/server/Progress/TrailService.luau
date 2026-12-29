@@ -5,11 +5,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
 local Contracts = require(script.Parent.Parent.Contracts)
-local EconomyConfig = require(Shared.Config.EconomyConfig)
 local TrailConfig = require(Shared.Config.TrailConfig)
 local Types = require(Shared.Types)
 local bindRemote = require(script.Parent.Parent.Base.bindRemote)
-local isNear = require(script.Parent.Parent.Base.isNear)
 
 local TrailService = {}
 
@@ -40,8 +38,7 @@ local function check(player: Player, id: any): (Types.PlayerData?, TrailConfig.T
 	elseif services.TutorialService.isActive(player) then
 		return nil, nil, fail("Termine o tutorial para usar rastros.")
 	end
-	local counter = services.WorldService.getShopCounter().Position
-	if not isNear(player, counter, EconomyConfig.shopDistance + EconomyConfig.shopTolerance) then
+	if not services.WorldService.isAtShop(player, "Shop") then
 		return nil, nil, fail("Chegue mais perto da loja.")
 	end
 	return data, trail, { ok = true }

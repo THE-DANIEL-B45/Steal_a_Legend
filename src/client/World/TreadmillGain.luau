@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AmuletConfig = require(Shared.Config:WaitForChild("AmuletConfig"))
 local Format = require(Shared:WaitForChild("Format"))
 local Formulas = require(Shared.Formulas)
 local TextStyle = require(Shared:WaitForChild("TextStyle"))
@@ -15,6 +16,7 @@ local Types = require(Shared.Types)
 local UI = script.Parent.Parent:WaitForChild("UI")
 local HudKit = require(UI:WaitForChild("HudKit"))
 local Icons = require(UI:WaitForChild("Icons"))
+local MenuKit = require(UI:WaitForChild("MenuKit"))
 local findBase = require(UI:WaitForChild("findBase"))
 local TreadmillRun = require(script.Parent:WaitForChild("TreadmillRun"))
 
@@ -52,6 +54,9 @@ local side = 1
 local boardGui: BillboardGui
 local boardGain: TextLabel
 local boardBonus: TextLabel
+local boardRing: ImageLabel -- o anel de esteira em uso, com o multiplicador dele
+local boardAmulet: TextLabel
+local amulet: AmuletConfig.Amulet?
 local boardTier: TreadmillGainConfig.Tier?
 local pulse: UIScale
 
@@ -183,6 +188,12 @@ local function updateBoard(running: boolean, gain: number, multiplier: number, t
 	boardGain.Text = `+{Format.gain(gain)}/s`
 	boardBonus.Text = `({multiplier}x)`
 	boardBonus.Visible = multiplier > 1
+	boardRing.Visible = amulet ~= nil
+	boardAmulet.Visible = amulet ~= nil
+	if amulet then
+		boardRing.Image = MenuKit.amuletImage(amulet)
+		boardAmulet.Text = `{amulet.multiplier}x`
+	end
 	if boardTier ~= tier then
 		boardTier = tier
 		TextStyle.setColors(boardGain, tier.colors)
@@ -237,6 +248,11 @@ function TreadmillGain.start()
 	end
 	boardGain = addText(1, 0.95, HudKit.colors.white)
 	boardBonus = addText(2, 0.65, HudKit.colors.bonus)
+	boardRing = HudKit.icon(row, "", 3)
+	boardRing.LayoutOrder = 3
+	boardRing.SizeConstraint = Enum.SizeConstraint.RelativeYY
+	boardRing.Size = UDim2.fromScale(1.35, 1.35)
+	boardAmulet = addText(4, 0.65, HudKit.colors.diamond)
 	row.Parent = boardGui
 
 	RunService.Heartbeat:Connect(function(deltaTime)
@@ -254,6 +270,7 @@ function TreadmillGain.update(state: Types.PlayerState)
 	gainPerSecond = state.velocidadePerSecond
 	boostEndsAt = state.boostEndsAt
 	party = state.party
+	amulet = Formulas.equippedAmulet(state.equippedAmulets, "treadmill")
 end
 
 return TreadmillGain

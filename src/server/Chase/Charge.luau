@@ -1,7 +1,9 @@
 --!strict
 -- Investida em linha reta: aviso no chão, corrida sem curvas e uma pausa no fim.
 -- A direção é travada no começo do aviso, para dar tempo de desviar para o lado.
+local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
 
 local GuardianConfig = require(ReplicatedStorage.Shared.Config.GuardianConfig)
 
@@ -11,7 +13,7 @@ export type Charge = {
 	phase: "warning" | "running" | "resting",
 	endsAt: number, -- os.clock()
 	direction: Vector3,
-	strip: Part, -- faixa vermelha: só quem está nela é atingido
+	strip: Part, -- faixa invisível: só quem está nela é atingido. Quem desenha as setas é client/World/ChargeView
 }
 
 local Charge = {}
@@ -28,11 +30,12 @@ function Charge.start(position: Vector3, direction: Vector3, walkSpeed: number, 
 	strip.CanCollide = false
 	strip.CanTouch = false
 	strip.CanQuery = false
-	strip.Material = Enum.Material.Neon
-	strip.Color = Color3.fromRGB(255, 50, 40)
-	strip.Transparency = 0.4
+	strip.Transparency = 1
+	strip.CastShadow = false
 	strip.Size = Vector3.new(config.hitWidth, 0.2, length)
 	strip.CFrame = CFrame.lookAt(position, position + direction) * CFrame.new(0, 0.3, -length / 2)
+	strip:SetAttribute("RunsAt", Workspace:GetServerTimeNow() + config.warningSeconds)
+	CollectionService:AddTag(strip, "ChargeWarning")
 	strip.Parent = parent
 	return { phase = "warning", endsAt = os.clock() + config.warningSeconds, direction = direction, strip = strip }
 end

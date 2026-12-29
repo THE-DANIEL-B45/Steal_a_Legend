@@ -25,13 +25,14 @@ local FLY_SECONDS = 0.55 -- do Oni até o lugar de cada um no círculo
 local LEAVE_SECONDS = 0.4
 local FORMING_OPACITY = 0.6 -- enquanto ainda não acertam
 local FIRE_HEIGHT = 1.6
+local TURN_RATE = 9 -- a abertura desliza até o outro lado, em vez de saltar
 local CENTER_RATE = 12 -- suaviza a troca para o centro que o servidor mandou
 local LIGHT_EVERY = 5 -- um a cada tantos yokais ilumina o chão
 local RISE_SECONDS = 0.12
 local DEPTH = 6 -- de onde brotam, abaixo do chão
 local FLAT = Vector3.new(1, 0, 1)
 
-type RingView = { center: Vector3?, overAt: number? }
+type RingView = { ring: ParadeMath.Ring, center: Vector3?, overAt: number? }
 
 local ParadeView = {}
 
@@ -49,8 +50,8 @@ local function direction(angle: number): Vector3
 	return Vector3.new(math.sin(angle), 0, math.cos(angle))
 end
 
-function ParadeView.showRing(targetId: number, ring: ParadeMath.Ring, guardianPosition: Vector3)
-	local view: RingView = { center = nil, overAt = nil }
+function ParadeView.showRing(targetId: number, firstRing: ParadeMath.Ring, guardianPosition: Vector3)
+	local view: RingView = { ring = firstRing, center = nil, overAt = nil }
 	rings[targetId] = view
 	local folder = EffectParts.chaseFolder("SpiritRing", targetId)
 	local yokais: { Yokai.Yokai } = {}
@@ -72,13 +73,21 @@ function ParadeView.showRing(targetId: number, ring: ParadeMath.Ring, guardianPo
 	local exit = EffectParts.new(EXIT, Enum.Material.Neon, folder)
 	exit.CastShadow = false
 
-	local startsAt = ring.locksAt - ringConfig.warningSeconds
+	local startsAt = firstRing.locksAt - ringConfig.warningSeconds
+	local turning = 0 -- quanto a abertura ainda está longe do lugar dela, depois de trocar de lado
+	local lastRing = firstRing
 	local from = guardianPosition * FLAT
 	local lockCenter = getPosition(targetId) or from
 	local span = 2 * (math.pi - ParadeMath.halfGap) -- a parte fechada
 	while folder.Parent do
 		local dt = RunService.PreRender:Wait()
 		local now = Workspace:GetServerTimeNow()
+		local ring = view.ring
+		if ring ~= lastRing then
+			turning += ParadeMath.gapAt(lastRing, now) - ParadeMath.gapAt(ring, now)
+			lastRing = ring
+		end
+		turning *= math.exp(-TURN_RATE * dt)
 		local overAt = view.overAt or ParadeMath.closesAt(ring) + LEAVE_SECONDS
 		local leaving = math.clamp((now - overAt) / LEAVE_SECONDS, 0, 1)
 		if leaving >= 1 then
@@ -93,7 +102,7 @@ function ParadeView.showRing(targetId: number, ring: ParadeMath.Ring, guardianPo
 		local center = lockCenter + Vector3.zAxis * ParadeMath.driftAt(ring, now)
 
 		local radius = ParadeMath.radiusAt(ring, now)
-		local gap = ParadeMath.gapAt(ring, now)
+		local gap = ParadeMath.gapAt(ring, now) + turning
 		local arrived = math.clamp((now - startsAt) / FLY_SECONDS, 0, 1)
 		arrived = 1 - (1 - arrived) ^ 3
 		local step = span / ringConfig.count
@@ -125,6 +134,13 @@ function ParadeView.showRing(targetId: number, ring: ParadeMath.Ring, guardianPo
 	folder:Destroy()
 	if rings[targetId] == view then
 		rings[targetId] = nil
+	end
+end
+
+function ParadeView.turnRing(targetId: number, ring: ParadeMath.Ring)
+	local view = rings[targetId]
+	if view then
+		view.ring = ring
 	end
 end
 

@@ -545,3 +545,16 @@ Ficou pendente das fases anteriores:
 - [ ] [Você] Em um celular de verdade, melhor ainda se for fraco: em que nível o automático para? O jogo fica liso?
 - [ ] [Você] O novo volume da música e do ambiente.
 - [ ] [Você] Enviar `Traducao/textos.csv` de novo ao Creator Hub: há textos novos.
+
+## Lojas com aro, amuletos novos e ataques (29/12/2026)
+- [x] [Claude] Os três aros abrem a loja certa, sair fecha, e o X deixa fechada enquanto o jogador está no aro.
+- [x] [Claude] Vender tudo: o primeiro toque pergunta, o segundo vende as 4 criaturas e soma o dinheiro.
+- [x] [Claude] Amuletos: comprar, entrar equipado, recusar repetido; ganho na placa da esteira e "(2x)" no tempo do ovo. A janela no PC e no iPhone 13 simulado.
+- [x] [Claude] "ZONA SEGURA" fixa: lida da praça, não gira quando a câmera vira.
+- [x] [Claude] O ovo de presente de outra base (simulada) some; o próprio continua.
+- [ ] [2+] O ovo de presente com dois jogadores de verdade.
+- [x] [Claude] Oni: colado na parede e correndo para a parede, a abertura fica no lado livre, e dá para sair.
+- [x] [Claude] Veneno: em 4 fugas em linha reta, 3 foram pegas. Setas do Minotauro e portais novos aparecem e somem.
+- [x] [Claude] A janela com as imagens dos anéis e as abas coloridas, com o anel e o multiplicador em uso.
+- [ ] [Você] Preço e força dos amuletos, principalmente o último.
+- [ ] [Você] O veneno ficou justo? E os rastros mais curtos?

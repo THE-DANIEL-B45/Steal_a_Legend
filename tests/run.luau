@@ -162,7 +162,7 @@ test("eventos: nunca repete, só saem os ligados, e todos têm a mesma chance", 
 end)
 
 test("multiplicador de dinheiro: o máximo junta tudo o que existe, e a festa soma com o 2x", function()
-	near(Formulas.maxMoneyMultiplier(), 8 * 1.1 * 2 * 2 * 3, 1e-6)
+	near(Formulas.maxMoneyMultiplier(), 8 * 1.1 * 2.5 * 2 * 3, 1e-6)
 	local party = { endsAt = 10, giverId = 1, giverName = "a" }
 	near(Formulas.boostMultiplier(10, party, 0), 3)
 	near(Formulas.boostMultiplier(10, party, 10), 1)
@@ -485,17 +485,27 @@ test("região dos prêmios é a mais distante entre as criaturas", function()
 end)
 
 test("diamantes: 10% por criatura a cada minuto", function()
-	near(Formulas.rollDiamonds(12, function() return 0.0999 end), 12)
-	near(Formulas.rollDiamonds(12, function() return 0.1 end), 0)
+	near(Formulas.rollDiamonds(12, function() return 0.0999 end, 1), 12)
+	near(Formulas.rollDiamonds(12, function() return 0.1 end, 1), 0)
+	near(Formulas.rollDiamonds(12, function() return 0.2499 end, 2.5), 12)
 	local found = 0
 	for _ = 1, 20000 do
-		found += Formulas.rollDiamonds(10, math.random)
+		found += Formulas.rollDiamonds(10, math.random, 1)
 	end
 	near(found / 20000, 1, 0.05)
 end)
 
-test("amuletos: 5 de cada tipo, de 1,2x a 2x, cada vez mais caros", function()
-	assert(#AmuletConfig.amulets == 10)
+test("vender tudo: só o que está na mochila, e nunca as exclusivas", function()
+	local function creature(creatureId, slot): any
+		return { kind = "creature", id = "a", creatureId = creatureId, regionId = 1, rarity = "Raro", modifier = "Nenhum", quality = "Normal", slot = slot }
+	end
+	assert(Formulas.canSell(creature("fada", nil)) and not Formulas.canSell(creature("fada", 1)))
+	assert(not Formulas.canSell(creature("fenix_celestial", nil)))
+	assert(Formulas.canSell({ kind = "egg", id = "a", regionId = 1, rarity = "Raro", modifier = "Nenhum" }))
+end)
+
+test("amuletos: 5 de cada um dos 4 tipos, de 1,25x a 2,5x, cada vez mais caros", function()
+	assert(#AmuletConfig.amulets == 20)
 	local ids, previous = {}, nil
 	for _, amulet in AmuletConfig.amulets do
 		assert(not ids[amulet.id])
@@ -503,12 +513,12 @@ test("amuletos: 5 de cada tipo, de 1,2x a 2x, cada vez mais caros", function()
 		if previous and previous.kind == amulet.kind then
 			assert(amulet.price > previous.price and amulet.multiplier > previous.multiplier, amulet.id)
 		else
-			near(amulet.multiplier, 1.2)
+			near(amulet.multiplier, 1.25)
 			near(amulet.price, 75)
 		end
 		previous = amulet
 	end
-	near((previous :: any).multiplier, 2)
+	near((previous :: any).multiplier, 2.5)
 end)
 
 test("céu escurece no aviso, fica escuro na noite e amanhece", function()
@@ -763,7 +773,9 @@ end)
 test("veneno de Jörmungandr: dá para pular a linha, e só pela abertura se passa andando", function()
 	local venom = GuardianConfig.venom
 	local airSeconds = 2 * math.sqrt(2 * 7.2 / 196.2) -- pulo e gravidade padrão do Roblox
-	assert(venom.width + 2 * venom.jitter < airSeconds * PlayerConfig.baseWalkSpeed * 0.7, "linha grossa demais")
+	local speed = Formulas.walkSpeed(SpeedConfig.walkPoints[venom.regionId].velocidade) -- a de quem chega a essa região
+	assert(venom.width + 2 * venom.jitter < airSeconds * speed * 0.7, "linha grossa demais")
+	assert(venom.width + 2 * venom.jitter < airSeconds * PlayerConfig.baseWalkSpeed, "impossível sem Velocidade")
 	assert(venom.spacing ^ 2 + (2 * venom.jitter) ^ 2 < venom.width ^ 2, "fresta entre duas poças")
 end)
 
@@ -823,6 +835,29 @@ test("círculo do Oni: reto nunca sai, e dá tempo de reagir", function()
 	print(string.format("Oni: reto bate no círculo em %.2f s; dá para reagir até %.2f s", fastest, slowestReaction))
 	local ring = ParadeMath.newRing(0, 80, 1, 0)
 	assert(ParadeMath.check(ring, ParadeMath.closesAt(ring), 0, ParadeMath.driftAt(ring, 99)) == "hit", "no meio até o fim")
+end)
+
+test("círculo do Oni: em qualquer lugar do corredor, a abertura troca de lado a tempo e nunca dá na parede", function()
+	local half = WorldConfig.corridorWidth / 2
+	for _, walkSpeed in { 16, 40, 69, 80 } do
+		for _, side in { -1, 1 } do
+			for x = -half + 1, half - 1 do
+				local ring = ParadeMath.newRing(0, walkSpeed, side, 0.5)
+				local now = ring.locksAt - 0.01
+				local turned = ParadeMath.turn(ring, now, x)
+				local final = turned or ring
+				assert(ParadeMath.fits(x, final.radius, final.side), `{walkSpeed}: sem saída em x = {x}`)
+				assert(not turned or turned.locksAt - now >= 0.69, "sem tempo de ver a troca")
+				assert(not turned or ParadeMath.turn(turned, now, x) == nil, "fica trocando de lado")
+			end
+			-- Quem sai pela abertura não passa da parede: `leaveRing` começa em 0.
+			for step = 0, 9 do
+				local outcome, x = leaveRing(walkSpeed, side, step / 10, 0.4, true)
+				local radius = ParadeMath.ringRadius(walkSpeed)
+				assert(outcome == "escaped" and math.abs(x) <= radius + GuardianConfig.parade.ring.sideRoom, `{walkSpeed}: sai a {x}`)
+			end
+		end
+	end
 end)
 
 test("emboscada do Oni: acerta quem corre reto e deixa passagem", function()

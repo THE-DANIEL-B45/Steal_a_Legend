@@ -3,6 +3,7 @@
 -- Só números, sem serviços do Roblox, para rodar nos testes. Ângulo 0 = direção da saída (+Z).
 local GuardianConfig = require("./Config/GuardianConfig")
 local PlayerConfig = require("./Config/PlayerConfig")
+local WorldConfig = require("./Config/WorldConfig")
 
 local config = GuardianConfig.parade.ring
 
@@ -31,6 +32,26 @@ function ParadeMath.newRing(startsAt: number, walkSpeed: number, side: number, r
 		gap = math.rad(degrees) * side,
 		side = side,
 		drift = walkSpeed * config.driftScale,
+	}
+end
+
+-- A abertura, do lado `side` de quem está em `x`, cabe inteira no corredor?
+function ParadeMath.fits(x: number, radius: number, side: number): boolean
+	return x * side + radius + config.sideRoom <= WorldConfig.corridorWidth / 2
+end
+
+-- O mesmo círculo com a abertura do outro lado, quando ela sairia pela parede. nil = não precisa.
+-- Troca só antes de travar, e sobra `turnSeconds` para o jogador ver.
+function ParadeMath.turn(ring: Ring, now: number, x: number): Ring?
+	if now >= ring.locksAt or ParadeMath.fits(x, ring.radius, ring.side) or not ParadeMath.fits(x, ring.radius, -ring.side) then
+		return nil
+	end
+	return {
+		locksAt = math.max(ring.locksAt, now + config.turnSeconds),
+		radius = ring.radius,
+		gap = -ring.gap,
+		side = -ring.side,
+		drift = ring.drift,
 	}
 end
 

@@ -185,7 +185,7 @@ function StoreService.start()
 		for _, pass in StoreConfig.passes do
 			if bought and pass.id == passId and check(player, pass, PURCHASE_ATTEMPTS, true) then
 				if pass.key == "fastHatch" then
-					services.TempleService.shortenEggs(player) -- os que já estão chocando também
+					services.TempleService.shortenEggs(player, StoreConfig.hatchScale) -- os que já estão chocando também
 				end
 				notify(player, `{pass.name}: compra ativada. Obrigado!`, "done")
 				Remotes.event("Purchased"):FireClient(player)

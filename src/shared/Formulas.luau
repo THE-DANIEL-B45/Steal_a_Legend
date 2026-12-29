@@ -295,6 +295,11 @@ function Formulas.regionPack(
 	}
 end
 
+-- Só o que está na mochila, e nunca as exclusivas da loja.
+function Formulas.canSell(item: Types.Item): boolean
+	return not item.slot and not (item.kind == "creature" and Formulas.isExclusive(item.creatureId))
+end
+
 -- Um ovo vale como se a criatura dele saísse com a qualidade mais comum.
 function Formulas.itemSellValue(item: Types.Item): number
 	local quality = if item.kind == "creature" then item.quality else EggConfig.qualities[1].id
@@ -309,6 +314,16 @@ end
 function Formulas.boostMultiplier(boostEndsAt: number?, party: Types.Party?, now: number): number
 	local extra = RewardConfig.boostMultiplier - 1
 	return 1 + (if boostEndsAt and boostEndsAt > now then extra else 0) + (if party and party.endsAt > now then extra else 0)
+end
+
+-- O amuleto em uso de um tipo; nil sem nenhum.
+function Formulas.equippedAmulet(equipped: { [string]: string }, kind: AmuletConfig.Kind): AmuletConfig.Amulet?
+	for _, amulet in AmuletConfig.amulets do
+		if amulet.kind == kind and equipped[kind] == amulet.id then
+			return amulet
+		end
+	end
+	return nil
 end
 
 -- O maior multiplicador de dinheiro que um jogador pode juntar. O Cervo emprestado não entra: quem tem o passe já tem o dele.
@@ -435,10 +450,11 @@ function Formulas.crateGains(regionId: number): (number, number)
 end
 
 -- Diamantes que as criaturas nos slots encontram em um minuto. `random` devolve [0, 1).
-function Formulas.rollDiamonds(creatures: number, random: () -> number): number
+-- `multiplier`: do anel de diamantes.
+function Formulas.rollDiamonds(creatures: number, random: () -> number, multiplier: number): number
 	local found = 0
 	for _ = 1, creatures do
-		if random() < DiamondConfig.chancePerMinute then
+		if random() < DiamondConfig.chancePerMinute * multiplier then
 			found += 1
 		end
 	end

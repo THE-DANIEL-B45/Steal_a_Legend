@@ -1,7 +1,6 @@
 --!strict
--- Loja do spawn, aberta no balcão dela: vende os ovos e as criaturas da mochila e compra rastros com diamantes.
+-- Loja do spawn, aberta no aro dela (World/ShopRings): vende os ovos e as criaturas da mochila e compra rastros com diamantes.
 -- As exclusivas aparecem com um aviso no lugar do preço; o servidor também recusa a venda delas.
-local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
@@ -39,9 +38,10 @@ local TABS: { { kind: Kind, text: string, icon: string, empty: string } } = {
 	{ kind = "egg", text = "Ovos", icon = MenuKit.icons.egg, empty = "Nenhum ovo na mochila." },
 }
 
+local SELL_ALL_WIDTH = 324
 local TIERS = { "slate", "teal", "blue", "purple", "orange", "cosmic" }
 
-local Shop = {}
+local Shop = { window = {} :: Kit.Handle }
 
 local window: Kit.Window
 local modeButtons: { MenuKit.Button } = {}
@@ -249,8 +249,9 @@ local function drawTrails(current: Types.PlayerState)
 	refreshTrails(current)
 end
 
-local function addTabs()
-	local page = Kit.page(window, 56)
+-- As abas e, à direita, a venda de tudo o que está na aba, menos as exclusivas.
+local function addTabs(items: { Types.Item })
+	local page, width = Kit.page(window, 60)
 	for index, tab in TABS do
 		MenuKit.button(page, {
 			name = tab.text,
@@ -266,6 +267,32 @@ local function addTabs()
 			end,
 		})
 	end
+	local ids, value = {}, 0
+	for _, item in items do
+		if Formulas.canSell(item) then
+			table.insert(ids, item.id)
+			value += Formulas.itemSellValue(item)
+		end
+	end
+	if #ids < 2 then
+		return
+	end
+	-- A venda não tem volta: o segundo toque confirma.
+	local button = MenuKit.confirmButton(page, {
+		name = "SellAll",
+		size = Vector2.new(SELL_ALL_WIDTH, 56),
+		at = Vector2.new(width - SELL_ALL_WIDTH - 4, 0),
+		theme = "green",
+		text = "VENDER TUDO",
+		confirmText = "TEM CERTEZA?",
+		icon = MenuKit.icons.money,
+		max = 28,
+		onActivated = function()
+			request("SellItems", ids)
+		end,
+	})
+	MenuFx.gleam(button.frame, 12, 3)
+	MenuKit.sticker(page, `${Format.number(value)}`, { size = Vector2.new(108, 40), at = Vector2.new(width - SELL_ALL_WIDTH - 98, 8), theme = "gold", rotation = -6 })
 end
 
 function draw(force: boolean)
@@ -299,7 +326,7 @@ function draw(force: boolean)
 
 	trailButtons, balance = {}, nil
 	Kit.clear(window.body)
-	addTabs()
+	addTabs(items)
 	local page, width = Kit.page(window, math.max(math.ceil(#items / COLUMNS) * (CARD.Y + GAP), 200))
 	if #items == 0 then
 		MenuKit.text(page, selected.empty, { size = Vector2.new(width, 60), at = Vector2.new(0, 80), max = 36 })
@@ -336,14 +363,13 @@ function Shop.start(open: (section: string) -> ())
 			end,
 		})
 	end
-	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)
-		if prompt.Name == "ShopPrompt" then
-			mode = "buy" -- sempre abre em Comprar
-			window.body.CanvasPosition = Vector2.zero
-			window.open()
-			draw(true)
-		end
-	end)
+	Shop.window.isOpen, Shop.window.close = window.isOpen, window.close
+	Shop.window.open = function()
+		mode = "buy" -- sempre abre em Comprar
+		window.body.CanvasPosition = Vector2.zero
+		window.open()
+		draw(true)
+	end
 end
 
 function Shop.update(newState: Types.PlayerState)

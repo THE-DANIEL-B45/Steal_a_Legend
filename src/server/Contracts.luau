@@ -26,10 +26,8 @@ export type WorldService = Service & {
 	getTreadmill: (player: Player) -> BasePart?,
 	getCollectButton: (player: Player) -> BasePart?,
 	setAutoCollect: (player: Player, on: boolean) -> (), -- só o visual: o botão de coletar fica azul
-	getShopCounter: () -> BasePart,
+	isAtShop: (player: Player, name: string) -> boolean, -- "Shop", "Amulet" ou "Fusion": no aro dela, ou quase
 	getBoard: () -> BasePart, -- placar de Velocidade; a face Back é a frente
-	getAmuletCounter: () -> BasePart,
-	getFusionCounter: () -> BasePart,
 	getPodium: () -> { BasePart }, -- degraus do 1º, do 2º e do 3º
 	getEggCFrames: (regionId: number) -> { CFrame },
 	getTutorialEggCFrame: (regionId: number) -> CFrame,
@@ -85,7 +83,7 @@ export type TempleService = Service & {
 	lendExclusive: (player: Player, creatureId: string) -> (), -- vai para a mochila sem janela nem Índice; addExclusive depois a torna dele
 	takeCreature: (player: Player, creatureId: string) -> (), -- some da mochila ou do slot
 	finishTrade: (player: Player, committed: boolean) -> (), -- encerra pendingTrade; true = entrega e recebe as criaturas
-	shortenEggs: (player: Player) -> (), -- comprou o passe Choco Rápido: corta o que falta aos ovos dos slots
+	shortenEggs: (player: Player, scale: number, amulet: number?) -> (), -- comprou o Choco Rápido ou um anel de incubação: corta o que falta aos ovos dos slots
 	refreshSlots: (player: Player) -> (), -- após mudar o passe de slots; o que não cabe vai para a mochila
 	hatchReady: (player: Player, slot: number?) -> (), -- choca os ovos prontos, ou só o do slot, sem o jogador interagir
 }
@@ -222,7 +220,7 @@ export type DiamondService = Service & {
 }
 
 export type AmuletService = Service & {
-	getMultiplier: (player: Player, kind: "money" | "treadmill") -> number, -- 1 sem amuleto
+	getMultiplier: (player: Player, kind: "treadmill" | "money" | "diamonds" | "hatch") -> number, -- 1 sem amuleto
 }
 
 -- Rastros comprados com diamantes. Só atende o cliente.

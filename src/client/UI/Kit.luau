@@ -25,6 +25,8 @@ export type Window = {
 	isOpen: () -> boolean,
 	footer: Frame?, -- fixo embaixo, com footerHeight
 }
+-- O que outro módulo precisa para abrir e fechar uma janela.
+export type Handle = { open: () -> (), close: () -> (), isOpen: () -> boolean }
 export type WindowOptions = {
 	maxSize: Vector2?,
 	icon: string?,

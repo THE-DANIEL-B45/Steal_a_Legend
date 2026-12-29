@@ -1,7 +1,6 @@
 --!strict
--- Máquina de fusão, aberta no balcão dela no spawn. Fundir: uma linha por grupo de criaturas iguais, da mochila e dos
+-- Máquina de fusão, aberta no aro dela no spawn (World/ShopRings). Fundir: uma linha por grupo de criaturas iguais, da mochila e dos
 -- slots. Polir: uma linha por criatura, que sobe um nível de qualidade por diamantes, sempre com sucesso.
-local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
@@ -36,7 +35,7 @@ local MODES: { { mode: Mode, text: string, icon: string } } = {
 	{ mode = "polish", text = "Polir", icon = MenuKit.icons.star },
 }
 
-local Fusion = {}
+local Fusion = { window = {} :: Kit.Handle }
 
 local window: Kit.Window
 local state: Types.PlayerState?
@@ -391,14 +390,13 @@ function Fusion.start(open: (section: string) -> ())
 			end,
 		})
 	end
-	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)
-		if prompt.Name == "FusionPrompt" then
-			lastResult = nil
-			drawn = ""
-			window.open()
-			draw()
-		end
-	end)
+	Fusion.window.isOpen, Fusion.window.close = window.isOpen, window.close
+	Fusion.window.open = function()
+		lastResult = nil
+		drawn = ""
+		window.open()
+		draw()
+	end
 end
 
 function Fusion.update(newState: Types.PlayerState)

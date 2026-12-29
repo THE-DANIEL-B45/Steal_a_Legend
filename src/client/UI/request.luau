@@ -26,6 +26,7 @@ local SOUNDS: { [string]: string } = {
 	BuySlots = "upgrade",
 	BuyTreadmill = "upgrade",
 	SellItem = "sell",
+	SellItems = "sell",
 	Rebirth = "rebirth",
 	UseCheat = "claim",
 }

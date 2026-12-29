@@ -15,8 +15,8 @@ return table.freeze({
 	startSlots = 2,
 	slotUpgrades = slotUpgrades,
 	sellIncomeSeconds = 5, -- venda = renda por segundo x 5
-	shopDistance = 14, -- [TESTAR] para vender na loja do spawn
-	shopTolerance = 4, -- [TESTAR] folga na conferência do servidor
+	shopRingRadius = 5.5, -- [TESTAR] aro no chão de cada loja do spawn: pisar nele abre a loja, sair fecha
+	shopTolerance = 8, -- [TESTAR] folga na conferência do servidor: a altura do corpo e o atraso de quem corre
 	slotHoldSeconds = 1.5, -- [TESTAR] segurar o botão para substituir ou guardar; colocar em slot vazio é um toque
 	slotDistance = 12, -- [TESTAR] para usar um slot do templo; do meio do celeiro alcança os dois lados
 	slotTolerance = 4, -- [TESTAR] folga na conferência do servidor, por causa da latência

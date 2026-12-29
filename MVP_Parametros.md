@@ -229,7 +229,7 @@ O primeiro sempre brota onde o jogador vai estar se continuar reto. Cada tentác
 | Tempo das poças no chão | 4 s | Provisório |
 | Chegada de quem corre reto | 0,5 s depois de o veneno cair | Provisório |
 | Distância da linha a quem está parado | 12 | Provisório |
-| Largura de cada poça | 4, com até 0,75 de desvio para cada lado da linha | Provisório |
+| Largura de cada poça | 6,4 (era 4), com até 1 de desvio para cada lado da linha, uma a cada 4,8 studs | Pedido do dono (29/12/2026) [TESTAR] |
 | Abertura | 12, em lugar sorteado | Provisório |
 | Altura dos pés que passa por cima | mais de 1 | Provisório |
 
@@ -261,6 +261,7 @@ Tudo provisório [TESTAR]. O círculo e a emboscada se revezam até o fim da per
 | Círculo: solto, até fechar | 2 s, avançando para a saída a 50% do movimento do jogador |
 | Círculo: raio | 0,55 s de corrida, de 16 a 44 studs |
 | Círculo: abertura | 64°, de 45° a 65° da direção da saída quando trava; desliza 10° por segundo para longe dela |
+| Círculo: perto de uma parede (`sideRoom`, `turnSeconds`) | A abertura troca de lado se não couber no corredor com 4 studs de folga, e o círculo só trava 0,7 s depois da troca |
 | Círculo: yokais | 22 |
 | Emboscada: ondas | 4, uma a cada 0,8 s, com 3 yokais cada |
 | Emboscada: aviso / tempo que acerta | 1,1 s / 0,25 s |
@@ -525,9 +526,9 @@ Na simulação, um pacote de 16 h quase não muda a chegada às regiões, porque
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Polir (`polishPrices`) | Normal 40, Bom 100, Ótimo 250, Perfeito 600: sobe um nível, sempre | Aprovado pelo dono [TESTAR] |
+| Polir (`polishPrices`) | Normal 20, Bom 50, Ótimo 125, Perfeito 300 (metade dos anteriores): sobe um nível, sempre | Pedido do dono (29/12/2026) [TESTAR] |
 | Acelerar ovo (`hurry`) | 1,6 × minutos^0,85, mínimo 2 (59 min = 52) | [TESTAR] |
-| Rastros (`TrailConfig`) | 16, de 50 a 3.000; só visual; cada um com as suas partículas (de 7 a 40 por segundo, até 2,5x para quem corre rápido) | Pedido do dono [TESTAR] |
+| Rastros (`TrailConfig`) | 16, de 50 a 3.000; só visual; cada um com as suas partículas (de 3 a 18 por segundo, até 1,5x para quem corre rápido, por 0,35 a 1,1 s) e cauda de 0,25 a 0,6 s | Pedido do dono [TESTAR] |
 
 A Fênix Celestial é, no `CreatureConfig`, uma Comum Perfeita da região 3, só para render $500/s e dar x2 de Velocidade. Recibos guardados no save: os 100 últimos.
 
@@ -555,9 +556,11 @@ Minutos até a região 7 na simulação: 174 sem comprar; 150 com 2x Dinheiro; 1
 |---|---|---|
 | Chance por criatura em slot, por minuto | 10% de 1 diamante | GDD [TESTAR] |
 | Caixote | 20% de 2 diamantes | GDD [TESTAR] |
-| Distância para usar a loja de amuletos | 14 studs, folga de 4 no servidor | Provisório |
-| Amuletos, iguais para dinheiro e esteira | 1,2x / 1,4x / 1,6x / 1,8x / 2x | GDD [TESTAR] |
-| Preço em diamantes | 75 / 190 / 450 / 950 / 1.900 | Dono [TESTAR] |
+| Aro das três lojas (`EconomyConfig`) | Raio de 5,5, com folga de 8 no servidor; entrar abre, sair fecha | Pedido do dono (29/12/2026) |
+| Amuletos, iguais para os quatro tipos (esteira, dinheiro, diamantes, incubar) | 1,25x / 1,5x / 1,75x / 2x / 2,5x | Pedido do dono (29/12/2026) [TESTAR] |
+| Preço em diamantes | 75 / 250 / 750 / 1.700 / 3.800 | Pedido do dono (29/12/2026) [TESTAR] |
+
+Os amuletos de 29/12/2026 ainda não passaram por uma simulação: `tools/simular_ritmo.luau` não os inclui. A conta abaixo é da versão antiga, com dois tipos e até 2x.
 
 Na simulação, alternando os dois tipos do mais barato ao mais caro: 1º amuleto aos 78 min, 2º aos 137, 3º em 4 h 37 min e 4º em 7 h. A região 7 vem aos 164 min com amuletos e aos 169 sem. Os 5 de um tipo somam 3.565 diamantes, cerca de 48 h com 12 slots.
 
@@ -835,7 +838,7 @@ Trilha de setinhas (`TutorialTrailConfig`), pedida pelo dono em 29/12/2026. Medi
 | De onde vem | Valor |
 |---|---|
 | Rebirth 1 / 2 / 3 | x2 / x4 / x8 |
-| Amuleto de Dinheiro | x1,2 a x2 |
+| Amuleto de Dinheiro | x1,25 a x2,5 |
 | Passe 2x Dinheiro, ou o teste do Cervo Celestial (nunca os dois) | x2 |
 | Amigo no servidor | x1,1 |
 | Bônus de 2x com tempo | x2 |

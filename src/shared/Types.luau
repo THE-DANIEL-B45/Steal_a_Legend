@@ -10,6 +10,7 @@ export type Egg = {
 	modifier: string,
 	slot: number?,
 	hatchAt: number?, -- os.time() em que fica pronto; nil fora de um slot
+	sped: number?, -- multiplicador do amuleto que já encurtou esse tempo; só para mostrar
 }
 
 export type Creature = {

@@ -28,7 +28,7 @@ local function roll(player: Player)
 	end
 	local found = Formulas.rollDiamonds(creatures, function()
 		return random:NextNumber()
-	end)
+	end, services.AmuletService.getMultiplier(player, "diamonds"))
 	if found > 0 then
 		data.pendingDiamonds += found
 		services.DataService.markChanged(player)

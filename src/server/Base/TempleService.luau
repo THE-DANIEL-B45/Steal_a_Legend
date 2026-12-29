@@ -88,7 +88,8 @@ local function refreshEgg(display: Display, egg: Types.Egg)
 	end
 	local remaining = math.max(0, math.ceil(egg.hatchAt - os.time()))
 	if remaining > 0 then
-		timer.Text = Format.duration(remaining)
+		-- O anel que acelerou o ovo aparece no tempo dele.
+		timer.Text = Format.duration(remaining) .. (if egg.sped then ` ({egg.sped}x)` else "")
 	else
 		display.timer = nil
 		NameTag.setReady(display.model, egg.rarity, egg.modifier)
@@ -347,9 +348,13 @@ local function placeItem(player: Player, slot: any): Types.Result
 	item.slot = slot
 	if item.kind == "egg" then
 		local seconds = Formulas.hatchSeconds(item.regionId, item.rarity, item.modifier)
+		local amulet = services.AmuletService.getMultiplier(player, "hatch")
+		seconds /= amulet
+		item.sped = if amulet > 1 then amulet else nil
 		if services.StoreService.ownsPass(player, "fastHatch") then
-			seconds = math.ceil(seconds * StoreConfig.hatchScale)
+			seconds *= StoreConfig.hatchScale
 		end
+		seconds = math.ceil(seconds)
 		if services.TutorialService.isActive(player) then
 			seconds = math.min(seconds, TutorialConfig.hatchSeconds)
 		end
@@ -480,36 +485,68 @@ local function followBest(player: Player): Types.Result
 	return { ok = true }
 end
 
-local function isNearCounter(player: Player, counter: BasePart): boolean
-	return isNear(player, counter.Position, EconomyConfig.shopDistance + EconomyConfig.shopTolerance)
+-- Os dados do jogador, se ele puder vender agora; senão, o motivo.
+local function checkSale(player: Player): (Types.PlayerData?, Types.Result)
+	local data = services.DataService.get(player)
+	if not data then
+		return nil, fail("Seu progresso ainda está carregando.")
+	end
+	-- O dinheiro da venda pularia passos do tutorial.
+	if services.TutorialService.isActive(player) then
+		return nil, fail("Termine o tutorial para vender.")
+	end
+	if services.TradeService.isSettling(player) then
+		return nil, fail("Espere a troca terminar.")
+	end
+	if not services.WorldService.isAtShop(player, "Shop") then
+		return nil, fail("Chegue mais perto da loja.")
+	end
+	return data, { ok = true }
 end
 
 local function sellItem(player: Player, itemId: any): Types.Result
-	local data = services.DataService.get(player)
+	local data, result = checkSale(player)
 	if not data then
-		return fail("Seu progresso ainda está carregando.")
+		return result
 	end
 	local item = if type(itemId) == "string" then data.items[itemId] else nil
 	if not item or item.slot then
 		return fail("Só dá para vender o que está na mochila.")
 	end
-	if item.kind == "creature" and Formulas.isExclusive(item.creatureId) then
+	if not Formulas.canSell(item) then
 		return fail("Uma criatura exclusiva não pode ser vendida.")
-	end
-	-- O dinheiro da venda pularia passos do tutorial.
-	if services.TutorialService.isActive(player) then
-		return fail("Termine o tutorial para vender.")
-	end
-	if services.TradeService.isSettling(player) then
-		return fail("Espere a troca terminar.")
-	end
-	if not isNearCounter(player, services.WorldService.getShopCounter()) then
-		return fail("Chegue mais perto da loja.")
 	end
 	data.items[item.id] = nil
 	syncTools(player, data)
 	services.EconomyService.addMoney(player, Formulas.itemSellValue(item))
-	return { ok = true }
+	return result
+end
+
+-- Só o que estava na lista do jogador quando ele confirmou: um item que chegou depois fica.
+local function sellItems(player: Player, itemIds: any): Types.Result
+	local data, result = checkSale(player)
+	if not data then
+		return result
+	end
+	if type(itemIds) ~= "table" then
+		return fail("Pedido inválido.")
+	end
+	local count, value = 0, 0
+	for _, id in itemIds do
+		local item = if type(id) == "string" then data.items[id] else nil
+		if item and Formulas.canSell(item) then
+			data.items[item.id] = nil
+			count += 1
+			value += Formulas.itemSellValue(item)
+		end
+	end
+	if count == 0 then
+		return fail("Não há nada para vender.")
+	end
+	syncTools(player, data)
+	services.EconomyService.addMoney(player, value)
+	Remotes.event("Notify"):FireClient(player, `Vendeu {count} por ${Format.number(value)}!`, "money")
+	return result
 end
 
 -- Duas iguais, da mochila ou dos slots, viram uma, sem yield: o save nunca pega uma fusão pela metade.
@@ -530,7 +567,7 @@ local function fuseCreatures(player: Player, firstId: any, secondId: any): Types
 	if services.TradeService.isSettling(player) then
 		return fail("Espere a troca terminar.")
 	end
-	if not isNearCounter(player, services.WorldService.getFusionCounter()) then
+	if not services.WorldService.isAtShop(player, "Fusion") then
 		return fail("Chegue mais perto da máquina de fusão.")
 	end
 	-- Só ocupa um lugar novo se as duas estavam em slots.
@@ -571,7 +608,7 @@ local function polishCreature(player: Player, itemId: any): Types.Result
 	if services.TradeService.isSettling(player) then
 		return fail("Espere a troca terminar.")
 	end
-	if not isNearCounter(player, services.WorldService.getFusionCounter()) then
+	if not services.WorldService.isAtShop(player, "Fusion") then
 		return fail("Chegue mais perto da máquina de fusão.")
 	end
 	if not services.DiamondService.trySpend(player, price) then
@@ -630,6 +667,7 @@ function TempleService.start()
 	bindRemote("EquipBest", equipBest)
 	bindRemote("FollowBest", followBest)
 	bindRemote("SellItem", sellItem)
+	bindRemote("SellItems", sellItems)
 	bindRemote("FuseCreatures", fuseCreatures)
 	bindRemote("BuySlots", buySlots)
 	task.spawn(function()
@@ -813,12 +851,13 @@ function TempleService.finishTrade(player: Player, committed: boolean)
 	services.DataService.markChanged(player)
 end
 
-function TempleService.shortenEggs(player: Player)
+function TempleService.shortenEggs(player: Player, scale: number, amulet: number?)
 	local data = services.DataService.get(player)
 	for _, item in if data then data.items else {} do
 		if item.kind == "egg" and item.slot and item.hatchAt then
 			local left = math.max(0, item.hatchAt - os.time())
-			item.hatchAt = os.time() + math.ceil(left * StoreConfig.hatchScale)
+			item.hatchAt = os.time() + math.ceil(left * scale)
+			item.sped = amulet or item.sped
 		end
 	end
 	services.DataService.markChanged(player)

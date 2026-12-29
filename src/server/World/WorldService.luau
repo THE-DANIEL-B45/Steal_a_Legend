@@ -10,7 +10,6 @@ local Workspace = game:GetService("Workspace")
 
 local Config = ReplicatedStorage.Shared.Config
 local CliffConfig = require(Config.CliffConfig)
-local DiamondConfig = require(Config.DiamondConfig)
 local EconomyConfig = require(Config.EconomyConfig)
 local RegionConfig = require(Config.RegionConfig)
 local SceneryConfig = require(Config.SceneryConfig)
@@ -24,6 +23,7 @@ local BoardFrame = require(script.Parent.BoardFrame)
 local Cliffs = require(script.Parent.Cliffs)
 local PodiumPillars = require(script.Parent.PodiumPillars)
 local Scenery = require(script.Parent.Scenery)
+local isNear = require(script.Parent.Parent.Base.isNear)
 local slotLayout = require(script.Parent.slotLayout)
 
 local FLOOR_THICKNESS = 2
@@ -101,8 +101,6 @@ type Shop = {
 	x: number,
 	title: string,
 	colors: { Color3 },
-	action: string,
-	distance: number,
 }
 local SHOPS: { Shop } = {
 	{
@@ -111,8 +109,6 @@ local SHOPS: { Shop } = {
 		x = 98,
 		title = "LOJA",
 		colors = { Color3.fromRGB(255, 236, 170), Color3.fromRGB(240, 160, 70) },
-		action = "Vender e comprar",
-		distance = EconomyConfig.shopDistance,
 	},
 	{
 		name = "Amulet",
@@ -120,8 +116,6 @@ local SHOPS: { Shop } = {
 		x = 122,
 		title = "AMULETOS",
 		colors = { Color3.fromRGB(230, 200, 255), Color3.fromRGB(150, 90, 230) },
-		action = "Ver amuletos",
-		distance = DiamondConfig.shopDistance,
 	},
 	{
 		name = "Fusion",
@@ -129,8 +123,6 @@ local SHOPS: { Shop } = {
 		x = 146,
 		title = "FUSÃO",
 		colors = { Color3.fromRGB(190, 255, 240), Color3.fromRGB(60, 200, 190) },
-		action = "Fundir",
-		distance = EconomyConfig.shopDistance,
 	},
 }
 -- Pedras da praça: sorteadas sempre iguais, longe do caminho do corredor, das lojas e do pódio.
@@ -139,6 +131,7 @@ local ROCK_AREA = { minZ = 15, maxZ = 58, clearHalfWidth = 74, wallMargin = 4, s
 local SHOP_Z = 5
 local SHOP_SIZE = Vector3.new(10.5, 9, 7.5) -- colisão; a borda do estrado fica de fora
 local SHOP_TITLE_HEIGHT = 14.5
+local SHOP_RING_Z = 16.5 -- centro do aro, na frente do balcão
 
 type Base = {
 	model: Model,
@@ -164,7 +157,7 @@ local rng = Random.new()
 
 local bases: { Base } = {}
 local nightWall: BasePart
-local counters: { [string]: BasePart } = {}
+local shopRings: { [string]: BasePart } = {}
 local board: BasePart
 local podium: { BasePart } = {}
 
@@ -203,7 +196,7 @@ local function createBillboard(name: string, adornee: BasePart, size: UDim2, off
 	return gui
 end
 
--- O cliente abre a janela da loja ao ver o botão `{name}Prompt`.
+-- O aro na frente dela só marca o lugar: client/World/ShopRings o desenha e abre a janela de quem pisa nele.
 local function buildShop(parent: Instance, shop: Shop)
 	local art = Scenery.place(shop.scenery, CFrame.new(shop.x, 0, SHOP_Z) * CFrame.Angles(0, math.pi, 0), parent)
 	local counter = collider(
@@ -224,14 +217,13 @@ local function buildShop(parent: Instance, shop: Shop)
 	title.Parent = gui
 	gui.Parent = counter
 
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.Name = `{shop.name}Prompt`
-	prompt.ActionText = shop.action
-	prompt.ObjectText = shop.title
-	prompt.MaxActivationDistance = shop.distance
-	prompt.RequiresLineOfSight = false
-	prompt.Parent = counter
-	counters[shop.name] = counter
+	local width = EconomyConfig.shopRingRadius * 2
+	local ring = block(parent, `{shop.name}Ring`, Vector3.new(width, 0.2, width), CFrame.new(shop.x, 0, SHOP_RING_Z), shop.colors[2])
+	ring.Transparency = 1
+	ring.CanCollide, ring.CanTouch, ring.CanQuery, ring.CastShadow = false, false, false, false
+	ring:SetAttribute("Shop", shop.name)
+	CollectionService:AddTag(ring, "ShopRing")
+	shopRings[shop.name] = ring
 end
 
 local function addTexture(part: BasePart, face: Enum.NormalId, image: string, tileU: number, tileV: number): Texture
@@ -285,6 +277,10 @@ local function buildRocks(parent: Instance)
 		local free = true
 		for _, zone in getClear(CliffConfig.safe, 0) do
 			free = free and (zone.position - position).Magnitude >= zone.radius
+		end
+		for _, shop in SHOPS do
+			local ring = Vector3.new(shop.x, 0, SHOP_RING_Z)
+			free = free and (ring - position).Magnitude >= EconomyConfig.shopRingRadius + 4
 		end
 		for _, other in placed do
 			free = free and (other - position).Magnitude >= ROCK_AREA.spacing
@@ -651,6 +647,7 @@ local function buildBase(parent: Instance, index: number): Base
 	local showcase = buildPedestal(model, "Showcase", templeCenter * SHOWCASE_OFFSET, SHOWCASE_FRAME, COLORS.showcase)
 	local gift = Instance.new("Model")
 	gift.Name = "GiftPedestal"
+	CollectionService:AddTag(gift, "GiftPedestal") -- client/World/GiftEgg esconde o dos outros
 	buildPedestal(gift, "Pad", templeCenter * GIFT_OFFSET, GIFT_FRAME, COLORS.gift)
 
 	local spawnLocation = Instance.new("SpawnLocation")
@@ -818,16 +815,8 @@ function WorldService.setAutoCollect(player: Player, on: boolean)
 	end
 end
 
-function WorldService.getShopCounter(): BasePart
-	return counters.Shop
-end
-
-function WorldService.getAmuletCounter(): BasePart
-	return counters.Amulet
-end
-
-function WorldService.getFusionCounter(): BasePart
-	return counters.Fusion
+function WorldService.isAtShop(player: Player, name: string): boolean
+	return isNear(player, shopRings[name].Position, EconomyConfig.shopRingRadius + EconomyConfig.shopTolerance)
 end
 
 -- No chão, virado para a saída, com espaço livre atrás.

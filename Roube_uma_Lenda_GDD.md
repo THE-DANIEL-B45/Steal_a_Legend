@@ -38,7 +38,8 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 - **Ovo de presente dos novatos:** do outro lado (à esquerda de quem sai do templo), um pedestal com um **ovo Mítico Divino** da região a que o jogador já chegou. O ovo muda conforme ele chega a outras regiões; vale a região da hora em que ele pega. Em cima, o tempo que falta para 24 horas desde a primeira entrada, contadas também fora do jogo, e o texto "Volte amanhã" com as letras em onda. Antes disso dá para ver, mas não para pegar. Depois, o texto vira "Pegue seu ovo!". Só uma vez: o pedestal some e nunca mais aparece. Quem já tinha terminado o tutorial antes desta novidade não o recebe.
 - **O templo muda de aparência a cada upgrade de slots:** são 6, de ruína a templo grego de mármore.
 - **O templo nunca segura a câmera:** o lado que fica entre ela e o jogador (colunas, paredes ou telhado) fica transparente.
-- Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão**. A loja é uma barraca medieval; a de amuletos, uma barraca de rituais.
+- Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão**. A loja é uma barraca medieval; a de amuletos, uma barraca de rituais. Na frente de cada uma há um **aro brilhante** no chão: entrar nele abre a loja, e sair (ou o X) fecha. Não há tecla.
+- Na linha da zona segura, no meio, está escrito **ZONA SEGURA** no chão, em uma moldura grega. O texto é fixo, para ser lido da praça.
 - **Nenhum modelo 3D tem texto em português:** ele não pode ser traduzido. O que é essencial está em inglês (máquina de fusão, nome do templo), e o nome de cada loja é um texto do jogo, acima dela.
 - Do outro lado da entrada ficam o quadro de Velocidade e, na frente dele, o pódio dos três maiores velocistas (seção 12).
 - A foto e o nome do dono ficam na fachada da base ocupada, para todos verem. Sem dono, não aparece nada.
@@ -217,12 +218,12 @@ A contagem de golpes zera quando o ovo volta ao ninho ou muda de dono. Golpes de
 | Região | Guardião | Habilidade |
 |---|---|---|
 | 1 | Ent Ancestral | Nenhuma. É a região de aprendizado: o jogador só precisa aprender a roubar e fugir. |
-| 2 | Minotauro | Investida em linha reta, mais rápida que o normal e sem fazer curvas. O jogador desvia para o lado. Uma faixa vermelha no chão avisa 1 s antes, e ela acerta até quem atingiu o requisito, se não desviar. |
+| 2 | Minotauro | Investida em linha reta, mais rápida que o normal e sem fazer curvas. O jogador desvia para o lado. Uma faixa com setas vermelhas que correm para a frente mostra o caminho 1 s antes, e ela acerta até quem atingiu o requisito, se não desviar. |
 | 3 | Ciclope | A cada 3,5 s, várias pedras com o dobro do tamanho do jogador caem do céu, espalhadas ao acaso em volta dele e um pouco à frente. Círculos vermelhos no chão avisam 1 s antes, e uma delas sempre mira onde ele vai estar se continuar reto. As pedras quebram ao bater no chão. Ser atingido conta como um golpe do guardião. O Ciclope continua correndo enquanto elas caem. |
 | 4 | Kraken | Persegue enquanto 3 a 5 tentáculos por vez brotam do chão à frente do jogador, em lugares aleatórios. Círculos vermelhos avisam 1 s antes, e os tentáculos ficam 3 s. Encostar em um prende o jogador por 1,5 s, sem contar como golpe: o golpe só vem se o Kraken alcançar. |
-| 5 | Jörmungandr | A cada 4 s, cospe veneno, que forma uma linha de poças atravessando o caminho do jogador. Círculos vermelhos avisam 1 s antes, e as poças ficam 4 s. Cada linha tem uma abertura, e a posição das poças e da abertura é sempre aleatória. O jogador pula por cima da linha ou passa pela abertura. Pisar em uma poça conta como um golpe do guardião. |
+| 5 | Jörmungandr | A cada 4 s, cospe veneno, que forma uma linha de poças atravessando o caminho do jogador. Círculos vermelhos avisam 1 s antes, e as poças ficam 4 s. Cada linha tem uma abertura, e a posição das poças e da abertura é sempre aleatória. As poças são largas: quem corre reto quase sempre é pego. O jogador pula por cima da linha ou passa pela abertura. Pisar em uma poça conta como um golpe do guardião. |
 | 6 | Esfinge | A cada 5 s, três portais aparecem lado a lado na frente do jogador, no caminho da saída: um azul e dois vermelhos, com o azul em posição sorteada. Passar pelo azul é seguro. Passar por um vermelho causa knockback e conta como um golpe do guardião. Se ele não passar por nenhum, dando a volta ou demorando, a Esfinge salta sobre ele, o que também conta como golpe. |
-| 7 | Oni | **Desfile dos Cem Demônios:** invoca um exército de yokais (almas penadas, lanternas e guarda-chuvas assombrados), que repete dois ataques até o fim da fuga. **Círculo:** eles cercam o jogador e correm junto com ele por 1,5 s, sem acertar; então o círculo se solta dele, fica vermelho e fecha em 2 s, ainda avançando para a saída na metade da velocidade do jogador, para dar tempo de reagir. Só há uma abertura, sempre para um lado e marcada por uma faixa azul-clara no chão, e sair por qualquer outro ponto ou ficar dentro conta como um golpe. **Emboscada:** pouco depois, yokais brotam do chão em 4 ondas, com círculos vermelhos avisando 1,1 s antes; um deles sempre onde o jogador vai estar se correr reto. É de propósito o ataque mais difícil do jogo **[TESTAR]**. |
+| 7 | Oni | **Desfile dos Cem Demônios:** invoca um exército de yokais (almas penadas, lanternas e guarda-chuvas assombrados), que repete dois ataques até o fim da fuga. **Círculo:** eles cercam o jogador e correm junto com ele por 1,5 s, sem acertar; então o círculo se solta dele, fica vermelho e fecha em 2 s, ainda avançando para a saída na metade da velocidade do jogador, para dar tempo de reagir. Só há uma abertura, sempre para um lado e marcada por uma faixa azul-clara no chão; perto de uma parede ela troca para o lado livre, para haver sempre uma saída, e sair por qualquer outro ponto ou ficar dentro conta como um golpe. **Emboscada:** pouco depois, yokais brotam do chão em 4 ondas, com círculos vermelhos avisando 1,1 s antes; um deles sempre onde o jogador vai estar se correr reto. É de propósito o ataque mais difícil do jogo **[TESTAR]**. |
 
 Toda habilidade deve ter um aviso visual e sonoro antes de acertar, para o erro parecer justo. 
 
@@ -334,7 +335,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - O dinheiro é coletado no botão verde da base. Em cima dele, o dono vê o dinheiro, o multiplicador e os diamantes que esperam.
 - **Coleta Automática:** com esse passe, dinheiro e diamantes vão direto para o jogador, onde ele estiver. O botão fica azul e mostra a renda. Quem não tem o passe vê uma plaquinha de compra ao lado do botão. No tutorial, só começa a valer depois do passo de coletar.
 - Criaturas no inventário não geram dinheiro e podem ser vendidas na loja do spawn por 5x o valor que ela gera por segundo.
-- A loja do spawn tem as abas **Vender** e **Comprar** (rastros). Em Vender, há **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação. As criaturas **exclusivas** da loja de Robux podem ficar na mochila e aparecem ali, mas com o aviso "Exclusiva: não pode ser vendida" no lugar do preço.
+- A loja do spawn tem as abas **Vender** e **Comprar** (rastros). Em Vender, há **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Toda venda pede confirmação. **Vender tudo** vende de uma vez o que está na aba aberta, menos as exclusivas, também com confirmação. As criaturas **exclusivas** da loja de Robux podem ficar na mochila e aparecem ali, mas com o aviso "Exclusiva: não pode ser vendida" no lugar do preço.
 
 ### Substituição
 Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior para o inventário. Se ela estiver seguindo o jogador, deixa de seguir.
@@ -456,18 +457,19 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 - Caixotes têm 20% de chance de dar 2. Com 8 slots, são cerca de 50 por hora; com 12, cerca de 75.
 - Também são vendidos em pacotes por Robux (seção 13).
 
-**Amuletos:** comprados e equipados na loja "Amuletos", no spawn. Há 5 de dinheiro e 5 de velocidade (ganho da esteira).
+**Amuletos:** comprados e equipados na loja "Amuletos", no spawn. São anéis, em quatro tipos, com 5 de cada: **esteira** (ganho de Velocidade), **dinheiro** (renda), **diamantes** (chance de cada criatura dar um) e **incubar** (ovos chocam mais rápido: 2x = metade do tempo). Os desenhos ficam mais absurdos a cada nível. O anel em uso aparece onde ele age: na placa da esteira, no botão de coletar e no tempo do ovo.
 
 | Amuleto | Multiplicador **[TESTAR]** | Diamantes **[TESTAR]** |
 |---|---|---|
-| 1 | 1,2x | 75 |
-| 2 | 1,4x | 190 |
-| 3 | 1,6x | 450 |
-| 4 | 1,8x | 950 |
-| 5 | 2x | 1.900 |
+| 1, Mortal | 1,25x | 75 |
+| 2, Herói | 1,5x | 250 |
+| 3, Titã | 1,75x | 750 |
+| 4, Olimpo | 2x | 1.700 |
+| 5, Caos Primordial | 2,5x | 3.800 |
 
 - Um de cada tipo equipado por vez. Ao comprar um melhor que o atual, ele já entra equipado. Pode-se comprar em qualquer ordem.
 - **Multiplicam** com o rebirth e os passes: 8x de rebirth com um amuleto de 2x dá 16x.
+- O de incubar vale para os ovos colocados com ele no dedo. Na compra, também encurta os que já estão chocando.
 - O rebirth não tira diamantes nem amuletos.
 
 ### Bônus de amigo

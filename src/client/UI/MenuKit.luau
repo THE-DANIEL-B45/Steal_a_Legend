@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
+local AmuletConfig = require(ReplicatedStorage.Shared.Config.AmuletConfig)
 local HatchShowConfig = require(ReplicatedStorage.Shared.Config:WaitForChild("HatchShowConfig"))
 
 local StudUI = require(script.Parent:WaitForChild("StudUI"))
@@ -44,6 +45,7 @@ export type ButtonOptions = Place & {
 	text: string,
 	max: number?,
 	icon: string?,
+	confirmText: string?, -- só em confirmButton
 	onActivated: () -> (),
 }
 export type Button = {
@@ -269,6 +271,11 @@ function MenuKit.image(parent: Instance, image: string, options: Place & { rotat
 	})
 end
 
+-- Desenho do anel; enquanto não houver, uma medalha.
+function MenuKit.amuletImage(amulet: AmuletConfig.Amulet): string
+	return if amulet.image ~= "" then amulet.image else MenuKit.icons.medal
+end
+
 -- Cenário de uma região (RegionArtConfig) cobrindo o fundo de uma placa. `shade`: quanto escurece, para o texto aparecer.
 function MenuKit.scene(plate: GuiObject, image: string, shade: number)
 	local scene = Instance.new("ImageLabel")
@@ -423,7 +430,7 @@ function MenuKit.confirmButton(parent: Instance, options: ButtonOptions): Button
 			return
 		end
 		confirming = true
-		button.set("Confirmar?", "red", true)
+		button.set(options.confirmText or "Confirmar?", "red", true)
 		task.delay(CONFIRM_SECONDS, function()
 			confirming = false
 			if button.frame.Parent then -- a lista pode ter sido refeita

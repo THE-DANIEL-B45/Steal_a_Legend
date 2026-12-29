@@ -14,6 +14,7 @@ local FUNCTIONS = {
 	"EquipBest", -- TempleService () maiores rendas nos slots
 	"FollowBest", -- TempleService () Formulas.bestFollower; se ela está na mochila, vai para um slot
 	"SellItem", -- TempleService (itemId: string) ovo ou criatura da mochila
+	"SellItems", -- TempleService (itemIds: { string }) vários de uma vez: os que o jogador viu na lista
 	"FuseCreatures", -- TempleService (firstId: string, secondId: string) da mochila ou dos slots
 	"PolishCreature", -- TempleService (itemId: string) sobe a qualidade com diamantes; a criatura ganha outro id
 	"BuySlots", -- TempleService ()
@@ -61,6 +62,7 @@ local EVENTS = {
 	"VenomSpat", -- (targetId: number, from: Vector3, landsAt: number, spots: { Vector3 }) veneno de Jörmungandr
 	"PortalsOpened", -- (targetId: number, closesAt: number, spots: { Vector3 }, safeIndex: number) portais da Esfinge
 	"SpiritRing", -- (targetId: number, ring: ParadeMath.Ring, guardianPosition: Vector3) círculo de yokais do Oni
+	"SpiritRingTurned", -- (targetId: number, ring: ParadeMath.Ring) antes de travar, a abertura trocou de lado
 	"SpiritRingLocked", -- (targetId: number, center: Vector3) soltou-se do jogador e começou a fechar
 	"SpiritRingOver", -- (targetId: number) ele saiu ou foi atingido
 	"SpiritsRising", -- (targetId: number, risesAt: number, spots: { Vector3 }) yokais que brotam do chão

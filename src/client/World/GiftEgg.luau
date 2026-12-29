@@ -1,6 +1,7 @@
 --!strict
 -- Ovo de presente na frente da própria base (GiftConfig): "Volte amanhã" em onda, o tempo que falta e, quando ele
--- acaba, a opção de pegar. O pedestal e o ovo são do servidor (GiftService), que confere tudo de novo.
+-- acaba, a opção de pegar. Cada um só vê o seu: o dos outros sai do mapa neste aparelho. O pedestal e o ovo são do servidor (GiftService), que confere tudo de novo.
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -84,7 +85,21 @@ local function getPrompt(pad: BasePart, height: number): ProximityPrompt
 	return new
 end
 
+-- Se o servidor mandar o pedestal de novo, por exemplo pelo streaming, a etiqueta avisa outra vez.
+local function hideOther(pedestal: Instance)
+	local base = pedestal.Parent
+	if base and base:GetAttribute("OwnerUserId") ~= Players.LocalPlayer.UserId then
+		pedestal.Parent = nil
+	end
+end
+
 function GiftEgg.start()
+	CollectionService:GetInstanceAddedSignal("GiftPedestal"):Connect(function(pedestal)
+		task.defer(hideOther, pedestal)
+	end)
+	for _, pedestal in CollectionService:GetTagged("GiftPedestal") do
+		hideOther(pedestal)
+	end
 	gui = Instance.new("BillboardGui")
 	gui.Name = "GiftEgg"
 	gui.Size = UDim2.fromScale(GiftConfig.textWidth, GiftConfig.textWidth * CANVAS.Y / CANVAS.X)

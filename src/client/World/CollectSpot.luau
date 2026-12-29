@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local AmuletConfig = require(Shared.Config:WaitForChild("AmuletConfig"))
 local Format = require(Shared:WaitForChild("Format"))
 local Formulas = require(Shared.Formulas)
 local TextStyle = require(Shared:WaitForChild("TextStyle"))
@@ -37,7 +38,7 @@ local SIGN_HEIGHT = 1.3 -- do chão à borda de baixo
 local SIGN_PIXELS = 100 -- por stud
 local SIGN_DISTANCE = 45
 
-type Row = { frame: Frame, label: TextLabel, extra: TextLabel? }
+type Row = { frame: Frame, label: TextLabel, extra: TextLabel?, ring: ImageLabel?, amulet: TextLabel? }
 
 local CollectSpot = {}
 
@@ -89,6 +90,26 @@ local function addRow(order: number, height: number, colors: { Color3 }, icon: s
 	return row
 end
 
+-- O anel em uso e o multiplicador dele, no fim da linha.
+local function addAmulet(row: Row, height: number)
+	local ring = HudKit.icon(row.frame, "", 3)
+	ring.LayoutOrder = 3
+	ring.SizeConstraint = Enum.SizeConstraint.RelativeYY
+	ring.Size = UDim2.fromScale(1.3, 1.3)
+	row.ring = ring
+	row.amulet = addText(row.frame, 4, height * 0.65, HudKit.colors.diamond)
+end
+
+local function drawAmulet(row: Row, state: Types.PlayerState, kind: AmuletConfig.Kind)
+	local amulet = Formulas.equippedAmulet(state.equippedAmulets, kind)
+	local ring, label = row.ring :: ImageLabel, row.amulet :: TextLabel
+	ring.Visible, label.Visible = amulet ~= nil, amulet ~= nil
+	if amulet then
+		ring.Image = MenuKit.amuletImage(amulet)
+		label.Text = `{amulet.multiplier}x`
+	end
+end
+
 local function createBoard()
 	boardGui = Instance.new("BillboardGui")
 	boardGui.Name = "CollectBoard"
@@ -107,6 +128,8 @@ local function createBoard()
 	moneyRow = addRow(1, MONEY_ROW, HudKit.colors.money, Icons.money)
 	moneyRow.extra = addText(moneyRow.frame, 2, MONEY_ROW * 0.6, HudKit.colors.bonus)
 	diamondRow = addRow(2, DIAMOND_ROW, HudKit.colors.diamond, Icons.diamond)
+	addAmulet(moneyRow, MONEY_ROW)
+	addAmulet(diamondRow, DIAMOND_ROW)
 	hintRow = addRow(3, HINT_ROW, HudKit.colors.white)
 	boardGui.Parent = player:WaitForChild("PlayerGui")
 end
@@ -157,6 +180,8 @@ local function drawBoard(state: Types.PlayerState, automatic: boolean)
 	moneyRow.label.Text = if automatic
 		then `+${Format.number(state.incomePerSecond * getBoost(state))}/s`
 		else `${Format.number(math.floor(state.pendingMoney))}`
+	drawAmulet(moneyRow, state, "money")
+	drawAmulet(diamondRow, state, "diamonds")
 	diamondRow.frame.Visible = not automatic
 	diamondRow.label.Text = Format.number(state.pendingDiamonds)
 	hintRow.label.Text = if automatic then "Coleta automática" else "Fique aqui para coletar"

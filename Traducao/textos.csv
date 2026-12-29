@@ -224,7 +224,6 @@ Key,Source,Context,Example,en
 ,Caixote,,,Crate
 ,Criatura fraca demais!,,,This creature is too weak!
 ,Trocar criaturas,,,Trade creatures
-,Ver amuletos,,,View amulets
 ,Vender,,,Sell
 ,Fundir,,,Fuse
 ,LOJA,,,SHOP
@@ -232,8 +231,6 @@ Key,Source,Context,Example,en
 ,FUSÃO,,,FUSION
 ,Amuletos,,,Amulets
 ,Fusão,,,Fusion
-,Amuleto de Dinheiro,,,Money Amulet
-,Amuleto de Velocidade,,,Speed Amulet
 ,Mais dinheiro,,,More money
 ,Mais Velocidade,,,More Speed
 ,Equipado,,,Equipped
@@ -662,7 +659,6 @@ your progress will not be saved"
 ,Termine o tutorial para usar rastros.,,,Finish the tutorial to use trails.
 ,Você já tem esse rastro.,,,You already have this trail.
 ,Você ainda não tem esse rastro.,,,You don't have this trail yet.
-,Vender e comprar,,,Sell and buy
 ,Choco Rápido,,,Fast Hatch
 ,Todos os seus ovos,,,All your eggs
 ,chocam na metade do tempo,,,hatch in half the time
@@ -687,3 +683,44 @@ your progress will not be saved"
 ,Média,,,Medium
 ,Alta,,,High
 ,Máxima,,,Max
+,ZONA SEGURA,,,SAFE ZONE
+,VENDER TUDO,,,SELL ALL
+,TEM CERTEZA?,,,ARE YOU SURE?
+,Não há nada para vender.,,,There is nothing to sell.
+,Vendeu {count} por ${value}!,,,Sold {count} for ${value}!
+,Equipados,,,Equipped
+,Incubar,,,Hatching
+,TREINE MAIS RÁPIDO,,,TRAIN FASTER
+,GANHE MAIS DINHEIRO,,,EARN MORE MONEY
+,ACHE MAIS DIAMANTES,,,FIND MORE DIAMONDS
+,CHOQUE OVOS MAIS RÁPIDO,,,HATCH EGGS FASTER
+,Velocidade na esteira,,,treadmill Speed
+,dinheiro,,,money
+,diamantes,,,diamonds
+,mais rápido,,,faster
+,MORTAL,,,MORTAL
+,HERÓI,,,HERO
+,TITÃ,,,TITAN
+,OLIMPO,,,OLYMPUS
+,CAOS,,,CHAOS
+,PRIMORDIAL,,,PRIMORDIAL
+,Anel do Corredor,,,Runner's Ring
+,Anel de Aquiles,,,Ring of Achilles
+,Anel de Atalanta,,,Ring of Atalanta
+,Anel de Hermes,,,Ring of Hermes
+,Velocidade do Caos,,,Speed of Chaos
+,Anel do Mercador,,,Merchant's Ring
+,Anel de Creso,,,Ring of Croesus
+,Anel de Midas,,,Ring of Midas
+,Anel de Pluto,,,Ring of Plutus
+,Fortuna do Caos,,,Fortune of Chaos
+,Anel do Mineiro,,,Miner's Ring
+,Anel de Perseu,,,Ring of Perseus
+,Anel de Hefesto,,,Ring of Hephaestus
+,Anel de Hades,,,Ring of Hades
+,Tesouro do Caos,,,Treasure of Chaos
+,Anel do Ninho,,,Nest Ring
+,Anel de Quíron,,,Ring of Chiron
+,Anel de Gaia,,,Ring of Gaia
+,Anel de Cronos,,,Ring of Cronus
+,Gênese do Caos,,,Genesis of Chaos

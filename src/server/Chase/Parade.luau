@@ -1,6 +1,7 @@
 --!strict
 -- Desfile dos Cem Demônios, do Oni: um exército de yokais que repete dois ataques até o fim da perseguição.
--- 1. Círculo: corre junto com o perseguido, trava e fecha. Só se sai pela abertura, que desliza para um lado.
+-- 1. Círculo: corre junto com o perseguido, trava e fecha. Só se sai pela abertura, que desliza para um lado e
+--    passa para o outro se ficaria contra a parede.
 -- 2. Emboscada: yokais brotam do chão, em ondas, onde ele vai estar se continuar reto.
 -- O cliente desenha; o servidor decide o acerto.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -102,6 +103,13 @@ end
 local function updateRing(volley: Volley, player: Player, root: BasePart, seenAt: number): Vector3?
 	local ring = volley.ring :: ParadeMath.Ring
 	if seenAt < ring.locksAt then
+		-- Onde ele está agora, na tela dele.
+		local x = root.Position.X + root.AssemblyLinearVelocity.X * getViewDelay(player)
+		local turned = ParadeMath.turn(ring, Workspace:GetServerTimeNow(), x)
+		if turned then
+			volley.ring = turned
+			Remotes.event("SpiritRingTurned"):FireAllClients(player.UserId, turned)
+		end
 		return nil
 	end
 	local position = root.Position * FLAT
