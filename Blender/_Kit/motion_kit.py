@@ -140,3 +140,26 @@ def aim(p, names, rest, dirs, base=None):
         new = frame(b) @ frame(a).transposed()
         p.turn(n, old.transposed() @ new)
         old = new
+
+
+def point_to(p, names, rest, dirs):
+    """turns a limb so that each piece points along dirs (space of the limb's parent), with the least twist from the rest pose"""
+    old = ID
+    for n, a, b in zip(names, rest, dirs):
+        new = V(a).rotation_difference(V(b).normalized()).to_matrix()
+        l, _, s = p.get(n, (V(), ID, 1))
+        p[n] = (l, old.transposed() @ new, s)
+        old = new
+
+
+def path(t, *keys):
+    """vector that goes through keys (time, vector), eased between them"""
+    return V([track(t, *[(k[0], k[1][i]) for k in keys]) for i in range(3)])
+
+
+def loop_path(u, *vs):
+    """closed smooth curve through evenly spaced vectors; u: 0 to 1"""
+    n = len(vs)
+    i, f = int(u * n) % n, u * n % 1
+    a, b, c, d = (V(vs[(i + k) % n]) for k in (-1, 0, 1, 2))
+    return .5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f ** 3)
