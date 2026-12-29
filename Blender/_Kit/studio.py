@@ -1,5 +1,5 @@
 """Cameras, studio lights and renders shared by the creatures. Set before exec: NAME, TARGET (point the cameras look at),
-WIDE (studs shown), and optionally HERO_AZ, HERO_UP, VIEWS, RES, DEST, SAMPLES, ENGINE, RENDER (False = only make the studio)."""
+WIDE (studs shown), and optionally HERO_AZ, HERO_UP, HERO_POSE ({part: degrees round Z}, only while HERO is rendered), WORLD and KEY (light), VIEWS, RES, DEST, SAMPLES, ENGINE, RENDER (False = only make the studio)."""
 import bpy, math, os
 from mathutils import Vector as V
 
@@ -40,7 +40,7 @@ for n, az in AZ.items():
         cd.type, cd.ortho_scale = 'ORTHO', W
 rig = bpy.data.objects.new('Light_Rig', None)
 st.objects.link(rig)
-for n, e, rot, ang in (('Key', 2.6, (46, 0, -32), 18), ('Fill', .9, (62, 0, 48), 40), ('Rim', 1.5, (-55, 0, 20), 20)):
+for n, e, rot, ang in (('Key', G.get('KEY', 2.6), (46, 0, -32), 18), ('Fill', .9, (62, 0, 48), 40), ('Rim', 1.5, (-55, 0, 20), 20)):
     ld = bpy.data.lights.new('Light_' + n, 'SUN')
     ld.energy, ld.angle = e, math.radians(ang)
     ob = bpy.data.objects.new('Light_' + n, ld)
@@ -52,7 +52,7 @@ sc.world = w
 if not w.node_tree:
     w.use_nodes = True
 bg = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND')
-bg.inputs[0].default_value, bg.inputs[1].default_value = (.88, .90, .94, 1), .62
+bg.inputs[0].default_value, bg.inputs[1].default_value = (.88, .90, .94, 1), G.get('WORLD', .62)
 sc.view_settings.view_transform, sc.view_settings.look = 'Standard', 'None'
 sc.render.film_transparent = True
 sc.render.image_settings.file_format, sc.render.image_settings.color_mode = 'PNG', 'RGBA'
@@ -67,9 +67,13 @@ if G.get('RENDER', True):
     for n in VIEWS:
         sc.camera = cams[n]
         rig.rotation_euler = (0, 0, math.radians(AZ[n]))
+        for o, z in (G.get('HERO_POSE') or {}).items():
+            bpy.data.objects[o].rotation_euler = (0, 0, math.radians(z) if n == 'HERO' else 0)
         sc.render.filepath = os.path.join(DEST, f'{NAME}_{n}.png')
         bpy.ops.render.render(write_still=True)
     rig.rotation_euler = (0, 0, 0)
+    for o in G.get('HERO_POSE') or {}:
+        bpy.data.objects[o].rotation_euler = (0, 0, 0)
     sc.camera = cams['HERO']
 for area in (a for win in bpy.context.window_manager.windows for a in win.screen.areas if a.type == 'VIEW_3D'):
     area.spaces[0].shading.type = 'MATERIAL'

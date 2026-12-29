@@ -11,6 +11,9 @@ CREATURES = {
                  studio=dict(TARGET=(0, .1, 3.1), WIDE=8.2, HERO_AZ=-30, HERO_UP=.12)),
     'pirausta': dict(folder=r'_Region3\Pyrausta', build='build_pirausta.py', animate='animate_pirausta.py', name='Pirausta', idle='1_Pirausta_Idle',
                      studio=dict(TARGET=(0, .5, 2.2), WIDE=8.4, HERO_AZ=-30, HERO_UP=.16)),
+    'cerberus': dict(folder='Cerberus', build='build_cerberus.py', animate='animate_cerberus.py', name='Cerberus', idle='1_Cerberus_Idle',
+                     studio=dict(TARGET=(0, .30, 2.45), WIDE=6.7, WORLD=.55, KEY=3.2, HERO_AZ=46, HERO_UP=.16,
+                                 HERO_POSE={'Neck_Right': 46, 'Head_Right': -14, 'Head_Center': 16, 'Neck_Center': 8, 'Neck_Left': -34, 'Head_Left': 34, 'Tail_Base': -50})),
 }
 
 
