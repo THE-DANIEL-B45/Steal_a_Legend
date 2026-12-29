@@ -88,7 +88,7 @@ O comprimento do corredor e o movimento de cada Velocidade devem ser calibrados 
 - Ao entrar na zona segura, o ovo vai para o **inventário padrão do Roblox** (a mochila). Não existe uma tela de inventário própria.
 - **Barra de itens:** fica embaixo, no lugar da do Roblox. Cada item mostra a sua foto na cor da raridade, e o nome aparece ao pegá-lo na mão. O que não cabe fica em uma grade, aberta pelo botão "+N".
 - Para usar um ovo ou uma criatura do inventário, o jogador o equipa na mão e chega perto de um slot do templo. Aparece a opção de **colocar**, se o slot estiver vazio, ou de **substituir**, se houver uma criatura nele. Colocar é um toque; substituir e guardar exigem **segurar o botão**. Um ovo que ainda está chocando não pode ser substituído.
-- **Teclas no slot:** cada tecla faz sempre a mesma coisa, porque muitas crianças não leem o aviso. **E** = colocar, substituir ou, com a mão vazia, guardar a criatura na mochila. **F** = seguir ou parar de seguir, e chocar quando o ovo está pronto.
+- **Teclas no slot:** cada tecla faz sempre a mesma coisa, porque muitas crianças não leem o aviso. **E** = o item do slot: colocar, rachar o ovo quando está pronto, substituir ou, com a mão vazia, guardar a criatura na mochila. **F** = seguir ou parar de seguir.
 - Os ovos só reaparecem quando cai a noite.
 
 ### Raridades
@@ -172,12 +172,23 @@ Renda na região 1, com qualidade Normal (multiplicar pela qualidade, e por 5 a 
 A base de cada bioma é **5 vezes** a do anterior, começando em 10/s **[TESTAR]**. Os multiplicadores são os mesmos em todos.
 
 ### Chocar
+
 1. O ovo fica no slot durante o tempo de choque.
 2. Quando pronto, um **"Pronto!"** grande pulsa em cima dele, e o jogador precisa ir até ele e interagir.
-3. A criatura salta do slot e gira, enquanto a **chance dela** sobe de "1 em 1" até o valor real, ainda sem a qualidade.
+3. O ovo racha (abaixo), e a criatura salta do slot e gira, enquanto a **chance dela** sobe de "1 em 1" até o valor real, ainda sem a qualidade.
 4. A câmera dá zoom na criatura e uma **roleta de qualidade** aparece ao lado, com uma ilustração por qualidade (ruínas, louros, nuvens, asas douradas e cristais) e o multiplicador da renda. Dá para pular. Uma moldura dourada fica aberta enquanto a roleta gira e fecha de uma vez na qualidade sorteada, com um "tchim". O resultado mostra a chance da qualidade e tem anéis, confetes e um elogio, maiores nas qualidades raras.
 5. A criatura volta para o slot. Só quem chocou vê a revelação.
 6. Se for nova, a criatura entra no Índice e libera uma recompensa, resgatada na tela do Índice.
+
+**O ovo racha** antes de a criatura sair, com uma animação por raridade, igual em todas as regiões e cada uma mais absurda que a anterior **[TESTAR]**:
+- **Comum:** três bicadas de dentro, a tampa cai e a casca desmorona.
+- **Incomum:** quica cada vez mais alto, a tampa estoura como uma rolha e a casca abre em pétalas.
+- **Raro:** gira como um pião, e a casca se desenrola em um redemoinho.
+- **Épico:** raios abrem a casca no ar, um buraco negro suga tudo e tudo volta em uma explosão.
+- **Lendário:** vira ouro, solta feixes de sol, é atingido por três raios do céu e termina em fogos de artifício.
+- **Mítico:** três batidas de coração, a explosão congela no ar, os pedaços viram uma fênix, que bate as asas, se fecha e explode.
+
+A animação nunca dá pista da criatura nem da qualidade.
 
 Todas as chances (raridade, modificador e qualidade) ficam visíveis em uma tela de probabilidades.
 
@@ -650,7 +661,7 @@ Toda ação precisa de uma reação visual e sonora.
 | Guardião acorda | Rugido, tremor de câmera e música de perseguição |
 | Ser derrubado | Som de pancada, vibração e contador sobre o ovo |
 | Chegar à zona segura | Fanfarra curta |
-| Chocar | Rachaduras, explosão de partículas e roleta |
+| Chocar | O ovo racha de um jeito diferente em cada raridade, com som de casca e um "plim"; depois, a criatura e a roleta |
 | Coletar dinheiro | Moedas voando e número na tela |
 | Noite | Sino, escurecimento e paredão |
 | Parry | O jogador cruza o bastão na frente do rosto, com as duas mãos, sem parar de correr; bolha azul em volta. Ao defender, o corpo recua e empurra de volta, com brilho dourado, faíscas e som de metal |

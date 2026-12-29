@@ -21,6 +21,9 @@ local EggShape = {}
 
 EggShape.height = LAYER * #WIDTHS
 EggShape.width = 2.1
+EggShape.layer = LAYER
+EggShape.widths = WIDTHS
+EggShape.shellPieces = #WIDTHS * 3 -- a casca vem primeiro em todos os corpos
 
 function EggShape.at(x: number, y: number, z: number, angleX: number?, angleY: number?, angleZ: number?): CFrame
 	return CFrame.new(x, y, z)

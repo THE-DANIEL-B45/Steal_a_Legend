@@ -322,7 +322,7 @@ No nível 1 e sem o jogo de ritmo, ir de 5 a 200 de Velocidade leva cerca de 3 m
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Slots iniciais | 2 | GDD |
-| Destaque na frente do templo | criatura 1,25x maior que no slot; troca 9 s depois, para não estragar a revelação do ovo | [TESTAR] |
+| Destaque na frente do templo | criatura 1,25x maior que no slot; troca 11,5 s depois, mais o tempo do ovo rachando, para não estragar a revelação | [TESTAR] |
 | Primeiro upgrade | 4 slots | GDD |
 | Preço do primeiro upgrade | 300 | Provisório |
 | Preço de 4 para 6 slots | 25.000 | GDD [TESTAR] |
@@ -608,6 +608,8 @@ As regiões 2 a 5 sobram mais porque os postes ficam perto delas: o dono preferi
 Avisos grandes na tela (`AnnouncementConfig`) [TESTAR]: até 5 ovos com modificador depois da noite, por 7 s; faixa da região por 3 s, com texto de 32 (`Announcements`); emoji e cores de cada região.
 
 Textos em cima das criaturas e dos ovos (letra, tamanhos, contorno e os degradês de cada raridade, qualidade e modificador): tudo em `NameTagConfig` [TESTAR].
+
+Ovo rachando (`EggOpenConfig`) [TESTAR], definido por Claude em 28/12/2026: do toque até a criatura sair, 1,5 s no Comum, 2,2 no Incomum, 3 no Raro, 3,9 no Épico, 4,9 no Lendário e 7 no Mítico. O tremor da tela vai de 0 a 0,8 stud e o clarão, de 0 a 0,6 (só do Épico em diante). Os pedaços somem em 1,15 s. O corpo do jogador fica 80% transparente quando tapa o ovo. Sons em `SoundConfig` (`hatchCrack` a `hatchFanfare`): o dono escolheu a rachadura, a casca e o "plim" em 28/12/2026; os outros foram escolhidos por medida.
 
 Revelação da criatura (`HatchShowConfig`) [TESTAR]: salto de 0,55 s, de 0,1 ao tamanho normal; contagem da chance de 1,1 a 3,6 s, maior para as raras; roleta de 4,6 s; resultado na tela por 2,8 s ou até apertar Continuar. Sons (`SoundConfig`, nomes `hatch...`), escolhidos pelo dono em 27/12/2026: brilho quando a criatura salta, tique que fica mais agudo na contagem (no máximo um a cada 0,085 s), "pop" a cada raridade, sino no número final, clique por faixa da roleta (no máximo um a cada 0,045 s) e acorde no resultado, com volume de 0,8 (Normal) a 1,3 (Imaculado) vezes o padrão. São da biblioteca oficial, menos o do resultado, que é de outro usuário e pode sair do ar.
 

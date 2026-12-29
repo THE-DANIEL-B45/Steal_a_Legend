@@ -9,6 +9,7 @@ local Contracts = require(script.Parent.Parent.Contracts)
 local CreatureConfig = require(Shared.Config.CreatureConfig)
 local CreatureMeshConfig = require(Shared.Config.CreatureMeshConfig)
 local EconomyConfig = require(Shared.Config.EconomyConfig)
+local EggOpenConfig = require(Shared.Config.EggOpenConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
@@ -29,7 +30,7 @@ type Showcase = { id: string?, model: Model?, waiting: string?, since: number }
 
 local SHOWCASE_SCALE = 1.25 -- [TESTAR] em relação ao slot
 local SHOWCASE_TITLE = "★ MELHOR CRIATURA ★"
-local SHOWCASE_DELAY = 9 -- a revelação do ovo termina antes de o destaque mostrar a qualidade
+local SHOWCASE_DELAY = 11.5 -- da criatura saindo do ovo até o fim da roleta: só depois o destaque mostra a qualidade
 
 local TempleService = {}
 
@@ -140,7 +141,7 @@ local function refreshShowcase(player: Player, data: Types.PlayerData, now: bool
 		showcase.model:Destroy()
 		showcase.model = nil
 	end
-	if id and not now and os.clock() - showcase.since < SHOWCASE_DELAY then
+	if id and not now and rarest and os.clock() - showcase.since < SHOWCASE_DELAY + EggOpenConfig.acts[rarest.rarity].seconds then
 		return
 	end
 	if showcase.model then

@@ -1,8 +1,8 @@
 --!strict
 -- Opções que aparecem ao chegar perto de um slot do próprio templo.
 -- Cada tecla faz sempre a mesma coisa, porque muita gente não lê o aviso:
--- E: colocar, substituir ou guardar. F: seguir ou parar de seguir, e chocar o ovo pronto.
--- Colocar é um toque. Substituir e guardar, que tiram uma criatura do slot, pedem para segurar.
+-- E: colocar, rachar o ovo pronto, substituir ou guardar. F: seguir ou parar de seguir.
+-- Colocar e rachar são um toque. Substituir e guardar, que tiram uma criatura do slot, pedem para segurar.
 -- Ficam no cliente para os outros jogadores não as verem; o servidor confere tudo de novo.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -37,23 +37,9 @@ local function getHeldItem(current: Types.PlayerState): Types.Item?
 	return if item and not item.slot then item else nil
 end
 
-local function getCreatureAction(slot: number, occupant: Types.Item?, followerId: string?): Action?
-	if not occupant then
+local function getCreatureAction(occupant: Types.Item?, followerId: string?): Action?
+	if not occupant or occupant.kind == "egg" then
 		return nil
-	end
-	if occupant.kind == "egg" then
-		-- hatchAt vem do relógio do servidor, não do aparelho do jogador.
-		if not occupant.hatchAt or occupant.hatchAt > Workspace:GetServerTimeNow() then
-			return nil
-		end
-		return {
-			text = "Chocar",
-			object = ItemText.title(occupant),
-			holdSeconds = 0,
-			run = function()
-				request("HatchEgg", slot)
-			end,
-		}
 	end
 	local following = followerId == occupant.id
 	return {
@@ -68,7 +54,19 @@ end
 
 local function getItemAction(slot: number, occupant: Types.Item?, held: Types.Item?): Action?
 	if occupant and occupant.kind == "egg" then
-		return nil
+		-- Com ovo no slot, só dá para rachá-lo, mesmo com outro item na mão.
+		-- hatchAt vem do relógio do servidor, não do aparelho do jogador.
+		if not occupant.hatchAt or occupant.hatchAt > Workspace:GetServerTimeNow() then
+			return nil
+		end
+		return {
+			text = "Rachar ovo",
+			object = ItemText.title(occupant),
+			holdSeconds = 0,
+			run = function()
+				request("HatchEgg", slot)
+			end,
+		}
 	end
 	if not held then
 		if not occupant then
@@ -164,7 +162,7 @@ function SlotPrompts.tick()
 	for slot = 1, current.slotCount + current.extraSlots do
 		local pad = base:FindFirstChild(`Slot{slot}`)
 		if pad then
-			show(getPrompt(creaturePrompts, slot, pad), getCreatureAction(slot, bySlot[slot], current.followerId))
+			show(getPrompt(creaturePrompts, slot, pad), getCreatureAction(bySlot[slot], current.followerId))
 			show(getPrompt(itemPrompts, slot, pad), getItemAction(slot, bySlot[slot], held))
 		end
 	end

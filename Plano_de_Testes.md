@@ -439,6 +439,16 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Pôr o passe 2x Dinheiro à venda e comprar de verdade na tela da despedida.
 - [ ] [Você] Sair no meio dos 10 minutos e voltar: o tempo continua de onde parou.
 
+## Ovo rachando no slot, por raridade (28/12/2026)
+- [x] [Claude] E coloca e racha o ovo; F só faz seguir.
+- [x] [Claude] As 6 animações vistas por capturas, com ovos das 7 regiões e com os modificadores Cósmico e Divino.
+- [x] [Claude] Depois do ovo, a criatura, a contagem e a roleta seguem iguais, e a tela volta ao normal.
+- [x] [Claude] Ir para longe, morrer ou a Fúria começar no meio: a criatura aparece no slot, sem efeito nem som sobrando.
+- [x] [Claude] Dois ovos seguidos, ovo aberto de longe (janela) e o ovo automático do tutorial.
+- [x] [Você] Escolher os sons da rachadura, da casca e do "plim".
+- [ ] [Você] O ritmo de cada raridade, e se a do Mítico (7 s) não é longa demais.
+- [ ] [Você] A fluidez no celular.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:
