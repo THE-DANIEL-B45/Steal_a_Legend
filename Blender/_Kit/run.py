@@ -5,6 +5,8 @@ B = r"C:\Users\ray83\Downloads\robloxgame\Steal_a_Legend\Blender"
 CREATURES = {
     'hydra': dict(folder='Hydra', build='build_hydra.py', animate='animate_hydra.py', name='Ancient_Neon_Hydra', idle='1_Hydra_Idle',
                   studio=dict(TARGET=(0, .75, 3.4), WIDE=9.2, HERO_AZ=-38, SIDE_AZ=270, HERO_UP=.16)),
+    'medusa': dict(folder='Medusa', build='build_medusa.py', animate='animate_medusa.py', name='The_Serpent_Queen_Medusa', idle='1_Medusa_Idle',
+                   studio=dict(TARGET=(.0, .35, 3.25), WIDE=7.2, HERO_AZ=-32, HERO_UP=.10)),
 }
 
 
@@ -14,9 +16,15 @@ def run(path, **k):
     return g
 
 
+def others():
+    """collections of other creatures in the open file. Start each creature in an empty scene: bpy.ops.wm.read_homefile(use_empty=True)"""
+    return [c.name for c in bpy.context.scene.collection.children if c.name in {x['name'] for x in CREATURES.values()}]
+
+
 def make(key, dest, animate=True, engine='CYCLES', res=1400, samples=40, render=True):
     """renders the rest pose first, then adds the animations"""
     c = CREATURES[key]
+    assert not set(others()) - {c['name']}, 'another creature is open: start from an empty scene'
     r = {'model': run(os.path.join(c['folder'], c['build'])).get('result')}
     run(r'_Kit\studio.py', NAME=c['name'], DEST=dest, RES=res, SAMPLES=samples, ENGINE=engine, RENDER=render, **c['studio'])
     g = run(os.path.join(c['folder'], c['animate'])) if animate else {}
