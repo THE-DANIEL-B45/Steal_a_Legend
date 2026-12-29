@@ -26,6 +26,7 @@ local TOPBAR_LEFT = 60 -- depois dos ícones do Roblox: o botão das configuraç
 local NARROW = 600 -- telas mais estreitas não têm espaço para o evento entre os botões do Roblox
 local EVENT_SIZE = 32
 local NIGHT_SPACE = 44 -- em pixels, para o tempo até a noite
+local DRAWERS_BELOW_ALERTS = 56 -- ao lado dos botões, abaixo do primeiro aviso do topo
 local JUMP_SPACE = 90 -- e para o botão de pular, no celular
 
 export type MenuEntry = { text: string, icon: string, open: () -> () }
@@ -45,10 +46,11 @@ local pendingDiamondLabel: TextLabel
 local boostLabel: TextLabel
 local deerLabel: TextLabel -- tempo do Cervo Celestial
 local chaseAlert: HudKit.Alert
-local nightAlert: HudKit.Alert
+local nightDrawer: HudKit.Drawer
 local nightGroup: Frame
 local nightLabel: TextLabel
-local objectiveAlert: HudKit.Alert
+local objectiveDrawer: HudKit.Drawer
+local drawers: Frame -- passo do tutorial e, embaixo, a noite caindo
 local eventGroup: Frame
 local eventEmoji: TextLabel
 local eventLabel: TextLabel
@@ -180,6 +182,36 @@ local function createEvent()
 	GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(placeEvent)
 end
 
+-- Acima dos botões da esquerda. Sem altura para dois cartões ali (celular), ao lado dos botões.
+local function createDrawers(screen: ScreenGui)
+	drawers = HudKit.group(screen, "Drawers", Enum.FillDirection.Vertical, 8)
+	drawers.AutomaticSize = Enum.AutomaticSize.None
+	drawers.Size = UDim2.fromOffset(0, 0)
+	local layout = drawers:FindFirstChildOfClass("UIListLayout") :: UIListLayout
+	local rgb = Color3.fromRGB
+	objectiveDrawer = HudKit.drawer("Objective", "blue", rgb(5, 25, 75), true)
+	nightDrawer = HudKit.drawer("NightFalling", "amber", rgb(75, 30, 0), false)
+	for index, drawer in { objectiveDrawer, nightDrawer } do
+		drawer.frame.LayoutOrder = index
+		drawer.frame.Parent = drawers
+	end
+	local menu = leftColumn:FindFirstChild("Menu") :: Frame
+	local function place()
+		local corner = menu.AbsolutePosition - screen.AbsolutePosition
+		local card = objectiveDrawer.frame
+		local scale = (card:FindFirstChildOfClass("UIScale") :: UIScale).Scale
+		local needed = 2 * (card.Size.Y.Offset * scale + 8) + 8
+		local above = corner.Y >= needed
+		layout.VerticalAlignment = if above then Enum.VerticalAlignment.Bottom else Enum.VerticalAlignment.Top
+		drawers.Position = if above
+			then UDim2.fromOffset(EDGE, corner.Y - 14)
+			else UDim2.fromOffset(corner.X + menu.AbsoluteSize.X + 14, DRAWERS_BELOW_ALERTS)
+	end
+	place()
+	menu:GetPropertyChangedSignal("AbsolutePosition"):Connect(place)
+	menu:GetPropertyChangedSignal("AbsoluteSize"):Connect(place)
+end
+
 function Hud.start(left: { MenuEntry }, right: { MenuEntry })
 	local screen = Kit.screen("Hud", 0)
 
@@ -193,12 +225,8 @@ function Hud.start(left: { MenuEntry }, right: { MenuEntry })
 
 	-- Só o que exige atenção agora.
 	local rgb = Color3.fromRGB
-	nightAlert = HudKit.alert("Night", Icons.warning, "amber", rgb(75, 30, 0))
 	chaseAlert = HudKit.alert("Chase", Icons.danger, StudUI.seq(rgb(255, 70, 100), rgb(200, 10, 40)), rgb(65, 0, 15))
-	objectiveAlert = HudKit.alert("Objective", Icons.objective, "blue", rgb(5, 25, 75))
-	Hud.addToTop(nightAlert.frame)
 	Hud.addToTop(chaseAlert.frame)
-	Hud.addToTop(objectiveAlert.frame)
 
 	bossBar = StudUI.ProgressBar(nil, {
 		Name = "BossBar",
@@ -214,6 +242,7 @@ function Hud.start(left: { MenuEntry }, right: { MenuEntry })
 	createEvent()
 	createColumns(screen, left, right)
 	createNight(screen)
+	createDrawers(screen)
 	placeRightColumn()
 	screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeRightColumn)
 	rightColumn:GetPropertyChangedSignal("AbsoluteSize"):Connect(placeRightColumn)
@@ -304,9 +333,9 @@ function Hud.setButtonReady(text: string, ready: boolean)
 	menuButtons[text].setBadge(if ready then "!" else nil)
 end
 
--- Passo do tutorial; nil esconde.
-function Hud.setObjective(text: string?)
-	objectiveAlert.set(text)
+-- Passo do tutorial, com o número dele no canto; nil fecha.
+function Hud.setObjective(content: HudKit.DrawerContent?)
+	objectiveDrawer.set(content)
 end
 
 function Hud.hideEvent()
@@ -356,7 +385,7 @@ function Hud.tick()
 		local warning = not isNight and seconds <= NightConfig.warningSeconds
 		nightLabel.Text = if isNight then `acaba em {left}` else `em {left}`
 		TextStyle.setColors(nightLabel, if warning then HudKit.colors.warning else HudKit.colors.night)
-		nightAlert.set(if warning then "A noite está caindo! Volte com seu ovo." else nil)
+		nightDrawer.set(if warning then { icon = Icons.warning, text = "A noite está caindo! Volte com seu ovo." } else nil)
 	end
 end
 

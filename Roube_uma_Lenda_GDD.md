@@ -352,7 +352,8 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 
 ### Sorteio dos eventos
 - Existem três eventos: **Medusa Colossal**, **Fúria dos Deuses** e **Eclipse**. Quando um termina, o jogo sorteia o próximo, que **nunca é igual ao anterior**.
-- O jogo sorteia um evento, espera o tempo dele e só então ele acontece: Medusa 15 min, Fúria 4 min e Eclipse 6 min **[TESTAR]**. Quando acaba, sorteia outro e mostra o tempo dele.
+- **Por enquanto a Medusa está fora do sorteio**, porque ainda não está pronta. Com só dois eventos, a Fúria e o Eclipse se alternam.
+- O jogo sorteia um evento, espera o tempo dele e só então ele acontece: Medusa 15 min, Fúria 5 min e Eclipse 5 min **[TESTAR]**. Quando acaba, sorteia outro e mostra o tempo dele.
 - O HUD mostra o próximo evento e quanto falta.
 - **A noite nunca cai durante a Fúria ou o Eclipse.** Ela espera e só vem pelo menos **30 s [TESTAR]** depois do fim, renovando os ovos como sempre. Com a Medusa ela pode coincidir.
 
@@ -576,7 +577,7 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 
 ## 14. Primeiros 5 minutos
 
-O jogador começa com **5 de Velocidade** e **0 de dinheiro**. Uma seta guia cada passo e aparece assim que ele entra.
+O jogador começa com **5 de Velocidade** e **0 de dinheiro**. Uma trilha de setinhas no chão, que andam até o destino, guia cada passo e aparece assim que ele entra. Uma seta maior fica aos pés do jogador, sempre virada para o destino, e outra pula em cima dele. Na fuga, a trilha fica verde e mais rápida. O aviso no topo mostra o número do passo, como "2/7", e cada passo concluído tem um som e faíscas. A trilha some enquanto o ovo racha.
 
 1. Ir até o primeiro ovo da região 1.
 2. Pegar o ovo e fugir.

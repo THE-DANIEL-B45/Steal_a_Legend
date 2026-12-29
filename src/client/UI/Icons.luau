@@ -31,6 +31,9 @@ return table.freeze({
 	sadEgg = "rbxassetid://97664210576452", -- tools/desenhar_regioes.mjs
 	luck = "rbxassetid://83040598127035", -- trevo
 	star = "rbxassetid://105103627769338",
+	egg = "rbxassetid://95204264322969",
+	crackedEgg = "rbxassetid://110045546479942",
+	upgrade = "rbxassetid://120868141819368",
 	lock = "rbxassetid://99673707827333",
 	plus = "rbxassetid://94273476598142",
 })

@@ -184,6 +184,7 @@ TempleWalk.start()
 Slingshot.start()
 Spectate.start()
 EggPrompts.start()
+Tutorial.start()
 Entrance.start()
 
 -- Avisos enviados antes desta linha ficam guardados até a conexão.
@@ -302,7 +303,6 @@ while true do
 	UpgradeSigns.tick()
 	CollectSpot.tick()
 	GiftEgg.tick()
-	Tutorial.tick()
 	playtime.tick()
 	daily.tick()
 	BossEvent.tick()

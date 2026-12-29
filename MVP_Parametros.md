@@ -600,7 +600,8 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Espera: Medusa / Fúria / Eclipse | 15 / 4 / 6 min | GDD |
+| Espera: Fúria / Eclipse | 5 / 5 min | Pedido do dono (29/12/2026) |
+| Medusa Colossal | fora do sorteio (`enabled = false`), até ficar pronta; a espera dela é de 15 min | Pedido do dono (29/12/2026) |
 | Duração da Fúria e do Eclipse | 60 s | GDD [TESTAR] |
 | Raios | um por vez em cada região, a cada 0,5 a 1,8 s, com aviso de 1,5 s | Provisório |
 | Círculo do raio | 10 studs, com 8 livres até o próximo | Provisório |
@@ -701,6 +702,17 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Velocidade a ganhar na esteira para terminar | 5 | Provisório |
 | Ovo do tutorial | Sempre Comum, sem modificador, visível só para o dono | GDD |
 | Distância do guardião ao ovo do tutorial (`WorldConfig`) | 20, na frente dele | Provisório |
+
+Trilha de setinhas (`TutorialTrailConfig`), pedida pelo dono em 29/12/2026. Medidas em studs, tudo [TESTAR]:
+
+| Parâmetro | Valor |
+|---|---|
+| Distância entre as setinhas | 4,5 |
+| Até onde a trilha aparece | 75 |
+| Velocidade das setinhas | 7 por segundo; 14 na fuga |
+| Seta aos pés do jogador | a 3 dele, 1,25 vez o tamanho das outras |
+| Começo e fim da trilha | a 5,5 do jogador e a 3,5 do destino |
+| Seta em cima do destino | a 7 de altura |
 
 ## Tela de carregamento (`src/first/Loading.client.luau`)
 

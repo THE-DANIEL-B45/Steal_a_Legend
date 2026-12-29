@@ -205,13 +205,19 @@ function Formulas.regionAt(depth: number): number?
 	return if RegionConfig[regionId] then regionId else nil
 end
 
--- Próximo evento, com chances iguais e nunca igual ao anterior. `roll` em [0, 1).
+-- Próximo evento, entre os ligados, com chances iguais. Nunca igual ao anterior, a não ser que só haja um. `roll` em [0, 1).
 function Formulas.pickEvent(previous: string?, roll: number): EventConfig.Event
-	local options = {}
+	local enabled, options = {}, {}
 	for _, event in EventConfig.events do
-		if event.id ~= previous then
-			table.insert(options, event)
+		if event.enabled then
+			table.insert(enabled, event)
+			if event.id ~= previous then
+				table.insert(options, event)
+			end
 		end
+	end
+	if #options == 0 then
+		options = enabled
 	end
 	return options[math.floor(roll * #options) + 1]
 end

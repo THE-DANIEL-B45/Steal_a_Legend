@@ -487,7 +487,20 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] No jogo publicado, sair, voltar no dia seguinte e pegar o ovo.
 - [ ] [2+] Outro jogador vê o ovo, mas não o texto nem a opção de pegar.
 
+## Medusa fora do sorteio (29/12/2026)
+- [x] [Claude] Só a Fúria e o Eclipse são sorteados, cada um com 5 minutos de espera.
+
+## Setinhas do tutorial (29/12/2026)
+
+- [x] [Claude] Os 7 passos do começo ao fim, com a trilha indo até cada destino e subindo a escada do templo.
+- [x] [Claude] As setinhas andam em direção ao destino; na fuga ficam verdes.
+- [x] [Claude] Com o destino às costas, a seta aos pés do jogador aponta para trás.
+- [x] [Claude] A trilha some enquanto o ovo racha e depois do último passo.
+- [ ] [Claude] Ovo caído na fuga, e a trilha a partir das bases das pontas.
+- [ ] [Você] Jogar o tutorial no celular: a trilha se entende sem ler o texto? Os sons agradam?
+
 ## Antes do lançamento
+- [ ] [Você] Decidir se a Medusa volta ao sorteio: `enabled = true` em `EventConfig`.
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.

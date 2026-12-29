@@ -1,96 +1,80 @@
 --!strict
--- Mostra o passo atual do tutorial: o texto no topo e uma seta até o destino.
-local Players = game:GetService("Players")
+-- Mostra o passo atual do tutorial: o cartão no canto esquerdo e o caminho até o destino (World/TutorialTrail).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Workspace = game:GetService("Workspace")
 
 local TutorialConfig = require(ReplicatedStorage.Shared.Config.TutorialConfig)
+local TutorialTrailConfig = require(ReplicatedStorage.Shared.Config:WaitForChild("TutorialTrailConfig"))
 
+local World = script.Parent.Parent:WaitForChild("World")
+local EffectParts = require(World:WaitForChild("EffectParts"))
+local Entrance = require(World:WaitForChild("Entrance"))
+local HatchShow = require(World:WaitForChild("HatchShow"))
+local TutorialTrail = require(World:WaitForChild("TutorialTrail"))
+local GameSounds = require(script.Parent:WaitForChild("GameSounds"))
 local Hud = require(script.Parent.Hud)
-local Kit = require(script.Parent.Kit)
+local Icons = require(script.Parent:WaitForChild("Icons"))
 local Toast = require(script.Parent.Toast)
-
-local HEIGHT = 7 -- da marca acima do destino
 
 local Tutorial = {}
 
-local anchor: Part? -- peça invisível no destino
-local beam: Beam?
-local start: Attachment?
+local numbers: { [string]: number } = {}
+for index, step in TutorialConfig.order do
+	numbers[step] = index
+end
+numbers.recover = numbers.escape -- pegar o ovo que caiu faz parte da fuga
 
-local function clear()
-	for _, object in { anchor, start } :: { any } do
-		object:Destroy()
+-- O pin é só para quando a tarefa é chegar a um lugar.
+local ICONS: { [string]: string } = {
+	steal = Icons.objective,
+	escape = Icons.objective,
+	recover = Icons.sadEgg,
+	place = Icons.egg,
+	hatch = Icons.crackedEgg,
+	collect = Icons.money,
+	upgrade = Icons.upgrade,
+	train = Icons.velocidade,
+}
+
+local shown = 0 -- número do passo na tela; 0 = nenhum ainda
+local lastTarget: Vector3?
+local latest = 0 -- conta os avisos do servidor: só o último vale
+
+local function apply(step: string, target: Vector3?)
+	local done = step == "done"
+	local number = if done then #TutorialConfig.order + 1 else numbers[step]
+	if shown > 0 and number > shown then
+		GameSounds.play(if done then "rhythmLevel" else "claim")
+		if lastTarget then
+			EffectParts.burst(lastTarget + Vector3.yAxis * 2, TutorialTrailConfig.normal.color, 40, 9)
+		end
 	end
-	anchor, beam, start = nil, nil, nil
-end
-
-local function point(target: Vector3)
-	local part = Instance.new("Part")
-	part.Name = "TutorialTarget"
-	part.Anchored = true
-	part.CanCollide = false
-	part.CanTouch = false
-	part.CanQuery = false
-	part.Transparency = 1
-	part.Size = Vector3.one
-	part.Position = target + Vector3.yAxis
-
-	local gui = Instance.new("BillboardGui")
-	gui.Size = UDim2.fromOffset(60, 60)
-	gui.StudsOffsetWorldSpace = Vector3.yAxis * HEIGHT
-	gui.Parent = part
-	local mark = Instance.new("TextLabel")
-	mark.Size = UDim2.fromScale(1, 1)
-	mark.BackgroundTransparency = 1
-	mark.Text = "▼"
-	mark.TextScaled = true
-	mark.TextColor3 = Kit.colors.bonus
-	mark.TextStrokeTransparency = 0
-	mark.Parent = gui
-
-	local finish = Instance.new("Attachment")
-	finish.Parent = part
-	local line = Instance.new("Beam")
-	line.Attachment1 = finish
-	line.Color = ColorSequence.new(Kit.colors.bonus)
-	line.Transparency = NumberSequence.new(0.2)
-	line.Width0 = 0.3
-	line.Width1 = 1.2
-	line.FaceCamera = true
-	line.LightInfluence = 0
-	line.Parent = part
-
-	part.Parent = Workspace
-	anchor, beam = part, line
-end
-
-function Tutorial.show(step: string, target: Vector3?)
-	clear()
-	Hud.setObjective(TutorialConfig.texts[step])
-	if step == "done" then
+	shown, lastTarget = number, target
+	Hud.setObjective(if done
+		then nil
+		else { icon = ICONS[step], text = TutorialConfig.texts[step], note = `{number}/{#TutorialConfig.order}` })
+	TutorialTrail.set(target, step == "escape" or step == "recover")
+	if done then
 		Toast.show("Tutorial concluído! Agora é com você.")
-	elseif target then
-		point(target)
-		Tutorial.tick()
 	end
 end
 
--- Prende a linha ao personagem atual, que muda a cada nascimento.
-function Tutorial.tick()
-	local line = beam
-	if not line or (start and start:IsDescendantOf(Workspace)) then
-		return
-	end
-	local character = Players.LocalPlayer.Character
-	local root = character and character:FindFirstChild("HumanoidRootPart")
-	if root then
-		local attachment = Instance.new("Attachment")
-		attachment.Name = "TutorialStart"
-		attachment.Parent = root
-		start = attachment
-		line.Attachment0 = attachment
-	end
+function Tutorial.start()
+	TutorialTrail.start()
+end
+
+-- O servidor também chama quando só o destino muda, e o passo pode voltar atrás.
+-- A cena de entrada e o ovo rachando vêm antes: o passo novo só aparece depois deles.
+function Tutorial.show(step: string, target: Vector3?)
+	latest += 1
+	local ticket = latest
+	task.spawn(function()
+		while Entrance.isPlaying() or HatchShow.isPlaying() do
+			task.wait(0.1)
+		end
+		if ticket == latest then
+			apply(step, target)
+		end
+	end)
 end
 
 return Tutorial

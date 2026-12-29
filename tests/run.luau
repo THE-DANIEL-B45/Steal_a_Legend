@@ -29,6 +29,7 @@ local Settlement = require("../src/server/Data/Settlement")
 local StoreConfig = require("../src/shared/Config/StoreConfig")
 local TradeConfig = require("../src/shared/Config/TradeConfig")
 local TradeRules = require("../src/shared/TradeRules")
+local TutorialConfig = require("../src/shared/Config/TutorialConfig")
 local WorldConfig = require("../src/shared/Config/WorldConfig")
 local SceneryConfig = require("../src/shared/Config/SceneryConfig")
 local slotLayout = require("../src/server/World/slotLayout")
@@ -140,8 +141,11 @@ test("ovo é vendido como a criatura dele com qualidade Normal", function()
 	near(Formulas.itemSellValue({ kind = "creature", id = "a", creatureId = "x", regionId = 1, rarity = "Raro", modifier = "Diamante", quality = "Ótimo" } :: any), 450)
 end)
 
-test("eventos: nunca repete, e os outros têm a mesma chance", function()
-	local count = {}
+test("eventos: nunca repete, só saem os ligados, e todos têm a mesma chance", function()
+	local enabled, count = 0, {}
+	for _, event in EventConfig.events do
+		enabled += if event.enabled then 1 else 0
+	end
 	local previous: string? = nil
 	for _ = 1, 30000 do
 		local event = Formulas.pickEvent(previous, math.random())
@@ -149,10 +153,12 @@ test("eventos: nunca repete, e os outros têm a mesma chance", function()
 		previous = event.id
 		count[event.id] = (count[event.id] or 0) + 1
 	end
-	for _, id in { "medusa", "fury", "eclipse" } do
-		near(count[id] / 30000, 1 / 3, 0.02)
+	for _, event in EventConfig.events do
+		near((count[event.id] or 0) / 30000, if event.enabled then 1 / enabled else 0, 0.02)
 	end
 	assert(Formulas.pickEvent(nil, 0.9999).id == "eclipse")
+	-- Depois de uma Medusa chamada pelo comando de teste, o sorteio continua só com os ligados.
+	assert(Formulas.pickEvent("medusa", 0).enabled and Formulas.pickEvent("medusa", 0.9999).enabled)
 end)
 
 test("eventos: ovos sobem um nível, sem passar do último", function()
@@ -1271,6 +1277,17 @@ test("ovo de presente: só um dia depois de começar, com raridade e modificador
 	for regionId in RegionConfig do
 		assert(Formulas.hatchSeconds(regionId, GiftConfig.rarity, GiftConfig.modifier) > 0)
 	end
+end)
+
+test("tutorial: todo passo numerado tem texto, e só o de recuperar o ovo fica sem número", function()
+	local count = 0
+	for _ in TutorialConfig.texts do
+		count += 1
+	end
+	for _, step in TutorialConfig.order do
+		assert(TutorialConfig.texts[step], step)
+	end
+	assert(count == #TutorialConfig.order + 1 and not table.find(TutorialConfig.order, "recover"))
 end)
 
 print(`{passed} passaram, {failed} falharam`)
