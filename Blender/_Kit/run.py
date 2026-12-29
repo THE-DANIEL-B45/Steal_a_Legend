@@ -38,6 +38,8 @@ CREATURES = {
                   studio=dict(TARGET=(0, .3, 2.75), WIDE=6.4, WORLD=.6, HERO_AZ=36, HERO_UP=.08)),
     'anubis': dict(folder=r'_Region6\Anubis', build='build_anubis_pet.py', animate='animate_anubis_pet.py', name='Anubis_Pet', idle='1_Anubis_Idle',
                    studio=dict(TARGET=(0, .15, 2.4), WIDE=5.6, WORLD=.6, HERO_AZ=30, HERO_UP=.10)),
+    'djinn': dict(folder=r'_Region6\Djinn', build='build_ancient_djinn.py', animate='animate_ancient_djinn.py', name='Ancient_Djinn', idle='1_Ancient_Djinn_Idle',
+                  studio=dict(TARGET=(0, .1, 3.8), WIDE=8.4, WORLD=.6, HERO_AZ=28, HERO_UP=.06)),
 }
 
 
