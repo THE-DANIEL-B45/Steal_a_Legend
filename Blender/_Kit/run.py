@@ -14,6 +14,8 @@ CREATURES = {
     'cerberus': dict(folder='Cerberus', build='build_cerberus.py', animate='animate_cerberus.py', name='Cerberus', idle='1_Cerberus_Idle',
                      studio=dict(TARGET=(0, .30, 2.45), WIDE=6.7, WORLD=.55, KEY=3.2, HERO_AZ=46, HERO_UP=.16,
                                  HERO_POSE={'Neck_Right': 46, 'Head_Right': -14, 'Head_Center': 16, 'Neck_Center': 8, 'Neck_Left': -34, 'Head_Left': 34, 'Tail_Base': -50})),
+    'fenrir': dict(folder='Fenrir', build='build_fenrir.py', animate='animate_fenrir.py', name='Fenrir', idle='1_Fenrir_Idle',
+                   studio=dict(TARGET=(0, 1.0, 5.9), WIDE=16.6, WORLD=.5, KEY=2.5, HERO_AZ=48, HERO_UP=.12, HERO_POSE={'Head': 24})),
 }
 
 
