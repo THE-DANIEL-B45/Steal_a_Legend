@@ -1,0 +1,330 @@
+# FROST TITAN — COMPLETE ANIMATION BUILDER
+## ANCIENT ICE GIANT — BLENDER CHARACTER ANIMATION
+
+### GOAL
+
+Using the existing rigged FROST TITAN model, create THREE complete animations in one Blender project.
+
+All animations must use the same character, armature, geometry, materials and ice spear.
+
+The spear must remain attached to the RIGHT HAND throughout all animations.
+
+The character must preserve its heavy, massive and slightly clumsy personality.
+
+Create all three animations in one production task.
+
+---
+
+# ANIMATION 01 — IDLE
+
+**ANIMATION NAME:** FrostTitan_Idle
+
+**LOOP:** YES — seamless infinite loop.
+
+### PURPOSE
+
+The giant stands in place, breathing heavily and displaying a powerful but slightly primitive personality.
+
+He holds his ice spear in his right hand.
+
+### MOVEMENT SEQUENCE
+
+1. Start with the giant standing upright, feet firmly planted on the ground.
+
+2. The chest and shoulders perform slow, heavy breathing movements.
+
+3. The head slowly turns toward the left.
+
+4. The head returns toward the center and then looks toward the right.
+
+5. The head returns to its neutral position.
+
+6. The giant makes subtle weight adjustments through his legs and torso.
+
+7. His free left hand makes occasional small movements.
+
+8. The spear remains firmly held in his right hand, slightly angled toward the ground.
+
+9. After a period of standing idle, the giant performs a special idle action:
+   - He slightly raises the spear.
+   - Adjusts his right arm.
+   - Lifts the spear enough to prepare the movement.
+   - Slams the spear firmly against the ground.
+   - Creates a small icy shockwave around the contact point.
+   - A few blue ice fragments jump outward.
+   - He slowly returns to his original idle pose.
+
+10. Repeat the idle cycle seamlessly.
+
+### ICE EFFECTS
+
+During idle:
+- Small ice fragments occasionally fall from the shoulders.
+- Tiny crystals detach from the arms.
+- A few fragments fall from the back crystals.
+- Small icy particles appear around the feet.
+- Selected crystals emit subtle cyan light.
+
+During the spear ground impact, generate a brief localized icy burst.
+
+### IMPORTANT
+
+The spear must never detach from the hand.
+
+The ground strike should be a periodic secondary action inside the idle animation.
+
+The giant must return to the exact initial pose at the end of the complete loop.
+
+---
+
+# ANIMATION 02 — RUN
+
+**ANIMATION NAME:** FrostTitan_Run
+
+**LOOP:** YES — seamless infinite loop.
+
+### PURPOSE
+
+The giant performs a heavy, slightly awkward but recognizable running animation while holding his spear.
+
+He must look like an enormous creature that is trying to run quickly despite his massive weight.
+
+### RUNNING MOVEMENT
+
+Create a continuous running cycle with:
+
+- Heavy forward steps.
+- Relatively short strides.
+- Strong foot contact.
+- Slightly exaggerated knee movement.
+- Subtle side-to-side torso movement.
+- Noticeable vertical body movement.
+- Heavy shoulder movement.
+- Slightly clumsy but coordinated arm movement.
+
+The character should not run like a lightweight human.
+
+The body should feel heavy and powerful.
+
+### SPEAR POSITION
+
+This is especially important.
+
+The spear must remain in the RIGHT HAND throughout the entire animation.
+
+The right arm must be slightly inclined backward to keep the spear stable.
+
+The arm should not be excessively raised or stretched.
+
+Keep the spear at a controlled backward angle, with its crystal tip pointing diagonally upward or slightly backward.
+
+The right hand must maintain a firm grip.
+
+The spear should move naturally with the right arm but should not swing wildly.
+
+The left arm performs a restrained counterbalancing movement.
+
+### BODY MOVEMENT
+
+The torso leans slightly forward.
+
+The shoulders react to each footstep.
+
+The head remains relatively stable, facing forward.
+
+The giant should occasionally have a small head movement caused by the weight of running.
+
+### ICE FRAGMENT EFFECTS
+
+While running, ice continuously falls from the giant.
+
+Create controlled effects:
+- Small fragments breaking away from the shoulders.
+- Tiny ice shards falling from the arms.
+- Crystal particles falling from the back.
+- Small fragments breaking away near the knees and feet.
+- Brief ice particles appearing when the feet hit the ground.
+
+Fragments should fall downward under gravity and disappear after a short time.
+
+Do not remove actual character geometry.
+
+### LOOP REQUIREMENTS
+
+The running animation must return to its exact starting pose.
+
+The running cycle must be continuous.
+
+The spear must maintain a consistent grip and orientation.
+
+Avoid visible jumps between the first and last frames.
+
+---
+
+# ANIMATION 03 — ATTACK
+
+**ANIMATION NAME:** FrostTitan_Attack
+
+**LOOP:** NO.
+
+**MAXIMUM DURATION:** 0.75 SECONDS.
+
+### PURPOSE
+
+The giant performs a powerful forward spear thrust.
+
+He attacks by driving the crystal spear directly toward the target.
+
+This is a stabbing attack, NOT a horizontal weapon swing.
+
+### MOVEMENT SEQUENCE
+
+**PHASE 1 — PREPARATION**
+
+The giant slightly lowers his body.
+
+The right shoulder moves backward.
+
+The right elbow bends slightly.
+
+The spear is pulled backward just enough to prepare the attack.
+
+The left arm moves slightly forward for balance.
+
+The eyes and spear crystals glow more intensely.
+
+**PHASE 2 — FORWARD THRUST**
+
+The giant rapidly extends his right arm.
+
+The spear moves directly forward in a straight stabbing motion.
+
+The torso leans forward to add weight to the attack.
+
+The right shoulder, elbow and wrist work together.
+
+The left arm helps stabilize the body.
+
+The feet remain grounded or perform a very small forward adjustment.
+
+**PHASE 3 — ICE IMPACT**
+
+At the exact moment the spear reaches the target, generate a magical ice impact effect.
+
+The effect should originate from the spear tip.
+
+Create:
+- A sharp cyan-blue flash.
+- A small radial ice shockwave.
+- Several crystalline fragments shooting outward.
+- A brief frozen burst.
+- Small icy particles.
+- A subtle blue glow at the point of impact.
+
+The impact should look powerful but compact.
+
+**PHASE 4 — RECOVERY**
+
+The right arm retracts the spear.
+
+The torso returns toward its normal position.
+
+The left arm returns to its natural position.
+
+The giant ends in a pose compatible with the normal idle animation.
+
+### TIMING
+
+The complete attack must never exceed 0.75 seconds.
+
+Use this timing:
+
+- Preparation: 0.10 seconds.
+- Forward spear thrust: 0.20 seconds.
+- Ice impact: 0.10 seconds.
+- Recovery: 0.35 seconds.
+
+TOTAL: 0.75 SECONDS.
+
+The attack must feel fast, heavy and impactful.
+
+Do not add long anticipation or unnecessary pauses.
+
+---
+
+# GLOBAL ANIMATION REQUIREMENTS
+
+### SPEAR CONSISTENCY
+
+The spear must remain attached to the right hand.
+
+Maintain a believable grip in every animation.
+
+The spear must never float, detach, rotate independently or pass through the character's body.
+
+### SECONDARY MOTION
+
+Animate:
+- Head.
+- Neck.
+- Chest.
+- Shoulders.
+- Both arms.
+- Both hands.
+- Both legs.
+- Mane-like ice formations.
+- Back crystals.
+- Shoulder crystals.
+
+All secondary movements should reinforce the giant's weight.
+
+### ICE PARTICLE SYSTEM
+
+Prepare separate ice fragment assets for the three animations.
+
+Fragments should:
+- Break away from the body.
+- Fall downward.
+- Rotate while falling.
+- Reflect icy blue light.
+- Fade or disappear after falling.
+
+Use more fragments during running and the attack impact.
+
+Use fewer fragments during idle.
+
+Do not confuse detached particle effects with the actual character geometry.
+
+### ROBLOX COMPATIBILITY
+
+Prepare the three animations for Roblox Studio.
+
+Separate skeletal animations from particle effects whenever necessary.
+
+Provide an implementation plan for:
+- Falling ice fragments.
+- Ground impact ice burst.
+- Spear tip glow.
+- Cyan crystal emission.
+- Ice shockwave.
+- Running footstep particles.
+
+Do not assume Blender-only particle systems or shaders will automatically transfer to Roblox.
+
+### FINAL OUTPUT
+
+Create all three animations in the same Blender project.
+
+Save:
+
+1. FrostTitan_Idle — looping.
+2. FrostTitan_Run — looping.
+3. FrostTitan_Attack — non-looping, maximum 0.75 seconds.
+
+All animations must use the same armature and spear attachment.
+
+Provide animation previews and Roblox implementation instructions.
+
+Verify that the spear remains correctly attached throughout all animations.
+
+Do not claim successful exports or tests unless they were actually performed.

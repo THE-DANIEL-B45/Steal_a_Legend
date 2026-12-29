@@ -1,0 +1,296 @@
+# LAPNER — COMPLETE ANIMATION BUILDER
+## EIGHT-LEGGED DIVINE STEED — BLENDER
+
+### GOAL
+
+Using the existing rigged LAPNER model, create THREE complete animations in one Blender project.
+
+All animations must use the same model, armature, bone hierarchy, materials and geometry.
+
+The creature must always retain exactly eight legs.
+
+The animation system must coordinate all eight legs naturally and convincingly.
+
+Create all three animations in one production task.
+
+---
+
+# ANIMATION 01 — IDLE
+
+**ANIMATION NAME:** Lapner_Idle
+
+**LOOP:** YES — seamless infinite loop.
+
+### PURPOSE
+
+LAPNER stands majestically in place, displaying a calm but powerful divine presence.
+
+### MOVEMENT SEQUENCE
+
+1. Start with all eight legs resting naturally on the ground.
+2. The chest and abdomen perform subtle breathing movements.
+3. The head slowly turns slightly to the left.
+4. The head returns to the center and looks slightly to the right.
+5. The ears make small independent movements.
+6. One front leg lifts slightly, bends at the knee and returns to the ground.
+7. The remaining legs make very subtle weight-adjustment movements.
+8. The mane moves gently as if affected by a supernatural breeze.
+9. The tail slowly swings from side to side.
+10. The creature returns to its original neutral pose.
+
+### GOLDEN MAGICAL EFFECTS
+
+The golden runes should emit a subtle intermittent glow.
+
+Add small golden particles that occasionally appear around the body and slowly disappear.
+
+The golden ornaments should remain readable and consistent.
+
+### IMPORTANT
+
+The eight legs must remain anatomically correct.
+
+Do not lift all eight legs simultaneously.
+
+Maintain a stable standing posture throughout the animation.
+
+The final frame must match the initial pose for seamless looping.
+
+---
+
+# ANIMATION 02 — RUN / GALLOP
+
+**ANIMATION NAME:** Lapner_Run
+
+**LOOP:** YES — seamless infinite loop.
+
+### PURPOSE
+
+LAPNER performs a powerful supernatural gallop using all eight legs.
+
+This is the creature's primary movement animation.
+
+### EIGHT-LEG CHOREOGRAPHY
+
+The eight legs must perform a coordinated and believable running cycle.
+
+Use four synchronized but slightly staggered leg pairs.
+
+The movement should feel like a unique eight-legged gallop, not a conventional four-legged horse with duplicated limbs.
+
+Each pair must:
+- Bend naturally at the joints.
+- Extend during the forward stride.
+- Retract during recovery.
+- Make appropriate ground-contact movements.
+
+The front and rear pairs should create a fluid rhythmic sequence.
+
+The two middle pairs must actively participate in the gallop.
+
+Do not leave the additional legs static.
+
+Avoid collisions between legs and incorrect foot placements.
+
+### BODY MOVEMENT
+
+The torso should move naturally with the running cycle.
+
+The shoulders and hindquarters must respond to the leg movements.
+
+The neck should stabilize the head.
+
+The head should remain relatively steady, with small natural adjustments.
+
+The body should have subtle vertical movement during each stride.
+
+### MANE AND TAIL
+
+The mane must flow backward during acceleration.
+
+Individual mane sections should move with subtle delayed motion.
+
+The tail should extend backward and oscillate naturally.
+
+### GOLDEN MAGIC EFFECTS
+
+During movement, create a continuous but controlled magical effect:
+
+- Golden particles emitted near the hooves.
+- Small glowing golden fragments.
+- Occasional luminous rune particles.
+- A subtle golden trail behind the creature.
+- Brief golden flashes when the hooves make contact with the ground.
+
+The effects must not obscure the body or legs.
+
+### LOOP REQUIREMENTS
+
+The running cycle must be seamless.
+
+The eight legs must return to their exact starting positions.
+
+All four pairs must maintain consistent timing.
+
+The body must not jump or teleport between the beginning and end of the animation.
+
+The animation must support continuous playback in Roblox.
+
+---
+
+# ANIMATION 03 — ATTACK
+
+**ANIMATION NAME:** Lapner_Attack
+
+**LOOP:** NO.
+
+**MAXIMUM DURATION:** 0.75 SECONDS.
+
+### PURPOSE
+
+LAPNER performs a powerful forward charge followed by an aggressive golden magical strike.
+
+This attack should communicate enormous physical strength and divine power.
+
+### MOVEMENT SEQUENCE
+
+**PHASE 1 — PREPARATION**
+
+The head lowers slightly.
+
+The neck contracts.
+
+The front and middle pairs of legs bend in preparation.
+
+The hind legs position themselves to generate forward force.
+
+The golden runes begin glowing more intensely.
+
+**PHASE 2 — DIVINE CHARGE**
+
+LAPNER explosively launches forward.
+
+All eight legs participate in the acceleration.
+
+The four pairs move in a rapid coordinated sequence.
+
+The torso leans forward.
+
+The mane and tail stretch backward.
+
+A bright golden energy trail forms behind the creature.
+
+**PHASE 3 — IMPACT**
+
+The front pair of legs rises aggressively and performs a powerful forward striking movement.
+
+The middle pairs stabilize and contribute to the attack motion.
+
+The hind pairs provide the final forward propulsion.
+
+At the exact impact moment, generate a bright golden magical burst.
+
+Effects:
+- Golden shockwave.
+- Bright radial energy flash.
+- Small glowing particles.
+- Golden rune fragments.
+- Short ground-impact effect.
+
+The attack must feel heavy, powerful and immediate.
+
+**PHASE 4 — RECOVERY**
+
+LAPNER returns to a stable running posture.
+
+All eight legs transition into a pose compatible with the normal running animation.
+
+The head returns to its natural position.
+
+The golden energy trail fades.
+
+The animation ends without an abrupt pose change.
+
+### TIMING
+
+The entire animation must never exceed 0.75 seconds.
+
+Use this timing:
+
+- Preparation: 0.10 seconds.
+- Charge: 0.25 seconds.
+- Impact: 0.15 seconds.
+- Recovery: 0.25 seconds.
+
+TOTAL: 0.75 SECONDS.
+
+No unnecessary anticipation or extended pauses.
+
+---
+
+# GLOBAL ANIMATION REQUIREMENTS
+
+### EIGHT-LEG COORDINATION
+
+This is the most important technical requirement.
+
+All eight legs must participate in the animations.
+
+The four pairs must have carefully coordinated timing.
+
+Avoid:
+- Legs passing through each other.
+- Hooves intersecting the torso.
+- Legs moving in identical synchronized patterns.
+- Incorrect joint bending.
+- Floating hooves during ground contact.
+- Legs becoming disconnected from the body.
+
+The gallop should look natural, powerful and visually distinctive.
+
+### SECONDARY MOTION
+
+Animate:
+- Mane sections.
+- Tail sections.
+- Ears.
+- Head.
+- Neck.
+- Body.
+- All eight legs.
+- All eight hooves.
+
+The golden visual effects must complement the movement.
+
+### ROBLOX COMPATIBILITY
+
+Prepare the animations for Roblox Studio.
+
+Keep the skeletal animations separate from particle effects whenever necessary.
+
+Prepare individual implementation instructions for:
+- Golden hoof particles.
+- Golden movement trail.
+- Rune glow.
+- Attack impact.
+- Golden energy burst.
+
+Do not assume Blender particle systems automatically transfer into Roblox.
+
+### FINAL OUTPUT
+
+Create all three animations in the same Blender project.
+
+Save and export:
+
+1. Lapner_Idle — looping.
+2. Lapner_Run — looping.
+3. Lapner_Attack — non-looping, maximum 0.75 seconds.
+
+All animations must use the same armature.
+
+Provide animation previews and Roblox implementation instructions.
+
+Verify that all eight legs work correctly in all three animations.
+
+Do not claim successful exports or tests unless they were actually completed.

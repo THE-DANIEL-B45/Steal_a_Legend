@@ -1,0 +1,235 @@
+# BLENDER CREATURE BUILDER — RUNIC RAVEN
+## STYLIZED FACETED LOW-POLY GAME ASSET
+
+### GOAL
+
+Rebuild the RUNIC RAVEN creature shown in the attached reference sheet as a complete, organized and animation-ready 3D model in Blender.
+
+The final model must preserve the reference's identity, silhouette, proportions, anatomy, colors, wing runes, spectral mantle, glowing eyes and crescent moon chest symbol.
+
+This creature is intended for a Roblox-style fantasy simulator.
+
+The model must be optimized for real-time game performance while preserving its distinctive visual identity.
+
+### CREATURE NAME
+RUNIC RAVEN — THE SPECTRAL MOON GUARDIAN
+
+### ART DIRECTION
+
+Use Stylized Faceted Low-Poly / Chunky Geometric 3D Game Art.
+
+Use large recognizable geometric masses, clean silhouettes, visible planar facets, restrained bevels and solid matte materials.
+
+This is voxel-inspired geometry, NOT literal voxel construction.
+
+Do not use thousands of tiny cubes, excessive subdivision, photorealistic feather simulation or unnecessarily complex geometry.
+
+### DESIGN REQUIREMENTS
+
+#### 1. BODY AND ANATOMY
+
+Build a compact, elegant raven body with a slightly imposing magical appearance.
+
+Use midnight navy and nearly black materials.
+
+Construct the head, torso, neck and tail as separate meaningful geometric components.
+
+The head must include:
+- Two luminous cyan-blue eyes.
+- Two large curved feather ornaments above the eyes, resembling magical eyelashes.
+- A dark geometric raven beak.
+- Clearly defined facial feather layers.
+
+The feet must have articulated joints and separated talons.
+
+#### 2. WINGS AND RUNES
+
+Both wings are essential defining features.
+
+Construct them from:
+- A central wing structure.
+- Multiple overlapping primary feathers.
+- Secondary feathers.
+- Smaller layered feather sections.
+
+Each feather must have a clean geometric silhouette.
+
+Use dark navy, indigo and violet materials.
+
+Create the magical runes as separate geometry or carefully positioned surface elements attached to the wing feathers.
+
+The runes must:
+- Be luminous cyan-blue.
+- Follow the orientation of the feathers.
+- Remain readable from the front and three-quarter views.
+- Be symmetrical and consistently distributed across both wings.
+
+Use emission materials for the runes, with restrained intensity.
+
+#### 3. CHEST SYMBOL
+
+Create a distinct crescent moon symbol on the center of the chest.
+
+The symbol must be modeled as a separate object, slightly raised from the chest surface.
+
+Use cyan emission.
+
+It must remain visible during flight and idle animations.
+
+#### 4. SPECTRAL MANTLE
+
+Create the supernatural flowing mantle around the raven.
+
+Use multiple long, curved ribbon-like meshes.
+
+Colors:
+- Pale icy blue.
+- Light lavender.
+- Soft violet accents.
+
+The mantle should have:
+- Smooth flowing silhouettes.
+- Faceted geometry.
+- Slight transparency where appropriate.
+- Independent animation controls.
+
+Do not create a rigid cape.
+
+The mantle must be able to follow the creature's movement while maintaining a floating supernatural appearance.
+
+#### 5. TAIL AND FEATHERS
+
+Build a layered tail from several elongated geometric feathers.
+
+Use dark navy with violet tips.
+
+Create a separate set of feather meshes for magical feather particles.
+
+These feathers will be used later in flight animations.
+
+### MATERIALS
+
+Create reusable materials:
+
+- Raven_Navy
+- Raven_Indigo
+- Raven_Violet
+- Raven_Graphite
+- Magic_Cyan
+- Moon_Emission
+- Rune_Emission
+- Spectral_Blue
+- Spectral_Lavender
+
+Use matte materials for the body and feathers.
+
+Use emission only for eyes, runes and the crescent moon.
+
+### RIGGING REQUIREMENTS
+
+Create a complete animation-ready armature.
+
+Organize bones for:
+
+- Root
+- Body
+- Chest
+- Neck
+- Head
+- Left_Wing
+- Right_Wing
+- Individual primary wing feather groups
+- Individual secondary wing feather groups
+- Tail
+- Tail feather groups
+- Left_Leg
+- Right_Leg
+- Left_Foot
+- Right_Foot
+- Spectral mantle control bones
+
+The wings must support independent movement and folding.
+
+The head must rotate independently to support looking left and right.
+
+The tail must support subtle movement.
+
+The spectral mantle must have enough control points or bones to create flowing motion.
+
+Do not leave the creature as a collection of unrigged static objects.
+
+### MODEL ORGANIZATION
+
+Create a dedicated collection hierarchy:
+
+Runic_Raven_Root
+- Body
+- Head
+- Face
+- Eyes
+- Wing_Left
+- Wing_Right
+- Wing_Runes
+- Tail
+- Legs
+- Claws
+- Chest_Moon
+- Spectral_Mantle
+- Feather_Effects
+- Armature
+
+Give all objects descriptive names.
+
+Maintain clean topology, sensible origins and logical parenting.
+
+### ROBLOX OPTIMIZATION
+
+Prepare the model for export to Roblox.
+
+Use reasonable polygon counts and avoid unnecessary geometry.
+
+Preserve the silhouette and distinctive details.
+
+Use compatible materials and textures.
+
+For elements that require special visual effects in Roblox, prepare separate objects and identify their intended implementation.
+
+Do not assume Blender shader effects will transfer directly into Roblox.
+
+### PRESENTATION
+
+Create hero, front, side and back cameras.
+
+Use a neutral studio background and soft lighting.
+
+Render the completed model for inspection.
+
+### VALIDATION
+
+Check:
+- Overall silhouette.
+- Wing symmetry.
+- Feather layering.
+- Rune placement.
+- Eye visibility.
+- Chest crescent placement.
+- Mantle geometry.
+- Tail construction.
+- Claw positioning.
+- Rigging and bone hierarchy.
+- Mesh intersections.
+- Animation readiness.
+
+Perform one correction pass.
+
+### FINAL OUTPUT
+
+Save:
+- Complete organized .blend project.
+- Animation-ready rigged model.
+- FBX export suitable for Roblox import.
+- Material organization.
+- Individual reference renders.
+- Short documentation of the armature and important controls.
+
+Do not claim that files were exported or saved unless the operations were successfully completed.

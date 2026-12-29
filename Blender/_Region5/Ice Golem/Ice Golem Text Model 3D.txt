@@ -1,0 +1,271 @@
+# BLENDER CREATURE BUILDER — FROST TITAN
+## ANCIENT ICE GIANT — STYLIZED FACETED LOW-POLY
+
+### GOAL
+
+Rebuild the FROST TITAN from the attached reference sheet as a complete, organized, rigged and animation-ready 3D game character.
+
+The creature is a massive humanoid ice golem wielding a giant crystalline ice spear.
+
+Preserve the reference's proportions, silhouette, horns, glowing cyan eyes, angular ice armor, crystalline spikes and overall elemental identity.
+
+The character is intended for a Roblox fantasy simulator.
+
+### 1. BODY AND ANATOMY
+
+Create a massive humanoid ice giant with:
+- Broad shoulders.
+- Huge muscular arms.
+- Thick forearms.
+- Large articulated hands.
+- Powerful legs.
+- Oversized angular feet.
+- Thick torso.
+- Massive neck and head.
+
+The character should look heavy, imposing and slightly clumsy.
+
+Use large geometric masses and faceted surfaces.
+
+Build the anatomy using separate articulated mesh components.
+
+The body should appear to be constructed from ancient compacted ice and frozen stone.
+
+### 2. COLOR AND MATERIALS
+
+Main palette:
+
+- Frost_White: #E5F4FA
+- Glacier_Blue: #829EBE
+- Slate_Ice: #526F98
+- Deep_Ice: #344F78
+- Crystal_Cyan: #16CFFF
+- Crystal_Blue: #0876C8
+- Eye_Cyan: #00E5FF
+- Dark_Blue: #172D50
+
+Create reusable materials:
+
+- Ice_Main
+- Ice_Shadow
+- Ice_Armor
+- Ice_Crystal
+- Ice_Crystal_Dark
+- Ice_Eyes_Emission
+- Ice_Rune_Emission
+- Ice_Spear
+- Ice_Spear_Crystal
+
+Use slightly translucent or glossy materials for selected crystals, but keep the primary body readable and opaque.
+
+### 3. HEAD AND HORNS
+
+Create a large angular ice head with:
+- Two curved dark-blue ice horns.
+- Brilliant cyan glowing eyes.
+- Heavy geometric brow.
+- Layered ice beard or pointed facial ice formations.
+- Angular cheek plates.
+- A strong forehead crystal.
+
+The horns must be separate objects and properly attached to the head.
+
+The face must look intimidating but recognizable.
+
+### 4. ICE CRYSTALS
+
+Crystals are essential identifying features.
+
+Create large faceted blue crystals distributed across:
+- Both shoulders.
+- Upper arms.
+- Forearms.
+- Upper back.
+- Back and sides of the torso.
+- Outer thighs.
+- Lower legs.
+- Selected head and helmet sections.
+
+Use multiple sizes and orientations.
+
+The crystals must have sharp angular tips, clearly visible facets and contrasting cyan-blue surfaces.
+
+Create some smaller floating crystal fragments as separate effect objects.
+
+Avoid making the crystals look like ordinary smooth spikes.
+
+### 5. ARMOR AND GEOMETRY
+
+Build the body using layered geometric ice plates.
+
+The shoulder armor should be especially large and angular.
+
+Create distinct sections around:
+- Chest.
+- Shoulders.
+- Elbows.
+- Forearms.
+- Knees.
+- Shins.
+- Feet.
+
+Maintain the chunky, faceted low-poly style.
+
+This is voxel-inspired geometry, NOT literal Minecraft-style voxel construction.
+
+### 6. THE ICE SPEAR
+
+Create a large magical spear.
+
+The spear must be a separate, fully modeled object.
+
+Design:
+- Long dark-blue shaft.
+- Large sharp cyan crystal spearhead.
+- Multiple smaller crystal formations around the base of the blade.
+- Angular ice decorations.
+- Small luminous cyan details.
+- Reinforced geometric grip.
+
+The spear must look heavy and powerful.
+
+It must be held in the RIGHT HAND.
+
+Create a dedicated attachment point named Spear_Grip.
+
+The spear should remain securely attached during all animations.
+
+The right hand must have enough geometry and articulation to visibly grip the shaft.
+
+### 7. ARMATURE AND RIGGING
+
+Create one unified animation-ready armature.
+
+Required bones:
+
+**Core**
+- Root
+- Pelvis
+- Body
+- Chest
+- Neck
+- Head
+
+**Left Arm**
+- Shoulder_L
+- UpperArm_L
+- Elbow_L
+- Forearm_L
+- Hand_L
+
+**Right Arm**
+- Shoulder_R
+- UpperArm_R
+- Elbow_R
+- Forearm_R
+- Hand_R
+
+**Left Leg**
+- Thigh_L
+- Knee_L
+- LowerLeg_L
+- Foot_L
+
+**Right Leg**
+- Thigh_R
+- Knee_R
+- LowerLeg_R
+- Foot_R
+
+**Additional controls**
+- Horn_L
+- Horn_R
+- Back_Crystal_Control
+- Shoulder_Crystal_Control_L
+- Shoulder_Crystal_Control_R
+- Spear_Grip
+
+The spear must be attached to the right hand through a proper attachment or bone parenting system.
+
+The fingers must support a believable gripping pose.
+
+Create a stable root bone suitable for Roblox animation export.
+
+### 8. ICE FRAGMENT EFFECTS
+
+Prepare separate crystal fragments and small ice shards for particle effects.
+
+The effects should be designed to:
+- Fall from the shoulders.
+- Fall from the arms.
+- Appear around the feet.
+- Break away from the body during movement.
+- Scatter during attacks.
+- Fade or disappear after falling.
+
+Do not permanently detach pieces of the character's main geometry.
+
+### 9. MODEL ORGANIZATION
+
+Create collections:
+
+Frost_Titan_Root
+- Body
+- Head
+- Horns
+- Chest_Armor
+- Shoulder_Armor
+- Arm_Left
+- Arm_Right
+- Leg_Left
+- Leg_Right
+- Ice_Crystals
+- Back_Crystals
+- Ice_Spear
+- Ice_Effects
+- Armature
+
+Keep the model organized and all objects properly named.
+
+### 10. ROBLOX OPTIMIZATION
+
+Optimize the geometry for real-time Roblox performance.
+
+Use separate meshes for major articulated components.
+
+Use texture details where appropriate.
+
+Preserve the large silhouette and readable crystal shapes.
+
+Prepare materials for Roblox-compatible implementation.
+
+Do not assume Blender transparency, emission or particle effects will transfer automatically.
+
+### 11. VALIDATION
+
+Verify:
+- Correct humanoid anatomy.
+- Proper proportions.
+- Both horns present.
+- Both eyes visible.
+- Crystal placement.
+- Articulated arms and legs.
+- Correct spear grip.
+- No mesh intersections.
+- Functional armature.
+- Animation compatibility.
+- Roblox export compatibility.
+
+### FINAL OUTPUT
+
+Produce:
+1. Complete Blender project.
+2. Rigged Frost Titan model.
+3. Separate ice spear mesh.
+4. Organized materials.
+5. Crystal fragment assets.
+6. Roblox-compatible FBX export.
+7. Front, side, back and hero renders.
+8. Animation-ready armature.
+
+Do not claim that exports or tests were completed unless they were actually performed.

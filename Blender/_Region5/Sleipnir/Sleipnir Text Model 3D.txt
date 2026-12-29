@@ -1,0 +1,269 @@
+# BLENDER CREATURE BUILDER — LAPNER
+## EIGHT-LEGGED DIVINE STEED — STYLIZED LOW-POLY
+
+### GOAL
+
+Rebuild LAPNER from the attached character reference sheet as a complete, optimized, rigged and animation-ready 3D creature.
+
+The final model must faithfully preserve its black equine anatomy, exactly eight legs, elaborate golden runes, metallic decorations, mane, tail and divine appearance.
+
+The model is intended for a Roblox fantasy simulator.
+
+### 1. ANATOMY AND BODY
+
+Build a powerful, elegant horse with:
+- Muscular torso.
+- Broad chest.
+- Strong shoulders.
+- Defined hindquarters.
+- Long elegant neck.
+- Equine head and muzzle.
+- Two pointed ears.
+- Four pairs of legs.
+
+**MANDATORY: EXACTLY EIGHT LEGS.**
+
+The eight legs must be actual independent anatomical structures, not visual duplicates or decorative attachments.
+
+Organize them longitudinally:
+
+- Pair 1: front.
+- Pair 2: forward-middle.
+- Pair 3: rear-middle.
+- Pair 4: hind.
+
+Each pair must have its own left and right leg.
+
+The placement must maintain a coherent horse silhouette.
+
+Make sure the extra legs are attached naturally to the underside of the torso and their joints do not intersect.
+
+### 2. GOLDEN RUNIC DETAILS
+
+Create a detailed ornamental system covering the creature.
+
+Use separate meshes, texture details or optimized surface geometry.
+
+Include:
+- Norse-inspired runes on the forehead.
+- Intricate golden patterns along the neck.
+- Large ornamental patterns on the shoulders.
+- Golden filigree on both sides of the torso.
+- Elaborate golden decorations on the flanks.
+- Small golden markings on the hindquarters.
+- Decorative lines following the anatomy.
+- Golden rings and bands around all eight legs.
+- Golden accents throughout the mane and tail.
+
+Use carefully organized patterns that follow the curvature of the body.
+
+The runes should remain visible from multiple camera angles.
+
+Avoid excessive geometry for tiny decorative lines. Use optimized textures or decals where appropriate.
+
+### 3. MATERIALS
+
+Create reusable Blender materials:
+
+- Lapner_Black
+- Lapner_Charcoal
+- Lapner_BlueBlack
+- Lapner_Gold
+- Lapner_AntiqueGold
+- Lapner_BrightGold
+- Lapner_Gold_Emission
+- Lapner_Eye_Emission
+- Lapner_Hoof
+
+The black body should have a slightly matte finish.
+
+The gold decorations should have a polished metallic appearance.
+
+Use restrained emission for the eyes and selected magical runes.
+
+The gold must remain visually distinct against the black body.
+
+### 4. MANE AND TAIL
+
+Build the mane from multiple separate stylized geometric hair sections.
+
+The mane should flow backward from the head and along the neck.
+
+Use black and charcoal geometry with golden-highlighted strands.
+
+Create a long, layered tail with:
+- Individual geometric hair sections.
+- Subtle curvature.
+- Black primary strands.
+- Golden accent strands.
+
+Both mane and tail must be animation-ready.
+
+### 5. HOOVES AND LEG ORNAMENTS
+
+All eight legs must have clearly modeled horse anatomy.
+
+Create:
+- Upper leg sections.
+- Joint sections.
+- Lower leg sections.
+- Eight individual hooves.
+
+Add golden decorative bands and small runic details to every leg.
+
+Do not omit decorations from the middle pairs.
+
+### 6. ARMATURE AND RIGGING
+
+Create one unified animation armature.
+
+Required bones:
+
+**Root and torso**
+- Root
+- Body
+- Chest
+- Spine
+- Neck
+- Head
+
+**Leg system — eight legs**
+- Front_Left_Upper
+- Front_Left_Lower
+- Front_Left_Hoof
+- Front_Right_Upper
+- Front_Right_Lower
+- Front_Right_Hoof
+
+- MidFront_Left_Upper
+- MidFront_Left_Lower
+- MidFront_Left_Hoof
+- MidFront_Right_Upper
+- MidFront_Right_Lower
+- MidFront_Right_Hoof
+
+- MidRear_Left_Upper
+- MidRear_Left_Lower
+- MidRear_Left_Hoof
+- MidRear_Right_Upper
+- MidRear_Right_Lower
+- MidRear_Right_Hoof
+
+- Hind_Left_Upper
+- Hind_Left_Lower
+- Hind_Left_Hoof
+- Hind_Right_Upper
+- Hind_Right_Lower
+- Hind_Right_Hoof
+
+**Additional controls**
+- Mane_01 through Mane_04
+- Tail_01 through Tail_04
+- Ear_Left
+- Ear_Right
+
+All eight legs must be independently articulated.
+
+Use logical parenting and clean bone orientations.
+
+Create convenient animation controls for coordinating the four pairs.
+
+### 7. ANIMATION PREPARATION
+
+The model must support:
+
+- Idle.
+- Run / Gallop.
+- Attack.
+
+The eight legs must be capable of coordinated cyclic movement.
+
+The gallop must use carefully staggered timing between the four pairs.
+
+Avoid moving all eight legs simultaneously.
+
+The body must respond subtly to the movement of the legs.
+
+The head should remain stable and expressive.
+
+The mane and tail should have secondary motion.
+
+### 8. GEOMETRY AND OPTIMIZATION
+
+Use Stylized Faceted Low-Poly / Chunky Geometric 3D.
+
+Use clean geometric masses and controlled bevels.
+
+Do not create literal voxel construction.
+
+Maintain reasonable polygon counts for Roblox.
+
+Use optimized meshes for the runes and decorations.
+
+Keep the eight-leg anatomy readable even at reduced in-game resolution.
+
+Organize the model into collections:
+
+Lapner_Root
+- Body
+- Head
+- Mane
+- Tail
+- Leg_Front_Left
+- Leg_Front_Right
+- Leg_MidFront_Left
+- Leg_MidFront_Right
+- Leg_MidRear_Left
+- Leg_MidRear_Right
+- Leg_Hind_Left
+- Leg_Hind_Right
+- Hooves
+- Golden_Runes
+- Golden_Ornaments
+- Golden_Leg_Bands
+- Divine_Halo
+- Armature
+
+### 9. ROBLOX EXPORT
+
+Prepare the rigged creature for Roblox Studio.
+
+Preserve the armature and animation hierarchy.
+
+Optimize meshes and materials.
+
+Use separate compatible objects for visual effects.
+
+Do not assume Blender-specific metallic, emission or transparency effects will transfer perfectly.
+
+Prepare the gold decorations as texture maps, decals or compatible mesh details.
+
+### 10. VALIDATION
+
+Before exporting, verify:
+
+- Exactly eight legs.
+- Four clearly distinguishable leg pairs.
+- Correct equine anatomy.
+- No intersecting limbs.
+- Eight separate hooves.
+- Golden decorations on all body sections.
+- Consistent runic patterns.
+- Proper mane and tail geometry.
+- Functional armature.
+- Correct bone hierarchy.
+- Animation-ready leg controls.
+- Optimized geometry.
+
+### FINAL OUTPUT
+
+Produce:
+1. Complete organized Blender project (.blend).
+2. Rigged LAPNER model.
+3. Roblox-compatible FBX export.
+4. Material and texture organization.
+5. Front, side, rear and hero renders.
+6. Animation-ready unified armature.
+7. Documentation of the eight-leg rig.
+
+Do not claim successful exports or completed tests without actually performing them.
