@@ -19,6 +19,7 @@ local SpeedConfig = require(Shared.Config.SpeedConfig)
 local StoreConfig = require(Shared.Config.StoreConfig)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
 local Types = require(Shared.Types)
+local readQuality = require(script.Parent.readQuality)
 local readVolumes = require(script.Parent.readVolumes)
 
 local FIRST_TUTORIAL_STEP = "steal"
@@ -105,6 +106,10 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 	[14] = function(data)
 		data.giftStartedAt = if data.tutorialStep ~= "done" then os.time() else nil
 	end,
+	-- 16: níveis de qualidade gráfica.
+	[15] = function(data)
+		data.quality = readQuality(nil)
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -154,6 +159,7 @@ function Profile.new(): Types.PlayerData
 		items = {},
 		regionReached = 1,
 		volumes = readVolumes(nil),
+		quality = readQuality(nil),
 		luck = 0,
 		replaced = {},
 		deer = { stage = "waiting", seconds = 0 },
@@ -286,6 +292,7 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 
 	data.regionReached = integerOr(raw.regionReached, 1, #RegionConfig, 1)
 	data.volumes = readVolumes(raw.volumes)
+	data.quality = readQuality(raw.quality)
 	data.luck = integerOr(raw.luck, 0, EggConfig.luck.eggs - 1, 0)
 	for _, entry in if type(raw.replaced) == "table" then raw.replaced else {} do
 		local old = type(entry) == "table" and type(entry.old) == "table" and readItem(entry.old.id, entry.old)

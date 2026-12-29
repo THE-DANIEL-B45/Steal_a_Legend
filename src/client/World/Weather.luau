@@ -35,6 +35,7 @@ local Weather = {}
 
 local random = Random.new()
 local places: { Place } = {}
+local amount = 1 -- parte das partículas e das pétalas (Quality)
 local folder: Folder
 
 local function between(range: { number }): number
@@ -85,7 +86,10 @@ local function updatePetals(place: Place, config: WeatherConfig.Petals, now: num
 	local focus = getFocus()
 	local parts: { BasePart } = {}
 	local frames: { CFrame } = {}
-	for _, petal in place.petals do
+	for index, petal in place.petals do
+		if index > #place.petals * amount then
+			break -- escondidas pelo nível de qualidade
+		end
 		local flat = (petal.spot - focus) * Vector3.new(1, 0, 1)
 		if flat.Magnitude > config.radius * 1.6 then
 			-- O jogador se afastou: volta para perto dele, em qualquer altura.
@@ -145,8 +149,8 @@ local function setOn(place: Place, on: boolean)
 	if not config then
 		return
 	end
-	for _, petal in place.petals do
-		if on then
+	for index, petal in place.petals do
+		if on and index <= #place.petals * amount then
 			dropPetal(place, petal, config, getFocus(), random:NextNumber(0.5, config.height[2]))
 		else
 			petal.part.CFrame = HIDDEN
@@ -168,9 +172,7 @@ local function update(dt: number)
 		local gust = getGust(place, now)
 		for _, item in place.emitters do
 			local layer = item.layer
-			if place.config.gust then
-				item.emitter.Rate = layer.properties.Rate * gust
-			end
+			item.emitter.Rate = layer.properties.Rate * gust * amount
 			if layer.follows then
 				item.part.Position = clampTo(place, getFocus(), layer.size.X / 2, layer.size.Z / 2) + layer.center
 			end
@@ -224,6 +226,16 @@ local function build(regionId: number, config: WeatherConfig.Weather): Place
 		})
 	end
 	return place
+end
+
+-- De 0 a 1.
+function Weather.setAmount(share: number)
+	amount = share
+	for _, place in places do
+		if place.on then
+			setOn(place, true)
+		end
+	end
 end
 
 function Weather.start()

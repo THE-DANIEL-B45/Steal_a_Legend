@@ -44,6 +44,7 @@ local FUNCTIONS = {
 	"JoinBoss", -- BossService (join: boolean)
 	"UseCheat", -- CheatService (code: string) CheatCode
 	"SaveVolumes", -- SettingsService (volumes: Types.Volumes)
+	"SaveQuality", -- SettingsService (quality: Types.Quality)
 	"ShootSlingshot", -- BossService (target: Vector3) ponto mirado
 }
 

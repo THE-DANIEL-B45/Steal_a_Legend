@@ -1,8 +1,9 @@
 --!strict
--- Configurações de som: botão ao lado dos ícones do Roblox e janela com um volume para cada tipo de som.
+-- Configurações: botão ao lado dos ícones do Roblox e janela com um volume para cada tipo de som e o nível de qualidade.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
+local QualityConfig = require(ReplicatedStorage.Shared.Config:WaitForChild("QualityConfig"))
 local Types = require(ReplicatedStorage.Shared.Types)
 
 local HudKit = require(script.Parent:WaitForChild("HudKit"))
@@ -10,9 +11,10 @@ local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 local SoundMixer = require(script.Parent:WaitForChild("SoundMixer"))
+local Quality = require(script.Parent.Parent:WaitForChild("World"):WaitForChild("Quality"))
 local request = require(script.Parent.request)
 
-local SIZE = Vector2.new(660, 460)
+local SIZE = Vector2.new(660, 578)
 local GAP = 14
 local ROW = Vector2.new(SIZE.X - GAP * 2, 106)
 local TRACK = Vector2.new(356, 30)
@@ -34,6 +36,8 @@ local Settings = {}
 
 local window: Kit.Window
 local volumes: Types.Volumes = { music = 1, effects = 1, ambience = 1 }
+local quality: Types.Quality = { computer = 0, mobile = 0 }
+local drawQuality: () -> ()
 local loaded = false
 local changes = 0
 local draws: { (volume: number) -> () } = {}
@@ -177,6 +181,56 @@ local function addRow(index: number, row: Row)
 	draws[index](volumes[kind])
 end
 
+-- Um botão por nível e o automático. No automático, o nível em que o jogo está agora também fica aceso, mais fraco.
+local function addQuality()
+	local plate = MenuKit.plate(window.body, {
+		name = "Quality",
+		size = ROW,
+		at = Vector2.new(GAP, 12 + #ROWS * (ROW.Y + 12)),
+		theme = "slate",
+	})
+	MenuKit.text(plate, "Qualidade", {
+		size = Vector2.new(260, 36),
+		at = Vector2.new(16, 6),
+		max = 32,
+		align = Enum.TextXAlignment.Left,
+	})
+	local names = { "Auto" }
+	for _, level in QualityConfig.levels do
+		table.insert(names, level.name)
+	end
+	local width = (ROW.X - 26 - (#names - 1) * 8) / #names
+	local buttons: { MenuKit.Button } = {}
+	for index, name in names do
+		local choice = index - 1
+		buttons[index] = MenuKit.button(plate, {
+			name = `Quality{choice}`,
+			size = Vector2.new(width, 50),
+			at = Vector2.new(13 + (index - 1) * (width + 8), 46),
+			theme = "gray",
+			text = name,
+			max = 22,
+			onActivated = function()
+				if quality[Quality.device] ~= choice then
+					quality[Quality.device] = choice
+					Quality.set(choice)
+					request("SaveQuality", quality)
+				end
+			end,
+		})
+	end
+	drawQuality = function()
+		local chosen = quality[Quality.device]
+		for index, button in buttons do
+			local choice = index - 1
+			local now = chosen == 0 and choice == Quality.getLevel()
+			button.set(names[index], if choice == chosen then "green" elseif now then "teal" else "gray", true)
+		end
+	end
+	drawQuality()
+	Quality.onChanged(drawQuality)
+end
+
 -- A área segura da barra do topo começa logo depois dos ícones do Roblox, em qualquer aparelho.
 local function createTopbarButton()
 	local screen = Kit.screen("TopbarSettings", 1)
@@ -220,6 +274,10 @@ function Settings.update(state: Types.PlayerState)
 		SoundMixer.set(row.kind, volumes[row.kind])
 		draws[index](volumes[row.kind])
 	end
+	quality = state.quality
+	if quality[Quality.device] ~= 0 then
+		Quality.set(quality[Quality.device])
+	end
 end
 
 function Settings.start()
@@ -227,6 +285,7 @@ function Settings.start()
 	for index, row in ROWS do
 		addRow(index, row)
 	end
+	addQuality()
 	createTopbarButton()
 end
 

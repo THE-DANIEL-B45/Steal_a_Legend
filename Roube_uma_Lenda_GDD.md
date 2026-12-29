@@ -706,6 +706,7 @@ Homenagens a ícones conhecidos (referências: Verity, Poppy Playtime, Sonic ama
 - **Salvamento de progresso é prioridade máxima:** criaturas, ovos, slots, dinheiro, Velocidade, Índice e compras.
 - Dinheiro, ovos, roubos e sorteios são validados no servidor.
 - Todos os números em scripts de configuração, separados por grupo (ovos, guardiões, economia, eventos).
+- Quatro níveis de qualidade nas configurações, que só tiram enfeites (bichos do cenário, sombras, partículas). No automático, o computador abre no mais alto e o celular no mais leve, subindo se o aparelho aguentar.
 - Placares de Velocidade e de renda (seção 12).
 
 ### Como trabalhar com IA

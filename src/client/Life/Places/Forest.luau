@@ -945,16 +945,16 @@ function Forest.build(kit: Kit.Kit, config: any)
 	buildHouses(kit, config)
 	buildTufts(kit, config)
 	buildAir(kit, config)
-	buildButterflies(kit, config)
-	buildLights(kit, config)
+	kit:animals(buildButterflies, config)
+	kit:animals(buildLights, config)
 	for _, spot in config.deer do
-		buildDeer(kit, config, spot)
+		kit:animals(buildDeer, config, spot)
 	end
-	buildFrogs(kit, config)
-	buildDragonflies(kit, config)
-	buildSnails(kit, config)
-	buildPeckers(kit, config)
-	buildMoose(kit, config)
+	kit:animals(buildFrogs, config)
+	kit:animals(buildDragonflies, config)
+	kit:animals(buildSnails, config)
+	kit:animals(buildPeckers, config)
+	kit:animals(buildMoose, config)
 end
 
 return Forest

@@ -15,6 +15,9 @@ local HornGore = require(AttackEffects:WaitForChild("HornGore"))
 local RootSlam = require(AttackEffects:WaitForChild("RootSlam"))
 
 local MAX_DISTANCE = 350 -- studs da câmera; mais longe, sai do mapa
+local REST_DISTANCE = 70 -- studs da câmera
+local REST_SECONDS = 1 / 12
+local REST_AFTER = 1 -- segundos dormindo
 local FOLLOW_RATE = 25 -- por segundo: suaviza os passos do servidor
 local SNAP_DISTANCE = 40 -- a noite o devolve ao ninho: vai direto
 local MOVING_SPEED = 3 -- studs/s
@@ -65,6 +68,7 @@ type State = {
 	pose: CreatureRig.Pose?,
 	blendFrom: CreatureRig.Pose?,
 	blended: number,
+	waited: number, -- desde a última pose
 	look: Look,
 	effect: any,
 	dust: { ParticleEmitter },
@@ -121,6 +125,17 @@ local function choose(state: State)
 	if goal ~= current then
 		play(state, goal)
 	end
+end
+
+-- Dormindo longe da câmera, basta uma pose de vez em quando: as peças dele são o que mais pesa entre os scripts.
+local function canRest(state: State, cameraPosition: Vector3): boolean
+	local shown = state.shown
+	return shown ~= nil
+		and state.animation == "idle"
+		and state.guardian:GetAttribute("Mood") == "asleep"
+		and state.speed < 0.1
+		and state.blended > REST_AFTER
+		and (shown.Position - cameraPosition).Magnitude > REST_DISTANCE
 end
 
 local function update(state: State, cameraPosition: Vector3, dt: number)
@@ -234,6 +249,7 @@ local function add(guardian: Model)
 		pose = nil,
 		blendFrom = nil,
 		blended = 0,
+		waited = 0,
 		look = look,
 		effect = nil,
 		dust = dust,
@@ -260,7 +276,11 @@ function GuardianView.start()
 		local camera = Workspace.CurrentCamera
 		if camera then
 			for _, state in states do
-				update(state, camera.CFrame.Position, dt)
+				state.waited += dt
+				if state.waited >= REST_SECONDS or not canRest(state, camera.CFrame.Position) then
+					update(state, camera.CFrame.Position, state.waited)
+					state.waited = 0
+				end
 			end
 		end
 	end)

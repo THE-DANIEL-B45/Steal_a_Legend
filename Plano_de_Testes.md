@@ -535,3 +535,13 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] Ovos renascendo depois da noite no celular: título e uma linha, um ovo de cada vez.
 - [x] [Claude] No PC, a lista completa dos ovos e o cartão acima dos botões continuam; a Festa fica acima dos outros bônus.
 - [ ] [Você] Em um celular de verdade: dá para ler cada ovo em 1,8 s?
+
+## Níveis de qualidade e volume (29/12/2026)
+- [x] [Claude] Os 4 níveis no PC: bichos, sombras, partículas e detalhes mudam na hora, sem erros; custo de cada um em `MVP_Parametros.md`.
+- [x] [Claude] No celular (simulador) abre em Leve e sobe até Alta; com os quadros travados de propósito em 27 FPS, volta a Leve e espera antes de tentar de novo.
+- [x] [Claude] A janela cabe no Galaxy A06, e a escolha chega aos dados do jogador.
+- [x] [Claude] Música e ambiente a 75%, efeitos a 100%.
+- [ ] [Você] Escolher um nível, sair, entrar de novo e conferir que ficou.
+- [ ] [Você] Em um celular de verdade, melhor ainda se for fraco: em que nível o automático para? O jogo fica liso?
+- [ ] [Você] O novo volume da música e do ambiente.
+- [ ] [Você] Enviar `Traducao/textos.csv` de novo ao Creator Hub: há textos novos.

@@ -1065,22 +1065,22 @@ function Crete.build(kit: Kit.Kit, config: any)
 	end
 
 	for _, spot in config.owlColumns do
-		addOwl(kit, config, colors, spot)
+		kit:animals(addOwl, config, colors, spot)
 	end
-	addSwallows(kit, config, colors)
+	kit:animals(addSwallows, config, colors)
 	for _, home in config.goats.homes do
-		addGoat(kit, config, home)
+		kit:animals(addGoat, config, home)
 	end
 	for _, hive in config.hives do
 		buildHive(kit, colors, hive)
-		addBees(kit, config, colors, hive)
+		kit:animals(addBees, config, colors, hive)
 	end
 	for _, home in config.hedgehogs.homes do
-		addHedgehog(kit, config, home)
+		kit:animals(addHedgehog, config, home)
 	end
-	addYarn(kit, config, colors, buildLowMaze(kit, config, colors))
-	addButterflies(kit, config)
-	addIcarus(kit, config, colors)
+	kit:animals(addYarn, config, colors, buildLowMaze(kit, config, colors))
+	kit:animals(addButterflies, config)
+	kit:animals(addIcarus, config, colors)
 	addParticles(kit, config, colors)
 end
 

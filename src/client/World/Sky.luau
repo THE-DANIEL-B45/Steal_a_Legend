@@ -123,6 +123,17 @@ function Sky.start()
 	end)
 end
 
+-- Nível de qualidade: sombras, e o brilho do Neon com os raios de sol.
+function Sky.setQuality(shadows: boolean, glow: boolean)
+	Lighting.GlobalShadows = shadows
+	for _, className in { "BloomEffect", "SunRaysEffect" } do
+		local effect: any = Lighting:FindFirstChildOfClass(className)
+		if effect then
+			effect.Enabled = glow
+		end
+	end
+end
+
 function Sky.setNight(night: boolean, at: number)
 	isNight, changesAt = night, at
 end

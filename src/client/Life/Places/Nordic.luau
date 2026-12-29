@@ -1299,16 +1299,16 @@ function Nordic.build(kit: Kit.Kit, config: any)
 
 	animateGlow(kit, config, runeGroups, cores)
 	buildAir(kit)
-	addRavens(kit, config)
-	addPuffins(kit, config)
-	addSeals(kit, config)
-	addBears(kit, config)
+	kit:animals(addRavens, config)
+	kit:animals(addPuffins, config)
+	kit:animals(addSeals, config)
+	kit:animals(addBears, config)
 	for _, ends in config.stoats.spots do
-		addStoat(kit, config, ends)
+		kit:animals(addStoat, config, ends)
 	end
-	addFlakes(kit, config)
-	addNarwhals(kit, config)
-	buildAurora(kit, config, addSleipnir(kit, config))
+	kit:animals(addFlakes, config)
+	kit:animals(addNarwhals, config)
+	buildAurora(kit, config, (kit:animals(addSleipnir, config)))
 end
 
 return Nordic

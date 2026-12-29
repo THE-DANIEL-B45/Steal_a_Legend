@@ -1104,23 +1104,23 @@ function Forge.build(kit: Kit.Kit, config: any)
 	})
 
 	for _, area in config.crabs.areas do
-		addCrab(kit, config, area)
+		kit:animals(addCrab, config, area)
 	end
-	addFish(kit, config)
+	kit:animals(addFish, config)
 	for _, spot in config.moths.spots do
 		for index = 1, config.moths.perGroup do
-			addMoth(kit, config, spot, index)
+			kit:animals(addMoth, config, spot, index)
 		end
 	end
-	addBirds(kit, config)
+	kit:animals(addBirds, config)
 	for _, track in config.armadillos.tracks do
-		addArmadillo(kit, config, track)
+		kit:animals(addArmadillo, config, track)
 	end
 	local strike = sparks(kit, kit:at(0, -20, -45), 0.5, 12)
 	for _, spot in config.moles.spots do
-		addMole(kit, config, spot[1], spot[2], strike)
+		kit:animals(addMole, config, spot[1], spot[2], strike)
 	end
-	addTurtle(kit, config)
+	kit:animals(addTurtle, config)
 end
 
 return Forge

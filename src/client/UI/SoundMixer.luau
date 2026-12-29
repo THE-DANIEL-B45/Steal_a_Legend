@@ -25,7 +25,7 @@ SoundMixer.groups = table.freeze({
 
 -- `volume`, de 0 a 1. A curva faz a metade da barra soar como a metade do volume.
 function SoundMixer.set(kind: Kind, volume: number)
-	SoundMixer.groups[kind].Volume = volume ^ SoundConfig.volumeCurve
+	SoundMixer.groups[kind].Volume = volume ^ SoundConfig.volumeCurve * SoundConfig.groupVolume[kind]
 end
 
 -- Sons que o jogo não cria, como os passos do personagem, contam como efeitos.

@@ -831,7 +831,7 @@ local function buildGardens(kit: Kit.Kit, config: any, blocked: { Circle })
 		local mates: { Vector3 } = {}
 		for index = 1, garden.count do
 			local fur = settings.furs[(index + #blocked) % #settings.furs + 1]
-			addRabbit(kit, settings, garden, fur, bushes, blocked, mates, index)
+			kit:animals(addRabbit, settings, garden, fur, bushes, blocked, mates, index)
 		end
 	end
 end
@@ -1315,7 +1315,7 @@ function Safe.build(kit: Kit.Kit, config: any)
 	end
 	for _, lake in config.lakes do
 		buildLake(kit, config, lake)
-		addSwan(kit, config, lake)
+		kit:animals(addSwan, config, lake)
 	end
 	for _, spot in config.cypresses do
 		buildCypress(kit, config, spot)
@@ -1339,11 +1339,11 @@ function Safe.build(kit: Kit.Kit, config: any)
 	buildGardens(kit, config, blocked)
 	buildTufts(kit, config, blocked)
 
-	addDoves(kit, config)
-	addButterflies(kit, config)
-	addPeacock(kit, config)
-	addRam(kit, config)
-	addFireflies(kit, config)
+	kit:animals(addDoves, config)
+	kit:animals(addButterflies, config)
+	kit:animals(addPeacock, config)
+	kit:animals(addRam, config)
+	kit:animals(addFireflies, config)
 end
 
 return Safe

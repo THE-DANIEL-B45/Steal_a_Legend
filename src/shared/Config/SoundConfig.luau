@@ -343,6 +343,7 @@ return table.freeze({
 		fury = { id = "rbxassetid://1846428560", volume = 0.6 }, -- Forces Of Nature B
 		eclipse = { id = "rbxassetid://1836763583", volume = 0.85 }, -- Possessed Souls
 	} :: { [string]: Track },
+	groupVolume = { music = 0.75, effects = 1, ambience = 0.75 }, -- volume de cada tipo com a barra em 100%
 	volumeCurve = 2, -- barra das configurações: o volume é a posição elevada a isto
 	-- `looseSeconds`: espera entre dois sons soltos; `margin`: studs para dentro do lugar antes de trocar. [TESTAR]
 	ambience = { fadeSeconds = 1.5, looseSeconds = { 12, 28 }, margin = 4 },

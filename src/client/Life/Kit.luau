@@ -41,8 +41,11 @@ export type Rig = {
 	hide: () -> (),
 	parts: { BasePart },
 }
-type Mover = { rig: Rig?, step: Step, far: boolean, waited: number }
-type Emitter = { emitter: ParticleEmitter, when: string? }
+type Mover = { rig: Rig?, step: Step, far: boolean, waited: number, off: boolean }
+type Emitter = { emitter: ParticleEmitter, when: string?, rate: number }
+-- Um bicho, ou um grupo que só funciona junto. `rank`: aparece quando a parte dos bichos pedida passa disto.
+type Animal = { rank: number, rigs: { Rig }, movers: { Mover }, sleepers: { () -> () }, on: boolean }
+type Herd = { rigs: { Rig }, movers: { Mover }, sleepers: { () -> () } }
 type Lamp = { light: PointLight, brightness: number, night: boolean }
 type Glow = { parts: { BasePart }, day: Color3, night: Color3 }
 type Column = { inverse: CFrame, width: number, depth: number, top: number }
@@ -54,6 +57,8 @@ local columns: { Column }?
 local movedParts: { BasePart } = {}
 local movedFrames: { CFrame } = {}
 local sliceStart = 0
+local GOLDEN = 0.618034 -- espalha os `rank` por igual: em qualquer nível sobram bichos de todas as espécies
+local quality = { animals = 1, particles = 1, details = true } -- client/World/Quality
 local slowest = 0 -- intervalo mínimo entre as poses, quando o aparelho está lento
 
 type Fields = {
@@ -70,6 +75,8 @@ type Fields = {
 	lamps: { Lamp },
 	glows: { Glow },
 	sleepers: { () -> () },
+	animalList: { Animal },
+	herd: Herd?, -- o que está sendo montado agora por `animals`
 	active: boolean,
 	detailed: boolean,
 	wasNight: boolean?,
@@ -103,6 +110,7 @@ function Kit.new(name: string, parent: Instance, origin: CFrame, nearZ: number, 
 		lamps = {},
 		glows = {},
 		sleepers = {},
+		animalList = {},
 		active = true,
 		detailed = true,
 		partCount = 0,
@@ -293,18 +301,91 @@ function Kit.rig(self: Kit, design: Design, scale: number?): Rig
 			end
 		end,
 	}
+	if self.herd then
+		table.insert(self.herd.rigs, rig)
+	end
 	return rig
 end
 
 -- Chama `step` enquanto o lugar está ativo: todo quadro perto da câmera, menos vezes longe (pela posição de `rig`).
 -- `far`: sempre todo quadro.
 function Kit.move(self: Kit, rig: Rig?, step: Step, far: boolean?)
-	table.insert(self.movers, { rig = rig, step = step, far = far == true, waited = 0 })
+	local mover: Mover = { rig = rig, step = step, far = far == true, waited = 0, off = false }
+	table.insert(self.movers, mover)
+	if self.herd then
+		table.insert(self.herd.movers, mover)
+	end
 end
 
 -- Chama `callback` quando o jogador se afasta e o lugar para.
 function Kit.onSleep(self: Kit, callback: () -> ())
 	table.insert(self.sleepers, callback)
+	if self.herd then
+		table.insert(self.herd.sleepers, callback)
+	end
+end
+
+local function showAnimal(self: Kit, animal: Animal)
+	local on = animal.rank < quality.animals
+	if on == animal.on then
+		return
+	end
+	animal.on = on
+	for _, mover in animal.movers do
+		mover.off = not on
+	end
+	if not on then
+		for _, callback in animal.sleepers do
+			callback()
+		end
+	end
+	-- Fora do mapa, não pesa nada.
+	for _, rig in animal.rigs do
+		for _, part in rig.parts do
+			part.Parent = if on then self.folder else nil
+		end
+	end
+end
+
+-- Chama `add(self, ...)`, que monta bichos, e devolve o que ela devolver. Todo bicho do cenário passa por aqui, porque os
+-- níveis de qualidade mais baixos mostram só uma parte deles. Quando cada um tem o seu movimento, some um por um;
+-- senão, o grupo inteiro.
+function Kit.animals(self: Kit, add: (...any) -> ...any, ...: any): ...any
+	local herd: Herd = { rigs = {}, movers = {}, sleepers = {} }
+	self.herd = herd
+	local results = table.pack(add(self, ...))
+	self.herd = nil
+	local owned: { [Rig]: { Mover } } = {}
+	local shared: { Mover } = {} -- o que comanda o grupo
+	for _, rig in herd.rigs do
+		owned[rig] = {}
+	end
+	for _, mover in herd.movers do
+		table.insert(if mover.rig and owned[mover.rig] then owned[mover.rig] else shared, mover)
+	end
+	local alone = #herd.sleepers == 0
+	for _, movers in owned do
+		alone = alone and #movers > 0
+	end
+	local function insert(rank: number, rigs: { Rig }, movers: { Mover }, sleepers: { () -> () })
+		local animal = { rank = rank, rigs = rigs, movers = movers, sleepers = sleepers, on = true }
+		table.insert(self.animalList, animal)
+		showAnimal(self, animal)
+	end
+	local function nextRank(): number
+		return (#self.animalList + 1) * GOLDEN % 1
+	end
+	if alone then
+		for _, rig in herd.rigs do
+			insert(nextRank(), { rig }, owned[rig], {})
+		end
+		if #shared > 0 then
+			insert(0, {}, shared, {})
+		end
+	else
+		insert(nextRank(), herd.rigs, herd.movers, herd.sleepers)
+	end
+	return table.unpack(results, 1, results.n)
 end
 
 local function anchor(self: Kit, cframe: CFrame, size: Vector3): BasePart
@@ -323,7 +404,9 @@ function Kit.emitter(self: Kit, cframe: CFrame, size: Vector3, properties: { [st
 		emitter[name] = value
 	end
 	emitter.Parent = anchor(self, cframe, size)
-	table.insert(self.emitters, { emitter = emitter, when = when })
+	local rate = emitter.Rate
+	emitter.Rate = rate * quality.particles
+	table.insert(self.emitters, { emitter = emitter, when = when, rate = rate })
 	return emitter
 end
 
@@ -365,6 +448,22 @@ local function setActive(self: Kit, active: boolean, night: boolean)
 	end
 end
 
+-- Partes de 0 a 1; vale para o que já está montado depois de `refresh`.
+function Kit.setQuality(animals: number, particles: number, details: boolean)
+	quality.animals, quality.particles, quality.details = animals, particles, details
+end
+
+function Kit.refresh(self: Kit)
+	for _, animal in self.animalList do
+		showAnimal(self, animal)
+	end
+	for _, item in self.emitters do
+		if item.rate > 0 then -- os outros soltam partículas só quando alguém manda
+			item.emitter.Rate = item.rate * quality.particles
+		end
+	end
+end
+
 -- 0 = movimento completo.
 function Kit.setSlowest(seconds: number)
 	slowest = seconds
@@ -384,7 +483,7 @@ function Kit.update(self: Kit, dt: number, context: Context, look: Vector3)
 	local z = context.eye.Z
 	-- Na arena do chefe, bem atrás da zona segura, nem o céu aparece.
 	local away = if self.always and z < ARENA_Z then 0 else math.max(z - self.nearZ, self.farZ - z, 0)
-	local detailed = away < LifeConfig.detailDistance
+	local detailed = quality.details and away < LifeConfig.detailDistance
 	if detailed ~= self.detailed then
 		self.detailed = detailed
 		self.detail.Parent = if detailed then self.folder else nil
@@ -402,6 +501,9 @@ function Kit.update(self: Kit, dt: number, context: Context, look: Vector3)
 		end
 	end
 	for _, mover in self.movers do
+		if mover.off then
+			continue
+		end
 		mover.waited += dt
 		local rig = mover.rig
 		if rig and not mover.far and rig.cframe ~= HIDDEN then

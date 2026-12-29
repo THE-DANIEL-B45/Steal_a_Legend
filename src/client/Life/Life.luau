@@ -49,6 +49,7 @@ local function build(name: string)
 		warn(`[Life] {name}: {problem}`)
 	end
 	table.insert(kits, kit)
+	kit:refresh() -- a qualidade pode ter mudado durante a montagem
 end
 
 local function getPlayerPosition(eye: Vector3): Vector3
@@ -102,6 +103,14 @@ function Life.start(whenSkyIsFree: (callback: () -> ()) -> ())
 		end
 		Kit.flush()
 	end)
+end
+
+-- Partes de 0 a 1 (client/World/Quality).
+function Life.setQuality(animals: number, particles: number, details: boolean)
+	Kit.setQuality(animals, particles, details)
+	for _, kit in kits do
+		kit:refresh()
+	end
 end
 
 -- Na cena de abertura de um evento (EventScene), o céu é dela.

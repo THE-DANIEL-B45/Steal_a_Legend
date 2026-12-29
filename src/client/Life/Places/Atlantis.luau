@@ -997,15 +997,15 @@ function Atlantis.build(kit: Kit.Kit, config: any)
 	Arches.atlantis(kit, colors, -5)
 	buildLedges(kit, colors)
 
-	buildDolphins(kit, config.dolphins, config.pools, createSplash(kit, colors))
-	buildJellyfish(kit, config.jellyfish)
+	kit:animals(buildDolphins, config.dolphins, config.pools, createSplash(kit, colors))
+	kit:animals(buildJellyfish, config.jellyfish)
 	for _, school in config.fish.schools do
-		buildSchool(kit, school, config.fish)
+		kit:animals(buildSchool, school, config.fish)
 	end
-	buildGulls(kit, config.gulls)
-	buildTurtles(kit, config.turtles)
-	buildPuffers(kit, config.puffers)
-	buildManta(kit, config.manta, colors.cyan)
+	kit:animals(buildGulls, config.gulls)
+	kit:animals(buildTurtles, config.turtles)
+	kit:animals(buildPuffers, config.puffers)
+	kit:animals(buildManta, config.manta, colors.cyan)
 	buildParticles(kit, config)
 end
 

@@ -651,7 +651,29 @@ Sons dos guardiões (`SoundConfig.guardians`), escolhidos pelo dono em 27/12/202
 
 Música e ambiente de cada lugar (`SoundConfig.places` e `ambience`), escolhidos pelo dono em 27/12/2026: música e ambiente das regiões 1 a 6, só música na Floresta dos Yokais (os grilos e a flauta saíram em 28/12/2026, depois do teste com amigos), música da luta com a Medusa e, na zona segura, só música. Troca em 1,5 s, som solto a cada 12 a 28 s, 4 studs para dentro da região antes de trocar [TESTAR]. No jogo, tocam mais baixo que no painel de escolha.
 
-Configurações de som: música, efeitos e ambiente, de 0% a 100% em passos de 5%; começam em 100% e ficam salvas (`volumes`, versão 10 do save). O volume real é a posição da barra ao quadrado (`SoundConfig.volumeCurve` = 2) [TESTAR].
+Configurações de som: música, efeitos e ambiente, de 0% a 100% em passos de 5%; começam em 100% e ficam salvas (`volumes`, versão 10 do save). O volume real é a posição da barra ao quadrado (`SoundConfig.volumeCurve` = 2) [TESTAR]. Com a barra em 100%, a música e o ambiente tocam a 75% e os efeitos a 100% (`SoundConfig.groupVolume`, pedido do dono em 29/12/2026).
+
+Níveis de qualidade (`QualityConfig`, 29/12/2026) [TESTAR]. Só mudam enfeites:
+
+| Nível | Bichos do cenário | Partículas do cenário e do clima | Sombras | Tufos e pedrinhas | Brilho e raios de sol |
+|---|---|---|---|---|---|
+| 1 Leve | nenhum | 30% | não | não | não |
+| 2 Média | 30% | 60% | não | sim | sim |
+| 3 Alta | 60% | 100% | sim | sim | sim |
+| 4 Máxima | todos | 100% | sim | sim | sim |
+
+No automático (o padrão), o computador abre em Máxima e o celular em Leve, subindo sozinho até Alta. Janelas de 5 s: 3 seguidas com 55 FPS ou mais sobem um nível; 2 seguidas abaixo de 45 descem um, e a nova tentativa de subir espera 180 s, o dobro a cada descida.
+
+Medido no Studio, no PC do dono, com o Roblox na qualidade 21 e os 60 FPS travados pelo Studio, em milissegundos por quadro (quanto menor, melhor):
+
+| Nível | Praça: desenho / placa de vídeo / scripts do cenário | Floresta | Atlântida |
+|---|---|---|---|
+| 4 Máxima | 8,6 / 3,5 / 1,1 | 7,7 / 2,6 / 1,3 | 8,0 / 2,3 / 2,1 |
+| 3 Alta | 8,5 / 3,5 / 0,7 | 7,6 / 2,5 / 0,6 | 8,3 / 2,4 / 1,0 |
+| 2 Média | 7,5 / 2,3 / 0,5 | 6,7 / 1,9 / 0,5 | 7,0 / 1,9 / 0,9 |
+| 1 Leve | 7,2 / 2,2 / 0,4 | 6,6 / 1,9 / 0,2 | 6,9 / 1,9 / 0,3 |
+
+Os guardiões da artista, dormindo a mais de 70 studs da câmera, são animados 12 vezes por segundo em vez de a cada quadro: de cerca de 0,76 para 0,07 ms por quadro na praça.
 
 Clima (`WeatherConfig`) [TESTAR], visto a até 140 studs da região: neve nos Reinos Nórdicos, areia ao vento no Deserto Egípcio, com rajada de 3,5 s a cada 6 a 12 s, e pétalas de cerejeira na Floresta dos Yokais, 10 delas de verdade, que pousam no chão por 4 s. Em 28/12/2026, depois do teste com amigos, as partículas da neve, das pétalas e das folhas da Floresta Encantada (`Places/Forest`, `leaves`) caíram cerca de 60% e, a pedido do dono, mais 30% sobre o que restava, duas vezes: ficou perto de 20% do original.
 

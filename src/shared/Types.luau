@@ -58,6 +58,8 @@ export type Daily = { nextStep: number, claimedOn: number }
 export type PendingTrade = { id: string, give: { string }, receive: { Creature } }
 
 -- Configurações de som, de 0 a 1.
+-- Nível de qualidade gráfica em cada tipo de aparelho (QualityConfig.levels); 0 = automático.
+export type Quality = { computer: number, mobile: number }
 export type Volumes = { music: number, effects: number, ambience: number }
 
 -- História do Cervo Celestial (DeerService). `seconds`: quanto resta do teste, em "trial".
@@ -92,6 +94,7 @@ export type PlayerData = {
 	items: { [string]: Item },
 	regionReached: number, -- a mais distante de onde já levou um ovo até a base; o rebirth não mexe
 	volumes: Volumes,
+	quality: Quality,
 	luck: number, -- ovos abertos desde a última sorte garantida (EggConfig.luck)
 	replaced: { Replacement }, -- trocas de criaturas que o jogador ainda não viu; `items` já tem as novas
 	deer: Deer,

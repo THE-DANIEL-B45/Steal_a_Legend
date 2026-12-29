@@ -1038,14 +1038,14 @@ function Egypt.build(kit: Kit.Kit, config: any)
 	buildVases(kit, config)
 	buildPlants(kit, config)
 
-	startIbises(kit, config)
-	startCamels(kit, config)
-	startHippo(kit, config)
-	startMeerkats(kit, config)
-	startJerboas(kit, config)
-	startInsects(kit, config)
-	startFalcons(kit, config)
-	startBarge(kit, config)
+	kit:animals(startIbises, config)
+	kit:animals(startCamels, config)
+	kit:animals(startHippo, config)
+	kit:animals(startMeerkats, config)
+	kit:animals(startJerboas, config)
+	kit:animals(startInsects, config)
+	kit:animals(startFalcons, config)
+	kit:animals(startBarge, config)
 
 	kit:emitter(kit:at(0, 1, -45), Vector3.new(114, 1, 86), {
 		Texture = SPARKLES,

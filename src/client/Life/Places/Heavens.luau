@@ -785,17 +785,21 @@ local function createConstellations(kit: Kit.Kit, options: any)
 end
 
 function Heavens.build(kit: Kit.Kit, config: any)
-	runLane(kit, config, config.near, {
-		createGeese(kit, config.geese),
-		createPegasus(kit, config.pegasus),
-		createIris(kit, config.iris),
-	})
-	runLane(kit, config, config.far, {
-		createWhale(kit, config.whale),
-		createMantas(kit, config.mantas),
-	})
-	createEagle(kit, config.eagle)
-	createSheep(kit, config.sheep)
+	kit:animals(function()
+		runLane(kit, config, config.near, {
+			createGeese(kit, config.geese),
+			createPegasus(kit, config.pegasus),
+			createIris(kit, config.iris),
+		})
+	end)
+	kit:animals(function()
+		runLane(kit, config, config.far, {
+			createWhale(kit, config.whale),
+			createMantas(kit, config.mantas),
+		})
+	end)
+	kit:animals(createEagle, config.eagle)
+	kit:animals(createSheep, config.sheep)
 	for _ = 1, config.meteors.count do
 		createMeteor(kit, config.meteors)
 	end
