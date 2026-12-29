@@ -1,7 +1,7 @@
 """Animations of the Ancient Neon Hydra. Run inside Blender with Ancient_Neon_Hydra.blend open; it replaces the three of them.
 1_Hydra_Idle, 5 s loop: breathes, each head looks around on its own; at 2.5 s the central head snaps at a tiny fly.
 2_Hydra_Flying, 2 s loop: four wing beats, legs hanging, necks and tail react late.
-3_Hydra_Attack, 0.75 s: three bites in a row, one per head: left, right, centre. Starts and ends on frame 1 of the idle.
+3_Hydra_Attack, 1.3 s: three bites in a row, one per head: left, right, centre. Starts and ends on frame 1 of the idle.
 This file runs at 60 fps: at 24 the wings and the bites were not fluid."""
 FPS = 60
 KIT = r"C:\Users\ray83\Downloads\robloxgame\Steal_a_Legend\Blender\_Kit\animation_kit.py"
@@ -141,7 +141,7 @@ def flying(t):
 
 
 # ---------------------------------------------------------------- three bites
-SNAP = {'Left': .17, 'Right': .35, 'Center': .53}       # second in which each mouth shuts
+SNAP = {'Left': .30, 'Right': .63, 'Center': .98}       # second in which each mouth shuts
 
 
 def stretched(s):
@@ -163,13 +163,13 @@ def stretched(s):
 
 def strike(t, h):
     """(coil, reach) of a head that bites at second h"""
-    coil = track(t, (h - .17, 0), (h - .075, 1), (h - .01, 0))
-    reach = track(t, (h - .095, 0), (h - .005, 1), (h + .045, .97), (h + .19, 0))
+    coil = track(t, (h - .30, 0), (h - .14, 1), (h - .10, 1), (h - .01, 0))
+    reach = track(t, (h - .11, 0), (h - .005, 1), (h + .09, .96), (h + .295, 0))
     return coil, reach
 
 
 def attack(t):
-    """t = 0..0.733; the left head bites first, then the right one, and the centre one ends it with the longest reach"""
+    """t = 0..1.283; the left head bites first, then the right one, and the centre one ends it with the longest reach"""
     p = Pose()
     p.update(IDLE0)
     for l in LEGS:
@@ -178,8 +178,8 @@ def attack(t):
     g = {s: strike(t, h) for s, h in SNAP.items()}
     L, R, C = (g[s][1] for s in ('Left', 'Right', 'Center'))
     cl, cr, cc = (g[s][0] for s in ('Left', 'Right', 'Center'))
-    pitch = 7 * L + 7 * R + 11 * C - 4 * cl - 3 * cr - 9 * cc
-    p.add(BODY, pitch, 3 * (R - L), 7 * (R - L) + 4 * (cl - cr), (0, -.38 * L - .38 * R - .70 * C + .12 * cl + .22 * cc, -.13 * (L + R) - .22 * C + .10 * cc))
+    pitch = 7 * L + 7 * R + 11 * C - 4 * cl - 3 * cr - 5.5 * cc
+    p.add(BODY, pitch, 3 * (R - L), 7 * (R - L) + 4 * (cl - cr), (0, -.38 * L - .38 * R - .70 * C + .12 * cl + .17 * cc, -.13 * (L + R) - .22 * C - .02 * cc))
     for s, ch in NECK.items():
         coil, reach = g[s]
         k = {'Left': 1, 'Right': -1, 'Center': 0}[s]
@@ -191,15 +191,15 @@ def attack(t):
             l, r, z = p.get(c, (V(), ID, 1))
             p[c] = (l, r.to_quaternion().slerp(STRETCH[s][c], reach).to_matrix(), z)
         h = SNAP[s]
-        jaw(p, s, track(t, (h - .17, 0), (h - .06, -1.25), (h - .022, -1.3), (h + .008, .45), (h + .085, .45), (h + .19, 0)), track(t, (h - .17, 0), (h - .05, -10), (h + .01, 0)))
-    flare = track(t, (0, 0), (.10, 1), (.17, -.7), (.27, .8), (.35, -.7), (.45, 1.2), (.53, -1.2), (.62, -.3), (.72, 0))
-    late = track(t - .03, (0, 0), (.10, 1), (.17, -.7), (.27, .8), (.35, -.7), (.45, 1.2), (.53, -1.2), (.62, -.3), (.69, 0))
+        jaw(p, s, track(t, (h - .30, 0), (h - .11, -1.2), (h - .028, -1.3), (h + .008, .45), (h + .14, .45), (h + .28, 0)), track(t, (h - .30, 0), (h - .06, -10), (h + .01, 0)))
+    flare = track(t, (0, 0), (.18, 1), (.30, -.7), (.50, .8), (.63, -.7), (.85, 1.2), (.98, -1.2), (1.12, -.3), (1.27, 0))
+    late = track(t - .045, (0, 0), (.18, 1), (.30, -.7), (.50, .8), (.63, -.7), (.85, 1.2), (.98, -1.2), (1.12, -.3), (1.23, 0))
     for s in ('Left', 'Right'):
         wing(p, s, 13 * flare, -7 * flare, 13 * late, 15 * late)
     for i, c in enumerate(TAIL):
-        q = t - i * .009
-        side = track(q, (0, 0), (.17, 1), (.35, -1), (.53, .3), (.63, 0))
-        p.add(c, track(q, (0, 0), (.44, 0), (.53, -2.6), (.63, 0)), 0, 3.4 * side)
+        q = t - i * .015
+        side = track(q, (0, 0), (.30, 1), (.63, -1), (.98, .3), (1.13, 0))
+        p.add(c, track(q, (0, 0), (.82, 0), (.98, -2.6), (1.13, 0)), 0, 3.4 * side)
     plant(p)
     return p
 
@@ -209,7 +209,7 @@ def frames_of(fn, n):
 
 # where the mouth is when it closes: the fly waits there
 GOAL = idle(BITE).point('Head_Center', MOUTH)
-N5, N2, NA = 5 * FPS, 2 * FPS, round(.75 * FPS)
+N5, N2, NA = 5 * FPS, 2 * FPS, round(1.3 * FPS)
 I = frames_of(idle, N5 + 1)
 for i, p in enumerate(I):
     fly(i / FPS, p)
