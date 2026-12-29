@@ -310,7 +310,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - Todos os ovos são renovados, com raridades e modificadores sorteados.
 - A noite pode coincidir com o evento de chefe sem problema: quem está na arena continua na luta.
 - Mostrar um contador no HUD e avisar nos últimos 30 segundos.
-- Quando o corredor reabre, aparece no meio da tela "TODOS OS OVOS RENASCERAM!" e uma linha para cada ovo com modificador, com a raridade, o modificador e a região: "💎 Um Ovo Lendário DIAMANTE surgiu na Floresta dos Yokais!". São até 5 linhas **[TESTAR]**, dos mais especiais para os menos; os outros viram "E mais 2 ovos especiais!". Some em 7 segundos **[TESTAR]** e não aparece para quem está na luta com o chefe.
+- Quando o corredor reabre, aparece no meio da tela "TODOS OS OVOS RENASCERAM!" e uma linha para cada ovo com modificador, com a raridade, o modificador e a região: "💎 Um Ovo Lendário DIAMANTE surgiu na Floresta dos Yokais!". São até 5 linhas **[TESTAR]**, dos mais especiais para os menos; os outros viram "E mais 2 ovos especiais!". Some em 7 segundos **[TESTAR]**. No celular, a lista taparia a tela: fica só o título, menor, e uma linha embaixo, em que os ovos passam um de cada vez, 1,8 s cada **[TESTAR]** e não aparece para quem está na luta com o chefe.
 - Escurece de verdade: o céu escurece aos poucos nos 30 segundos de aviso, fica escuro com o corredor fechado e amanhece em 6 segundos **[TESTAR]**.
 
 ## 9. Criaturas e templo
@@ -361,7 +361,7 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
   - **Eclipse:** escurece e uma lua gigante brilha no céu. Uma sombra a cobre aos poucos até sobrar um anel fino. No eclipse total, um estrondo derruba o paredão.
   - **Fúria dos Deuses:** o céu se rasga, muito maior que na cena de entrada, ao som da harpa, e dentro só se vê luz. Zeus rosna, e só a mão dele aparece, lançando raios. O último derruba o paredão.
   - Se for noite, a cena espera o corredor reabrir. Quem entra no jogo no meio da cena vê só o paredão fechado.
-- **Aviso de começo:** quando a cena da Fúria ou do Eclipse acaba, um aviso grande mostra o nome, o que mudou nos ovos, o perigo e "Pegue enquanto dá tempo!". Depois, um lembrete fica no topo até o evento acabar.
+- **Aviso de começo:** quando a cena da Fúria ou do Eclipse acaba, um aviso grande mostra o nome, o que mudou nos ovos, o perigo e "Pegue enquanto dá tempo!". Depois, um lembrete pequeno, de uma linha só ("Ovos com +1 raridade!"), fica no topo até o evento acabar.
 - **Fim:** todos os ovos voltam ao que eram antes do evento, e um aviso no topo diz isso. O ovo que está com um jogador ou caído no chão continua melhorado: se for entregue, fica assim para sempre; se voltar ao ninho, volta ao normal.
 - **É noite durante todo o evento**, para os raios e as luzes do mapa brilharem mais.
 
@@ -603,7 +603,7 @@ Textos com contorno e ícones, soltos sobre o jogo, sem painéis. As medidas enc
 - **Embaixo à esquerda:** bônus de amigo com o botão de convidar (depois do tutorial), diamantes, Velocidade e dinheiro. Ao lado do dinheiro, um selo com tudo o que o multiplica junto ("x8"), de cor mais forte quanto maior (branco, amarelo, laranja, vermelho, rosa, roxo e, no máximo possível do jogo, arco-íris), e a renda por segundo; embaixo, quanto há a coletar. Acima dos recursos, os bônus que acabam (2x, Cervo e Festa), com o tempo de cada um.
 - **Embaixo à direita:** uma lua e o tempo até a noite. No celular fica no topo, ao lado do troféu, porque o de baixo é do botão de pular.
 - **No topo, no centro:** o próximo evento e quanto falta, pequeno. Abaixo, só o que exige atenção, como a perseguição (vermelho), em um cartão com ícone.
-- **No canto esquerdo, acima dos botões:** o passo do tutorial (azul) e, embaixo dele, a noite caindo (laranja). Entram deslizando da esquerda, como uma gaveta, e saem de volta. No celular, sem altura ali, ficam ao lado dos botões.
+- **No canto esquerdo, acima dos botões:** o passo do tutorial (azul) e, embaixo dele, a noite caindo (laranja). Entram deslizando da esquerda, como uma gaveta, e saem de volta. No celular, sem altura ali, ficam logo abaixo dos botões, nunca no meio da tela. Embaixo deles vêm a Festa do Servidor, em uma linha só dela, e depois os outros bônus com tempo; se tudo aparecer junto, a coluna encolhe para caber.
 
 Ao entrar em uma região, uma faixa mostra o nome dela e um emoji por 3 segundos **[TESTAR]**. Na luta, o contador do chefe vira a barra de vida dele, com o tempo restante. No celular, aparece o botão "Atirar".
 

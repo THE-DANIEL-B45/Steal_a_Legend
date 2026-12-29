@@ -528,3 +528,10 @@ Ficou pendente das fases anteriores:
 - [ ] [Você] A aura no celular e com a sua skin. As cores do selo agradam?
 - [ ] [Você] O aviso do evento, agora mais curto, dá tempo de ler?
 - [ ] [Você] Enviar `Traducao/textos.csv` de novo ao Creator Hub: há textos novos.
+
+## Tela do celular mais limpa (29/12/2026)
+- [x] [Claude] iPhone 13 e Galaxy A06 (simulador), com tutorial, Festa, 2x e Cervo juntos: tudo na coluna da esquerda, nada no meio da tela.
+- [x] [Claude] Lembrete do evento menor e em uma linha.
+- [x] [Claude] Ovos renascendo depois da noite no celular: título e uma linha, um ovo de cada vez.
+- [x] [Claude] No PC, a lista completa dos ovos e o cartão acima dos botões continuam; a Festa fica acima dos outros bônus.
+- [ ] [Você] Em um celular de verdade: dá para ler cada ovo em 1,8 s?

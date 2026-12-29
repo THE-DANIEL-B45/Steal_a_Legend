@@ -13,7 +13,7 @@ export type Notice = {
 	sparkles: boolean, -- estrelas em volta do ovo de depois
 	danger: string,
 	dangerIcon: string,
-	reminder: string, -- no topo da tela até o evento acabar
+	reminder: string, -- no topo da tela até o evento acabar: curto, para caber em uma linha
 }
 
 local notices: { [string]: Notice } = {
@@ -27,7 +27,7 @@ local notices: { [string]: Notice } = {
 		sparkles = false,
 		danger = "Desvie dos raios!",
 		dangerIcon = "rbxassetid://127328968787687",
-		reminder = "Ovos com +1 raridade! Pegue enquanto dá tempo",
+		reminder = "Ovos com +1 raridade!",
 	},
 	eclipse = {
 		title = "ECLIPSE!",
@@ -39,7 +39,7 @@ local notices: { [string]: Notice } = {
 		sparkles = true,
 		danger = "Não deixe o óleo da sua lanterna acabar!",
 		dangerIcon = "rbxassetid://132160586991855",
-		reminder = "Ovos com +1 modificador! Não deixe o óleo acabar",
+		reminder = "Ovos com +1 modificador!",
 	},
 }
 

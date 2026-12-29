@@ -16,6 +16,10 @@ local ICON_PIXELS = 92
 local BADGE_PIXELS = 40
 local CARD_MIN_SCALE = 0.62 -- menor que isso, os botões e as letras ficam pequenos no celular
 local ALERT_SIZE = Vector2.new(560, 72)
+local REMINDER_SIZE = Vector2.new(430, 56) -- aviso que fica muito tempo na tela
+local REMINDER_MIN_SCALE = 0.5
+local CARD_ICON = 86
+local SHORT_SCREEN = 620 -- em pixels: celular deitado
 local DRAWER_SIZE = Vector2.new(460, 92)
 local DRAWER_CLOSED = UDim2.new(0.5, -760, 0.5, 0) -- fora da tela, à esquerda
 local DRAWER_IN = TweenInfo.new(0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
@@ -64,6 +68,12 @@ function HudKit.getScale(): number
 	local camera = Workspace.CurrentCamera
 	local view = if camera then camera.ViewportSize else DESIGN_SIZE
 	return math.clamp(math.min(view.X / DESIGN_SIZE.X, view.Y / DESIGN_SIZE.Y), MIN_SCALE, MAX_SCALE)
+end
+
+-- Celular deitado: falta altura, e nada pode ficar no meio da tela.
+function HudKit.isShort(): boolean
+	local camera = Workspace.CurrentCamera
+	return camera ~= nil and camera.ViewportSize.Y < SHORT_SCREEN
 end
 
 -- Chama `callback` agora e sempre que a tela mudar de tamanho.
@@ -202,13 +212,13 @@ function HudKit.iconButton(parent: Instance, image: string, text: string, onActi
 end
 
 -- `gradient`: nome de StudUI.PanelThemes ou um ColorSequence.
-function HudKit.card(name: string, size: Vector2, gradient: string | ColorSequence): Card
+function HudKit.card(name: string, size: Vector2, gradient: string | ColorSequence, minimum: number?): Card
 	local frame = Instance.new("Frame")
 	frame.Name = name
 	frame.BackgroundTransparency = 1
 	frame.Size = UDim2.fromOffset(size.X, size.Y)
 	frame.Visible = false
-	HudKit.scale(frame, CARD_MIN_SCALE, size.X)
+	HudKit.scale(frame, minimum or CARD_MIN_SCALE, size.X)
 	local panel: Frame = StudUI.StudPanel(frame, {
 		Size = UDim2.fromScale(1, 1),
 		Position = UDim2.fromScale(0.5, 0.5),
@@ -232,8 +242,9 @@ end
 
 -- Ícone saindo pela esquerda, texto que encolhe para caber e, no canto direito, espaço para um texto curto.
 local function fillCard(panel: Frame, size: Vector2, icon: string, noteWidth: number, outline: Color3): (ImageLabel, TextLabel, TextLabel)
+	local pixels = math.min(CARD_ICON, size.Y * 1.2)
 	local image = StudUI.Image(panel, icon, {
-		Size = UDim2.fromOffset(86, 86),
+		Size = UDim2.fromOffset(pixels, pixels),
 		Position = UDim2.fromOffset(34, size.Y / 2 - 2),
 		Rotation = -10,
 	})
@@ -257,9 +268,11 @@ local function fillCard(panel: Frame, size: Vector2, icon: string, noteWidth: nu
 end
 
 -- Aviso de uma ou duas linhas no topo da tela. `outline` é um tom escuro da cor do fundo.
-function HudKit.alert(name: string, icon: string, gradient: string | ColorSequence, outline: Color3): Alert
-	local card = HudKit.card(name, ALERT_SIZE, gradient)
-	local _, label = fillCard(card.panel, ALERT_SIZE, icon, 0, outline)
+-- `reminder`: menor, para o que fica muito tempo na tela.
+function HudKit.alert(name: string, icon: string, gradient: string | ColorSequence, outline: Color3, reminder: boolean?): Alert
+	local size = if reminder then REMINDER_SIZE else ALERT_SIZE
+	local card = HudKit.card(name, size, gradient, if reminder then REMINDER_MIN_SCALE else nil)
+	local _, label = fillCard(card.panel, size, icon, 0, outline)
 	return {
 		frame = card.frame,
 		set = function(text: string?)

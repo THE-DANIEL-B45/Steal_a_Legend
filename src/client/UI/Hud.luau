@@ -28,7 +28,8 @@ local TOPBAR_LEFT = 60 -- depois dos ícones do Roblox: o botão das configuraç
 local NARROW = 600 -- telas mais estreitas não têm espaço para o evento entre os botões do Roblox
 local EVENT_SIZE = 32
 local NIGHT_SPACE = 44 -- em pixels, para o tempo até a noite
-local DRAWERS_BELOW_ALERTS = 56 -- ao lado dos botões, abaixo do primeiro aviso do topo
+local COLUMN_TOP = 4 -- no celular deitado, a coluna da esquerda começa logo abaixo da barra do Roblox
+local COLUMN_SPACE = 50 -- entre os botões da esquerda e o que fica embaixo
 local JUMP_SPACE = 90 -- e para o botão de pular, no celular
 
 export type MenuEntry = { text: string, icon: string, open: () -> () }
@@ -55,6 +56,8 @@ local nightGroup: Frame
 local nightLabel: TextLabel
 local objectiveDrawer: HudKit.Drawer
 local drawers: Frame -- passo do tutorial e, embaixo, a noite caindo
+local drawersScale: UIScale
+local leftSpace: Frame
 local eventGroup: Frame
 local eventEmoji: TextLabel
 local eventLabel: TextLabel
@@ -131,29 +134,29 @@ local function createColumns(screen: ScreenGui, left: { MenuEntry }, right: { Me
 	leftColumn.Position = UDim2.new(0, EDGE, 1, -EDGE)
 	HudKit.scale(leftColumn)
 	addMenu(leftColumn, "Menu", 2, left)
-	local space = Instance.new("Frame")
-	space.BackgroundTransparency = 1
-	space.Size = UDim2.fromOffset(0, 50)
-	space.LayoutOrder = 2
-	space.Parent = leftColumn
+	leftSpace = Instance.new("Frame")
+	leftSpace.Name = "Space"
+	leftSpace.BackgroundTransparency = 1
+	leftSpace.LayoutOrder = 3
+	leftSpace.Parent = leftColumn
 
-	-- 3: os bônus com tempo, a festa entre eles (PartyView), e depois o bônus de amigos (Friends).
+	-- 2: os cartões, no celular deitado. 4: a festa (PartyView). 6: o bônus de amigos (Friends).
 	timedRow = HudKit.group(leftColumn, "Timed", Enum.FillDirection.Horizontal, 16)
-	timedRow.LayoutOrder = 3
+	timedRow.LayoutOrder = 5
 	boostLabel = addTimed(MenuKit.icons.boost, HudKit.colors.warning)
 	deerLabel = addTimed(MenuKit.icons.paw, HudKit.colors.money)
 
 	local diamondRow, moneyRow
-	diamondLabel, diamondRow = addResource(leftColumn, 4, Icons.diamond, HudKit.colors.diamond)
+	diamondLabel, diamondRow = addResource(leftColumn, 7, Icons.diamond, HudKit.colors.diamond)
 	pendingDiamondLabel = HudKit.text(diamondRow, "", 28, HudKit.colors.bonus)
 	local velocidadeRow
-	velocidadeLabel, velocidadeRow = addResource(leftColumn, 5, Icons.velocidade, HudKit.colors.white)
+	velocidadeLabel, velocidadeRow = addResource(leftColumn, 8, Icons.velocidade, HudKit.colors.white)
 	baseLabel = HudKit.text(velocidadeRow, "", 28, HudKit.colors.white)
-	moneyLabel, moneyRow = addResource(leftColumn, 6, Icons.money, HudKit.colors.money)
+	moneyLabel, moneyRow = addResource(leftColumn, 9, Icons.money, HudKit.colors.money)
 	multiplierBadge = MultiplierBadge.create(moneyRow)
 	incomeLabel = HudKit.text(moneyRow, "", 28, HudKit.colors.bonus)
 	pendingLabel = HudKit.text(leftColumn, "", 26, HudKit.colors.white)
-	pendingLabel.LayoutOrder = 7
+	pendingLabel.LayoutOrder = 10
 
 	rightColumn = HudKit.group(screen, "Right", Enum.FillDirection.Vertical, 10)
 	rightColumn.AnchorPoint = Vector2.new(1, 0);
@@ -214,11 +217,42 @@ local function createEvent()
 	GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(placeEvent)
 end
 
--- Acima dos botões da esquerda. Sem altura para dois cartões ali (celular), ao lado dos botões.
+-- No celular deitado, a coluna ocupa a altura toda: botões e cartões em cima, bônus e recursos embaixo, e a sobra no meio.
+-- Se não couber tudo, ela encolhe, para nada sair da tela nem ir para o meio dela.
+local function fitLeftColumn()
+	local scale = leftColumn:FindFirstChildOfClass("UIScale") :: UIScale
+	local normal = HudKit.getScale()
+	if not HudKit.isShort() then
+		scale.Scale = normal
+		leftColumn.AutomaticSize = Enum.AutomaticSize.XY
+		leftColumn.Size = UDim2.new()
+		leftSpace.Size = UDim2.fromOffset(0, COLUMN_SPACE)
+		return
+	end
+	local layout = leftColumn:FindFirstChildOfClass("UIListLayout") :: UIListLayout
+	local needed = -layout.Padding.Offset
+	for _, child in leftColumn:GetChildren() do
+		if child:IsA("GuiObject") and child.Visible then
+			needed += layout.Padding.Offset
+			if child ~= leftSpace then
+				needed += child.AbsoluteSize.Y / scale.Scale
+			end
+		end
+	end
+	local height = (leftColumn.Parent :: ScreenGui).AbsoluteSize.Y - EDGE - COLUMN_TOP
+	local fitted = math.min(normal, height / needed)
+	leftColumn.AutomaticSize = Enum.AutomaticSize.X
+	leftColumn.Size = UDim2.fromOffset(0, height / fitted)
+	leftSpace.Size = UDim2.fromOffset(0, math.max(0, height / fitted - needed))
+	scale.Scale = fitted
+end
+
+-- Acima dos botões da esquerda; no celular deitado, logo abaixo deles, dentro da coluna.
 local function createDrawers(screen: ScreenGui)
 	drawers = HudKit.group(screen, "Drawers", Enum.FillDirection.Vertical, 8)
-	drawers.AutomaticSize = Enum.AutomaticSize.None
-	drawers.Size = UDim2.fromOffset(0, 0)
+	drawers.LayoutOrder = 2
+	drawersScale = Instance.new("UIScale")
+	drawersScale.Parent = drawers
 	local layout = drawers:FindFirstChildOfClass("UIListLayout") :: UIListLayout
 	local rgb = Color3.fromRGB
 	objectiveDrawer = HudKit.drawer("Objective", "blue", rgb(5, 25, 75), true)
@@ -226,22 +260,30 @@ local function createDrawers(screen: ScreenGui)
 	for index, drawer in { objectiveDrawer, nightDrawer } do
 		drawer.frame.LayoutOrder = index
 		drawer.frame.Parent = drawers
+		drawer.frame:GetPropertyChangedSignal("Visible"):Connect(fitLeftColumn)
 	end
 	local menu = leftColumn:FindFirstChild("Menu") :: Frame
 	local function place()
-		local corner = menu.AbsolutePosition - screen.AbsolutePosition
-		local card = objectiveDrawer.frame
-		local scale = (card:FindFirstChildOfClass("UIScale") :: UIScale).Scale
-		local needed = 2 * (card.Size.Y.Offset * scale + 8) + 8
-		local above = corner.Y >= needed
-		layout.VerticalAlignment = if above then Enum.VerticalAlignment.Bottom else Enum.VerticalAlignment.Top
-		drawers.Position = if above
-			then UDim2.fromOffset(EDGE, corner.Y - 14)
-			else UDim2.fromOffset(corner.X + menu.AbsoluteSize.X + 14, DRAWERS_BELOW_ALERTS)
+		local short = HudKit.isShort()
+		drawers.Parent = if short then leftColumn else screen
+		drawers.AutomaticSize = if short then Enum.AutomaticSize.XY else Enum.AutomaticSize.None
+		drawers.Size = UDim2.new()
+		layout.VerticalAlignment = if short then Enum.VerticalAlignment.Top else Enum.VerticalAlignment.Bottom
+		-- Na coluna, o cartão segue só a escala dela, sem a mínima que ele tem sozinho.
+		local own = objectiveDrawer.frame:FindFirstChildOfClass("UIScale") :: UIScale
+		drawersScale.Scale = if short then 1 / own.Scale else 1
+		if not short then
+			drawers.Position = UDim2.fromOffset(EDGE, menu.AbsolutePosition.Y - screen.AbsolutePosition.Y - 14)
+		end
 	end
-	place()
+	local function update()
+		place()
+		fitLeftColumn()
+	end
+	update()
 	menu:GetPropertyChangedSignal("AbsolutePosition"):Connect(place)
-	menu:GetPropertyChangedSignal("AbsoluteSize"):Connect(place)
+	screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(update)
+	HudKit.onResize(update)
 end
 
 function Hud.start(left: { MenuEntry }, right: { MenuEntry })
@@ -302,14 +344,14 @@ end
 
 -- Acima dos recursos.
 function Hud.addToResources(object: GuiObject)
-	object.LayoutOrder = 3
+	object.LayoutOrder = 6
 	object.Parent = leftColumn
 end
 
--- Na linha dos bônus com tempo: todos lado a lado, porque no celular falta altura.
+-- Em uma linha própria, acima dos bônus com tempo: ao lado deles, chegaria ao meio da tela do celular.
 function Hud.addToTimed(object: GuiObject)
-	object.LayoutOrder = 1
-	object.Parent = timedRow
+	object.LayoutOrder = 4
+	object.Parent = leftColumn
 end
 
 -- Um "+" ao lado do dinheiro e dos diamantes, que abre a loja nos pacotes deles.
@@ -412,8 +454,8 @@ end
 function Hud.tick()
 	local boosted = setTimed(boostLabel, boostEndsAt, `{RewardConfig.boostMultiplier}x dinheiro`)
 	local deer = setTimed(deerLabel, deerEndsAt, `Cervo: {StoreConfig.moneyMultiplier}x dinheiro`)
-	local hasParty = party ~= nil and party.endsAt > Workspace:GetServerTimeNow()
-	timedRow.Visible = boosted or deer or hasParty
+	timedRow.Visible = boosted or deer
+	fitLeftColumn()
 	multiplierBadge.set((getMoneyMultiplier()))
 	if nightChangesAt then
 		local seconds = nightChangesAt - Workspace:GetServerTimeNow()

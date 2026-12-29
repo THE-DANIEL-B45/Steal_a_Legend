@@ -14,6 +14,7 @@ local TextStyle = require(Shared:WaitForChild("TextStyle"))
 local Types = require(Shared.Types)
 
 local Hud = require(script.Parent.Hud)
+local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local Kit = require(script.Parent.Kit)
 
 -- Medidas feitas para uma tela com este espaço; nas menores, tudo encolhe junto.
@@ -23,6 +24,8 @@ local BAND_HEIGHT = 46 -- faixa com o nome da região
 local BAND_TEXT = 32
 local TITLE_HEIGHT = 58
 local LINE_HEIGHT = 42
+local SHORT_TITLE_HEIGHT = 40 -- no celular deitado: o título e, embaixo, um ovo de cada vez
+local SHORT_TITLE_TEXT = 34
 local EMOJI_COLORS = { Color3.new(1, 1, 1), Color3.new(1, 1, 1) }
 
 local POP = TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
@@ -55,7 +58,7 @@ local function fit(): number
 end
 
 -- Uma linha de textos, cada um com seu degradê. Entra crescendo, depois de `delaySeconds`.
-local function addLine(parent: Instance, pieces: { Piece }, y: number, height: number, textSize: number, delaySeconds: number)
+local function addLine(parent: Instance, pieces: { Piece }, y: number, height: number, textSize: number, delaySeconds: number): Frame
 	local line = Instance.new("Frame")
 	line.BackgroundTransparency = 1
 	line.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -87,6 +90,7 @@ local function addLine(parent: Instance, pieces: { Piece }, y: number, height: n
 		TweenInfo.new(POP.Time, POP.EasingStyle, POP.EasingDirection, 0, false, delaySeconds),
 		{ Scale = 1 }
 	):Play()
+	return line
 end
 
 local function fadeOut(frame: Frame)
@@ -121,6 +125,72 @@ function Announcements.start()
 	container.Parent = Kit.screen("Announcements", 5) -- atrás das janelas
 end
 
+local function describeEgg(egg: Types.NestEgg): { Piece }
+	local white = AnnouncementConfig.white
+	local modifier = NameTagConfig.modifiers[egg.modifier]
+	local region = AnnouncementConfig.regions[egg.regionId]
+	return {
+		{ text = AnnouncementConfig.modifierEmojis[egg.modifier], colors = EMOJI_COLORS },
+		{ text = "Um", colors = white },
+		{ text = `Ovo {egg.rarity}`, colors = NameTagConfig.rarities[egg.rarity] },
+		{ text = modifier.text, colors = modifier.colors },
+		{ text = `surgiu {region.place}`, colors = white },
+		{ text = `{RegionConfig[egg.regionId].name}!`, colors = region.colors },
+	}
+end
+
+local function describeOthers(count: number): { Piece }
+	local text = if count == 1 then "E mais 1 ovo especial!" else `E mais {count} ovos especiais!`
+	return { { text = text, colors = AnnouncementConfig.white } }
+end
+
+local function closeEggs(list: Frame)
+	if eggList == list then
+		eggList = nil
+		fadeOut(list)
+	end
+end
+
+-- Celular deitado: a lista inteira taparia a tela, então os ovos passam um de cada vez em uma linha só.
+local function showEggsShort(eggs: { Types.NestEgg })
+	fit()
+	local list = newFrame(if band then BAND_HEIGHT + Kit.gap else 0, 0)
+	eggList = list
+	addLine(
+		list,
+		{ { text = "TODOS OS OVOS RENASCERAM!", colors = AnnouncementConfig.white } },
+		0,
+		SHORT_TITLE_HEIGHT,
+		SHORT_TITLE_TEXT,
+		0
+	)
+	local lines: { { Piece } } = {}
+	local shown = Formulas.rarestEggs(eggs, AnnouncementConfig.maxEggs)
+	for _, egg in shown do
+		table.insert(lines, describeEgg(egg))
+	end
+	if #eggs > #shown then
+		table.insert(lines, describeOthers(#eggs - #shown))
+	end
+	task.spawn(function()
+		local current: Frame?
+		for _, pieces in lines do
+			if eggList ~= list then
+				return
+			end
+			if current then
+				current:Destroy()
+			end
+			current = addLine(list, pieces, SHORT_TITLE_HEIGHT, LINE_HEIGHT, 30, 0)
+			task.wait(AnnouncementConfig.shortEggSeconds)
+		end
+		if #lines == 0 then
+			task.wait(AnnouncementConfig.shortEggSeconds)
+		end
+		closeEggs(list)
+	end)
+end
+
 -- `eggs`: os que nasceram com modificador nesta noite.
 function Announcements.showEggs(eggs: { Types.NestEgg })
 	if eggList then
@@ -129,6 +199,10 @@ function Announcements.showEggs(eggs: { Types.NestEgg })
 	end
 	if fighting then
 		return -- não cobre a luta com o chefe
+	end
+	if HudKit.isShort() then
+		showEggsShort(eggs)
+		return
 	end
 	local rows = fit()
 	-- Abaixo da faixa da região, para as duas caberem juntas.
@@ -143,23 +217,13 @@ function Announcements.showEggs(eggs: { Types.NestEgg })
 	end
 	local shown = Formulas.rarestEggs(eggs, limit)
 	for index, egg in shown do
-		local modifier = NameTagConfig.modifiers[egg.modifier]
-		local region = AnnouncementConfig.regions[egg.regionId]
-		addLine(list, {
-			{ text = AnnouncementConfig.modifierEmojis[egg.modifier], colors = EMOJI_COLORS },
-			{ text = "Um", colors = white },
-			{ text = `Ovo {egg.rarity}`, colors = NameTagConfig.rarities[egg.rarity] },
-			{ text = modifier.text, colors = modifier.colors },
-			{ text = `surgiu {region.place}`, colors = white },
-			{ text = `{RegionConfig[egg.regionId].name}!`, colors = region.colors },
-		}, TITLE_HEIGHT + (index - 1) * LINE_HEIGHT, LINE_HEIGHT, 30, index * LINE_DELAY)
+		addLine(list, describeEgg(egg), TITLE_HEIGHT + (index - 1) * LINE_HEIGHT, LINE_HEIGHT, 30, index * LINE_DELAY)
 	end
 	local others = #eggs - #shown
 	if others > 0 then
-		local text = if others == 1 then "E mais 1 ovo especial!" else `E mais {others} ovos especiais!`
 		addLine(
 			list,
-			{ { text = text, colors = white } },
+			describeOthers(others),
 			TITLE_HEIGHT + #shown * LINE_HEIGHT,
 			LINE_HEIGHT,
 			26,
@@ -167,12 +231,7 @@ function Announcements.showEggs(eggs: { Types.NestEgg })
 		)
 	end
 
-	task.delay(AnnouncementConfig.eggSeconds, function()
-		if eggList == list then
-			eggList = nil
-			fadeOut(list)
-		end
-	end)
+	task.delay(AnnouncementConfig.eggSeconds, closeEggs, list)
 end
 
 local function showRegion(regionId: number)
@@ -182,6 +241,9 @@ local function showRegion(regionId: number)
 	fit()
 	local frame = newFrame(0, BAND_HEIGHT)
 	band = frame
+	if eggList then
+		eggList.Position = UDim2.fromOffset(0, BAND_HEIGHT + Kit.gap)
+	end
 	frame.BackgroundColor3 = Color3.new(0, 0, 0)
 	-- O fundo só escurece atrás do nome e some para os lados.
 	local fade = Instance.new("UIGradient")

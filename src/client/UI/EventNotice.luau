@@ -166,11 +166,11 @@ function EventNotice.start()
 	fit()
 	screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 	for id, notice in EventNoticeConfig.notices do
-		local alert = HudKit.alert(`Event_{id}`, notice.icon, "violet", Color3.fromRGB(35, 5, 60))
+		local alert = HudKit.alert(`Event_{id}`, notice.icon, "violet", Color3.fromRGB(35, 5, 60), true)
 		Hud.addToTop(alert.frame)
 		reminders[id] = alert
 	end
-	ended = HudKit.alert("EventEnded", MenuKit.icons.egg, "lime", Color3.fromRGB(20, 60, 15))
+	ended = HudKit.alert("EventEnded", MenuKit.icons.egg, "lime", Color3.fromRGB(20, 60, 15), true)
 	Hud.addToTop(ended.frame)
 end
 

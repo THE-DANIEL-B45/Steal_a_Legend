@@ -12,6 +12,7 @@ local rgb = Color3.fromRGB
 return {
 	maxEggs = 5, -- linhas de ovos; os outros viram "E mais N..."
 	eggSeconds = 7, -- na tela, antes de sumir
+	shortEggSeconds = 1.8, -- no celular deitado, os ovos passam um de cada vez: tempo de cada um
 	regionSeconds = 3,
 	regionMargin = 4, -- studs para dentro da região, para não piscar na divisa
 

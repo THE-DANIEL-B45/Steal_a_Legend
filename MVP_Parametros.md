@@ -439,7 +439,7 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | Renda mínima considerada no cálculo | 10/s | Provisório |
 | Índice: prêmio por criatura nova | 15 s de renda (mínimo $150) | GDD |
 | Índice: prêmio por completar a região, da 1 à 7 | 25, 50, 90, 150, 220, 300 e 400 diamantes, uma vez cada | [TESTAR] |
-| Aviso de começo da Fúria e do Eclipse | os cartões chegam em 0,9 s, ficam mais 2 s e saem (eram 5 s no total); depois, um lembrete no topo até o fim | Pedido do dono (29/12/2026) |
+| Aviso de começo da Fúria e do Eclipse | os cartões chegam em 0,9 s, ficam mais 2 s e saem (eram 5 s no total); depois, um lembrete no topo até o fim (430 x 56, metade disso no celular) | Pedido do dono (29/12/2026) |
 | Bônus temporário | 2x dinheiro e Velocidade | GDD |
 | Virada do dia dos prêmios | 03:00 UTC (meia-noite em Brasília) | Provisório |
 
@@ -629,7 +629,7 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 
 As regiões 2 a 5 sobram mais porque os postes ficam perto delas: o dono preferiu os postes no meio do corredor.
 
-Avisos grandes na tela (`AnnouncementConfig`) [TESTAR]: até 5 ovos com modificador depois da noite, por 7 s; faixa da região por 3 s, com texto de 32 (`Announcements`); emoji e cores de cada região.
+Avisos grandes na tela (`AnnouncementConfig`) [TESTAR]: até 5 ovos com modificador depois da noite, por 7 s (no celular deitado, um de cada vez, 1,8 s cada: `shortEggSeconds`); faixa da região por 3 s, com texto de 32 (`Announcements`); emoji e cores de cada região.
 
 Textos em cima das criaturas e dos ovos (letra, tamanhos, contorno e os degradês de cada raridade, qualidade e modificador): tudo em `NameTagConfig` [TESTAR].
 
