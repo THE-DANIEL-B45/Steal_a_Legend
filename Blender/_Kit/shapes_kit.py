@@ -517,3 +517,63 @@ def block_hand(part, wrist, d, side, w, col, L=1.):
     hull(part, [q(x, y, z) for x, y, z in ((-.8, -.7, 0), (-.8, .7, 0), (.8, .7, 0), (.8, -.7, 0), (-1, -.8, .4), (-1, .8, .4), (1, .8, .4), (1, -.8, .4), (-1, -.8, 1.1), (-1, .8, 1.1), (1, .8, 1.05), (1, -.8, 1.05))], col, 4)
     hull(part, [q(x, y, z) for x, y, z in ((-1, -.8, .9), (-1, .8, .9), (-.35, .8, .9), (-.35, -.8, .9), (-1, -.8, 1.9), (-1, .8, 1.9), (-.75, -.75, 2.1), (-.75, .75, 2.1), (-.1, -.75, 2.1), (-.1, .75, 2.1), (-.1, .7, 1.75), (-.1, -.7, 1.75))], col, 4)
     hull(part, [q(x, y, z) for x, y, z in ((1, -.8, .9), (1, .8, .9), (.5, .8, .9), (.5, -.8, .9), (.95, -.7, 1.65), (.95, .7, 1.65), (.45, -.7, 1.75), (.45, .7, 1.75))], col, 4)
+
+def usekh(part, inner, outer, n, cols, th=.06, rings=(0, .1, .48, .57, .9, 1), gold='gold', gap=1):
+    """broad Egyptian collar. inner(a) and outer(a) give a point for the angle a (0 = front, degrees); cols: colours of the beads, by turns"""
+    G = []
+    for f in rings:
+        row = [V(inner(360 * k / n)).lerp(V(outer(360 * k / n)), f) for k in range(n)]
+        G.append(row + [row[0].copy()])
+
+    def paint(i, k, side):
+        if side == 2 or i % 2 == 0:
+            return gold, R.choice((1, 2, 2))
+        c = cols[(k // gap + i // 2) % len(cols)]
+        return c if isinstance(c, tuple) else c(i, V((0, 0, 0)), V((0, 0, .3)))
+    sheet(part, G, th, paint)
+    for j, w in ((0, .7), (-1, 1)):
+        ring = G[j][:-1]
+        torus_path(part, ring, th * w, (gold, 2))
+
+
+def torus_path(part, pts, r, col, m=5):
+    """closed tube through points"""
+    n = len(pts)
+    c = sum((V(p) for p in pts), V()) / n
+    v = []
+    for k in range(n):
+        p = V(pts[k])
+        t = (V(pts[(k + 1) % n]) - V(pts[k - 1])).normalized()
+        o = (p - c)
+        o = (o - t * o.dot(t)).normalized()
+        b = t.cross(o)
+        v += [p + o * r * cos(2 * pi * j / m) + b * r * sin(2 * pi * j / m) for j in range(m)]
+    part.solid(v, [[k * m + j, k * m + (j + 1) % m, (k + 1) % n * m + (j + 1) % m, (k + 1) % n * m + j] for k in range(n) for j in range(m)], col)
+
+
+def cuff(part, a, b, r, col, line=None, n=12, p=.9, up=(0, -1, 0), marks=0):
+    """bracelet from a to b with raised edges, over a limb; r = (depth, width); marks: zigzag triangles in the colour line"""
+    a, b = V(a), V(b)
+    k = [(0, .97), (.04, 1.10), (.20, 1.10), (.24, 1.0), (.76, 1.0), (.80, 1.10), (.96, 1.10), (1, .97)]
+    sk = seg(part, a, b, [(x, r[0] * q, r[1] * q) for x, q in k], col, up=up, n=n, p=p)
+    for i in range(marks):
+        g = 360 * (i + .5) / marks
+        w = 150 / marks
+        q = [sk.at(x, g + o) for x, o in ((.29, -w), (.29, w), (.71, 0))]
+        nn = q[2][1]
+        panel(part, [c + m * .015 for c, m, _ in q], .02, nn, line)
+
+
+def star4(part, r, col, th=.25):
+    """four-pointed sparkle centred on the part's joint, facing the front"""
+    o = part.origin
+    v = [o + V((cos(a) * k, 0, sin(a) * k)) for a, k in [(pi / 4 * i, r if i % 2 == 0 else r * .28) for i in range(8)]] + [o + V((0, r * th, 0)), o - V((0, r * th, 0))]
+    part.solid(v, [[i, (i + 1) % 8, 8] for i in range(8)] + [[(i + 1) % 8, i, 9] for i in range(8)], col)
+
+
+SIGNS = {
+    'ankh': [[(0, -1), (0, .05), (-.38, .45), (-.3, .85), (0, 1), (.3, .85), (.38, .45), (0, .05)], [(-.5, .02), (.5, .02)]],
+    'eye': [[(-.9, .1), (-.3, .5), (.3, .5), (.9, .05), (.3, -.25), (-.3, -.25), (-.9, .1)], [(.1, -.25), (.15, -.9)], [(-.3, -.25), (-.75, -.7), (-.4, -.8)], [(-.12, .12), (.12, .12)]],
+    'wave': [[(-1, 0), (-.6, .45), (-.2, 0), (.2, .45), (.6, 0), (1, .45)], [(-1, -.55), (-.6, -.1), (-.2, -.55), (.2, -.1), (.6, -.55), (1, -.1)]],
+    'sun': [[(cos(pi * i / 4) * .6, sin(pi * i / 4) * .6) for i in range(9)], [(-1, -.9), (1, -.9)]],
+}

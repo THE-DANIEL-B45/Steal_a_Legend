@@ -114,8 +114,9 @@ def limb(p, upper, lower, end, target, twist=ID, pole=None, pw=1.):
     ca = max(-1, min(1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)))
     k = h + d * l1 * ca + q * l1 * math.sqrt(1 - ca * ca)
     e = h + d * dist
-    R1 = basis(k - h, q) @ basis(K - H, rest_bend).transposed()
-    R2 = basis(e - k, q) @ basis(A - K, rest_bend).transposed()
+    n, m = d.cross(q), (A - H).cross(rest_bend)          # normal of the bend: never lines up with a piece, so nothing flips
+    R1 = basis(k - h, n) @ basis(K - H, m).transposed()
+    R2 = basis(e - k, n) @ basis(A - K, m).transposed()
     p[upper] = (l, pq.transposed() @ R1, 1)
     p[lower] = (p.get(lower, (V(), ID, 1))[0], R1.transposed() @ R2, 1)
     p[end] = (V(), R2.transposed() @ twist, 1)
