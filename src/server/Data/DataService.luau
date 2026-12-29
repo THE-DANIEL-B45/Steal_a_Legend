@@ -13,6 +13,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local Shared = ReplicatedStorage.Shared
 local Contracts = require(script.Parent.Parent.Contracts)
 local DataConfig = require(Shared.Config.DataConfig)
+local Formulas = require(Shared.Formulas)
 local Profile = require(script.Parent.Profile)
 local Remotes = require(Shared.Remotes)
 local Types = require(Shared.Types)
@@ -290,6 +291,9 @@ local function sendState(player: Player, session: Session)
 	state.hasFriend = services.FriendService.hasFriend(player)
 	state.boostEndsAt = services.BoostService.getEndsAt(player)
 	state.deerEndsAt = services.DeerService.getEndsAt(player)
+	state.party = services.BoostService.getParty()
+	local packRegion = Formulas.nextRegionPack(session.data.regionPacks, session.data.regionReached)
+	state.regionPack = if packRegion then services.RewardService.getRegionPack(player, packRegion) else nil
 	state.playtimeStartedAt = services.PlaytimeService.getStartedAt(player)
 	Remotes.event("StateChanged"):FireClient(player, state :: Types.PlayerState)
 end

@@ -577,9 +577,10 @@ test("loja: chaves e ids não se repetem, e todo produto tem conteúdo", functio
 	local seen = {}
 	for _, list in { StoreConfig.passes, StoreConfig.products } do
 		for _, entry in list do
-			assert(entry.id > 0 and not seen[entry.id] and not seen[entry.key], entry.key)
+			-- 0 = ainda não criado no Creator Hub.
+			assert((entry.id == 0 or not seen[entry.id]) and not seen[entry.key], entry.key)
 			seen[entry.id], seen[entry.key] = true, true
-			assert(not entry.prize or #PrizeText.describe(entry.prize, 0, 1, 1) > 0, entry.key)
+			assert(not entry.prize or entry.regionPack or #PrizeText.describe(entry.prize, 0, 1, 1) > 0, entry.key)
 		end
 	end
 	local starter = PrizeText.describe(StoreConfig.products[1].prize, 0, 1, 1)
@@ -978,8 +979,10 @@ end
 test("troca: até uma região à frente, e nunca a exclusiva", function()
 	assert(TradeRules.regionLimit(1) == 2 and TradeRules.regionLimit(7) == 7)
 	local wolf = creature("a", "kitsune", 3)
-	assert(TradeRules.getBlock(wolf, 3) == nil and TradeRules.getBlock(wolf, 2) == "region")
-	assert(TradeRules.getBlock(creature("b", "fenix_celestial", 1), 7) == "exclusive")
+	assert(TradeRules.getBlock(wolf, 3, false) == nil and TradeRules.getBlock(wolf, 2, true) == "region")
+	assert(TradeRules.getBlock(creature("b", "fenix_celestial", 1), 7, true) == "exclusive")
+	local polished = Formulas.polish(wolf)
+	assert(TradeRules.getBlock(polished, 3, true) == nil and TradeRules.getBlock(polished, 3, false) == "polished")
 end)
 
 test("troca: espaço na mochila", function()
@@ -1199,6 +1202,51 @@ end)
 
 test("troca: limites da configuração", function()
 	assert(TradeConfig.maxOffer == 6 and TradeConfig.countdownSeconds == 5 and TradeConfig.regionsAhead == 1)
+end)
+
+test("polir: sobe um nível de cada vez até o último e nunca muda o resto", function()
+	local creature = { kind = "creature", id = "a", creatureId = "lobo", regionId = 1, rarity = "Comum", modifier = "Dourado", quality = "Normal", slot = 2 }
+	local steps, last = 0, 0
+	while true do
+		local result, price = Formulas.polish(creature)
+		if not result then
+			break
+		end
+		assert(price > last and result.polished and result.id == "a" and result.slot == 2 and result.modifier == "Dourado")
+		assert(
+			Formulas.incomePerSecond(1, "Comum", "Nenhum", result.quality) > Formulas.incomePerSecond(1, "Comum", "Nenhum", creature.quality)
+		)
+		creature, last, steps = result, price, steps + 1
+	end
+	assert(steps == #EggConfig.qualities - 1 and creature.quality == EggConfig.qualities[#EggConfig.qualities].id)
+	assert(Formulas.polish({ creatureId = "fenix_celestial", quality = "Normal" }) == nil)
+end)
+
+test("acelerar ovo: mais tempo custa mais, e nunca menos que o mínimo", function()
+	local last = 0
+	for _, seconds in { 1, 60, 600, 3600, 3 * 3600 } do
+		local price = Formulas.hurryPrice(seconds)
+		assert(price >= last and price >= 2, tostring(price))
+		last = price
+	end
+	assert(last > 100 and last < 200, tostring(last))
+end)
+
+test("pacote da região: um por região, da mais distante para a primeira", function()
+	assert(Formulas.nextRegionPack({}, 3) == 3)
+	assert(Formulas.nextRegionPack({ ["3"] = true }, 3) == 2)
+	assert(Formulas.nextRegionPack({ ["1"] = true, ["2"] = true, ["3"] = true }, 3) == nil)
+	assert(#StoreConfig.regionPack.diamonds == #RegionConfig)
+	local weak, strong = Formulas.regionPack(3, 0, 0, 1, 1), Formulas.regionPack(3, 1e9, 1e9, 1, 1)
+	assert(weak.money > 0 and weak.velocidade > 0 and strong.money > weak.money)
+	assert(Formulas.regionPack(3, 0, 0, 2, 1).money == weak.money * 2)
+end)
+
+test("festa do servidor soma com o 2x do jogador", function()
+	local party = { endsAt = 100, giverId = 1, giverName = "a" }
+	assert(Formulas.boostMultiplier(nil, nil, 50) == 1 and Formulas.boostMultiplier(100, nil, 50) == 2)
+	assert(Formulas.boostMultiplier(nil, party, 50) == 2 and Formulas.boostMultiplier(100, party, 50) == 3)
+	assert(Formulas.boostMultiplier(100, party, 100) == 1)
 end)
 
 print(`{passed} passaram, {failed} falharam`)

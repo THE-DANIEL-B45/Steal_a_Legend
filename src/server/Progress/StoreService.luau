@@ -1,5 +1,5 @@
 --!strict
--- Compras com Robux. Único dono de receipts e starterPack.
+-- Compras com Robux. Único dono de receipts, starterPack e regionPacks.
 --
 -- Passes: a posse é sempre perguntada ao Roblox e nunca vai para o save.
 -- Produtos: o recibo só é confirmado depois que a entrega está salva. Se algo falhar antes disso,
@@ -11,8 +11,10 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage.Shared
 local Contracts = require(script.Parent.Parent.Contracts)
+local Formulas = require(Shared.Formulas)
 local Remotes = require(Shared.Remotes)
 local StoreConfig = require(Shared.Config.StoreConfig)
+local Types = require(Shared.Types)
 local showVipTag = require(script.Parent.VipTag)
 
 local CHECK_ATTEMPTS = 3
@@ -77,7 +79,7 @@ local function checkAll(player: Player)
 	for _, pass in StoreConfig.passes do
 		task.spawn(function()
 			local state = states[player]
-			if isTest() then
+			if isTest() or pass.id == 0 then
 				apply(player, pass.key, false)
 			elseif state and not state.owned[pass.key] then
 				check(player, pass, CHECK_ATTEMPTS, false)
@@ -103,15 +105,23 @@ local function findProduct(id: number): StoreConfig.Product?
 	return nil
 end
 
+-- Entrega o conteúdo. Sem yield: o save leva a entrega e o recibo juntos.
+local function give(player: Player, data: Types.PlayerData, product: StoreConfig.Product)
+	if not product.regionPack then
+		services.RewardService.givePrize(player, product.prize)
+		data.starterPack = data.starterPack or product.once == true
+		return
+	end
+	-- Com todos já comprados, um recibo atrasado ainda entrega o da região mais distante.
+	local regionId = Formulas.nextRegionPack(data.regionPacks, data.regionReached) or data.regionReached
+	services.RewardService.giveRegionPack(player, regionId)
+	data.regionPacks[tostring(regionId)] = true
+end
+
 type Receipt = { PlayerId: number, ProductId: number, PurchaseId: string }
 
 -- Devolve true só com a compra entregue e salva.
-local function deliver(receipt: Receipt): boolean
-	local product = findProduct(receipt.ProductId)
-	if not product then
-		warn(`[StoreService] produto desconhecido: {receipt.ProductId}`)
-		return false
-	end
+local function deliver(receipt: Receipt, product: StoreConfig.Product): boolean
 	local player = Players:GetPlayerByUserId(receipt.PlayerId)
 	if not player then
 		return false
@@ -134,13 +144,10 @@ local function deliver(receipt: Receipt): boolean
 			notify(player, "Modo de teste: sua compra chega quando você entrar de novo no jogo.")
 			return false
 		end
-		services.RewardService.givePrize(player, product.prize)
+		give(player, data, product)
 		table.insert(data.receipts, receipt.PurchaseId)
 		if #data.receipts > StoreConfig.receiptsKept then
 			table.remove(data.receipts, 1)
-		end
-		if product.once then
-			data.starterPack = true
 		end
 		Remotes.event("Purchased"):FireClient(player)
 		services.DataService.markChanged(player)
@@ -148,14 +155,23 @@ local function deliver(receipt: Receipt): boolean
 	return services.DataService.save(player)
 end
 
-local function processReceipt(receipt: Receipt): Enum.ProductPurchaseDecision
-	local ok, delivered = pcall(deliver, receipt)
+local function process(receipt: Receipt, product: StoreConfig.Product): Enum.ProductPurchaseDecision
+	local ok, delivered = pcall(deliver, receipt, product)
 	if not ok then
 		warn(`[StoreService] erro na compra {receipt.PurchaseId}: {delivered}`)
 	end
 	return if ok and delivered
 		then Enum.ProductPurchaseDecision.PurchaseGranted
 		else Enum.ProductPurchaseDecision.NotProcessedYet
+end
+
+local function processReceipt(receipt: Receipt): Enum.ProductPurchaseDecision
+	local product = findProduct(receipt.ProductId)
+	if not product then
+		warn(`[StoreService] produto desconhecido: {receipt.ProductId}`)
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	return process(receipt, product)
 end
 
 function StoreService.init(given: Contracts.Services)
@@ -168,6 +184,9 @@ function StoreService.start()
 	MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player: Player, passId: number, bought: boolean)
 		for _, pass in StoreConfig.passes do
 			if bought and pass.id == passId and check(player, pass, PURCHASE_ATTEMPTS, true) then
+				if pass.key == "fastHatch" then
+					services.TempleService.shortenEggs(player) -- os que já estão chocando também
+				end
 				notify(player, `{pass.name}: compra ativada. Obrigado!`)
 				Remotes.event("Purchased"):FireClient(player)
 			end
@@ -248,7 +267,7 @@ end
 function StoreService.buyForTest(player: Player, key: string, purchaseId: string): string
 	for _, product in StoreConfig.products do
 		if product.key == key then
-			return processReceipt({ PlayerId = player.UserId, ProductId = product.id, PurchaseId = purchaseId }).Name
+			return process({ PlayerId = player.UserId, ProductId = product.id, PurchaseId = purchaseId }, product).Name
 		end
 	end
 	error(`produto desconhecido: {key}`)

@@ -83,6 +83,7 @@ export type TempleService = Service & {
 	lendExclusive: (player: Player, creatureId: string) -> (), -- vai para a mochila sem janela nem Índice; addExclusive depois a torna dele
 	takeCreature: (player: Player, creatureId: string) -> (), -- some da mochila ou do slot
 	finishTrade: (player: Player, committed: boolean) -> (), -- encerra pendingTrade; true = entrega e recebe as criaturas
+	shortenEggs: (player: Player) -> (), -- comprou o passe Choco Rápido: corta o que falta aos ovos dos slots
 	refreshSlots: (player: Player) -> (), -- após mudar o passe de slots; o que não cabe vai para a mochila
 	hatchReady: (player: Player, slot: number?) -> (), -- choca os ovos prontos, ou só o do slot, sem o jogador interagir
 }
@@ -160,6 +161,8 @@ export type RewardService = Service & {
 	giveVelocidade: (player: Player, seconds: number) -> number,
 	-- Entrega e avisa, sem conferir nada; devolve o texto.
 	givePrize: (player: Player, prize: Types.Prize) -> string,
+	getRegionPack: (player: Player, regionId: number) -> Types.RegionPack,
+	giveRegionPack: (player: Player, regionId: number) -> (),
 	-- Os segundos são do ganho típico da região do caixote. Não avisa: devolve as quantidades, que saltam do caixote na tela.
 	giveCratePrize: (player: Player, prize: Types.Prize, regionId: number) -> Types.Gains,
 	-- Resgate pelo jogador: confere tutorial e espaço, e entrega tudo ou nada. `markClaimed` roda antes da entrega, para nunca pagar duas vezes.
@@ -169,6 +172,8 @@ export type RewardService = Service & {
 -- Bônus temporário de dinheiro e Velocidade. Não aumenta os prêmios.
 export type BoostService = Service & {
 	add: (player: Player, seconds: number) -> (),
+	addParty: (player: Player, seconds: number) -> (), -- Festa do Servidor, dada por esse jogador
+	getParty: () -> Types.Party?,
 	getEndsAt: (player: Player) -> number?,
 	getMultiplier: (player: Player) -> number, -- 1 sem bônus
 }
@@ -212,6 +217,9 @@ export type DiamondService = Service & {
 export type AmuletService = Service & {
 	getMultiplier: (player: Player, kind: "money" | "treadmill") -> number, -- 1 sem amuleto
 }
+
+-- Rastros comprados com diamantes. Só atende o cliente.
+export type TrailService = Service
 
 export type PlaytimeService = Service & {
 	getStartedAt: (player: Player) -> number?,
@@ -270,6 +278,7 @@ export type Services = {
 	DiamondService: DiamondService,
 	AmuletService: AmuletService,
 	StoreService: StoreService,
+	TrailService: TrailService,
 	PlaytimeService: PlaytimeService,
 	DailyService: DailyService,
 	OfflineService: OfflineService,

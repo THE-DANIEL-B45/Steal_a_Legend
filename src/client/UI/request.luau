@@ -6,6 +6,7 @@ local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local Types = require(ReplicatedStorage.Shared.Types)
 
 local GameSounds = require(script.Parent:WaitForChild("GameSounds"))
+local NotEnough = require(script.Parent:WaitForChild("NotEnough"))
 local Toast = require(script.Parent.Toast)
 
 -- SoundConfig.sounds. A fusão toca os dela em FusionShow.
@@ -18,6 +19,9 @@ local SOUNDS: { [string]: string } = {
 	ClaimRegion = "claim",
 	ClaimAllDiscoveries = "claim",
 	BuyAmulet = "purchase",
+	BuyTrail = "purchase",
+	EquipTrail = "claim",
+	HurryEgg = "purchase",
 	BuySlots = "upgrade",
 	BuyTreadmill = "upgrade",
 	SellItem = "sell",
@@ -33,7 +37,9 @@ local function request(name: string, ...: any): boolean
 		Toast.show("Não foi possível falar com o servidor. Tente de novo.")
 		return false
 	end
-	if not result.ok and result.message then
+	if result.missing then
+		NotEnough.show(result.missing.kind, result.missing.amount)
+	elseif not result.ok and result.message then
 		Toast.show(result.message)
 	end
 	if result.ok and SOUNDS[name] then

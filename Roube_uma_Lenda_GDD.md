@@ -88,7 +88,7 @@ O comprimento do corredor e o movimento de cada Velocidade devem ser calibrados 
 - Ao entrar na zona segura, o ovo vai para o **inventário padrão do Roblox** (a mochila). Não existe uma tela de inventário própria.
 - **Barra de itens:** fica embaixo, no lugar da do Roblox. Cada item mostra a sua foto na cor da raridade, e o nome aparece ao pegá-lo na mão. O que não cabe fica em uma grade, aberta pelo botão "+N".
 - Para usar um ovo ou uma criatura do inventário, o jogador o equipa na mão e chega perto de um slot do templo. Aparece a opção de **colocar**, se o slot estiver vazio, ou de **substituir**, se houver uma criatura nele. Colocar é um toque; substituir e guardar exigem **segurar o botão**. Um ovo que ainda está chocando não pode ser substituído.
-- **Teclas no slot:** cada tecla faz sempre a mesma coisa, porque muitas crianças não leem o aviso. **E** = colocar, substituir ou, com a mão vazia, guardar a criatura na mochila. **F** = seguir ou parar de seguir, e chocar quando o ovo está pronto.
+- **Teclas no slot:** cada tecla faz sempre a mesma coisa, porque muitas crianças não leem o aviso. **E** = o item do slot: colocar, rachar o ovo quando está pronto, substituir ou, com a mão vazia, guardar a criatura na mochila. **F** = seguir ou parar de seguir.
 - Os ovos só reaparecem quando cai a noite.
 
 ### Raridades
@@ -172,12 +172,23 @@ Renda na região 1, com qualidade Normal (multiplicar pela qualidade, e por 5 a 
 A base de cada bioma é **5 vezes** a do anterior, começando em 10/s **[TESTAR]**. Os multiplicadores são os mesmos em todos.
 
 ### Chocar
+
 1. O ovo fica no slot durante o tempo de choque.
 2. Quando pronto, um **"Pronto!"** grande pulsa em cima dele, e o jogador precisa ir até ele e interagir.
-3. A criatura salta do slot e gira, enquanto a **chance dela** sobe de "1 em 1" até o valor real, ainda sem a qualidade.
+3. O ovo racha (abaixo), e a criatura salta do slot e gira, enquanto a **chance dela** sobe de "1 em 1" até o valor real, ainda sem a qualidade.
 4. A câmera dá zoom na criatura e uma **roleta de qualidade** aparece ao lado, com uma ilustração por qualidade (ruínas, louros, nuvens, asas douradas e cristais) e o multiplicador da renda. Dá para pular. Uma moldura dourada fica aberta enquanto a roleta gira e fecha de uma vez na qualidade sorteada, com um "tchim". O resultado mostra a chance da qualidade e tem anéis, confetes e um elogio, maiores nas qualidades raras.
 5. A criatura volta para o slot. Só quem chocou vê a revelação.
 6. Se for nova, a criatura entra no Índice e libera uma recompensa, resgatada na tela do Índice.
+
+**O ovo racha** antes de a criatura sair, com uma animação por raridade, igual em todas as regiões e cada uma mais absurda que a anterior **[TESTAR]**:
+- **Comum:** três bicadas de dentro, a tampa cai e a casca desmorona.
+- **Incomum:** quica cada vez mais alto, a tampa estoura como uma rolha e a casca abre em pétalas.
+- **Raro:** gira como um pião, e a casca se desenrola em um redemoinho.
+- **Épico:** raios abrem a casca no ar, um buraco negro suga tudo e tudo volta em uma explosão.
+- **Lendário:** vira ouro, solta feixes de sol, é atingido por três raios do céu e termina em fogos de artifício.
+- **Mítico:** três batidas de coração, a explosão congela no ar, os pedaços viram uma fênix, que bate as asas, se fecha e explode.
+
+A animação nunca dá pista da criatura nem da qualidade.
 
 Todas as chances (raridade, modificador e qualidade) ficam visíveis em uma tela de probabilidades.
 
@@ -322,7 +333,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - O dinheiro é coletado no botão verde da base. Em cima dele, o dono vê o dinheiro, o multiplicador e os diamantes que esperam.
 - **Coleta Automática:** com esse passe, dinheiro e diamantes vão direto para o jogador, onde ele estiver. O botão fica azul e mostra a renda. Quem não tem o passe vê uma plaquinha de compra ao lado do botão. No tutorial, só começa a valer depois do passo de coletar.
 - Criaturas no inventário não geram dinheiro e podem ser vendidas na loja do spawn por 5x o valor que ela gera por segundo.
-- A loja do spawn tem as abas **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação. As criaturas **exclusivas** da loja de Robux podem ficar na mochila e aparecem ali, mas com o aviso "Exclusiva: não pode ser vendida" no lugar do preço.
+- A loja do spawn tem as abas **Vender** e **Comprar** (rastros). Em Vender, há **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação. As criaturas **exclusivas** da loja de Robux podem ficar na mochila e aparecem ali, mas com o aviso "Exclusiva: não pode ser vendida" no lugar do preço.
 
 ### Substituição
 Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior para o inventário. Se ela estiver seguindo o jogador, deixa de seguir.
@@ -541,9 +552,15 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 | +2 Slots | Passe | 149 | Dois slots além dos comprados com dinheiro. |
 | Coleta Automática | Passe | 49 **[TESTAR]** | Dinheiro e diamantes coletados sozinhos. Também à venda na plaquinha ao lado do botão. |
 | Pacote Inicial | Uma vez por jogador | 99 | Fênix Celestial, 5 minutos de renda em dinheiro e 10 minutos de 2x. |
-| Dinheiro | Pacotes | 49 / 99 / 199 | 30 minutos, 1 hora ou 3 horas da renda do jogador. |
-| 2x por 30 minutos | Pacote | 39 | Dobra dinheiro e Velocidade. Só corre com o jogador no jogo. |
-| Diamantes | Pacotes | 49 / 99 / 199 | 120, 300 ou 750 diamantes. |
+| Choco Rápido | Passe | 199 | Todos os ovos chocam na metade do tempo. |
+| Pacote da Região | Uma vez por região alcançada | 149 | Dinheiro, Velocidade e diamantes em boa quantidade para aquela região. |
+| Dinheiro | Pacotes | 9 / 49 / 99 / 199 / 399 / 799 | 5 min, 30 min, 70 min, 3 h, 7 h ou 16 h da renda do jogador. |
+| Diamantes | Pacotes | 9 / 49 / 99 / 199 / 399 / 799 | 20, 120, 300, 750, 1.700 ou 3.800 diamantes. |
+| Velocidade | Pacotes | 19 / 49 / 99 | 10, 30 ou 70 minutos de esteira. |
+| 2x por 10 ou 30 minutos | Pacote | 15 / 39 | Dobra dinheiro e Velocidade. Só corre com o jogador no jogo. |
+| Festa do Servidor | Pacote | 79 / 179 | 2x dinheiro e Velocidade para todos por 15 ou 45 minutos, com a foto e o nome de quem deu. |
+
+**Diamantes servem para:** amuletos; **polir** uma criatura na máquina de fusão (sobe um nível de qualidade, sempre com sucesso; exclusivas não); **acelerar** um ovo no slot, pelo tempo que falta; e **rastros**, só visuais, na aba Comprar da loja do spawn. Uma criatura polida não pode ser trocada se o país de um dos dois jogadores não permite trocar itens pagos. Quando falta dinheiro ou diamante, um aviso mostra quanto falta e leva à loja.
 
 - **Fênix Celestial:** exclusiva do Pacote Inicial. Branca e dourada, com asas brilhantes e uma coroa de luz, e deixa um rastro de fogo por onde passa. Vem sempre Perfeita e rende **$500/s**, tudo mostrado antes da compra. Não sai de ovos, não pode ser vendida, não conta para a "região mais distante" dos prêmios e tem uma seção própria no Índice.
 - **Cervo Celestial, da deusa Ártemis:** exclusivo do passe 2x Dinheiro, de bônus, sem aumentar o preço. Branco, com chifres de cristal verde, estrelas nas pontas e folhas no corpo. Impõe respeito pelo poder e pela luz, nunca pelo medo. Como toda exclusiva, não pode ser vendido, trocado nem fundido. Vem Perfeito, rende **$750/s** e dá x2.2 de Velocidade **[TESTAR]**. O modelo do jogo é provisório, até o da artista.
@@ -650,7 +667,7 @@ Toda ação precisa de uma reação visual e sonora.
 | Guardião acorda | Rugido, tremor de câmera e música de perseguição |
 | Ser derrubado | Som de pancada, vibração e contador sobre o ovo |
 | Chegar à zona segura | Fanfarra curta |
-| Chocar | Rachaduras, explosão de partículas e roleta |
+| Chocar | O ovo racha de um jeito diferente em cada raridade, com som de casca e um "plim"; depois, a criatura e a roleta |
 | Coletar dinheiro | Moedas voando e número na tela |
 | Noite | Sino, escurecimento e paredão |
 | Parry | O jogador cruza o bastão na frente do rosto, com as duas mãos, sem parar de correr; bolha azul em volta. Ao defender, o corpo recua e empurra de volta, com brilho dourado, faíscas e som de metal |

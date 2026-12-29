@@ -8,17 +8,21 @@ local RunService = game:GetService("RunService")
 local FUNCTIONS = {
 	"PlaceItem", -- TempleService (slot: number) usa o item equipado na mão
 	"HatchEgg", -- TempleService (slot: number)
+	"HurryEgg", -- TempleService (slot: number) gasta diamantes para o ovo ficar pronto agora
 	"SetFollower", -- TempleService (itemId: string?) nil = nenhum
 	"StoreCreature", -- TempleService (itemId: string) tira do slot e devolve à mochila
 	"EquipBest", -- TempleService () maiores rendas nos slots
 	"FollowBest", -- TempleService () Formulas.bestFollower; se ela está na mochila, vai para um slot
 	"SellItem", -- TempleService (itemId: string) ovo ou criatura da mochila
 	"FuseCreatures", -- TempleService (firstId: string, secondId: string) da mochila ou dos slots
+	"PolishCreature", -- TempleService (itemId: string) sobe a qualidade com diamantes; a criatura ganha outro id
 	"BuySlots", -- TempleService ()
 	"BuyTreadmill", -- SpeedService ()
 	"Rebirth", -- RebirthService ()
 	"BuyAmulet", -- AmuletService (id: string) AmuletConfig
 	"EquipAmulet", -- AmuletService (id: string) o que já está equipado é tirado
+	"BuyTrail", -- TrailService (id: string) TrailConfig
+	"EquipTrail", -- TrailService (id: string) o que já está equipado é tirado
 	"HitBeat", -- SpeedService (hit: RhythmMath.Hit) toque no jogo de ritmo da esteira; devolve também `meter`
 	"SwingBat", -- CombatService ()
 	"HitWithBat", -- CombatService (userId: number) quem o arco do último golpe tocou na tela de quem bate
@@ -63,6 +67,7 @@ local EVENTS = {
 	"Notify", -- (message: string)
 	"CratePrize", -- (position: Vector3, regionId: number, gains: Types.Gains) o caixote quebrou e o jogador ganhou
 	"CrateTooStrong", -- (creatureId: string, modifier: string) a seguidora é de uma região anterior à do caixote
+	"PartyStarted", -- (giverId: number, giverName: string, seconds: number) Festa do Servidor
 	"Purchased", -- () compra com Robux entregue; só para o som
 	"DeerScene", -- (kind: "arrive" | "leave") começa a cena do Cervo Celestial; o cliente responde com FinishDeerScene
 	"EventChanged", -- (status: Types.EventStatus)

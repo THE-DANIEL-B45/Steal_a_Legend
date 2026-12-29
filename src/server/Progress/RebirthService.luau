@@ -34,7 +34,7 @@ local function rebirth(player: Player): Types.Result
 	if not nextRebirth then
 		return fail("Você já fez todos os rebirths.")
 	elseif data.money < nextRebirth.price then
-		return fail("Dinheiro insuficiente.")
+		return { ok = false, missing = { kind = "money", amount = nextRebirth.price - data.money } }
 	end
 	-- Tudo sem yield: o save nunca pega um rebirth pela metade.
 	data.rebirths += 1

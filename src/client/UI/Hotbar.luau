@@ -15,6 +15,7 @@ local Types = require(Shared.Types)
 
 local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
+local Translate = require(script.Parent:WaitForChild("Translate"))
 local fillPhoto = require(script.Parent:WaitForChild("fillPhoto"))
 local toolPhoto = require(script.Parent:WaitForChild("toolPhoto"))
 
@@ -191,7 +192,7 @@ end
 local function showName(tool: Tool)
 	local item = getItem(tool)
 	nameLabel.Text = tool.Name
-	detailsLabel.Text = if item then ItemText.details(item) else ""
+	Translate.set(detailsLabel, if item then ItemText.details(item) else "")
 	nameLabel.Visible, detailsLabel.Visible = true, true
 	local now = os.clock()
 	nameShownAt = now

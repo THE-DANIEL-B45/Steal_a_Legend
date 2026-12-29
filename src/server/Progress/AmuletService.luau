@@ -49,7 +49,7 @@ local function buy(player: Player, id: any): Types.Result
 		return fail("Você já tem esse amuleto.")
 	end
 	if not services.DiamondService.trySpend(player, amulet.price) then
-		return fail("Diamantes insuficientes.")
+		return { ok = false, missing = { kind = "diamonds", amount = amulet.price - data.diamonds } }
 	end
 	data.amulets[amulet.id] = true
 	-- Já entra equipado se for melhor que o atual.

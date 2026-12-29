@@ -1,5 +1,6 @@
 --!strict
--- Máquina de fusão, aberta no balcão dela no spawn. Uma linha por grupo de criaturas iguais, da mochila e dos slots.
+-- Máquina de fusão, aberta no balcão dela no spawn. Fundir: uma linha por grupo de criaturas iguais, da mochila e dos
+-- slots. Polir: uma linha por criatura, que sobe um nível de qualidade por diamantes, sempre com sucesso.
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -12,8 +13,11 @@ local NameTagConfig = require(Shared.Config.NameTagConfig)
 local Types = require(Shared.Types)
 
 local FusionShow = require(script.Parent:WaitForChild("FusionShow"))
+local GameSounds = require(script.Parent:WaitForChild("GameSounds"))
 local Kit = require(script.Parent.Kit)
+local MenuFx = require(script.Parent:WaitForChild("MenuFx"))
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
+local burst = require(script.Parent:WaitForChild("burst"))
 local itemTile = require(script.Parent:WaitForChild("itemTile"))
 local listCreatures = require(script.Parent.listCreatures)
 local request = require(script.Parent.request)
@@ -24,13 +28,22 @@ local TILE = 104
 local TILE_BIG = 124 -- o resultado
 
 -- `best` e `worst` são a maior e a menor qualidade do grupo: juntá-las não gasta duas boas.
+type Mode = "fuse" | "polish"
 type Pair = { best: Types.Creature, worst: Types.Creature, result: Types.Creature, count: number, inTemple: number }
+
+local MODES: { { mode: Mode, text: string, icon: string } } = {
+	{ mode = "fuse", text = "Fundir", icon = MenuKit.icons.fusion },
+	{ mode = "polish", text = "Polir", icon = MenuKit.icons.star },
+}
 
 local Fusion = {}
 
 local window: Kit.Window
 local state: Types.PlayerState?
 local lastResult: Types.Creature?
+local mode: Mode = "fuse"
+local modeButtons: { MenuKit.Button } = {}
+local openStore: (section: string) -> ()
 local drawn = ""
 local waiting = false -- do pedido até a cena acabar; a lista só é refeita depois
 
@@ -176,13 +189,135 @@ local function drawLadder()
 	end
 end
 
+-- Clarão, anéis e brilhos sobre a criatura que acabou de ser polida.
+local function celebrate(result: Types.Creature)
+	local effects = Instance.new("Frame")
+	effects.Name = "PolishEffects"
+	effects.BackgroundTransparency = 1
+	effects.AnchorPoint = Vector2.new(0.5, 0.5)
+	effects.Position = UDim2.new(0, 116, 0, window.body.Position.Y.Offset + 14 + ROW_HEIGHT / 2)
+	effects.Size = UDim2.fromOffset(490, 570)
+	effects.ZIndex = 20
+	local scale = Instance.new("UIScale")
+	scale.Scale = 0.6
+	scale.Parent = effects
+	effects.Parent = window.body.Parent
+	burst(effects, NameTagConfig.qualities[result.quality], 2, 36)
+	GameSounds.play("hatchResult")
+	task.delay(2.5, effects.Destroy, effects)
+end
+
+local function polish(creature: Types.Creature, result: Types.Creature)
+	if waiting then
+		return
+	end
+	waiting = true
+	local ok = request("PolishCreature", creature.id)
+	waiting = false
+	drawn = ""
+	if ok then
+		lastResult = result
+		window.body.CanvasPosition = Vector2.zero
+	end
+	draw()
+	if ok and window.isOpen() then
+		celebrate(result)
+	end
+end
+
+local function drawPolish(creature: Types.Creature, result: Types.Creature, price: number, diamonds: number)
+	local page, width = Kit.page(window, ROW_HEIGHT)
+	local plate = MenuKit.plate(page, { size = Vector2.new(width, ROW_HEIGHT), theme = "slate" })
+	drawCreature(plate, creature, 22, TILE)
+	MenuKit.image(plate, MenuKit.icons.arrow, { size = Vector2.new(74, 74), at = Vector2.new(150, 34) })
+	drawCreature(plate, result, 246, TILE_BIG)
+	MenuKit.sparkles(plate, Vector2.new(246 + TILE_BIG / 2, 12 + TILE_BIG / 2), 66)
+	MenuKit.text(plate, ItemText.title(result), {
+		size = Vector2.new(width - 412, 40),
+		at = Vector2.new(400, 10),
+		max = 32,
+		colors = NameTagConfig.rarities[ItemText.rarity(result.creatureId, result.rarity)],
+	})
+	local more = getIncome(result) / getIncome(creature)
+	MenuKit.text(plate, `Rende {Format.gain(more * 100 - 100)}% a mais` .. (if creature.slot then " (no templo)" else ""), {
+		size = Vector2.new(width - 412, 28),
+		at = Vector2.new(400, 52),
+		max = 22,
+		color = MenuKit.colors.money,
+	})
+	local button = MenuKit.confirmButton(plate, {
+		name = "Polish",
+		size = Vector2.new(width - 452, 72),
+		at = Vector2.new(420, 96),
+		theme = if diamonds >= price then "green" else "gray",
+		text = Format.number(price),
+		icon = MenuKit.icons.diamond,
+		max = 38,
+		onActivated = function()
+			polish(creature, result)
+		end,
+	})
+	MenuFx.gleam(button.frame, 12, 3)
+end
+
+local function drawPolishList(current: Types.PlayerState)
+	local top, width = Kit.page(window, 56)
+	MenuKit.text(top, "Sobe um nível de qualidade. Sempre dá certo!", {
+		size = Vector2.new(width - 290, 44),
+		at = Vector2.new(8, 6),
+		max = 26,
+		color = MenuKit.colors.gold,
+		align = Enum.TextXAlignment.Left,
+	})
+	MenuKit.chip(top, Format.number(current.diamonds), {
+		size = Vector2.new(190, 50),
+		at = Vector2.new(width - 256, 3),
+		theme = "night",
+		icon = MenuKit.icons.diamond,
+		max = 30,
+	})
+	MenuKit.button(top, {
+		name = "BuyDiamonds",
+		size = Vector2.new(56, 52),
+		at = Vector2.new(width - 60, 2),
+		theme = "green",
+		text = "+",
+		max = 42,
+		onActivated = function()
+			openStore("diamonds")
+		end,
+	})
+	local found = false
+	for _, creature in listCreatures(current) do
+		local result, price = Formulas.polish(creature)
+		if result then
+			found = true
+			drawPolish(creature, result, price, current.diamonds)
+		end
+	end
+	if not found then
+		local page = Kit.page(window, 200)
+		MenuKit.image(page, MenuKit.icons.star, { size = Vector2.new(120, 120), at = Vector2.new(width / 2 - 60, 10) })
+		MenuKit.text(page, "Nenhuma criatura para polir.", { size = Vector2.new(width, 50), at = Vector2.new(0, 140), max = 38 })
+	end
+end
+
 function draw()
 	local current = state
 	if not current or waiting or not window.isOpen() then
 		return
 	end
-	local found = listPairs(current)
-	local ids = { "aberta" }
+	for index, entry in MODES do
+		modeButtons[index].set(entry.text, if entry.mode == mode then "orange" else "slate", entry.mode ~= mode, entry.icon)
+	end
+	local found = if mode == "fuse" then listPairs(current) else {}
+	local ids = { mode :: string }
+	if mode == "polish" then
+		table.insert(ids, tostring(current.diamonds))
+		for _, creature in listCreatures(current) do
+			table.insert(ids, `{creature.id}{creature.slot}`)
+		end
+	end
 	for _, pair in found do
 		table.insert(ids, `{pair.best.id}+{pair.worst.id}+{pair.count}+{pair.inTemple}`)
 	end
@@ -197,14 +332,22 @@ function draw()
 		local page, width = Kit.page(window, ROW_HEIGHT)
 		local plate = MenuKit.plate(page, { size = Vector2.new(width, ROW_HEIGHT), theme = "cosmic", rays = true })
 		drawCreature(plate, lastResult, 40, TILE_BIG)
-		MenuKit.text(plate, "NOVA CRIATURA!", { size = Vector2.new(width - 220, 60), at = Vector2.new(200, 24), max = 48 })
-		MenuKit.text(plate, `{ItemText.title(lastResult)} está na sua mão`, {
+		MenuFx.gleam(plate, 12, 2)
+		MenuFx.edge(plate, 12, MenuKit.colors.gold, 2.6)
+		MenuKit.text(plate, if mode == "fuse" then "NOVA CRIATURA!" else "BRILHANDO!", { size = Vector2.new(width - 220, 60), at = Vector2.new(200, 24), max = 48 })
+		MenuKit.text(plate, if mode == "fuse" then `{ItemText.title(lastResult)} está na sua mão` else ItemText.title(lastResult), {
 			size = Vector2.new(width - 220, 44),
 			at = Vector2.new(200, 90),
 			max = 32,
 			color = MenuKit.colors.gold,
 		})
 	end
+	if mode == "polish" then
+		drawPolishList(current)
+		return
+	end
+	local hint, hintWidth = Kit.page(window, 30)
+	MenuKit.text(hint, "2 iguais viram 1 melhor. É grátis!", { size = Vector2.new(hintWidth, 30), max = 26 })
 	drawLadder()
 	if #found == 0 then
 		local page, width = Kit.page(window, 230)
@@ -220,7 +363,9 @@ function draw()
 	end
 end
 
-function Fusion.start()
+-- `open` abre a loja de Robux em uma seção.
+function Fusion.start(open: (section: string) -> ())
+	openStore = open
 	window = Kit.window("Fusão", {
 		maxSize = SIZE,
 		icon = MenuKit.icons.fusion,
@@ -229,12 +374,23 @@ function Fusion.start()
 		scroll = true,
 		onClose = FusionShow.cancel,
 	})
-	MenuKit.text(window.header, "2 iguais viram 1 melhor. É grátis!", {
-		size = Vector2.new(430, 40),
-		at = Vector2.new(SIZE.X - 524, 22),
-		max = 26,
-		align = Enum.TextXAlignment.Right,
-	})
+	for index, entry in MODES do
+		modeButtons[index] = MenuKit.button(window.header, {
+			name = entry.text,
+			size = Vector2.new(200, 56),
+			at = Vector2.new(SIZE.X - 94 - (#MODES - index + 1) * 210, 13),
+			theme = "slate",
+			text = entry.text,
+			icon = entry.icon,
+			max = 28,
+			onActivated = function()
+				mode = entry.mode
+				lastResult = nil
+				window.body.CanvasPosition = Vector2.zero
+				draw()
+			end,
+		})
+	end
 	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)
 		if prompt.Name == "FusionPrompt" then
 			lastResult = nil

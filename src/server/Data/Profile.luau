@@ -95,6 +95,11 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 	[12] = function(data)
 		data.deer = { stage = "waiting", seconds = 0 }
 	end,
+	-- 14: pacotes das regiões e rastros.
+	[13] = function(data)
+		data.regionPacks = {}
+		data.trails = {}
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -134,6 +139,9 @@ function Profile.new(): Types.PlayerData
 		lastSeenAt = nil,
 		receipts = {},
 		starterPack = false,
+		regionPacks = {},
+		trails = {},
+		equippedTrail = nil,
 		diamonds = 0,
 		pendingDiamonds = 0,
 		amulets = {},
@@ -201,6 +209,7 @@ local function readItem(id: any, raw: any): Types.Item?
 			modifier = raw.modifier,
 			quality = raw.quality,
 			slot = raw.slot,
+			polished = if raw.polished == true then true else nil,
 		}
 	end
 	return nil
@@ -254,6 +263,11 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 		table.insert(data.receipts, tostring(id))
 	end
 	data.starterPack = raw.starterPack == true
+	data.regionPacks = readSet(raw.regionPacks)
+	data.trails = readSet(raw.trails)
+	if type(raw.equippedTrail) == "string" and data.trails[raw.equippedTrail] then
+		data.equippedTrail = raw.equippedTrail
+	end
 	data.diamonds = amountOr(raw.diamonds, 0)
 	data.pendingDiamonds = amountOr(raw.pendingDiamonds, 0)
 	data.amulets = readSet(raw.amulets)

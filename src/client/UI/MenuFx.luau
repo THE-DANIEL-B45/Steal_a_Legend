@@ -5,12 +5,14 @@ local RunService = game:GetService("RunService")
 
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 local StudUI = require(script.Parent:WaitForChild("StudUI"))
+local Translate = require(script.Parent:WaitForChild("Translate"))
 
 local rgb = Color3.fromRGB
 local WHITE = Color3.new(1, 1, 1)
 local VISIBLE_CHECK_SECONDS = 0.2
 local LETTER_WIDTH, SPACE_WIDTH = 0.68, 0.28 -- em relação ao tamanho da letra
 local WAVE_PIXELS = 0.07 -- altura da onda, em relação ao tamanho da letra
+local JOINED = "[\216-\219\224]" -- primeiro byte das letras árabes, hindis e tailandesas em UTF-8
 local GLOW_RINGS = 14 -- muitos e fracos, para não se ver o degrau
 
 export type WaveOptions = MenuKit.Place & {
@@ -84,10 +86,13 @@ function MenuFx.gleam(parent: GuiObject, corner: number, every: number, offset: 
 	band.Rotation = 20
 	band.Transparency = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 1),
-		NumberSequenceKeypoint.new(0.4, 1),
-		NumberSequenceKeypoint.new(0.47, 0.5),
-		NumberSequenceKeypoint.new(0.53, 0.5),
-		NumberSequenceKeypoint.new(0.6, 1),
+		NumberSequenceKeypoint.new(0.36, 1),
+		NumberSequenceKeypoint.new(0.42, 0.38),
+		NumberSequenceKeypoint.new(0.5, 0.38),
+		NumberSequenceKeypoint.new(0.54, 1),
+		NumberSequenceKeypoint.new(0.58, 0.55), -- um segundo risco, mais fino
+		NumberSequenceKeypoint.new(0.61, 0.55),
+		NumberSequenceKeypoint.new(0.64, 1),
 		NumberSequenceKeypoint.new(1, 1),
 	})
 	band.Offset = Vector2.new(-1, 0)
@@ -98,6 +103,51 @@ function MenuFx.gleam(parent: GuiObject, corner: number, every: number, offset: 
 		band.Offset = Vector2.new(math.min(progress, 1) * 2 - 1, 0)
 	end)
 	return shine
+end
+
+-- Uma luz que corre pela borda da peça, por dentro do contorno.
+function MenuFx.edge(parent: GuiObject, corner: number, color: Color3, seconds: number, offset: number?): Frame
+	local frame = Instance.new("Frame")
+	frame.Name = "Edge"
+	frame.BackgroundTransparency = 1
+	frame.Position = UDim2.fromOffset(3, 3)
+	frame.Size = UDim2.new(1, -6, 1, -6)
+	frame.ZIndex = 7
+	MenuKit.corner(frame, math.max(corner - 3, 0))
+	local stroke = MenuKit.stroke(frame, WHITE, 4)
+	local light = Instance.new("UIGradient")
+	light.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, color),
+		ColorSequenceKeypoint.new(0.5, WHITE),
+		ColorSequenceKeypoint.new(1, color),
+	})
+	light.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.75),
+		NumberSequenceKeypoint.new(0.3, 0.6),
+		NumberSequenceKeypoint.new(0.5, 0),
+		NumberSequenceKeypoint.new(0.7, 0.6),
+		NumberSequenceKeypoint.new(1, 0.75),
+	})
+	light.Parent = stroke
+	frame.Parent = parent
+	animate(frame, function(now)
+		light.Rotation = ((now + (offset or 0)) / seconds * 360) % 360
+	end)
+	return frame
+end
+
+-- Cores que correm por um texto que muda, como um valor. Para um texto fixo, `wave`.
+function MenuFx.flowText(label: TextLabel, colors: { Color3 })
+	local gradient = label:FindFirstChildOfClass("UIGradient") or Instance.new("UIGradient")
+	gradient.Rotation = 0
+	gradient.Parent = label
+	animate(label, function(now)
+		local keys = {}
+		for index = 0, 4 do
+			table.insert(keys, ColorSequenceKeypoint.new(index / 4, sample(colors, index * 0.2 - now * 0.45)))
+		end
+		gradient.Color = ColorSequence.new(keys)
+	end)
 end
 
 -- Raios girando e um clarão que respira, com o centro em `center`: ponha a foto em cima.
@@ -137,16 +187,27 @@ function MenuFx.halo(parent: GuiObject, center: Vector2, radius: number, color: 
 	end)
 end
 
--- Texto letra por letra, em onda. O contorno fica em uma camada de baixo, para não cortar a letra vizinha.
-function MenuFx.wave(parent: Instance, text: string, options: WaveOptions): Frame
-	local units = 0
-	local letters: { string } = {}
-	for _, code in utf8.codes(text) do
-		local letter = utf8.char(code)
-		table.insert(letters, letter)
-		units += if letter == " " then SPACE_WIDTH else LETTER_WIDTH
+-- Um acento separado fica com a letra dele; nas escritas que ligam as letras, como a árabe, cada palavra fica inteira.
+local function splitLetters(text: string): { string }
+	local letters = {}
+	if string.find(text, JOINED) then
+		for index, word in string.split(text, " ") do
+			if index > 1 then
+				table.insert(letters, " ")
+			end
+			table.insert(letters, word)
+		end
+		return letters
 	end
-	local textSize = math.floor(math.min(options.max, options.size.X / units))
+	for first, last in utf8.graphemes(text) do
+		table.insert(letters, string.sub(text, first, last))
+	end
+	return letters
+end
+
+-- Texto letra por letra, em onda. O contorno fica em uma camada de baixo, para não cortar a letra vizinha.
+-- O Roblox não traduz letras soltas: o texto passa por Translate, e as letras são refeitas quando a tradução chega.
+function MenuFx.wave(parent: Instance, text: string, options: WaveOptions): Frame
 	local holder = Instance.new("Frame")
 	holder.Name = options.name or "Wave"
 	holder.BackgroundTransparency = 1
@@ -157,51 +218,31 @@ function MenuFx.wave(parent: Instance, text: string, options: WaveOptions): Fram
 	holder.ZIndex = options.z or 6
 
 	local labels: { { TextLabel } } = { {}, {} }
-	for layer = 1, 2 do
-		local row = Instance.new("Frame")
-		row.BackgroundTransparency = 1
-		row.Size = UDim2.fromScale(1, 1)
-		row.ZIndex = layer
-		local layout = Instance.new("UIListLayout")
-		layout.FillDirection = Enum.FillDirection.Horizontal
-		layout.HorizontalAlignment = options.align or Enum.HorizontalAlignment.Center
-		layout.VerticalAlignment = Enum.VerticalAlignment.Center
-		layout.SortOrder = Enum.SortOrder.LayoutOrder
-		layout.Parent = row
-		for index, letter in letters do
-			local slot = Instance.new("Frame")
-			slot.BackgroundTransparency = 1
-			slot.LayoutOrder = index
-			slot.Size = UDim2.fromOffset(if letter == " " then textSize * SPACE_WIDTH else 0, textSize)
-			if letter ~= " " then
-				slot.AutomaticSize = Enum.AutomaticSize.X
-				local label = Instance.new("TextLabel")
-				label.BackgroundTransparency = 1
-				label.AutomaticSize = Enum.AutomaticSize.X
-				label.Size = UDim2.fromScale(0, 1)
-				label.FontFace = StudUI.Fonts.Heavy
-				label.TextSize = textSize
-				label.Text = letter
-				label.TextColor3 = if layer == 1 then MenuKit.outline else WHITE
-				if layer == 1 then
-					local stroke = Instance.new("UIStroke")
-					stroke.Color = MenuKit.outline
-					stroke.Thickness = math.clamp(textSize / 9, 2, 5)
-					stroke.Parent = label
-				else
-					local shade = Instance.new("UIGradient")
-					shade.Color = ColorSequence.new(WHITE, rgb(240, 240, 240))
-					shade.Rotation = 90
-					shade.Parent = label
-				end
-				label.Parent = slot
-				table.insert(labels[layer], label)
-			end
-			slot.Parent = row
+	local height = 0
+	local function addLetter(slot: Frame, layer: number, letter: string, textSize: number)
+		local label = Instance.new("TextLabel")
+		label.AutoLocalize = false
+		label.BackgroundTransparency = 1
+		label.AutomaticSize = Enum.AutomaticSize.X
+		label.Size = UDim2.fromScale(0, 1)
+		label.FontFace = StudUI.Fonts.Heavy
+		label.TextSize = textSize
+		label.Text = letter
+		label.TextColor3 = if layer == 1 then MenuKit.outline else WHITE
+		if layer == 1 then
+			local stroke = Instance.new("UIStroke")
+			stroke.Color = MenuKit.outline
+			stroke.Thickness = math.clamp(textSize / 9, 2, 5)
+			stroke.Parent = label
+		else
+			local shade = Instance.new("UIGradient")
+			shade.Color = ColorSequence.new(WHITE, rgb(240, 240, 240))
+			shade.Rotation = 90
+			shade.Parent = label
 		end
-		row.Parent = holder
+		label.Parent = slot
+		table.insert(labels[layer], label)
 	end
-	local height = if options.still then 0 else textSize * WAVE_PIXELS
 	local function draw(now: number)
 		for index, label in labels[2] do
 			local position = UDim2.fromOffset(0, math.sin(now * 4 - index * 0.55) * height)
@@ -210,7 +251,53 @@ function MenuFx.wave(parent: Instance, text: string, options: WaveOptions): Fram
 			label.TextColor3 = sample(options.colors, index * 0.07 - now * 0.35)
 		end
 	end
-	draw(0)
+	local function write(shown: string)
+		holder:ClearAllChildren()
+		labels = { {}, {} }
+		local units = 0
+		local letters = splitLetters(shown)
+		for _, letter in letters do
+			units += if letter == " " then SPACE_WIDTH else LETTER_WIDTH
+		end
+		local textSize = math.floor(math.min(options.max, options.size.X / units))
+		height = if options.still then 0 else textSize * WAVE_PIXELS
+		for layer = 1, 2 do
+			local row = Instance.new("Frame")
+			row.BackgroundTransparency = 1
+			row.Size = UDim2.fromScale(1, 1)
+			row.ZIndex = layer
+			local layout = Instance.new("UIListLayout")
+			layout.FillDirection = Enum.FillDirection.Horizontal
+			layout.HorizontalAlignment = options.align or Enum.HorizontalAlignment.Center
+			layout.VerticalAlignment = Enum.VerticalAlignment.Center
+			layout.SortOrder = Enum.SortOrder.LayoutOrder
+			layout.Parent = row
+			for index, letter in letters do
+				local slot = Instance.new("Frame")
+				slot.BackgroundTransparency = 1
+				slot.LayoutOrder = index
+				slot.Size = UDim2.fromOffset(if letter == " " then textSize * SPACE_WIDTH else 0, textSize)
+				if letter ~= " " then
+					slot.AutomaticSize = Enum.AutomaticSize.X
+					addLetter(slot, layer, letter, textSize)
+				end
+				slot.Parent = row
+			end
+			row.Parent = holder
+		end
+		draw(os.clock())
+	end
+
+	local written = text
+	write(text)
+	local giveUp = Translate.whenReady(function()
+		local translated = Translate.text(text)
+		if translated ~= written then
+			written = translated
+			write(translated)
+		end
+	end)
+	holder.Destroying:Once(giveUp)
 	holder.Parent = parent
 	animate(holder, draw)
 	return holder

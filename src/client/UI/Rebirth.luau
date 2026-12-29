@@ -13,6 +13,7 @@ local Hud = require(script.Parent.Hud)
 local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
+local NotEnough = require(script.Parent:WaitForChild("NotEnough"))
 local request = require(script.Parent.request)
 local toolPhoto = require(script.Parent:WaitForChild("toolPhoto"))
 
@@ -92,7 +93,7 @@ local function draw()
 		`${Format.number(math.min(state.money, nextRebirth.price))} / ${Format.number(nextRebirth.price)}`
 	)
 	if not canPay then
-		button.set("Junte mais dinheiro", "gray", false, ICONS.lock)
+		button.set("Junte mais dinheiro", "gray", not inTutorial, ICONS.lock)
 	elseif inTutorial then
 		button.set("Após o tutorial", "gray", false, ICONS.lock)
 	elseif os.clock() < confirmUntil then
@@ -105,7 +106,10 @@ end
 
 local function press()
 	local nextRebirth = getNext()
-	if sending or not current or not nextRebirth or current.money < nextRebirth.price then
+	if sending or not current or not nextRebirth then
+		return
+	elseif current.money < nextRebirth.price then
+		NotEnough.show("money", nextRebirth.price - current.money)
 		return
 	end
 	if os.clock() >= confirmUntil then

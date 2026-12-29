@@ -439,6 +439,29 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] Pôr o passe 2x Dinheiro à venda e comprar de verdade na tela da despedida.
 - [ ] [Você] Sair no meio dos 10 minutos e voltar: o tempo continua de onde parou.
 
+## Ovo rachando no slot, por raridade (28/12/2026)
+- [x] [Claude] E coloca e racha o ovo; F só faz seguir.
+- [x] [Claude] As 6 animações vistas por capturas, com ovos das 7 regiões e com os modificadores Cósmico e Divino.
+- [x] [Claude] Depois do ovo, a criatura, a contagem e a roleta seguem iguais, e a tela volta ao normal.
+- [x] [Claude] Ir para longe, morrer ou a Fúria começar no meio: a criatura aparece no slot, sem efeito nem som sobrando.
+- [x] [Claude] Dois ovos seguidos, ovo aberto de longe (janela) e o ovo automático do tutorial.
+- [x] [Você] Escolher os sons da rachadura, da casca e do "plim".
+- [ ] [Você] O ritmo de cada raridade, e se a do Mítico (7 s) não é longa demais.
+- [ ] [Você] A fluidez no celular.
+
+## Loja nova, rastros, polir e festa (28/12/2026)
+- [x] [Claude] Cada pacote entrega o que promete; o Pacote da Região vai da região mais distante para a primeira.
+- [x] [Claude] Festa do Servidor: banner, confete, foto, nome e tempo na tela; soma com o 2x pessoal (3x).
+- [x] [Claude] Comprar, equipar e tirar um rastro; ver o rastro correndo.
+- [x] [Claude] Polir uma criatura no templo, acelerar um ovo e o Choco Rápido.
+- [x] [Claude] Sem diamantes: o aviso aparece e leva à parte certa da loja.
+- [ ] [Claude] Com os itens criados: preço e selo de "+%" nos botões.
+- [ ] [2+] A festa e o rastro vistos por outro jogador, e a mensagem no chat.
+- [ ] [2+] Troca de uma criatura polida.
+- [ ] [Você] O visual e a fluidez da loja no celular.
+- [x] [Claude] Rastros novos: bola grudada no corpo, partículas de cada tema e cauda na velocidade máxima; loja abre em Comprar, com as imagens.
+- [ ] [Você] Os 16 rastros: quais ficaram bons.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:

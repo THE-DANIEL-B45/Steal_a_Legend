@@ -1,5 +1,5 @@
 --!strict
--- Revelação da criatura que nasceu em um slot: ela salta, gira enquanto a chance sobe, a câmera chega
+-- Revelação da criatura que nasceu em um slot: o ovo racha (EggOpening), ela salta, gira enquanto a chance sobe, a câmera chega
 -- perto e a roleta mostra a qualidade; depois volta para o slot. Só quem chocou vê.
 -- O servidor já guardou a criatura: se algo interromper a cena, nada se perde.
 local Players = game:GetService("Players")
@@ -11,6 +11,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local EggConfig = require(Shared.Config.EggConfig)
+local EggOpenConfig = require(Shared.Config:WaitForChild("EggOpenConfig"))
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local HatchShowConfig = require(Shared.Config:WaitForChild("HatchShowConfig"))
@@ -25,6 +26,8 @@ local LuckBar = require(UI:WaitForChild("LuckBar"))
 local QualityReel = require(UI:WaitForChild("QualityReel"))
 local StudUI = require(UI:WaitForChild("StudUI"))
 local findBase = require(UI:WaitForChild("findBase"))
+local EggOpening = require(script.Parent:WaitForChild("EggOpening"):WaitForChild("EggOpening"))
+local hideItem = require(script.Parent:WaitForChild("hideItem"))
 
 local MODEL_WAIT = 3 -- segundos até o modelo chegar do servidor
 local AFTER_CONTROLS = Enum.RenderPriority.Character.Value + 1
@@ -48,12 +51,21 @@ type Show = {
 	cancelled: boolean,
 	camera: CFrame?, -- nil enquanto a câmera é do jogador
 }
-type Entry = { creature: Types.Creature, isNew: boolean, opened: number? } -- `opened`: EggHatched, em Remotes
+type Entry = {
+	creature: Types.Creature,
+	isNew: boolean,
+	opened: number?, -- EggHatched, em Remotes
+	-- Perto do slot: a cópia do ovo, e a função que mostra a criatura escondida atrás dela.
+	egg: EggOpening.Copy?,
+	reveal: (() -> ())?,
+}
+type Opening = { rest: CFrame, height: number, cancelled: boolean, faded: boolean }
 
 local HatchShow = {}
 
 local player = Players.LocalPlayer
 local show: Show?
+local opening: Opening? -- enquanto o ovo racha
 local queue: { Entry } = {}
 local running = false
 local paused = false
@@ -88,7 +100,8 @@ local function waitForModel(id: string): Model?
 	local deadline = os.clock() + MODEL_WAIT
 	repeat
 		for _, model in folder:GetChildren() do
-			if model:IsA("Model") and model:GetAttribute("ItemId") == id and isComplete(model) then
+			-- O ovo do servidor tem o mesmo id e pode ainda estar lá.
+			if model:IsA("Model") and model.Name ~= "Egg" and model:GetAttribute("ItemId") == id and isComplete(model) then
 				return model
 			end
 		end
@@ -320,12 +333,13 @@ local function hideScreens(): () -> ()
 	end
 end
 
-local function setCharacterHidden(hidden: boolean)
+-- 0 = normal, 1 = invisível.
+local function setCharacterFade(fade: number)
 	local character = player.Character
 	for _, part in if character then character:GetDescendants() else {} do
 		-- Alguns acessórios soltam partículas.
 		if part:IsA("BasePart") or part:IsA("ParticleEmitter") then
-			(part :: any).LocalTransparencyModifier = if hidden then 1 else 0
+			(part :: any).LocalTransparencyModifier = fade
 		end
 	end
 end
@@ -375,7 +389,7 @@ local function closeUp(current: Show, isNew: boolean, lucky: boolean, direction:
 	current.camera = nil
 	camera.FieldOfView = fieldOfView
 	camera.CameraType = Enum.CameraType.Custom
-	setCharacterHidden(false)
+	setCharacterFade(0)
 	showScreens()
 end
 
@@ -395,23 +409,102 @@ local function finish(current: Show)
 	current.stage:Destroy()
 end
 
-local function play(creature: Types.Creature, isNew: boolean, opened: number?)
+local function isNear(rest: CFrame, extra: number): boolean
+	local root = getRoot()
+	return root ~= nil and (root.Position - rest.Position).Magnitude <= HatchShowConfig.maxDistance + extra
+end
+
+-- O ovo do servidor já vai sumir: a cópia toma o lugar dele, e a criatura fica escondida até a vez dela.
+local function prepare(entry: Entry)
+	local creature = entry.creature
+	local slot = creature.slot :: number
+	local rest = getRest(slot)
+	if not rest or not isNear(rest, 0) then
+		return
+	end
+	entry.reveal = hideItem(creature.id)
+	entry.egg = EggOpening.new(creature.regionId, creature.rarity, creature.modifier, function()
+		return getRest(slot)
+	end)
+end
+
+-- Pode ser chamada mais de uma vez.
+local function reveal(entry: Entry)
+	local showCreature = entry.reveal
+	entry.reveal = nil
+	if showCreature then
+		showCreature()
+	end
+end
+
+local function discard(entry: Entry)
+	opening = nil
+	if entry.egg then
+		entry.egg:destroy()
+		entry.egg = nil
+	end
+	reveal(entry)
+end
+
+-- O corpo do jogador fica quase transparente se tapar o ovo, porque quase sempre a câmera está atrás dele.
+local function fadeCharacter(current: Opening)
+	local camera = Workspace.CurrentCamera
+	local root = getRoot()
+	if not camera or not root then
+		return
+	end
+	local eye = camera.CFrame.Position
+	local egg = current.rest.Position + Vector3.yAxis * current.height / 2
+	local along = math.clamp((root.Position - eye):Dot(egg - eye) / math.max((egg - eye).Magnitude ^ 2, 1), 0, 1)
+	local covers = (eye:Lerp(egg, along) - root.Position).Magnitude < EggOpenConfig.bodyRadius
+	if covers or current.faded then
+		current.faded = covers
+		setCharacterFade(if covers then EggOpenConfig.bodyFade else 0)
+	end
+end
+
+-- false se algo interrompeu.
+local function openEgg(entry: Entry, rest: CFrame): boolean
+	local egg = entry.egg
+	if not egg then
+		return true
+	end
+	local current: Opening = { rest = rest, height = egg.height, cancelled = false, faded = false }
+	opening = current
+	local opened = EggOpening.play(egg, entry.creature.rarity, function()
+		return current.cancelled
+	end)
+	opening = nil
+	if current.faded then
+		setCharacterFade(0)
+	end
+	entry.egg = nil -- os pedaços terminam de voar sozinhos
+	return opened
+end
+
+local function play(entry: Entry)
+	local creature, isNew, opened = entry.creature, entry.isNew, entry.opened
 	if opened then
 		LuckBar.show(opened)
 	end
 	local slot = creature.slot
 	local rest = slot and getRest(slot)
-	local root = getRoot()
-	if not rest or not root or (root.Position - rest.Position).Magnitude > HatchShowConfig.maxDistance then
+	if not rest or not isNear(rest, 0) then
 		HatchPopup.show(creature, isNew)
 		return
 	end
+	if not openEgg(entry, rest) then
+		GameSounds.stopHatch()
+		return
+	end
 	local model = waitForModel(creature.id)
-	if not model then
+	local root = getRoot()
+	if not model or not root then
 		HatchPopup.show(creature, isNew)
 		return
 	end
 
+	reveal(entry)
 	local scale = model:GetScale()
 	local _, bounds = model:GetBoundingBox()
 	local tag = (model.PrimaryPart :: BasePart):FindFirstChild("NameTag") :: BillboardGui?
@@ -464,7 +557,8 @@ local function runQueue()
 		if not entry then
 			break
 		end
-		local ok, message = pcall(play, entry.creature, entry.isNew, entry.opened)
+		local ok, message = pcall(play, entry)
+		discard(entry)
 		if not ok then
 			warn(`[HatchShow] {message}`)
 			local current = show
@@ -476,7 +570,7 @@ local function runQueue()
 				camera.CameraType = Enum.CameraType.Custom
 			end
 			QualityReel.close()
-			setCharacterHidden(false)
+			setCharacterFade(0)
 		end
 	end
 	ProximityPromptService.Enabled = true
@@ -488,7 +582,13 @@ function HatchShow.show(creature: Types.Creature, isNew: boolean, opened: number
 		HatchPopup.show(creature, isNew) -- prêmios vão direto para a mochila
 		return
 	end
-	table.insert(queue, { creature = creature, isNew = isNew, opened = opened })
+	local entry: Entry = { creature = creature, isNew = isNew, opened = opened, egg = nil, reveal = nil }
+	local ok, message = pcall(prepare, entry)
+	if not ok then
+		warn(`[HatchShow] {message}`)
+		discard(entry)
+	end
+	table.insert(queue, entry)
 	if not running then
 		task.spawn(runQueue)
 	end
@@ -504,6 +604,9 @@ function HatchShow.setPaused(value: boolean)
 	if value and show then
 		show.cancelled = true
 	end
+	if value and opening then
+		opening.cancelled = true
+	end
 end
 
 function HatchShow.start()
@@ -517,6 +620,12 @@ function HatchShow.start()
 		end
 	end)
 	RunService:BindToRenderStep("HatchShow", AFTER_CAMERA, function()
+		if opening then
+			fadeCharacter(opening)
+			if not isNear(opening.rest, 15) then
+				opening.cancelled = true
+			end
+		end
 		local current = show
 		if not current then
 			return
@@ -535,7 +644,7 @@ function HatchShow.start()
 			local camera = Workspace.CurrentCamera :: Camera
 			camera.CameraType = Enum.CameraType.Scriptable
 			camera.CFrame = current.camera
-			setCharacterHidden(true)
+			setCharacterFade(1)
 		end
 		pose(current)
 	end)

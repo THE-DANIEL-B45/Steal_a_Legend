@@ -322,7 +322,7 @@ No nível 1 e sem o jogo de ritmo, ir de 5 a 200 de Velocidade leva cerca de 3 m
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Slots iniciais | 2 | GDD |
-| Destaque na frente do templo | criatura 1,25x maior que no slot; troca 9 s depois, para não estragar a revelação do ovo | [TESTAR] |
+| Destaque na frente do templo | criatura 1,25x maior que no slot; troca 11,5 s depois, mais o tempo do ovo rachando, para não estragar a revelação | [TESTAR] |
 | Primeiro upgrade | 4 slots | GDD |
 | Preço do primeiro upgrade | 300 | Provisório |
 | Preço de 4 para 6 slots | 25.000 | GDD [TESTAR] |
@@ -501,9 +501,25 @@ Preços e "à venda" ficam no Creator Hub, não no código. Todos foram criados 
 | +2 Slots | 149 | 2 | 2133994681 |
 | Coleta Automática | 49 [TESTAR] | coleta a cada 1 s | 2134021403 |
 | Pacote Inicial | 99 | 300 s de renda + 10 min de 2x + Fênix Celestial | 3753159555 |
-| 2x por 30 minutos | 39 | 1.800 s | 3753159573 |
-| Dinheiro | 49 / 99 / 199 | 1.800 / 3.600 / 10.800 s de renda | 3753159558 / 3753159563 / 3753159568 |
-| Diamantes | 49 / 99 / 199 | 120 / 300 / 750 diamantes | 3753235242 / 3753235246 / 3753235250 |
+| Choco Rápido (passe) | 199 | ovos chocam em metade do tempo (`hatchScale`) | 2134848817 |
+| Pacote da Região | 149 | 60 min de renda + 30 min de esteira + 150 a 500 diamantes; 1 por região alcançada | 3754831494 |
+| 2x por 10 / 30 minutos | 15 / 39 | 600 / 1.800 s | 3754831764 / 3753159573 |
+| Festa do Servidor 15 / 45 min | 79 / 179 [TESTAR] | 2x para todos; soma com o 2x pessoal (3x) | 3754831769 / 3754831772 |
+| Dinheiro | 9 / 49 / 99 / 199 / 399 / 799 | 5 min / 30 min / 70 min / 3 h / 7 h / 16 h de renda | 3754831775 / 3753159558 / 3753159563 / 3753159568 / 3754831782 / 3754831793 |
+| Diamantes | 9 / 49 / 99 / 199 / 399 / 799 | 20 / 120 / 300 / 750 / 1.700 / 3.800 | 3754831800 / 3753235242 / 3753235246 / 3753235250 / 3754831807 / 3754831810 |
+| Velocidade | 19 / 49 / 99 | 10 / 30 / 70 min de esteira | 3754831815 / 3754831819 / 3754831825 |
+
+Um produto com `id = 0` no código aparece como "Em breve".
+
+Na simulação, um pacote de 16 h quase não muda a chegada às regiões, porque o rebirth zera o dinheiro: três deles levam o jogador ativo à região 7 aos 113 min, em vez de 133. Um de 70 min de Velocidade adianta no máximo uma região (133 → 97 min).
+
+**O que se compra com diamantes**
+
+| Parâmetro | Valor | Origem |
+|---|---|---|
+| Polir (`polishPrices`) | Normal 40, Bom 100, Ótimo 250, Perfeito 600: sobe um nível, sempre | Aprovado pelo dono [TESTAR] |
+| Acelerar ovo (`hurry`) | 1,6 × minutos^0,85, mínimo 2 (59 min = 52) | [TESTAR] |
+| Rastros (`TrailConfig`) | 16, de 50 a 3.000; só visual; cada um com as suas partículas (de 7 a 40 por segundo, até 2,5x para quem corre rápido) | Pedido do dono [TESTAR] |
 
 A Fênix Celestial é, no `CreatureConfig`, uma Comum Perfeita da região 3, só para render $500/s e dar x2 de Velocidade. Recibos guardados no save: os 100 últimos.
 
@@ -608,6 +624,8 @@ As regiões 2 a 5 sobram mais porque os postes ficam perto delas: o dono preferi
 Avisos grandes na tela (`AnnouncementConfig`) [TESTAR]: até 5 ovos com modificador depois da noite, por 7 s; faixa da região por 3 s, com texto de 32 (`Announcements`); emoji e cores de cada região.
 
 Textos em cima das criaturas e dos ovos (letra, tamanhos, contorno e os degradês de cada raridade, qualidade e modificador): tudo em `NameTagConfig` [TESTAR].
+
+Ovo rachando (`EggOpenConfig`) [TESTAR], definido por Claude em 28/12/2026: do toque até a criatura sair, 1,5 s no Comum, 2,2 no Incomum, 3 no Raro, 3,9 no Épico, 4,9 no Lendário e 7 no Mítico. O tremor da tela vai de 0 a 0,8 stud e o clarão, de 0 a 0,6 (só do Épico em diante). Os pedaços somem em 1,15 s. O corpo do jogador fica 80% transparente quando tapa o ovo. Sons em `SoundConfig` (`hatchCrack` a `hatchFanfare`): o dono escolheu a rachadura, a casca e o "plim" em 28/12/2026; os outros foram escolhidos por medida.
 
 Revelação da criatura (`HatchShowConfig`) [TESTAR]: salto de 0,55 s, de 0,1 ao tamanho normal; contagem da chance de 1,1 a 3,6 s, maior para as raras; roleta de 4,6 s; resultado na tela por 2,8 s ou até apertar Continuar. Sons (`SoundConfig`, nomes `hatch...`), escolhidos pelo dono em 27/12/2026: brilho quando a criatura salta, tique que fica mais agudo na contagem (no máximo um a cada 0,085 s), "pop" a cada raridade, sino no número final, clique por faixa da roleta (no máximo um a cada 0,045 s) e acorde no resultado, com volume de 0,8 (Normal) a 1,3 (Imaculado) vezes o padrão. São da biblioteca oficial, menos o do resultado, que é de outro usuário e pode sair do ar.
 

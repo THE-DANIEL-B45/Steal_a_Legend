@@ -45,6 +45,9 @@ function PrizeText.describe(prize: Types.Prize, incomePerSecond: number, gainPer
 			`{RewardConfig.boostMultiplier}x dinheiro e Velocidade por {math.round(prize.boostSeconds / 60)} min`
 		)
 	end
+	if prize.partySeconds then
+		table.insert(parts, `Festa do Servidor por {math.round(prize.partySeconds / 60)} min`)
+	end
 	return table.concat(parts, " + ")
 end
 

@@ -11,6 +11,7 @@ local Types = require(Shared.Types)
 local WorldConfig = require(Shared.Config.WorldConfig)
 
 local Kit = require(script.Parent.Kit)
+local Translate = require(script.Parent:WaitForChild("Translate"))
 local findBase = require(script.Parent.findBase)
 local request = require(script.Parent.request)
 
@@ -55,7 +56,7 @@ end
 local function setSign(partName: string, title: string, details: string, price: number?, money: number)
 	local sign = signs[partName]
 	sign.title.Text = title
-	sign.details.Text = details
+	Translate.set(sign.details, details)
 	sign.button.Text = if price then `${Format.number(price)}` else "Máximo"
 	sign.button.Active = price ~= nil
 	sign.button.BackgroundColor3 = if price and money >= price then Kit.colors.buy else Kit.colors.disabled

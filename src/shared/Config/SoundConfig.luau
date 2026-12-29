@@ -92,6 +92,7 @@ return table.freeze({
 
 		-- Três tons: a primeira metade, a segunda e o último segundo.
 		countdown = { id = BELL, volume = 0.55, speed = 0.667, endSpeed = 1.335, interval = 0.3, voices = 3 },
+		party = { id = FANFARE, volume = 0.5, also = { { sound = "fanfareBell", delay = 0.1 } } }, -- Festa do Servidor
 		event = { id = "rbxassetid://1846902219", volume = 0.6, skip = 0.02 }, -- aviso de que a Fúria ou o Eclipse começou
 		nightfall = { id = "rbxassetid://125706237686412", volume = 0.6 },
 
@@ -124,6 +125,36 @@ return table.freeze({
 
 		deerChime = { id = BELL, volume = 0.35, speed = 0.9, endSpeed = 1.8, voices = 6 }, -- Cervo Celestial: uma nota por volta da espiral, no carinho e no fim
 		deerBite = { id = "rbxassetid://9114523345", volume = 0.8, speed = 1.5, voices = 3 }, -- come a fruta
+
+		-- O ovo rachando (EggOpenConfig). Os nomes começam com "hatch" para pararem juntos se a cena for interrompida.
+		hatchCrack = { id = "rbxassetid://9113959343", volume = 1.2, speed = 0.9, endSpeed = 1.2, skip = 0.13, voices = 5 }, -- uma rachadura
+		hatchShell = { id = "rbxassetid://9113959343", volume = 1.45, speed = 0.85, skip = 0.13, voices = 3 }, -- a casca se quebra
+		hatchHop = { id = "rbxassetid://9113535176", volume = 0.5, speed = 1.3, endSpeed = 1.7, voices = 2 }, -- quica
+		hatchCharge = { id = "rbxassetid://9125648149", volume = 0.6, speed = 0.7 }, -- a força aumenta
+		hatchCork = { id = "rbxassetid://9117019900", volume = 2.6, speed = 0.7 }, -- a tampa estoura
+		hatchSpin = { id = "rbxassetid://9125806758", volume = 1.1, speed = 1.05 }, -- gira cada vez mais depressa
+		hatchSwirl = { id = "rbxassetid://9125647212", volume = 2.4, skip = 0.95 }, -- os pedaços voam em volta
+		hatchShatter = { id = "rbxassetid://9125610574", volume = 0.28, skip = 0.43, voices = 2 }, -- tudo se estilhaça
+		hatchZap = { id = "rbxassetid://9120729973", volume = 0.3, speed = 1.5, endSpeed = 1.9, skip = 0.33, voices = 5 }, -- raio pequeno
+		hatchSuck = { id = "rbxassetid://9125806758", volume = 1.3, skip = 0.45 }, -- tudo é sugado
+		hatchBoom = { id = "rbxassetid://9113535176", volume = 0.8, speed = 0.5 }, -- a explosão
+		hatchGold = { id = "rbxassetid://9119447936", volume = 2.4, skip = 0.3 }, -- vira ouro
+		hatchRay = { id = BELL, volume = 0.35, speed = 0.9, endSpeed = 1.8, voices = 6 }, -- um feixe de luz
+		hatchThunder = { id = "rbxassetid://9120729973", volume = 0.6, speed = 0.8, endSpeed = 1, skip = 0.33, voices = 3 }, -- raio grande
+		hatchFirework = { id = "rbxassetid://9117019900", volume = 2.2, speed = 0.6, endSpeed = 0.9, voices = 5, also = { { sound = "hatchRay", delay = 0.02, speed = 1.8 } } },
+		hatchHeart = { id = "rbxassetid://9113042060", volume = 1.3, speed = 0.9, endSpeed = 1.1, voices = 2 }, -- uma batida
+		hatchFreeze = { id = "rbxassetid://9126072698", volume = 1.4, speed = 0.7, skip = 0.25 }, -- o tempo para
+		hatchFlame = { id = "rbxassetid://9125647212", volume = 2.4, speed = 0.8, skip = 0.95 }, -- os pedaços pegam fogo
+		hatchWings = { id = "rbxassetid://9120769674", volume = 0.8, skip = 0.4, voices = 2 }, -- uma batida de asas
+		-- O "plim" de quando ele abre: um por raridade, cada vez mais cheio.
+		hatchOpen1 = { id = "rbxassetid://9126073001", volume = 1.8 },
+		hatchOpen2 = { id = "rbxassetid://9126073001", volume = 1.8, speed = 1.12, also = { { sound = "hatchPlim", delay = 0.1, speed = 1.4 } } },
+		hatchOpen3 = { id = "rbxassetid://9126073001", volume = 1.8, speed = 1.12, also = { { sound = "hatchPlim", delay = 0.08, speed = 1.4 }, { sound = "hatchPlim", delay = 0.16, speed = 1.68 } } },
+		hatchOpen4 = { id = "rbxassetid://9126073302", volume = 1.7, also = { { sound = "hatchPlim", delay = 0.07, speed = 1.12 }, { sound = "hatchPlim", delay = 0.14, speed = 1.4 }, { sound = "hatchPlim", delay = 0.21, speed = 1.68 } } },
+		hatchOpen5 = { id = "rbxassetid://9126073302", volume = 1.7, also = { { sound = "hatchFanfare", delay = 0 }, { sound = "hatchPlim", delay = 0.1, speed = 1.4 }, { sound = "hatchPlim", delay = 0.2, speed = 1.68 }, { sound = "hatchPlim", delay = 0.3, speed = 2.24 } } },
+		hatchOpen6 = { id = "rbxassetid://9126073302", volume = 1.7, also = { { sound = "hatchFanfare", delay = 0 }, { sound = "hatchFanfare", delay = 0.14, speed = 1.26 }, { sound = "hatchFanfare", delay = 0.28, speed = 1.498 }, { sound = "hatchGold", delay = 0.1, speed = 1.2 }, { sound = "hatchPlim", delay = 0.36, speed = 2.24 } } },
+		hatchPlim = { id = "rbxassetid://9126073001", volume = 1.2, voices = 5 },
+		hatchFanfare = { id = FANFARE, volume = 0.4, voices = 3 },
 
 		-- Revelação da criatura
 		hatchAppear = { id = "rbxassetid://9125635426", volume = 0.7, skip = 0.15 }, -- a criatura salta

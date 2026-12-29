@@ -21,6 +21,7 @@ local GameSounds = require(script.Parent:WaitForChild("GameSounds"))
 local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local Kit = require(script.Parent.Kit)
 local StudUI = require(script.Parent:WaitForChild("StudUI"))
+local Translate = require(script.Parent:WaitForChild("Translate"))
 local burst = require(script.Parent:WaitForChild("burst"))
 
 -- Medidas em uma tela com 980 de altura.
@@ -427,7 +428,8 @@ function QualityReel.open(creature: Types.Creature, lucky: boolean)
 	rarityLabel.Text = string.gsub(string.gsub(string.gsub(rarityLabel.Text, "é", "É"), "á", "Á"), "í", "Í")
 	TextStyle.setColors(rarityLabel, NameTagConfig.rarities[rarity])
 	local look = NameTagConfig.modifiers[creature.modifier]
-	nameLabel.Text = ItemText.title(creature) .. (if look then ` {look.text}` else "")
+	nameLabel.AutoLocalize = false
+	nameLabel.Text = Translate.text(ItemText.title(creature)) .. (if look then ` {Translate.text(look.text)}` else "")
 	TextStyle.setColors(nameLabel, if look then look.colors else HudKit.colors.white)
 	local chance = Formulas.chanceBeforeQuality(creature)
 	setOdds(if chance then `1 em {Format.full(1 / chance)}` else "", HudKit.colors.white)
