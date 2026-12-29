@@ -772,6 +772,12 @@ Trilha de setinhas (`TutorialTrailConfig`), pedida pelo dono em 29/12/2026. Medi
 | Parada do Ent Ancestral depois do golpe (`attackSeconds`) | 0,6 s | [TESTAR] Para a animação do golpe terminar |
 | Passada do Ent Ancestral (`GuardianView`) | Ritmo da artista a 28 studs/s, de 0,8x a 1,7x | [TESTAR] |
 | Golpe do Ent Ancestral (`RootSlam`) | Caminho das folhas vem da animação; o anel de terra é nosso | O anel é [TESTAR] |
+| Modelo do Minotauro (guardião da região 2) | asset 105972336876193, textura 97570903136172 | Enviado em 29/12/2026 |
+| Tamanho do Minotauro | 5,05 studs por unidade do Blender, 15 de altura, como `GuardianConfig.height` | [TESTAR] |
+| Parada do Minotauro depois do golpe (`attackSeconds`) | 0,6 s, a mesma do Ent Ancestral | [TESTAR] Antes, com o modelo de blocos, não parava |
+| Passada do Minotauro (`GuardianView`) | Ritmo da artista a 24 studs/s correndo e a 30 na investida, de 0,8x a 1,7x | [TESTAR] |
+| Preparo da investida do Minotauro | A animação de 1,83 s toca em 1 s, o tempo do aviso (`warningSeconds`) | O aviso não mudou |
+| Chifrada do Minotauro (`HornGore`) e poeira dos cascos | Anel laranja e poeira na ponta dos chifres; poeira na investida e ao raspar o chão | [TESTAR] Os efeitos são nossos |
 | Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8; Cervo Celestial 1,4; Sátiro e Quimera 0,9; Harpia 0,4 | [TESTAR] Para o golpe não sair dentro do caixote |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |

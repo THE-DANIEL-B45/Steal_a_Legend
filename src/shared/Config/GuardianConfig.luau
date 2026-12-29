@@ -3,7 +3,7 @@ return table.freeze({
 	height = 15, -- 3x o jogador
 	wakeSeconds = 1, -- [TESTAR]
 	-- Região -> modelo da artista em CreatureMeshConfig; os outros são de blocos.
-	models = table.freeze({ [1] = "ent_ancestral" }) :: { [number]: string },
+	models = table.freeze({ [1] = "ent_ancestral", [2] = "minotauro" }) :: { [number]: string },
 	attackSeconds = 0.6, -- [TESTAR] só os da artista: ficam parados até o golpe terminar
 	hitsToReturnEgg = 2,
 

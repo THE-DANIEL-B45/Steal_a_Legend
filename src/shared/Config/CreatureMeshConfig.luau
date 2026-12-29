@@ -16,6 +16,7 @@ export type CreatureMesh = {
 		| "HornMagic"
 		| "DarkOrb"
 		| "RootSlam"
+		| "HornGore"
 		| "ChimeraSlash"
 		| "AntlerCharge"
 		| "EarthStomp"
@@ -142,5 +143,10 @@ return {
 		assetId = 122489434848513,
 		scale = 4.3, -- 15 studs de altura de pé, como GuardianConfig.height
 		attackEffect = "RootSlam",
+	},
+	minotauro = {
+		assetId = 105972336876193,
+		scale = 5.05, -- 15 studs de altura de pé, como GuardianConfig.height
+		attackEffect = "HornGore",
 	},
 } :: { [string]: CreatureMesh }

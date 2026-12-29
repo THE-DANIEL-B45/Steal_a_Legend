@@ -94,10 +94,17 @@ local function getFirstDelay(regionId: number): number
 	return if running then running.config.firstDelaySeconds else GuardianConfig.charge.firstDelaySeconds
 end
 
+-- "warning" ou "running": client/World/GuardianView escolhe a animação por ela.
+local function showCharge(guardian: Guardian)
+	local charge = guardian.charge
+	guardian.model:SetAttribute("Charge", if charge and charge.phase ~= "resting" then charge.phase else nil)
+end
+
 local function stopCharge(guardian: Guardian)
 	if guardian.charge then
 		Charge.stop(guardian.charge)
 		guardian.charge = nil
+		showCharge(guardian)
 	end
 end
 
@@ -159,7 +166,9 @@ local function attack(guardian: Guardian, run: Run, direction: Vector3)
 end
 
 local function updateCharge(guardian: Guardian, run: Run, charge: Charge.Charge, target: Vector3, dt: number)
-	if Charge.advance(charge) then
+	local over = Charge.advance(charge)
+	showCharge(guardian)
+	if over then
 		guardian.charge = nil
 		guardian.nextAbilityAt = os.clock() + GuardianConfig.charge.cooldownSeconds
 	elseif charge.phase == "running" then
@@ -259,6 +268,7 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 		and offset.Magnitude <= Charge.reach(walkSpeed)
 	then
 		guardian.charge = Charge.start(guardian.position, offset.Unit, walkSpeed, guardian.model.Parent :: Instance)
+		showCharge(guardian)
 		return
 	end
 	local speed = Formulas.guardianSpeed(walkSpeed, velocidade, requirement)

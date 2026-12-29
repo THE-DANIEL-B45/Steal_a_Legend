@@ -95,6 +95,18 @@ def guardian_tree():
     return {"Torso": body}
 
 
+def minotaur_tree():
+    limb = lambda *names: {names[0]: limb(*names[1:])} if names else {}
+    abdomen = {**limb("Tail_1", "Tail_2", "Tail_3"), **{f"Skirt_{part}": {} for part in (
+        "Back", "Center_Panel", "Side_Left", "Side_Right")}}
+    head = {"Nose_Ring": {}, **{f"{part}_{side}": {} for side in ("Left", "Right") for part in ("Ear", "Brow", "Eyelid")}}
+    body = {"Abdomen": abdomen, "Head": head}
+    for side in ("Left", "Right"):
+        body.update(limb(f"{side}_Thigh", f"{side}_Shin", f"{side}_Foot", f"{side}_Hoof"))
+        body.update(limb(f"{side}_Upper_Arm", f"{side}_Forearm", f"{side}_Hand"))
+    return {"Torso": body}
+
+
 def stag_leg(code, name):
     return {
         f"{code}_Leg": (f"Leg{name}", "Body"),
@@ -122,7 +134,8 @@ def stag_side(side):
 # pivots: pivô no Blender -> (nome no jogo, pivô pai no jogo), com os pais antes dos filhos.
 # actions: ação -> (nome no jogo, repete, quadros entre amostras). "idle" é a da base; "look", opcional, é a de
 # quem segue o jogador e está parado; "stop", opcional, toca uma vez entre "move" e a parada;
-# "wake" é a do guardião que acorda.
+# "wake" é a do guardião que acorda; "windup" e "charge", as da investida: o preparo, parado, e a corrida.
+# still: animação de uma pose só -> (ação, quadro).
 # O .luau precisa ficar abaixo de 200 mil caracteres, o limite de um script: aumente os quadros entre amostras.
 # palette: o modelo só tem cores nos materiais; o exportador cria a imagem da paleta (build/fada/<id>_paleta.png).
 # glow: imagem de brilho a ignorar; no jogo cada criatura tem uma textura só.
@@ -447,6 +460,21 @@ CREATURES = {
         "effects": {f"Falling_Leaf_{i}": f"leaf{i}" for i in range(1, 9)},
         "elbows": {},
     },
+    "minotauro": {
+        "pivots": mesh_pivots(minotaur_tree()),
+        "actions": {
+            "1_Dormindo": ("idle", True, 8),
+            "4_Despertando": ("wake", False, 1),
+            "2_Correndo": ("move", True, 1),
+            "3_Chifrada": ("attack", False, 1),
+            "5_Abaixando": ("windup", False, 1),
+            "6_Correndo_Abaixado": ("charge", True, 1),
+        },
+        "still": {"look": ("4_Despertando", 18)},
+        "compact": True,
+        "effects": {},
+        "elbows": {},
+    },
 }
 CONFIG = CREATURES[CREATURE]
 PIVOTS = CONFIG["pivots"]
@@ -590,6 +618,15 @@ for action_name, (name, looped, step) in CONFIG["actions"].items():
             lines.append("\t\t\t},")
         lines.append("\t\t},")
     lines.append("\t},")
+
+for name, (action_name, frame) in CONFIG.get("still", {}).items():
+    use_action(action_name)
+    scene.frame_set(frame)
+    lines.append(f"\t{name} = {{\n\t\tlooped = true,\n\t\tsampleRate = 1,\n\t\ttracks = {{")
+    for pivot, (game, _) in PIVOTS.items():
+        at, rotation, _ = (AXES @ local(pivot) @ AXES.inverted()).decompose()
+        lines += track(game, [(*at, rotation.x, rotation.y, rotation.z, rotation.w)])
+    lines.append("\t\t},\n\t},")
 
 # As malhas saem da ação parada, no primeiro quadro.
 use_action(next(iter(CONFIG["actions"])))

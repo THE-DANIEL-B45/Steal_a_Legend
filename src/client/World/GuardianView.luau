@@ -1,6 +1,6 @@
 --!strict
 -- Guardiões com modelo 3D da artista (GuardianConfig.models). O servidor só move um ponto invisível e
--- guarda o que o guardião faz nos atributos Mood e AttackedAt; o corpo é deste cliente: segue o ponto e
+-- guarda o que o guardião faz nos atributos Mood, AttackedAt e Charge; o corpo é deste cliente: segue o ponto e
 -- escolhe a animação. É só visual: quem decide os golpes é o servidor.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -8,7 +8,11 @@ local Workspace = game:GetService("Workspace")
 
 local CreatureRig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CreatureRig"))
 
-local RootSlam = require(script.Parent:WaitForChild("AttackEffects"):WaitForChild("RootSlam"))
+local GuardianConfig = require(ReplicatedStorage.Shared:WaitForChild("Config"):WaitForChild("GuardianConfig"))
+
+local AttackEffects = script.Parent:WaitForChild("AttackEffects")
+local HornGore = require(AttackEffects:WaitForChild("HornGore"))
+local RootSlam = require(AttackEffects:WaitForChild("RootSlam"))
 
 local MAX_DISTANCE = 350 -- studs da câmera; mais longe, sai do mapa
 local FOLLOW_RATE = 25 -- por segundo: suaviza os passos do servidor
@@ -16,13 +20,37 @@ local SNAP_DISTANCE = 40 -- a noite o devolve ao ninho: vai direto
 local MOVING_SPEED = 3 -- studs/s
 local BLEND_SECONDS = { idle = 0.7, attack = 0.12 }
 local DEFAULT_BLEND_SECONDS = 0.2
-local STRIDE_SPEED = 28 -- studs/s em que as passadas da artista combinam com o chão [TESTAR]
 local MIN_STRIDE, MAX_STRIDE = 0.8, 1.7
--- O golpe já valeu quando o aviso chega: a animação começa com o braço no alto.
-local ATTACK_FROM = 0.4 -- segundos
--- Altura do nome, em studs: dormindo, ele fica encolhido; correndo, curvado.
-local NAME_HEIGHTS = { idle = 13.5, move = 15 }
-local NAME_STANDING = 17.2
+type Look = {
+	effect: any, -- módulo do golpe
+	attackFrom: number, -- segundos: o golpe já valeu quando o aviso chega, então a animação começa quase nele
+	strides: { [string]: number }, -- studs/s em que as passadas da artista combinam com o chão [TESTAR]
+	nameHeights: { [string]: number }, -- studs, nas animações em que ele fica mais baixo
+	nameStanding: number,
+	dust: { string }?, -- cascos que levantam poeira na investida; o último é o que raspa o chão antes dela
+}
+
+-- Pelo id em CreatureMeshConfig: um guardião novo precisa do seu.
+local LOOKS: { [string]: Look } = {
+	ent_ancestral = {
+		effect = RootSlam,
+		attackFrom = 0.4,
+		strides = { move = 28 },
+		nameHeights = { idle = 13.5, move = 15 },
+		nameStanding = 17.2,
+	},
+	minotauro = {
+		effect = HornGore,
+		attackFrom = 0.29,
+		strides = { move = 24, charge = 30 },
+		nameHeights = { move = 16.5, windup = 14, charge = 14 },
+		nameStanding = 17.2,
+		dust = { "LeftHoof", "RightHoof" },
+	},
+}
+local SCRAPE = NumberRange.new(0.75, 1.5) -- segundos de "windup" em que o casco raspa o chão
+local DUST_COLOR = Color3.fromRGB(215, 190, 145)
+local DUST_RATE = 45 -- por segundo, em cada casco
 local NAME_RATE = 5 -- por segundo
 local LIGHT_COLOR = Color3.fromRGB(255, 190, 90)
 
@@ -37,7 +65,9 @@ type State = {
 	pose: CreatureRig.Pose?,
 	blendFrom: CreatureRig.Pose?,
 	blended: number,
-	effect: RootSlam.Effect?,
+	look: Look,
+	effect: any,
+	dust: { ParticleEmitter },
 	name: BillboardGui,
 	nameHeight: number,
 }
@@ -55,7 +85,7 @@ end
 
 local function removeEffect(state: State)
 	if state.effect then
-		RootSlam.destroy(state.effect)
+		state.look.effect.destroy(state.effect)
 		state.effect = nil
 	end
 end
@@ -77,6 +107,8 @@ local function choose(state: State)
 		goal = "idle"
 	elseif current == "attack" and not finished then
 		return
+	elseif state.rig.animations.windup and state.guardian:GetAttribute("Charge") then
+		goal = if state.guardian:GetAttribute("Charge") == "warning" then "windup" else "charge"
 	elseif state.speed > MOVING_SPEED then
 		goal = "move"
 	elseif current == "idle" then
@@ -125,18 +157,49 @@ local function update(state: State, cameraPosition: Vector3, dt: number)
 	CreatureRig.apply(state.rig, state.model, pose)
 
 	if state.animation == "attack" then
-		local effect = state.effect or RootSlam.create()
+		local effect = state.effect or state.look.effect.create()
 		state.effect = effect
-		RootSlam.update(effect, state.rig, state.model, state.time)
+		state.look.effect.update(effect, state.rig, state.model, state.time)
 	else
 		removeEffect(state)
 	end
-	local nameGoal = NAME_HEIGHTS[state.animation] or NAME_STANDING
+	for index, emitter in state.dust do
+		local scraping = index == #state.dust
+			and state.animation == "windup"
+			and state.time >= SCRAPE.Min
+			and state.time <= SCRAPE.Max
+		emitter.Enabled = state.animation == "charge" or scraping
+	end
+	local nameGoal = state.look.nameHeights[state.animation] or state.look.nameStanding
 	state.nameHeight += (nameGoal - state.nameHeight) * (1 - math.exp(-NAME_RATE * dt))
 	state.name.StudsOffsetWorldSpace = Vector3.yAxis * state.nameHeight
-	local rate = if state.animation == "move" then math.clamp(state.speed / STRIDE_SPEED, MIN_STRIDE, MAX_STRIDE) else 1
+	local stride = state.look.strides[state.animation]
+	local rate = if stride then math.clamp(state.speed / stride, MIN_STRIDE, MAX_STRIDE) else 1
+	if state.animation == "windup" then
+		-- Termina junto com o aviso do servidor.
+		rate = state.rig.animations.windup.seconds / GuardianConfig.charge.warningSeconds
+	end
 	state.time += dt * rate
 	state.blended += dt
+end
+
+-- Poeira que o casco levanta: fica para trás, no lugar.
+local function addDust(model: Model, hoof: string): ParticleEmitter
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Name = "Dust"
+	emitter.Enabled = false
+	emitter.Texture = "rbxasset://textures/particles/smoke_main.dds"
+	emitter.Color = ColorSequence.new(DUST_COLOR)
+	emitter.LightInfluence = 1
+	emitter.Size = NumberSequence.new(1.2, 4.5)
+	emitter.Transparency = NumberSequence.new(0.35, 1)
+	emitter.Lifetime = NumberRange.new(0.4, 0.8)
+	emitter.Rate = DUST_RATE
+	emitter.Speed = NumberRange.new(2, 6)
+	emitter.SpreadAngle = Vector2.new(60, 60)
+	emitter.Rotation = NumberRange.new(0, 360)
+	emitter.Parent = model:FindFirstChild(hoof)
+	return emitter
 end
 
 local function add(guardian: Model)
@@ -146,6 +209,11 @@ local function add(guardian: Model)
 	end
 	local rig = CreatureRig.get(id) :: CreatureRig.Rig
 	local model = (ReplicatedStorage:WaitForChild("GuardianModels"):WaitForChild(id) :: Model):Clone()
+	local look = LOOKS[id]
+	local dust = {}
+	for _, hoof in look.dust or {} do
+		table.insert(dust, addDust(model, hoof))
+	end
 	local lantern = model:FindFirstChild("Lantern")
 	if lantern then
 		local light = Instance.new("PointLight")
@@ -166,13 +234,15 @@ local function add(guardian: Model)
 		pose = nil,
 		blendFrom = nil,
 		blended = 0,
+		look = look,
 		effect = nil,
+		dust = dust,
 		name = name,
-		nameHeight = NAME_HEIGHTS.idle,
+		nameHeight = look.nameHeights.idle or look.nameStanding,
 	}
 	table.insert(states, state)
 	guardian:GetAttributeChangedSignal("AttackedAt"):Connect(function()
-		play(state, "attack", ATTACK_FROM)
+		play(state, "attack", look.attackFrom)
 	end)
 end
 

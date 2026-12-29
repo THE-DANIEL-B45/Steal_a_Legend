@@ -83,6 +83,15 @@
       }
     },
     {
+      "name": "minotauro",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://97570903136172",
+        "EmissiveMaskContent": "rbxassetid://97570903136172",
+        "EmissiveStrength": 0
+      }
+    },
+    {
       "name": "cervo_celestial",
       "className": "SurfaceAppearance",
       "properties": {

@@ -510,3 +510,10 @@ Ficou pendente das fases anteriores:
 - [ ] [Você] Uma sessão inteira no celular.
 - [ ] [2+] Um servidor com 8 jogadores.
 - [ ] [Você] Entrar no jogo publicado depois de um rebirth e conferir que está tudo lá.
+
+## Minotauro da artista (29/12/2026)
+- [x] [Claude] Dormindo, despertando, perseguindo, chifrada com efeito e a volta, sem erros no console.
+- [x] [Claude] Investida: para, abaixa a cabeça e raspa o casco durante o aviso de 1 s; corre reto de cabeça baixa; volta à corrida normal.
+- [x] [Claude] O Ent Ancestral, que usa o mesmo código, continua despertando, perseguindo e golpeando.
+- [ ] [Você] Aparência, tamanho, passadas e poeira do Minotauro, e se a parada de 0,6 s depois do golpe deixa a região fácil demais.
+- [ ] [Você] O segundo golpe, a noite no meio da investida e o Minotauro no celular.
