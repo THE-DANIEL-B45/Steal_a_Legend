@@ -1,0 +1,365 @@
+################################################################################
+# BLENDER CREATURE BUILDER — SACRED EGYPTIAN CAT
+################################################################################
+
+GOAL
+
+Rebuild the Sacred Egyptian Cat shown in the attached reference
+as a real, organized and animation-ready 3D model in Blender.
+
+Preserve the reference's identity, silhouette, proportions,
+anatomy, colors, jewelry and distinctive facial features.
+
+The final model must be suitable for a Roblox-style game.
+
+CREATURE NAME:
+Sacred Egyptian Cat
+
+ART DIRECTION:
+Stylized Faceted Low-Poly / Chunky Geometric 3D Game Art.
+
+This is voxel-inspired geometry, NOT literal voxel construction.
+
+################################################################################
+# STEP 1 — REFERENCE ANALYSIS
+################################################################################
+
+Inspect the attached images.
+
+Identify:
+
+- Cat anatomy and proportions.
+- Head and facial proportions.
+- Eye placement.
+- Ear shape.
+- Tail shape.
+- Collar geometry.
+- Earring placement.
+- Bracelet placement.
+- Color distribution.
+
+The original reference determines the visual identity.
+
+Do not invent additional accessories or change the character's design.
+
+################################################################################
+# STEP 2 — MAIN BODY CONSTRUCTION
+################################################################################
+
+Create a complete stylized feline character.
+
+Use four legs and a natural quadrupedal anatomy.
+
+Build:
+
+- Main torso.
+- Chest.
+- Neck.
+- Head.
+- Four legs.
+- Four paws.
+- Long tail.
+
+Use large geometric masses with visible planar facets.
+
+The character must remain recognizable as a cat.
+
+Avoid excessive anatomical complexity.
+
+Create separate objects for important moving components.
+
+################################################################################
+# STEP 3 — HEAD AND FACE
+################################################################################
+
+Create a stylized feline head.
+
+FACIAL FEATURES:
+
+- Two large golden-yellow eyes.
+- Vertical pupils.
+- Yellow eyeliner around both eyes.
+- Small reddish-orange nose.
+- Subtle feline smile.
+- Golden triangular forehead ornament.
+
+The eyes must be separate objects or materials
+where appropriate.
+
+Create simple eyelid geometry or facial controls
+to support blinking animations.
+
+EARS:
+
+Create two large pointed feline ears.
+
+Keep them independently controllable for subtle ear movements.
+
+EARRINGS:
+
+Create one golden earring on each ear.
+
+Attach the earrings to the corresponding ear components
+so they follow their movement.
+
+################################################################################
+# STEP 4 — EGYPTIAN COLLAR
+################################################################################
+
+Build a broad Egyptian-inspired ceremonial collar.
+
+Use separate geometric sections with:
+
+- Deep navy blue.
+- Turquoise.
+- Gold.
+
+The collar should cover the upper chest and surround the neck.
+
+Keep its geometry clean and readable.
+
+It must follow the neck without intersecting the head.
+
+Do not use realistic cloth simulation.
+
+################################################################################
+# STEP 5 — GOLD BRACELETS
+################################################################################
+
+Create:
+
+- One gold bracelet on the left front leg.
+- One gold bracelet on the right front leg.
+- One gold bracelet on the tail.
+
+Keep each bracelet as a separate object.
+
+Attach the front bracelets to the appropriate leg bones.
+
+Attach the tail bracelet to its corresponding tail segment.
+
+Ensure they remain correctly positioned during animation.
+
+################################################################################
+# STEP 6 — TAIL
+################################################################################
+
+Create one long, curved feline tail.
+
+The tail must be flexible and animation-ready.
+
+Required bones:
+
+Tail_Base
+Tail_01
+Tail_02
+Tail_03
+Tail_04
+Tail_Tip
+
+The tail should support:
+
+- Side-to-side movement.
+- Upward and downward movement.
+- Natural feline curves.
+- Secondary motion.
+- Smooth recovery after movement.
+
+The golden bracelet must follow the correct tail segment.
+
+################################################################################
+# STEP 7 — MATERIALS
+################################################################################
+
+Create reusable materials.
+
+MAIN_FUR:
+Deep matte black.
+
+SECONDARY_FUR:
+Dark charcoal for controlled facet variations.
+
+EYES:
+Golden yellow with dark vertical pupils.
+
+EYELINER:
+Bright golden yellow.
+
+NOSE:
+Reddish orange.
+
+FOREHEAD_ORNAMENT:
+Matte or moderately rough gold.
+
+COLLAR:
+Deep blue, turquoise and gold.
+
+BRACELETS:
+Gold.
+
+EARRINGS:
+Gold.
+
+Keep the materials simple and optimized for real-time games.
+
+Avoid excessive reflections and photorealistic shaders.
+
+################################################################################
+# STEP 8 — RIGGING
+################################################################################
+
+Create an animation-ready feline armature.
+
+Required bones:
+
+Root
+Hips
+Spine
+Chest
+Neck
+Head
+
+Ear_L
+Ear_R
+
+FrontLeg_L_Upper
+FrontLeg_L_Lower
+FrontPaw_L
+
+FrontLeg_R_Upper
+FrontLeg_R_Lower
+FrontPaw_R
+
+RearLeg_L_Upper
+RearLeg_L_Lower
+RearPaw_L
+
+RearLeg_R_Upper
+RearLeg_R_Lower
+RearPaw_R
+
+Tail_Base
+Tail_01
+Tail_02
+Tail_03
+Tail_04
+Tail_Tip
+
+Add additional bones only when necessary.
+
+The front paws must be independently controllable.
+
+Both front paws must be capable of performing coordinated
+attacking movements.
+
+The tail must support natural feline motion.
+
+The ears must support subtle independent movements.
+
+################################################################################
+# STEP 9 — ORGANIZATION
+################################################################################
+
+Create these collections:
+
+Sacred_Cat_Root
+
+    Body
+    Head
+    Face
+    Eyes
+    Ears
+    Earrings
+    Collar
+    Bracelets
+    Legs
+    Paws
+    Tail
+    Materials
+    Rig
+
+Use descriptive object names.
+
+Keep the character modular and editable.
+
+################################################################################
+# STEP 10 — ROBLOX OPTIMIZATION
+################################################################################
+
+Prepare the model for Roblox-oriented export.
+
+Use clean geometry.
+
+Keep polygon counts reasonable.
+
+Use a controlled number of materials.
+
+Keep the character's accessories separate.
+
+Ensure the rig supports:
+
+- Feline idle animation.
+- Quadrupedal running.
+- Two-paw attacking.
+
+Keep the tail independently articulated.
+
+################################################################################
+# STEP 11 — CAMERAS AND PRESENTATION
+################################################################################
+
+Create actual cameras:
+
+1. HERO — three-quarter view.
+2. FRONT — orthographic.
+3. SIDE — orthographic.
+4. BACK — orthographic.
+
+Use a neutral light-gray studio environment.
+
+Render all four views.
+
+Ensure the full tail and all accessories remain visible.
+
+################################################################################
+# STEP 12 — VALIDATION
+################################################################################
+
+Compare the final renders against the original reference.
+
+Check:
+
+- Black feline body.
+- Golden-yellow eyes.
+- Yellow eyeliner.
+- Red nose.
+- Golden forehead triangle.
+- Pointed ears.
+- Golden earrings.
+- Egyptian collar.
+- Two front leg bracelets.
+- Tail bracelet.
+- Correct feline anatomy.
+- Clean rigging.
+- No intersecting accessories.
+
+Perform one focused correction pass.
+
+################################################################################
+# FINAL OUTPUT
+################################################################################
+
+Save:
+
+Sacred_Egyptian_Cat.blend
+Sacred_Egyptian_Cat.fbx
+
+Include:
+
+- Organized Blender project.
+- Animation-ready rig.
+- Four-view renders.
+- Separate accessories.
+- Independent tail controls.
+
+Do not claim successful export unless verified.

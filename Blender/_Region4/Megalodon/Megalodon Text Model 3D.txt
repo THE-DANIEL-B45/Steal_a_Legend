@@ -1,0 +1,345 @@
+################################################################################
+# BLENDER CREATURE BUILDER — MYSTIC ABYSSAL MEGALODON
+################################################################################
+
+GOAL
+
+Create a complete, organized and animation-ready 3D model of the Mystic
+Abyssal Megalodon, based on the attached reference images.
+
+The creature is a mystical ancient shark predator designed for a
+Roblox-style game.
+
+Preserve its shark anatomy, powerful silhouette, armored plates,
+large spikes, glowing blue eyes, ancient runes and magical cyan energy
+emerging from its mouth.
+
+The creature must look intimidating and powerful, but remain compact
+enough to work as a playable creature in a Roblox game.
+
+CREATURE NAME:
+Mystic Abyssal Megalodon
+
+DESIGN BRIEF:
+
+ANATOMY:
+- Powerful, muscular and streamlined shark body.
+- Broad wedge-shaped head.
+- Large articulated jaw with several rows of stylized sharp teeth.
+- Strong pectoral fins.
+- Smaller pelvic fins.
+- Large dorsal fin.
+- Secondary dorsal and anal fins where appropriate.
+- Large crescent-shaped shark tail.
+- Thick tail base for powerful swimming movements.
+
+ARMOR AND SPIKES:
+Cover the body with large angular armored plates.
+Add numerous prominent spikes along the dorsal line, head,
+shoulders and lateral sides.
+
+Spikes must be geometrically clean, aggressive and clearly visible.
+They should follow the creature's anatomy.
+
+MYSTICAL FEATURES:
+- Bright cyan-blue glowing eyes.
+- Ancient cyan runes integrated into armor plates.
+- Luminous magical markings along the flanks and tail.
+- Subtle turquoise energy inside the mouth.
+- Stylized magical energy ribbons emerging from the mouth.
+
+The runes must be deliberate symbols, not random text.
+They should follow the underlying geometry.
+
+COLOR PALETTE:
+- Deep navy blue.
+- Dark indigo.
+- Desaturated blue-gray.
+- Icy blue-gray underside.
+- Bright cyan and turquoise emissive accents.
+
+################################################################################
+# STYLE LOCK
+################################################################################
+
+Use Stylized Faceted Low-Poly / Chunky Geometric 3D Game Art.
+
+The model must look like a polished game asset that could be
+constructed in Blender and imported into Roblox.
+
+Use:
+- Large geometric masses.
+- Clearly visible planar facets.
+- Angular armor plates.
+- Beveled shapes.
+- Low-poly fins and spikes.
+- Clean, recognizable silhouettes.
+- Solid matte materials.
+
+Do NOT use literal voxel cubes or Minecraft-like geometry.
+
+Avoid excessive smooth sculpting, photorealistic textures,
+procedural noise and unnecessary tiny geometry.
+
+The reference images determine the creature's visual identity.
+
+Do not add dragon legs, arms, humanoid anatomy or dragon wings.
+
+################################################################################
+# STEP 1 — REFERENCE ANALYSIS
+################################################################################
+
+Inspect all attached reference images before modeling.
+
+Create a short construction plan identifying:
+
+1. Main body proportions.
+2. Head and jaw dimensions.
+3. Fin placement.
+4. Tail proportions.
+5. Armor plate distribution.
+6. Spike placement.
+7. Rune locations.
+8. Material colors.
+9. Mouth energy effects.
+
+The creature must remain anatomically recognizable as a shark.
+
+Use the reference images as the primary visual source.
+
+Where anatomy is not visible, use conservative interpretations
+consistent with the existing shark design.
+
+Do not invent elaborate hidden structures.
+
+################################################################################
+# STEP 2 — GEOMETRY CONSTRUCTION
+################################################################################
+
+Build the creature from large to small forms.
+
+BIG COMPONENTS:
+- Main body.
+- Head.
+- Lower jaw.
+- Tail.
+- Main dorsal fin.
+- Pectoral fins.
+
+MEDIUM COMPONENTS:
+- Secondary fins.
+- Armor plates.
+- Large dorsal spikes.
+- Lateral spikes.
+- Tail armor.
+
+SMALL COMPONENTS:
+- Eyes.
+- Teeth.
+- Gill details.
+- Ancient runes.
+- Small magical accents.
+
+Each component must have a descriptive object name.
+
+Use separate objects for important anatomical elements,
+especially those that require animation.
+
+The lower jaw must be a separate, articulated component.
+
+Spikes should be positioned deliberately and follow the body contours.
+
+Do not create unnecessary tiny objects to simulate texture.
+
+################################################################################
+# STEP 3 — MYSTICAL MATERIALS
+################################################################################
+
+Create reusable materials.
+
+MAIN BODY:
+Dark navy and indigo matte materials.
+
+ARMOR:
+Blue-gray and dark blue faceted materials.
+
+UNDERSIDE:
+Icy blue-gray.
+
+EYES:
+Bright cyan emissive material.
+
+RUNES:
+Cyan emissive markings placed on armor surfaces.
+
+MOUTH:
+Dark interior with a controlled turquoise emissive glow.
+
+MAGICAL ENERGY:
+Separate stylized cyan meshes or effects around the mouth.
+
+Keep emissive elements organized so they can be enabled,
+disabled or recreated in Roblox.
+
+Do not cover the entire creature with excessive glow.
+
+The glow should emphasize important features.
+
+################################################################################
+# STEP 4 — ANIMATION-READY RIG
+################################################################################
+
+Create an organized armature suitable for swimming and attacking.
+
+Required bones:
+
+- Root
+- Body_Main
+- Spine_01
+- Spine_02
+- Spine_03
+- Tail_01
+- Tail_02
+- Tail_03
+- Tail_04
+- Head
+- Jaw_Lower
+- Pectoral_Fin_L
+- Pectoral_Fin_R
+- Pelvic_Fin_L
+- Pelvic_Fin_R
+
+Add other bones only when necessary.
+
+The tail must support smooth lateral and vertical movements.
+
+The body must support subtle swimming waves without
+distorting the armor plates.
+
+The jaw must rotate naturally around its rear hinge.
+
+Fins must have independent movement.
+
+Keep armor plates, spikes and runes correctly attached
+to the corresponding body sections.
+
+Do not deform the runes independently from their armor.
+
+The final rig must support:
+- Idle hovering.
+- Fast swimming.
+- Rapid jaw attacks.
+
+################################################################################
+# STEP 5 — ORGANIZATION
+################################################################################
+
+Create a dedicated collection:
+
+Mystic_Megalodon_Root
+    ├── Body
+    ├── Head
+    ├── Jaw
+    ├── Fins
+    ├── Tail
+    ├── Armor
+    ├── Spikes
+    ├── Runes
+    ├── Mouth_VFX
+    ├── Materials
+    └── Rig
+
+Keep the origin and hierarchy consistent.
+
+Use +Z as up.
+The creature faces toward -Y.
+
+Keep the root positioned at the center of the main body.
+
+Ensure important components can be accessed independently
+for animation and Roblox export.
+
+################################################################################
+# STEP 6 — CAMERAS AND PRESENTATION
+################################################################################
+
+Create actual cameras for:
+
+1. HERO:
+Three-quarter view, approximately 40 degrees.
+
+2. FRONT:
+Straight-on orthographic view.
+
+3. SIDE:
+True 90-degree orthographic profile.
+
+4. BACK:
+Straight rear orthographic view.
+
+All cameras must show the same creature.
+
+Preserve identical anatomy, geometry, colors and proportions.
+
+Use a neutral light-gray studio background.
+
+Use soft lighting that reveals the facets and materials.
+
+Render all four views.
+
+################################################################################
+# STEP 7 — ROBLOX OPTIMIZATION
+################################################################################
+
+Keep geometry reasonably optimized for real-time use.
+
+Avoid excessive polygon counts.
+
+Use a small number of organized materials.
+
+Keep the armature clean and avoid unnecessary bones.
+
+Preserve independent jaw and tail articulation.
+
+Prepare the model for FBX export and Roblox animation workflows.
+
+Keep magical mouth effects separate from the primary creature mesh.
+
+################################################################################
+# STEP 8 — VALIDATION
+################################################################################
+
+Inspect all rendered views.
+
+Check:
+- Shark anatomy and recognizable silhouette.
+- Head and jaw proportions.
+- Fin placement.
+- Tail construction.
+- Spike distribution.
+- Armor intersections.
+- Rune placement.
+- Material consistency.
+- Rig articulation.
+- Proper separation of moving components.
+
+Perform one focused correction pass.
+
+################################################################################
+# FINAL OUTPUT
+################################################################################
+
+Save:
+
+1. Mystic_Megalodon.blend
+2. Mystic_Megalodon.fbx
+3. Hero render.
+4. Front render.
+5. Side render.
+6. Back render.
+7. A combined reference sheet.
+
+The Blender scene must remain organized and editable.
+
+Do not claim that files were saved or exported unless
+the operations actually succeeded.

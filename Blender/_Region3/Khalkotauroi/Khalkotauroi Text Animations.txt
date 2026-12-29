@@ -1,0 +1,303 @@
+# KHALKOTAUROI — ANIMATION PACK
+# LEGENDARY BRONZE FORGE BULL
+
+Create three animations for the existing Khalkotauroi 3D model in Blender.
+
+IMPORTANT:
+
+All three animations MUST be created as separate Actions inside the SAME `.blend` file that contains the Khalkotauroi model.
+
+Do not create separate Blender files for individual animations.
+
+Follow the same animation workflow, naming conventions and organization already established for the other creatures in this project.
+
+Use the existing model, components and rig. Do not rebuild or redesign the creature.
+
+The mechanical gear, four legs, head, nose ring, tail, flames and runes must all be incorporated into the animations.
+
+################################################################################
+## ANIMATION 1 — IDLE (LOOP)
+################################################################################
+
+Create a powerful, mechanical and expressive idle animation.
+
+Khalkotauroi remains standing firmly on all four legs.
+
+FIRE EFFECTS:
+
+All four hooves should remain surrounded by animated magical flames.
+
+The tail tip must also remain continuously on fire.
+
+The fire should flicker and move naturally throughout the animation, using bright orange, yellow and golden tones.
+
+The flames should feel like the creature is constantly radiating heat from an ancient magical forge.
+
+MECHANICAL GEAR:
+
+The enormous gear mounted on the bull's back must continuously rotate around its central axis.
+
+The rotation should be smooth, mechanical and consistent.
+
+The gear must remain properly connected to its support structure while rotating.
+
+If there are secondary moving gear components, animate them in coordination where appropriate.
+
+HEAD MOVEMENT:
+
+The bull occasionally turns its head slightly toward one side and then toward the other, as if observing its surroundings.
+
+The movement should be deliberate and heavy, like a large mechanical creature scanning its environment.
+
+The horns, eyes and golden nose ring must follow the head movement naturally.
+
+BODY:
+
+Add subtle mechanical idle movements.
+
+The chest and neck should have a slight breathing-like movement.
+
+The legs may make very small mechanical adjustments while keeping the hooves grounded.
+
+The tail should move gently from side to side.
+
+The nose ring may swing subtly in response to the head movements.
+
+RUNES:
+
+All engraved mystical runes across the bronze armor should emit a warm orange and golden glow.
+
+Keep the runes continuously illuminated during idle, with a subtle pulsing intensity that suggests ancient magic flowing inside the metal.
+
+LOOP REQUIREMENT:
+
+This animation MUST loop seamlessly.
+
+Use an approximate 4–5 second cycle.
+
+The gear must continue rotating without interruption.
+
+The flames must continue flickering naturally.
+
+The head and tail movements must return to compatible starting positions.
+
+The runes should maintain continuous illumination without suddenly turning off when the animation restarts.
+
+################################################################################
+## ANIMATION 2 — RUN (LOOP)
+################################################################################
+
+Create a powerful, extremely fast mechanical galloping animation.
+
+Khalkotauroi should run forward at full speed, as if charging with tremendous force.
+
+The creature must feel heavy, aggressive and unstoppable.
+
+LEG MOVEMENT:
+
+All four mechanical legs must move in a coordinated and convincing galloping cycle.
+
+The legs should have clear mechanical articulation.
+
+Each joint should rotate around its correct pivot.
+
+Use powerful alternating movements to create the impression of a bull charging at maximum speed.
+
+The front legs should reach forward during each stride while the rear legs push backward to propel the body.
+
+The hooves should make strong contact with the ground during the running cycle.
+
+Do not make the legs slide mechanically without proper articulation.
+
+BODY AND HEAD:
+
+The entire body should lean slightly forward while running.
+
+The chest and shoulders should move with the rhythm of the gallop.
+
+The head should remain slightly lowered, creating an aggressive charging posture.
+
+The horns should point forward.
+
+The body should have controlled vertical movement caused by the powerful strides.
+
+MECHANICAL GEAR:
+
+The enormous back-mounted gear must rotate continuously during the run.
+
+Its rotation should be faster and more energetic than during idle.
+
+Keep the gear synchronized with the mechanical personality of the creature.
+
+Ensure it never becomes detached or intersects the body during its rotation.
+
+NOSE RING:
+
+The golden nose ring must swing and bounce naturally due to the violent running movement.
+
+It should follow the head's acceleration and deceleration.
+
+Make its motion noticeable but physically coherent.
+
+TAIL:
+
+The segmented mechanical tail should move dynamically up and down while Khalkotauroi runs.
+
+Its segments should articulate naturally, creating a powerful swinging motion.
+
+The flaming tail tip must follow the movement while remaining visibly on fire.
+
+HOOF FIRE AND FLAME TRAIL:
+
+All four hooves must remain surrounded by bright magical fire while running.
+
+As the bull moves, its burning hooves should leave a visible trail of fire along the ground.
+
+Create a dynamic orange, yellow and golden fire trail behind the creature.
+
+The trail should appear as a temporary effect generated by the hoof contact and movement.
+
+It should fade and disappear naturally as the creature moves away.
+
+Use the existing project's fire-effect workflow or an appropriate lightweight animated effect.
+
+Do not let the fire obscure the bull or interfere with its silhouette.
+
+RUNES:
+
+All mystical runes engraved into the armor must remain illuminated during the running animation.
+
+Their glow may pulse more intensely than during idle, suggesting that the magical forge energy becomes stronger when the bull accelerates.
+
+Use a controlled orange and golden emissive glow.
+
+LOOP REQUIREMENT:
+
+This animation MUST be a seamless LOOP.
+
+Use a continuous galloping cycle suitable for repeated playback in Roblox.
+
+The four legs, torso, head, gear and tail must return to compatible positions at the end of each cycle.
+
+The gear must rotate continuously without visible snapping.
+
+Fire effects should continue naturally between cycles.
+
+The bull should be able to run continuously without visible interruptions.
+
+################################################################################
+## ANIMATION 3 — ATTACK (MAXIMUM 0.75 SECONDS)
+################################################################################
+
+Create a fast, brutal and powerful frontal horn attack.
+
+Khalkotauroi attacks by lowering its head and charging forward with both horns.
+
+This should be ONE single, decisive horn strike.
+
+ATTACK SEQUENCE:
+
+1. Khalkotauroi quickly lowers its head.
+2. Its neck and upper body lean slightly forward.
+3. The front legs stabilize the body while the rear legs generate forward momentum.
+4. The creature rapidly thrusts its head and horns forward and slightly downward.
+5. Both horns strike forward together, delivering one powerful impact.
+6. The body follows through with a short, forceful forward movement.
+7. The creature quickly recovers its head and returns to its original standing position.
+
+HEAD AND HORNS:
+
+The head must clearly perform the attack.
+
+The movement should communicate that the bull is using its horns as its primary weapon.
+
+The horns should travel forward and slightly downward during the strike.
+
+Do not create a simple head shake or lateral head movement.
+
+This must be a direct forward horn thrust.
+
+BODY AND LEGS:
+
+The neck should compress slightly before the strike and extend during impact.
+
+The front legs should stabilize the body.
+
+The rear legs should provide the forward push.
+
+The body should lean forward to emphasize the power of the attack.
+
+MECHANICAL DETAILS:
+
+The golden nose ring must swing naturally as the head moves.
+
+The mechanical joints should articulate correctly.
+
+The back gear should continue rotating during the attack.
+
+The tail should make a small balancing movement.
+
+FIRE AND RUNES:
+
+The hoof flames and tail flame must remain active throughout the attack.
+
+The mystical runes should stay illuminated, possibly with a brief increase in glow intensity at the moment of impact.
+
+IMPACT:
+
+The attack should feel like a massive mechanical bull delivering a devastating headbutt with its black iron horns.
+
+It must be visually readable and powerful despite its short duration.
+
+TIMING REQUIREMENT:
+
+The COMPLETE attack animation must last NO MORE THAN 0.75 SECONDS.
+
+This includes preparation, the horn strike and recovery.
+
+Do not add a long anticipation phase.
+
+Do not create multiple consecutive charges or repeated horn swings.
+
+This is ONE SINGLE ATTACK, NOT a loop.
+
+The animation must finish with the bull returning to its normal idle-ready position.
+
+################################################################################
+## FINAL ANIMATION REQUIREMENTS
+################################################################################
+
+Create exactly three separate animation Actions:
+
+1. Khalkotauroi_Idle
+2. Khalkotauroi_Run
+3. Khalkotauroi_Attack
+
+IMPORTANT:
+
+All three Actions MUST be saved inside the SAME existing `.blend` file that contains the Khalkotauroi model.
+
+Do not create separate Blender files for the animations.
+
+Follow the project's existing animation naming conventions and organization if they differ from the names above.
+
+Ensure that:
+
+- All animations use the existing Khalkotauroi rig.
+- All four mechanical legs articulate correctly.
+- The gear rotates around its correct central axis.
+- The nose ring follows head movement and swings naturally.
+- The segmented tail moves correctly.
+- Hoof flames remain attached to the correct positions.
+- Tail fire follows the tail tip.
+- The fire trail appears during running and fades naturally.
+- Mystical runes remain illuminated during all three animations.
+- Idle loops seamlessly.
+- Run loops seamlessly.
+- Attack is a single one-shot strike lasting no more than 0.75 seconds.
+- No mechanical parts detach, float or deform unexpectedly.
+- The creature returns to a compatible idle pose after the attack.
+
+Save the updated `.blend` file.
+
+Finally, provide a short report confirming that all three animation Actions were successfully created and saved inside the same Blender file.

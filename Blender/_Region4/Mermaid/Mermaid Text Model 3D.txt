@@ -1,0 +1,115 @@
+################################################################################
+# BLENDER CREATURE BUILDER — STYLIZED FACETED GAME ASSET
+################################################################################
+
+GOAL
+
+Rebuild the creature shown in the attached reference sheet as a real, organized 3D model in Blender.
+
+The final model must preserve the reference's identity, silhouette, proportions, anatomy, colors, markings, materials and distinctive features as closely as practical.
+
+This is a stylized faceted, chunky, voxel-inspired 3D game asset. It must look like a model that could be used in a Roblox-style simulator or a similar real-time game. It is NOT a literal voxel sculpture, a photorealistic animal or a smooth organic sculpt.
+
+CREATURE
+Roblox Mermaid
+
+DESIGN BRIEF
+Non-sexualized Roblox-style mermaid avatar matching the full-coverage suit from the attached reference white sculpted collar and shoulder scale plates, seafoam-green and dark teal-blue scalepanel accents across the torso and arms, whitepearl belt and shell-like clasp details, white protective wrist bracersguards on the forearms, warm medium-brown skin, green eyes with eyeliner, greenish eyebrows, wavy teal-green hair, two white branchcoral horns, side ear fins, and a faceted teal-to-dark-blue-green tail with pearl strands and dorsalfluke fins.
+
+OUTPUT FOLDER
+[INSERT_OUTPUT_FOLDER]
+
+REFERENCE REQUIREMENT
+Use the attached reference sheet as the primary source of truth. If the image is unavailable, cannot be opened or cannot be visually inspected, STOP and report that the reference could not be accessed. Do not guess the design.
+
+################################################################################
+# TOOL AND FILE SAFETY
+################################################################################
+
+Use Blender 4.x (or current compatible version) through the connected Blender toolMCP when available.
+
+Before changing an existing Blender project
+1. Inspect the current scene and its contents.
+2. Save a backup copy into the output folder.
+3. Create a separate collection and root object for this creature.
+4. Do not delete or overwrite unrelated project data.
+
+If Blender cannot be accessed, provide one complete, self-contained Python script suitable for Blender's Scripting workspace. Do not pretend that the model has been built or rendered when only a script was written.
+
+If a modeling helper library or MINI KIT is supplied, inspect its actual source and use only functions and parameters that exist. Do not invent helper functions, arguments or APIs. If no helper library is supplied, use Blender's bpy primitives and mesh operations directly.
+
+################################################################################
+# STYLE LOCK
+################################################################################
+
+Follow the same stylized faceted low-poly  chunky geometric game-art language as the reference.
+
+Use large, recognizable, meaningful parts; faceted volumes; restrained bevels; clean silhouettes; solid matte materials; and a limited, coherent palette.
+
+Do not use thousands of tiny cubes, random geometry, excessive subdivision, smooth sculpting, photorealistic textures, procedural noise or unnecessary modifiers.
+
+The reference decides the creature's features. Generic instructions below must never add unrequested parts.
+
+################################################################################
+# STEP 1 — ANALYZE THE REFERENCE BEFORE BUILDING
+################################################################################
+
+Write a concise construction brief before creating geometry.
+
+A. IDENTITY AND SILHOUETTE
+- Identify the creature's defining features Roblox-style chunky headtorso, full-coverage scale-patterned suit (white shoulderscollar, seafoam and dark teal-blue plates), beltclasp accents, white wrist bracers, branch horns, ear fins, pearl-lined faceted tail with dorsalfluke fins.
+- Determine overall height, width and depth.
+- Identify major masses and appendages.
+- Identify which features must remain visible in the final model.
+
+B. PROPORTIONS
+Use the front view to estimate height and width, the side view to estimate depth, and the hero view to understand volume and visual overlap.
+Use a consistent world scale. State the chosen approximate total height in Blender unitsmetres.
+
+C. PARTS LIST
+- BIG Torsosuit mass, head, segmented mermaid tail + fluke.
+- MEDIUM Wavy hair mass, arms with scale panels, white wrist bracers, beltclasp ring, ear fins, dorsal fin, branch horns.
+- SMALL Eyes, eyeliner, greenish eyebrows, pearl beads along the tail.
+
+D. PALETTE
+White, pearl off-white, seafoam green, teal-green, dark blue-green, warm medium-brown skin. Reuse materials cleanly.
+
+E. UNCERTAINTY
+Make the simplest conservative interpretation consistent with the visible views.
+
+################################################################################
+# STEP 2 — COORDINATE SYSTEM AND GEOMETRY
+################################################################################
+
+Use a consistent coordinate system +Z = up, faces toward -Y, X = leftright.
+Build from large forms to small forms with clear object names under a dedicated root object and collection. Keep paired parts mirrored and clean.
+
+################################################################################
+# STEP 3 — FACE, MARKINGS AND MATERIALS
+################################################################################
+
+Reproduce green eyes with eyeliner, greenish eyebrows, scaleplate markings on the suit and tail, and solid matte materials. No emission, glow, metallic finishes, gradients or procedural noise.
+
+################################################################################
+# STEP 4 — POSE AND PRESENTATION
+################################################################################
+
+Neutral display pose matching the reference. Real cameras for HERO (~40 deg), FRONT (ortho), SIDE (ortho), BACK (ortho).
+
+################################################################################
+# STEP 5 — SCENE, LIGHTING AND RENDERING
+################################################################################
+
+Neutral light-gray studio background, simple floor, soft contact shadows, even lighting. Render individual views and combined reference sheet into the output folder.
+
+################################################################################
+# STEP 6 — VALIDATION AND ONE CORRECTION PASS
+################################################################################
+
+Compare renders against reference across all views, apply one focused correction pass, re-render, and report remaining limitations.
+
+################################################################################
+# FINAL OUTPUT
+################################################################################
+
+Save organized .blend, individual renders, combined reference sheet, short component summary, and known limitations.

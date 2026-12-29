@@ -1,0 +1,357 @@
+################################################################################
+# ANIMATION GENERATOR — GIANT SCARAB
+################################################################################
+
+GOAL:
+
+Create THREE separate animations using the existing
+Giant Scarab model and its existing armature.
+
+Preserve the original anatomy, proportions, materials,
+horns, wings, six legs and decorative details.
+
+All movements must be suitable for a stylized Roblox-style game.
+
+IMPORTANT:
+
+The creature has exactly six legs and two wings.
+
+Do not create walking animations.
+
+The locomotion animation must be FLIGHT.
+
+The wings must perform rapid insect-like movements.
+
+The creature must retain its recognizable beetle silhouette.
+
+Magical yellow-gold aura effects must remain separate
+from the main character mesh.
+
+################################################################################
+# ANIMATION 1 — IDLE
+################################################################################
+
+NAME:
+GiantScarab_Idle
+
+DURATION:
+5 seconds.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+300.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+The creature remains standing on the ground
+using all six legs.
+
+Its wings remain folded against its back.
+
+The creature should look alert, mysterious and slightly restless.
+
+ANIMATION DETAILS:
+
+BODY:
+Keep the body mostly stationary.
+
+Add subtle breathing-like movement.
+
+HEAD:
+Slowly turn the head toward one side.
+Pause briefly.
+Then look toward the opposite side.
+
+The movement should be small and natural.
+
+LEGS:
+The six legs remain grounded.
+
+Add slight independent movements.
+
+One leg may lift slightly and return to the ground.
+Other legs may adjust their position subtly.
+
+Do not make the creature walk.
+
+WINGS:
+Keep both wings folded.
+
+Add only a very subtle occasional twitch.
+
+HORN AND HEAD:
+Keep the horns stable and properly aligned.
+
+MAGICAL AURA:
+
+Add a restrained yellow-gold aura around the creature.
+
+Small golden particles may float slowly around the body.
+
+Do not create a large energy explosion.
+
+LOOP REQUIREMENTS:
+
+The first and last frames must match.
+
+The body must return to its original position.
+
+The wings must remain folded.
+
+All leg movements must return to their initial poses.
+
+The animation must loop seamlessly.
+
+################################################################################
+# ANIMATION 2 — FLIGHT
+################################################################################
+
+NAME:
+GiantScarab_Fly
+
+DURATION:
+1 second.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+60.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+The scarab flies through the air using rapid wing movements.
+
+The creature must look like an actual flying beetle.
+
+It should remain suspended in the air.
+
+WINGS:
+
+Both wings must flap rapidly.
+
+Use a powerful repeated up-and-down movement.
+
+The wings should rotate around their base joints.
+
+Add slight deformation or bending during the wing strokes.
+
+The wing tips must follow the movement naturally.
+
+The flapping should be fast enough to suggest
+an insect capable of sustained flight.
+
+BODY:
+
+The body should tilt slightly forward during flight.
+
+Add subtle vertical movement caused by the wing beats.
+
+Do not make the creature appear to be running.
+
+LEGS:
+
+All six legs should be slightly lifted from the ground.
+
+The legs should remain partially bent and naturally suspended.
+
+Add subtle alternating leg adjustments.
+
+HEAD:
+
+Keep the head pointed toward the direction of movement.
+
+The horns should remain stable.
+
+MAGICAL AURA:
+
+Create subtle golden-yellow magical particles
+around the body.
+
+Add occasional small golden energy trails
+near the wing tips.
+
+Do not let the effects obscure the creature.
+
+MOVEMENT:
+
+Animate in place.
+
+Do not translate the root bone forward.
+
+The game will control the actual flying movement.
+
+LOOP REQUIREMENTS:
+
+The first and last frames must match.
+
+Both wings must complete continuous flapping cycles.
+
+The body must return to the same orientation.
+
+The legs must maintain continuous suspended movement.
+
+################################################################################
+# ANIMATION 3 — HORN ATTACK
+################################################################################
+
+NAME:
+GiantScarab_Horn_Attack
+
+DURATION:
+MAXIMUM 0.75 SECONDS.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+45.
+
+TYPE:
+One-shot animation.
+
+GENERAL BEHAVIOR:
+
+The scarab performs a powerful forward horn charge.
+
+The attack should feel sudden, aggressive and magical.
+
+The horns must be the main attacking elements.
+
+ANIMATION TIMELINE:
+
+0.00 - 0.12 SECONDS:
+PREPARATION.
+
+The creature tilts its body backward.
+
+The head lowers slightly.
+
+The horns point toward the target.
+
+Both wings open slightly.
+
+The six legs adjust their positions
+to prepare for the forward strike.
+
+The golden aura begins to intensify.
+
+0.12 - 0.32 SECONDS:
+FORWARD CHARGE.
+
+The creature rapidly tilts and launches its body forward.
+
+The head and horns move forward as one powerful motion.
+
+The wings perform a strong synchronized beat
+to help propel the creature.
+
+The six legs retract slightly to avoid interfering
+with the movement.
+
+The horns must clearly lead the charge.
+
+0.32 - 0.45 SECONDS:
+IMPACT.
+
+The horns reach their maximum forward extension.
+
+Trigger a visual effect at the point of impact.
+
+Create an animation event named:
+
+HornImpact
+
+MAGICAL IMPACT EFFECT:
+
+- Bright golden-yellow flash.
+- Expanding golden shockwave.
+- Short yellow energy trails.
+- Several glowing golden particles.
+- A brief magical aura burst.
+
+The impact should be visually powerful
+but must not hide the creature's horns or face.
+
+0.45 - 0.75 SECONDS:
+RECOVERY.
+
+The scarab pulls its body back.
+
+The wings stabilize.
+
+The six legs return to their original position.
+
+The head and horns return to their resting orientation.
+
+The golden aura fades back to its normal intensity.
+
+IMPORTANT:
+
+The attack must clearly consist of:
+1. Leaning backward.
+2. Launching forward.
+3. Striking with both horns.
+4. Returning to the original position.
+
+Do not create a biting attack.
+
+Do not use the legs as the primary attack.
+
+Do not translate the root bone.
+
+The complete animation must never exceed 0.75 seconds.
+
+################################################################################
+# GLOBAL VALIDATION
+################################################################################
+
+Check all three animations.
+
+IDLE:
+- Five-second seamless loop.
+- Wings folded.
+- Head looking from side to side.
+- Slight independent leg movements.
+- Subtle golden aura.
+
+FLIGHT:
+- One-second seamless loop.
+- Rapid wing flapping.
+- All six legs lifted.
+- Body slightly tilted forward.
+- Continuous flying pose.
+
+HORN ATTACK:
+- Maximum duration 0.75 seconds.
+- Body tilts backward.
+- Powerful forward horn charge.
+- Synchronized wing propulsion.
+- Golden magical impact effect.
+- Recovery to original position.
+
+Check:
+
+- No wing intersections with the body.
+- Horns remain correctly aligned.
+- Six legs move correctly.
+- Gold details remain attached.
+- The purple wing membranes deform properly.
+- No sudden changes in body orientation.
+- No animation exceeds its specified duration.
+
+Save all three animations as separate actions:
+
+GiantScarab_Idle
+GiantScarab_Fly
+GiantScarab_Horn_Attack
+
+Prepare all animations for Roblox-compatible export.

@@ -1,0 +1,190 @@
+# FIRE DRAGON — ANIMATION PACK
+
+Create three animations for the existing Fire Dragon 3D model in Blender.
+
+IMPORTANT:
+
+All three animations MUST be created as separate Actions inside the SAME `.blend` file that contains the Fire Dragon model.
+
+Do not create separate Blender files for individual animations.
+
+Use the existing model, rig and animation workflow established in this project.
+
+Do not rebuild or redesign the creature.
+
+################################################################################
+## ANIMATION 1 — IDLE (LOOP)
+################################################################################
+
+Create a natural, slightly intimidating idle animation.
+
+The Fire Dragon stands on all four legs.
+
+WINGS:
+
+The wings should remain mostly folded and retracted close to the body.
+
+They should make slow, subtle up-and-down movements, as if the dragon is gently adjusting and resting its wings.
+
+Do not fully spread the wings during idle.
+
+HEAD:
+
+The dragon slowly turns its head toward one side and then toward the other, as if observing its surroundings.
+
+Add small natural head and neck adjustments.
+
+TAIL:
+
+The tail gently sways from side to side.
+
+Its flame tip remains visible and follows the tail movement naturally.
+
+BODY:
+
+Add subtle breathing movements to the chest and torso.
+
+The legs remain grounded, with occasional small posture adjustments.
+
+The eyes should remain visibly luminous.
+
+The overall animation should make the creature look alive without being excessively active.
+
+LOOP REQUIREMENT:
+
+This animation MUST loop seamlessly.
+
+Use an approximate 4–5 second cycle.
+
+The wings, head, tail and body must return naturally to their original positions.
+
+################################################################################
+## ANIMATION 2 — FLY (LOOP)
+################################################################################
+
+Create a continuous flying animation.
+
+The dragon lifts off the ground and flies forward.
+
+WINGS:
+
+Both wings flap continuously with strong, rhythmic movements.
+
+Use a clear range between the raised and lowered wing positions.
+
+The flapping should communicate that the dragon is actively flying.
+
+BODY:
+
+The dragon leans slightly forward while flying.
+
+The torso moves subtly up and down following the rhythm of the wingbeats.
+
+The neck and head remain directed forward, with small secondary movements.
+
+LEGS:
+
+All four legs should remain slightly bent and tucked beneath the body.
+
+Add subtle natural adjustments during flight.
+
+TAIL:
+
+The tail moves naturally from side to side, acting as a counterbalance.
+
+Its flame tip remains visible throughout the animation.
+
+WINGS AND FLIGHT:
+
+The wings must provide the main movement of the flying animation.
+
+Do not make the dragon simply slide forward with stationary wings.
+
+LOOP REQUIREMENT:
+
+This animation MUST be a seamless LOOP.
+
+The wingbeats, body movement, legs and tail must return to compatible positions at the end of each cycle.
+
+################################################################################
+## ANIMATION 3 — ATTACK (MAXIMUM 0.75 SECONDS)
+################################################################################
+
+Create a fast and aggressive claw attack.
+
+The Fire Dragon attacks with its TWO FRONT CLAWS.
+
+ATTACK SEQUENCE:
+
+1. The dragon quickly leans its body forward.
+2. Its wings make a short balancing movement.
+3. Both front legs lift and extend forward together.
+4. The dragon strikes downward and forward with both claws simultaneously.
+5. The body follows through with the impact.
+6. The front legs return to their original positions.
+7. The dragon quickly recovers to its normal idle-ready pose.
+
+BODY:
+
+The torso should lean forward to generate momentum.
+
+The head should move slightly forward, reinforcing the aggression of the strike.
+
+The tail should make a small counterbalancing movement.
+
+WINGS:
+
+The wings may open slightly during the attack to maintain balance.
+
+Keep the movement brief and coordinated with the body.
+
+IMPACT:
+
+The attack must clearly look like the dragon is striking an enemy with both front claws.
+
+Avoid turning it into a bite or fire-breath attack.
+
+TIMING REQUIREMENT:
+
+The COMPLETE attack animation must last NO MORE THAN 0.75 SECONDS.
+
+Do not add a long anticipation or recovery.
+
+This is ONE SINGLE ATTACK, NOT a loop.
+
+The animation must finish with the dragon returning to its original idle-ready position.
+
+################################################################################
+## FINAL ANIMATION REQUIREMENTS
+################################################################################
+
+Create exactly three separate animation Actions:
+
+1. Fire_Dragon_Idle
+2. Fire_Dragon_Fly
+3. Fire_Dragon_Attack
+
+IMPORTANT:
+
+All three Actions MUST be saved inside the SAME existing `.blend` file that contains the Fire Dragon model.
+
+Do not create separate Blender files.
+
+Follow the project's existing animation naming conventions and organization if they differ from the names above.
+
+Ensure that:
+
+- All animations use the existing Fire Dragon rig.
+- The head and neck move naturally.
+- Both wings animate correctly.
+- All four legs remain properly connected.
+- The tail moves naturally.
+- The flame tip follows the tail.
+- Idle loops seamlessly.
+- Fly loops seamlessly.
+- Attack is a single strike lasting no more than 0.75 seconds.
+- No body parts detach or deform unexpectedly.
+
+Save the updated `.blend` file.
+
+Finally, provide a short report confirming that all three animation Actions were successfully created and saved inside the same Blender file.

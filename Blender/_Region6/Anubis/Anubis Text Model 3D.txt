@@ -1,0 +1,398 @@
+################################################################################
+# BLENDER CREATURE BUILDER — ANUBIS SACRED JACKAL PET
+################################################################################
+
+GOAL
+
+Rebuild the character shown in the attached reference sheet
+as a real, organized and animation-ready 3D model in Blender.
+
+Preserve the reference's identity, silhouette, proportions,
+anatomy, colors, facial features and Egyptian accessories.
+
+The final model must be suitable for a Roblox-style game.
+
+CREATURE:
+Anubis — Sacred Jackal Pet
+
+ART DIRECTION:
+Stylized Faceted Low-Poly / Chunky Geometric 3D Game Art.
+
+Voxel-inspired geometry, NOT literal voxel construction.
+
+################################################################################
+# STEP 1 — REFERENCE ANALYSIS
+################################################################################
+
+Inspect the attached reference sheet.
+
+Identify:
+
+- Overall character proportions.
+- Jackal head and muzzle.
+- Large ears.
+- Eye structure and colors.
+- Golden facial ornament.
+- Rounded torso.
+- Short limbs and paws.
+- Tail shape.
+- Golden belt.
+- White cloth skirt.
+- Golden bracelets.
+
+The character must look like a small magical animal pet.
+
+Do not turn it into a realistic humanoid with a jackal head.
+
+################################################################################
+# STEP 2 — MAIN BODY CONSTRUCTION
+################################################################################
+
+Create a compact, slightly chubby jackal-inspired creature.
+
+The character has:
+
+- One head.
+- One torso.
+- Two short forelimbs.
+- Two hind legs.
+- Two paws.
+- Two large ears.
+- One tail.
+
+The character should stand upright on its hind legs,
+but preserve animal-like proportions.
+
+Use a relatively large head, rounded torso,
+short limbs and oversized paws.
+
+Avoid realistic human anatomy.
+
+Build the major anatomical masses from clean,
+recognizable geometric shapes.
+
+################################################################################
+# STEP 3 — HEAD AND FACE
+################################################################################
+
+Create a stylized jackal head.
+
+MUZZLE:
+Short and rounded animal muzzle.
+
+EYES:
+Exactly two large eyes.
+
+Use three color layers:
+
+- Golden-yellow iris.
+- Electric-blue iris ring.
+- Deep-black pupil.
+
+Add golden eyeliner-like markings around both eyes.
+
+The eyes must remain expressive and clearly readable
+at small gameplay sizes.
+
+NOSE:
+Small dark animal nose.
+
+Add a separate golden decorative ornament
+along the bridge of the muzzle.
+
+EARS:
+Two large upright jackal ears.
+
+Use dark navy blue on the exterior
+and warm golden sand-colored materials on the interior.
+
+The ears must have independent movement controls.
+
+################################################################################
+# STEP 4 — BODY AND TAIL
+################################################################################
+
+Create a rounded, compact torso.
+
+Keep the body dark navy blue with subtle indigo facets.
+
+Create a tail:
+
+Tail_Base
+Tail_01
+Tail_02
+Tail_Tip
+
+The tail must support:
+
+- Side-to-side movement.
+- Upward and downward movement.
+- Natural curves.
+- Secondary motion during locomotion.
+
+The tail should retain its shape and remain attached
+to the pelvis.
+
+################################################################################
+# STEP 5 — EGYPTIAN CLOTHING AND ACCESSORIES
+################################################################################
+
+GOLDEN BELT:
+
+Create a thick golden belt around the waist.
+
+Use simple Egyptian-inspired geometric ornamentation.
+
+WHITE CLOTH SKIRT:
+
+Create a small white Egyptian-inspired cloth skirt.
+
+It should hang below the belt.
+
+Use clean geometric folds.
+
+Do not use realistic cloth simulation.
+
+GOLDEN BRACELETS:
+
+Create one golden bracelet around each forepaw.
+
+Keep both bracelets separate from the main body.
+
+Attach each bracelet to its corresponding forelimb bone.
+
+All accessories must remain properly aligned during animation.
+
+################################################################################
+# STEP 6 — MATERIALS
+################################################################################
+
+Create reusable materials.
+
+BODY:
+Deep midnight blue.
+
+SECONDARY_BODY:
+Dark indigo.
+
+EARS:
+Dark navy exterior and warm sandy gold interior.
+
+EYES:
+Golden-yellow iris, electric-blue iris ring,
+deep-black pupil.
+
+EYELINER:
+Bright golden gold.
+
+NOSE:
+Dark charcoal.
+
+FACE_ORNAMENT:
+Antique gold.
+
+BELT:
+Antique gold.
+
+CLOTH:
+Ivory white.
+
+BRACELETS:
+Antique gold.
+
+TAIL:
+Dark navy blue.
+
+Use matte or moderately rough materials.
+
+Avoid photorealistic fur shaders.
+
+################################################################################
+# STEP 7 — RIGGING
+################################################################################
+
+Create an animation-ready pet rig.
+
+Required bones:
+
+Root
+Hips
+Spine
+Chest
+Neck
+Head
+
+Ear_L
+Ear_R
+
+ForeArm_L
+ForePaw_L
+
+ForeArm_R
+ForePaw_R
+
+HindLeg_L
+HindFoot_L
+
+HindLeg_R
+HindFoot_R
+
+Tail_Base
+Tail_01
+Tail_02
+Tail_Tip
+
+Add suitable controls for:
+
+- Head rotation.
+- Ear movement.
+- Tail animation.
+- Forepaw gestures.
+- Finger or toe movement where appropriate.
+
+The character must support a relaxed seated pose
+on its magical cloud.
+
+################################################################################
+# STEP 8 — MAGICAL CLOUD
+################################################################################
+
+Create a separate small floating cloud for the character.
+
+The cloud should be made from a few large,
+soft-looking but geometrically simplified volumes.
+
+Use pale white and very light blue materials.
+
+It must be a separate model from the cat.
+
+Prepare a Cloud_Control object so the cloud can:
+
+- Float vertically.
+- Move forward.
+- Bounce slightly.
+- Tilt subtly.
+
+The cloud must be large enough for the cat
+to sit comfortably on top.
+
+The cloud should not hide the character's body.
+
+Keep its geometry simple and optimized.
+
+################################################################################
+# STEP 9 — ANIMATION PREPARATION
+################################################################################
+
+Prepare the rig for three animations.
+
+IDLE:
+The cat floats while lying comfortably on the cloud.
+The cloud gently bobs.
+The tail moves naturally.
+The ears make small adjustments.
+
+MOVEMENT:
+The cat sits on the cloud.
+It leans forward with a mischievous expression.
+The cloud glides forward and moves slightly up and down.
+
+ATTACK:
+The cat raises one forepaw.
+It performs a clear finger-snap gesture.
+A bright magical flash appears at the hand.
+
+The hand must have enough articulation
+to perform the snapping gesture while remaining paw-like.
+
+################################################################################
+# STEP 10 — ROBLOX OPTIMIZATION
+################################################################################
+
+Keep geometry clean and reasonably optimized.
+
+Use a small controlled material palette.
+
+Keep the cloud separate from the character.
+
+Keep accessories separate where practical.
+
+Prepare the rig and cloud for independent animation.
+
+Avoid unnecessary bones and excessive polygon counts.
+
+################################################################################
+# STEP 11 — ORGANIZATION
+################################################################################
+
+Create collections:
+
+Anubis_Root
+
+    Body
+    Head
+    Face
+    Eyes
+    Ears
+    Tail
+    Clothing
+    Belt
+    Cloth_Skirt
+    Bracelets
+    Cloud
+    Materials
+    Rig
+    Magic_VFX
+
+Use descriptive object names.
+
+################################################################################
+# STEP 12 — CAMERAS AND VALIDATION
+################################################################################
+
+Create actual cameras:
+
+1. HERO — three-quarter view.
+2. FRONT — orthographic.
+3. SIDE — orthographic.
+4. BACK — orthographic.
+
+Render all four views.
+
+Check:
+
+- Pet-like proportions.
+- Jackal identity.
+- Two large ears.
+- Two eyes with the correct layered colors.
+- Golden facial ornament.
+- Dark body.
+- Golden belt.
+- White skirt.
+- Golden bracelets.
+- Tail.
+- Separate floating cloud.
+- Correct rigging.
+
+Perform one focused correction pass.
+
+################################################################################
+# FINAL OUTPUT
+################################################################################
+
+Save:
+
+Anubis_Pet.blend
+Anubis_Pet.fbx
+Anubis_Cloud.blend
+
+Include:
+
+- Organized Blender project.
+- Animation-ready character rig.
+- Separate cloud asset.
+- Four-view renders.
+- Separate accessories.
+- Separate magical effects.
+
+Do not claim successful export unless verified.

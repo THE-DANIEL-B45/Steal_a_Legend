@@ -1,0 +1,379 @@
+################################################################################
+# BLENDER CREATURE BUILDER — AMMIT, THE SACRED DEVOURER
+################################################################################
+
+GOAL
+
+Rebuild the Ammit character shown in the attached reference
+as a real, organized and animation-ready 3D model in Blender.
+
+Preserve the reference's identity, silhouette, proportions,
+anatomy, colors, materials and distinctive features.
+
+The creature must be suitable for a Roblox-style game.
+
+CREATURE:
+Ammit — The Sacred Devourer
+
+ART DIRECTION:
+Stylized Faceted Low-Poly / Chunky Geometric 3D Game Art.
+
+Voxel-inspired, but NOT literal voxel construction.
+
+################################################################################
+# STEP 1 — REFERENCE ANALYSIS
+################################################################################
+
+Inspect the attached reference sheet before modeling.
+
+Identify:
+
+- Head proportions.
+- Crocodilian facial characteristics.
+- Mane silhouette.
+- Torso proportions.
+- Bipedal anatomy.
+- Arm and leg dimensions.
+- Feet shape.
+- Tail placement.
+- Egyptian jewelry.
+- Gold and turquoise details.
+
+The character must look like a cute mythical creature,
+not a realistic humanoid.
+
+Do not invent unrelated anatomical features.
+
+################################################################################
+# STEP 2 — MAIN BODY CONSTRUCTION
+################################################################################
+
+Create a small, compact bipedal fantasy creature.
+
+The character must have:
+
+- One head.
+- One torso.
+- Two arms.
+- Two legs.
+- Two feet.
+- One tail.
+
+Use a large rounded head, compact torso,
+short arms and sturdy short legs.
+
+Keep the body animal-like.
+
+Do not use realistic human muscle anatomy.
+
+The creature should resemble a small collectible Roblox mascot.
+
+Use separate geometric objects for important body components.
+
+################################################################################
+# STEP 3 — HEAD AND FACE
+################################################################################
+
+Create a rounded crocodilian head.
+
+The muzzle must be short, broad and friendly.
+
+Avoid long, narrow or aggressive crocodile anatomy.
+
+Include:
+
+- Two large golden-yellow eyes.
+- Small rounded nostrils.
+- Subtle smile.
+- A few small teeth.
+- Expressive eyebrows.
+- A small golden forehead ornament.
+
+Create separate eyelid controls if possible.
+
+The jaw must support small opening and closing movements.
+
+################################################################################
+# STEP 4 — LION MANE
+################################################################################
+
+Create a stylized mane surrounding the head,
+neck and upper chest.
+
+Use large geometric tufts.
+
+Main colors:
+
+- Warm sandy brown.
+- Muted golden brown.
+- Darker brown accents.
+
+The mane should visually frame the head
+and reinforce the mythical chimera identity.
+
+Do not use realistic fur or thousands of small strands.
+
+Create a few separate mane sections where necessary
+for secondary animation.
+
+################################################################################
+# STEP 5 — EGYPTIAN ORNAMENTS
+################################################################################
+
+Create an Egyptian ceremonial collar.
+
+The collar should surround the neck
+and cover the upper chest.
+
+Use:
+
+- Turquoise.
+- Deep lapis blue.
+- Antique gold.
+
+Create a central scarab-inspired decorative jewel.
+
+Add golden bracelets to both arms.
+
+Add golden anklets to both legs.
+
+Add a small golden forehead ornament.
+
+Keep all jewelry separate from the main body meshes.
+
+Bind accessories to the appropriate bones.
+
+Do not use cloth simulation for the collar.
+
+################################################################################
+# STEP 6 — TAIL
+################################################################################
+
+Create a short, thick crocodilian tail.
+
+Use dark teal and turquoise geometric scales.
+
+Required bones:
+
+Tail_Base
+Tail_01
+Tail_02
+Tail_03
+Tail_Tip
+
+The tail should support:
+
+- Gentle side-to-side swaying.
+- Small vertical movements.
+- Secondary movement during walking.
+- Follow-through during attacks.
+
+The tail must remain visually connected to the body.
+
+################################################################################
+# STEP 7 — MATERIALS
+################################################################################
+
+Create reusable materials.
+
+BODY:
+Dark teal and blue-green.
+
+UNDERSIDE:
+Sandy cream.
+
+SCALES:
+Turquoise and dark teal.
+
+MANE:
+Warm golden brown and muted sand.
+
+EYES:
+Golden yellow with subtle emissive highlights.
+
+JEWELRY:
+Antique gold.
+
+COLLAR:
+Turquoise, lapis blue and gold.
+
+MAGICAL EFFECTS:
+Golden-yellow emissive materials.
+
+Use mostly matte or moderately rough materials.
+
+Avoid photorealistic shaders and excessive reflections.
+
+################################################################################
+# STEP 8 — MAGICAL EFFECTS
+################################################################################
+
+Prepare separate magical effects for the character.
+
+Create a small set of reusable VFX elements:
+
+- Golden floating particles.
+- Small Egyptian-inspired magical symbols.
+- Circular golden energy bursts.
+- Short expanding magical shockwaves.
+
+These effects must remain separate from the main character model.
+
+The hand attack effect must be attachable to either hand.
+
+Do not model a permanent laser or energy beam.
+
+################################################################################
+# STEP 9 — ANIMATION RIG
+################################################################################
+
+Create an animation-ready bipedal armature.
+
+Required bones:
+
+Root
+Hips
+Spine
+Chest
+Neck
+Head
+Jaw_Lower
+
+Shoulder_L
+UpperArm_L
+LowerArm_L
+Hand_L
+
+Shoulder_R
+UpperArm_R
+LowerArm_R
+Hand_R
+
+UpperLeg_L
+LowerLeg_L
+Foot_L
+
+UpperLeg_R
+LowerLeg_R
+Foot_R
+
+Tail_Base
+Tail_01
+Tail_02
+Tail_03
+Tail_Tip
+
+Add secondary controls for mane sections if necessary.
+
+The arms must support:
+- Natural idle movement.
+- Walking arm swings.
+- Forward magical attack gestures.
+
+The legs must support a bipedal walk cycle.
+
+Do not create a quadrupedal rig.
+
+################################################################################
+# STEP 10 — ORGANIZATION
+################################################################################
+
+Create these collections:
+
+Ammit_Root
+
+    Body
+    Head
+    Face
+    Mane
+    Tail
+    Arms
+    Legs
+    Paws
+    Egyptian_Collar
+    Bracelets
+    Anklets
+    Forehead_Ornament
+    Materials
+    Rig
+    Magic_VFX
+
+Use descriptive object names.
+
+Keep the model modular and editable.
+
+################################################################################
+# STEP 11 — ROBLOX OPTIMIZATION
+################################################################################
+
+Prepare the model for Roblox-oriented export.
+
+Use clean topology and reasonable polygon counts.
+
+Keep materials organized.
+
+Ensure the character remains readable at small gameplay sizes.
+
+Keep jewelry and magic effects independent.
+
+Prepare the armature for separate Roblox animations.
+
+################################################################################
+# STEP 12 — PRESENTATION
+################################################################################
+
+Create actual cameras:
+
+1. HERO — three-quarter view.
+2. FRONT — orthographic.
+3. SIDE — orthographic.
+4. BACK — orthographic.
+
+Use a neutral light-gray studio background.
+
+Render all four views.
+
+Keep the character fully visible in every camera.
+
+################################################################################
+# STEP 13 — VALIDATION
+################################################################################
+
+Compare the model against the reference.
+
+Check:
+
+- Cute and compact proportions.
+- Crocodilian head.
+- Lion-inspired mane.
+- Rounded robust torso.
+- Exactly two arms.
+- Exactly two legs.
+- Correct tail.
+- Egyptian collar.
+- Gold bracelets and anklets.
+- Forehead ornament.
+- Correct palette.
+- Functional bipedal rig.
+
+Perform one focused correction pass.
+
+################################################################################
+# FINAL OUTPUT
+################################################################################
+
+Save:
+
+Ammit.blend
+Ammit.fbx
+
+Include:
+
+- Organized Blender project.
+- Animation-ready rig.
+- Four-view renders.
+- Separate jewelry components.
+- Separate magical effects.
+- Editable body components.
+
+Do not claim successful export unless verified.

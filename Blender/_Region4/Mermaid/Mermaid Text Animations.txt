@@ -1,0 +1,8 @@
+Idle
+Stylized 3D Roblox-style mermaid idle floating animation, loopable. Gentle vertical bobbing on Z axis, head slowly looking left and right with subtle eye/eyebrow motion, soft wave propagation through the teal-green hair, full-coverage scale suit accents, dorsal/side fins, and faceted tail with pearl strands. Clean matte game-art motion, no camera shake.
+
+Swin Loop
+Stylized 3D Roblox-style mermaid continuous swimming animation, loopable. Forward-leaning aquatic posture with smooth sinusoidal S-curve undulation along the scale-patterned tail and fluke, coordinated arm strokes with white wrist bracers, flowing hair and ear/dorsal fins reacting to water drag.
+
+Attack
+Stylized 3D Roblox-style mermaid fast tail-slap attack animation, strict total duration 0.75 seconds, non-looping. Quick anticipation (0.00-0.15s), rapid 360-degree spin and powerful horizontal/arcing tail-fin strike (0.15-0.45s), snappy recovery returning cleanly to neutral floating/combat pose with white wrist bracers and pearl accents intact (0.45-0.75s). Crisp game-feel easing, zero lingering drift.

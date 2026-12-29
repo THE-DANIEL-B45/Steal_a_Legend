@@ -1,0 +1,357 @@
+################################################################################
+# ANIMATION GENERATOR — ABYSSAL NIGHT DRAGON
+################################################################################
+
+GOAL:
+
+Create THREE separate animations for the existing
+Abyssal Night Dragon model.
+
+Use the existing Blender armature.
+
+Do not modify the creature's anatomy, proportions,
+materials or visual identity.
+
+All animations must preserve the stylized faceted
+low-poly / chunky geometric game-art aesthetic.
+
+IMPORTANT GLOBAL RULE:
+
+All secondary anatomical elements must move naturally.
+
+This includes:
+- Six external axolotl gill fins.
+- Tail.
+- Body scales.
+- Head.
+- Four legs.
+
+The creature must never look completely static.
+
+################################################################################
+# ANIMATION 1 — IDLE
+################################################################################
+
+NAME:
+Abyssal_Idle
+
+DURATION:
+4.5 seconds.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+270.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+The creature is resting on the ground in a natural
+quadrupedal position.
+
+It should appear alive, curious and slightly mysterious.
+
+ANIMATION DETAILS:
+
+BODY:
+The creature remains grounded.
+
+Add subtle breathing movements.
+The chest and body should expand and contract gently.
+
+HEAD:
+The creature slowly looks toward one side.
+
+After a short pause, it turns its head toward the opposite side.
+
+Keep the movement natural and subtle.
+
+EYES:
+Add one or two natural blinks during the animation.
+
+The cyan eyes should remain luminous.
+
+TAIL:
+The tail slowly sways from side to side.
+
+The movement should propagate smoothly from the tail base
+towards the tail tip.
+
+GILL FINS:
+The six external axolotl fins should move subtly.
+
+They should gently flex and oscillate as if reacting
+to underwater currents.
+
+BODY SCALES:
+Add subtle secondary movements to selected scales.
+
+These movements must be restrained.
+Do not detach the scales or create exaggerated deformation.
+
+LEGS:
+Keep the four legs planted on the ground.
+
+Allow only small adjustments associated with breathing
+and body balance.
+
+LOOP REQUIREMENTS:
+
+The first and last poses must match.
+
+The creature must return to its original head orientation,
+tail position and body posture.
+
+All fin movements must loop seamlessly.
+
+################################################################################
+# ANIMATION 2 — SWIMMING
+################################################################################
+
+NAME:
+Abyssal_Swim
+
+DURATION:
+1.5 seconds.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+90.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+The creature swims through the water using all four legs.
+
+It must appear to be suspended in water,
+not walking or running on the ground.
+
+MOVEMENT STYLE:
+
+Use a smooth serpentine swimming motion.
+
+The body should create a gentle lateral wave.
+
+The movement must travel from the front of the body
+towards the tail.
+
+BODY:
+
+The creature floats slightly above the ground plane.
+
+The torso makes subtle lateral movements.
+
+Avoid rigid movement.
+
+FOUR LEGS:
+
+All four legs must perform coordinated swimming movements.
+
+The front legs move rhythmically as if paddling through water.
+
+The rear legs follow the swimming rhythm.
+
+The movements should resemble an aquatic animal
+using its four limbs to propel itself.
+
+Do not use a conventional dog running cycle.
+
+TAIL:
+
+The tail is the main propulsion element.
+
+Create a strong serpentine side-to-side movement.
+
+The wave should begin near the tail base
+and gradually increase towards the tail tip.
+
+The tail fin should follow through naturally.
+
+GILL FINS:
+
+All six head fins must move gently with the water.
+
+They should react to the swimming motion.
+
+BODY SCALES:
+
+Allow subtle secondary movement.
+
+HEAD:
+
+Keep the head relatively stable and pointed forward.
+
+The creature should appear focused on its swimming direction.
+
+MOVEMENT:
+
+Animate the creature in place.
+
+Do not translate the root bone forward.
+
+The game will control actual movement.
+
+LOOP REQUIREMENTS:
+
+The first and last frames must match.
+
+The body wave, leg paddling and tail movements
+must remain continuous.
+
+No sudden changes in direction.
+
+################################################################################
+# ANIMATION 3 — TAIL ATTACK
+################################################################################
+
+NAME:
+Abyssal_Tail_Attack
+
+DURATION:
+MAXIMUM 0.75 SECONDS.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+45.
+
+TYPE:
+One-shot animation.
+
+GENERAL BEHAVIOR:
+
+The creature performs a rapid rotational movement
+and attacks using its powerful aquatic tail.
+
+The tail strike is the main focus of the animation.
+
+The creature must rotate its body quickly,
+swing its tail with force and return to its original position.
+
+ANIMATION TIMELINE:
+
+0.00 - 0.12 SECONDS:
+PREPARATION.
+
+The creature slightly lowers its body.
+
+It begins rotating its torso and head.
+
+The tail starts moving in the opposite direction,
+preparing for the strike.
+
+The four legs adjust their positions
+to maintain balance.
+
+0.12 - 0.35 SECONDS:
+ROTATION AND ATTACK.
+
+The creature performs a fast rotational movement.
+
+The body turns rapidly.
+
+The tail follows the rotation and accelerates
+towards the target.
+
+Create a powerful lateral tail swing.
+
+The tail tip should be the fastest-moving part.
+
+The movement must look like a sudden, forceful whip.
+
+0.35 - 0.45 SECONDS:
+IMPACT.
+
+The tail reaches its maximum extension.
+
+Trigger a magical impact effect at the tail tip.
+
+Create an animation event named:
+
+TailImpact
+
+The effect should include:
+
+- A bright cyan-blue energy flash.
+- A curved electric-blue slash.
+- A short expanding shockwave.
+- A small burst of luminous particles.
+- A few glowing bubbles.
+
+The impact should be visually powerful
+but must not hide the creature.
+
+0.45 - 0.75 SECONDS:
+RECOVERY.
+
+The creature rapidly completes its rotation.
+
+Return the body to its original orientation.
+
+The tail follows through and returns to its initial position.
+
+The four legs stabilize the body.
+
+The head returns to its original direction.
+
+SECONDARY MOTION:
+
+The six external gill fins must react to the rotation.
+
+The body scales should have subtle follow-through.
+
+The tail fin should continue moving slightly
+after the main strike.
+
+IMPORTANT:
+
+The attack must be fast and readable.
+
+The tail must clearly be responsible for the attack.
+
+Do not create a biting attack.
+
+Do not use claws or legs to attack.
+
+Do not translate the root bone.
+
+The creature must finish the animation in its original position.
+
+The entire animation must never exceed 0.75 seconds.
+
+################################################################################
+# GLOBAL VALIDATION
+################################################################################
+
+Validate all three animations.
+
+Check:
+
+- Idle animation is a seamless loop.
+- Swimming animation is a seamless loop.
+- Swimming uses all four legs.
+- Swimming has a serpentine body movement.
+- Tail movement is continuous.
+- All six external fins have secondary movement.
+- Body scales have subtle movement.
+- Tail attack includes a visible body rotation.
+- Tail attack clearly uses the tail as the weapon.
+- Tail impact event is correctly positioned.
+- Attack duration does not exceed 0.75 seconds.
+- All animations preserve the creature's original proportions.
+
+Save the three actions separately:
+
+Abyssal_Idle
+Abyssal_Swim
+Abyssal_Tail_Attack
+
+Prepare all animations for Roblox-compatible export.

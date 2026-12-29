@@ -1,0 +1,665 @@
+
+################################################################################
+# BLENDER CREATURE BUILDER — HIPPOCAMPUS
+# STYLIZED FACETED LOW-POLY / CHUNKY GEOMETRIC GAME ASSET
+################################################################################
+
+GOAL
+
+Build a complete, elegant and organized 3D model of the HIPPOCAMPUS based on the attached approved reference image.
+
+The Hippocampus is a beautiful, feminine mythical sea creature, combining the delicate upper anatomy of a magical horse with the lower body and tail of an aquatic creature.
+
+The creature is intended to be a LEGENDARY collectible for a Roblox simulator game.
+
+Its appearance must be graceful, cute, elegant and enchanting.
+
+IMPORTANT:
+This is NOT a muscular male horse, a warhorse or an aggressive aquatic monster.
+
+The character should have a distinctly feminine visual identity, expressed through its delicate facial features, elegant mane, pink eyes, long eyelashes and graceful proportions.
+
+Preserve the approved reference's overall identity, anatomy, colors and silhouette.
+
+CREATURE:
+Hippocampus — The Enchanted Sea Horse
+
+RARITY:
+LEGENDARY
+
+OUTPUT:
+Use the existing project asset directory and naming conventions.
+
+Suggested filename:
+Hippocampus.blend
+
+################################################################################
+# 1. TOOL AND FILE SAFETY
+################################################################################
+
+Use Blender through the connected Blender MCP tools whenever available.
+
+Before modifying an existing Blender project:
+
+1. Inspect the current scene.
+2. Save a backup.
+3. Create a dedicated collection for the Hippocampus.
+4. Do not delete or overwrite unrelated project objects.
+5. Organize the entire creature under one root object.
+
+If Blender MCP is unavailable, provide a complete, self-contained Python script using bpy.
+
+Do not claim that the model was built, rendered or saved unless confirmed.
+
+################################################################################
+# 2. DESIGN ANALYSIS — STUDY THE REFERENCE
+################################################################################
+
+Before modeling, carefully inspect the attached image.
+
+Identify:
+
+- Overall body proportions.
+- Delicate horse-like upper body.
+- Two front legs.
+- Fish-like lower body.
+- Blue aquatic tail.
+- Pink-to-blue body transition.
+- Cyan stripes along the back.
+- Light-blue fins.
+- Large flowing feminine mane.
+- Delicate face.
+- Pink eyes.
+- Long eyelashes.
+- Pronounced dark eye contours.
+
+The following anatomical rules are mandatory:
+
+- Exactly TWO front legs.
+- NO hind legs.
+- NO human anatomy.
+- ONE continuous aquatic tail replacing the entire rear lower body.
+- Fins integrated into the back and tail.
+
+The result must clearly read as a mythical hippocampus.
+
+################################################################################
+# 3. STYLE LOCK — GEOMETRIC GAME ART
+################################################################################
+
+Use a stylized faceted low-poly / chunky geometric 3D game-art style.
+
+The model must look like a polished Roblox simulator creature.
+
+Use:
+
+- Large recognizable geometric masses.
+- Rounded but visibly faceted anatomy.
+- Restrained bevels.
+- Clean elegant silhouettes.
+- Large overlapping scale plates.
+- Broad geometric fins.
+- Layered flowing mane shapes.
+- Solid matte materials.
+- Controlled highlights.
+
+This is voxel-inspired geometry, NOT a literal voxel sculpture.
+
+Avoid:
+
+- Minecraft-style cubes.
+- Thousands of tiny disconnected pieces.
+- Photorealistic horse anatomy.
+- Excessively muscular proportions.
+- Excessively smooth sculpting.
+- Aggressive armor.
+- Unnecessary horns or spikes.
+
+The creature must remain graceful, beautiful and recognizable at gameplay camera distances.
+
+################################################################################
+# 4. ANATOMY — HORSE UPPER BODY AND FISH TAIL
+################################################################################
+
+Use the following coordinate system:
+
++Z = UP
+-Y = FRONT
++X = RIGHT
+
+Create a root object named:
+
+Hippocampus_Root
+
+OVERALL BODY:
+
+Create a delicate, elegant upper body inspired by a small mythical horse.
+
+The body should be relatively slender, graceful and compact.
+
+It must NOT have the muscular proportions of a warhorse.
+
+The character should have a soft, elegant chest, a refined neck and a beautifully proportioned head.
+
+FRONT LEGS:
+
+Create exactly TWO front legs.
+
+They should have delicate horse-like anatomy and graceful proportions.
+
+Each front leg must include:
+
+- Upper leg.
+- Lower leg.
+- Clearly defined joints.
+- Small elegant hoof.
+
+The legs should look light and agile rather than heavy or muscular.
+
+IMPORTANT:
+
+Do not create rear horse legs.
+
+The aquatic tail replaces the entire rear half of the creature.
+
+TORSO-TO-TAIL TRANSITION:
+
+The horse-like torso should gradually transition into the fish-like lower body.
+
+This transition should be smooth and anatomically believable.
+
+Use a gradual color transition from pink near the chest and horse-like torso to increasingly blue tones toward the aquatic tail.
+
+The rear body must become a continuous fish-like structure.
+
+Do not create a separate fish tail attached to an otherwise complete horse body.
+
+TAIL:
+
+Create one long, elegant and powerful aquatic tail extending from the rear of the torso.
+
+The tail should have a graceful curved silhouette.
+
+Use a predominantly blue palette, transitioning from pink near its base to deeper blue toward the tip.
+
+Build the tail using large overlapping geometric scale plates.
+
+Keep the anatomy readable and suitable for future swimming animations.
+
+################################################################################
+# 5. FACE — DELICATE FEMININE AQUATIC DESIGN
+################################################################################
+
+The face is one of the most important parts of the Hippocampus.
+
+Create a delicate, beautiful and slightly aquatic face.
+
+It should combine subtle equine characteristics with the facial proportions of a magical fish-like creature.
+
+IMPORTANT:
+
+Do NOT create a traditional large horse muzzle.
+
+The snout should be short, refined and delicate.
+
+The face should have:
+
+- Small refined muzzle.
+- Delicate jaw.
+- Soft cheek shapes.
+- Elegant forehead.
+- Large expressive eyes.
+- Feminine facial proportions.
+
+EYES:
+
+Create two beautiful pink eyes.
+
+The eyes should be bright and expressive.
+
+Add long, prominent eyelashes.
+
+Use pronounced dark pink or deep-purple eye contours, similar to elegant eyeliner.
+
+The eyes must remain clearly visible at normal gameplay camera distances.
+
+The character should have a gentle, friendly and enchanting expression.
+
+Avoid an aggressive or intimidating face.
+
+################################################################################
+# 6. MANE — FLOWING SCALE-INSPIRED HAIR
+################################################################################
+
+Create an elaborate feminine mane.
+
+The mane must resemble flowing female hair rather than a simple dorsal fin.
+
+However, its construction should be inspired by aquatic scales, fish fins and layered geometric forms.
+
+It should consist of multiple overlapping, flowing strands emerging from the top of the head and continuing along the neck.
+
+The silhouette should resemble long, beautiful, flowing hair.
+
+Create:
+
+- Several prominent flowing locks.
+- Layered geometric strands.
+- Curved tapered ends.
+- Distinct front and side sections.
+- A natural transition into the aquatic fins behind the neck.
+
+The mane should feel elegant and abundant, with a soft flowing motion implied by its shape.
+
+COLOR:
+
+Use pink as the primary mane color near the forehead.
+
+Transition through magenta and lavender-blue into light cyan and ocean blue along the longer sections.
+
+Use clearly separated color regions rather than noisy gradients on every individual piece.
+
+IMPORTANT:
+
+The mane must look like hair.
+
+Do not simply create one large fin on top of the head.
+
+Keep the main strands as separate components for future animation.
+
+################################################################################
+# 7. CYAN BACK STRIPES AND SCALES
+################################################################################
+
+One of the Hippocampus's defining features is the series of delicate cyan markings along its back.
+
+Create multiple elongated cyan and turquoise markings running along the upper back, following the curvature of the body.
+
+They should resemble narrow aquatic scale patterns or decorative natural markings.
+
+Use clean, organized geometric shapes.
+
+Keep their placement consistent with the anatomy.
+
+The markings should remain clearly visible against the pink body.
+
+Also create large overlapping scale plates on the blue aquatic tail.
+
+Use a controlled mixture of light blue, cyan and medium blue.
+
+Do not cover the entire upper horse-like body in fish scales.
+
+################################################################################
+# 8. FINS — LIGHT BLUE AQUATIC DETAILS
+################################################################################
+
+Create several graceful aquatic fins.
+
+They are essential to the creature's visual identity.
+
+DORSAL FIN:
+
+Create a prominent fin along the rear portion of the back, near the transition into the aquatic body.
+
+Use an elegant curved silhouette with light-blue and cyan geometric panels.
+
+The fin should look graceful and fluid.
+
+TAIL FINS:
+
+Create additional fins along the aquatic tail.
+
+Include:
+
+- Side fins near the transition between body and tail.
+- Additional smaller fins along suitable tail sections.
+- One prominent final tail fin.
+
+The fins should have delicate tapered points and broad, readable surfaces.
+
+COLOR:
+
+Use light blue, pale cyan and turquoise.
+
+Keep the fins lighter than the main blue tail.
+
+Use simple geometric membranes with restrained facets.
+
+Do not make the fins look like sharp armor spikes.
+
+They should appear graceful and flexible.
+
+################################################################################
+# 9. MATERIALS AND COLOR PALETTE
+################################################################################
+
+Create reusable materials for:
+
+1. Main pink body.
+2. Light pink facial regions.
+3. Darker pink anatomical accents.
+4. Blue aquatic tail.
+5. Cyan back markings.
+6. Light-blue fins.
+7. Pink mane.
+8. Blue and cyan mane sections.
+9. Pink eyes.
+10. Dark eye contours and eyelashes.
+11. Dark hooves.
+12. Subtle magical accents.
+
+COLOR TRANSITION:
+
+The most important color transition is from pink to blue.
+
+The body should be pink near the head and chest.
+
+Moving toward the rear, the color should gradually transition into blue.
+
+The tail should be predominantly blue.
+
+Use broad, clean color regions.
+
+Avoid gradients painted individually on every geometric piece.
+
+MATERIAL STYLE:
+
+Use mostly matte or moderately rough materials.
+
+The character should have a subtle luminous aquatic appearance without becoming excessively glossy.
+
+Use only controlled emissive accents if necessary.
+
+The overall palette should feel peaceful, elegant, magical and underwater-inspired.
+
+################################################################################
+# 10. GEOMETRY AND MODEL ORGANIZATION
+################################################################################
+
+Build the creature from large forms to small forms.
+
+Recommended construction order:
+
+1. Main upper torso.
+2. Chest and neck.
+3. Head and face.
+4. Exactly two front legs.
+5. Aquatic body transition.
+6. Main tail.
+7. Tail scales.
+8. Dorsal fin.
+9. Additional tail fins.
+10. Mane base.
+11. Individual flowing mane strands.
+12. Cyan back markings.
+13. Eyes, eyelashes and facial details.
+
+Use Blender mesh primitives and custom geometry through bpy.
+
+Suitable geometry includes:
+
+- Beveled cubes.
+- Faceted spheres.
+- Tapered meshes.
+- Low-sided cylinders.
+- Custom polygon meshes.
+- Extruded panels.
+- Curved mesh lofts.
+- Large overlapping scale plates.
+
+Use reusable Python helper functions where appropriate.
+
+Do not depend on unverified external libraries.
+
+SUGGESTED COLLECTION HIERARCHY:
+
+Hippocampus_Root
+    Upper_Body
+        Torso
+        Chest
+        Neck
+    Head
+        Skull
+        Muzzle
+        Eyes
+        Eyelashes
+    Front_Legs
+        Left_Leg
+        Right_Leg
+        Hooves
+    Aquatic_Tail
+        Tail_Base
+        Main_Tail
+        Tail_Scales
+    Fins
+        Dorsal_Fin
+        Side_Fins
+        Tail_Fins
+        Final_Tail_Fin
+    Mane
+        Mane_Base
+        Mane_Locks
+        Mane_Tips
+    Cyan_Back_Markings
+    Cameras
+    Lighting
+
+Keep major parts independently identifiable.
+
+Do not join the entire creature into one unmanageable mesh.
+
+################################################################################
+# 11. FUTURE RIGGING AND ANIMATION PREPARATION
+################################################################################
+
+Do not automatically create complex animations unless requested.
+
+However, organize the model for future animation.
+
+In particular:
+
+- Both front legs must be independently articulated.
+- The neck and head must be movable.
+- The mane strands should be organized for secondary movement.
+- The main aquatic tail should support wave-like movement.
+- The tail should be divided into logical articulated sections where appropriate.
+- Dorsal and tail fins should be independently identifiable.
+- Fins should support subtle bending or fluttering.
+- The eyes and facial features should remain attached to the head.
+
+The tail must be suitable for continuous swimming movements.
+
+Do not merge all tail sections or mane strands into one inseparable object.
+
+################################################################################
+# 12. POSE AND PRESENTATION
+################################################################################
+
+Use a graceful, delicate display pose.
+
+The creature should appear as if it is gently floating in water.
+
+Its upper body should face slightly toward the hero camera.
+
+Both front legs should be visible and naturally positioned.
+
+The long aquatic tail should curve elegantly behind the body.
+
+The mane should flow backward and downward in graceful geometric strands.
+
+The fins should remain clearly visible.
+
+The overall silhouette must emphasize elegance, beauty and aquatic movement.
+
+################################################################################
+# 13. CAMERAS AND RENDERING
+################################################################################
+
+Create four actual Blender cameras.
+
+HERO:
+Three-quarter view, approximately 40 degrees, slightly above eye level.
+
+Clearly show:
+
+- Delicate face.
+- Pink eyes.
+- Long eyelashes.
+- Feminine flowing mane.
+- Two front legs.
+- Pink-to-blue body transition.
+- Cyan markings along the back.
+- Light-blue fins.
+- Long aquatic tail.
+
+FRONT:
+True orthographic frontal view.
+
+Clearly show the face, mane, both eyes, eyelashes, chest and exactly two front legs.
+
+SIDE:
+True orthographic 90-degree profile.
+
+Show the complete body-to-tail transition, the full tail, dorsal fin and additional fins.
+
+BACK:
+True orthographic rear view.
+
+Show the mane arrangement, cyan back markings, dorsal fin, tail scales and fin placement.
+
+All four views must show exactly the same creature, geometry, proportions and materials.
+
+Use actual orthographic projection for the three orthographic views.
+
+Use a neutral light-gray studio background and soft balanced lighting.
+
+Render individual views and a combined reference sheet when practical.
+
+################################################################################
+# 14. ROBLOX GAME ASSET CONSIDERATIONS
+################################################################################
+
+The creature must be suitable as a starting point for a Roblox simulator game.
+
+Prioritize:
+
+- Clean geometry.
+- Delicate and readable silhouette.
+- Controlled polygon complexity.
+- Reusable materials.
+- Two clearly identifiable front legs.
+- Continuous aquatic tail.
+- Organized fins.
+- Independently identifiable mane strands.
+- Future rigging compatibility.
+
+Do not create unnecessary armor, weapons, horns or aggressive decorations.
+
+Keep the model visually appealing at normal gameplay distances.
+
+################################################################################
+# 15. VALIDATION AND CORRECTION
+################################################################################
+
+After building the model, render all four camera views.
+
+Compare them against the approved reference.
+
+Check:
+
+ANATOMY:
+- Exactly two front legs.
+- No hind legs.
+- One continuous aquatic tail.
+- Natural body-to-tail transition.
+
+FACE:
+- Delicate small muzzle.
+- Pink eyes.
+- Long eyelashes.
+- Pronounced eye contours.
+- Friendly and elegant expression.
+
+MANE:
+- Looks like feminine flowing hair.
+- Contains separate layered geometric locks.
+- Pink and blue color transitions.
+- Not just one large fin.
+
+BODY:
+- Pink upper body.
+- Cyan markings along the back.
+- Blue aquatic lower body.
+
+FINS:
+- Light-blue and cyan colors.
+- Clearly visible dorsal fin.
+- Multiple additional fins.
+- Elegant rather than aggressive shapes.
+
+GEOMETRY:
+- No floating scales.
+- No disconnected fins.
+- No accidental extra legs.
+- No hidden tail sections.
+- Consistent proportions across all views.
+
+Perform one focused correction pass.
+
+Prioritize the delicate face, mane, tail transition and fins.
+
+################################################################################
+# 16. FINAL OUTPUT
+################################################################################
+
+Save:
+
+1. Hippocampus.blend
+2. Hippocampus_Hero.png
+3. Hippocampus_Front.png
+4. Hippocampus_Side.png
+5. Hippocampus_Back.png
+6. Hippocampus_Reference_Sheet.png
+
+Provide a short report containing:
+
+- Main model components.
+- Approximate polygon count.
+- Material list.
+- Collection hierarchy.
+- Confirmation of exactly two front legs.
+- Tail and fin organization.
+- Mane component organization.
+- Future rigging readiness.
+- Known limitations.
+- Confirmation of successful file saving and rendering.
+
+Do not claim that an operation was completed unless it was actually confirmed.
+
+################################################################################
+# FINAL ART DIRECTION
+################################################################################
+
+The Hippocampus must look like a beautiful and enchanting feminine aquatic creature.
+
+Its defining characteristics are:
+
+- Delicate horse-inspired upper body.
+- Exactly two front legs.
+- One continuous fish-like tail.
+- Pink-to-blue body transition.
+- Cyan stripes along the back.
+- Light-blue fins.
+- Elegant flowing mane that resembles feminine hair.
+- Pink eyes.
+- Long eyelashes.
+- Pronounced eye contours.
+- Small refined aquatic face.
+
+The overall impression should be:
+
+A BEAUTIFUL MYTHICAL SEA CREATURE.
+AN ENCHANTED FEMININE HIPPOCAMPUS.
+A GRACEFUL AND LEGENDARY AQUATIC COMPANION.
+
+Make it elegant, charming, delicate and unmistakably recognizable.

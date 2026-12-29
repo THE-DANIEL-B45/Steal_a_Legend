@@ -1,0 +1,303 @@
+################################################################################
+# BLENDER CREATURE BUILDER — ARCANE MERMAN
+################################################################################
+
+GOAL:
+
+Build a complete, organized, animation-ready 3D Roblox-style
+character based on the attached model sheet.
+
+The character must preserve the visual identity, proportions,
+clothing, colors and distinctive features of the reference.
+
+CHARACTER:
+Arcane Merman
+
+STYLE:
+Stylized Faceted Low-Poly / Chunky Geometric 3D Game Art.
+Roblox-inspired blocky character proportions.
+
+################################################################################
+# 1. BODY CONSTRUCTION
+################################################################################
+
+IMPORTANT:
+
+The character MUST look like a Roblox avatar.
+
+Do not create a realistic human anatomy model.
+
+Use:
+- Rectangular torso.
+- Cuboid arms.
+- Cuboid forearms.
+- Blocky hands.
+- Separate geometric thighs.
+- Separate geometric lower legs.
+- Blocky feet.
+- Slightly beveled geometric edges.
+
+Maintain recognizable Roblox avatar proportions.
+
+The character must have two independent legs and feet.
+
+################################################################################
+# 2. CHARACTER APPEARANCE
+################################################################################
+
+SKIN:
+Light icy blue.
+
+HEAD:
+Blocky head with simplified facial geometry.
+
+FACE:
+- Bright glowing pink eyes.
+- Dark blue markings around the eyes.
+- Confident smile.
+- Simple, readable facial details.
+
+HAIR:
+Dark royal blue.
+Construct the hairstyle using large angular geometric locks.
+The hair must be divided into independently movable sections
+where appropriate for animation.
+
+EARS:
+Replace human ears with aquatic fins.
+Use clean geometric fin shapes.
+
+################################################################################
+# 3. CLOTHING
+################################################################################
+
+Create a dark navy aquatic outfit with gold details.
+
+Include:
+- Dark blue tunic.
+- Dark pants.
+- Gold collar details.
+- Golden waist ornaments.
+- Gold bands and clothing accents.
+- Aquatic patterns on the fabric.
+
+Clothing must follow the blocky body construction.
+
+Avoid realistic cloth simulation.
+
+Use separate geometric clothing meshes where necessary.
+
+################################################################################
+# 4. AQUATIC TAIL
+################################################################################
+
+The character has an additional blue aquatic tail.
+
+IMPORTANT:
+The tail must emerge from the back of the pelvis.
+It does NOT replace the legs.
+
+The character must retain both legs and feet.
+
+Build the tail using several connected geometric segments.
+
+Create a rig with:
+Tail_Base
+Tail_01
+Tail_02
+Tail_03
+Tail_04
+Tail_Fin
+
+The tail must support smooth side-to-side and vertical movements.
+
+################################################################################
+# 5. RUNIC TATTOOS
+################################################################################
+
+Create ancient aquatic runes on both arms.
+
+The runes must:
+- Be cyan-blue.
+- Follow the arm surfaces.
+- Remain attached during animation.
+- Have subtle emissive properties.
+
+Keep the symbols large enough to remain visible in gameplay.
+
+################################################################################
+# 6. GOLDEN TRIDENT
+################################################################################
+
+Create a large golden three-pronged trident.
+
+Design:
+- Three distinct sharp prongs.
+- Geometric golden head.
+- Dark navy blue shaft.
+- Cyan gemstone at the center.
+- Small golden decorative elements.
+
+The weapon must be a separate object.
+
+Create a hand attachment point so the character can hold it
+securely in the right hand.
+
+The trident must remain correctly aligned during animations.
+
+################################################################################
+# 7. MATERIALS
+################################################################################
+
+Create reusable materials:
+
+Skin: Icy blue.
+Hair: Dark royal blue.
+Eyes: Emissive pink.
+Eye markings: Deep blue.
+Clothing: Dark navy.
+Clothing accents: Gold.
+Runes: Emissive cyan.
+Tail: Multiple shades of blue.
+Trident: Gold with cyan gemstone.
+
+Use solid colors and controlled emissive effects.
+
+Avoid photorealistic textures and excessive gloss.
+
+################################################################################
+# 8. RIGGING
+################################################################################
+
+Create an animation-ready humanoid armature.
+
+Required bones:
+
+Root
+Hips
+Spine
+Chest
+Neck
+Head
+
+Shoulder_L
+UpperArm_L
+LowerArm_L
+Hand_L
+
+Shoulder_R
+UpperArm_R
+LowerArm_R
+Hand_R
+
+UpperLeg_L
+LowerLeg_L
+Foot_L
+
+UpperLeg_R
+LowerLeg_R
+Foot_R
+
+Tail_Base
+Tail_01
+Tail_02
+Tail_03
+Tail_04
+Tail_Fin
+
+Add appropriate secondary bones for:
+- Hair movement.
+- Fin-shaped ears.
+- Clothing accessories.
+
+The trident must be attached to the right hand.
+
+The hair must have independently controllable sections
+for secondary motion.
+
+################################################################################
+# 9. ORGANIZATION
+################################################################################
+
+Create this collection:
+
+Arcane_Merman_Root
+    Body
+    Head
+    Hair
+    Ears_Fins
+    Clothing
+    Runic_Tattoos
+    Tail
+    Trident
+    Bubble_VFX
+    Materials
+    Rig
+
+Use descriptive object names.
+
+Keep the model modular and editable.
+
+################################################################################
+# 10. ROBLOX COMPATIBILITY
+################################################################################
+
+Prepare the model for Roblox-oriented export.
+
+Use:
+- Clean geometry.
+- Reasonable polygon counts.
+- Organized materials.
+- Consistent scale.
+- Proper bone hierarchy.
+- Clean deformation weights.
+
+Ensure that animations can be exported independently.
+
+Keep bubbles and magical visual effects separate
+from the primary character mesh.
+
+################################################################################
+# 11. RENDERING AND VALIDATION
+################################################################################
+
+Create cameras:
+
+1. Hero three-quarter.
+2. Front orthographic.
+3. Side orthographic.
+4. Back orthographic.
+
+Compare all renders against the reference sheet.
+
+Check:
+- Roblox body proportions.
+- Face.
+- Hair silhouette.
+- Fin-shaped ears.
+- Clothing.
+- Tail.
+- Feet.
+- Tattoos.
+- Trident.
+- Rigging.
+
+Correct visible intersections and inconsistencies.
+
+################################################################################
+# FINAL OUTPUT
+################################################################################
+
+Save:
+
+Arcane_Merman.blend
+Arcane_Merman.fbx
+
+Include:
+- Four-view model sheet renders.
+- Organized Blender collections.
+- Functional animation rig.
+- Separate trident object.
+- Separate magical effects.
+
+Do not claim export or save completion unless verified.

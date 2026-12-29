@@ -1,0 +1,702 @@
+# BLENDER CREATURE BUILDER — KHALKOTAUROI
+# STYLIZED FACETED LOW-POLY / CHUNKY MECHANICAL GAME ASSET
+
+################################################################################
+# GOAL
+################################################################################
+
+Build a complete, detailed and organized 3D model of KHALKOTAUROI, based on the attached approved reference image.
+
+Khalkotauroi is an ancient Greek mythical bronze bull brought to life through mystical forge magic and steampunk machinery.
+
+The creature must look like a powerful mechanical bull, constructed entirely from bronze armor plates, black iron joints and ancient magical mechanisms.
+
+This is a LEGENDARY creature for a Roblox simulator game.
+
+Preserve the reference's identity, silhouette, proportions, anatomy, mechanical details, colors and distinctive features.
+
+Do not redesign the creature or replace its defining characteristics with your own interpretation.
+
+CREATURE:
+Khalkotauroi — The Bronze Forge Bull
+
+RARITY:
+LEGENDARY
+
+OUTPUT:
+Use the existing project asset directory and naming conventions.
+
+Suggested filename:
+Khalkotauroi.blend
+
+################################################################################
+# 1. TOOL AND FILE SAFETY
+################################################################################
+
+Use Blender through the connected Blender MCP tools whenever available.
+
+Before modifying an existing Blender project:
+
+1. Inspect the current scene and its contents.
+2. Save a backup before making changes.
+3. Create a dedicated collection for Khalkotauroi.
+4. Do not delete or overwrite unrelated project data.
+5. Keep the creature organized under one root object.
+
+If Blender MCP is unavailable, provide a complete, self-contained Python script using bpy.
+
+Do not claim that the model was built, rendered or saved unless the operations were actually completed.
+
+################################################################################
+# 2. DESIGN ANALYSIS — STUDY THE REFERENCE
+################################################################################
+
+Before creating geometry, carefully inspect the attached reference sheet.
+
+Write a concise construction plan identifying:
+
+- Overall bull proportions.
+- Head and neck anatomy.
+- Two black metallic horns.
+- Blue glowing eyes.
+- Golden nose ring.
+- Four articulated mechanical legs.
+- Bronze armor plates.
+- Black mechanical joints.
+- Large mechanical gear mounted on the back.
+- Long segmented tail.
+- Fire surrounding all four hooves.
+- Flame at the tail tip.
+- Ancient glowing runes.
+- Main metallic materials and color palette.
+
+The following features are mandatory:
+
+- Exactly four legs.
+- Exactly two main horns.
+- One large mechanical gear on the back.
+- One long articulated tail.
+- One golden nose ring.
+- Two glowing blue eyes.
+- Black mechanical connectors at the major joints.
+- Bronze metallic armor covering the creature.
+
+The final result must remain immediately recognizable as a bull.
+
+################################################################################
+# 3. STYLE LOCK — CHUNKY GEOMETRIC MECHANICAL GAME ART
+################################################################################
+
+Use a stylized faceted low-poly / chunky geometric 3D game-art style.
+
+The model must look like a polished real-time game asset suitable for Roblox.
+
+Use:
+
+- Large metallic armor plates.
+- Broad and recognizable mechanical forms.
+- Angular geometric masses.
+- Visible planar facets.
+- Restrained bevels.
+- Chunky mechanical joints.
+- Clean silhouettes.
+- Deliberate mechanical details.
+- Controlled emissive accents.
+
+This is voxel-inspired geometry, NOT a literal voxel sculpture.
+
+Do not use thousands of tiny cubes, Minecraft-like construction, excessive subdivision, photorealistic machinery or unnecessarily complicated mechanical assemblies.
+
+The creature should look powerful, heavy and ancient, while remaining visually readable at normal gameplay distances.
+
+################################################################################
+# 4. BODY AND BULL ANATOMY
+################################################################################
+
+Use the following coordinate system:
+
++Z = UP
+-Y = FRONT
++X = RIGHT
+
+Create a root object named:
+
+Khalkotauroi_Root
+
+MAIN BODY:
+
+Build a massive, muscular bull torso.
+
+The silhouette should feature:
+
+- Broad chest.
+- Powerful shoulders.
+- Strong neck.
+- Large muscular abdomen.
+- Pronounced rear body.
+- Four sturdy mechanical legs.
+
+The creature should have the proportions of a powerful bull, not a robotic horse or generic quadruped.
+
+Construct the anatomy from large overlapping bronze armor plates.
+
+The armor should follow the anatomy of the underlying mechanical body.
+
+Use different plate sizes to emphasize the chest, shoulders, back and flanks.
+
+Keep the body compact and powerful.
+
+CHEST AND NECK:
+
+Create a substantial front chest and muscular neck.
+
+The head should be connected to the torso through a strong mechanical neck structure.
+
+The neck must support the head's forward and downward attack movement.
+
+Use overlapping bronze plates that protect the front of the neck and chest.
+
+HEAD:
+
+Create a powerful bull head with a broad forehead, angular muzzle and recognizable bovine proportions.
+
+Use articulated dark metallic components beneath the bronze armor plates.
+
+Preserve a strong bull expression.
+
+The head must be able to rotate downward and forward during the future attack animation.
+
+################################################################################
+# 5. HORNS, EYES AND NOSE RING
+################################################################################
+
+HORNS:
+
+Create exactly TWO large black metallic horns.
+
+The horns should curve upward and outward, with sharp tapered tips.
+
+Use blackened iron and charcoal metallic materials.
+
+Add several engraved grooves, mechanical-looking ridges and subtle scratches along their surfaces.
+
+They should feel forged from extremely durable ancient iron.
+
+Both horns must be firmly attached to the head.
+
+EYES:
+
+Create exactly TWO glowing electric-blue eyes.
+
+They should be easily visible beneath the forehead armor.
+
+Use a strong cyan-blue emissive material.
+
+Keep the eyes intimidating but readable.
+
+NOSE RING:
+
+Create one prominent golden metallic nose ring.
+
+It must be attached to the bull's muzzle and remain a distinct mechanical accessory.
+
+The nose ring should be thick enough to remain visible during gameplay.
+
+Keep it organized as a separate component so it can move naturally with the head during future animations.
+
+################################################################################
+# 6. MECHANICAL LEGS AND BLACK JOINTS
+################################################################################
+
+Create exactly FOUR powerful mechanical bull legs.
+
+The legs must preserve the anatomy of a bull while appearing mechanically constructed.
+
+Each leg should contain clearly identifiable components:
+
+- Upper leg structure.
+- Main mechanical joint.
+- Lower leg structure.
+- Hoof assembly.
+
+Every major articulation must contain black iron or charcoal metallic mechanical connectors.
+
+This includes:
+
+- Shoulder connections.
+- Front leg joints.
+- Rear leg joints.
+- Hip connections.
+- Knee-like articulations.
+- Lower leg connections.
+
+The black parts should contrast clearly against the bronze armor.
+
+The joints must be constructed as believable mechanical connections, not simply dark decorative circles.
+
+IMPORTANT:
+
+Build the legs so they can be independently animated.
+
+Place pivots correctly at the mechanical joints.
+
+Keep the feet and hooves properly connected.
+
+HOOF DESIGN:
+
+Create four heavy metallic hooves.
+
+Use dark iron and bronze details.
+
+Keep their shape broad and stable enough to support the creature's weight.
+
+Leave enough visible space around the lower legs for the future animated fire effects.
+
+################################################################################
+# 7. GIANT MECHANICAL GEAR — MAIN SIGNATURE FEATURE
+################################################################################
+
+Create ONE enormous mechanical cogwheel mounted prominently on the upper back.
+
+This is one of the most important identifying features of Khalkotauroi.
+
+The gear must be large, thick and clearly visible from the hero, side and back views.
+
+It should look like an ancient industrial mechanism integrated into the bull's body.
+
+GEAR CONSTRUCTION:
+
+Create:
+
+- Large external gear teeth.
+- Thick bronze outer ring.
+- Strong inner spokes.
+- Central mechanical hub.
+- Supporting structure connecting it to the back.
+
+Use substantial geometric components.
+
+The gear must not look like a thin decorative disk.
+
+ROTATION PREPARATION:
+
+IMPORTANT:
+
+The gear must be a separate object with a correctly positioned origin or pivot at its central axis.
+
+Its rotational axis must be configured so that it can rotate naturally during the future idle and running animations.
+
+Keep the supporting frame attached to the bull's back while the main gear remains independently rotatable.
+
+Any secondary internal rotating parts should be organized separately when appropriate.
+
+Make sure the gear does not intersect the bull's body or surrounding armor during rotation.
+
+Do not lock the gear into the body mesh.
+
+################################################################################
+# 8. SEGMENTED TAIL AND FIRE TIP
+################################################################################
+
+Create one long mechanical bull tail extending from the rear of the body.
+
+The tail should consist of articulated metallic segments.
+
+Its construction must follow a natural taper:
+
+- Thick base connected to the rear body.
+- Several progressively narrower segments.
+- Distinct final tail section.
+
+Use bronze armor and dark iron connections.
+
+The tail should have a recognizable bull-like shape while feeling mechanically constructed.
+
+Prepare the tail segments for future articulated movement.
+
+TAIL FIRE:
+
+The end of the tail must support a prominent magical flame.
+
+Create the necessary separation between the tail structure and its fire effect.
+
+The flame should use vivid orange, yellow and golden emissive materials.
+
+It must look like the tail is permanently burning with magical forge fire.
+
+Keep the flame as a distinct effect that can be animated independently.
+
+################################################################################
+# 9. ANCIENT MYSTICAL RUNES
+################################################################################
+
+Cover selected bronze armor plates with ancient mystical runes.
+
+The runes should look engraved directly into the metal.
+
+Include geometric symbols, ancient markings and mysterious inscriptions.
+
+Position them across:
+
+- Forehead.
+- Shoulders.
+- Chest.
+- Flanks.
+- Back armor.
+- Legs.
+
+Make them large and clean enough to remain visible at gameplay distance.
+
+Use a warm orange and golden-yellow emissive material for the glowing portions.
+
+The runes should appear as ancient magical inscriptions embedded in the bronze, not random decorative text.
+
+Keep each major rune region organized so the emissive intensity can be controlled during future animations.
+
+Do not cover every square centimeter with symbols.
+
+################################################################################
+# 10. METALLIC MATERIALS AND COLOR PALETTE
+################################################################################
+
+Create reusable materials for:
+
+1. Aged bronze.
+2. Bright bronze armor.
+3. Dark bronze and copper.
+4. Blackened iron.
+5. Charcoal mechanical joints.
+6. Gold nose ring.
+7. Electric-blue eyes.
+8. Glowing orange runes.
+9. Golden-yellow magical accents.
+10. Orange and yellow flames.
+
+The dominant material must be bronze.
+
+Use genuine metallic shading with controlled roughness.
+
+The bronze should have visual depth and reflect light, but it must not look like cheap glossy plastic.
+
+BLACK IRON:
+
+Use dark metallic materials for the horns and mechanical joints.
+
+EYES:
+
+Use emissive cyan-blue materials.
+
+RUNES:
+
+Use controlled emissive orange and golden materials.
+
+FIRE:
+
+Use orange, yellow and golden emissive geometry or the project's existing fire-effect workflow.
+
+IMPORTANT:
+
+Keep emissive materials separate from the bronze materials.
+
+Do not make the entire creature glow.
+
+The contrast between bronze armor, black joints, blue eyes and orange magical fire is essential to the design.
+
+################################################################################
+# 11. GEOMETRY AND MODEL ORGANIZATION
+################################################################################
+
+Build the creature from large forms to small forms.
+
+Recommended construction order:
+
+1. Main body structure.
+2. Chest and neck.
+3. Head.
+4. Horns.
+5. Four legs and mechanical joints.
+6. Hooves.
+7. Back-mounted mechanical gear and support.
+8. Segmented tail.
+9. Bronze armor plates.
+10. Black mechanical connectors.
+11. Nose ring.
+12. Eyes.
+13. Runes.
+14. Fire-effect components.
+
+Use Blender mesh primitives and custom geometry through bpy.
+
+Suitable geometry includes:
+
+- Beveled cubes.
+- Low-sided cylinders.
+- Gear-shaped custom meshes.
+- Faceted spheres.
+- Tapered forms.
+- Custom polygon meshes.
+- Extruded plates.
+- Ring meshes.
+- Mechanical rods and connectors.
+
+Use reusable Python helper functions where appropriate.
+
+Do not depend on unverified external libraries or invented helper functions.
+
+SUGGESTED COLLECTION HIERARCHY:
+
+Khalkotauroi_Root
+    Body
+        Torso
+        Chest
+        Neck
+        Armor_Plates
+    Head
+        Head_Armor
+        Horn_Left
+        Horn_Right
+        Eyes
+        Nose_Ring
+    Legs
+        Front_Left
+        Front_Right
+        Rear_Left
+        Rear_Right
+        Mechanical_Joints
+        Hooves
+        Hoof_Fire
+    Back_Gear
+        Gear_Support
+        Main_Gear
+        Gear_Hub
+        Secondary_Gears
+    Tail
+        Tail_Base
+        Tail_Segments
+        Tail_Tip
+        Tail_Fire
+    Runes
+    Magical_Effects
+    Cameras
+    Lighting
+
+Use descriptive object names.
+
+Avoid joining the creature into one unmanageable mesh.
+
+################################################################################
+# 12. FUTURE RIGGING AND ANIMATION PREPARATION
+################################################################################
+
+Do not automatically create complex animations unless requested.
+
+However, organize the model so future animation is practical.
+
+In particular:
+
+- The four legs must be independently identifiable and articulated.
+- Mechanical pivots must be correctly positioned.
+- The head must be independently movable.
+- The nose ring must follow the head naturally.
+- The back gear must rotate independently around its correct central axis.
+- The tail must have articulated segments.
+- Hoof fire effects must be separate from the hooves.
+- Tail fire must be separate from the tail mesh.
+- Rune emissive materials must be independently controllable.
+
+Preserve the ability to create convincing mechanical locomotion, gear rotation, head attacks, tail movement and fire effects.
+
+Do not join animated components into an inseparable mesh.
+
+################################################################################
+# 13. POSE AND PRESENTATION
+################################################################################
+
+Use a powerful, confident standing pose.
+
+The bull should stand firmly on all four legs.
+
+Its head should be slightly lowered, emphasizing its horns and powerful neck.
+
+The enormous back gear must be fully visible.
+
+The tail should extend backward, with the flaming tip clearly visible.
+
+Keep all four hooves visible.
+
+The overall silhouette should communicate weight, power and mechanical strength.
+
+################################################################################
+# 14. CAMERAS AND RENDERING
+################################################################################
+
+Create four actual Blender cameras.
+
+HERO:
+
+Three-quarter view, approximately 40 degrees, slightly above eye level.
+
+Clearly show:
+
+- Bull anatomy.
+- Bronze armor.
+- Two black iron horns.
+- Blue glowing eyes.
+- Golden nose ring.
+- Huge back-mounted gear.
+- Mechanical black joints.
+- Glowing runes.
+- Four flaming hooves.
+- Segmented tail and flame.
+
+FRONT:
+
+True orthographic frontal view.
+
+Show the two horns, blue eyes, nose ring, chest armor, front legs and mechanical joint construction.
+
+SIDE:
+
+True orthographic 90-degree profile.
+
+Show the complete body proportions, back gear, tail, tail flame and mechanical legs.
+
+BACK:
+
+True orthographic rear view.
+
+Show the complete mechanical gear, supporting structure, rear armor, tail and back leg construction.
+
+All four cameras must show exactly the same model, geometry, proportions, colors and details.
+
+Use true orthographic projection for the three orthographic views.
+
+Use a neutral light-gray studio background and simple floor.
+
+Use balanced lighting to reveal metallic reflections without obscuring geometry.
+
+Keep emissive runes and fire effects visible without excessive overexposure.
+
+Render individual images and a combined reference sheet when practical.
+
+################################################################################
+# 15. ROBLOX GAME ASSET CONSIDERATIONS
+################################################################################
+
+The creature must be suitable as a starting point for a Roblox simulator game.
+
+Prioritize:
+
+- Clean geometry.
+- Controlled polygon complexity.
+- Readable silhouette.
+- Reusable metallic materials.
+- Separate mechanical components.
+- Correct pivots.
+- Independent gear rotation.
+- Articulated tail.
+- Future animation compatibility.
+- Easy optimization and editing.
+
+Do not sacrifice the creature's visual identity to meet an arbitrary polygon count.
+
+Preserve the large bronze plates, black joints and enormous gear.
+
+################################################################################
+# 16. VALIDATION AND CORRECTION
+################################################################################
+
+After building the model, render all four views.
+
+Compare the result with the approved reference.
+
+Check:
+
+ANATOMY:
+- Correct bull proportions.
+- Exactly four legs.
+- Exactly two horns.
+- One mechanical tail.
+
+MECHANICAL DESIGN:
+- Dominant bronze metallic body.
+- Black mechanical connectors at every major joint.
+- Large back-mounted gear.
+- Gear correctly centered on its rotation axis.
+- Segmented tail.
+- Separate gear and tail components.
+
+DISTINCTIVE FEATURES:
+- Blue glowing eyes.
+- Golden nose ring.
+- Visible engraved runes.
+- Four flaming hooves.
+- Flaming tail tip.
+
+GEOMETRY:
+- No floating plates.
+- No disconnected joints.
+- No unintended intersections.
+- No gear collisions during rotation.
+- No broken mechanical connections.
+
+Perform one focused correction pass.
+
+Prioritize silhouette, gear construction, leg articulation and metallic materials.
+
+Do not iterate endlessly.
+
+################################################################################
+# 17. FINAL OUTPUT
+################################################################################
+
+Save:
+
+1. Khalkotauroi.blend
+2. Khalkotauroi_Hero.png
+3. Khalkotauroi_Front.png
+4. Khalkotauroi_Side.png
+5. Khalkotauroi_Back.png
+6. Khalkotauroi_Reference_Sheet.png
+
+Also provide a short report containing:
+
+- Main model components.
+- Approximate polygon count.
+- Material list.
+- Collection hierarchy.
+- Gear pivot and rotation configuration.
+- Leg articulation structure.
+- Tail articulation structure.
+- Fire-effect organization.
+- Future rigging readiness.
+- Known limitations.
+- Confirmation of successful file saving and rendering.
+
+Do not claim that an operation was completed unless it was actually confirmed.
+
+################################################################################
+# FINAL ART DIRECTION
+################################################################################
+
+Khalkotauroi must look like a legendary mechanical bull forged in an ancient mythical furnace.
+
+Its defining characteristics are:
+
+- Entirely bronze metallic armor.
+- Black iron horns.
+- Glowing blue eyes.
+- Golden nose ring.
+- Black mechanical joints.
+- Enormous rotating back gear.
+- Engraved glowing runes.
+- Four flaming hooves.
+- Segmented tail with a bright flame.
+
+The overall impression should be:
+
+AN ANCIENT BRONZE WAR MACHINE.
+A MYSTICAL CREATURE OF THE FORGE.
+THE LEGENDARY KHALKOTAUROI.
+
+Make it powerful, imposing, mechanical and unmistakably recognizable.

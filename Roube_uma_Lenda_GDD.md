@@ -694,7 +694,7 @@ Raridades da região 1: Fada e Centauro (Comum), Basilisco e Mantícora (Incomum
 | 1   | Floresta Encantada  | Ent Ancestral | Unicórnio, Fada, Pégaso, Grifo, Basilisco, Centauro, Fada das Trevas, Mantícora                                |
 | 2   | Labirinto de Creta  | Minotauro     | Hidra, Cérbero, Harpia, Quimera, Medusa, Sátiro                                                                |
 | 3   | Forja Vulcânica     | Ciclope       | Fênix, Dragão de Fogo, Salamandra, Cão Infernal, Quimera de Fogo, Elemental de Lava, Ifrit, Salamandra Dourada |
-| 4   | Atlantis            | Kraken        | Sereia, Sirena, Hipocampo, Leviatã, Serpente Marinha, Tritão, Peixe Abissal, Dragão Aquático, Megalodon        |
+| 4   | Atlantis            | Kraken        | Sereia, Hipocampo, Leviatã, Serpente Marinha, Tritão, Peixe Abissal, Dragão Aquático, Megalodon                |
 | 5   | Reinos Nórdicos     | Jörmungandr   | Fenrir, Sleipnir, Valquíria, Gigante de Gelo, Troll, Dragão de Gelo, Ratatoskr, Corvo Mágico                   |
 | 6   | Deserto Egípcio     | Esfinge       | Anúbis, Ammit, Bennu, Escaravelho Gigante, Serpente Apep, Djinn, Gato Sagrado, Guardião das Areias             |
 | 7   | Floresta dos Yokais | Oni           | Kitsune, Kappa, Tengu, Tanuki, Kirin, Bakeneko, Dragão Oriental, Yuki-onna                                     |
