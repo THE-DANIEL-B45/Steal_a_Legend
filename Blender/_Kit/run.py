@@ -16,6 +16,8 @@ CREATURES = {
                                  HERO_POSE={'Neck_Right': 46, 'Head_Right': -14, 'Head_Center': 16, 'Neck_Center': 8, 'Neck_Left': -34, 'Head_Left': 34, 'Tail_Base': -50})),
     'fenrir': dict(folder='Fenrir', build='build_fenrir.py', animate='animate_fenrir.py', name='Fenrir', idle='1_Fenrir_Idle',
                    studio=dict(TARGET=(0, 1.0, 5.9), WIDE=16.6, WORLD=.5, KEY=2.5, HERO_AZ=48, HERO_UP=.12, HERO_POSE={'Head': 24})),
+    'phoenix': dict(folder=r'_Region3\Fenix', build='build_phoenix.py', animate='animate_phoenix.py', name='Phoenix', idle='1_Phoenix_Idle',
+                    studio=dict(TARGET=(0, 3.2, 3.2), WIDE=14.2, WORLD=.55, HERO_AZ=38, HERO_UP=.12)),
 }
 
 
@@ -49,7 +51,8 @@ def finish(key):
     objs = [o for o in bpy.data.collections[c['name']].all_objects]
     for o in objs:
         o.select_set(True)
-    bpy.ops.export_scene.fbx(filepath=out + '.fbx', use_selection=True, object_types={'EMPTY', 'MESH'}, bake_anim=False, path_mode='COPY', embed_textures=True)
+    with bpy.context.temp_override(window=bpy.context.window_manager.windows[0]):       # there is no window right after opening an empty scene
+        bpy.ops.export_scene.fbx(filepath=out + '.fbx', use_selection=True, object_types={'EMPTY', 'MESH'}, bake_anim=False, path_mode='COPY', embed_textures=True)
     bpy.ops.object.select_all(action='DESELECT')
     for blocks in (bpy.data.meshes, bpy.data.materials, bpy.data.images):
         for b in list(blocks):
@@ -57,3 +60,41 @@ def finish(key):
                 blocks.remove(b)
     bpy.ops.wm.save_as_mainfile(filepath=out + '.blend')
     return {'saved': bpy.data.filepath, 'actions': [(a.name, int(a.frame_end)) for a in bpy.data.actions], 'fbx': os.path.getsize(out + '.fbx')}
+
+
+def preview(path, res=720, views=('HERO', 'FRONT', 'SIDE', 'BACK')):
+    """the four views in one quick image, to look at while building"""
+    import numpy as np, tempfile, math
+    sc, r = bpy.context.scene, bpy.context.scene.render
+    old = r.engine, r.film_transparent, r.resolution_x, r.resolution_y, sc.camera, r.filepath
+    r.engine, r.film_transparent, r.resolution_x, r.resolution_y = 'BLENDER_EEVEE', False, res, res
+    az, out = {'HERO': 0, 'FRONT': 0, 'SIDE': 90, 'BACK': 180}, []
+    for v in views:
+        sc.camera = bpy.data.objects['CAM_' + v]
+        bpy.data.objects['Light_Rig'].rotation_euler = (0, 0, math.radians(az[v]))
+        r.filepath = os.path.join(tempfile.gettempdir(), 'pv_%s.png' % v)
+        bpy.ops.render.render(write_still=True)
+        i = bpy.data.images.load(r.filepath)
+        a = np.empty(res * res * 4, np.float32)
+        i.pixels.foreach_get(a)
+        bpy.data.images.remove(i)
+        out.append(a.reshape(res, res, 4))
+    rows = [np.concatenate(out[k:k + 2], 1) for k in range(0, len(out), 2)][::-1]
+    a = np.concatenate(rows, 0)
+    i = bpy.data.images.new('pv', a.shape[1], a.shape[0])
+    i.pixels.foreach_set(a.ravel())
+    i.filepath_raw, i.file_format = path, 'PNG'
+    i.save()
+    bpy.data.images.remove(i)
+    bpy.data.objects['Light_Rig'].rotation_euler = (0, 0, 0)
+    r.engine, r.film_transparent, r.resolution_x, r.resolution_y, sc.camera, r.filepath = old
+
+
+def look(key, path, animate=False):
+    """quick build: model, studio without renders and the preview image"""
+    if set(others()) - {CREATURES[key]['name']} or 'Cube' in bpy.data.objects:
+        bpy.ops.wm.read_homefile(use_empty=True)
+    r, g = make(key, os.path.dirname(path), animate, render=False)
+    if path:
+        preview(path)
+    return r, g
