@@ -1,0 +1,179 @@
+Create an IDLE animation for the Mystic Abyssal Megalodon.
+
+DURATION: Exactly 3 seconds.
+LOOP: Seamless, continuous loop.
+REFERENCE FPS: 60.
+
+GENERAL BEHAVIOR:
+
+The creature must appear to be floating effortlessly
+in the water, suspended in the abyss.
+
+It should never look like it is standing or walking.
+
+ANIMATION DETAILS:
+
+BODY:
+Keep the creature floating naturally.
+Add subtle vertical and rotational movements to suggest
+underwater suspension.
+
+TAIL:
+Move the tail gently up and down.
+The movement should be smooth, slow and organic.
+
+HEAD:
+The creature slowly looks from one side to the other.
+Keep the movements subtle and predatory.
+
+MOUTH:
+Slowly open and close the mouth.
+The movement should feel natural, as if the creature
+were breathing underwater.
+
+FINS:
+Make small adjustments to maintain balance.
+
+MAGICAL DETAILS:
+The cyan runes may pulse subtly.
+The mouth glow should remain visible.
+
+LOOP REQUIREMENTS:
+
+The first and last frames must match perfectly.
+There must be no sudden position changes.
+The creature must remain at the same root position.
+
+The animation should feel calm, mysterious and intimidating.
+
+Do not make exaggerated movements.
+
+Create a FAST SWIMMING animation for the Mystic Abyssal Megalodon.
+
+DURATION: 1.2 seconds.
+LOOP: Seamless, continuous loop.
+REFERENCE FPS: 60.
+
+GENERAL BEHAVIOR:
+
+The creature must swim aggressively and quickly,
+as if chasing prey.
+
+It should look like a powerful underwater predator.
+
+ANIMATION DETAILS:
+
+BODY:
+Create a continuous lateral swimming wave.
+The body should bend naturally from the central body
+towards the tail.
+
+TAIL:
+Move the tail rapidly from side to side.
+The tail movement must be powerful and energetic.
+
+HEAD:
+Keep the head pointed forward.
+Add subtle body-following movement.
+
+MOUTH:
+The mouth must remain open throughout most of the animation,
+as if the creature were preparing to bite its target.
+
+FINS:
+The pectoral fins should make subtle adjustments
+to stabilize the creature.
+
+MAGICAL DETAILS:
+The runes should pulse with cyan energy.
+Add subtle trailing magical energy around the creature.
+
+MOVEMENT:
+
+The animation must be created in place.
+Do not translate the root bone forward.
+
+The game will control the creature's actual movement.
+
+LOOP REQUIREMENTS:
+
+The first and last frames must match.
+The tail and body movements must remain continuous.
+Avoid sudden changes in direction.
+
+The animation should communicate speed, aggression
+and powerful underwater propulsion.
+
+Create a BITE ATTACK animation for the Mystic Abyssal Megalodon.
+
+MAXIMUM DURATION: 0.75 seconds.
+LOOP: No loop. One-shot animation.
+REFERENCE FPS: 60.
+TOTAL FRAMES: 45.
+
+GENERAL BEHAVIOR:
+
+The creature performs an extremely fast and aggressive bite.
+
+The main action must be the rapid opening and closing
+of its powerful jaws.
+
+ANIMATION TIMELINE:
+
+0.00 - 0.12 seconds:
+The creature prepares to bite.
+Slightly opens its jaw further.
+The head moves backward very subtly.
+
+0.12 - 0.32 seconds:
+The lower jaw snaps shut extremely quickly.
+Add a small forward movement of the head.
+The closing movement must feel powerful and abrupt.
+
+0.32 - 0.45 seconds:
+The jaws remain closed momentarily.
+Trigger the magical impact effect.
+
+0.45 - 0.75 seconds:
+The creature returns to its original position.
+Prepare the jaw for its next attack.
+
+MAGICAL IMPACT EFFECT:
+
+At the exact moment the jaws close, create a powerful
+cyan magical impact effect.
+
+The effect should include:
+- A short turquoise energy flash.
+- A bright crescent-shaped energy slash.
+- A small expanding cyan shockwave.
+- A few stylized magical energy particles.
+
+The effect should communicate the speed and force
+of the jaws closing.
+
+VISUAL STYLE:
+
+Use a combination of cartoon-like impact exaggeration
+and mystical fantasy effects.
+
+The energy should appear concentrated around the mouth.
+
+Do not create a huge explosion that hides the creature.
+
+IMPORTANT:
+
+The actual jaw movement must remain the main focus.
+
+Keep the body mostly stable.
+Do not exaggerate the head movement.
+Do not translate the root bone.
+
+Create an animation event named:
+
+BiteImpact
+
+Place the event at the exact moment the jaws close,
+so that the game can trigger the visual effect separately.
+
+The complete attack must never exceed 0.75 seconds.

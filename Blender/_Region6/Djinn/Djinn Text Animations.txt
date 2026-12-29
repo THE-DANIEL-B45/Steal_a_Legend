@@ -1,0 +1,458 @@
+################################################################################
+# ANIMATION GENERATOR — ANCIENT DJINN
+################################################################################
+
+GOAL:
+
+Create THREE separate animations using the existing
+Ancient Djinn model and its existing armature.
+
+Preserve the model's proportions, six arms, single eye,
+purple turban, orange feather, mouth covering,
+golden earrings, wrist shackles, smoke and lamp.
+
+The character must remain a floating magical spirit.
+
+IMPORTANT GLOBAL RULES:
+
+The character has exactly SIX ARMS.
+
+All six arms must remain independently controllable.
+
+Each hand has individual fingers.
+
+The six hands must NOT perform identical movements
+during the idle animation.
+
+The lower body is magical smoke, not legs.
+
+The golden lamp remains underneath the smoke.
+
+The lamp must react to the character's movements.
+
+The white mouth covering must remain attached to the face.
+
+The turban and feather must have natural secondary motion.
+
+################################################################################
+# ANIMATION 1 — IDLE
+################################################################################
+
+NAME:
+Djinn_Idle
+
+DURATION:
+5 seconds.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+300.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+The Djinn floats calmly above his golden lamp.
+
+His torso remains mostly upright.
+
+He has a mysterious, slightly sleepy and playful personality.
+
+BODY:
+
+Create subtle vertical floating movement.
+
+The torso should rise and descend gently.
+
+Add small breathing-like chest movements.
+
+HEAD:
+
+The Djinn slowly tilts his head slightly to one side.
+
+He then looks toward the opposite side.
+
+His single large eye should follow the head movement.
+
+Keep the facial expression relaxed.
+
+SIX ARMS:
+
+All six arms must move independently.
+
+LEFT SIDE:
+
+Arm 01:
+Slowly raises its hand slightly.
+Its fingers gently open and close.
+
+Arm 02:
+Moves its wrist in a small circular gesture.
+Its fingers spread apart.
+
+Arm 03:
+Remains relatively relaxed.
+Its fingers perform subtle individual movements.
+
+RIGHT SIDE:
+
+Arm 01:
+Slowly opens and closes the palm.
+
+Arm 02:
+Raises two fingers slightly, then relaxes them.
+
+Arm 03:
+Moves its hand gently from side to side.
+Its fingers curl naturally.
+
+IMPORTANT:
+
+Each of the six hands must have different timing
+and different finger movements.
+
+Do not animate all hands synchronously.
+
+The character should look as though he is casually
+manipulating invisible magical energy.
+
+SMOKE:
+
+The smoke lower body continuously curls and moves.
+
+Add gentle upward swirling motion.
+
+The smoke should widen and narrow subtly.
+
+LAMP:
+
+The lamp gently floats beneath the smoke.
+
+Add a small side-to-side sway.
+
+It should maintain its connection with the smoke.
+
+TURBAN AND FEATHER:
+
+The orange feather moves slightly as if affected
+by a gentle magical breeze.
+
+The turban remains firmly attached to the head.
+
+SECONDARY DETAILS:
+
+The earrings move slightly.
+
+The wrist shackles follow the arm movements.
+
+Small magical particles may float near the body.
+
+LOOP REQUIREMENTS:
+
+The first and last frames must match.
+
+All six arms must return to their initial poses.
+
+The fingers must return to their original positions.
+
+The smoke and lamp must return to their starting positions.
+
+################################################################################
+# ANIMATION 2 — LEVITATING MOVEMENT
+################################################################################
+
+NAME:
+Djinn_Levitate_Move
+
+DURATION:
+1.2 seconds.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+72.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+The Djinn moves forward while levitating.
+
+He should appear to be carried through the air
+by his magical smoke.
+
+He does NOT walk or run.
+
+BODY:
+
+Tilt the torso slightly forward.
+
+Add subtle vertical movement to communicate levitation.
+
+The body should lean forward as though moving through the air.
+
+ARMS:
+
+All six arms should have coordinated but slightly varied
+floating movements.
+
+The upper arms move subtly backward due to movement speed.
+
+The lower arms and hands follow with slight delays.
+
+The fingers remain naturally spread or slightly curled.
+
+Do not make the six arms look rigid.
+
+SMOKE:
+
+The smoke lower body flows backward.
+
+Create a continuous trailing movement.
+
+The smoke should stretch slightly in the direction
+opposite to movement.
+
+Use smooth curling motions.
+
+LAMP:
+
+The golden lamp follows underneath the smoke.
+
+It should move slightly up and down.
+
+Add a small bouncing movement.
+
+The lamp should briefly rise and fall as if being
+pulled forward by the magical smoke.
+
+It must remain below the character.
+
+TURBAN:
+
+The feather follows the body movement with subtle delay.
+
+EARRINGS:
+
+Allow slight backward swinging.
+
+MOVEMENT:
+
+Animate the character in place.
+
+Do not translate the Root bone forward.
+
+The game controls actual movement.
+
+LOOP REQUIREMENTS:
+
+The first and last frames must match.
+
+The torso returns to its initial inclination.
+
+The smoke returns to its initial shape.
+
+The lamp returns to its initial position.
+
+All six arms return to their starting pose.
+
+################################################################################
+# ANIMATION 3 — SIX-HAND MAGICAL ATTACK
+################################################################################
+
+NAME:
+Djinn_SixHand_Attack
+
+DURATION:
+MAXIMUM 0.75 SECONDS.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+45.
+
+TYPE:
+One-shot animation.
+
+GENERAL BEHAVIOR:
+
+The Djinn performs a powerful magical attack
+using all six hands.
+
+The attack happens in TWO distinct groups:
+
+FIRST:
+The three right-side hands attack simultaneously.
+
+SECOND:
+The three left-side hands attack simultaneously.
+
+Each hand produces its own magical light burst
+directly in front of its palm.
+
+IMPORTANT:
+
+The magic is a short concentrated explosion of light.
+
+It is NOT a laser beam.
+
+It is NOT a projectile.
+
+No long energy stream should appear.
+
+ANIMATION TIMELINE:
+
+0.00 - 0.10 SECONDS:
+PREPARATION.
+
+The Djinn tilts his torso slightly backward.
+
+All six arms move into a prepared attacking pose.
+
+The six palms begin gathering magical energy.
+
+The fingers spread naturally.
+
+The smoke beneath the character becomes slightly more active.
+
+Small golden-blue particles begin appearing
+around the hands.
+
+0.10 - 0.30 SECONDS:
+RIGHT-SIDE ATTACK.
+
+All three right-side arms extend forward simultaneously.
+
+The elbows and wrists move with a fast, coordinated action.
+
+All three right palms face toward the target.
+
+At the moment of maximum extension, trigger:
+
+RightHandBurst
+
+Create three distinct magical explosions,
+one in front of each right hand.
+
+EFFECT APPEARANCE:
+
+- Bright golden-white center.
+- Blue-violet outer glow.
+- Short circular expanding energy rings.
+- Small magical particles.
+- Brief concentrated light flashes.
+
+Each explosion must remain attached to its respective palm.
+
+0.30 - 0.50 SECONDS:
+LEFT-SIDE ATTACK.
+
+The three right arms begin recovering.
+
+All three left-side arms now extend forward simultaneously.
+
+The left palms face toward the target.
+
+At maximum extension, trigger:
+
+LeftHandBurst
+
+Create three individual magical explosions,
+one in front of each left hand.
+
+Use the same magical style as the previous attack.
+
+The explosions should be synchronized with the palm positions.
+
+0.50 - 0.75 SECONDS:
+RECOVERY.
+
+All six arms retract toward their original positions.
+
+The fingers relax.
+
+The magical flashes disappear.
+
+The torso returns to its original orientation.
+
+The smoke becomes calm again.
+
+The golden lamp returns to its initial floating position.
+
+The feather and earrings settle.
+
+IMPORTANT ATTACK REQUIREMENTS:
+
+All three right hands must attack together.
+
+All three left hands must attack together.
+
+Do not animate all six hands at once.
+
+The two groups must have clearly separate timing.
+
+The magical effects must appear directly in front of the palms.
+
+Do not create laser beams or projectiles.
+
+Keep all six hands visible during the attack.
+
+Do not translate the Root bone.
+
+The complete animation must never exceed 0.75 seconds.
+
+################################################################################
+# GLOBAL VALIDATION
+################################################################################
+
+Validate all three animations.
+
+IDLE:
+- Five-second seamless loop.
+- Six independent arm movements.
+- Different finger movements for every hand.
+- Gentle smoke animation.
+- Lamp floating underneath.
+- Feather and earrings with subtle secondary motion.
+
+LEVITATING MOVEMENT:
+- Seamless loop.
+- Forward body inclination.
+- Flowing smoke.
+- Six coordinated floating arms.
+- Lamp bouncing beneath the character.
+- Natural feather and earring movement.
+
+SIX-HAND ATTACK:
+- Maximum duration 0.75 seconds.
+- Three right hands attack simultaneously.
+- Three left hands attack simultaneously.
+- Six independent palm explosions.
+- No laser beams.
+- Recovery to original position.
+
+CHECK:
+
+- No arms intersect with one another.
+- Fingers do not merge.
+- Wrist bracelets remain attached.
+- Earrings remain attached.
+- Turban remains attached.
+- Feather does not intersect the turban.
+- Smoke remains connected to the torso.
+- Lamp remains beneath the smoke.
+- All magical effects remain separate from the main mesh.
+
+Save all three animations as separate actions:
+
+Djinn_Idle
+Djinn_Levitate_Move
+Djinn_SixHand_Attack
+
+Prepare all animations for Roblox-compatible export.

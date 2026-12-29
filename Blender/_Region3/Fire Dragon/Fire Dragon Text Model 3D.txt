@@ -1,0 +1,459 @@
+
+################################################################################
+# BLENDER CREATURE BUILDER — FIRE DRAGON
+# STYLIZED FACETED LOW-POLY / CHUNKY GEOMETRIC GAME ASSET
+################################################################################
+
+GOAL
+
+Build a complete, organized and polished 3D model of the FIRE DRAGON based on the attached approved reference image.
+
+The creature is a compact, intimidating red dragon with golden-yellow details, dark wing accents and a distinctly fiery appearance.
+
+It is a LEGENDARY creature for a Roblox simulator game.
+
+IMPORTANT:
+The attached reference image is the primary source of truth.
+
+Preserve its identity, silhouette, proportions, anatomy, colors and distinctive features.
+
+Do not make the dragon excessively large, bulky or complicated. It must have compact proportions suitable for a Roblox game.
+
+CREATURE:
+Fire Dragon
+
+RARITY:
+LEGENDARY
+
+OUTPUT:
+Use the existing project asset directory and naming conventions.
+
+Suggested filename:
+Fire_Dragon.blend
+
+################################################################################
+# 1. TOOL AND FILE SAFETY
+################################################################################
+
+Use Blender through the connected Blender MCP tools whenever available.
+
+Before modifying an existing project:
+
+1. Inspect the current scene.
+2. Save a backup.
+3. Create a dedicated collection for the Fire Dragon.
+4. Do not delete or overwrite unrelated objects.
+5. Organize the creature under one root object.
+
+If Blender MCP is unavailable, provide a complete, self-contained Python script using bpy.
+
+Do not claim that the model was built or saved unless the operation was confirmed.
+
+################################################################################
+# 2. DESIGN ANALYSIS
+################################################################################
+
+Before modeling, inspect the attached reference image.
+
+Identify:
+
+- Overall body proportions.
+- Head and snout.
+- Horns and head spikes.
+- Four legs and claws.
+- Two large wings.
+- Wing membrane and supporting bones.
+- Yellow abdominal plates.
+- Long dragon tail.
+- Tail flame.
+- Main color palette.
+
+The defining characteristics are:
+
+- Compact dragon anatomy.
+- Predominantly red body.
+- Golden-yellow belly and details.
+- Black accents on the wings and selected spikes.
+- Four legs.
+- Two large wings.
+- Long tail with a fiery tip.
+- Aggressive dragon expression.
+
+################################################################################
+# 3. STYLE LOCK — GEOMETRIC GAME ART
+################################################################################
+
+Use a stylized faceted low-poly / chunky geometric 3D game-art style.
+
+The model must look like a polished Roblox game asset.
+
+Use:
+
+- Large recognizable geometric masses.
+- Visible planar facets.
+- Angular forms.
+- Restrained bevels.
+- Chunky anatomical sections.
+- Clean silhouettes.
+- Solid matte materials.
+- Controlled emissive accents.
+
+This is voxel-inspired geometry, NOT a literal voxel sculpture.
+
+Avoid Minecraft-style cubes, thousands of tiny parts, photorealistic sculpting, excessive subdivision and unnecessarily complicated anatomy.
+
+################################################################################
+# 4. BODY AND ANATOMY
+################################################################################
+
+Use the following coordinate system:
+
++Z = UP
+-Y = FRONT
++X = RIGHT
+
+Create a root object named:
+
+Fire_Dragon_Root
+
+MAIN BODY:
+
+Create a compact, muscular dragon body.
+
+The torso should be relatively short and strong, with a pronounced chest and clearly defined shoulders.
+
+Do not create an enormous bulky dragon.
+
+Keep the body proportional to the intended Roblox gameplay scale.
+
+HEAD:
+
+Create a recognizable dragon head with:
+
+- Strong angular forehead.
+- Elongated reptilian snout.
+- Clearly defined jaw.
+- Visible pointed teeth.
+- Two bright glowing eyes.
+- Small dark horns or backward-facing spikes.
+- A threatening but recognizable dragon expression.
+
+Use red as the primary head color, with golden-yellow details around selected facial plates.
+
+BODY AND ABDOMEN:
+
+Use red scales across the main body.
+
+Create golden-yellow armor-like plates along the chest and underside of the abdomen.
+
+These plates should form a continuous, readable pattern.
+
+LEGS:
+
+Create exactly FOUR legs.
+
+Two front legs and two rear legs.
+
+Use compact but muscular limbs with clearly defined joints.
+
+All four feet must have visible dark claws.
+
+Keep the limbs large enough to remain recognizable at normal gameplay distances without making the creature excessively bulky.
+
+TAIL:
+
+Create one long, tapered dragon tail.
+
+Use several controlled geometric segments.
+
+The tail should extend naturally behind the body and end in a distinctive fiery tip.
+
+Keep the tail separate and organized for future animation.
+
+################################################################################
+# 5. WINGS — TWO DRAGON WINGS
+################################################################################
+
+Create exactly TWO large dragon wings.
+
+They should be substantial enough to identify the creature as a flying dragon, but proportional to its compact body.
+
+Each wing must have:
+
+- A clear attachment to the back.
+- Geometric supporting bones.
+- A large membrane.
+- Angular outer edges.
+- Distinct dark accents.
+
+WING COLORS:
+
+Use red as the main membrane color.
+
+Use black and dark charcoal for the supporting wing bones and selected structural accents.
+
+Add golden-yellow details along selected wing edges.
+
+Create real 3D wing membrane meshes.
+
+Avoid paper-thin or floating decorative surfaces.
+
+The wings should be organized as independently identifiable components for future animation.
+
+Do not create additional main wings.
+
+################################################################################
+# 6. COLOR PALETTE AND MATERIALS
+################################################################################
+
+Use a controlled palette:
+
+- Main body: deep bright red.
+- Secondary scales: darker crimson.
+- Belly plates: golden yellow.
+- Head accents: red and yellow.
+- Wing membranes: red.
+- Wing supports: black and dark charcoal.
+- Claws: dark charcoal or black.
+- Eyes: luminous yellow-orange.
+- Tail flame: orange and golden yellow.
+
+Create reusable materials.
+
+The main body should be predominantly matte.
+
+Use moderately rough materials with subtle visual variation between large scale plates.
+
+Use emission selectively for the eyes and tail flame.
+
+Do not make the entire dragon glow.
+
+################################################################################
+# 7. GEOMETRY AND MODEL ORGANIZATION
+################################################################################
+
+Build the dragon from large forms to small forms.
+
+Recommended construction order:
+
+1. Main torso.
+2. Chest and abdomen.
+3. Neck.
+4. Head.
+5. Four legs.
+6. Feet and claws.
+7. Two wings.
+8. Tail.
+9. Head horns and spikes.
+10. Scale plates.
+11. Golden belly details.
+12. Eyes and tail flame.
+
+Use bpy primitives and custom mesh construction.
+
+Suitable geometry:
+
+- Beveled cubes.
+- Faceted spheres.
+- Low-sided cylinders.
+- Tapered meshes.
+- Custom polygon meshes.
+- Extruded panels.
+- Controlled mesh lofts.
+
+Create reusable helper functions when appropriate.
+
+Suggested hierarchy:
+
+Fire_Dragon_Root
+    Body
+        Torso
+        Chest
+        Abdomen
+    Head
+        Skull
+        Jaw
+        Eyes
+        Horns
+        Teeth
+    Legs
+        Front_Left
+        Front_Right
+        Rear_Left
+        Rear_Right
+        Claws
+    Wings
+        Left_Wing
+        Right_Wing
+        Wing_Membranes
+        Wing_Supports
+    Tail
+        Tail_Segments
+        Tail_Tip
+        Tail_Flame
+    Scale_Details
+    Cameras
+    Lighting
+
+Keep major anatomical components organized and independently identifiable.
+
+Do not join the entire creature into one unmanageable mesh.
+
+################################################################################
+# 8. COMPACT PROPORTIONS — IMPORTANT
+################################################################################
+
+This dragon must remain compact.
+
+Do not make it excessively large or heavy.
+
+Prioritize:
+
+- Short and strong torso.
+- Proportional legs.
+- Compact neck.
+- Medium-sized head.
+- Large but manageable wings.
+- Long but controlled tail.
+
+The wings may extend beyond the body silhouette, but the overall creature should remain visually balanced.
+
+Do not let the wings completely hide the torso or legs in the hero view.
+
+Use a reasonable estimated scale suitable for a Roblox creature.
+
+################################################################################
+# 9. FUTURE RIGGING PREPARATION
+################################################################################
+
+Do not create a complex animation rig unless requested.
+
+However, organize the model for future animation.
+
+In particular:
+
+- Both wings must be independently identifiable.
+- The head must be movable.
+- All four legs must be articulated.
+- The tail must support segmented movement.
+- The jaw should remain separately identifiable.
+- The tail flame should be separate from the tail geometry.
+
+Preserve the ability to animate wing flapping, running, claw attacks and tail movement.
+
+################################################################################
+# 10. POSE AND PRESENTATION
+################################################################################
+
+Use an imposing but stable display pose.
+
+The dragon stands on all four legs.
+
+Its head should face slightly forward and downward, showing an aggressive expression.
+
+The wings should be spread partially outward to showcase their red membranes and black accents.
+
+The tail should extend behind the body with its flame clearly visible.
+
+Keep all four feet visible.
+
+################################################################################
+# 11. CAMERAS AND RENDERING
+################################################################################
+
+Create four actual Blender cameras.
+
+HERO:
+Three-quarter view, approximately 40 degrees, slightly above eye level.
+
+Show the head, four legs, wings, golden belly plates, tail and flame.
+
+FRONT:
+True orthographic frontal view showing the head, wings, chest and front legs.
+
+SIDE:
+True orthographic 90-degree profile showing body proportions, wing structure and complete tail.
+
+BACK:
+True orthographic rear view showing the wings, back scales, rear legs and tail.
+
+All views must show exactly the same model, proportions, colors and geometry.
+
+Use a neutral light-gray studio background and soft lighting.
+
+Render individual images and a combined reference sheet when practical.
+
+################################################################################
+# 12. ROBLOX GAME ASSET VALIDATION
+################################################################################
+
+Check:
+
+- Exactly one head.
+- Exactly four legs.
+- Exactly two wings.
+- Correct red and yellow palette.
+- Black wing accents.
+- Readable dragon facial features.
+- Visible claws.
+- Complete tail.
+- Visible tail flame.
+- Compact proportions.
+- No floating components.
+- No unintended intersections.
+- Clean geometry.
+- Future rigging compatibility.
+
+Perform one focused correction pass.
+
+Prioritize the silhouette, compact proportions and wing construction.
+
+################################################################################
+# 13. FINAL OUTPUT
+################################################################################
+
+Save:
+
+1. Fire_Dragon.blend
+2. Fire_Dragon_Hero.png
+3. Fire_Dragon_Front.png
+4. Fire_Dragon_Side.png
+5. Fire_Dragon_Back.png
+6. Fire_Dragon_Reference_Sheet.png
+
+Provide a short report containing:
+
+- Main model components.
+- Approximate polygon count.
+- Material list.
+- Collection hierarchy.
+- Rigging readiness.
+- Known limitations.
+- Confirmation of successful saving and rendering.
+
+Do not claim that an operation was completed unless it was actually confirmed.
+
+################################################################################
+# FINAL ART DIRECTION
+################################################################################
+
+The Fire Dragon must look like a compact, aggressive and legendary red dragon.
+
+Its defining characteristics:
+
+- Red dragon body.
+- Golden-yellow belly and details.
+- Dark wing supports.
+- Two large wings.
+- Four powerful legs.
+- Dark claws.
+- Long tail with a fiery tip.
+- Faceted geometric construction.
+
+The overall impression should be:
+
+A LEGENDARY FIRE DRAGON.
+A COMPACT AND POWERFUL FLYING CREATURE.
+A CLASSIC RED DRAGON FOR A ROBLOX SIMULATOR.
+
+Make it intimidating, recognizable, visually clean and appropriately compact.

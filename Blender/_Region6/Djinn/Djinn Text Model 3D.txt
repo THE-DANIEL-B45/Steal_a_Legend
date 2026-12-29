@@ -1,0 +1,510 @@
+################################################################################
+# BLENDER CREATURE BUILDER — ANCIENT DJINN
+################################################################################
+
+GOAL
+
+Rebuild the Ancient Djinn shown in the attached reference sheet
+as a real, organized and animation-ready 3D model in Blender.
+
+Preserve the reference's identity, silhouette, proportions,
+anatomy, colors, materials and distinctive features.
+
+The final model must be suitable for a Roblox-style game.
+
+CREATURE:
+Ancient Djinn — The Six-Armed Spirit
+
+ART DIRECTION:
+Stylized Faceted Low-Poly / Chunky Geometric 3D Game Art.
+
+Voxel-inspired geometry, NOT literal voxel construction.
+
+################################################################################
+# STEP 1 — REFERENCE ANALYSIS
+################################################################################
+
+Inspect the attached reference sheet before modeling.
+
+Identify:
+
+- Head and turban proportions.
+- Single-eye placement.
+- Mouth covering.
+- Earring placement.
+- Torso proportions.
+- Six arm positions.
+- Hand dimensions.
+- Finger proportions.
+- Wrist bracelets.
+- Smoke lower body.
+- Golden lamp proportions.
+
+The reference determines the creature's visual identity.
+
+Do not invent additional anatomy.
+
+################################################################################
+# STEP 2 — MAIN BODY
+################################################################################
+
+Create a stylized humanoid upper body.
+
+The body must have:
+
+- One torso.
+- One head.
+- Exactly six arms.
+- Exactly six hands.
+- One smoke lower body.
+- One golden lamp.
+
+IMPORTANT:
+
+The character has NO LEGS.
+
+Do not create humanoid legs or feet.
+
+The lower body transitions into magical smoke.
+
+The torso should be stylized and slightly muscular,
+with clean geometric volumes.
+
+The chest must be smooth and featureless.
+
+Do not create nipples or realistic anatomical chest details.
+
+################################################################################
+# STEP 3 — SIX-ARM CONSTRUCTION
+################################################################################
+
+Create exactly SIX independent arms.
+
+Three arms on the left side.
+Three arms on the right side.
+
+Arrange the shoulders in three distinct levels
+on each side of the torso.
+
+Make sure all six arms remain clearly readable.
+
+Create separate upper arm and forearm components.
+
+Each arm requires:
+
+- Shoulder.
+- UpperArm.
+- Elbow.
+- Forearm.
+- Wrist.
+- Hand.
+
+All six arms must have independent animation controls.
+
+RECOMMENDED ARM NAMING:
+
+Arm_Left_Upper_01
+Arm_Left_Lower_01
+Hand_Left_01
+
+Arm_Left_Upper_02
+Arm_Left_Lower_02
+Hand_Left_02
+
+Arm_Left_Upper_03
+Arm_Left_Lower_03
+Hand_Left_03
+
+Repeat the equivalent structure for the right side.
+
+################################################################################
+# STEP 4 — HANDS AND FINGERS
+################################################################################
+
+Create exactly six hands.
+
+Each hand must have five stylized fingers.
+
+Create finger controls for individual movement.
+
+Use simplified geometric finger segments.
+
+Add small golden-yellow nails.
+
+The hands must support:
+
+- Individual finger flexion.
+- Finger spreading.
+- Palm-facing-forward poses.
+- Open-hand gestures.
+- Synchronized attack gestures.
+
+Do not merge the fingers into a single rigid shape.
+
+################################################################################
+# STEP 5 — GOLDEN WRIST BRACELETS
+################################################################################
+
+Create exactly six golden circular wrist shackles.
+
+One bracelet for each hand.
+
+They must look like ceremonial restraints
+that symbolize the Djinn being bound to its lamp.
+
+Use simple golden geometric rings.
+
+Keep each bracelet as a separate object.
+
+Attach each bracelet to its corresponding wrist bone.
+
+They must follow all movements without detaching.
+
+################################################################################
+# STEP 6 — HEAD AND FACE
+################################################################################
+
+Create a stylized head based closely on the reference.
+
+EYE:
+
+Create exactly ONE large eye.
+
+Use a strong violet-purple pupil,
+a pink-purple iris and a dark eyelid.
+
+The eye should have a slightly drooping expression.
+
+Do not create a second eye.
+
+MOUTH COVERING:
+
+Create a white layered cloth ribbon covering the mouth
+and lower face.
+
+Use separate overlapping geometric sections.
+
+Keep the single eye visible.
+
+EARRINGS:
+
+Create two dangling golden earrings,
+one on each side of the head.
+
+Add small turquoise beads.
+
+################################################################################
+# STEP 7 — TURBAN
+################################################################################
+
+Create the purple-magenta turban shown in the reference.
+
+It should be large, rounded and composed of several
+clean geometric fabric folds.
+
+Add a prominent upright orange feather.
+
+Create a small circular gold ornament at the base
+of the feather.
+
+The feather must be a separate articulated component
+where practical.
+
+Do not replace the turban with a wizard hat or crown.
+
+################################################################################
+# STEP 8 — SMOKE LOWER BODY
+################################################################################
+
+The lower body must be constructed from magical smoke.
+
+Create layered pale blue and white smoke forms.
+
+The smoke emerges from the lower torso
+and narrows toward the golden lamp.
+
+Use clean, stylized geometric smoke shapes.
+
+The smoke must be separate from the main torso.
+
+Prepare several smoke sections for subtle deformation.
+
+The smoke should support:
+
+- Gentle upward and downward movement.
+- Soft curling movement.
+- Small secondary oscillations.
+- Slight widening and narrowing.
+
+Avoid realistic volumetric simulations that would be
+difficult to reproduce in Roblox.
+
+Use optimized geometry and separate VFX elements.
+
+################################################################################
+# STEP 9 — GOLDEN LAMP
+################################################################################
+
+Create a traditional fantasy oil lamp.
+
+Use warm golden materials.
+
+Required elements:
+
+- Rounded main body.
+- Decorative lid.
+- Curved spout.
+- Handle.
+- Small ornamental details.
+
+The lamp must be a separate object.
+
+Create an attachment point for the smoke connection.
+
+The lamp must be able to move independently beneath the Djinn.
+
+Do not merge the lamp into the smoke mesh.
+
+################################################################################
+# STEP 10 — MATERIALS
+################################################################################
+
+Create reusable materials:
+
+BODY:
+Deep ocean blue and desaturated turquoise.
+
+SECONDARY_BODY:
+Lighter blue facets.
+
+TURBAN:
+Purple and magenta.
+
+FEATHER:
+Warm orange.
+
+ORNAMENTS:
+Antique gold.
+
+EARRINGS:
+Gold with turquoise beads.
+
+EYE:
+Pink-purple iris with deep violet pupil.
+
+MOUTH_CLOTH:
+White and pale gray.
+
+SMOKE:
+Pale blue, white and light turquoise.
+
+LAMP:
+Warm antique gold.
+
+FINGERNAILS:
+Golden yellow.
+
+All main surfaces should be matte or moderately rough.
+
+Use emissive materials only for designated magical effects.
+
+################################################################################
+# STEP 11 — ANIMATION RIG
+################################################################################
+
+Create a modular animation-ready armature.
+
+ROOT:
+Root
+
+TORSO:
+Spine
+Chest
+Neck
+Head
+
+EYE:
+Eye_Main
+
+ARMS:
+
+Create six independent arm chains.
+
+Each chain must contain:
+
+Shoulder
+UpperArm
+Elbow
+LowerArm
+Wrist
+Hand
+
+Each hand must have individual finger bones or controls:
+
+Thumb
+Index
+Middle
+Ring
+Little
+
+Repeat for all six arms.
+
+SMOKE:
+
+Smoke_Base
+Smoke_Mid
+Smoke_Lower
+
+LAMP:
+
+Lamp_Control
+
+FEATHER:
+
+Feather_Base
+Feather_Tip
+
+The lamp should be controlled independently
+from the main torso.
+
+All six arms must be independently poseable.
+
+################################################################################
+# STEP 12 — ANIMATION PREPARATION
+################################################################################
+
+Prepare the rig for three animations.
+
+IDLE:
+All six hands move independently.
+Every hand performs different finger movements.
+The smoke gently curls.
+The lamp slightly sways.
+
+LEVITATING MOVEMENT:
+The body tilts forward.
+The smoke flows backward.
+The lamp follows underneath, with slight bouncing movement.
+
+ATTACK:
+The three right-side arms attack simultaneously.
+The three left-side arms attack simultaneously afterward.
+All six palms create individual magical light bursts.
+
+The VFX must remain separate from the model.
+
+################################################################################
+# STEP 13 — ORGANIZATION
+################################################################################
+
+Create collections:
+
+Ancient_Djinn_Root
+
+    Torso
+    Head
+    Eye
+    Turban
+    Feather
+    Earrings
+    Mouth_Covering
+    Left_Arms
+    Right_Arms
+    Hands
+    Finger_Nails
+    Wrist_Shackles
+    Smoke
+    Magic_Lamp
+    Materials
+    Rig
+    Magic_VFX
+
+Use descriptive object names.
+
+Keep the scene modular and editable.
+
+################################################################################
+# STEP 14 — ROBLOX OPTIMIZATION
+################################################################################
+
+Prepare the model for Roblox-oriented export.
+
+Use clean geometry and reasonable polygon counts.
+
+Keep all six arms independent.
+
+Keep hand and finger controls organized.
+
+Keep the lamp and smoke separate.
+
+Avoid unnecessarily complex simulations.
+
+Prepare all components for separate animation and VFX control.
+
+################################################################################
+# STEP 15 — CAMERAS AND PRESENTATION
+################################################################################
+
+Create actual cameras:
+
+1. HERO — three-quarter view.
+2. FRONT — orthographic.
+3. SIDE — orthographic.
+4. BACK — orthographic.
+
+All views must show the same model.
+
+Ensure all six arms are visible.
+
+Ensure the smoke and lamp are completely visible.
+
+Use a neutral light-gray studio background.
+
+Render all four views.
+
+################################################################################
+# STEP 16 — VALIDATION
+################################################################################
+
+Compare the model with the attached reference.
+
+Check:
+
+- Exactly one eye.
+- Exactly six arms.
+- Exactly six hands.
+- Five fingers per hand.
+- Six golden wrist shackles.
+- Yellow fingernails.
+- Purple-magenta turban.
+- Orange feather.
+- Two earrings.
+- White mouth covering.
+- No legs.
+- Smoke lower body.
+- Separate golden lamp.
+- Clean animation rig.
+
+Perform one focused correction pass.
+
+################################################################################
+# FINAL OUTPUT
+################################################################################
+
+Save:
+
+Ancient_Djinn.blend
+Ancient_Djinn.fbx
+
+Include:
+
+- Organized Blender project.
+- Animation-ready rig.
+- Four-view renders.
+- Separate lamp.
+- Separate smoke sections.
+- Six independent arm chains.
+- Individual finger controls.
+- Separate magical VFX components.
+
+Do not claim successful export unless verified.

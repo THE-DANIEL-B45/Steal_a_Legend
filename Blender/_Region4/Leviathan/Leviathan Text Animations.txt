@@ -1,0 +1,375 @@
+################################################################################
+# ANIMATION GENERATOR — ABYSSAL LEVIATHAN
+################################################################################
+
+GOAL:
+
+Create THREE separate animations using the existing
+Abyssal Leviathan model and its current armature.
+
+Do not modify the creature's anatomy, proportions,
+colors, materials or visual identity.
+
+Preserve its whale-like central body, enormous manta-ray fins,
+horizontal whale tail, sharp teeth and long mouth tendrils.
+
+All animations must maintain the creature's recognizable
+aquatic movement style.
+
+IMPORTANT GLOBAL RULE:
+
+The creature must never move like a conventional flying dragon.
+
+Its locomotion must resemble a whale or manta ray swimming underwater.
+
+The lateral fins are its primary propulsion structures.
+
+The whale-like tail provides additional propulsion and stabilization.
+
+The mouth tendrils must always have natural secondary motion.
+
+################################################################################
+# ANIMATION 1 — IDLE
+################################################################################
+
+NAME:
+Leviathan_Idle
+
+DURATION:
+5 seconds.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+300.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+The creature floats peacefully in place,
+as if suspended in deep water.
+
+It should appear enormous, calm and mysterious.
+
+BODY:
+
+Create subtle vertical movement.
+
+The body should slowly rise and descend,
+like a large aquatic animal floating underwater.
+
+Add a gentle undulation through the central body.
+
+Do not create exaggerated movement.
+
+LATERAL FINS:
+
+The two enormous manta-ray fins slowly move upward
+and downward.
+
+The motion must be smooth and elegant.
+
+The fins should bend slightly as they move,
+creating a natural underwater wave.
+
+The tips should follow the movement of the fin bases
+with a slight delay.
+
+TAIL:
+
+The whale-like tail moves gently up and down.
+
+The motion should originate near the tail base
+and propagate toward the two tail flukes.
+
+MOUTH TENDRILS:
+
+All mouth tendrils slowly float and sway.
+
+Their yellow tips should follow the movement naturally.
+
+Use slight delayed movement between individual tendrils.
+
+MOUTH:
+
+Keep the mouth slightly open or gently closed.
+
+Add a very subtle jaw movement,
+without making the creature appear to be attacking.
+
+EYES:
+
+Keep the eyes focused naturally.
+
+Add subtle blinking only if the model supports eyelids.
+
+LOOP REQUIREMENTS:
+
+The first and last frames must match.
+
+The body returns to its original height.
+
+Both lateral fins return to their original positions.
+
+The tail and tendrils must loop seamlessly.
+
+Do not translate the root bone.
+
+################################################################################
+# ANIMATION 2 — SWIMMING / LOCOMOTION
+################################################################################
+
+NAME:
+Leviathan_Swim
+
+DURATION:
+1.5 seconds.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+90.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+The creature swims continuously through the water.
+
+The movement should resemble a powerful manta ray
+combined with the propulsion of a whale.
+
+LATERAL FINS — PRIMARY PROPULSION:
+
+Both enormous fins must perform coordinated swimming strokes.
+
+The fins move downward to generate propulsion.
+
+Then they recover upward in a smooth motion.
+
+Use slight deformation along each fin.
+
+The movement should travel from the fin base
+toward the outer tips.
+
+The fins must never behave like rigid mechanical wings.
+
+TAIL — SECONDARY PROPULSION:
+
+The whale-like tail oscillates vertically.
+
+The two tail flukes should move together
+with natural secondary deformation.
+
+The tail must reinforce the creature's forward swimming.
+
+BODY:
+
+Create a subtle, continuous body undulation.
+
+The creature should rise and descend slightly
+during each swimming cycle.
+
+The head should remain relatively stable
+and pointed toward the direction of movement.
+
+MOUTH TENDRILS:
+
+The long mouth tendrils flow backward
+due to water resistance.
+
+Their yellow tips should trail behind the movement.
+
+Each tendril should have slight independent secondary motion.
+
+MOUTH:
+
+Keep the mouth slightly open.
+
+The sharp teeth should remain visible.
+
+MOVEMENT:
+
+The animation must be created in place.
+
+Do not translate the root bone forward.
+
+The game will control the creature's actual movement.
+
+LOOP REQUIREMENTS:
+
+The first and last frames must match.
+
+The lateral fins must complete a continuous swimming cycle.
+
+The whale tail must return to its initial position.
+
+The mouth tendrils must move continuously without snapping.
+
+################################################################################
+# ANIMATION 3 — ATTACK / BITE
+################################################################################
+
+NAME:
+Leviathan_Attack_Bite
+
+DURATION:
+MAXIMUM 0.75 SECONDS.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+45.
+
+TYPE:
+One-shot animation.
+
+GENERAL BEHAVIOR:
+
+The Leviathan performs a fast forward attack,
+using its enormous mouth and sharp teeth to bite its target.
+
+The creature uses its lateral fins and whale tail
+to propel itself forward.
+
+The bite must feel powerful and intimidating.
+
+ANIMATION TIMELINE:
+
+0.00 - 0.12 SECONDS:
+PREPARATION.
+
+The creature slightly pulls its head and body backward.
+
+Both lateral fins prepare for a powerful stroke.
+
+The mouth begins opening.
+
+The tendrils move slightly backward,
+reacting to the preparation movement.
+
+0.12 - 0.32 SECONDS:
+FORWARD LUNGE.
+
+The creature performs a rapid forward swimming movement.
+
+Both lateral fins execute a strong propulsion stroke.
+
+The whale tail moves forcefully to help accelerate the body.
+
+The head moves forward.
+
+Open the mouth wide, exposing all visible sharp teeth.
+
+The long tendrils trail backward due to the acceleration.
+
+0.32 - 0.45 SECONDS:
+BITE IMPACT.
+
+The creature rapidly closes its jaws.
+
+The lower jaw must snap shut in a powerful movement.
+
+At the precise moment of contact, trigger an event called:
+
+BiteImpact
+
+Create a brief visual impact effect around the mouth:
+
+- A short white-blue impact flash.
+- A subtle cyan water shockwave.
+- Several small water particles.
+- A short burst of bubbles.
+
+Keep the effect concentrated around the jaws.
+
+Do not create a huge explosion.
+
+0.45 - 0.75 SECONDS:
+RECOVERY.
+
+The creature pulls its head and body back.
+
+Both fins return toward their original positions.
+
+The tail performs a small counter-movement to stabilize the body.
+
+The mouth returns to its resting position.
+
+The tendrils follow the recovery movement with natural delay.
+
+Return the creature to its original orientation.
+
+IMPORTANT ATTACK REQUIREMENTS:
+
+The attack must clearly show a forward bite.
+
+The lateral fins and whale tail must contribute
+to the forward propulsion.
+
+The mouth must visibly open and close.
+
+The lower jaw must be articulated.
+
+The tendrils must not block the mouth.
+
+Do not transform the attack into a tail strike.
+
+Do not translate the root bone.
+
+Use body and head movement to create the apparent forward lunge.
+
+The complete animation must never exceed 0.75 seconds.
+
+################################################################################
+# GLOBAL VALIDATION
+################################################################################
+
+Check all three animations.
+
+IDLE:
+- Five-second seamless loop.
+- Gentle vertical floating.
+- Slow fin movement.
+- Natural tail oscillation.
+- Floating mouth tendrils.
+
+SWIMMING:
+- Seamless loop.
+- Both fins provide primary propulsion.
+- Whale tail provides secondary propulsion.
+- Body undulates naturally.
+- Tendrils flow backward.
+
+ATTACK:
+- Maximum duration of 0.75 seconds.
+- Clear forward lunge.
+- Powerful fin stroke.
+- Tail-assisted acceleration.
+- Wide mouth opening.
+- Fast jaw closure.
+- BiteImpact event.
+- Return to original orientation.
+
+Check for:
+
+- Fin deformation problems.
+- Tendril intersections.
+- Tail deformation problems.
+- Jaw and tooth intersections.
+- Inconsistent body proportions.
+- Sudden animation transitions.
+
+Save the three animations as separate actions:
+
+Leviathan_Idle
+Leviathan_Swim
+Leviathan_Attack_Bite
+
+Prepare all animations for Roblox-compatible export.

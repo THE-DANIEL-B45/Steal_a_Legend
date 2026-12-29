@@ -1,0 +1,380 @@
+################################################################################
+# BLENDER CREATURE BUILDER — GIANT SCARAB
+################################################################################
+
+GOAL
+
+Rebuild the Giant Scarab shown in the attached reference sheet
+as a real, organized and animation-ready 3D model in Blender.
+
+Preserve the reference's identity, silhouette, proportions,
+anatomy, colors, materials and distinctive features.
+
+The creature must be suitable for a Roblox-style game.
+
+CREATURE:
+Giant Scarab — Mystic Temple Beetle
+
+ART DIRECTION:
+Stylized Faceted Low-Poly / Chunky Geometric 3D Game Art.
+
+This is voxel-inspired geometry, NOT literal voxel construction.
+
+################################################################################
+# STEP 1 — REFERENCE ANALYSIS
+################################################################################
+
+Inspect the attached reference images before modeling.
+
+Identify:
+
+- Overall beetle proportions.
+- Head and thorax structure.
+- Carapace shape.
+- Six-leg placement.
+- Purple leg tips.
+- Two curved horns.
+- Two luminous blue eyes.
+- Red forehead symbol.
+- Two large purple wings.
+- Golden wing details.
+- Decorative red and gold body markings.
+
+The attached reference sheet is the primary source of truth.
+
+Do not invent additional anatomical features.
+
+################################################################################
+# STEP 2 — MAIN BODY CONSTRUCTION
+################################################################################
+
+Build the scarab using large, recognizable geometric masses.
+
+MAIN COMPONENTS:
+
+- Head.
+- Thorax.
+- Abdomen.
+- Dorsal carapace.
+- Six legs.
+- Two horns.
+- Two wings.
+
+The dorsal carapace should be a separate component
+from the darker underside of the body.
+
+Create a compact, rounded and slightly robust silhouette.
+
+The character should appear cute but powerful.
+
+Do not create humanoid anatomy.
+
+################################################################################
+# STEP 3 — HEAD AND FACE
+################################################################################
+
+Create a stylized beetle head.
+
+Required features:
+
+- Exactly two eyes.
+- Bright cyan-blue emissive eyes.
+- Two large curved horns.
+- Red mystical forehead symbol.
+
+The horns must be separate objects or mesh components.
+
+Use dark teal base materials with golden borders.
+
+The forehead symbol must remain centered and clearly readable.
+
+Keep the face expressive and recognizable at small gameplay sizes.
+
+################################################################################
+# STEP 4 — SIX ARTICULATED LEGS
+################################################################################
+
+Create exactly SIX legs.
+
+Three legs on the left.
+Three legs on the right.
+
+Each leg must contain:
+
+- Upper segment.
+- Lower segment.
+- Foot or claw tip.
+
+Create purple tips on all six legs.
+
+Each leg must be independently controllable.
+
+Use clean articulated geometry.
+
+Recommended bone structure:
+
+Leg_Front_L_Upper
+Leg_Front_L_Lower
+Leg_Front_L_Foot
+
+Leg_Middle_L_Upper
+Leg_Middle_L_Lower
+Leg_Middle_L_Foot
+
+Leg_Rear_L_Upper
+Leg_Rear_L_Lower
+Leg_Rear_L_Foot
+
+Repeat the same structure for the right side.
+
+The legs must support grounded idle movement
+and coordinated flight movement.
+
+################################################################################
+# STEP 5 — MYSTICAL WINGS
+################################################################################
+
+Create exactly TWO large wings.
+
+Position them on the upper back of the creature.
+
+They must be separate from the carapace
+and independently animated.
+
+Use large geometric shapes with clean segmented structures.
+
+COLOR:
+
+Deep violet and purple.
+
+Add golden outlines and decorative golden veins.
+
+The wings must be broad enough to create a powerful silhouette.
+
+They must support:
+
+- Folding against the back.
+- Opening outward.
+- Rapid repeated flapping.
+- Slight bending during flight.
+- Strong movement during attacks.
+
+Recommended bones:
+
+Wing_L_Base
+Wing_L_Mid
+Wing_L_Tip
+
+Wing_R_Base
+Wing_R_Mid
+Wing_R_Tip
+
+Create suitable deformation weights.
+
+Do not construct feathers or bird-like wings.
+
+################################################################################
+# STEP 6 — GOLDEN AND RED DETAILS
+################################################################################
+
+Add gold details to:
+
+- Both horns.
+- Both wings.
+- Carapace.
+- Thorax.
+
+Add small red accents to selected body areas.
+
+The forehead symbol must be the main red feature.
+
+Keep all decorative elements organized.
+
+Avoid excessive tiny ornaments.
+
+################################################################################
+# STEP 7 — MATERIALS
+################################################################################
+
+Create reusable materials:
+
+CARAPACE:
+Turquoise blue and deep ocean teal.
+
+UNDERSIDE:
+Dark navy and almost black.
+
+LEGS:
+Deep teal and blue.
+
+LEG_TIPS:
+Dark violet.
+
+WINGS:
+Deep purple and violet.
+
+GOLD:
+Warm ancient gold.
+
+EYES:
+Bright cyan-blue emissive.
+
+FOREHEAD_MARK:
+Deep mystical red with golden accents.
+
+BODY_ACCENTS:
+Red and gold.
+
+MAGICAL_AURA:
+Warm golden-yellow emissive material.
+
+Use mostly matte or moderately rough materials.
+
+Do not use photorealistic shaders.
+
+################################################################################
+# STEP 8 — ANIMATION RIG
+################################################################################
+
+Create an animation-ready armature.
+
+ROOT:
+Root
+
+BODY:
+Body_Main
+Thorax
+Abdomen
+
+HEAD:
+Head
+Horn_L
+Horn_R
+
+LEGS:
+All six legs must have independent articulated controls.
+
+WINGS:
+Wing_L_Base
+Wing_L_Mid
+Wing_L_Tip
+
+Wing_R_Base
+Wing_R_Mid
+Wing_R_Tip
+
+SHELL:
+Carapace_Control
+
+The wings must be capable of rapid flapping.
+
+The body must support forward and backward tilting.
+
+The legs must support subtle independent idle movements
+and coordinated flight poses.
+
+Do not use unnecessary bones.
+
+################################################################################
+# STEP 9 — ORGANIZATION
+################################################################################
+
+Create collections:
+
+Giant_Scarab_Root
+
+    Body
+    Carapace
+    Head
+    Eyes
+    Horns
+    Wings
+    Legs
+    Purple_Tips
+    Gold_Details
+    Red_Markings
+    Materials
+    Rig
+    Magic_VFX
+
+Keep all components organized and editable.
+
+################################################################################
+# STEP 10 — ROBLOX OPTIMIZATION
+################################################################################
+
+Prepare the model for Roblox-oriented export.
+
+Use clean geometry and reasonable polygon counts.
+
+Keep materials organized.
+
+Avoid excessive decorative objects.
+
+Preserve the silhouette and readability of the wings,
+horns and six legs.
+
+Keep the magical aura and particles separate from the main mesh.
+
+Ensure the rig is suitable for separate animation export.
+
+################################################################################
+# STEP 11 — CAMERAS AND PRESENTATION
+################################################################################
+
+Create actual cameras:
+
+1. HERO — three-quarter view.
+2. FRONT — orthographic.
+3. SIDE — orthographic.
+4. BACK — orthographic.
+
+Use a neutral light-gray studio environment.
+
+Render all four views.
+
+Ensure the full wings, horns and legs remain visible.
+
+################################################################################
+# STEP 12 — VALIDATION
+################################################################################
+
+Compare the final renders with the attached reference.
+
+Check:
+
+- Exactly six legs.
+- Exactly two wings.
+- Exactly two horns.
+- Exactly two eyes.
+- Purple leg tips.
+- Purple wings with golden details.
+- Turquoise-blue carapace.
+- Red forehead symbol.
+- Golden body ornaments.
+- Correct proportions.
+- Proper wing articulation.
+- Proper leg articulation.
+- No mesh intersections.
+
+Perform one focused correction pass.
+
+################################################################################
+# FINAL OUTPUT
+################################################################################
+
+Save:
+
+Giant_Scarab.blend
+Giant_Scarab.fbx
+
+Include:
+
+- Organized Blender project.
+- Animation-ready rig.
+- Four-view renders.
+- Separate wing components.
+- Six articulated legs.
+- Separate magical VFX components.
+
+Do not claim successful export unless verified.

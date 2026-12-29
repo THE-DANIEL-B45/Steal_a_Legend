@@ -1,0 +1,235 @@
+# HIPPOCAMPUS — ANIMATION PACK
+# THE ENCHANTED SEA HORSE
+
+Create three animations for the existing Hippocampus 3D model in Blender.
+
+IMPORTANT:
+
+All three animations MUST be created as separate Actions inside the SAME `.blend` file that contains the Hippocampus model.
+
+Do not create separate Blender files for individual animations.
+
+Use the existing model, armature and animation workflow established in this project.
+
+Do not rebuild or redesign the creature.
+
+The Hippocampus must retain its delicate, feminine, graceful aquatic identity.
+
+IMPORTANT ANATOMICAL RULE:
+The Hippocampus has exactly TWO FRONT LEGS and ONE CONTINUOUS AQUATIC TAIL. It has NO HIND LEGS.
+
+################################################################################
+## ANIMATION 1 — IDLE (LOOP)
+################################################################################
+
+Create a delicate, peaceful and expressive idle animation.
+
+The Hippocampus remains gently floating in place, as if suspended underwater.
+
+BODY:
+
+The body makes subtle, slow up-and-down movements.
+
+The head occasionally turns slightly toward one side and then the other, as if curiously observing its surroundings.
+
+The neck moves naturally with the head.
+
+The two front legs remain relaxed and make very subtle swimming-like adjustments.
+
+TAIL:
+
+The long aquatic tail gently sways from side to side.
+
+Add a subtle wave traveling through the tail sections.
+
+The tail should never appear completely rigid.
+
+FINS:
+
+All fins should make delicate, continuous movements.
+
+The dorsal fin gently bends and flutters.
+
+The additional tail fins move subtly in response to the tail.
+
+The fin tips should have small independent movements.
+
+MANE:
+
+The long flowing mane strands should sway gently as if underwater.
+
+Different locks should move with slightly different timing.
+
+The mane should flow backward and sideways, maintaining its elegant hairstyle silhouette.
+
+The movement should feel soft and natural rather than mechanical.
+
+The cyan back markings remain clearly visible.
+
+LOOP REQUIREMENT:
+
+This animation MUST loop seamlessly.
+
+Use an approximate 4–5 second cycle.
+
+All body, head, tail, fin and mane movements must return to compatible starting positions.
+
+################################################################################
+## ANIMATION 2 — SWIM (LOOP)
+################################################################################
+
+Create a continuous forward swimming animation.
+
+The Hippocampus swims gracefully through the water.
+
+IMPORTANT:
+It must NOT run like a conventional horse.
+
+Its main propulsion comes from its aquatic tail and fins.
+
+TAIL PROPULSION:
+
+The long aquatic tail performs a continuous wave-like swimming motion.
+
+The movement should travel progressively from the tail base toward the end.
+
+The tail swings from side to side, generating forward movement.
+
+The tail fins should follow the motion with natural secondary movement.
+
+BODY:
+
+The upper body leans slightly forward while swimming.
+
+The torso makes subtle vertical and lateral movements following the tail rhythm.
+
+The neck and head remain directed forward, with small natural adjustments.
+
+FRONT LEGS:
+
+The two front legs make gentle alternating swimming movements.
+
+They should extend and retract in a coordinated aquatic paddling motion.
+
+Do not animate nonexistent rear legs.
+
+FINS:
+
+The dorsal and side fins flutter continuously.
+
+The final tail fins move naturally with the swimming wave.
+
+MANE:
+
+The flowing mane should trail backward due to the forward swimming motion.
+
+Individual strands should move independently, creating an elegant underwater appearance.
+
+The mane must remain attached to the head and neck.
+
+OVERALL MOVEMENT:
+
+The animation should make the Hippocampus look fast, graceful and naturally adapted to swimming.
+
+Avoid stiff movements or exaggerated horse-like running cycles.
+
+LOOP REQUIREMENT:
+
+This animation MUST be a seamless LOOP.
+
+The tail wave, front leg paddling, fins and mane must repeat continuously.
+
+Use an approximate 2–3 second swimming cycle.
+
+All parts must return to compatible positions at the end of each cycle.
+
+################################################################################
+## ANIMATION 3 — ATTACK (MAXIMUM 0.75 SECONDS)
+################################################################################
+
+Create a quick and elegant forward attack.
+
+The Hippocampus attacks by rapidly lunging toward the target and striking with BOTH FRONT LEGS.
+
+ATTACK SEQUENCE:
+
+1. The Hippocampus briefly pulls its upper body backward.
+2. Its aquatic tail makes a quick powerful lateral movement, generating forward momentum.
+3. The body rapidly lunges forward.
+4. Both front legs extend together toward the target.
+5. The Hippocampus delivers one simultaneous forward strike with both front hooves.
+6. The tail makes a short balancing movement.
+7. The body quickly recovers and returns to its original position.
+
+BODY:
+
+The neck and head should move forward during the attack.
+
+The face should maintain its elegant identity, while the movement communicates determination.
+
+TAIL:
+
+The tail should provide the main propulsion.
+
+Make the tail movement clear and energetic.
+
+FINS AND MANE:
+
+The fins should spread slightly during the lunge.
+
+The mane should flow backward due to the sudden acceleration.
+
+The tail fins should follow the movement naturally.
+
+IMPACT:
+
+The attack should look like a quick aquatic charge followed by a double foreleg strike.
+
+Do not add horns, weapons, fire attacks or unrelated magical projectiles.
+
+TIMING REQUIREMENT:
+
+The COMPLETE attack animation must last NO MORE THAN 0.75 SECONDS.
+
+The attack should be fast, fluid and immediately readable.
+
+This is ONE SINGLE ATTACK, NOT a loop.
+
+The animation must finish with the Hippocampus returning to its original idle-ready pose.
+
+################################################################################
+## FINAL ANIMATION REQUIREMENTS
+################################################################################
+
+Create exactly three separate animation Actions:
+
+1. Hippocampus_Idle
+2. Hippocampus_Swim
+3. Hippocampus_Attack
+
+IMPORTANT:
+
+All three Actions MUST be saved inside the SAME existing `.blend` file that contains the Hippocampus model.
+
+Do not create separate Blender files for individual animations.
+
+Follow the project's existing animation naming conventions and organization if they differ from the names above.
+
+Ensure that:
+
+- All animations use the existing Hippocampus rig.
+- Exactly two front legs are animated.
+- No hind legs are created or animated.
+- The head and neck move naturally.
+- The aquatic tail supports continuous wave-like movement.
+- The fins move independently where appropriate.
+- The mane strands have secondary movement.
+- Idle loops seamlessly.
+- Swim loops seamlessly.
+- Attack is a single one-shot action lasting no more than 0.75 seconds.
+- No body parts detach or deform unexpectedly.
+- All movements preserve the creature's delicate proportions.
+
+Save the updated `.blend` file.
+
+Finally, provide a short report confirming that all three animation Actions were successfully created and saved inside the same Blender file.

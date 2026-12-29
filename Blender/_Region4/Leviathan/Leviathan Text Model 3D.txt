@@ -1,0 +1,421 @@
+################################################################################
+# BLENDER CREATURE BUILDER — ABYSSAL LEVIATHAN
+################################################################################
+
+GOAL
+
+Rebuild the creature shown in the attached reference sheet
+as a real, organized and animation-ready 3D model in Blender.
+
+Preserve the reference's identity, silhouette, proportions,
+anatomy, colors, markings and distinctive features.
+
+The creature must be suitable for a Roblox-style game.
+
+CREATURE:
+Abyssal Leviathan
+
+ART DIRECTION:
+Stylized Faceted Low-Poly / Chunky Geometric 3D Game Art.
+
+This is voxel-inspired geometry, NOT literal voxel construction.
+
+################################################################################
+# STEP 1 — ANALYZE THE REFERENCE
+################################################################################
+
+Inspect the attached reference sheet before modeling.
+
+Identify:
+
+- Overall body proportions.
+- Whale-like head structure.
+- Width and length of the central body.
+- Size and shape of both lateral fins.
+- Whale-like tail fluke.
+- Position of the mouth and teeth.
+- Number and arrangement of mouth tendrils.
+- Color distribution.
+- Yellow markings.
+
+The reference determines the creature's identity.
+
+Do not add unrelated anatomy or decorative features.
+
+################################################################################
+# STEP 2 — MAIN BODY
+################################################################################
+
+Create a large streamlined whale-like body.
+
+The central body should be broad near the head
+and gradually narrow toward the tail.
+
+Use large, clean geometric masses.
+
+Create an appropriate mesh topology for deformation.
+
+Separate the lower jaw from the main head
+so that the mouth can open and close during attacks.
+
+The creature has:
+
+- One central body.
+- One head.
+- One articulated lower jaw.
+- Two large lateral fins.
+- One whale-like tail.
+- Multiple mouth tendrils.
+
+Do not create legs or humanoid anatomy.
+
+################################################################################
+# STEP 3 — LATERAL MANTA-RAY FINS
+################################################################################
+
+Create exactly TWO enormous lateral fins.
+
+These are the creature's defining anatomical structures.
+
+Each fin must extend outward from the central body.
+
+They should resemble manta ray pectoral fins.
+
+Use broad, organic geometric shapes with clean planar facets.
+
+Avoid excessively thin or fragile geometry.
+
+Create enough mesh structure to support smooth fin deformation.
+
+Each fin must be independent of the central body.
+
+The fins must support:
+
+- Upward movement.
+- Downward movement.
+- Smooth bending.
+- Slight twisting.
+- Wave-like motion from the base toward the tips.
+
+The fins must move like aquatic wings rather than rigid plates.
+
+Create the following rig components:
+
+Fin_L_Base
+Fin_L_Mid
+Fin_L_Tip
+
+Fin_R_Base
+Fin_R_Mid
+Fin_R_Tip
+
+Use suitable deformation weights.
+
+Keep the fins symmetrical unless the reference explicitly
+shows otherwise.
+
+################################################################################
+# STEP 4 — WHALE TAIL
+################################################################################
+
+Create one powerful whale-like tail.
+
+The tail must have a horizontal two-lobed fluke.
+
+Do not create a traditional fish tail.
+
+Separate the tail into:
+
+Tail_Base
+Tail_01
+Tail_02
+Tail_03
+Tail_Fluke_L
+Tail_Fluke_R
+
+The tail must support powerful vertical oscillations,
+suitable for aquatic propulsion.
+
+It must also support secondary movement during attacks.
+
+################################################################################
+# STEP 5 — HEAD, MOUTH AND TEETH
+################################################################################
+
+Create a recognizable whale-like head.
+
+The head should have a broad forehead and a wide jaw.
+
+Create:
+
+- One upper jaw.
+- One articulated lower jaw.
+- Two visible eyes.
+- Multiple sharp teeth.
+
+The teeth should be individually readable
+but constructed efficiently.
+
+Use a controlled amount of geometry.
+
+The jaw must open and close naturally.
+
+Create a jaw pivot near the rear of the mouth.
+
+The mouth should remain clearly readable
+when viewed from the front and side.
+
+################################################################################
+# STEP 6 — MOUTH TENDRILS
+################################################################################
+
+Create multiple long sensory tendrils emerging from both sides
+of the mouth.
+
+Use approximately five to seven tendrils per side.
+
+Each tendril should be:
+
+- Long.
+- Thin.
+- Flexible.
+- Clearly separated.
+- Slightly curved.
+- Blue with golden-yellow tips.
+
+Create segmented control bones for every tendril.
+
+For example:
+
+Tendril_L_01_Base
+Tendril_L_01_Mid
+Tendril_L_01_Tip
+
+Repeat for all tendrils.
+
+Create the equivalent structure on the right side.
+
+The tendrils must support delayed follow-through,
+gentle floating and directional movement.
+
+Avoid stiff straight rods.
+
+Do not allow tendrils to intersect the eyes or teeth.
+
+################################################################################
+# STEP 7 — MATERIALS AND COLORS
+################################################################################
+
+Create reusable materials.
+
+MAIN_BODY:
+Dark midnight blue.
+
+SECONDARY_BODY:
+Deep ocean blue.
+
+UNDERSIDE:
+Ivory white.
+
+FIN_SURFACES:
+Midnight blue with ivory underside details.
+
+YELLOW_SPOTS:
+Golden yellow.
+
+TENDRILS:
+Dark blue with golden-yellow tips.
+
+EYES:
+Small dark eyes with subtle highlights.
+
+TEETH:
+Ivory white.
+
+Use solid matte or moderately rough materials.
+
+Do not add unnecessary metallic materials,
+glowing runes or magical effects.
+
+The defining visual feature is the color contrast
+between dark blue, ivory white and yellow.
+
+################################################################################
+# STEP 8 — GEOMETRY AND SURFACE DETAILS
+################################################################################
+
+Use large, recognizable geometric forms.
+
+Add controlled planar facets to the body and fins.
+
+Yellow spots must be placed deliberately
+across the upper body and both fins.
+
+Keep the spots large enough to remain visible in gameplay.
+
+Avoid thousands of tiny objects.
+
+Use a small number of clean geometric elements
+for the scales and surface markings.
+
+Do not use excessive procedural textures.
+
+################################################################################
+# STEP 9 — ANIMATION RIG
+################################################################################
+
+Create a dedicated armature.
+
+Recommended hierarchy:
+
+Root
+    Body_Main
+        Body_Front
+        Body_Mid
+        Body_Rear
+
+        Head
+            Jaw_Lower
+
+        Fin_L_Base
+            Fin_L_Mid
+                Fin_L_Tip
+
+        Fin_R_Base
+            Fin_R_Mid
+                Fin_R_Tip
+
+        Tail_Base
+            Tail_01
+                Tail_02
+                    Tail_03
+                        Tail_Fluke_L
+                        Tail_Fluke_R
+
+        Tendrils_Left
+        Tendrils_Right
+
+Create independent tendril bone chains.
+
+All animated elements must remain attached to the creature.
+
+################################################################################
+# STEP 10 — ANIMATION PREPARATION
+################################################################################
+
+The model must support:
+
+IDLE:
+Gentle vertical body movement.
+Slow fin oscillations.
+Subtle tail movement.
+Natural tendril floating.
+
+SWIMMING:
+Repeated fin strokes.
+Powerful whale-tail propulsion.
+Subtle body undulation.
+Tendril follow-through.
+
+ATTACK:
+Forward body lunge.
+Rapid jaw opening and closing.
+Fin propulsion.
+Tail stabilization.
+Tendril secondary motion.
+
+Do not bake all movement into one mesh.
+
+Keep the rig modular and editable.
+
+################################################################################
+# STEP 11 — ORGANIZATION
+################################################################################
+
+Create these collections:
+
+Abyssal_Leviathan_Root
+
+    Body
+    Head
+    Jaw
+    Teeth
+    Fins
+    Tail
+    Mouth_Tendrils
+    Markings
+    Materials
+    Rig
+    VFX
+
+Use descriptive object names.
+
+Keep all major components easy to locate and edit.
+
+################################################################################
+# STEP 12 — ROBLOX OPTIMIZATION
+################################################################################
+
+Keep the geometry reasonably optimized.
+
+Use clean topology in deforming areas.
+
+Avoid excessive polygon counts.
+
+Keep the tendrils and fins animation-friendly.
+
+Use organized materials and UVs.
+
+Prepare the model for FBX export.
+
+Ensure the rig can be used for separate Roblox animations.
+
+################################################################################
+# STEP 13 — CAMERAS AND VALIDATION
+################################################################################
+
+Create actual cameras:
+
+1. HERO — three-quarter view.
+2. FRONT — orthographic.
+3. SIDE — orthographic.
+4. BACK — orthographic.
+
+Render all four views.
+
+Check:
+
+- Whale-like body.
+- Exactly two giant manta-ray fins.
+- Correct horizontal whale tail.
+- Large fin proportions.
+- Sharp teeth.
+- Correct number and distribution of mouth tendrils.
+- Yellow tendril tips.
+- Yellow spots.
+- Ivory underside.
+- Midnight-blue upper surfaces.
+- Correct deformation structure.
+
+Perform one focused correction pass.
+
+################################################################################
+# FINAL OUTPUT
+################################################################################
+
+Save:
+
+Abyssal_Leviathan.blend
+Abyssal_Leviathan.fbx
+
+Include:
+
+- Organized Blender project.
+- Animation-ready rig.
+- Four-view reference renders.
+- Separate articulated jaw.
+- Separate fin components.
+- Articulated tail.
+- Independent mouth tendril controls.
+
+Do not claim successful export unless verified.

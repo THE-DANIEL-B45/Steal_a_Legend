@@ -1,0 +1,394 @@
+################################################################################
+# BLENDER CREATURE BUILDER — ABYSSAL NIGHT DRAGON
+################################################################################
+
+GOAL
+
+Rebuild the creature shown in the attached reference sheet as a real,
+organized and animation-ready 3D model in Blender.
+
+Preserve the reference's identity, silhouette, proportions, anatomy,
+colors, markings and distinctive features as closely as practical.
+
+The final result must be suitable for a Roblox-style game.
+
+CREATURE:
+Abyssal Night Dragon
+
+STYLE:
+Stylized Faceted Low-Poly / Chunky Geometric 3D Game Art.
+
+This is voxel-inspired geometry, NOT literal voxel construction.
+
+################################################################################
+# STEP 1 — REFERENCE ANALYSIS
+################################################################################
+
+Inspect the attached reference sheet.
+
+Identify:
+
+- Overall body proportions.
+- Axolotl-inspired head structure.
+- Exact number and placement of external gill fins.
+- Four-legged anatomy.
+- Body length.
+- Scale distribution.
+- Tail proportions.
+- Tail fin structure.
+- Color distribution.
+- Luminous markings.
+
+The reference image determines the creature's appearance.
+
+Do not invent additional anatomy or decorative features.
+
+The creature must have exactly:
+
+- One head.
+- Two eyes.
+- Six external head fins.
+- Four legs.
+- One elongated tail.
+
+################################################################################
+# STEP 2 — MAIN GEOMETRY
+################################################################################
+
+Build the creature from large anatomical masses.
+
+MAIN BODY:
+Create an elongated, muscular, slightly serpentine quadrupedal body.
+
+The body should have a recognizable aquatic dragon silhouette.
+
+Use large geometric volumes with visible planar facets.
+
+HEAD:
+Create a broad, slightly flattened axolotl-inspired head.
+
+Keep the face readable.
+
+Create exactly two large eyes.
+
+MOUTH:
+Build a separate articulated lower jaw.
+Add small, sharp teeth.
+
+LEGS:
+Create four independent legs.
+
+Each leg must have:
+- Upper section.
+- Lower section.
+- Foot.
+- Individual claws.
+
+Keep the legs geometrically simple and readable.
+
+CLAWS:
+Use dark blue-black curved geometric shapes.
+
+################################################################################
+# STEP 3 — AXOLOTL GILL FINS
+################################################################################
+
+This is one of the creature's most important visual characteristics.
+
+Create exactly SIX external gill fins.
+
+THREE ON THE LEFT SIDE.
+THREE ON THE RIGHT SIDE.
+
+Position them behind and around the head.
+
+They must resemble the external gills of an axolotl.
+
+Use large, layered, flattened geometric fin structures.
+
+Main colors:
+Dark violet and purple-blue.
+
+Add subtle cyan emissive accents.
+
+Each fin should be a separate component where practical.
+
+Create independent animation controls for subtle fin movement.
+
+Do not replace these fins with conventional dragon ears or horns.
+
+################################################################################
+# STEP 4 — SCALES AND BODY MARKINGS
+################################################################################
+
+Create organized overlapping geometric scales.
+
+Use larger scale plates along the back and sides.
+
+Avoid covering the creature with thousands of tiny individual objects.
+
+Create a controlled distribution of cyan luminous markings.
+
+The markings should follow the body's anatomy.
+
+Use separate materials or mesh accents where appropriate.
+
+The markings must remain attached to their corresponding body sections.
+
+################################################################################
+# STEP 5 — TAIL CONSTRUCTION
+################################################################################
+
+Create one long, flexible aquatic tail.
+
+Use multiple connected geometric segments.
+
+Required tail bones:
+
+Tail_Base
+Tail_01
+Tail_02
+Tail_03
+Tail_04
+Tail_05
+Tail_Fin
+
+Create broad violet-blue fin membranes near the end of the tail.
+
+The tail must support:
+
+- Side-to-side movement.
+- Vertical movement.
+- Smooth serpentine waves.
+- Fast rotational movements.
+- Tail attack movements.
+
+The tail must be capable of producing a powerful lateral strike.
+
+Keep the fin structure attached to the appropriate tail bones.
+
+################################################################################
+# STEP 6 — MATERIALS AND COLORS
+################################################################################
+
+Create reusable materials.
+
+MAIN_BODY:
+Extremely dark navy blue, almost black.
+
+SECONDARY_SCALES:
+Deep midnight blue.
+
+GLOW_MARKINGS:
+Bright electric cyan.
+
+HEAD_FINS:
+Dark violet and purple-blue.
+
+TAIL_FINS:
+Violet-blue with cyan accents.
+
+EYES:
+Bright emissive cyan-blue.
+
+CLAWS:
+Dark blue-black.
+
+Use predominantly matte surfaces.
+
+Use emissive materials only for the eyes and designated
+bioluminescent markings.
+
+Do not introduce gray or green as dominant colors.
+
+Keep the palette coherent and controlled.
+
+################################################################################
+# STEP 7 — RIGGING
+################################################################################
+
+Create an animation-ready armature.
+
+ROOT:
+Root
+
+BODY:
+Body_Main
+Spine_01
+Spine_02
+Spine_03
+Neck
+Head
+Jaw_Lower
+
+LEGS:
+FrontLeg_L_Upper
+FrontLeg_L_Lower
+FrontFoot_L
+
+FrontLeg_R_Upper
+FrontLeg_R_Lower
+FrontFoot_R
+
+RearLeg_L_Upper
+RearLeg_L_Lower
+RearFoot_L
+
+RearLeg_R_Upper
+RearLeg_R_Lower
+RearFoot_R
+
+TAIL:
+Tail_Base
+Tail_01
+Tail_02
+Tail_03
+Tail_04
+Tail_05
+Tail_Fin
+
+HEAD FINS:
+Gill_L_01
+Gill_L_02
+Gill_L_03
+
+Gill_R_01
+Gill_R_02
+Gill_R_03
+
+Add additional bones only when necessary.
+
+Create suitable deformation weights.
+
+The tail must bend smoothly.
+
+The head fins must support subtle independent movement.
+
+The scales should follow the body without deforming incorrectly.
+
+################################################################################
+# STEP 8 — SECONDARY MOTION
+################################################################################
+
+Prepare the rig for secondary animation.
+
+Required moving components:
+
+- Tail.
+- Six head fins.
+- Body scales where appropriate.
+- Jaw.
+- Four legs.
+
+Scales should have subtle secondary motion during movement,
+but should not detach from the body.
+
+The gill fins should react naturally to movement.
+
+################################################################################
+# STEP 9 — ORGANIZATION
+################################################################################
+
+Create the following collections:
+
+Abyssal_Dragon_Root
+
+    Body
+    Head
+    Eyes
+    Jaw
+    Gill_Fins
+    Scales
+    Legs
+    Claws
+    Tail
+    Bioluminescent_Markings
+    Materials
+    Rig
+    VFX
+
+Use descriptive object names.
+
+Keep all major anatomical components organized.
+
+################################################################################
+# STEP 10 — ROBLOX OPTIMIZATION
+################################################################################
+
+Prepare the model for Roblox-oriented export.
+
+Use reasonable polygon counts.
+
+Avoid excessive individual scale objects.
+
+Keep the armature clean.
+
+Use a controlled number of materials.
+
+Ensure that the creature's silhouette and identifying features
+remain readable at gameplay scale.
+
+Keep magical effects separate from the primary creature mesh.
+
+Prepare the rig for independent animation export.
+
+################################################################################
+# STEP 11 — CAMERAS AND PRESENTATION
+################################################################################
+
+Create four actual cameras:
+
+1. HERO — three-quarter view.
+2. FRONT — orthographic front.
+3. SIDE — orthographic side.
+4. BACK — orthographic rear.
+
+All cameras must show the same model.
+
+Use a neutral light-gray studio background.
+
+Use soft, balanced lighting.
+
+Render all four views.
+
+################################################################################
+# STEP 12 — VALIDATION
+################################################################################
+
+Compare the final model against the reference sheet.
+
+Check:
+
+- Exactly two eyes.
+- Exactly six external head fins.
+- Exactly four legs.
+- One long articulated tail.
+- Correct tail fin shape.
+- Correct dark navy palette.
+- Purple-blue head fins.
+- Cyan luminous markings.
+- Correct axolotl-inspired face.
+- Clean geometry.
+- No missing anatomical components.
+- No incorrect intersections.
+
+Perform one focused correction pass.
+
+################################################################################
+# FINAL OUTPUT
+################################################################################
+
+Save:
+
+Abyssal_Night_Dragon.blend
+Abyssal_Night_Dragon.fbx
+
+Include:
+
+- Organized Blender project.
+- Animation-ready rig.
+- Four-view render.
+- Separate anatomical components.
+- Separate VFX components.
+
+Do not claim successful export unless verified.

@@ -1,0 +1,770 @@
+
+################################################################################
+# BLENDER CREATURE BUILDER — PHOENIX
+# STYLIZED FACETED LOW-POLY / CHUNKY GEOMETRIC FIRE CREATURE
+################################################################################
+
+GOAL
+
+Build a complete, highly detailed and organized 3D model of the PHOENIX, based on the attached approved reference image.
+
+The Phoenix is an extraordinarily rare mythical fire bird, representing rebirth, eternal flames and ancient magical energy.
+
+It must look like an exceptionally valuable LEGENDARY creature for a Roblox simulator game.
+
+IMPORTANT:
+The Phoenix must look like an actual BIRD made entirely of magical fire.
+
+DO NOT make it look like a dragon, wyvern, reptilian monster or bird-shaped dragon.
+
+Its anatomy, face, feet, wings and tail must clearly communicate that it is a magnificent mythical bird.
+
+Preserve the approved reference's identity, silhouette, colors, proportions and distinctive features.
+
+CREATURE:
+Phoenix — The Eternal Flame
+
+RARITY:
+LEGENDARY
+
+OUTPUT:
+Use the existing project asset directory and naming conventions.
+
+Suggested filename:
+Phoenix.blend
+
+################################################################################
+# 1. TOOL AND FILE SAFETY
+################################################################################
+
+Use Blender through the connected Blender MCP tools whenever available.
+
+Before modifying an existing Blender project:
+
+1. Inspect the current scene and its contents.
+2. Save a backup before making changes.
+3. Create a dedicated collection for the Phoenix.
+4. Do not delete or overwrite unrelated project objects.
+5. Keep the entire creature organized under one root object.
+
+If Blender MCP is unavailable, provide a complete, self-contained Python script using bpy.
+
+Do not claim that the model was built, rendered or saved unless the corresponding operations were confirmed.
+
+################################################################################
+# 2. DESIGN ANALYSIS — STUDY THE REFERENCE
+################################################################################
+
+Before creating geometry, carefully inspect the attached reference image.
+
+Write a concise construction plan identifying:
+
+- Overall bird proportions.
+- Head and neck shape.
+- Red flame-like crest.
+- Yellow beak.
+- Green eyes with dark eye contours.
+- White chest and belly.
+- Fire-covered body.
+- Two large wings.
+- Three distinct wing color layers.
+- Two bird-like feet with golden-yellow talons.
+- Exactly three long flame-like tail plumes.
+- Main fire colors and emissive materials.
+
+The defining characteristics are:
+
+1. A recognizable mythical bird, not a dragon.
+2. An entire body made from magical flames and stylized fire feathers.
+3. Deep red head and neck.
+4. A small raised red flame-like crest.
+5. Green eyes with distinctive dark contours.
+6. Yellow bird beak.
+7. White-hot feather-like chest and belly.
+8. Two enormous colorful fire wings.
+9. Exactly three long flaming tail plumes.
+10. Golden-yellow bird feet and claws.
+11. Strong luminous presence and mystical aura.
+
+The approved image is the primary reference. Do not invent unrelated anatomy or accessories.
+
+################################################################################
+# 3. STYLE LOCK — GEOMETRIC GAME ART
+################################################################################
+
+Use a stylized faceted low-poly / chunky geometric 3D game-art style.
+
+The Phoenix must look like a polished real-time Roblox game asset.
+
+Use:
+
+- Large recognizable geometric feather masses.
+- Broad angular flame shapes.
+- Visible planar facets.
+- Restrained bevels.
+- Clean silhouettes.
+- Chunky but elegant forms.
+- Solid color regions.
+- Controlled emissive materials.
+- Meaningful and organized geometry.
+
+This is voxel-inspired geometry, NOT a literal voxel sculpture.
+
+Do not use thousands of tiny cubes, Minecraft-like construction, excessively smooth organic sculpting, photorealistic feathers or noisy particle geometry.
+
+The creature should be visually elaborate but remain readable at normal Roblox gameplay camera distances.
+
+################################################################################
+# 4. OVERALL ANATOMY — A TRUE FIRE BIRD
+################################################################################
+
+Use the following coordinate system:
+
++Z = UP
+-Y = FRONT
++X = RIGHT
+
+Create a root object named:
+
+Phoenix_Root
+
+The Phoenix must have recognizable bird anatomy:
+
+- One head.
+- One neck.
+- One central torso.
+- Two wings.
+- Two bird legs.
+- One rear body connection.
+- Exactly three long tail plumes.
+
+The torso should have an elegant, compact bird-like silhouette.
+
+Do not create four-legged dragon anatomy.
+
+Do not add reptilian scales, dragon horns or a long dragon muzzle.
+
+The entire body should appear to be made from living magical fire.
+
+BODY CONSTRUCTION:
+
+Build the torso from large overlapping flame-shaped feather plates.
+
+Use broad geometric forms that follow the bird's anatomy.
+
+The main body should use deep red, crimson and orange flame materials.
+
+The chest and belly should have an unmistakable pale white-hot flame-feather region.
+
+The white region must remain visually integrated into the fiery body, not look like ordinary clothing or a separate armor plate.
+
+Create a gradual visual transition between the red outer body flames and the white-hot belly feathers.
+
+Use selected yellow and golden highlights around the shoulders, chest and abdomen.
+
+The creature should look as though fire itself has taken the shape of a magnificent bird.
+
+IMPORTANT:
+
+Do not cover the creature with ordinary red feathers and simply add fire around it.
+
+Its actual plumage, body surfaces and silhouette must be constructed from stylized flame-like geometry.
+
+################################################################################
+# 5. HEAD, CREST, EYES AND BEAK
+################################################################################
+
+HEAD:
+
+Create a recognizable bird head with a compact skull and elegant angular proportions.
+
+Use deep red and crimson flame-feather geometry.
+
+The head should be slightly elongated but must retain a clear bird identity.
+
+CREST:
+
+Create a distinctive raised flame-like crest on top of the head.
+
+It should resemble a small, swept-up tuft of feathers made from pointed red flames.
+
+Use several large geometric flame-feather shapes.
+
+The crest should create an elegant and recognizable head silhouette.
+
+EYES:
+
+Create two clearly visible green eyes.
+
+Use vivid emerald-green or luminous green materials.
+
+Surround each eye with a dark, carefully shaped eye contour, similar to an elegant eyeliner marking.
+
+The green eyes must contrast strongly against the red head.
+
+Keep the eyes expressive, focused and mystical.
+
+BEAK:
+
+Create one clearly recognizable golden-yellow bird beak.
+
+The beak should have a curved, pointed shape similar to an eagle or majestic bird of prey.
+
+Use yellow and golden-orange materials.
+
+Do not create a reptilian dragon snout.
+
+The beak must be able to open during the future attack animation.
+
+Separate the upper and lower beak into logical components if required for jaw movement.
+
+################################################################################
+# 6. WINGS — THREE LAYERS OF MAGICAL FIRE
+################################################################################
+
+Create EXACTLY TWO enormous bird wings.
+
+The wings must be large, majestic and immediately recognizable as bird wings.
+
+They are one of the Phoenix's most important visual features.
+
+The wings should be made from large layered flame feathers.
+
+Do not create bat-like dragon wings or leathery membranes.
+
+WING ANATOMY:
+
+Each wing must include:
+
+- A clear shoulder connection.
+- A strong upper wing structure.
+- An articulated wing framework.
+- Large primary flight feathers.
+- Secondary layered feathers.
+- A broad and elegant outer silhouette.
+
+The wings should have a slightly angular feather silhouette, consistent with the faceted geometric style.
+
+THREE COLOR LAYERS:
+
+The wings must have THREE clearly distinguishable color regions.
+
+LAYER 1 — DEEP WINE FIRE:
+
+Use dark burgundy, wine-red and deep crimson flames closer to the innermost wing region.
+
+These forms should provide depth and contrast.
+
+LAYER 2 — BRIGHT RED FIRE:
+
+Use vivid scarlet and bright crimson flame-feathers throughout the main wing region.
+
+This should be the dominant wing color.
+
+LAYER 3 — ORANGE AND GOLDEN FIRE:
+
+Use strong orange, golden-orange and bright yellow flames along the outer wing edges and feather tips.
+
+These should look like the hottest parts of the wings.
+
+The transition between the three color layers must be clean and intentional.
+
+The three layers should be recognizable as distinct groups of flame feathers, not random multicolored patches.
+
+EMISSIVE DETAILS:
+
+Use emissive materials across selected feather surfaces.
+
+Create a luminous, intense fiery appearance.
+
+Use different emission intensities to distinguish the deep wine fire from the hottest yellow-orange flames.
+
+The wings must look like enormous living flames shaped into bird wings.
+
+################################################################################
+# 7. WHITE CHEST AND BELLY
+################################################################################
+
+Create a distinctive white-hot feather region covering the front chest and belly.
+
+This is an essential contrast feature.
+
+The white belly should resemble pale magical fire and incandescent feathers.
+
+Use ivory white, warm white and subtle golden-white accents.
+
+Construct it from large overlapping geometric feather plates.
+
+The white feathers should follow the anatomy of the torso.
+
+They must blend naturally into the surrounding red and orange fire feathers.
+
+Do not make the belly look like an ordinary white bird under a red fire costume.
+
+The entire creature must still read as a fire being.
+
+################################################################################
+# 8. FEET — GOLDEN BIRD TALONS
+################################################################################
+
+Create exactly TWO bird legs.
+
+The legs should resemble the powerful feet of an eagle or a large mythical bird.
+
+Each foot should include:
+
+- One sturdy upper leg.
+- An articulated lower leg.
+- Three prominent forward-facing toes.
+- One rear-facing toe.
+- Curved pointed talons.
+
+Use warm golden-yellow and amber colors.
+
+The feet should look like powerful bird claws, not dragon feet or human feet.
+
+Use simplified but clearly articulated geometry.
+
+The legs should be strong enough to support the bird when standing.
+
+Keep them visually distinct against the fiery body.
+
+################################################################################
+# 9. THREE FLAMING TAIL PLUMES — SIGNATURE FEATURE
+################################################################################
+
+Create EXACTLY THREE long, distinct tail plumes extending from the rear of the Phoenix.
+
+This is one of the most important identifying features of the creature.
+
+Do not create one ordinary tail or many small disconnected feathers.
+
+The three tail plumes must be clearly recognizable.
+
+TAIL CONSTRUCTION:
+
+Each plume should have:
+
+- A clearly defined base.
+- A long, elegant curved shape.
+- A broad flame-feather silhouette.
+- A tapered outer tip.
+
+Each of the three plumes should be independently identifiable and independently organized for future animation.
+
+They should curve naturally behind the creature and create a dramatic trailing silhouette.
+
+FIRE COLOR:
+
+Each plume should use a controlled fiery color transition.
+
+Use bright yellow and golden-yellow near the inner or hotter regions.
+
+Transition through orange.
+
+Finish with vivid red and crimson toward selected outer tips.
+
+The result should look like three long ribbons of magical fire shaped like feathers.
+
+The three tails may have slightly different curvature and length, while maintaining balanced proportions.
+
+Make sure all three are visible in the hero view.
+
+They must not merge into one indistinguishable mass.
+
+################################################################################
+# 10. FIRE BREATH AND MYSTICAL AURA
+################################################################################
+
+The Phoenix continuously emits small amounts of magical fire from its beak.
+
+Create a dedicated fire-breath effect component positioned in front of the beak.
+
+The idle and flight animations will use this effect.
+
+For the creature's design:
+
+- The effect should have deep red smoke-like wisps.
+- Add subtle orange and crimson flame details.
+- Use small glowing embers.
+- Keep its overall shape compact and controlled.
+
+Do not make this permanent effect look like a projectile.
+
+The attack animation will require a larger stationary burst directly in front of the beak.
+
+Prepare the effect system so the burst can be activated independently.
+
+MYSTICAL AURA:
+
+The Phoenix should have an extraordinary luminous appearance.
+
+Add carefully placed embers and subtle flame accents around its body.
+
+Use warm golden, orange, red and white-hot emission.
+
+The aura should make the creature feel sacred, ancient and extremely rare.
+
+Avoid excessive random particles or effects that obscure its body.
+
+################################################################################
+# 11. MATERIALS AND COLOR PALETTE
+################################################################################
+
+Create reusable materials for:
+
+1. Deep crimson body fire.
+2. Bright red flame feathers.
+3. Dark wine-colored wing flames.
+4. Orange wing flames.
+5. Golden-yellow wing flames.
+6. White-hot chest feathers.
+7. Red head and crest.
+8. Emerald-green eyes.
+9. Dark eye contours.
+10. Yellow-golden beak.
+11. Golden-yellow bird feet.
+12. Tail flame colors.
+13. Red smoke.
+14. Magical embers.
+
+Use controlled emissive shaders for the fire geometry.
+
+The Phoenix must appear bright and luminous, but its individual geometric feather forms must remain readable.
+
+Do not use a single overexposed emission material across the entire creature.
+
+Use different emission intensities to establish depth:
+
+- Deep wine: less luminous.
+- Crimson: moderately luminous.
+- Orange: bright.
+- Golden yellow: very bright.
+- White-hot belly: luminous but still visibly faceted.
+
+Create a strong contrast between the white belly and red body.
+
+################################################################################
+# 12. GEOMETRY AND MODEL ORGANIZATION
+################################################################################
+
+Build the creature from large forms to small forms.
+
+Recommended construction order:
+
+1. Main torso and body structure.
+2. Chest and white belly feathers.
+3. Neck.
+4. Head.
+5. Crest.
+6. Beak and jaw.
+7. Eyes and dark contours.
+8. Wing framework.
+9. Layered flame feathers.
+10. Two bird legs.
+11. Feet and talons.
+12. Three tail plumes.
+13. Fire-breath effect.
+14. Magical embers and final details.
+
+Use Blender mesh primitives and custom mesh construction through bpy.
+
+Suitable geometry includes:
+
+- Beveled cubes.
+- Faceted spheres.
+- Tapered meshes.
+- Custom polygon meshes.
+- Extruded feather-shaped panels.
+- Low-sided cylinders.
+- Controlled mesh lofts.
+- Curved flame-shaped meshes.
+
+Use reusable Python helper functions where appropriate.
+
+Do not depend on external libraries or invented helper functions.
+
+SUGGESTED COLLECTION HIERARCHY:
+
+Phoenix_Root
+    Body
+        Torso
+        Chest
+        White_Belly_Feathers
+        Neck
+    Head
+        Head_Main
+        Flame_Crest
+        Beak_Upper
+        Beak_Lower
+        Eyes
+        Eye_Contours
+    Wings
+        Left_Wing
+            Wing_Structure
+            Wine_Flames
+            Red_Flames
+            Orange_Gold_Flames
+        Right_Wing
+            Wing_Structure
+            Wine_Flames
+            Red_Flames
+            Orange_Gold_Flames
+    Legs
+        Left_Leg
+        Right_Leg
+        Feet
+        Talons
+    Tail
+        Tail_Plumage_01
+        Tail_Plumage_02
+        Tail_Plumage_03
+    Fire_Breath
+    Magical_Aura
+    Embers
+    Cameras
+    Lighting
+
+Keep all major components independently identifiable.
+
+Do not join the entire Phoenix into one unmanageable mesh.
+
+################################################################################
+# 13. FUTURE RIGGING AND ANIMATION PREPARATION
+################################################################################
+
+Do not automatically create complex animations unless requested.
+
+However, organize the geometry so future rigging is practical.
+
+In particular:
+
+- Both wings must be independently identifiable and articulated.
+- The wing feathers should follow their respective wing structures.
+- The tail plumes must be independently identifiable and movable.
+- The head must be movable.
+- The beak must support opening and closing.
+- Both legs must be articulated.
+- The fire-breath effect must be independently controllable.
+- The attack burst must be prepared as a separate effect.
+- The flame crest should follow the head.
+
+The three tail plumes must be able to move with slightly different timing.
+
+Avoid joining animated features into one inseparable mesh.
+
+################################################################################
+# 14. POSE AND PRESENTATION
+################################################################################
+
+Use a majestic and confident display pose.
+
+For the hero view, show the Phoenix slightly elevated or in a subtle hovering pose, with both wings spread wide.
+
+The bird should face slightly toward the camera.
+
+The head must clearly show the green eyes, dark contours, yellow beak and raised red crest.
+
+The white chest and belly must be fully visible.
+
+All three tail plumes must be spread behind the body and individually readable.
+
+The golden-yellow feet should remain visible beneath the torso.
+
+The overall silhouette should communicate an ancient bird of fire and rebirth.
+
+################################################################################
+# 15. CAMERAS AND RENDERING
+################################################################################
+
+Create four actual Blender cameras.
+
+HERO:
+
+Three-quarter view, approximately 40 degrees, slightly above eye level.
+
+Clearly show:
+
+- Bird anatomy.
+- Red head and raised crest.
+- Green eyes.
+- Yellow beak.
+- White-hot chest and belly.
+- Both enormous layered wings.
+- Three distinct flame tail plumes.
+- Golden bird feet.
+- Luminous magical fire appearance.
+
+FRONT:
+
+True orthographic frontal view.
+
+Show the head, both wings, white chest, legs and symmetrical bird anatomy.
+
+SIDE:
+
+True orthographic 90-degree profile.
+
+Show the complete body depth, curved tail plumes, wing thickness and feet.
+
+BACK:
+
+True orthographic rear view.
+
+Show both wings, their three color layers and the three separate tail plumes.
+
+All four views must show exactly the same model, geometry, colors, proportions and details.
+
+Use actual orthographic projection for the three orthographic views.
+
+Use a neutral light-gray studio background and soft lighting.
+
+Keep emission bright but do not overexpose the geometry.
+
+Render individual images and a combined reference sheet when practical.
+
+################################################################################
+# 16. ROBLOX GAME ASSET CONSIDERATIONS
+################################################################################
+
+The model must be suitable as a starting point for a Roblox simulator game.
+
+Prioritize:
+
+- Clean geometry.
+- Readable bird silhouette.
+- Controlled polygon complexity.
+- Reusable fire materials.
+- Independent wing structures.
+- Three independently organized tail plumes.
+- Separate beak and jaw.
+- Separate fire-breath effects.
+- Future rigging compatibility.
+
+The creature should look extraordinary even at normal gameplay camera distances.
+
+Do not sacrifice its visual identity to meet an arbitrary polygon count.
+
+Keep the model organized for future optimization and animation.
+
+################################################################################
+# 17. VALIDATION AND CORRECTION
+################################################################################
+
+After building the Phoenix, render the four camera views.
+
+Compare the results against the approved reference.
+
+Check:
+
+ANATOMY:
+- Clearly recognizable bird.
+- One head.
+- One neck.
+- Two wings.
+- Exactly two bird legs.
+- Exactly three tail plumes.
+- No dragon-like quadruped anatomy.
+
+FACE:
+- Red head.
+- Raised flame-like crest.
+- Yellow bird beak.
+- Green eyes.
+- Dark eye contours.
+
+BODY:
+- Entire body visually made of fire.
+- Clearly visible white-hot belly.
+- No conventional reptilian scales.
+
+WINGS:
+- Two enormous bird wings.
+- Three clearly distinguishable color layers.
+- Wine-colored inner flames.
+- Red central flames.
+- Orange and golden-yellow outer flames.
+
+TAIL:
+- Exactly three distinct tail plumes.
+- Each plume has a flame-like shape.
+- All three remain independently recognizable.
+
+FEET:
+- Exactly two bird feet.
+- Golden-yellow coloring.
+- Clearly defined bird toes and talons.
+
+EFFECTS:
+- Fire breath positioned at the beak.
+- Separate stationary attack burst.
+- Magical aura and embers.
+
+GEOMETRY:
+- No floating components.
+- No unwanted intersections.
+- No hidden tail plumes.
+- No excessive visual noise.
+- Consistent proportions between all views.
+
+Perform one focused correction pass.
+
+Prioritize the bird identity, three tail plumes, wing color layers, white belly and luminous fire appearance.
+
+Do not iterate endlessly.
+
+################################################################################
+# 18. FINAL OUTPUT
+################################################################################
+
+Save:
+
+1. Phoenix.blend
+2. Phoenix_Hero.png
+3. Phoenix_Front.png
+4. Phoenix_Side.png
+5. Phoenix_Back.png
+6. Phoenix_Reference_Sheet.png
+
+Also provide a short report containing:
+
+- Main model components.
+- Approximate polygon count.
+- Material list.
+- Collection hierarchy.
+- Confirmation of three independent tail plumes.
+- Confirmation of two articulated wings.
+- Fire effect organization.
+- Future rigging readiness.
+- Known limitations.
+- Confirmation of successful file saving and rendering.
+
+Do not claim that an operation was completed unless it was actually confirmed.
+
+################################################################################
+# FINAL ART DIRECTION
+################################################################################
+
+The Phoenix must look like an extraordinarily rare and mystical bird made entirely of magical fire.
+
+Its defining characteristics are:
+
+- Entirely flame-inspired body.
+- Deep red head and neck.
+- Raised flame-like crest.
+- Emerald-green eyes with dark contours.
+- Yellow beak.
+- White-hot chest and belly.
+- Enormous wings with three distinct fire color layers.
+- Two golden-yellow bird feet.
+- Exactly three long flame tail plumes.
+- Magical fire breath from the beak.
+- Extraordinary luminous aura.
+
+The overall impression should be:
+
+THE ETERNAL BIRD OF FIRE.
+A MYTHICAL CREATURE OF REBIRTH.
+AN ABSOLUTELY LEGENDARY PHOENIX.
+
+Make it magnificent, luminous, majestic and unmistakably recognizable as a bird.

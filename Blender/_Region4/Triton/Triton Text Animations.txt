@@ -1,0 +1,237 @@
+################################################################################
+# ANIMATION GENERATOR — ARCANE MERMAN
+################################################################################
+
+GOAL:
+
+Create THREE separate animations using the existing
+Arcane Merman character and its existing rig.
+
+Do not redesign the character.
+Do not modify its proportions, clothing, hair, tail or trident.
+
+All animations must preserve the blocky Roblox-inspired aesthetic.
+
+IMPORTANT GLOBAL ANIMATION RULE:
+
+THE HAIR MUST NEVER REMAIN COMPLETELY STATIC.
+
+The character has long, voluminous aquatic hair.
+Its hair must continuously float and move as if underwater.
+
+Create secondary motion using the existing hair bones.
+
+Hair movements must include:
+- Gentle floating.
+- Delayed movement when the head turns.
+- Follow-through during body movement.
+- Stronger backward movement during running.
+- Natural settling after sudden actions.
+
+The tail must also move naturally.
+
+The trident must remain attached to the character's hand.
+
+Bubbles should appear around the character as separate visual
+effects, not as permanent geometry attached to the body.
+
+################################################################################
+# ANIMATION 1 — IDLE
+################################################################################
+
+DURATION: Exactly 5 seconds.
+FRAME RATE: 60 FPS.
+TOTAL FRAMES: 300.
+TYPE: Seamless loop.
+
+GENERAL BEHAVIOR:
+
+The character stands calmly while holding the golden trident.
+
+He looks relaxed, confident and slightly mischievous.
+
+ANIMATION SEQUENCE:
+
+0.00 - 1.00 seconds:
+The character remains standing.
+His chest moves subtly as he breathes.
+His hair floats gently.
+
+1.00 - 2.00 seconds:
+He slowly looks to one side.
+His hair follows the head movement with a slight delay.
+His tail sways gently from side to side.
+
+2.00 - 3.00 seconds:
+He looks toward the opposite side.
+His tail continues moving.
+Small bubbles rise around him.
+
+3.00 - 4.00 seconds:
+He lifts the trident slightly and taps its bottom
+against the ground ONCE.
+
+The movement should be confident and deliberate.
+
+Create an animation event called:
+StaffTap
+
+4.00 - 5.00 seconds:
+He returns to his original idle position.
+His hair settles into its starting pose.
+His tail continues its subtle movement.
+
+LOOP REQUIREMENTS:
+
+The first and last frames must match.
+The character must return to the same position.
+The hair and tail must loop seamlessly.
+
+The trident must remain in the right hand.
+
+################################################################################
+# ANIMATION 2 — RUNNING
+################################################################################
+
+DURATION: 1 second.
+FRAME RATE: 60 FPS.
+TOTAL FRAMES: 60.
+TYPE: Seamless loop.
+
+GENERAL BEHAVIOR:
+
+The character runs forward using a recognizable,
+stylized Roblox humanoid running cycle.
+
+BODY:
+
+Create alternating leg movements.
+The torso should move slightly up and down.
+The arms should coordinate with the running cycle.
+
+TRIDENT:
+
+The character must continue holding the trident.
+
+The arm holding the weapon should move naturally,
+causing the trident to swing slightly with each running step.
+
+Do not let the weapon leave the hand.
+Do not make the weapon rotate uncontrollably.
+
+TAIL:
+
+The aquatic tail must swing from side to side.
+Its movement must react to the character's running rhythm.
+
+HAIR:
+
+The hair must flow backward due to the character's speed.
+
+Individual hair sections should move with slight delays.
+The hairstyle must remain recognizable.
+
+BUBBLES:
+
+Small bubbles should trail behind the character.
+
+MOVEMENT:
+
+Animate the character in place.
+Do not translate the root bone forward.
+
+The game will control actual movement.
+
+LOOP REQUIREMENTS:
+
+Create a perfectly continuous running cycle.
+The first and last poses must match.
+
+################################################################################
+# ANIMATION 3 — TRIDENT ATTACK
+################################################################################
+
+DURATION: Exactly 0.75 seconds.
+FRAME RATE: 60 FPS.
+TOTAL FRAMES: 45.
+TYPE: One-shot animation.
+
+GENERAL BEHAVIOR:
+
+The character performs a fast and powerful forward thrust
+using the golden trident.
+
+The attack must look agile, magical and impactful.
+
+ANIMATION SEQUENCE:
+
+0.00 - 0.12 seconds:
+The character prepares the attack.
+
+He slightly moves his body backward.
+He draws the trident back.
+His hair follows the movement.
+
+0.12 - 0.35 seconds:
+He rapidly thrusts the trident forward.
+
+Extend the attacking arm.
+Move the torso slightly forward.
+Let the tail counterbalance the movement.
+
+The hair must flow backward with the acceleration.
+
+0.35 - 0.45 seconds:
+The trident reaches its maximum extension.
+
+Trigger a magical cyan impact effect
+at the tip of the trident.
+
+Create an animation event called:
+TridentImpact
+
+The effect should include:
+- A bright cyan flash.
+- A small magical shockwave.
+- Several stylized water particles.
+- A brief burst of bubbles.
+- A short glowing energy trail.
+
+0.45 - 0.75 seconds:
+The character retrieves the trident
+and returns to his original position.
+
+The hair and tail follow through naturally.
+
+ATTACK REQUIREMENTS:
+
+The movement must be fast and readable.
+The trident must remain correctly attached to the hand.
+The root bone must not translate.
+
+The complete animation must never exceed 0.75 seconds.
+
+################################################################################
+# GLOBAL VALIDATION
+################################################################################
+
+Check all three animations.
+
+Ensure:
+- Hair moves in every animation.
+- Tail moves naturally.
+- The trident stays attached to the hand.
+- Clothing and accessories do not intersect incorrectly.
+- The body maintains its Roblox proportions.
+- Bubbles remain separate visual effects.
+- Idle and running loops are seamless.
+- The attack is a one-shot animation.
+- Animation events are correctly positioned.
+
+Save the animations as separate named actions:
+
+Merman_Idle
+Merman_Run
+Merman_Attack
+
+Prepare all animations for Roblox-compatible export.

@@ -1,0 +1,286 @@
+# PHOENIX — ANIMATION PACK
+# THE ETERNAL FLAME
+
+Create three animations for the existing Phoenix 3D model in Blender.
+
+IMPORTANT:
+
+All three animations MUST be created as separate Actions inside the SAME `.blend` file that contains the Phoenix model.
+
+Do not create separate Blender files for individual animations.
+
+Use the existing model, geometry, rig and animation workflow established in this project.
+
+Do not rebuild or redesign the creature.
+
+The Phoenix must remain visually recognizable as a mythical bird made entirely of fire, NOT a dragon.
+
+################################################################################
+## ANIMATION 1 — IDLE (LOOP)
+################################################################################
+
+Create a majestic, mystical and expressive idle animation.
+
+The Phoenix remains standing on its two bird feet, with its wings mostly folded and retracted close to its body.
+
+The entire creature should remain surrounded by magical fire.
+
+BODY FIRE:
+
+The Phoenix's body must continuously look like it is burning.
+
+Its flame-shaped feathers should gently flicker and move.
+
+The red, orange, golden and white-hot areas should remain illuminated.
+
+The white belly should retain its distinctive bright appearance.
+
+Use subtle animated fire movement across the entire body.
+
+WINGS:
+
+The wings remain mostly folded and close to the body.
+
+They may make very subtle movements, gently rising and falling as the Phoenix rests.
+
+Do not fully spread the wings during idle.
+
+HEAD:
+
+The Phoenix slowly turns its head toward one side and then toward the other, as if observing its surroundings.
+
+Its green eyes should remain visible and expressive.
+
+The raised flame-like crest should follow the head naturally and make subtle movements.
+
+TAIL:
+
+The three long flaming tail plumes should gently sway and move independently.
+
+Each plume should have slightly different movement timing.
+
+Their flame gradients should remain visible, transitioning from bright yellow and golden orange to red and crimson.
+
+BEAK AND FIRE BREATH:
+
+The Phoenix should continuously release a subtle stream of reddish smoke and small flames from its beak.
+
+The effect should look like the creature is breathing magical fire.
+
+Use red smoke-like wisps with subtle orange and crimson flames.
+
+The effect should remain relatively small and should not look like an attack projectile.
+
+The fire breath should remain visible throughout the idle animation.
+
+LOOP REQUIREMENT:
+
+This animation MUST loop seamlessly.
+
+Use an approximate 4–5 second cycle.
+
+The wings should return to their original folded position.
+
+The head, crest, feet and three tail plumes must return to compatible positions.
+
+The body fire and beak smoke should continue naturally without abruptly disappearing when the animation restarts.
+
+################################################################################
+## ANIMATION 2 — FLY (LOOP)
+################################################################################
+
+Create a magnificent continuous flying animation.
+
+The Phoenix rises into the air and flies forward, using its enormous flaming wings.
+
+It should look like a legendary bird made entirely of fire soaring through the sky.
+
+WINGS:
+
+Both wings flap continuously with powerful and majestic movements.
+
+Use a clear and expressive wingbeat, with the wings rising and lowering through a natural range of motion.
+
+The three distinct color layers of the wings must remain clearly visible:
+
+- Deep wine-colored fire.
+- Bright red fire.
+- Golden-orange and yellow fire.
+
+The wing feathers should follow the movement naturally.
+
+BODY:
+
+The Phoenix leans slightly forward during flight.
+
+The torso moves gently up and down with the rhythm of its wingbeats.
+
+Its head remains directed forward, with small secondary movements.
+
+The two bird feet remain slightly tucked beneath the body.
+
+The entire body continues burning with animated flames.
+
+TAIL:
+
+All THREE flaming tail plumes must move dynamically during flight.
+
+They should flow backward due to the forward movement of the Phoenix.
+
+Each plume should sway independently, creating an elegant and powerful fiery trail.
+
+Their flame shapes should stretch slightly backward during faster movement.
+
+FIRE TRAIL:
+
+The Phoenix should leave a magnificent trail of fire behind its body while flying.
+
+Use bright orange, golden-yellow, red and crimson flames.
+
+Small glowing embers may appear along the trail.
+
+The trail should follow the creature's movement and gradually fade away.
+
+The fire trail should communicate speed, power and extraordinary magical energy.
+
+It must not obscure the Phoenix's silhouette.
+
+BEAK AND FIRE BREATH:
+
+The Phoenix should continue releasing reddish smoke and small flames from its open or slightly open beak while flying.
+
+The fire breath should follow the direction of the head.
+
+It should look like a continuous magical fire exhalation rather than a separate projectile.
+
+MYSTICAL AURA:
+
+Increase the intensity of the Phoenix's magical appearance during flight.
+
+Its body, wings and tail should look especially luminous.
+
+The white-hot belly and golden-yellow flames should remain clearly visible.
+
+LOOP REQUIREMENT:
+
+This animation MUST be a seamless LOOP.
+
+The wingbeats, body movement, three tail plumes and head movement must repeat continuously.
+
+The fire trail must continue naturally during playback.
+
+Make sure the animation returns to compatible starting positions at the end of each cycle.
+
+################################################################################
+## ANIMATION 3 — ATTACK (MAXIMUM 0.75 SECONDS)
+################################################################################
+
+Create a powerful and visually impressive fire-breath attack.
+
+The Phoenix attacks by opening its beak and releasing a sudden explosion of magical fire directly in front of it.
+
+IMPORTANT:
+This attack MUST NOT launch a traveling fireball or projectile.
+
+The fire effect must remain concentrated in front of the Phoenix's beak.
+
+ATTACK SEQUENCE:
+
+1. The Phoenix quickly raises and adjusts its head toward the target.
+2. It opens its beak wide.
+3. Its chest and neck make a brief forward movement.
+4. A powerful burst of fire erupts directly in front of its beak.
+5. The flames expand outward in a short, intense explosion-like effect.
+6. The fire quickly dissipates into a few glowing embers and smoke.
+7. The Phoenix closes its beak and returns to its original idle-ready position.
+
+FIRE BURST EFFECT:
+
+Create a concentrated frontal explosion of magical fire.
+
+The effect should have:
+
+- A bright golden-yellow center.
+- Strong orange flames.
+- Red and crimson outer flames.
+- A few glowing embers.
+- A short-lived smoke effect.
+
+The burst should resemble a sudden blast of fire released from the Phoenix's mouth.
+
+IMPORTANT GAMEPLAY REQUIREMENT:
+
+The fire burst must remain anchored directly in front of the Phoenix's beak.
+
+Do NOT create a fireball that travels forward.
+
+Do NOT animate a projectile moving toward a distant target.
+
+The effect should expand briefly in place, creating a short frontal area-of-effect burst.
+
+Keep the effect oriented according to the Phoenix's forward direction so it can be used easily in Roblox gameplay.
+
+The fire effect must be independently controllable so it can later be adapted to the game's combat VFX system.
+
+BODY REACTION:
+
+The Phoenix should slightly lean forward while releasing the fire burst.
+
+Its wings may open a little to maintain balance.
+
+The three tail plumes should react with a short backward movement.
+
+Its flame-like feathers should briefly intensify during the attack.
+
+TIMING REQUIREMENT:
+
+The COMPLETE attack animation must last NO MORE THAN 0.75 SECONDS.
+
+Do not add a long anticipation phase or slow recovery.
+
+The fire burst should be quick, powerful and immediately readable.
+
+This is ONE SINGLE ATTACK, NOT a loop.
+
+The Phoenix must finish the animation in its normal idle-ready pose.
+
+################################################################################
+## FINAL ANIMATION REQUIREMENTS
+################################################################################
+
+Create exactly three separate animation Actions:
+
+1. Phoenix_Idle
+2. Phoenix_Fly
+3. Phoenix_Attack
+
+IMPORTANT:
+
+All three Actions MUST be saved inside the SAME existing `.blend` file that contains the Phoenix model.
+
+Do not create separate Blender files for individual animations.
+
+Follow the animation naming conventions and organization already established by the other creatures in this project.
+
+Ensure that:
+
+- All three animations use the existing Phoenix rig.
+- Both wings move correctly.
+- The three tail plumes move independently.
+- The head and crest move naturally.
+- The beak supports opening and closing.
+- The two bird feet remain properly connected.
+- The entire body maintains its fire appearance.
+- Red smoke and small fire effects appear during idle.
+- Fire trails appear during flight.
+- The attack produces a stationary frontal fire burst.
+- No traveling fireball or projectile is created.
+- Idle loops seamlessly.
+- Fly loops seamlessly.
+- Attack is a one-shot action lasting no more than 0.75 seconds.
+- No body parts detach, float or deform unexpectedly.
+- All fire effects remain properly oriented and attached to their intended components.
+
+Save the updated `.blend` file.
+
+Finally, provide a short report confirming that all three animation Actions were successfully created and saved inside the same Blender file.

@@ -1,0 +1,386 @@
+################################################################################
+# ANIMATION GENERATOR — AMMIT, THE SACRED DEVOURER
+################################################################################
+
+GOAL:
+
+Create THREE separate animations using the existing
+Ammit character model and its existing armature.
+
+Preserve all original proportions, anatomy, Egyptian accessories,
+colors, materials and visual identity.
+
+The character is a small bipedal mythical creature.
+
+IMPORTANT:
+
+Ammit must remain bipedal in every animation.
+
+Do not create quadrupedal locomotion.
+
+All movements must preserve her cute, expressive personality.
+
+Secondary motion is important:
+the tail, mane sections, jewelry and body must react naturally.
+
+################################################################################
+# ANIMATION 1 — IDLE
+################################################################################
+
+NAME:
+Ammit_Idle
+
+DURATION:
+5 seconds.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+300.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+Ammit stands upright in a relaxed position.
+
+She should look curious, confident and slightly playful.
+
+ANIMATION SEQUENCE:
+
+0.00 - 1.00 SECONDS:
+
+Ammit stands calmly.
+
+She slowly looks toward one side.
+
+Her tail moves gently behind her.
+
+Add subtle breathing movements to the chest and belly.
+
+1.00 - 2.00 SECONDS:
+
+She turns her head toward the opposite side.
+
+Her eyes follow the direction of the head.
+
+Add a small head tilt, as if she noticed something interesting.
+
+The mane moves slightly with the head.
+
+2.00 - 3.00 SECONDS:
+
+Ammit briefly raises one hand toward her chest.
+
+She looks at her palm with curiosity.
+
+Her other arm remains relaxed.
+
+The tail makes a small curved movement.
+
+3.00 - 4.00 SECONDS:
+
+She lowers her hand.
+
+She shifts her weight slightly from one leg to the other.
+
+Her head returns toward the front.
+
+4.00 - 5.00 SECONDS:
+
+Ammit returns to her original idle pose.
+
+Add one subtle blink.
+
+The tail settles into its initial position.
+
+SECONDARY MOTION:
+
+- Gentle breathing.
+- Small head movements.
+- Natural blinking.
+- Slight mane movement.
+- Tail swaying.
+- Subtle bracelet and collar movement.
+- Small golden particles floating around her.
+
+Do not make the accessories move independently
+in an exaggerated manner.
+
+LOOP REQUIREMENTS:
+
+The first and last frames must match.
+
+The character must return to the same standing pose.
+
+All movements must loop seamlessly.
+
+################################################################################
+# ANIMATION 2 — WALKING
+################################################################################
+
+NAME:
+Ammit_Walk
+
+DURATION:
+1.2 seconds.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+72.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+Ammit walks forward using a recognizable bipedal
+fantasy creature walking cycle.
+
+The movement should be natural and slightly playful.
+
+LEG MOVEMENT:
+
+Alternate the left and right legs.
+
+The feet must lift clearly from the ground
+and make natural contact during each step.
+
+The knees should bend slightly.
+
+Do not create exaggerated human-style long strides.
+
+BODY:
+
+The torso moves gently up and down with each step.
+
+Add subtle weight shifting.
+
+The head should remain relatively stable
+while following the body's movement.
+
+ARMS:
+
+The arms swing naturally in opposition to the legs.
+
+The hands should remain relaxed.
+
+The small claws should remain visible.
+
+TAIL:
+
+The tail moves from side to side to maintain balance.
+
+It should react to each step.
+
+MANE:
+
+The mane sections should show subtle secondary motion.
+
+They should follow the head and chest movements
+with slight delayed movement.
+
+ACCESSORIES:
+
+The Egyptian collar, bracelets and anklets must remain attached.
+
+Allow minimal natural secondary movement.
+
+Do not let the jewelry detach or intersect the body.
+
+MOVEMENT:
+
+Animate the character in place.
+
+Do not translate the Root bone forward.
+
+The game will control actual movement.
+
+LOOP REQUIREMENTS:
+
+The first and last frames must match.
+
+The left and right steps must form a continuous walking cycle.
+
+The character must not slide across the ground.
+
+Keep the movement suitable for a short-legged,
+compact Roblox-style creature.
+
+################################################################################
+# ANIMATION 3 — MAGICAL HAND ATTACK
+################################################################################
+
+NAME:
+Ammit_Magic_Attack
+
+DURATION:
+MAXIMUM 0.75 SECONDS.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+45.
+
+TYPE:
+One-shot animation.
+
+GENERAL BEHAVIOR:
+
+Ammit performs a magical attack by extending one hand
+toward the target.
+
+A powerful golden magical explosion appears
+directly in front of her palm.
+
+The effect must look like a concentrated magical burst,
+NOT a laser beam.
+
+ANIMATION TIMELINE:
+
+0.00 - 0.12 SECONDS:
+
+PREPARATION.
+
+Ammit slightly bends her knees.
+
+She moves her torso backward.
+
+She raises her attacking arm.
+
+Her hand begins gathering magical energy.
+
+Small golden particles appear around her palm.
+
+Her other arm moves backward slightly
+to balance her body.
+
+0.12 - 0.30 SECONDS:
+
+MAGIC RELEASE.
+
+Ammit rapidly extends her attacking arm forward.
+
+The palm faces the target.
+
+Her torso leans forward slightly.
+
+At the moment her arm reaches full extension,
+trigger an animation event named:
+
+MagicBurst
+
+0.30 - 0.45 SECONDS:
+
+MAGICAL EXPLOSION.
+
+Create a concentrated magical explosion
+directly in front of her palm.
+
+The effect should include:
+
+- A bright golden-yellow flash.
+- A circular expanding magical burst.
+- A stylized ring of energy.
+- A few ancient Egyptian-inspired symbols.
+- Small golden particles.
+- A short expanding shockwave.
+
+IMPORTANT:
+
+The energy must expand outward like an explosion.
+
+It must NOT become a continuous laser,
+projectile beam or long energy stream.
+
+The effect should be visible but should not hide Ammit's face.
+
+0.45 - 0.75 SECONDS:
+
+RECOVERY.
+
+The magical burst disappears.
+
+Ammit retracts her attacking arm.
+
+Her torso returns to its original position.
+
+Her legs stabilize.
+
+The tail follows the movement naturally.
+
+The golden particles gradually fade.
+
+She returns to her original standing pose.
+
+IMPORTANT ATTACK REQUIREMENTS:
+
+The hand extension must be the central movement.
+
+The magical explosion must appear directly in front
+of the palm.
+
+Do not make Ammit punch the target.
+
+Do not create a laser beam.
+
+Do not make her jump.
+
+Keep her bipedal and grounded.
+
+Do not translate the Root bone.
+
+The complete animation must never exceed 0.75 seconds.
+
+################################################################################
+# GLOBAL VALIDATION
+################################################################################
+
+Validate all three animations.
+
+IDLE:
+- Five-second seamless loop.
+- Head turns in both directions.
+- Natural breathing.
+- Tail movement.
+- Brief hand gesture.
+- Small golden magical particles.
+
+WALKING:
+- Bipedal locomotion.
+- Alternating leg movements.
+- Natural arm swing.
+- Tail balancing.
+- No foot sliding.
+- Seamless loop.
+
+MAGIC ATTACK:
+- Maximum duration 0.75 seconds.
+- One arm extends forward.
+- Palm faces the target.
+- Golden magical explosion at the palm.
+- No laser beam.
+- Recovery to original pose.
+
+Check:
+
+- No arm intersections.
+- No foot penetration.
+- Correct accessory attachment.
+- Natural tail movement.
+- Mane secondary motion.
+- Stable body proportions.
+- Correct animation timing.
+
+Save all three animations as separate actions:
+
+Ammit_Idle
+Ammit_Walk
+Ammit_Magic_Attack
+
+Prepare all animations for Roblox-compatible export.

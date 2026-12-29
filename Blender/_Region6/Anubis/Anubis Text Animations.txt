@@ -1,0 +1,367 @@
+################################################################################
+# ANIMATION GENERATOR — ANUBIS SACRED JACKAL PET
+################################################################################
+
+GOAL:
+
+Create THREE separate animations using the existing
+Anubis Pet model, its rig and its separate magical cloud.
+
+Preserve the character's original proportions,
+jackal appearance, eyes, golden accessories,
+white skirt and dark navy body.
+
+IMPORTANT:
+
+The character is a small magical PET.
+
+Do not make it walk on all fours.
+
+Do not create a humanoid walking cycle.
+
+The cloud is its primary means of transportation.
+
+The cloud and character must have independent animation controls.
+
+################################################################################
+# ANIMATION 1 — IDLE
+################################################################################
+
+NAME:
+Anubis_Idle
+
+DURATION:
+5 seconds.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+300.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+Anubis is lying comfortably on top of his magical cloud.
+
+He looks extremely relaxed, almost as if he were about to fall asleep.
+
+BODY:
+
+The character should lie in a comfortable curled or reclined pose.
+
+His head rests slightly forward.
+
+His body should move subtly with gentle breathing.
+
+HEAD AND EYES:
+
+The head occasionally tilts slightly.
+
+His eyelids should remain partially closed,
+giving him a sleepy expression.
+
+Add occasional slow blinking.
+
+The eyes may briefly open a little more
+before returning to their relaxed expression.
+
+EARS:
+
+The large jackal ears should make small movements.
+
+One ear may twitch slightly before the other.
+
+TAIL:
+
+The tail should slowly sway from side to side.
+
+Sometimes the tip makes a small curved movement.
+
+CLOUD:
+
+The cloud floats gently beneath the character.
+
+Create subtle vertical bobbing.
+
+Add small soft movements to its outer cloud volumes.
+
+The cloud should remain stable enough
+for the character to rest comfortably.
+
+SECONDARY MOTION:
+
+- Subtle breathing.
+- Slight head movement.
+- Occasional ear twitch.
+- Slow tail swaying.
+- Gentle cloud movement.
+- Small magical particles drifting around the cloud.
+
+The gold ornaments should remain attached
+and move naturally with the body.
+
+LOOP REQUIREMENTS:
+
+The first and last frames must match.
+
+The character must return to the original resting pose.
+
+The cloud must return to its initial height.
+
+The tail and ears must loop seamlessly.
+
+################################################################################
+# ANIMATION 2 — CLOUD RIDE
+################################################################################
+
+NAME:
+Anubis_Cloud_Ride
+
+DURATION:
+1.5 seconds.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+90.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+Anubis sits upright on his magical cloud.
+
+He leans slightly forward with a mischievous,
+confident and playful expression.
+
+The cloud glides forward as if carrying him through the air.
+
+CHARACTER POSE:
+
+Keep the character seated comfortably on the cloud.
+
+His hind legs should remain relaxed.
+
+Both forepaws should rest naturally near his body.
+
+BODY:
+
+The torso leans slightly forward.
+
+Add subtle vertical movement following the cloud's motion.
+
+HEAD:
+
+The character looks toward the direction of travel.
+
+His expression should be playful and slightly mischievous.
+
+TAIL:
+
+The tail moves gently behind him.
+
+Its tip follows the cloud's small changes in direction.
+
+CLOUD MOVEMENT:
+
+The cloud performs a continuous floating movement.
+
+Add small vertical bounces.
+
+The cloud should move slightly upward and downward
+as if riding a magical current.
+
+The character must remain properly seated on top of it.
+
+ACCESSORIES:
+
+The ears, skirt, bracelets and belt should follow
+the character's movements naturally.
+
+MAGICAL DETAILS:
+
+Create a few small golden sparkles behind the cloud.
+
+Do not create a large trail or explosion.
+
+MOVEMENT:
+
+Animate the character and cloud in place.
+
+Do not translate the Root bone forward.
+
+The game will control actual movement.
+
+LOOP REQUIREMENTS:
+
+The cloud must complete a seamless floating cycle.
+
+The character must return to its original seated position.
+
+The head, tail and ears must return to their initial poses.
+
+################################################################################
+# ANIMATION 3 — MAGICAL FINGER SNAP
+################################################################################
+
+NAME:
+Anubis_Finger_Snap
+
+DURATION:
+MAXIMUM 0.75 SECONDS.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+45.
+
+TYPE:
+One-shot animation.
+
+GENERAL BEHAVIOR:
+
+Anubis performs a playful magical finger snap.
+
+The main action is a clear snapping movement
+with one front paw.
+
+At the exact moment the fingers snap,
+a powerful golden magical flash appears around the hand.
+
+The magic should feel instantaneous and elegant.
+
+ANIMATION TIMELINE:
+
+0.00 - 0.12 SECONDS:
+PREPARATION.
+
+Anubis raises one forepaw.
+
+He brings the paw slightly toward his face.
+
+The thumb-like digit and one of the other digits
+move into position for the snap.
+
+His eye becomes slightly more focused.
+
+The tail makes a subtle movement.
+
+0.12 - 0.25 SECONDS:
+FINGER SNAP.
+
+The paw performs a quick snapping gesture.
+
+The two digits make a fast contact movement
+and separate immediately.
+
+At the exact moment of contact, trigger:
+
+FingerSnap
+
+0.25 - 0.40 SECONDS:
+MAGICAL FLASH.
+
+Create a very bright golden magical flash
+directly around the paw.
+
+The effect should include:
+
+- A brief golden-white light burst.
+- Small expanding golden particles.
+- A short circular magical ring.
+- A few tiny Egyptian-inspired symbols.
+- A quick glowing sparkle.
+
+The magical effect must be concentrated around the hand.
+
+IMPORTANT:
+
+The effect must look like an instant magical flash,
+not a laser beam, projectile or energy stream.
+
+0.40 - 0.75 SECONDS:
+RECOVERY.
+
+The magical flash disappears.
+
+Anubis lowers his paw.
+
+His body returns to its original position.
+
+The tail settles.
+
+The cloud returns to its normal floating movement.
+
+The character resumes his original pose.
+
+IMPORTANT ATTACK REQUIREMENTS:
+
+The snap must be clearly visible.
+
+The magical flash must appear at the exact moment
+the fingers make contact.
+
+Keep the paw animal-like but sufficiently articulated
+to perform the gesture.
+
+Do not create a punching movement.
+
+Do not make Anubis jump.
+
+Do not move the cloud excessively.
+
+The complete animation must never exceed 0.75 seconds.
+
+################################################################################
+# GLOBAL VALIDATION
+################################################################################
+
+Validate all three animations.
+
+IDLE:
+- Five-second seamless loop.
+- Character lying on the cloud.
+- Sleepy expression.
+- Gentle tail movement.
+- Occasional ear movement.
+- Cloud gently floating.
+
+CLOUD RIDE:
+- 1.5-second seamless loop.
+- Character seated.
+- Body inclined forward.
+- Mischievous expression.
+- Cloud gliding and gently bouncing.
+
+FINGER SNAP:
+- Maximum duration 0.75 seconds.
+- One raised paw.
+- Clear snapping gesture.
+- Bright golden flash.
+- No laser or projectile.
+- Recovery to original pose.
+
+Check:
+
+- Character remains attached to the cloud when necessary.
+- No body intersections.
+- Tail movement remains natural.
+- Ears do not intersect the head.
+- Bracelets remain attached.
+- Skirt remains properly positioned.
+- Cloud does not pass through the character.
+- Finger snapping is clearly readable.
+
+Save the animations as separate actions:
+
+Anubis_Idle
+Anubis_Cloud_Ride
+Anubis_Finger_Snap
+
+Prepare all animations for Roblox-compatible export.

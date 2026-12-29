@@ -1,0 +1,313 @@
+################################################################################
+# ANIMATION GENERATOR — SACRED EGYPTIAN CAT
+################################################################################
+
+GOAL:
+
+Create THREE separate animations using the existing
+Sacred Egyptian Cat model and its existing armature.
+
+Preserve the character's anatomy, proportions,
+black fur, Egyptian collar, earrings and golden bracelets.
+
+All animations must look like natural feline movements.
+
+Do not make the cat behave like a humanoid character.
+
+################################################################################
+# ANIMATION 1 — IDLE
+################################################################################
+
+NAME:
+SacredCat_Idle
+
+DURATION:
+5 seconds.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+300.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+The cat sits elegantly in a relaxed feline posture.
+
+It should appear curious, attentive and slightly playful.
+
+ANIMATION SEQUENCE:
+
+0.00 - 1.00 seconds:
+
+The cat remains sitting.
+
+Its tail slowly moves from side to side.
+
+The cat looks gently toward one side.
+
+Add subtle breathing movements.
+
+1.00 - 2.00 seconds:
+
+The cat turns its head toward the opposite side.
+
+Its ears make small natural adjustments.
+
+The tail continues moving.
+
+2.00 - 3.00 seconds:
+
+The cat notices an imaginary small flying insect.
+
+It raises ONE front paw.
+
+The cat follows the imaginary insect with its eyes.
+
+3.00 - 4.00 seconds:
+
+The cat makes a small reaching and swatting movement
+with the raised paw, attempting to catch the imaginary insect.
+
+It misses.
+
+The paw makes one or two small playful movements.
+
+4.00 - 5.00 seconds:
+
+The cat gives up.
+
+It slowly lowers its paw and returns to its original
+sitting position.
+
+Its head returns to the starting orientation.
+
+The tail continues its natural movement.
+
+The character settles into its original idle pose.
+
+SECONDARY MOTION:
+
+- Tail moves continuously.
+- Ears make occasional small adjustments.
+- Head movements are smooth.
+- Subtle body breathing.
+- Natural eye movement and occasional blinking.
+
+LOOP REQUIREMENTS:
+
+The first and last poses must match.
+
+The cat must return to its original seated position.
+
+The tail must return to its starting position.
+
+The complete animation must loop seamlessly.
+
+################################################################################
+# ANIMATION 2 — RUNNING
+################################################################################
+
+NAME:
+SacredCat_Run
+
+DURATION:
+1 second.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+60.
+
+TYPE:
+Seamless loop.
+
+GENERAL BEHAVIOR:
+
+The cat performs a natural quadrupedal running cycle.
+
+The movement must resemble a real cat running,
+adapted to the stylized proportions of the 3D character.
+
+LEG MOVEMENT:
+
+Animate all four legs in a coordinated feline running cycle.
+
+The front legs extend and retract naturally.
+
+The rear legs provide the main pushing movement.
+
+The paws should make clear contact and recovery movements.
+
+BODY:
+
+The torso moves slightly up and down.
+
+The back shows subtle feline flexion.
+
+The head remains relatively stable.
+
+TAIL:
+
+The tail follows the running movement.
+
+It should move naturally to maintain balance.
+
+EARS AND HEAD:
+
+The ears remain recognizable.
+
+Add subtle backward movement caused by running speed.
+
+The head should remain focused forward.
+
+ACCESSORIES:
+
+The Egyptian collar and gold bracelets must follow
+the character's body without moving independently or clipping.
+
+LOOP REQUIREMENTS:
+
+Create a continuous quadrupedal running cycle.
+
+The first and last frames must match.
+
+The running movement must be smooth and readable.
+
+Do not animate the character walking on two legs.
+
+Do not translate the root bone forward.
+
+The game will control actual movement.
+
+################################################################################
+# ANIMATION 3 — ATTACK
+################################################################################
+
+NAME:
+SacredCat_Attack
+
+DURATION:
+MAXIMUM 0.75 seconds.
+
+FRAME RATE:
+60 FPS.
+
+TOTAL FRAMES:
+45.
+
+TYPE:
+One-shot animation.
+
+GENERAL BEHAVIOR:
+
+The cat attacks by striking forward with BOTH front paws.
+
+The attack should feel quick, aggressive and feline.
+
+ANIMATION TIMELINE:
+
+0.00 - 0.12 seconds:
+
+The cat prepares to attack.
+
+It slightly lowers its body.
+
+Both front paws lift from the ground.
+
+The cat focuses its eyes forward.
+
+0.12 - 0.35 seconds:
+
+The cat rapidly extends BOTH front paws forward.
+
+Perform a coordinated double-paw strike.
+
+The paws should move together,
+as if the cat were hitting an opponent with both paws.
+
+Add a small forward movement of the chest and head.
+
+The claws may become slightly more visible.
+
+0.35 - 0.45 seconds:
+
+IMPACT.
+
+Both paws reach the target.
+
+Create an animation event named:
+
+PawStrike
+
+The impact should be sharp and immediate.
+
+0.45 - 0.75 seconds:
+
+The cat quickly retracts both paws.
+
+It returns its body to the original position.
+
+The head and tail stabilize.
+
+The cat returns to a ready stance.
+
+IMPORTANT:
+
+The attack must clearly use BOTH front paws.
+
+Do not turn it into a bite attack.
+
+Do not create a jumping attack.
+
+Do not make the cat stand upright like a human.
+
+Keep the movement grounded and feline.
+
+The complete animation must never exceed 0.75 seconds.
+
+################################################################################
+# GLOBAL VALIDATION
+################################################################################
+
+Check all three animations.
+
+IDLE:
+- Five-second seamless loop.
+- Natural head movement.
+- Tail movement.
+- One raised paw attempting to catch an imaginary insect.
+- Paw returns to its original position.
+
+RUNNING:
+- Natural quadrupedal running.
+- All four legs animated.
+- Tail used for balance.
+- Seamless loop.
+
+ATTACK:
+- Both front paws strike forward.
+- Clear impact.
+- Fast recovery.
+- Maximum duration of 0.75 seconds.
+
+Check:
+
+- Collar does not intersect the neck.
+- Earrings remain attached to the ears.
+- Bracelets remain attached to the legs and tail.
+- Tail deformation is natural.
+- Paws do not intersect the floor incorrectly.
+- Animations preserve the cat's proportions.
+
+Save all three animations as separate actions:
+
+SacredCat_Idle
+SacredCat_Run
+SacredCat_Attack
+
+Prepare all animations for Roblox-compatible export.
