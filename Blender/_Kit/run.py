@@ -28,6 +28,10 @@ CREATURES = {
                         studio=dict(TARGET=(0, 1.9, 2.8), WIDE=11.8, WORLD=.6, HERO_AZ=42, HERO_UP=.12)),
     'leviathan': dict(folder=r'_Region4\Leviathan', build='build_abyssal_leviathan.py', animate='animate_abyssal_leviathan.py', name='Abyssal_Leviathan', idle='1_Abyssal_Leviathan_Idle',
                       studio=dict(TARGET=(0, 1.0, 3.7), WIDE=10.6, WORLD=.65, HERO_AZ=42, HERO_UP=.10)),
+    'megalodon': dict(folder=r'_Region4\Megalodon', build='build_mystic_megalodon.py', animate='animate_mystic_megalodon.py', name='Mystic_Megalodon', idle='1_Mystic_Megalodon_Idle',
+                      studio=dict(TARGET=(0, .75, 2.5), WIDE=10.4, WORLD=.62, HERO_AZ=52, HERO_UP=.10)),
+    'mermaid': dict(folder=r'_Region4\Mermaid', build='build_mermaid.py', animate='animate_mermaid.py', name='Mermaid', idle='1_Mermaid_Idle',
+                    studio=dict(TARGET=(0, .15, 3.1), WIDE=7.0, WORLD=.55, HERO_AZ=36, HERO_UP=.06)),
 }
 
 

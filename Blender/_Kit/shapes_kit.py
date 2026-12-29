@@ -433,3 +433,87 @@ def eye(part, lid, c, d, r, s, slant, layers, lidcol, up=(0, 0, 1), back=.25, li
         flatdisc(part, c, d, [(x + u, y + v) for x, y in almond(rx * k, ry * k, slant if not o else 0, 12, .3, -s)], z, back if i == 0 else .04, col, up)
         z += step
     flatdisc(lid, c, d, almond(r[0] * layers[0][0] * .97, r[1] * layers[0][0] * .97, slant, 12, .3, -s), z + .01, .03, lidcol, up)
+
+
+def slab(part, skin, x0, x1, a0, a1, h, col, n=1, bx=.12, sink=.04, wide=.10):
+    """thick stone plate with bevelled edges over a skin, from x0 to x1 and between two angles; h = how much it stands out"""
+    xs = [(x0, -sink), (x0 + (x1 - x0) * bx, h), (x1 - (x1 - x0) * bx, h), (x1, -sink)]
+    ang = [(a0, -sink)] + [(a0 + (a1 - a0) * (wide + (1 - 2 * wide) * k / n), h) for k in range(n + 1)] + [(a1, -sink)]
+    v = []
+    for x, l in xs:
+        for a, m in ang:
+            p, nn, t = skin.at(x, a)
+            v.append(p + nn * min(l, m))
+    m = len(ang)
+    f = [[i * m + k, i * m + k + 1, i * m + m + k + 1, i * m + m + k] for i in range(3) for k in range(m - 1)]
+    f.append(list(range(m)) + [2 * m - 1, 3 * m - 1] + [3 * m + k for k in range(m - 1, -1, -1)] + [2 * m, m])
+    part.solid(v, f, col)
+
+
+def horn(part, base, tip, r, col, flat=1., up=(0, 1, 0)):
+    """faceted spike with a square foot; flat narrows it sideways"""
+    base, tip = V(base), V(tip)
+    d = (tip - base).normalized()
+    b = V(up) - d * V(up).dot(d)
+    b = b.normalized() if b.length > 1e-3 else d.orthogonal().normalized()
+    a = b.cross(d)
+    m = base.lerp(tip, .42)
+    hull(part, [base + b * r * i + a * r * flat * j for i, j in ((1, .7), (1, -.7), (-1, .7), (-1, -.7), (0, 1), (0, -1))] + [m + b * r * .62 * i + a * r * .62 * flat * j for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))] + [tip], col, 2)
+
+
+def blade(part, l0, t0, l1, t1, n, h0, h1, col, edge=.12):
+    """block of a fin between two sections: l = front edge, t = back edge, n = normal, h = half thickness"""
+    n = V(n).normalized()
+    pts = []
+    for l, t, h in ((V(l0), V(t0), h0), (V(l1), V(t1), h1)):
+        pts += [l + n * h * edge * 2, l - n * h * edge * 2, t + n * h * edge * 2, t - n * h * edge * 2]
+        pts += [l.lerp(t, q) + n * h * s for q in (.28, .68) for s in (1, -1)]
+    hull(part, pts, col, 3)
+
+
+def rune_on(part, target, p, d, key, size, w, up=(0, 0, 1), col='rune', **k):
+    """rune on the surface of target where a line from p along d meets it"""
+    c, nn = ray(target, p, d)
+    if c:
+        rune(part, c, nn, RUNES[key], size, w, up, col, **k)
+
+def web(part, roots, tips, cols, raycol=None, th=.04, sag=.25, rw=.045, nrm=None, rings=(0, .45, .78, 1)):
+    """webbed fin: a membrane from the roots to the tips (one root for all, or one for each tip), with a dip between the tips and a ray to each.
+    cols: one colour for each ring, from the root outwards"""
+    tips = [V(p) for p in tips]
+    roots = [V(p) for p in roots] if hasattr(roots[0], '__len__') else [V(roots)] * len(tips)
+    for i in range(len(tips) - 1):
+        a, b, r0, r1 = tips[i], tips[i + 1], roots[i], roots[i + 1]
+        r = (r0 + r1) / 2
+        m = ((a + b) / 2).lerp(r, sag)
+        n = V(nrm) if nrm else (a - r).cross(b - r)
+        n = n.normalized() * th / 2
+        for k, (f, g) in enumerate(zip(rings, rings[1:])):
+            f = max(f, .001)
+            q = [r0.lerp(a, f), r.lerp(m, f), r1.lerp(b, f), r1.lerp(b, g), r.lerp(m, g), r0.lerp(a, g)]
+            v = [p + n for p in q] + [p - n for p in q]
+            part.solid(v, [[0, 1, 4, 5], [1, 2, 3, 4], [6, 7, 10, 11], [7, 8, 9, 10]] + [[j, (j + 1) % 6, (j + 1) % 6 + 6, j + 6] for j in range(6)], cols[min(k, len(cols) - 1)])
+    if raycol:
+        for a, r in zip(tips, roots):
+            d = (a - r)
+            tube(part, Curve([r, r + d * .5, r + d * 1.03], d.orthogonal(), 3), [(0, rw, rw), (.5, rw * .7, rw * .7), (1, .006, .006)], raycol, 5)
+
+
+def pearls(part, pts, r, col, step=1.9, n=6, m=4):
+    """string of beads along points"""
+    c = Curve(pts, (0, 0, 1), 8)
+    L = sum((V(a) - V(b)).length for a, b in zip([c.at(i / 20)[0] for i in range(20)], [c.at((i + 1) / 20)[0] for i in range(20)]))
+    k = max(2, int(L / (r * step)))
+    for i in range(k + 1):
+        ball(part, c.at(i / k)[0], r, col, n, m)
+
+
+def block_hand(part, wrist, d, side, w, col, L=1.):
+    """hand of a Roblox figure, open like a C. d: direction of the fingers, side: towards the thumb, w: half width"""
+    d, a = V(d).normalized(), V(side).normalized()
+    b = d.cross(a)
+    o = V(wrist)
+    q = lambda x, y, z: o + a * x * w + b * y * w + d * z * w * L
+    hull(part, [q(x, y, z) for x, y, z in ((-.8, -.7, 0), (-.8, .7, 0), (.8, .7, 0), (.8, -.7, 0), (-1, -.8, .4), (-1, .8, .4), (1, .8, .4), (1, -.8, .4), (-1, -.8, 1.1), (-1, .8, 1.1), (1, .8, 1.05), (1, -.8, 1.05))], col, 4)
+    hull(part, [q(x, y, z) for x, y, z in ((-1, -.8, .9), (-1, .8, .9), (-.35, .8, .9), (-.35, -.8, .9), (-1, -.8, 1.9), (-1, .8, 1.9), (-.75, -.75, 2.1), (-.75, .75, 2.1), (-.1, -.75, 2.1), (-.1, .75, 2.1), (-.1, .7, 1.75), (-.1, -.7, 1.75))], col, 4)
+    hull(part, [q(x, y, z) for x, y, z in ((1, -.8, .9), (1, .8, .9), (.5, .8, .9), (.5, -.8, .9), (.95, -.7, 1.65), (.95, .7, 1.65), (.45, -.7, 1.75), (.45, .7, 1.75))], col, 4)
