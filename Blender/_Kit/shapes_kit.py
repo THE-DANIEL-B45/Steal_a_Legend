@@ -203,3 +203,160 @@ def drop(part, r, col, val=.8, tail=1.6):
     xs = (0, .18, .42, .72, 1)
     c = Curve([o - V((0, 0, r)), o, o + V((0, 0, r * tail))], (0, -1, 0), 3)
     tube(part, c, [(x, r * q, r * q) for x, q in zip(xs, (.35, .95, .85, .4, .04))], rows_grad(col, [val * (1 - .55 * x) for x in xs], 6) if isinstance(col, str) else col, 6)
+
+
+def mirror(*pts):
+    """points and their mirror across X = 0"""
+    return [V(p) for p in pts] + [V((-p[0], p[1], p[2])) for p in pts if abs(p[0]) > 1e-6]
+
+
+def shell(part, skin, x0, x1, a0, a1, l0, l1, col, n=6, th=.05, peak=0.):
+    """curved plate over a skin, from x0 to x1 and between two angles; l0 and l1 lift its two ends, so rows overlap.
+    peak moves the middle of the far edge along the body, which gives a pointed plate"""
+    v = []
+    for d in (0, -th):
+        for x, l in ((x0, l0), ((x0 + x1) / 2, (l0 + l1) * .5 + th * .4), (x1, l1)):
+            for k in range(n + 1):
+                q = k / n
+                e = 1 - abs(2 * q - 1)
+                p, nn, t = skin.at(x + (peak * e if x == x1 else peak * e * .5 if x != x0 else 0), a0 + (a1 - a0) * q)
+                v.append(p + nn * (l + d - (.6 * th if k in (0, n) else 0)))
+    m = n + 1
+    f = []
+    for i in range(2):
+        for k in range(n):
+            f.append([i * m + k, i * m + k + 1, i * m + m + k + 1, i * m + m + k])
+            f.append([3 * m + j for j in (i * m + k, i * m + k + 1, i * m + m + k + 1, i * m + m + k)])
+    rim = list(range(m)) + [m + n, 2 * m + n] + [2 * m + k for k in range(n - 1, -1, -1)] + [m]
+    f += [[a, b, b + 3 * m, a + 3 * m] for a, b in zip(rim, rim[1:] + rim[:1])]
+    part.solid(v, f, col)
+
+
+def chain(names, group, curve, rows, cuts, col, parent, n=10, p=1., steps=4, lap=.02):
+    """a tube cut in joints: names and the places where each one starts (cuts has one more, the end). Returns the parts and the skin"""
+    sk, out = Skin(curve, rows, p), []
+    for j, nm in enumerate(names):
+        a, b = cuts[j], cuts[j + 1]
+        q = Part(nm, group, curve.at(a)[0], parent)
+        xs = [a - lap] * (j > 0) + [a + (b - a) * k / steps for k in range(steps + 1)]
+        rr = []
+        for k, x in enumerate(xs):
+            h, w = sk.size(max(0, x))
+            s = .93 if j and k == 0 else 1
+            rr.append((x, h * s, w * s))
+        tube(q, curve, rr, col, n, p)
+        out.append(q)
+        parent = nm
+    return out, sk
+
+
+def seg(part, a, b, rows, col, bow=(0, 0, 0), up=(0, -1, 0), n=8, p=1.):
+    """one piece of a limb from a to b; rows as in tube (h = along up, w = sideways); bow pushes its middle"""
+    a, b = V(a), V(b)
+    c = Curve([a, (a + b) / 2 + V(bow), b], up, 6)
+    tube(part, c, rows, col, n, p)
+    return Skin(c, rows, p)
+
+
+def paw(part, ankle, toe, w, h, toes, col, claws=None, cl=.2, spread=1.25, deep=.55, r=None):
+    """foot that stands on the ground (the z of toe): block from the ankle, toes with knuckles and claws. w = half width"""
+    ankle, toe = V(ankle), V(toe)
+    z = toe.z
+    d = V((toe.x - ankle.x, toe.y - ankle.y, 0))
+    L = d.length
+    d = d.normalized()
+    s = V((-d.y, d.x, 0))
+    base = V((ankle.x, ankle.y, z))
+    r = r or w * .85
+    pts = [ankle + (d * cos(a) + s * sin(a)) * r for a in (0, pi / 3, 2 * pi / 3, pi, 4 * pi / 3, 5 * pi / 3)]
+    pts += [base - d * w * .75 + s * w * q + V((0, 0, u)) for q in (-.7, .7) for u in (0, h * .5)]
+    pts += [base + d * L * deep + s * w * q * 1.05 + V((0, 0, u)) for q in (-1, 1) for u in (0, h * .62)] + [base + d * L * deep + V((0, 0, h * .95))]
+    hull(part, pts, col, 5)
+    tw = w * 1.05 / toes
+    for i in range(toes):
+        q = (i + .5) / toes * 2 - 1
+        a = base + d * L * deep * .75 + s * w * q * .9
+        b = base + d * (L - abs(q) * L * .10) + s * w * q * spread
+        m = a.lerp(b, .55)
+        tube(part, Curve([V((a.x, a.y, z + h * .5)), V((m.x, m.y, z + h * .62)), V((b.x, b.y, z + tw * .72))], (0, 0, 1), 5),
+             [(0, h * .42, tw * 1.05), (.5, h * .40, tw * 1.12), (.85, h * .30, tw), (1, tw * .62, tw * .72)], col, 6)
+        if claws:
+            e = (b - a).normalized()
+            claw(part, V((b.x, b.y, z + tw * .72)) - e * tw * .3, V((b.x + e.x * cl, b.y + e.y * cl, z + .01)), tw * .62, claws, .25)
+
+
+def around(c, d, up=(0, 0, 1)):
+    """axes of a face: right, up, out"""
+    d = V(d).normalized()
+    a = V(up).cross(d)
+    a = a.normalized() if a.length > 1e-4 else d.orthogonal().normalized()
+    return a, d.cross(a), d
+
+
+def poly(n, rx, ry=None, turn=0., cut=()):
+    """regular outline; cut: factors that pull some corners in or out"""
+    ry = ry or rx
+    return [(cos(2 * pi * (k + turn) / n) * rx * (cut[k % len(cut)] if cut else 1), sin(2 * pi * (k + turn) / n) * ry * (cut[k % len(cut)] if cut else 1)) for k in range(n)]
+
+
+def armor(part, c, d, outline, depth, back, col, up=(0, 0, 1), inset=.2):
+    """thick plate with a wide bevel, facing d; the flat face is depth in front of c"""
+    a, b, d = around(c, d, up)
+    n = len(outline)
+    v = [V(c) + a * x * k + b * y * k + d * h for k, h in ((.92, -back), (1, depth * .35), (1 - inset, depth)) for x, y in outline]
+    f = [[i * n + k, i * n + (k + 1) % n, i * n + n + (k + 1) % n, i * n + n + k] for i in (0, 1) for k in range(n)]
+    f += [list(range(n)), [2 * n + k for k in range(n)]]
+    part.solid(v, f, col)
+
+
+def rune(part, c, d, lines, size, w, up=(0, 0, 1), col='rune', lift=.02, th=.05, v0=.55, v1=1.):
+    """engraved sign: lines = lists of (right, up) in -1..1, drawn as strips of width w on the face at c"""
+    a, b, d = around(c, d, up)
+    for ln in lines:
+        q = [V((x * size, y * size)) for x, y in ln]
+        closed = (q[0] - q[-1]).length < 1e-6
+        rows = []
+        for i, p in enumerate(q):
+            e = (p - q[i - 1]).normalized() if i else ((q[-1] - q[-2]).normalized() if closed else (q[1] - p).normalized())
+            g = (q[i + 1] - p).normalized() if i < len(q) - 1 else ((q[1] - q[0]).normalized() if closed else e)
+            m = e + g
+            m = m.normalized() if m.length > .2 else e
+            o = V((-m.y, m.x)) * w / 2 / max(.45, abs(m.dot(e)))
+            rows.append([V(c) + a * k.x + b * k.y + d * lift for k in (p + o, p - o)])
+        for i, (r, s) in enumerate(zip(rows, rows[1:])):
+            t = [v0 + (v1 - v0) * abs(sin(pi * (i + j) / (len(rows) - 1) * (1 if not closed else 2))) for j in (0, 1)]
+            panel(part, [r[0], r[1], s[1], s[0]], th, d, col, [t[0], t[0], t[1], t[1]])
+
+
+RUNES = {
+    'diamond': [[(0, 1), (.55, 0), (0, -1), (-.55, 0), (0, 1)]],
+    'hook': [[(-.55, .75), (.35, .95), (.55, .35), (-.05, -.05), (.25, -.45), (-.15, -.95)]],
+    'flag': [[(-.25, -1), (-.25, 1), (.5, .5), (-.25, .05)]],
+    'key': [[(.75, -.55), (.3, .1), (-.2, -.25), (-.75, .15), (-.6, .8), (.7, .75), (.75, .3)], [(-.35, -.8), (.2, -.75)]],
+    'vee': [[(.45, .9), (-.45, .1), (.35, -.9)]],
+    'arrow': [[(-.5, -.8), (0, .8), (.5, -.8)], [(-.28, -.1), (.28, -.1)]],
+    'dash': [[(-.5, -.6), (.5, .6)]],
+    'cee': [[(.6, .75), (-.35, .8), (-.7, 0), (-.35, -.8), (.2, -.9)]],
+    'zig': [[(-.5, .9), (.4, .5), (-.35, 0), (.45, -.45), (-.2, -.95)]],
+}
+
+
+def drum(part, c, axis, r, h, col, n=10, bev=.18, up=(0, 0, 1), turn=.5):
+    """cylinder with bevelled ends, centred on c; r may be (a, b)"""
+    a, b, d = around(c, axis, up)
+    ra, rb = r if isinstance(r, tuple) else (r, r)
+    q = min(ra, rb, h) * bev
+    rr = [[V(c) + a * cos(2 * pi * (k + turn) / n) * (ra - i) + b * sin(2 * pi * (k + turn) / n) * (rb - i) + d * z for k in range(n)]
+          for i, z in ((q, -h / 2), (0, -h / 2 + q), (0, h / 2 - q), (q, h / 2))]
+    loft(part, rr, col)
+
+
+def fire_ring(part, c, r, h, n, col='blaze', w=.2, out=.35, v0=1., v1=.1, turn=0., jit=.25):
+    """crown of flame tongues round a vertical axis"""
+    for k in range(n):
+        a = 2 * pi * (k + turn) / n
+        o = V((cos(a), sin(a), 0))
+        g = h * R.uniform(1 - jit, 1 + jit)
+        b = V(c) + o * r
+        feather(part, b, b + o * out * g + V((-o.y, o.x, 0)) * R.uniform(-.2, .2) * g + V((0, 0, g)), w * R.uniform(.85, 1.15), w * .35, o, col, v0, v1, R.choice((-.12, .1)), R.uniform(-.1, .1), .18,
+                shape=((0, .7), (.2, 1), (.45, .8), (.7, .46), (.88, .18)))

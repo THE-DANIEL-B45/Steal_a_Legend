@@ -18,6 +18,10 @@ CREATURES = {
                    studio=dict(TARGET=(0, 1.0, 5.9), WIDE=16.6, WORLD=.5, KEY=2.5, HERO_AZ=48, HERO_UP=.12, HERO_POSE={'Head': 24})),
     'phoenix': dict(folder=r'_Region3\Fenix', build='build_phoenix.py', animate='animate_phoenix.py', name='Phoenix', idle='1_Phoenix_Idle',
                     studio=dict(TARGET=(0, 3.2, 3.2), WIDE=14.2, WORLD=.55, HERO_AZ=38, HERO_UP=.12)),
+    'firedragon': dict(folder=r'_Region3\Fire Dragon', build='build_fire_dragon.py', animate='animate_fire_dragon.py', name='Fire_Dragon', idle='1_Fire_Dragon_Idle',
+                       studio=dict(TARGET=(0, 1.9, 2.8), WIDE=13.4, WORLD=.55, HERO_AZ=42, HERO_UP=.14)),
+    'khalko': dict(folder=r'_Region3\Khalkotauroi', build='build_khalkotauroi.py', animate='animate_khalkotauroi.py', name='Khalkotauroi', idle='1_Khalkotauroi_Idle',
+                   studio=dict(TARGET=(0, 1.75, 2.9), WIDE=14.6, WORLD=.55, HERO_AZ=40, HERO_UP=.14)),
 }
 
 

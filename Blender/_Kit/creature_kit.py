@@ -55,7 +55,7 @@ def make_materials():
             q = nt.nodes.new('ShaderNodeTexImage')
             q.image, q.location, q.interpolation = im, (-350, y), 'Closest' if n not in [g[0] for g in GRAD.values()] else 'Linear'
             nt.links.new(q.outputs['Color'], b.inputs[sock])
-        metal = 'Gold' in n
+        metal = 'Gold' in n or 'Metal' in n
         b.inputs['Roughness'].default_value = .38 if metal else .82
         b.inputs['Metallic'].default_value = .35 if metal else 0
         b.inputs['Specular IOR Level'].default_value = .4 if metal else .2

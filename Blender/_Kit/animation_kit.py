@@ -95,7 +95,7 @@ def basis(a, b):
     return Matrix((a, n.cross(a), n)).transposed()
 
 
-def limb(p, upper, lower, end, target, twist=ID, pole=None):
+def limb(p, upper, lower, end, target, twist=ID, pole=None, pw=1.):
     """bends two pieces so that the joint `end` reaches target (world); end keeps the world rotation `twist`"""
     H, K, A = AT[upper], AT[lower], AT[end]
     par = O[upper].parent.name
@@ -107,7 +107,9 @@ def limb(p, upper, lower, end, target, twist=ID, pole=None):
     dist = max(abs(l1 - l2) + 1e-4, min(d.length, (l1 + l2) * .9995))
     d.normalize()
     rest_bend = (K - H) - (A - H) * ((K - H).dot(A - H) / (A - H).length_squared)
-    q = V(pole) if pole else pq @ rest_bend
+    q = pq @ rest_bend                                  # pole: where the knee points; pw = how much of it, 0 to 1
+    if pole:
+        q = q.normalized().lerp(V(pole).normalized(), pw)
     q = (q - d * q.dot(d)).normalized()
     ca = max(-1, min(1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)))
     k = h + d * l1 * ca + q * l1 * math.sqrt(1 - ca * ca)
