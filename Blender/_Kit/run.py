@@ -7,6 +7,8 @@ CREATURES = {
                   studio=dict(TARGET=(0, .75, 3.4), WIDE=9.2, HERO_AZ=-38, SIDE_AZ=270, HERO_UP=.16)),
     'medusa': dict(folder='Medusa', build='build_medusa.py', animate='animate_medusa.py', name='The_Serpent_Queen_Medusa', idle='1_Medusa_Idle',
                    studio=dict(TARGET=(.0, .35, 3.25), WIDE=7.2, HERO_AZ=-32, HERO_UP=.10)),
+    'lava': dict(folder=r'_Region3\Lava Elemental', build='build_lava.py', animate='animate_lava.py', name='Lava_Elemental', idle='1_LavaElemental_Idle',
+                 studio=dict(TARGET=(0, .1, 3.1), WIDE=8.2, HERO_AZ=-30, HERO_UP=.12)),
 }
 
 
