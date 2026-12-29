@@ -17,11 +17,13 @@ export type CreatureMesh = {
 		| "DarkOrb"
 		| "RootSlam"
 		| "ChimeraSlash"
-		| "AntlerCharge", -- módulo em client/World/AttackEffects
+		| "AntlerCharge"
+		| "EarthStomp"
+		| "TalonRake", -- módulo em client/World/AttackEffects
 	attackGap: number?, -- studs a mais entre ela e o que ataca, para o golpe não sair dentro do caixote
 	flyHeight: number?, -- studs acima do chão ao seguir o jogador, sem contar a altura que já vem na animação
 	transparency: { [string]: number }?, -- por peça
-	particles: ModifierLookConfig.Particles?, -- saem do corpo o tempo todo, além das do modificador
+	particles: { ModifierLookConfig.Particles }?, -- saem do corpo o tempo todo, além das do modificador
 }
 
 return {
@@ -76,14 +78,57 @@ return {
 		attackEffect = "DarkOrb",
 		transparency = { WingLeft = 0.1, WingRight = 0.1 },
 		particles = { -- [TESTAR]
-			texture = "smoke",
-			colors = { Color3.fromRGB(20, 12, 30), Color3.fromRGB(70, 25, 130) },
-			rate = 9,
-			seconds = 2,
-			speed = 0.7,
-			size = 2,
-			transparency = 0.1,
-			glow = 0,
+			{
+				texture = "smoke",
+				colors = { Color3.fromRGB(20, 12, 30), Color3.fromRGB(70, 25, 130) },
+				rate = 9,
+				seconds = 2,
+				speed = 0.7,
+				size = 2,
+				transparency = 0.1,
+				glow = 0,
+			},
+		},
+	},
+	satiro = {
+		assetId = 74066354225573,
+		scale = 1.1, -- [TESTAR] uns 4,7 studs de altura
+		attackGap = 0.9, -- [TESTAR] o anel do pisão se abre antes dos degraus do caixote
+		attackEffect = "EarthStomp",
+	},
+	quimera = {
+		assetId = 105865345463654,
+		scale = 0.9, -- [TESTAR] uns 4,5 studs de altura
+		attackGap = 0.9, -- [TESTAR]
+		attackEffect = "ChimeraSlash",
+	},
+	harpia = {
+		assetId = 100502233637172,
+		scale = 2.9, -- [TESTAR] uns 4 studs de altura, como a Fada
+		attackGap = 0.4, -- [TESTAR]
+		flyHeight = 1, -- [TESTAR] a animação já a levanta: baixo o bastante para os pés acertarem o caixote
+		attackEffect = "TalonRake",
+		particles = { -- [TESTAR] a aura e as faíscas das asas do arquivo da artista
+			{
+				texture = "smoke",
+				colors = { Color3.fromRGB(170, 70, 255), Color3.fromRGB(80, 20, 190) },
+				rate = 14,
+				seconds = 1.1,
+				speed = 1.8,
+				size = 2.4,
+				transparency = 0.1,
+				glow = 0.8,
+			},
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(200, 130, 255), Color3.fromRGB(150, 60, 255) },
+				rate = 7,
+				seconds = 0.8,
+				speed = 0.3,
+				size = 0.8,
+				transparency = 0,
+				glow = 1,
+			},
 		},
 	},
 	cervo_celestial = {

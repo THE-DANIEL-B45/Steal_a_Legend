@@ -457,6 +457,13 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] O tamanho do cervo e as três animações feitas por nós: andar, baixar a cabeça e comer.
 - [ ] [Você] As cenas em um celular de verdade (fluidez).
 
+## Criaturas da região 2 da artista (28/12/2026)
+- [x] [Claude] Raridades da lista: Sátiro Comum, Quimera Incomum, Harpia Rara, Cérbero Épico, Hidra Lendária, Medusa Mítica.
+- [x] [Claude] Quem já tinha uma que mudou recebe outra melhor, no mesmo slot.
+- [x] [Claude] Sátiro, Quimera e Harpia no slot, seguindo o jogador, no Índice e atacando um caixote da região 2.
+- [ ] [Você] O tamanho das três, a aura da Harpia e o pisão do Sátiro.
+- [ ] [Você] A fluidez no celular com várias Harpias na base (20 mil triângulos cada).
+
 ## Loja nova, rastros, polir e festa (28/12/2026)
 - [x] [Claude] Cada pacote entrega o que promete; o Pacote da Região vai da região mais distante para a primeira.
 - [x] [Claude] Festa do Servidor: banner, confete, foto, nome e tempo na tela; soma com o 2x pessoal (3x).

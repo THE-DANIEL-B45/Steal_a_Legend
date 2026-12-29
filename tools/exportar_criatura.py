@@ -133,6 +133,8 @@ def stag_side(side):
 # glow: imagem do brilho, somada à paleta (build/fada/<id>_paleta.png).
 # hides: pivô que some com escala zero -> lugar do modelo onde se esconde (eixos do Blender).
 # fast: outros pivôs que precisam de uma amostra por quadro, como asas batendo.
+# skip: malhas que ficam de fora, como faíscas que só mudam de tamanho.
+# flat: material sem imagem -> cor (0 a 255); ganha uma faixa na paleta (build/fada/<id>_paleta.png).
 # compact: para modelos com muitas peças. Uma linha por peça, e o lugar que não muda sai uma vez só ("at").
 CREATURES = {
     "fada": {
@@ -385,6 +387,54 @@ CREATURES = {
         "fast": [f"{side}_Bird_Wing_{part}" for side in ("Left", "Right") for part in ("Outer", "Inner")],
         "compact": True,
     },
+    "satiro": {
+        "pivots": {
+            "Torso": ("Body", None),
+            **mesh_pivots({
+                "Head": {"Left_Ear": {}, "Right_Ear": {}},
+                "Tail": {},
+                **{f"{side}_Upper_Arm": {f"{side}_Forearm": {f"{side}_Hand": {}}} for side in ("Left", "Right")},
+                **{f"{side}_Thigh": {f"{side}_Shank": {f"{side}_Cannon": {f"{side}_Hoof": {}}}}
+                   for side in ("Left", "Right")},
+            }, "Body"),
+        },
+        "actions": {
+            "1_Parada": ("idle", True, 4),
+            "2_Olhando": ("look", True, 4),
+            "3_Correndo": ("move", True, 1),
+            "4_Ataque": ("attack", False, 1),
+        },
+        "effects": {},
+        "elbows": {},
+        "compact": True,
+    },
+    "harpia": {
+        "pivots": {
+            "Torso": ("Body", None),
+            **mesh_pivots({
+                "Head": {"Hair_Cowlick": {}, "Left_Head_Tuft": {}, "Right_Head_Tuft": {}},
+                "Tail": {},
+                "Hip_Feathers": {},
+                **{f"{side}_Upper_Arm": {f"{side}_Forearm": {f"{side}_Hand": {}}} for side in ("Left", "Right")},
+                **{f"{side}_Thigh": {f"{side}_Shin": {f"{side}_Foot": {}}} for side in ("Left", "Right")},
+            }, "Body"),
+            "Lid_Left": ("EyelidLeft", "Head"),
+            "Lid_Right": ("EyelidRight", "Head"),
+            **{f"Falling_Feather_{i}": (f"Feather{i}", None) for i in (1, 2, 3)},
+        },
+        "actions": {
+            "1_Idle_na_base": ("idle", True, 3),
+            "2_Voando": ("move", True, 1),
+            "3_Atacando": ("attack", False, 1),
+        },
+        "effects": {},
+        "elbows": {},
+        "lids": {f"Lid_{side}": (f"{side}_Eyelid", None, (0, 0.1, 0)) for side in ("Left", "Right")},
+        "hides": {f"Falling_Feather_{i}": (0, 0, 0.62) for i in (1, 2, 3)},
+        "skip": [f"{side}_Wing_Spark_{i}" for side in ("Left", "Right") for i in range(1, 6)],
+        "flat": {"HH_Glow": (176, 92, 255)},
+        "compact": True,
+    },
     "ent_ancestral": {
         "pivots": mesh_pivots(guardian_tree()),
         "actions": {
@@ -576,6 +626,30 @@ def create_palette():
 
 
 os.makedirs(f"{ROOT}/build/fada", exist_ok=True)
+
+
+# A imagem da artista com uma faixa a mais em cima por cor lisa.
+def add_flat_colors(flat):
+    source = next(n.image for m in bpy.data.materials if m.node_tree for n in m.node_tree.nodes
+                  if n.type == "TEX_IMAGE" and n.image)
+    width, height = source.size
+    total = height + STRIP * len(flat)
+    image = bpy.data.images.new(CREATURE + "_paleta", width, total)
+    pixels = list(source.pixels)
+    for color in flat.values():
+        pixels += [*(c / 255 for c in color), 1] * (width * STRIP)
+    image.pixels = pixels
+    image.filepath_raw, image.file_format = f"{ROOT}/build/fada/{CREATURE}_paleta.png", "PNG"
+    image.save()
+    for material in bpy.data.materials:
+        for node in material.node_tree.nodes if material.node_tree else ():
+            if node.type == "TEX_IMAGE" and node.image == source:
+                node.image = image
+    return height / total, {name: (height + STRIP * (i + 0.5)) / total for i, name in enumerate(flat)}
+
+
+STRIP = 8  # altura de cada faixa, em pixels
+FLAT_SCALE, FLAT_ROWS = add_flat_colors(CONFIG["flat"]) if CONFIG.get("flat") else (1, {})
 PALETTE, COLUMNS = create_palette() if CONFIG.get("palette") else (None, {})
 
 
@@ -619,10 +693,25 @@ def paint(mesh):
     mesh.materials.append(PALETTE)
 
 
+# As cores da imagem descem para dar lugar às faixas; as faces de cor lisa vão para a delas.
+def paint_flat(mesh):
+    row = FLAT_ROWS.get(mesh.materials[0].name)
+    layer = mesh.uv_layers[0] if mesh.uv_layers else mesh.uv_layers.new(name="UVMap")
+    for loop in layer.data:
+        loop.uv = (0.5, row) if row else (loop.uv.x, loop.uv.y * FLAT_SCALE)
+    if row:
+        textured = next(m for m in bpy.data.materials if m.node_tree and m.name not in CONFIG["flat"]
+                        and any(n.type == "TEX_IMAGE" for n in m.node_tree.nodes))
+        mesh.materials.clear()
+        mesh.materials.append(textured)
+
+
 def copy_mesh(source, pivot):
     mesh = bpy.data.meshes.new_from_object(source.evaluated_get(graph), depsgraph=graph)
     if PALETTE:
         paint(mesh)
+    if FLAT_ROWS:
+        paint_flat(mesh)
     if source != objects[pivot]:
         mesh.transform(objects[pivot].matrix_world.inverted() @ source.matrix_world)
     return mesh
@@ -675,7 +764,7 @@ for source in list(objects):
     while owner and owner.name not in PIVOTS:
         owner = owner.parent
     # Escala zero: efeitos que só aparecem durante a animação.
-    if source.type != "MESH" or source.hide_render or not owner:
+    if source.type != "MESH" or source.hide_render or not owner or source.name in CONFIG.get("skip", ()):
         continue
     if source.matrix_world.to_scale().x < 0.5 and source.name not in HIDES:
         continue

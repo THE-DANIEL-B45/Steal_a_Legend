@@ -138,16 +138,16 @@ O ninho some a mais de 190 studs da câmera, e a aura a mais de 150.
 
 ## 5. Criaturas (`CreatureConfig`)
 
-Os nomes vêm do GDD. As raridades da região 1 são as do dono (28/12/2026); as das outras são provisórias. Com duas criaturas na mesma raridade, o ovo sorteia meio a meio. Renda mostrada sem modificador e com qualidade Normal.
+Os nomes vêm do GDD. As raridades das regiões 1 e 2 são as do dono (28/12/2026); as das outras são provisórias. Com duas criaturas na mesma raridade, o ovo sorteia meio a meio. Renda mostrada sem modificador e com qualidade Normal.
 
 | Raridade | Região 1 | Renda | Região 2 | Renda | Região 3 | Renda | Região 4 | Renda | Região 5 | Renda | Região 6 | Renda | Região 7 | Renda |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Comum | Fada, Centauro | 10/s | Sátiro | 50/s | Salamandra | 250/s | Peixe Abissal | 1.250/s | Ratatoskr | 6.250/s | Escaravelho Gigante | 31.250/s | Tanuki | 156.250/s |
-| Incomum | Basilisco, Mantícora | 15/s | Harpia | 75/s | Cão Infernal | 375/s | Hipocampo | 1.875/s | Troll | 9.375/s | Gato Sagrado | 46.875/s | Kappa | 234.375/s |
-| Raro | Grifo | 20/s | Cérbero | 100/s | Elemental de Lava | 500/s | Sereia | 2.500/s | Valquíria | 12.500/s | Ammit | 62.500/s | Tengu | 312.500/s |
-| Épico | Pégaso | 35/s | Quimera | 175/s | Ifrit | 875/s | Serpente Marinha | 4.375/s | Gigante de Gelo | 21.875/s | Djinn | 109.375/s | Yuki-onna | 546.875/s |
-| Lendário | Unicórnio | 50/s | Medusa | 250/s | Dragão de Fogo | 1.250/s | Megalodon | 6.250/s | Dragão de Gelo | 31.250/s | Serpente Apep | 156.250/s | Kirin | 781.250/s |
-| Mítico | Fada das Trevas | 80/s | Hidra | 400/s | Fênix | 2.000/s | Leviatã | 10.000/s | Fenrir | 50.000/s | Anúbis | 250.000/s | Kitsune | 1.250.000/s |
+| Incomum | Basilisco, Mantícora | 15/s | Quimera | 75/s | Cão Infernal | 375/s | Hipocampo | 1.875/s | Troll | 9.375/s | Gato Sagrado | 46.875/s | Kappa | 234.375/s |
+| Raro | Grifo | 20/s | Harpia | 100/s | Elemental de Lava | 500/s | Sereia | 2.500/s | Valquíria | 12.500/s | Ammit | 62.500/s | Tengu | 312.500/s |
+| Épico | Pégaso | 35/s | Cérbero | 175/s | Ifrit | 875/s | Serpente Marinha | 4.375/s | Gigante de Gelo | 21.875/s | Djinn | 109.375/s | Yuki-onna | 546.875/s |
+| Lendário | Unicórnio | 50/s | Hidra | 250/s | Dragão de Fogo | 1.250/s | Megalodon | 6.250/s | Dragão de Gelo | 31.250/s | Serpente Apep | 156.250/s | Kirin | 781.250/s |
+| Mítico | Fada das Trevas | 80/s | Medusa | 400/s | Fênix | 2.000/s | Leviatã | 10.000/s | Fenrir | 50.000/s | Anúbis | 250.000/s | Kitsune | 1.250.000/s |
 
 **Criatura que mudou** (`Formulas.replaceCreature`): ao entrar, quem a tinha recebe outra da mesma região, uma raridade acima da antiga, com o mesmo modificador, qualidade e slot. Uma Mítica sobe a qualidade ou, se já for Imaculado, o modificador.
 
@@ -734,6 +734,17 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Tamanho da Fada das Trevas | 2,8 studs por unidade do Blender, 4,3 de altura, como a Fada | [TESTAR] |
 | Fumaça da Fada das Trevas (`particles`) | 9 por segundo, 2 studs, 2 s | [TESTAR] |
 | Ataque da Fada das Trevas (`DarkOrb`) | Tamanho e caminho da bola e da onda vêm da animação; 9 cacos | Arquivo da artista; os cacos são [TESTAR] |
+| Modelo do Sátiro | asset 74066354225573, textura 95901529350652 | Enviado em 28/12/2026 |
+| Tamanho do Sátiro | 1,1 stud por unidade do Blender, 4,7 de altura | [TESTAR] |
+| Ataque do Sátiro (`EarthStomp`) | Anel de terra e torrões aos 0,375 s | [TESTAR] |
+| Modelo da Quimera | asset 105865345463654, textura 77970869089461 | Enviado em 28/12/2026 |
+| Tamanho da Quimera | 0,9 stud por unidade do Blender, 4,5 de altura | [TESTAR] |
+| Ataque da Quimera (`ChimeraSlash`) | 3 riscos verdes aos 0,38 s | [TESTAR] |
+| Modelo da Harpia | asset 100502233637172, textura 82614409061999 | Enviado em 28/12/2026 |
+| Tamanho da Harpia | 2,9 studs por unidade do Blender, 4,6 de altura | [TESTAR] |
+| Altura do voo da Harpia (`flyHeight`) | 1 stud, mais a da animação | [TESTAR] |
+| Aura da Harpia (`particles`) | 14 chamas roxas e 7 faíscas por segundo | Arquivo da artista, feito com partículas [TESTAR] |
+| Ataque da Harpia (`TalonRake`) | 3 riscos por pé, aos 0,27 s e 0,4 s | Tempo e lugar do arquivo da artista |
 | Modelo do Cervo Celestial (`Moonveil_Stag`) | asset 120979958337099, textura 76908177794964 | Enviado em 28/12/2026 |
 | Tamanho do Cervo Celestial | 2,1 studs por unidade do Blender, 6,3 de altura com os chifres; 1,75x nas cenas | [TESTAR] |
 | Ataque do Cervo Celestial (`AntlerCharge`) | Anel verde e folhas aos 0,29 s | [TESTAR] |
@@ -744,7 +755,7 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Parada do Ent Ancestral depois do golpe (`attackSeconds`) | 0,6 s | [TESTAR] Para a animação do golpe terminar |
 | Passada do Ent Ancestral (`GuardianView`) | Ritmo da artista a 28 studs/s, de 0,8x a 1,7x | [TESTAR] |
 | Golpe do Ent Ancestral (`RootSlam`) | Caminho das folhas vem da animação; o anel de terra é nosso | O anel é [TESTAR] |
-| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8; Cervo Celestial 1,4 | [TESTAR] Para o golpe não sair dentro do caixote |
+| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8; Cervo Celestial 1,4; Sátiro e Quimera 0,9; Harpia 0,4 | [TESTAR] Para o golpe não sair dentro do caixote |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 

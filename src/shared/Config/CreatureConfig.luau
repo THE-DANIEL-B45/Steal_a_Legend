@@ -24,11 +24,11 @@ local creatures: { Creature } = {
 	{ id = "fada_das_trevas", name = "Fada das Trevas", regionId = 1, rarity = "Mítico", flies = true },
 
 	{ id = "satiro", name = "Sátiro", regionId = 2, rarity = "Comum" },
-	{ id = "harpia", name = "Harpia", regionId = 2, rarity = "Incomum", flies = true },
-	{ id = "cerbero", name = "Cérbero", regionId = 2, rarity = "Raro" },
-	{ id = "quimera", name = "Quimera", regionId = 2, rarity = "Épico" },
-	{ id = "medusa", name = "Medusa", regionId = 2, rarity = "Lendário" },
-	{ id = "hidra", name = "Hidra", regionId = 2, rarity = "Mítico" },
+	{ id = "quimera", name = "Quimera", regionId = 2, rarity = "Incomum" },
+	{ id = "harpia", name = "Harpia", regionId = 2, rarity = "Raro", flies = true },
+	{ id = "cerbero", name = "Cérbero", regionId = 2, rarity = "Épico" },
+	{ id = "hidra", name = "Hidra", regionId = 2, rarity = "Lendário" },
+	{ id = "medusa", name = "Medusa", regionId = 2, rarity = "Mítico" },
 
 	{ id = "salamandra", name = "Salamandra", regionId = 3, rarity = "Comum" },
 	{ id = "cao_infernal", name = "Cão Infernal", regionId = 3, rarity = "Incomum" },

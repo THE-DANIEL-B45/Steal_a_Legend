@@ -16,6 +16,7 @@ export type Look = {
 	radius: number,
 	gap: number, -- entre um risco e outro
 	thickness: number,
+	tilt: number?, -- graus
 }
 
 local MANTICORA: Look = {
@@ -32,7 +33,7 @@ local CLAWS = 3
 local SEGMENTS = 7
 local TRANSPARENCY = 0.15
 local FROM, TO = math.rad(80), math.rad(-60) -- de cima para baixo, pela frente
-local TILT = CFrame.Angles(0, 0, math.rad(18))
+local TILT = 18
 
 export type Effect = { folder: Folder, segments: { Part } }
 
@@ -71,7 +72,7 @@ function ClawSlash.update(effect: Effect, rig: CreatureRig.Rig, model: Model, ti
 		-- Mais grosso no meio do risco.
 		local thickness = look.thickness * math.sin(math.pi * (segment + 0.5) / SEGMENTS) * (1 - fade * 0.6)
 		local place = CFrame.new(look.center * unit)
-			* TILT
+			* CFrame.Angles(0, 0, math.rad(look.tilt or TILT))
 			* CFrame.new((claw - (CLAWS - 1) / 2) * look.gap * unit, 0, 0)
 			* CFrame.Angles(angle, 0, 0)
 			* CFrame.new(0, 0, -look.radius * unit)

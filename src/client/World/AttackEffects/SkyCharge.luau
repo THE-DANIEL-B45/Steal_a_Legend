@@ -18,6 +18,8 @@ local RING_THICKNESS = 0.12
 export type Look = {
 	ringColor: Color3,
 	ringAt: Vector3, -- na unidade do Blender
+	flat: boolean?, -- anel deitado no chão
+	ringTo: number?, -- raio do anel aberto
 	feathers: FeatherBurst.Look, -- o anel se abre no mesmo instante
 }
 
@@ -58,10 +60,10 @@ function SkyCharge.update(effect: Effect, rig: CreatureRig.Rig, model: Model, ti
 	local progress = (time - look.feathers.at) / RING_SECONDS
 	local visible = progress >= 0 and progress < 1
 	local open = if visible then 1 - (1 - progress) ^ 2 else 0
-	local radius = RING_FROM + (RING_TO - RING_FROM) * open
+	local radius = RING_FROM + ((look.ringTo or RING_TO) - RING_FROM) * open
 	local step = 2 * math.pi / RING_SEGMENTS
 	local thickness = RING_THICKNESS * (1 - open * 0.6) * unit
-	local center = origin * CFrame.new(look.ringAt * unit)
+	local center = origin * CFrame.new(look.ringAt * unit) * CFrame.Angles(if look.flat then math.pi / 2 else 0, 0, 0)
 	for index, part in effect.ring do
 		part.Transparency = if visible then math.max(0.1, progress) else 1
 		part.Size = Vector3.new(2 * math.tan(step / 2) * radius * unit, thickness, thickness)

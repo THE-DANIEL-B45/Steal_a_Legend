@@ -282,20 +282,30 @@ test("com duas criaturas da mesma raridade, o sorteio divide meio a meio", funct
 end)
 
 test("criatura que mudou de raridade vira outra sempre melhor", function()
-	-- Raridades da região 1 antes da lista de dezembro de 2026.
-	local before = { centauro = "Incomum", basilisco = "Raro", grifo = "Épico", pegaso = "Lendário", unicornio = "Mítico" }
-	local expected =
-		{ centauro = "grifo", basilisco = "pegaso", grifo = "unicornio", pegaso = "fada_das_trevas", unicornio = "fada_das_trevas" }
+	-- Raridades de antes das listas de dezembro de 2026, e quem entra no lugar.
+	local before = {
+		{ regionId = 1, id = "centauro", rarity = "Incomum", expected = "grifo" },
+		{ regionId = 1, id = "basilisco", rarity = "Raro", expected = "pegaso" },
+		{ regionId = 1, id = "grifo", rarity = "Épico", expected = "unicornio" },
+		{ regionId = 1, id = "pegaso", rarity = "Lendário", expected = "fada_das_trevas" },
+		{ regionId = 1, id = "unicornio", rarity = "Mítico", expected = "fada_das_trevas" },
+		{ regionId = 2, id = "harpia", rarity = "Incomum", expected = "harpia" },
+		{ regionId = 2, id = "cerbero", rarity = "Raro", expected = "cerbero" },
+		{ regionId = 2, id = "quimera", rarity = "Épico", expected = "hidra" },
+		{ regionId = 2, id = "medusa", rarity = "Lendário", expected = "medusa" },
+		{ regionId = 2, id = "hidra", rarity = "Mítico", expected = "medusa" },
+	}
 	local function income(c)
 		return Formulas.incomePerSecond(c.regionId, c.rarity, c.modifier, c.quality)
 	end
-	for id, rarity in before do
+	for _, case in before do
+		local id, rarity = case.id, case.rarity
 		for _, modifier in EggConfig.modifiers do
 			for _, quality in EggConfig.qualities do
 				local old: any =
-					{ kind = "creature", id = "a", creatureId = id, regionId = 1, rarity = rarity, modifier = modifier.id, quality = quality.id, slot = 2 }
+					{ kind = "creature", id = "a", creatureId = id, regionId = case.regionId, rarity = rarity, modifier = modifier.id, quality = quality.id, slot = 2 }
 				local new = Formulas.replaceCreature(old) :: any
-				assert(new.creatureId == expected[id] and new.id == "a" and new.slot == 2)
+				assert(new.creatureId == case.expected and new.id == "a" and new.slot == 2)
 				local best = rarity == "Mítico" and modifier.id == "Divino" and quality.id == "Imaculado"
 				assert(income(new) > income(old) or best, `{id} {modifier.id} {quality.id} não melhorou`)
 				assert(not Formulas.replaceCreature(new), "a nova não pode mudar de novo")
