@@ -113,3 +113,30 @@ def ground(objects, name, step=3):
     N = int(bpy.data.actions[name].frame_end)
     low = lowest(objects, range(1, N + 1, step))
     return min((min(v), objects[v.index(min(v))], f) for f, v in low.items())
+
+
+def heading(yaw, pitch=0.):
+    """direction in space: yaw 0 = straight back (+Y), 90 = creature's left; pitch 90 = up"""
+    y, q = math.radians(yaw), math.radians(pitch)
+    return V((math.sin(y) * math.cos(q), math.cos(y) * math.cos(q), math.sin(q)))
+
+
+def frame(d, up=(0, 0, 1)):
+    d = V(d).normalized()
+    s = d.cross(V(up)).normalized()
+    return Matrix((s, d, s.cross(d))).transposed()
+
+
+def rest_dirs(names, tip):
+    """direction of each piece of a chain in the rest pose; tip: where the last one ends"""
+    q = [AT[n] for n in names] + [V(tip)]
+    return [(b - a).normalized() for a, b in zip(q, q[1:])]
+
+
+def aim(p, names, rest, dirs, base=None):
+    """points every piece of a chain along dirs (in the space of the chain's parent, or of the world when base is its rotation)"""
+    old = base or ID
+    for n, a, b in zip(names, rest, dirs):
+        new = frame(b) @ frame(a).transposed()
+        p.turn(n, old.transposed() @ new)
+        old = new

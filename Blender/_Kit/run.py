@@ -22,6 +22,12 @@ CREATURES = {
                        studio=dict(TARGET=(0, 1.9, 2.8), WIDE=13.4, WORLD=.55, HERO_AZ=42, HERO_UP=.14)),
     'khalko': dict(folder=r'_Region3\Khalkotauroi', build='build_khalkotauroi.py', animate='animate_khalkotauroi.py', name='Khalkotauroi', idle='1_Khalkotauroi_Idle',
                    studio=dict(TARGET=(0, 1.75, 2.9), WIDE=14.6, WORLD=.55, HERO_AZ=40, HERO_UP=.14)),
+    'abyssal': dict(folder=r'_Region4\Aquatic Dragon', build='build_abyssal_night_dragon.py', animate='animate_abyssal_night_dragon.py', name='Abyssal_Night_Dragon', idle='1_Abyssal_Night_Dragon_Idle',
+                    studio=dict(TARGET=(.3, 1.0, 2.8), WIDE=9.4, WORLD=.75, HERO_AZ=36, HERO_UP=.20)),
+    'hippocampus': dict(folder=r'_Region4\Hippocampus', build='build_hippocampus.py', animate='animate_hippocampus.py', name='Hippocampus', idle='1_Hippocampus_Idle',
+                        studio=dict(TARGET=(0, 1.9, 2.8), WIDE=11.8, WORLD=.6, HERO_AZ=42, HERO_UP=.12)),
+    'leviathan': dict(folder=r'_Region4\Leviathan', build='build_abyssal_leviathan.py', animate='animate_abyssal_leviathan.py', name='Abyssal_Leviathan', idle='1_Abyssal_Leviathan_Idle',
+                      studio=dict(TARGET=(0, 1.0, 3.7), WIDE=10.6, WORLD=.65, HERO_AZ=42, HERO_UP=.10)),
 }
 
 

@@ -360,3 +360,76 @@ def fire_ring(part, c, r, h, n, col='blaze', w=.2, out=.35, v0=1., v1=.1, turn=0
         b = V(c) + o * r
         feather(part, b, b + o * out * g + V((-o.y, o.x, 0)) * R.uniform(-.2, .2) * g + V((0, 0, g)), w * R.uniform(.85, 1.15), w * .35, o, col, v0, v1, R.choice((-.12, .1)), R.uniform(-.1, .1), .18,
                 shape=((0, .7), (.2, 1), (.45, .8), (.7, .46), (.88, .18)))
+
+
+LEAF = ((0, .30), (.14, .62), (.32, .92), (.40, .78), (.58, .88), (.66, .66), (.82, .46), (.92, .22))
+
+
+def leaf(part, root, tip, w, th, nrm, col, vals=(.12, .60, 1.), bend=0., side=0., edge=.22, shape=LEAF, fade=.15):
+    """fin or petal with a coloured rim: gradient vals at the rib, just before the rim and on the rim. shape: (place, half width);
+    dips in it make the notches. bend curves it along nrm, side along its width"""
+    root, tip = V(root), V(tip)
+    d = tip - root
+    L = d.length
+    t = d / L
+    n = V(nrm)
+    n = n - t * n.dot(t)
+    n = n.normalized() if n.length > 1e-4 else t.orthogonal().normalized()
+    s = t.cross(n)
+    v, val = [], []
+    for x, q in shape:
+        c = root + d * x + n * bend * sin(pi * x) * L + s * side * sin(pi * x) * L
+        i = max(q - edge, q * .45)
+        h = th * (1 - .6 * x)
+        a, b, r = vals[0] + fade * x, vals[1], vals[2] if x > .02 else vals[1]
+        for y, z, g in ((q, 0, r), (i, .45, b), (0, 1, a), (-i, .45, b), (-q, 0, r), (-i, -.45, b), (0, -1, a), (i, -.45, b)):
+            v.append(c + s * w * y + n * h * z)
+            val.append(g)
+    v.append(tip)
+    val.append(vals[2])
+    m = len(shape)
+    f = [[i * 8 + k, i * 8 + (k + 1) % 8, i * 8 + 8 + (k + 1) % 8, i * 8 + 8 + k] for i in range(m - 1) for k in range(8)]
+    f += [[(m - 1) * 8 + k, (m - 1) * 8 + (k + 1) % 8, m * 8] for k in range(8)] + [list(range(8))]
+    part.solid(v, f, (col, dict(enumerate(val))))
+
+
+def dot(part, target, p, d, rx, ry, col, up=(0, 0, 1), n=6, lift=.02, sink=.05):
+    """small glowing spot on the surface of target, where a line from p along d meets it"""
+    c, nn = ray(target, p, d)
+    if c:
+        disc(part, c + nn * lift, nn, rx, ry, col, lift + sink, V(up), n)
+
+
+def ball(part, c, r, col, n=8, m=5):
+    """low sphere"""
+    r = r if hasattr(r, '__len__') else (r, r, r)
+    rr = [[V(c) + V((cos(2 * pi * k / n) * sin(pi * a) * r[0], sin(2 * pi * k / n) * sin(pi * a) * r[1], -cos(pi * a) * r[2])) for k in range(n)] for a in [(i + .35) / (m - .3) for i in range(m)]]
+    loft(part, rr, col)
+
+
+SOFT = ((0, .34), (.18, .78), (.42, 1), (.66, .80), (.86, .42))
+
+
+def lock(part, pts, w, th, col, v0=0., v1=1., up=(0, 0, 1), n=6, shape=((0, .55), (.16, .90), (.34, 1), (.50, .92), (.64, .76), (.76, .56), (.86, .37), (.94, .19), (1, .03))):
+    """flowing lock of hair along points: wide, flat, pointed. col: gradient name (v0 at the root, v1 at the tip) or a colour function"""
+    c = Curve(pts, up, 6)
+    rows = [(x, th * (.4 + .6 * q), w * q) for x, q in shape]
+    tube(part, c, rows, rows_grad(col, [v0 + (v1 - v0) * x for x, _ in shape], n) if isinstance(col, str) else col, n)
+    return Skin(c, rows)
+
+
+def stripe(part, skin, path, w, col, th=.05, n=4):
+    """painted mark that follows a skin: path = [(x, degrees)], pointed at both ends"""
+    q = [skin.at(x, a) for x, a in path]
+    c = Curve([p + nn * .012 for p, nn, _ in q], q[0][1], 5)
+    tube(part, c, [(x, th * k, w * k) for x, k in ((0, .1), (.2, .75), (.5, 1), (.8, .6), (1, .06))], col, n)
+
+
+def eye(part, lid, c, d, r, s, slant, layers, lidcol, up=(0, 0, 1), back=.25, lift=.03, step=.016):
+    """layers: (size, colour, shift right, shift up) or (size, colour, shift right, shift up, (rx, ry)); r = (rx, ry). The lid is a separate part, hidden until it blinks"""
+    z = lift
+    for i, (k, col, u, v, *o) in enumerate(layers):
+        rx, ry = o[0] if o else r
+        flatdisc(part, c, d, [(x + u, y + v) for x, y in almond(rx * k, ry * k, slant if not o else 0, 12, .3, -s)], z, back if i == 0 else .04, col, up)
+        z += step
+    flatdisc(lid, c, d, almond(r[0] * layers[0][0] * .97, r[1] * layers[0][0] * .97, slant, 12, .3, -s), z + .01, .03, lidcol, up)
