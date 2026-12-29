@@ -1,0 +1,586 @@
+################################################################################
+# TENGU — COMPLETE ANIMATION PRODUCTION
+# ROBLOX GAME CHARACTER
+# IDLE + RUN + ATTACK
+################################################################################
+
+## GOAL
+
+Create THREE complete, polished and game-ready animations for the existing Tengu 3D character.
+
+Use the existing Blender model and its animation-ready humanoid rig.
+
+Preserve the character's existing identity, proportions, colors, clothing, facial features, wings and accessories.
+
+Create the following animations:
+
+1. Tengu_Idle
+2. Tengu_Run
+3. Tengu_Attack
+
+The character is a small Japanese Tengu martial arts master.
+
+All animations must communicate agility, discipline, confidence and combat experience.
+
+The animation style should resemble a stylized cartoon martial arts character.
+
+Use exaggerated but controlled movements appropriate for a Roblox game.
+
+################################################################################
+## 1. GENERAL ANIMATION STYLE
+################################################################################
+
+The Tengu should move like an extremely skilled martial arts master.
+
+Use:
+- Fast and precise movements.
+- Controlled body rotations.
+- Martial arts stances.
+- Balance and weight shifting.
+- Clear anticipation.
+- Fast acceleration.
+- Natural follow-through.
+- Expressive arm and leg movements.
+
+Avoid robotic movement.
+
+Preserve the character's compact body proportions.
+
+The long nose, white mustache, beard, eyebrows and headpiece must remain correctly attached to the head during every movement.
+
+The clothing should follow the body naturally without excessive deformation.
+
+The wings should remain folded behind the character during all three animations, with only subtle secondary movement.
+
+Use a consistent frame rate of 30 FPS.
+
+Create three independent Blender Actions.
+
+################################################################################
+## 2. ANIMATION ONE — IDLE
+## ACTION NAME: Tengu_Idle
+################################################################################
+
+DURATION: Approximately 3 seconds.
+
+LOOP: YES.
+
+PURPOSE:
+
+Create a recognizable martial arts idle stance.
+
+The Tengu should look like an experienced master practicing his balance and combat technique.
+
+Instead of standing normally, he balances on ONE LEG.
+
+His other leg remains lifted and bent at the knee.
+
+Both arms perform slow, continuous circular martial arts movements.
+
+The pose should resemble a traditional one-legged crane-inspired martial arts stance.
+
+### STARTING POSE — ONE-LEG BALANCE
+
+The character starts in the following position:
+
+- One foot firmly planted on the ground.
+- The opposite knee raised.
+- The raised lower leg slightly folded.
+- Torso upright.
+- Body slightly tilted to maintain balance.
+- Head facing forward.
+- Eyes narrowed with a serious expression.
+
+Choose the left leg as the supporting leg.
+
+Keep the right leg lifted throughout the loop.
+
+Do not alternate the supporting leg during this idle animation.
+
+The character must visibly maintain balance on one foot.
+
+### ARM MOVEMENT — MARTIAL ARTS CIRCLES
+
+Both hands perform continuous circular movements in front of the chest and torso.
+
+The movement should resemble a controlled karate or traditional martial arts guard exercise.
+
+Sequence:
+
+1. Both hands start in a defensive position.
+2. The right hand slowly moves in a circular arc.
+3. The left hand follows with a complementary circular movement.
+4. Both hands briefly pass through a controlled central guard position.
+5. The circular pattern continues smoothly.
+
+The hands should never look like they are randomly waving.
+
+The movements must be deliberate, controlled and disciplined.
+
+Keep the elbows slightly bent.
+
+Do not let the arms intersect the body.
+
+### BODY AND BALANCE
+
+The Tengu should make small natural balance corrections.
+
+Add:
+- Very subtle hip movement.
+- Small torso adjustments.
+- Controlled ankle stabilization.
+- Slight head movement.
+- Small shifts in the raised knee.
+
+The supporting foot must remain planted.
+
+Do not allow the character to slide across the ground.
+
+### FACIAL EXPRESSION
+
+Maintain the characteristic angry-looking eyebrows.
+
+The Tengu should look focused, proud and serious.
+
+It should occasionally turn its head slightly to one side and return to center.
+
+Do not make the character smile or completely change its expression.
+
+### WINGS AND CLOTHING
+
+The wings stay folded.
+
+The clothing and white cords may have very subtle secondary movement.
+
+The headpiece must remain securely attached.
+
+### LOOP REQUIREMENT
+
+The animation must loop seamlessly.
+
+The final frame must match the first frame in:
+
+- Supporting leg.
+- Raised leg position.
+- Body orientation.
+- Head orientation.
+- Arm positions.
+- Circular movement phase.
+
+No sudden changes or visible animation jumps.
+
+################################################################################
+## 3. ANIMATION TWO — RUN
+## ACTION NAME: Tengu_Run
+################################################################################
+
+DURATION: Approximately 0.8 seconds.
+
+LOOP: YES.
+
+PURPOSE:
+
+Create an agile, fast and disciplined running animation.
+
+The Tengu should run like a skilled martial arts fighter.
+
+Unlike the Kappa, he should not have an exaggerated bouncing or jumping movement.
+
+His running style must communicate agility, speed and precision.
+
+### MAIN RUNNING MOVEMENT
+
+Create a fast alternating running cycle.
+
+The character should:
+
+- Lean slightly forward.
+- Keep the torso compact.
+- Perform quick alternating steps.
+- Bend the knees naturally.
+- Push off the ground efficiently.
+- Maintain an agile center of gravity.
+
+The steps should be relatively short and fast.
+
+Avoid long, exaggerated strides.
+
+### ARMS — FIGHTING RUN
+
+The arms should move with controlled martial arts-like coordination.
+
+Keep the elbows bent.
+
+The hands should remain relatively close to the body.
+
+The arms should alternate naturally while preserving the impression that the Tengu is ready to defend himself.
+
+Do not make the arms swing excessively like a normal human running animation.
+
+### LEGS AND FEET
+
+Create clearly defined alternating foot contacts.
+
+Each leg should:
+- Lift from the ground.
+- Move forward.
+- Contact the ground.
+- Push backward.
+- Recover into the next step.
+
+The wooden sandals must remain properly attached to the feet.
+
+Avoid foot sliding and incorrect sandal rotations.
+
+### BODY AND HEAD
+
+The torso should lean slightly forward.
+
+The head should remain relatively stable and focused.
+
+The long nose and mustache must not wobble excessively.
+
+Use a small amount of natural vertical movement.
+
+Keep the angry eyebrows and determined expression.
+
+### WINGS AND CLOTHING
+
+The brown wings remain folded against the back.
+
+Add a tiny amount of secondary movement if necessary.
+
+The vest, belt, trousers and white cords should react naturally to the running movement.
+
+The headpiece must remain attached.
+
+### LOOP REQUIREMENT
+
+Create a seamless repeated running cycle.
+
+The final frame must match the initial frame.
+
+Keep the horizontal root position fixed.
+
+This must be an in-place running animation.
+
+Roblox will handle the actual forward character movement.
+
+################################################################################
+## 4. ANIMATION THREE — ATTACK
+## ACTION NAME: Tengu_Attack
+################################################################################
+
+MAXIMUM DURATION: 0.75 SECONDS.
+
+TARGET DURATION: 0.70 SECONDS.
+
+FRAME RATE: 30 FPS.
+
+FRAME RANGE: 0–21.
+
+LOOP: NO.
+
+PURPOSE:
+
+Create one powerful, quick and precise karate attack.
+
+The Tengu should perform a small pivoting movement, rotate its body slightly and deliver one strong straight karate punch toward the front.
+
+The attack should be quick, decisive and visually readable.
+
+The character should look like an experienced martial arts master executing a technique with perfect timing.
+
+IMPORTANT:
+
+This is ONE attack.
+
+Do not create multiple punches, kicks, combinations or repeated movements.
+
+################################################################################
+## ATTACK SEQUENCE
+################################################################################
+
+### PHASE 1 — ANTICIPATION AND PIVOT
+TIME: 0.00–0.10 SECONDS
+
+The Tengu prepares for the strike.
+
+Movement:
+
+1. The character slightly bends its knees.
+2. The hips begin rotating.
+3. The torso turns approximately 35–45 degrees.
+4. One foot performs a quick pivot on the ground.
+5. The right arm pulls backward into a compact striking position.
+6. The left arm moves forward into a defensive guard.
+
+The character should look ready to unleash a powerful punch.
+
+The rotation must be quick and controlled.
+
+Do not perform a complete spin.
+
+This is a short martial arts pivot, not a full-body rotation.
+
+### PHASE 2 — KARATE STRIKE
+TIME: 0.10–0.30 SECONDS
+
+The Tengu rapidly extends its RIGHT ARM forward.
+
+Create one strong straight karate punch, inspired by a traditional oi-zuki / straight punch technique.
+
+Movement:
+
+- The hips rotate toward the opponent.
+- The torso follows the rotation.
+- The right shoulder moves forward.
+- The right elbow extends.
+- The fist travels in a straight path.
+- The body weight shifts toward the striking direction.
+
+The movement must be fast, sharp and powerful.
+
+The LEFT HAND remains near the chest in a defensive guard position.
+
+The character's feet remain grounded during the strike, using the pivot to transfer body weight.
+
+### IMPACT EVENT
+
+At the exact moment when the fist reaches full extension, create the animation event:
+
+KarateStrike
+
+This event should occur approximately at 0.30 seconds.
+
+The punch should have a clearly readable final contact pose.
+
+Add a subtle short motion streak or impact accent around the fist if the game uses visual attack effects.
+
+Do not add magical energy, fire, lightning or excessive particles.
+
+The power must come from the physical movement itself.
+
+### PHASE 3 — FOLLOW-THROUGH
+TIME: 0.30–0.48 SECONDS
+
+After the punch reaches full extension:
+
+- Hold the striking position briefly.
+- Allow a very small natural follow-through.
+- Keep the torso rotated.
+- Keep the opposite hand protecting the body.
+
+The movement should feel powerful without exaggerating the arm extension.
+
+### PHASE 4 — RECOVERY
+TIME: 0.48–0.70 SECONDS
+
+The Tengu quickly recovers.
+
+Movement:
+
+1. The striking arm retracts.
+2. The torso returns toward its original orientation.
+3. The hips recover.
+4. The feet stabilize.
+5. Both hands return to a defensive martial arts stance.
+6. The character finishes with a controlled, balanced posture.
+
+The character should look ready for another attack.
+
+The long nose, mustache, beard and headpiece must not intersect or detach during the movement.
+
+The final pose should be a neutral-ready martial arts guard, suitable for transitioning back into idle.
+
+################################################################################
+## 5. ATTACK ANIMATION CONSTRAINTS
+################################################################################
+
+The attack MUST:
+
+- Contain exactly one main punch.
+- Include a short body pivot before the strike.
+- Show clear rotation of hips and torso.
+- Use one decisive arm extension.
+- Keep the other hand in a defensive position.
+- Include a readable impact moment.
+- Recover quickly.
+- Finish within 0.70 seconds.
+
+Do not exceed 0.75 seconds under any circumstances.
+
+Do not add:
+- Kicks.
+- Multiple punches.
+- Spinning attacks.
+- Weapon attacks.
+- Large jumps.
+- Full-body spins.
+- Complex combos.
+
+The character must remain recognizable throughout the animation.
+
+################################################################################
+## 6. RIG REQUIREMENTS
+################################################################################
+
+Use the existing character rig.
+
+Preserve:
+
+- Root.
+- Hips.
+- Spine.
+- Chest.
+- Head.
+- Left and right shoulders.
+- Upper arms.
+- Forearms.
+- Hands.
+- Fingers or simplified fist controls.
+- Thighs.
+- Shins.
+- Feet.
+- Wing controls.
+
+Make sure that:
+
+- The Tengu can balance on one leg.
+- The raised leg can maintain its lifted position.
+- The arms can make circular movements independently.
+- The hips can rotate during the attack.
+- The torso can rotate smoothly.
+- The right fist can extend rapidly.
+- The left arm can maintain a defensive guard.
+- The wings remain folded.
+- The clothing does not clip excessively.
+
+Use IK where appropriate for the planted foot and lifted leg.
+
+Bake all necessary constraints into exportable animation bones before Roblox export.
+
+################################################################################
+## 7. TECHNICAL ANIMATION SETTINGS
+################################################################################
+
+Create exactly three separate Blender Actions:
+
+Tengu_Idle
+Tengu_Run
+Tengu_Attack
+
+### IDLE
+
+- Approximately 3 seconds.
+- Seamless loop.
+- One-leg balance.
+- Continuous circular hand movements.
+- Controlled body stabilization.
+- Focused expression.
+
+### RUN
+
+- Approximately 0.8 seconds.
+- Seamless loop.
+- Fast agile running.
+- Alternating steps.
+- Arms in martial arts guard.
+- In-place movement.
+
+### ATTACK
+
+- Approximately 0.70 seconds.
+- Non-looping.
+- One short pivot.
+- One right-hand karate punch.
+- One impact event.
+- Quick recovery.
+
+Use 30 FPS.
+
+The attack animation must use a frame range equivalent to approximately 0.70 seconds and must never exceed the 0.75-second maximum.
+
+Use smooth and controlled interpolation, with sharp acceleration during the punch.
+
+Avoid robotic linear transitions.
+
+################################################################################
+## 8. ROBLOX EXPORT REQUIREMENTS
+################################################################################
+
+Prepare all three animations for Roblox.
+
+Preserve the humanoid rig and bone relationships.
+
+Export the animations using a Roblox-compatible workflow.
+
+Use in-place movement for the running animation.
+
+Ensure the idle balance pose remains stable.
+
+Create the animation event:
+
+KarateStrike
+
+If Roblox Studio is available, configure the event marker so the gameplay system can detect the exact moment of impact.
+
+Otherwise, document its exact frame and time for later implementation.
+
+Deliver:
+
+- Organized Blender project.
+- Tengu_Idle animation.
+- Tengu_Run animation.
+- Tengu_Attack animation.
+- Individual animation exports.
+- Frame ranges and event marker documentation.
+- Roblox implementation notes.
+
+Do not claim that Roblox compatibility has been tested unless an actual import test has been performed.
+
+################################################################################
+## 9. FINAL QUALITY CHECK
+################################################################################
+
+### IDLE
+
+- Does the character balance on one leg?
+- Is the other knee visibly lifted?
+- Do both hands make controlled circular martial arts movements?
+- Does the character maintain its stern expression?
+- Is the loop seamless?
+
+### RUN
+
+- Does the character run quickly and agilely?
+- Are the steps short and controlled?
+- Are the arms coordinated with the legs?
+- Does the character maintain a martial arts identity?
+- Is the loop seamless?
+
+### ATTACK
+
+- Does the character make a small pivot?
+- Does the torso rotate?
+- Is there exactly one karate punch?
+- Does the right hand extend forward clearly?
+- Is the left hand protecting the body?
+- Does the animation finish within 0.75 seconds?
+- Does the character recover correctly?
+
+Perform one focused correction pass.
+
+################################################################################
+## FINAL OUTPUT
+################################################################################
+
+Deliver all three animations as part of this single animation-production task.
+
+The final Tengu must feel like a highly skilled little martial arts master.
+
+Its movements should be agile, disciplined, precise and satisfying for a Roblox game.
+
+Do not redesign the character or introduce movements that contradict the requested concept.
+
+Do not claim that files were saved, exported or tested unless the corresponding operation was actually completed.

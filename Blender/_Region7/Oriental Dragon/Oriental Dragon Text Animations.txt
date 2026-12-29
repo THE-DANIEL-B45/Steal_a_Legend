@@ -1,0 +1,674 @@
+################################################################################
+# ORIENTAL SERPENT DRAGON — COMPLETE ANIMATION PRODUCTION
+# ROBLOX GAME CREATURE
+# IDLE + RUN + ATTACK
+################################################################################
+
+## GOAL
+
+Create THREE complete, polished and game-ready animations for the existing oriental serpentine dragon.
+
+Use the existing Blender model and its animation-ready serpentine rig.
+
+Preserve:
+- Long serpentine body.
+- White dragon head.
+- Long curved horns.
+- Golden-yellow eyes.
+- Red eye accents.
+- White beard.
+- Long white whiskers.
+- Turquoise and emerald scales.
+- Ivory segmented belly.
+- Red, orange and golden decorations.
+- Four short dark clawed limbs.
+- Long flowing tail.
+- Floating smoke and flame effects.
+
+Create exactly three animations:
+
+1. OrientalDragon_Idle
+2. OrientalDragon_Run
+3. OrientalDragon_Attack
+
+The character is a majestic, ancient and threatening floating oriental dragon.
+
+Its movement must feel fluid, supernatural and serpentine.
+
+################################################################################
+## 1. GENERAL ANIMATION STYLE
+################################################################################
+
+The creature must move like a Chinese-style flying serpent.
+
+It does not run on the ground.
+
+Its locomotion happens entirely through floating body undulation.
+
+Use:
+- Smooth serpentine curves.
+- Continuous body movement.
+- Controlled rotations.
+- Natural head stabilization.
+- Delayed tail movement.
+- Independent whisker motion.
+- Flowing smoke and energy effects.
+
+The character should never feel like a rigid segmented object.
+
+Its entire body must behave as one connected living creature.
+
+Use 30 FPS.
+
+Create three independent Blender Actions.
+
+################################################################################
+## 2. ANIMATION ONE — IDLE
+## ACTION NAME: OrientalDragon_Idle
+################################################################################
+
+DURATION: Approximately 4 seconds.
+
+LOOP: YES.
+
+PURPOSE:
+
+The dragon remains floating in the air in an elegant spiral shape.
+
+Its body gently rotates and undulates as if continuously suspended by supernatural energy.
+
+The head moves independently, rising and lowering while looking from one side to the other.
+
+Its whiskers, beard, tail, smoke and flame details must remain in constant subtle motion.
+
+### MAIN BODY MOVEMENT — FLOATING SPIRAL
+
+Start with the creature forming a broad vertical S-shaped coil.
+
+The body must make a gentle continuous spiral movement.
+
+Movement sequence:
+
+1. The body begins in a stable floating coil.
+2. The middle section slowly shifts sideways.
+3. The rear section follows with a small delay.
+4. The overall coil rotates and changes curvature slightly.
+5. The body gently returns toward its initial configuration.
+6. The cycle repeats.
+
+The movement must feel continuous and organic.
+
+Do not make the dragon perform a complete uncontrolled spin.
+
+Use a small, elegant rotating and undulating motion.
+
+The body should appear to float without gravity.
+
+### HEAD MOVEMENT
+
+The head has independent movement.
+
+It should:
+- Slowly rise.
+- Lower slightly.
+- Look toward the left.
+- Return to the center.
+- Look toward the right.
+- Return naturally.
+
+Use controlled neck articulation.
+
+The golden eyes should remain threatening and focused.
+
+Keep the mouth closed during idle.
+
+### WHISKERS AND BEARD
+
+The long white whiskers must float continuously.
+
+Use gentle curved movements.
+
+The whisker tips should move slightly more than their bases.
+
+The white beard and facial hair should follow the head with delayed movement.
+
+The hair must never become rigid.
+
+### FOUR CLAWED LIMBS
+
+The four short limbs should remain relaxed and slightly suspended.
+
+Add minimal secondary movement.
+
+They must follow the body curvature naturally.
+
+Do not animate them as walking legs.
+
+### TAIL MOVEMENT
+
+The tail should follow the main body undulation.
+
+Its tip should move with delayed follow-through.
+
+The tail should remain flexible.
+
+### SMOKE AND FLAME EFFECTS
+
+The dragon is surrounded by continuous stylized smoke and flowing energy.
+
+Use cel-shaded smoke shapes in:
+- Ivory white.
+- Pale cream.
+- Pearl gray.
+
+Use energy ribbons in:
+- Coral red.
+- Orange.
+- Golden yellow.
+- Turquoise.
+
+The smoke should drift from one side to another around the creature.
+
+The flame ribbons should move smoothly along the body's silhouette.
+
+Create a gentle variation in their direction and curvature.
+
+The effects must remain independent and must not cover the head or main body.
+
+### LOOP REQUIREMENT
+
+The idle animation must loop seamlessly.
+
+The body coil must return to its original configuration.
+
+The head movement must align with the loop.
+
+The smoke and flame effects must continue smoothly without abrupt resets.
+
+################################################################################
+## 3. ANIMATION TWO — RUN
+## ACTION NAME: OrientalDragon_Run
+################################################################################
+
+DURATION: Approximately 1.1 seconds.
+
+LOOP: YES.
+
+PURPOSE:
+
+The dragon moves forward through the air as if swimming.
+
+It must look like an oriental serpent swimming through an invisible current.
+
+There must be no conventional ground-running animation.
+
+The body must continuously undulate while the creature floats forward.
+
+### MAIN MOVEMENT — AIR SWIMMING
+
+Create a repeating serpentine locomotion cycle.
+
+Movement:
+
+1. The head leads the movement.
+2. The neck bends gently from side to side.
+3. The middle body follows the neck movement.
+4. The rear body follows with a slight delay.
+5. The tail sweeps smoothly behind.
+6. The entire motion repeats continuously.
+
+The body wave should travel from the head toward the tail.
+
+Use an organic traveling wave rather than rotating every bone randomly.
+
+Create a recognizable swimming motion.
+
+### BODY UNDULATION
+
+The dragon should form continuous S-curves.
+
+The bends must travel along the full length of the body.
+
+The middle sections should have slightly smaller movements.
+
+The tail should have the largest delayed sweep.
+
+The body must remain smooth and connected.
+
+### HEAD AND NECK
+
+Keep the head oriented generally forward.
+
+The neck should absorb some of the body movement to stabilize the head.
+
+The eyes should look focused in the direction of travel.
+
+Keep the mouth closed.
+
+The horns, beard and whiskers should remain attached.
+
+### LIMB MOVEMENT
+
+The four small dark clawed limbs should trail naturally along the floating body.
+
+Add subtle paddling or tucked movements.
+
+They must not move like conventional running legs.
+
+Maintain their characteristic dark claws.
+
+### MANE, BEARD AND WHISKERS
+
+The white beard and whiskers must trail gently behind.
+
+The tips should follow the direction of motion.
+
+The head ornaments and flowing hair should also react to the movement.
+
+### SMOKE AND ENERGY TRAILS
+
+The effects become more dynamic during the running animation.
+
+The smoke should trail behind the dragon.
+
+The colored energy ribbons should flow along the outer curves of the body.
+
+Create:
+- White and cream smoke trails.
+- Red and orange ornamental flames.
+- Golden curved energy accents.
+- Small turquoise streaks.
+
+The effects should communicate speed and supernatural movement.
+
+Do not obscure the body.
+
+### LOOP REQUIREMENT
+
+The running animation must form a seamless continuous cycle.
+
+The traveling wave must continue naturally across the final and initial frames.
+
+Keep the animation in place horizontally.
+
+Roblox will control actual movement through the world.
+
+################################################################################
+## 4. ANIMATION THREE — ATTACK
+## ACTION NAME: OrientalDragon_Attack
+################################################################################
+
+TARGET DURATION: Approximately 0.75 seconds.
+
+LOOP: NO.
+
+FRAME RATE: 60 FPS.
+
+TARGET FRAME RANGE: 1–45.
+
+PURPOSE:
+
+Create a powerful body-whip attack.
+
+The dragon uses its own long serpentine body as a whip.
+
+It coils the body to build tension and then rapidly snaps the middle and rear sections toward the target.
+
+The body must behave like one continuous flexible whip.
+
+The attack should be fast, powerful and visually satisfying.
+
+There must be ONE main body strike.
+
+Do not add fire breathing or additional attacks.
+
+################################################################################
+## ATTACK SEQUENCE
+################################################################################
+
+### PHASE 1 — COILING AND ANTICIPATION
+TIME: 0.00–0.15 SECONDS
+
+The dragon prepares to attack.
+
+Movement:
+
+1. The head turns slightly toward the target.
+2. The front body bends backward.
+3. The middle body contracts into a tighter S-curve.
+4. The rear body and tail move into a loaded position.
+5. The four limbs move slightly closer to the body.
+
+The entire creature should appear to accumulate physical tension.
+
+Keep the head relatively stable.
+
+The body should clearly communicate that a powerful strike is about to happen.
+
+### PHASE 2 — WHIP STRIKE
+TIME: 0.15–0.43 SECONDS
+
+This is the most important phase.
+
+The dragon rapidly releases the stored body movement.
+
+The middle and rear sections accelerate in sequence.
+
+The movement should travel through the body like a real whip.
+
+Sequence:
+
+1. The neck initiates the motion.
+2. The central body rapidly straightens and redirects.
+3. The rear segments accelerate.
+4. The tail performs a powerful sweeping motion.
+5. The final tail section reaches the target area.
+
+The head should act as a counterbalance.
+
+The dragon must not simply rotate its whole body as one rigid object.
+
+The body must visibly bend and snap through a continuous wave.
+
+The strike should be directed toward the front or slightly to one side, using the complete body as the attack instrument.
+
+### PHASE 3 — IMPACT
+TIME: APPROXIMATELY 0.43–0.48 SECONDS
+
+At the exact contact moment, trigger the event:
+
+WhipImpact
+
+The impact effect must be colorful and immediately readable.
+
+Create:
+- A radial burst of red, orange and golden-yellow energy.
+- A cloud of pale cream smoke.
+- Small turquoise particles.
+- Curved decorative energy ribbons.
+- A quick outward shockwave.
+
+The impact effect should resemble the reference's ornamental flame and cloud patterns.
+
+Do not use a conventional explosion with realistic debris.
+
+Keep the effect stylized and suitable for Roblox gameplay.
+
+The effect must originate from the actual striking region of the body or tail.
+
+Create the attachment:
+
+WhipImpactOrigin
+
+Position it at the contact point of the striking body segment.
+
+### PHASE 4 — FOLLOW-THROUGH
+TIME: 0.48–0.62 SECONDS
+
+After impact, the striking body sections overshoot slightly.
+
+The tail and rear body follow through naturally.
+
+The body should begin returning toward a relaxed serpentine configuration.
+
+The head and neck counterbalance the motion.
+
+The whiskers and beard continue moving with delayed follow-through.
+
+The smoke and energy briefly expand and dissipate.
+
+### PHASE 5 — RECOVERY
+TIME: 0.62–0.75 SECONDS
+
+The dragon returns to its original floating S-shaped pose.
+
+The tail stabilizes.
+
+The four limbs settle into their natural suspended position.
+
+The head returns to a neutral threatening gaze.
+
+The character must finish in a pose suitable for transitioning back to idle.
+
+################################################################################
+## 5. ATTACK CONSTRAINTS
+################################################################################
+
+IMPORTANT:
+
+The body itself must create the attack.
+
+Do not add:
+- Weapons.
+- Fire breath.
+- Claw attacks.
+- Wing attacks.
+- Multiple strikes.
+- A full uncontrolled spin.
+
+The attack must contain:
+
+1. One clear anticipation coil.
+2. One powerful whip-like body snap.
+3. One impact.
+4. One recovery.
+
+The dragon must remain a single connected creature.
+
+Avoid body mesh intersections and visible bone breaks.
+
+The tail must accelerate more strongly than the body base.
+
+The head must remain recognizable and must not disappear behind the body.
+
+################################################################################
+## 6. RIG AND DEFORMATION REQUIREMENTS
+################################################################################
+
+Use the existing serpentine skeleton.
+
+Preserve:
+
+- OrientalDragon_Root.
+- Spine_01 through Spine_16.
+- Neck controls.
+- Head.
+- Jaw.
+- Four clawed limbs.
+- Tail sections.
+- Whiskers.
+- Beard.
+- Mane.
+- SmokeFX controls.
+- FlameFX controls.
+
+The spine must support:
+- Smooth S-curves.
+- Vertical floating coils.
+- Side-to-side undulation.
+- Traveling wave motion.
+- Rapid whip-like acceleration.
+
+The rig must not produce sharp visible kinks.
+
+Keep the white belly plates attached to the appropriate body deformation.
+
+The scales and decorative flame elements must follow the body.
+
+Use suitable bone weights and avoid visible mesh separation.
+
+################################################################################
+## 7. ANIMATION EVENTS AND EFFECT ATTACHMENTS
+################################################################################
+
+Create:
+
+WhipImpact
+
+This is the attack impact animation event.
+
+Create or preserve:
+
+WhipImpactOrigin
+
+This attachment must follow the actual striking body segment.
+
+Keep the following effect anchors:
+
+- SmokeFX_Head.
+- SmokeFX_Spine.
+- SmokeFX_Tail.
+- FlameFX_Head.
+- FlameFX_Spine.
+- FlameFX_Tail.
+
+During idle, the effects should flow gently.
+
+During run, they should trail behind.
+
+During attack, the WhipImpact event should create the radial colored burst.
+
+All visual effects must be temporary or independently animated.
+
+Do not permanently modify the game terrain.
+
+################################################################################
+## 8. TECHNICAL ANIMATION SETTINGS
+################################################################################
+
+Create three separate Blender Actions:
+
+OrientalDragon_Idle
+OrientalDragon_Run
+OrientalDragon_Attack
+
+### IDLE
+
+- Approximately 4 seconds.
+- Seamless loop.
+- Floating spiral.
+- Gentle body rotation.
+- Head moving up and down.
+- Head looking left and right.
+- Floating beard and whiskers.
+- Flowing cel-shaded smoke.
+- Gentle energy ribbons.
+
+### RUN
+
+- Approximately 1.1 seconds.
+- Seamless loop.
+- Air-swimming locomotion.
+- Traveling serpentine body wave.
+- Tail follow-through.
+- Dynamic smoke and flame trails.
+- In-place root motion.
+
+### ATTACK
+
+- Approximately 0.75 seconds.
+- Non-looping.
+- Body coils and releases.
+- One whip-like strike.
+- One WhipImpact event.
+- Colorful impact burst.
+- Return to idle configuration.
+
+Use 30 FPS for idle and running.
+
+Use 60 FPS for attack if necessary for precise timing.
+
+The attack must remain within the specified duration.
+
+################################################################################
+## 9. ROBLOX EXPORT REQUIREMENTS
+################################################################################
+
+Prepare all three animations for a Roblox custom serpentine creature rig.
+
+Use a suitable AnimationController-based setup.
+
+Do not force the creature into a normal humanoid rig.
+
+Preserve:
+- Articulated spine.
+- Neck.
+- Head.
+- Jaw.
+- Four limbs.
+- Tail.
+- Whiskers.
+- Beard.
+
+Keep the body in place for looping idle and run animations.
+
+The Roblox game system will control actual movement.
+
+Prepare the WhipImpact animation event.
+
+Implement smoke and energy effects as temporary particle systems or independently animated meshes.
+
+Provide:
+
+1. Organized Blender project.
+2. OrientalDragon_Idle.
+3. OrientalDragon_Run.
+4. OrientalDragon_Attack.
+5. Individual animation exports.
+6. WhipImpact event documentation.
+7. WhipImpactOrigin placement.
+8. Smoke and energy attachment documentation.
+9. Roblox integration instructions.
+
+Do not claim compatibility has been tested unless an actual Roblox import test has been performed.
+
+################################################################################
+## 10. FINAL QUALITY CHECK
+################################################################################
+
+### IDLE
+
+- Does the dragon float continuously?
+- Does the body form a graceful spiral?
+- Does the head move up and down?
+- Does the head look toward both sides?
+- Are the whiskers floating?
+- Is the beard moving naturally?
+- Is smoke flowing around the body?
+- Are the flame ribbons animated?
+- Is the loop seamless?
+
+### RUN
+
+- Does the dragon swim through the air?
+- Does the traveling wave travel from head to tail?
+- Does the tail follow naturally?
+- Do the four limbs trail properly?
+- Do the smoke and energy effects trail behind?
+- Is the loop seamless?
+
+### ATTACK
+
+- Does the body coil before attacking?
+- Does the body snap like a whip?
+- Does the tail accelerate properly?
+- Is there only one main strike?
+- Does the impact occur at the correct position?
+- Does the colorful effect appear at the right moment?
+- Does the dragon return to its original floating form?
+
+Perform one focused correction pass.
+
+################################################################################
+## FINAL OUTPUT
+################################################################################
+
+Deliver all three animations as part of this single animation-production task.
+
+Provide the organized Blender project, exported animations, event documentation, attachment positions and known limitations.
+
+The final dragon must feel like an ancient, powerful and supernatural oriental serpent.
+
+Do not redesign the character or add unrequested features.
+
+Do not claim that files were saved, rendered, exported or tested unless confirmed.

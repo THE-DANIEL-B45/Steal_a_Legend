@@ -1,0 +1,398 @@
+################################################################################
+# BLENDER CREATURE BUILDER — POT TANUKI
+# STYLIZED FACETED ROBLOX GAME CHARACTER
+################################################################################
+
+## GOAL
+
+Rebuild the creature shown in the attached reference sheet as a real, organized and animation-ready 3D model in Blender.
+
+CREATURE NAME: POT TANUKI
+
+The final model must preserve the reference's identity, silhouette, proportions, anatomy, colors, materials and distinctive features.
+
+This is a stylized faceted low-poly, chunky geometric game asset designed for Roblox.
+
+It must be suitable for use as a playable character, NPC or collectible creature in a Roblox-style simulator.
+
+The model must be constructed using actual 3D geometry, not a 2D representation.
+
+################################################################################
+## 1. DESIGN BRIEF
+################################################################################
+
+The Pot Tanuki is an adorable, round Tanuki inspired by a raccoon, living inside a small decorative olive-green pot.
+
+Its lower body is completely hidden inside the pot.
+
+The character has NO visible feet or legs.
+
+The pot replaces the character's lower body and functions as its main body silhouette.
+
+Only the Tanuki's head, upper torso and two small front paws are visible above the opening.
+
+### HEAD
+
+Create a rounded warm-brown Tanuki head with:
+
+- Large expressive dark eyes.
+- Dark chocolate raccoon-like markings around the eyes.
+- Cream-colored muzzle and cheeks.
+- Small dark nose.
+- Small friendly mouth.
+- Rounded ears with dark outer fur and cream inner details.
+- A soft cream-colored chest/belly patch.
+
+The character must look cute, curious and friendly.
+
+### POT
+
+The pot must be a substantial part of the character.
+
+Create:
+- Rounded olive-green ceramic pot body.
+- Wide upper rim.
+- Slightly tapered rounded bottom.
+- Muted light-green decorative band.
+- Subtle leaf-like ornament around the front.
+
+The pot must have enough volume to conceal the entire lower body.
+
+### POT LID HAT
+
+Create a separate geometry object representing the pot lid.
+
+The lid is worn as a tilted hat over the Tanuki's head.
+
+Include:
+- Rounded olive-green lid.
+- Small rounded central knob.
+- One bright green leaf attached to the lid.
+
+The lid must be separately controllable for secondary animation.
+
+### TAIL
+
+Create a large, thick Tanuki tail extending from behind the pot.
+
+The tail must have three to four broad alternating bands:
+
+- Dark chocolate brown.
+- Warm beige.
+- Dark chocolate brown.
+- Warm beige.
+
+The tail must be clearly recognizable as a large striped raccoon-like tail.
+
+It must have sufficient volume to create a readable tail-swing and tail-slam animation.
+
+### DECORATIONS
+
+Include:
+- One red bow at the front of the character above the pot rim.
+- Several bright green leaves attached around the sides of the pot.
+- One leaf on the lid.
+
+Do not introduce additional accessories.
+
+################################################################################
+## 2. REFERENCE REQUIREMENT
+################################################################################
+
+Use the attached Pot Tanuki model sheet as the primary visual source.
+
+Study all four views before modeling.
+
+Analyze:
+- Overall silhouette.
+- Front proportions.
+- Pot dimensions.
+- Head dimensions.
+- Tail shape and position.
+- Lid orientation.
+- Leaf placement.
+- Bow position.
+- Color distribution.
+
+If a detail is obscured, use the simplest interpretation consistent with the visible reference.
+
+Do not redesign the character.
+
+################################################################################
+## 3. ART STYLE LOCK
+################################################################################
+
+Use stylized faceted low-poly / chunky geometric 3D game art.
+
+The character must look like a polished game asset.
+
+Use:
+- Large recognizable geometric forms.
+- Faceted rounded meshes.
+- Clean silhouettes.
+- Subtle bevels.
+- Simple geometric leaf shapes.
+- Solid matte materials.
+- Controlled color palette.
+
+This is voxel-inspired geometry, NOT literal voxel modeling.
+
+Avoid:
+- Thousands of tiny cubes.
+- Minecraft-like construction.
+- Excessive subdivision.
+- Photorealistic sculpting.
+- Realistic fur shaders.
+- Procedural noise.
+- Random geometry.
+- Unnecessary small details.
+
+################################################################################
+## 4. COORDINATE SYSTEM AND APPROXIMATE SCALE
+################################################################################
+
+Use:
+
++Z = Up
+-Y = Character forward
+X = Left and right.
+
+The character faces toward -Y.
+
+Use the bottom-center of the pot as the main character origin.
+
+For an initial modeling scale, target approximately:
+
+- Total character height: 2.2 Blender units.
+- Pot height: approximately 1.15 units.
+- Pot width: approximately 1.7 units.
+- Tail: approximately 1.0–1.2 units in visible extension behind the pot.
+
+These are starting proportions, not rigid measurements. Adjust them to match the reference sheet.
+
+The bottom of the pot must align with the ground plane.
+
+################################################################################
+## 5. MODEL CONSTRUCTION
+################################################################################
+
+Build the character from large geometry to small details.
+
+Organize the objects under a root object named:
+
+PotTanuki_Root
+
+Use descriptive object names.
+
+Suggested hierarchy:
+
+PotTanuki_Root
+|
+|-- Pot_System
+|   |-- Pot_Body
+|   |-- Pot_Rim
+|   |-- Pot_Decorative_Band
+|
+|-- Tanuki
+|   |-- Tanuki_Head
+|   |-- Tanuki_UpperBody
+|   |-- Tanuki_Ear_L
+|   |-- Tanuki_Ear_R
+|   |-- Tanuki_Eye_L
+|   |-- Tanuki_Eye_R
+|   |-- Tanuki_EyeMask_L
+|   |-- Tanuki_EyeMask_R
+|   |-- Tanuki_Muzzle
+|   |-- Tanuki_Nose
+|   |-- Tanuki_Mouth
+|   |-- Tanuki_Paw_L
+|   |-- Tanuki_Paw_R
+|
+|-- Lid_System
+|   |-- Lid_Hat
+|   |-- Lid_Knob
+|   |-- Lid_Leaf
+|
+|-- Tail_System
+|   |-- Tail_Base
+|   |-- Tail_01
+|   |-- Tail_02
+|   |-- Tail_03
+|   |-- Tail_04
+|
+|-- Accessories
+|   |-- Bow_Center
+|   |-- Bow_Left
+|   |-- Bow_Right
+|   |-- Bow_Tails
+|   |-- Leaf_01
+|   |-- Leaf_02
+|   |-- Leaf_03
+|   |-- Leaf_04
+
+This is an organizational suggestion, not a mandatory object count.
+
+Combine objects where appropriate, but preserve separate movable components for future animation.
+
+The pot must not be filled with visible legs, feet or unnecessary body geometry.
+
+################################################################################
+## 6. MATERIALS
+################################################################################
+
+Create reusable, named materials.
+
+Suggested palette:
+
+- Pot_Olive_Green
+- Pot_Light_Green
+- Fur_Warm_Brown
+- Fur_Dark_Brown
+- Fur_Cream
+- Eye_Dark
+- Leaf_Bright_Green
+- Bow_Red
+- Nose_Dark
+
+Use solid matte materials with moderate roughness.
+
+The pot can have a very subtle ceramic appearance, without excessive shine.
+
+Use broad, clean color regions.
+
+Do not add metallic finishes, glow, emission, gradients or procedural noise.
+
+################################################################################
+## 7. ANIMATION-READY RIG
+################################################################################
+
+IMPORTANT:
+
+This model will receive three animations later:
+
+1. IDLE.
+2. RUN.
+3. ATTACK.
+
+Build the geometry and rig with those movements in mind.
+
+Do not create a static sculpture with every piece permanently merged.
+
+Create a simple, clean and functional rig.
+
+Suggested control hierarchy:
+
+- Root
+- Pot_Rock
+- Tanuki_Head
+- Lid_Hat
+- Left_Paw
+- Right_Paw
+- Tail_Base
+- Tail_Mid
+- Tail_Tip
+- Leaf_Secondary_Left
+- Leaf_Secondary_Right
+
+The tail must have enough articulation to create a smooth curved movement.
+
+Use approximately three or four articulated tail sections.
+
+The pot should be capable of:
+- Tilting left and right.
+- Moving vertically.
+- Rotating slightly around its base.
+- Compressing and recovering during jumps.
+
+The head must be capable of turning slightly left and right independently of the pot.
+
+The tail must be able to swing, bend upward, accelerate downward and contact the ground.
+
+The lid, leaves, paws and bow should support subtle secondary movement.
+
+Make sure the hierarchy allows the entire character to move together without detached pieces.
+
+No walking or running legs should be created.
+
+################################################################################
+## 8. GEOMETRY VALIDATION
+################################################################################
+
+Check:
+
+- No visible legs or feet.
+- Correct pot proportions.
+- Head emerging naturally from the pot.
+- Correct lid placement.
+- Correct bow position.
+- Clear striped tail.
+- No intersecting meshes.
+- No floating decorative pieces.
+- Correct face alignment.
+- Clean silhouette.
+- All important parts visible.
+
+The character must remain visually recognizable at small Roblox gameplay sizes.
+
+################################################################################
+## 9. CAMERAS AND PRESENTATION
+################################################################################
+
+Create real cameras:
+
+1. HERO — three-quarter view, approximately 40 degrees.
+2. FRONT — orthographic, straight-on.
+3. SIDE — orthographic, true 90-degree profile.
+4. BACK — orthographic, straight rear view.
+
+All cameras must show the exact same model.
+
+Use a light-gray studio environment with soft lighting and contact shadows.
+
+Render the individual views and a combined reference sheet.
+
+################################################################################
+## 10. ROBLOX OPTIMIZATION AND EXPORT
+################################################################################
+
+Prepare the character for a Roblox-oriented workflow.
+
+- Keep geometry reasonably optimized.
+- Use clean topology where deformation occurs.
+- Avoid excessively dense meshes.
+- Keep all components correctly named.
+- Set the origin correctly.
+- Apply appropriate transforms.
+- Preserve the animation rig.
+- Ensure the character's ground contact is at the bottom of the pot.
+
+Save:
+
+1. Pot_Tanuki.blend
+2. Pot_Tanuki.fbx
+3. Hero render.
+4. Front render.
+5. Side render.
+6. Back render.
+
+Use suitable FBX export settings for Roblox and preserve the rig and material assignments as far as the format supports.
+
+Do not claim that Roblox compatibility has been fully tested unless an actual import test has been performed.
+
+################################################################################
+## 11. FINAL VALIDATION
+################################################################################
+
+Before finishing, compare the final renders with the attached reference.
+
+Perform one focused correction pass.
+
+Check the silhouette, head, pot, tail, leaves, bow, lid and colors.
+
+Verify that all animation controls work independently and that the tail can reach the ground without intersecting the pot.
+
+Deliver the organized Blender project and exported assets.
+
+Report any known limitations honestly.
+
+Do not claim that files were saved or exported unless the operations were actually completed.

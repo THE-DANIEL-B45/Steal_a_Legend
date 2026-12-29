@@ -1,0 +1,430 @@
+################################################################################
+# BLENDER CREATURE BUILDER — YUKI-ONNA
+# STYLIZED FACETED ROBLOX GAME PET
+################################################################################
+
+## GOAL
+
+Rebuild the Yuki-onna shown in the attached reference sheet as a real, organized and animation-ready 3D character in Blender.
+
+Preserve the reference's identity, silhouette, proportions, pale skin, long black hair, snow details and long white traditional Japanese-inspired clothing.
+
+CREATURE NAME: YUKI-ONNA
+
+The character must look like a small, elegant and mysterious snow spirit designed as a Roblox game pet.
+
+This is a stylized faceted low-poly, chunky geometric 3D asset.
+
+Do not redesign the character.
+
+################################################################################
+## 1. DESIGN BRIEF
+################################################################################
+
+The Yuki-onna is a supernatural winter spirit with extremely pale skin, long black hair covered by small snow accumulations and a long white kimono.
+
+Her personality is calm, elegant, mysterious and gentle.
+
+Her lower body is completely concealed by the long robe.
+
+She does not have visible feet or legs.
+
+Her hands remain clasped together in front of her body.
+
+The character should look like a compact stylized game pet, not a realistic human or a detailed anime figurine.
+
+################################################################################
+## 2. HEAD AND FACE
+################################################################################
+
+Create a rounded, simplified head with very pale porcelain-white skin.
+
+Facial features:
+
+- Narrow blue-gray eyes.
+- Subtle small nose.
+- Small mouth.
+- Calm, mysterious expression.
+- Slightly lowered eyelids.
+
+Use simple readable geometric details.
+
+Avoid realistic human skin textures.
+
+The face must remain expressive at small Roblox gameplay sizes.
+
+The mouth must be capable of opening slightly during the frost-breath attack.
+
+Create a dedicated mouth or breath-origin control.
+
+Suggested name:
+
+FrostBreathOrigin
+
+Place this attachment in front of the mouth, oriented toward the character's forward direction.
+
+################################################################################
+## 3. HAIR SYSTEM
+################################################################################
+
+Create long, thick, flowing black hair.
+
+The hairstyle must extend down both sides of the body toward the waist or lower torso.
+
+Build the hair from several meaningful geometric locks.
+
+Use:
+- Large flowing hair masses.
+- Clearly separated curved sections.
+- Slightly wavy ends.
+- Deep black base material.
+- Subtle charcoal highlights.
+
+Avoid:
+- Individual thin strands.
+- Thousands of small geometry pieces.
+- Excessive subdivision.
+- Realistic hair simulation.
+
+### SNOW ON HAIR
+
+Add small snow accumulations on selected hair sections.
+
+Create several white snow patches positioned naturally on top of the black locks.
+
+Snow should appear attached to the hair rather than floating.
+
+Use simple faceted geometric forms.
+
+Do not cover the entire hairstyle with snow.
+
+Organize snow pieces in a separate collection so they can be edited.
+
+################################################################################
+## 4. BODY AND PROPORTIONS
+################################################################################
+
+The character has a compact, pet-like body.
+
+Use:
+- Relatively large head.
+- Small simplified torso.
+- Soft rounded proportions.
+- Narrow shoulders.
+- Simplified arms.
+- Small hands.
+
+The complete lower body is concealed inside the robe.
+
+IMPORTANT:
+
+Do not create visible legs, ankles or feet.
+
+Create a continuous long robe silhouette that reaches the ground.
+
+There must be no visible gap between the clothing and the ground.
+
+For compatibility with Roblox animation systems, an internal root or hidden lower-body structure may be used when necessary, but it must remain completely concealed and must not produce visible foot movement.
+
+If the model is intended to be animated as a pet rather than a standard humanoid character, prefer a custom AnimationController-based rig without unnecessary visible leg geometry.
+
+################################################################################
+## 5. CLOTHING — WHITE KIMONO
+################################################################################
+
+The kimono is the defining part of the character.
+
+Create a long, elegant Japanese-inspired white robe.
+
+Include:
+- Layered overlapping front panels.
+- A modest V-shaped neckline.
+- Large wide sleeves.
+- A simple white waist sash.
+- Long fabric extending all the way to the ground.
+- Delicate snowflake embroidery.
+- Pale icy blue-gray shadows.
+
+The kimono must completely conceal the lower anatomy.
+
+The bottom should have a slightly rounded, flowing silhouette.
+
+It must not look like a short dress.
+
+### HANDS AND SLEEVES
+
+Both hands are gently clasped together in front of the body.
+
+This pose is fundamental to the design.
+
+Create two separate hand meshes or a suitable combined hand mesh with a clearly defined connection.
+
+The hands should appear gently held together around the upper belly or lower chest.
+
+The sleeves should fall naturally around the wrists.
+
+Keep the hands together in the default pose.
+
+The animation rig must be able to preserve this hand position throughout idle, movement and attack.
+
+Do not add independent arm gestures that separate the hands during the animations.
+
+### FABRIC GEOMETRY
+
+The robe must support slight secondary motion.
+
+Create a suitable hierarchy for:
+- Upper robe.
+- Left sleeve.
+- Right sleeve.
+- Lower front panel.
+- Lower back panel.
+- Lower side panels.
+
+Use clean geometry and avoid complex cloth simulation.
+
+The fabric should move gently without exposing legs or feet.
+
+################################################################################
+## 6. ART STYLE
+################################################################################
+
+Use stylized faceted low-poly / chunky geometric 3D game art.
+
+Use:
+- Large recognizable geometric masses.
+- Rounded but visibly faceted forms.
+- Clean silhouettes.
+- Restrained bevels.
+- Simplified organic shapes.
+- Solid matte materials.
+- Controlled color palette.
+
+This is voxel-inspired geometry, not literal voxel modeling.
+
+Avoid:
+- Thousands of tiny cubes.
+- Minecraft-style construction.
+- Photorealistic sculpting.
+- Excessive smooth subdivision.
+- Noisy textures.
+- Procedural surface details.
+- Realistic fabric simulation.
+- Individual hair strands.
+
+################################################################################
+## 7. COLOR AND MATERIALS
+################################################################################
+
+Create reusable materials:
+
+- YukiOnna_Skin_White
+- YukiOnna_Skin_Shadow
+- YukiOnna_Hair_Black
+- YukiOnna_Hair_Charcoal
+- YukiOnna_Snow_White
+- YukiOnna_Kimono_White
+- YukiOnna_Kimono_Shadow
+- YukiOnna_Eye_White
+- YukiOnna_Eye_BlueGray
+- YukiOnna_Eye_Dark
+- YukiOnna_Ice_Cyan
+
+Use mostly matte materials.
+
+The skin should have a subtle porcelain appearance without becoming glossy.
+
+The kimono should have a soft fabric appearance.
+
+The frost effects should use restrained transparency and pale blue colors.
+
+Do not add metallic surfaces, emissive decorations or magical symbols.
+
+################################################################################
+## 8. RIG AND ANIMATION STRUCTURE
+################################################################################
+
+The character will receive three animations:
+
+1. YukiOnna_Idle
+2. YukiOnna_Run
+3. YukiOnna_Attack
+
+Create a custom animation-ready rig.
+
+Suggested hierarchy:
+
+YukiOnna_Root
+|
+|-- Body_Root
+|   |-- UpperBody
+|   |-- Chest
+|   |-- Neck
+|   |-- Head
+|   |-- Jaw
+|
+|-- Hand_System
+|   |-- Hand_L
+|   |-- Hand_R
+|   |-- Clasp_Control
+|
+|-- Hair_System
+|   |-- Hair_Main
+|   |-- Hair_Left
+|   |-- Hair_Right
+|   |-- Hair_Back
+|   |-- Hair_Tips
+|
+|-- Snow_System
+|   |-- Snow_Patches
+|
+|-- Kimono_System
+|   |-- Kimono_Upper
+|   |-- Sleeve_L
+|   |-- Sleeve_R
+|   |-- Kimono_Front
+|   |-- Kimono_Back
+|   |-- Kimono_Sides
+|   |-- Kimono_Hem
+|
+|-- VFX_Attachments
+    |-- FrostBreathOrigin
+
+The hierarchy is a suggested organization.
+
+Use appropriate bones, object parenting or controls according to the model.
+
+### HANDS LOCK
+
+The clasped hands must remain together during all three animations.
+
+Create a dedicated control or constraint that maintains the hand-to-hand relationship.
+
+The two hands must not separate during idle, walking or attack.
+
+### ROOT MOVEMENT
+
+The character should be able to:
+- Move vertically in small controlled amounts.
+- Glide smoothly.
+- Tilt slightly forward.
+- Tilt slightly backward.
+- Rotate subtly around the vertical axis.
+
+There must be no visible walking leg animation.
+
+### HAIR AND ROBE SECONDARY MOTION
+
+The hair and clothing should have subtle independent follow-through.
+
+The lower robe must never open enough to reveal legs or feet.
+
+The sleeves should remain around the clasped hands.
+
+################################################################################
+## 9. FROST BREATH EFFECT SETUP
+################################################################################
+
+Create a dedicated attachment at the mouth:
+
+FrostBreathOrigin
+
+Orient it forward.
+
+The attack will create a stream of freezing wind emerging from this point.
+
+The effect should be prepared for implementation in Roblox.
+
+Recommended visual effect elements:
+
+- Translucent pale-blue mist.
+- Small snow particles.
+- Short swirling wind trails.
+- Soft icy vapor.
+- A brief expanding frost cloud.
+
+Do not model the entire effect as permanent geometry.
+
+Use temporary particles and visual effects in the game.
+
+If creating a Blender preview, use a temporary particle setup that can be reproduced with Roblox ParticleEmitters and attachments.
+
+################################################################################
+## 10. CAMERAS AND PRESENTATION
+################################################################################
+
+Create real cameras:
+
+1. HERO — Three-quarter view, approximately 40 degrees.
+2. FRONT — True orthographic front view.
+3. SIDE — True orthographic profile.
+4. BACK — True orthographic rear view.
+
+All views must show the same character.
+
+Use a neutral light-gray studio environment.
+
+Use soft cool-neutral lighting.
+
+Add subtle floor contact shadows beneath the robe.
+
+Render individual views and a combined character sheet.
+
+################################################################################
+## 11. ROBLOX OPTIMIZATION AND EXPORT
+################################################################################
+
+Prepare the character for a Roblox game.
+
+Use:
+- Optimized geometry.
+- Clean object organization.
+- Suitable mesh deformation.
+- Independent hair and robe controls.
+- A custom root.
+- Clear animation attachment names.
+- Correct model orientation.
+
+Do not force a standard visible humanoid body if it would damage the design.
+
+If a standard Humanoid rig is required by the project, create hidden internal joints or geometry only as necessary for compatibility.
+
+Prefer a pet-style AnimationController when suitable.
+
+Save:
+
+1. YukiOnna.blend
+2. YukiOnna.fbx
+3. Hero render.
+4. Front render.
+5. Side render.
+6. Back render.
+
+If Blender cannot be accessed, provide one complete self-contained Python script using bpy.
+
+Do not claim that the model has been built, exported or tested unless the corresponding action was actually completed.
+
+################################################################################
+## 12. FINAL VALIDATION
+################################################################################
+
+Check:
+
+- Pale white skin.
+- Long black hair.
+- Snow on the hair.
+- White traditional kimono.
+- Long sleeves.
+- Clasped hands.
+- No visible legs.
+- No visible feet.
+- Continuous robe silhouette.
+- Compact Roblox-style proportions.
+- Functional frost-breath attachment.
+- Subtle hair and clothing movement.
+
+Perform one focused correction pass.
+
+Deliver the organized Blender project, exported model and rig documentation.
+
+Do not redesign the character or add unrequested accessories.

@@ -1,0 +1,547 @@
+################################################################################
+# BLENDER CREATURE BUILDER — TENGU
+# STYLIZED FACETED ROBLOX GAME CHARACTER
+################################################################################
+
+## GOAL
+
+Rebuild the Tengu shown in the attached reference sheet as a real, organized and animation-ready 3D character in Blender.
+
+Preserve the character's recognizable identity, face, proportions, colors, clothing, wings, footwear and accessories.
+
+CREATURE NAME: TENGU
+
+The character must look like a small, powerful and slightly intimidating Japanese martial arts master.
+
+This is a stylized faceted low-poly, chunky geometric game asset designed for Roblox.
+
+################################################################################
+## 1. DESIGN BRIEF
+################################################################################
+
+The Tengu is a compact, robust and slightly chubby humanoid mythological creature inspired by traditional Japanese Tengu depictions.
+
+Its most important characteristics are:
+
+- Completely red exposed skin.
+- Extremely long and prominent nose.
+- Thick white angry eyebrows.
+- Large white mustache.
+- Short white beard.
+- Thick white hair.
+- Small dark traditional headpiece.
+- Traditional Japanese-inspired clothing.
+- Brown feathered wings.
+- Wooden geta-inspired sandals.
+
+The character must look like a small martial arts master.
+
+Do not redesign the character.
+
+################################################################################
+## 2. HEAD AND FACE CONSTRUCTION
+################################################################################
+
+Create a large red head with a strong and recognizable silhouette.
+
+### Nose
+
+The nose is the most important facial feature.
+
+Build a long, thick, rounded nose that protrudes significantly forward.
+
+Its size and projection must closely match the reference.
+
+Use clean geometry with a rounded tip and visible nasal structure.
+
+Do not make it thin, sharp or excessively realistic.
+
+### Eyes
+
+Create expressive eyes with:
+- White sclera.
+- Dark pupils.
+- Strong eyebrows above the eyes.
+
+The eyes should be partially narrowed.
+
+The character must have a stern and determined gaze.
+
+### Eyebrows
+
+Create two thick white eyebrows.
+
+They should be strongly angled downward toward the center of the face.
+
+The eyebrows must remain separate movable geometry attached to the head.
+
+Their shape must communicate anger, confidence and determination.
+
+### Mustache and Beard
+
+Create a large white mustache extending horizontally to both sides of the nose.
+
+Use two clearly defined symmetrical mustache sections.
+
+Create a compact white beard around the chin.
+
+All facial hair must use clean stylized geometric masses.
+
+### Hair
+
+Create a voluminous white hairstyle with several large swept-back hair sections.
+
+Use broad, intentional geometric locks.
+
+Avoid realistic individual strands.
+
+### Ears
+
+Add visible red ears on both sides of the head.
+
+Keep them simple and readable.
+
+################################################################################
+## 3. HEADWEAR
+################################################################################
+
+Create a small dark-indigo traditional Japanese headpiece inspired by the yamabushi tokin.
+
+It must sit securely on top of the white hair.
+
+Use simple geometric construction.
+
+Keep the headpiece compact and recognizable.
+
+The headpiece should be attached to the Head bone.
+
+################################################################################
+## 4. BODY AND PROPORTIONS
+################################################################################
+
+Build a compact, sturdy body.
+
+Use:
+- Broad shoulders.
+- Thick upper arms.
+- A strong torso.
+- A slightly rounded belly.
+- A compact waist.
+- Short, sturdy legs.
+- Small but clearly articulated hands and feet.
+
+The character should have a large head relative to its compact body.
+
+Maintain the appearance of an experienced martial arts master.
+
+Do not make the character too thin, tall or realistically muscular.
+
+################################################################################
+## 5. CLOTHING CONSTRUCTION
+################################################################################
+
+Reproduce the clothing from the reference.
+
+### Inner Robe
+
+Create a dark navy or deep indigo Japanese-inspired robe with short sleeves.
+
+Use simple overlapping fabric panels.
+
+### Outer Vest
+
+Create a sleeveless blue-gray outer vest.
+
+It should have two clearly visible front panels.
+
+Use a simple, structured silhouette inspired by traditional yamabushi clothing.
+
+### Golden Belt
+
+Create a golden-yellow waist sash around the torso.
+
+Make sure the belt remains visible from the front and side.
+
+### White Decorations
+
+Create simple white cords, small knots and hanging fabric ornaments attached to the upper vest and belt.
+
+Keep these details restrained and organized.
+
+### Lower Clothing
+
+Create dark purple-black short trousers with a slightly loose silhouette.
+
+The clothing must allow enough leg movement for the karate animations.
+
+Do not let the garment permanently obstruct the knees or hips.
+
+### Wooden Sandals
+
+Create brown wooden geta-inspired sandals.
+
+Include:
+- Broad wooden soles.
+- Slightly raised support geometry.
+- Dark red-brown straps.
+- Clearly visible red toes and feet.
+
+Keep both sandals independent objects or properly rigged components.
+
+################################################################################
+## 6. WINGS
+################################################################################
+
+Create two brown feathered wings attached to the upper back.
+
+They must resemble the wings shown in the reference.
+
+Each wing should have:
+- A recognizable base.
+- Several broad geometric feather masses.
+- A clean fan-like silhouette.
+- Warm brown coloration.
+
+Do not create hundreds of individual feather pieces.
+
+Organize the wings into a few meaningful geometric sections.
+
+Suggested controls:
+
+Wing_L
+Wing_R
+
+Keep the default pose folded behind the shoulders.
+
+The wings must remain visible from the rear and three-quarter views.
+
+Prepare them for subtle secondary movement, without requiring elaborate flying animations.
+
+################################################################################
+## 7. ART STYLE AND GEOMETRY
+################################################################################
+
+Use stylized faceted low-poly / chunky geometric 3D game art.
+
+The character must look like a real game asset built in Blender.
+
+Use:
+- Large recognizable geometric masses.
+- Rounded but visibly faceted shapes.
+- Clean silhouettes.
+- Restrained bevels.
+- Simple garment folds.
+- Solid matte materials.
+- Controlled color regions.
+
+This is voxel-inspired geometry, not literal voxel construction.
+
+Avoid:
+- Thousands of tiny cubes.
+- Minecraft-like construction.
+- Excessive subdivision.
+- Photorealism.
+- Realistic fabric simulation.
+- Realistic hair strands.
+- Procedural noise.
+- Unnecessary surface details.
+
+################################################################################
+## 8. COORDINATE SYSTEM AND APPROXIMATE SCALE
+################################################################################
+
+Use:
+
++Z = Up
+-Y = Character forward
+X = Left and right.
+
+The character faces toward -Y.
+
+Use the bottom of the sandals as the ground reference.
+
+Suggested total height:
+
+Approximately 1.8 Blender units, including the headpiece.
+
+Adjust individual proportions to match the reference sheet.
+
+Keep a consistent world scale.
+
+################################################################################
+## 9. OBJECT ORGANIZATION
+################################################################################
+
+Create a dedicated root:
+
+Tengu_Root
+
+Suggested hierarchy:
+
+Tengu_Root
+|
+|-- Body_System
+|   |-- Torso
+|   |-- Chest
+|   |-- Waist
+|
+|-- Head_System
+|   |-- Head
+|   |-- Long_Nose
+|   |-- Eye_L
+|   |-- Eye_R
+|   |-- Pupil_L
+|   |-- Pupil_R
+|   |-- Eyebrow_L
+|   |-- Eyebrow_R
+|   |-- Mustache_L
+|   |-- Mustache_R
+|   |-- Beard
+|   |-- Ear_L
+|   |-- Ear_R
+|
+|-- Hair_System
+|   |-- Hair_Main
+|   |-- Hair_01
+|   |-- Hair_02
+|   |-- Hair_03
+|   |-- Hair_04
+|
+|-- Clothing_System
+|   |-- Inner_Robe
+|   |-- Outer_Vest
+|   |-- Left_Vest_Panel
+|   |-- Right_Vest_Panel
+|   |-- Golden_Belt
+|   |-- White_Cords
+|   |-- White_Knots
+|   |-- Lower_Garment
+|
+|-- Hat_System
+|   |-- Tengu_Tokin
+|
+|-- Wing_System
+|   |-- Wing_L
+|   |-- Wing_R
+|
+|-- Left_Arm
+|   |-- UpperArm_L
+|   |-- Forearm_L
+|   |-- Hand_L
+|
+|-- Right_Arm
+|   |-- UpperArm_R
+|   |-- Forearm_R
+|   |-- Hand_R
+|
+|-- Left_Leg
+|   |-- Thigh_L
+|   |-- Shin_L
+|   |-- Foot_L
+|   |-- Sandal_L
+|
+|-- Right_Leg
+|   |-- Thigh_R
+|   |-- Shin_R
+|   |-- Foot_R
+|   |-- Sandal_R
+
+Adjust the number of objects according to the character's actual construction.
+
+Maintain independent controls for every important movable part.
+
+################################################################################
+## 10. MATERIALS
+################################################################################
+
+Create reusable materials:
+
+- Tengu_Skin_Red
+- Tengu_Skin_Shadow
+- Tengu_Hair_White
+- Tengu_Hair_Shadow
+- Tengu_Eyebrow_White
+- Tengu_Mustache_White
+- Tengu_Beard_White
+- Tengu_Eye_White
+- Tengu_Eye_Dark
+- Tengu_Hat_Indigo
+- Tengu_Robe_Navy
+- Tengu_Vest_BlueGray
+- Tengu_Belt_Gold
+- Tengu_Ornament_White
+- Tengu_Trousers_Dark
+- Tengu_Wing_Brown
+- Tengu_Wood
+- Tengu_Sandal_Straps
+
+Use mostly matte materials.
+
+The eye highlights can have modest gloss.
+
+Keep the white hair and facial hair clearly separated from the red face.
+
+Do not introduce additional colors without justification.
+
+################################################################################
+## 11. ANIMATION-READY RIG
+################################################################################
+
+CRITICAL REQUIREMENT:
+
+The character will receive three animations:
+
+1. Tengu_Idle
+2. Tengu_Run
+3. Tengu_Attack
+
+The rig must support martial arts movements.
+
+Do not create a static model.
+
+Suggested rig controls:
+
+- Root
+- Hips
+- Spine
+- Chest
+- Neck
+- Head
+- Left_Shoulder
+- Left_UpperArm
+- Left_Forearm
+- Left_Hand
+- Right_Shoulder
+- Right_UpperArm
+- Right_Forearm
+- Right_Hand
+- Left_Thigh
+- Left_Shin
+- Left_Foot
+- Right_Thigh
+- Right_Shin
+- Right_Foot
+- Wing_L
+- Wing_R
+
+Create an appropriate humanoid skeleton with articulated shoulders, elbows, wrists, hips, knees and ankles.
+
+Keep the rig compatible with a Roblox-oriented humanoid animation workflow.
+
+If using Blender constraints or IK controls, bake the final animation to exportable bones before FBX export.
+
+### BALANCE REQUIREMENTS
+
+The idle animation requires the character to balance on one leg.
+
+The rig must support:
+- One stable planted foot.
+- A lifted opposite knee.
+- Adjustable ankle orientation.
+- Controlled hip rotation.
+- Body counterbalance.
+- Independent arm movement.
+
+Avoid deformation of the clothing during the balance pose.
+
+### KARATE REQUIREMENTS
+
+The arms must be able to:
+- Rotate independently.
+- Move into a martial arts guard.
+- Make circular movements.
+- Extend rapidly into a straight punch.
+- Return to a defensive position.
+
+The hands must be able to form readable fists.
+
+The torso must support quick rotational movement.
+
+The hips and feet must allow a short pivot before attacking.
+
+The long nose, mustache, eyebrows and headpiece must remain firmly attached to the head.
+
+The wings should remain folded during the three main animations, with subtle secondary motion only.
+
+################################################################################
+## 12. CAMERAS AND PRESENTATION
+################################################################################
+
+Create real cameras for:
+
+1. HERO — Three-quarter view, approximately 40 degrees.
+2. FRONT — True orthographic front view.
+3. SIDE — True orthographic 90-degree profile.
+4. BACK — True orthographic rear view.
+
+All cameras must show exactly the same model.
+
+Use a neutral light-gray studio environment.
+
+Use soft balanced lighting and subtle contact shadows.
+
+Render individual views and a combined model sheet.
+
+################################################################################
+## 13. ROBLOX OPTIMIZATION AND EXPORT
+################################################################################
+
+Prepare the character for Roblox.
+
+Use:
+- Reasonably optimized meshes.
+- Clean deformation topology.
+- Organized hierarchy.
+- Clear bone names.
+- Correct character orientation.
+- Properly applied transforms.
+- Appropriate humanoid rig mapping.
+- Preserved material assignments where supported.
+
+Save:
+
+1. Tengu.blend
+2. Tengu.fbx
+3. Hero render.
+4. Front render.
+5. Side render.
+6. Back render.
+
+The exported model must retain its articulated arms, legs, head and torso.
+
+Keep the character's ground origin at the bottom of the sandals.
+
+If Roblox import testing is unavailable, state that compatibility has not been tested.
+
+If Blender is inaccessible, provide one complete self-contained Python script using bpy. Do not pretend the model has been built.
+
+################################################################################
+## 14. FINAL VALIDATION
+################################################################################
+
+Compare the final result with the attached reference sheet.
+
+Check:
+
+- Red skin.
+- Very long nose.
+- White angry eyebrows.
+- White hair.
+- White mustache.
+- White beard.
+- Small dark hat.
+- Navy clothing.
+- Blue-gray outer vest.
+- Yellow waist belt.
+- White ornaments.
+- Wooden sandals.
+- Brown wings.
+- Compact and sturdy proportions.
+
+Verify the rig can balance the character on one leg and perform a quick martial arts punch.
+
+Perform one focused correction pass.
+
+Deliver the organized Blender project, FBX export and render references.
+
+Do not claim that any operation was completed unless confirmed.

@@ -1,0 +1,510 @@
+################################################################################
+# POT TANUKI — COMPLETE ANIMATION CREATION PROMPT
+# ROBLOX GAME CHARACTER
+# IDLE + RUN + ATTACK
+################################################################################
+
+## GOAL
+
+Create three complete, polished and game-ready animations for the existing Pot Tanuki 3D character.
+
+The character already has a 3D model and an animation-ready rig.
+
+Use the existing model and its current proportions, geometry, materials, colors and accessories.
+
+Do not redesign the creature.
+
+Create all THREE animations in this single animation-production task:
+
+1. PotTanuki_Idle
+2. PotTanuki_Run
+3. PotTanuki_Attack
+
+The animations must be suitable for a Roblox game.
+
+Use Blender to create the actions and prepare them for export to Roblox.
+
+IMPORTANT CHARACTER IDENTITY:
+
+The Pot Tanuki has no visible legs or feet.
+
+Its lower body is completely hidden inside its green pot.
+
+Therefore, ALL locomotion must be performed by moving the pot itself.
+
+Never create a walking cycle or artificial leg movement.
+
+The character moves by rocking, bouncing and jumping with its pot.
+
+Its large striped tail is an important part of the character's personality and attack behavior.
+
+################################################################################
+## 1. ANIMATION STYLE
+################################################################################
+
+All animations must feel cute, expressive and satisfying.
+
+Use:
+- Smooth motion.
+- Clear anticipation.
+- Controlled acceleration.
+- Natural follow-through.
+- Gentle secondary motion.
+- Readable silhouettes.
+- Slight squash and stretch where appropriate.
+
+The character must feel like a living creature inside a pot, not an object being mechanically moved.
+
+Preserve the stylized faceted low-poly appearance.
+
+The animation must not deform the pot into an organic shape.
+
+The pot should remain a rigid ceramic container, with slight movement and controlled tilt.
+
+The head, tail, lid, leaves, paws and bow can have independent secondary motion.
+
+Use a consistent animation frame rate of 30 FPS.
+
+Keep the animation centered around the character's root.
+
+For the running animation, create an in-place cycle. Roblox will handle the actual character translation.
+
+################################################################################
+## 2. ANIMATION ONE — IDLE
+## NAME: PotTanuki_Idle
+################################################################################
+
+DURATION: Approximately 3.2 seconds.
+
+LOOP: YES.
+
+PURPOSE:
+
+This is the character's default resting animation.
+
+The Tanuki is calmly sitting inside its pot.
+
+The pot continuously moves gently from side to side, giving the impression that the little creature is breathing, relaxing and curiously observing its surroundings.
+
+### MAIN MOVEMENT — POT ROCKING
+
+The pot must rock from left to right in a gentle, continuous motion.
+
+Movement sequence:
+
+1. The pot starts in its neutral position.
+2. It slowly leans slightly to the left.
+3. It pauses briefly.
+4. It smoothly rocks to the right.
+5. It pauses again.
+6. It returns to its initial position.
+7. The motion repeats seamlessly.
+
+The rocking must be clearly visible but subtle.
+
+Use small rotations around the pot's lower contact area.
+
+The bottom of the pot should remain close to the ground throughout the movement.
+
+Avoid excessive sliding or floating.
+
+### HEAD MOVEMENT — LOOKING AROUND
+
+The Tanuki's head should move independently.
+
+It must occasionally:
+- Look toward the left.
+- Return to the center.
+- Look toward the right.
+- Briefly pause.
+- Return to the center.
+
+Use small, natural head rotations.
+
+The eyes should follow the direction of the head.
+
+Add occasional natural blinks.
+
+Its expression should remain relaxed and curious.
+
+### TAIL MOVEMENT
+
+The large striped tail should gently sway from side to side.
+
+The tail should follow the pot's movement with slight delay.
+
+Its tip should move a little more than its base.
+
+The tail must feel soft and slightly heavy.
+
+### SECONDARY MOVEMENT
+
+Add very subtle movement to:
+- The lid hat.
+- The leaf on the lid.
+- The leaves on the sides of the pot.
+- The red bow.
+- The small front paws.
+
+These elements should react naturally to the pot's rocking.
+
+Do not exaggerate their movement.
+
+### LOOP REQUIREMENT
+
+The final frame must connect naturally to the first frame.
+
+There must be no sudden jump, position change or rotation discontinuity when the animation loops.
+
+################################################################################
+## 3. ANIMATION TWO — RUN
+## NAME: PotTanuki_Run
+################################################################################
+
+DURATION: Approximately 0.7–0.9 seconds.
+
+LOOP: YES.
+
+PURPOSE:
+
+The Pot Tanuki does not run using legs.
+
+Instead, it moves by repeatedly jumping with its entire pot.
+
+The result should look like a cute little creature energetically hopping along the ground inside its container.
+
+### MAIN MOVEMENT — POT HOPPING
+
+Create a continuous repeated hopping cycle.
+
+Movement sequence:
+
+1. The pot starts at its neutral ground position.
+2. It compresses slightly, creating anticipation.
+3. The pot quickly launches upward.
+4. The entire character rises into the air.
+5. The pot reaches the peak of the jump.
+6. The pot descends.
+7. It lands on the ground.
+8. The pot compresses slightly on impact.
+9. It immediately prepares for the next jump.
+
+Repeat this movement smoothly.
+
+The pot must visibly leave the ground during each jump.
+
+The motion should be energetic, quick and adorable.
+
+### BODY AND HEAD
+
+The Tanuki's head and upper body should react to each jump.
+
+During takeoff:
+- The character leans slightly forward.
+- Its paws hold or press against the pot rim.
+- Its expression becomes energetic.
+
+During the jump:
+- The head moves slightly upward.
+- The ears and lid react to the movement.
+
+During landing:
+- The head compresses slightly toward the pot.
+- The body settles naturally.
+
+The character must remain securely inside the pot.
+
+### TAIL MOVEMENT
+
+The tail must react dynamically to the hops.
+
+During takeoff:
+- The tail moves slightly backward.
+
+At the jump peak:
+- The tail rises and follows the character's momentum.
+
+During descent:
+- The tail begins to fall.
+
+At landing:
+- The tail reacts with a small delayed bounce.
+
+The tail movement must feel elastic but remain physically believable.
+
+### SECONDARY MOVEMENT
+
+The lid, knob, leaves and bow should react naturally.
+
+The leaves may bounce slightly during landing.
+
+The lid should remain attached to the character and must never fall off.
+
+### LOOP REQUIREMENT
+
+Create a seamless repeating hopping cycle.
+
+The final frame should return to the same relative position and pose as the first frame.
+
+The character must remain in place horizontally.
+
+Do not add artificial walking legs or feet.
+
+The gameplay system will control actual forward movement.
+
+################################################################################
+## 4. ANIMATION THREE — ATTACK
+## NAME: PotTanuki_Attack
+################################################################################
+
+DURATION: Approximately 1.0–1.3 seconds.
+
+LOOP: NO.
+
+PURPOSE:
+
+Create a powerful but adorable attack in which the Tanuki jumps and slams its large striped tail against the ground.
+
+The attack must have a clear preparation, jump, tail strike and recovery.
+
+The tail impact is the central element of the attack.
+
+### PHASE 1 — ANTICIPATION
+
+The character prepares for the attack.
+
+Movement:
+
+1. The pot lowers slightly toward the ground.
+2. The Tanuki leans forward.
+3. The head becomes more focused.
+4. The large tail begins lifting behind the pot.
+5. The tail gradually bends upward and backward, building momentum.
+
+The movement should communicate that the character is preparing a powerful tail strike.
+
+Hold the anticipation briefly.
+
+### PHASE 2 — JUMP
+
+The entire pot jumps upward.
+
+The pot must leave the ground visibly.
+
+The Tanuki rises together with its pot.
+
+During the jump:
+- The pot lifts upward.
+- The head follows the movement.
+- The paws hold the rim.
+- The lid and foliage react with secondary motion.
+- The tail rises higher behind the character.
+
+The jump should have a clear upward trajectory.
+
+### PHASE 3 — TAIL SLAM
+
+This is the most important part of the animation.
+
+The Tanuki rapidly swings its large striped tail downward.
+
+The tail accelerates toward the ground and strikes it forcefully.
+
+The tail must clearly make contact with the terrain.
+
+The movement should have:
+- Strong acceleration.
+- A readable whipping motion.
+- A decisive impact pose.
+- A short physical pause immediately after impact.
+
+The tail must not simply move slightly downward.
+
+It must look like an actual powerful tail slam.
+
+At the same time, the pot descends and lands with the attack.
+
+The character should briefly compress from the force of the impact.
+
+### PHASE 4 — GROUND IMPACT EFFECT
+
+At the exact moment the tail touches the ground, create a synchronized ground-impact event.
+
+EVENT NAME:
+
+TailImpact
+
+The attack should produce a noticeable ground effect.
+
+The effect should include:
+
+1. A circular expanding dust ring around the impact point.
+2. Small earth-colored dust clouds.
+3. A few chunky low-poly soil particles.
+4. A subtle radial impact mark or temporary ground crack effect.
+5. A brief outward pulse suggesting the force of the collision.
+
+The effect must originate from the actual tail contact point, not from the center of the pot.
+
+Use earthy brown, muted beige and natural soil colors.
+
+The visual effect should be readable in Roblox gameplay, but must not become an enormous explosion.
+
+Do not use fire, lightning, magic beams or unrelated fantasy effects.
+
+IMPORTANT TECHNICAL REQUIREMENT:
+
+Create a dedicated TailImpact attachment, marker or clearly defined reference point that can be used to trigger the effect in Roblox.
+
+If working inside Roblox Studio, create the corresponding animation event marker and configure the effect to trigger at that exact moment.
+
+If working only in Blender, create an identifiable impact marker and document its exact frame and timing.
+
+Do not depend on deforming the actual Roblox Terrain permanently. The ground effect should be a temporary visual effect.
+
+### PHASE 5 — RECOVERY
+
+After the tail slam:
+
+1. The tail remains briefly against the ground.
+2. The character stabilizes.
+3. The tail slowly lifts from the terrain.
+4. The pot returns to its normal position.
+5. The head returns to its neutral orientation.
+6. The character settles into its default idle-ready pose.
+
+The final frame must match the character's normal neutral state so it can transition naturally back to the idle animation.
+
+################################################################################
+## 5. RIG AND MOVEMENT CONSTRAINTS
+################################################################################
+
+Use the existing rig.
+
+Preserve:
+- Pot_Root.
+- Pot_Body.
+- Tanuki_Head.
+- Lid_Hat.
+- Left_Paw.
+- Right_Paw.
+- Tail_Base.
+- Tail_Mid.
+- Tail_Tip.
+- Leaf components.
+- Bow components.
+
+The pot must remain the main locomotion component.
+
+The body must not escape from the pot.
+
+The character must never display legs or feet.
+
+The tail must have sufficient articulation to achieve the attack movement.
+
+Avoid mesh intersections during extreme movements.
+
+Do not detach the lid, bow or leaves.
+
+Ensure the character maintains a coherent silhouette in every animation.
+
+################################################################################
+## 6. TECHNICAL ANIMATION SETTINGS
+################################################################################
+
+Use 30 FPS.
+
+Create three separate Blender Actions:
+
+- PotTanuki_Idle
+- PotTanuki_Run
+- PotTanuki_Attack
+
+Configuration:
+
+IDLE:
+- Approximately 3.2 seconds.
+- Seamless looping.
+- Gentle rocking.
+- Independent head and tail movements.
+
+RUN:
+- Approximately 0.7–0.9 seconds.
+- Seamless looping.
+- Repeated pot jumps.
+- In-place movement.
+
+ATTACK:
+- Approximately 1.0–1.3 seconds.
+- Non-looping.
+- One complete tail slam.
+- One synchronized impact event.
+- Ends in a neutral-ready pose.
+
+Use smooth interpolation, with controlled timing and anticipation.
+
+Avoid robotic linear transitions.
+
+Make the actions independent so they can be assigned to different Roblox character states.
+
+################################################################################
+## 7. ROBLOX EXPORT REQUIREMENTS
+################################################################################
+
+Prepare the animations for a Roblox workflow.
+
+Export the animation data using a rig and naming convention compatible with Roblox import.
+
+Keep the root behavior suitable for in-place character animations.
+
+Ensure that the running animation does not introduce unwanted horizontal root displacement.
+
+The game should control horizontal character movement independently.
+
+Preserve the character's proportions and avoid transformations that would distort the pot.
+
+If possible, provide:
+- One organized Blender project containing all three Actions.
+- Individual animation exports.
+- A list of the relevant frame ranges.
+- The exact TailImpact frame.
+- The tail contact point.
+- Any additional setup instructions required in Roblox Studio.
+
+If a Roblox Studio project is available, configure the animations and impact event there.
+
+Otherwise, provide clear implementation instructions for importing and triggering the effects in Roblox.
+
+################################################################################
+## 8. FINAL QUALITY CHECK
+################################################################################
+
+Review the three animations individually.
+
+IDLE:
+- Is the pot clearly rocking from side to side?
+- Does the Tanuki look around?
+- Does the tail move naturally?
+- Is the loop seamless?
+
+RUN:
+- Is the pot clearly jumping?
+- Does it visibly leave the ground?
+- Is the landing readable?
+- Does the tail react naturally?
+- Is the loop seamless?
+
+ATTACK:
+- Does the whole pot jump?
+- Does the tail visibly accelerate downward?
+- Does the tail actually contact the ground?
+- Is the impact effect synchronized?
+- Does the character recover naturally?
+
+Make one focused correction pass if necessary.
+
+The final result must feel like a polished, expressive and satisfying Roblox game character.
+
+Do not redesign the creature or introduce movement that contradicts its anatomy.
+
+Deliver all three animations as part of this single animation-production task.

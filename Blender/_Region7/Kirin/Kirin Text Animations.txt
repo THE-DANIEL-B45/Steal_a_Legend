@@ -1,0 +1,637 @@
+################################################################################
+# KIRIN — COMPLETE ANIMATION PRODUCTION
+# ROBLOX GAME CREATURE
+# IDLE + RUN + ATTACK
+################################################################################
+
+## GOAL
+
+Create THREE complete, polished and game-ready animations for the existing Kirin 3D creature.
+
+Use the existing Blender model and quadruped animation rig.
+
+Preserve the character's:
+- Dragon-horse anatomy.
+- Emerald green and turquoise scales.
+- Cream and golden-yellow belly.
+- Golden horn.
+- Blue eyes with red eyeliner.
+- Large ears.
+- Floating white whiskers.
+- Colorful mane.
+- Black hooves.
+- Four articulated legs.
+- Long tail.
+- Red, orange and yellow flame decorations.
+
+Create exactly three animations:
+
+1. Kirin_Idle
+2. Kirin_Run
+3. Kirin_Attack
+
+The character is a majestic and stylized mythical dragon-horse creature.
+
+Its animations should feel elegant, powerful and supernatural.
+
+All three animations must be suitable for a Roblox custom quadruped character.
+
+################################################################################
+## 1. GENERAL ANIMATION STYLE
+################################################################################
+
+Use:
+- Natural quadrupedal movement.
+- Smooth transitions.
+- Fluid secondary motion.
+- Elegant head movement.
+- Natural mane follow-through.
+- Expressive tail movement.
+- Flowing whiskers.
+- Independent flame-ribbon animation.
+
+The fire and energy effects must always remain separate from the main body.
+
+The effects should flow naturally around the creature.
+
+Do not hide the body or legs with excessive particles.
+
+Use 30 FPS for IDLE and RUN.
+
+Use 60 FPS for ATTACK to respect the extremely short duration.
+
+Create three independent Blender Actions.
+
+################################################################################
+## 2. ANIMATION ONE — IDLE
+## ACTION NAME: Kirin_Idle
+################################################################################
+
+DURATION: Approximately 3 seconds.
+
+LOOP: YES.
+
+PURPOSE:
+
+The Kirin remains standing calmly on all four legs.
+
+It should look powerful, noble and peaceful, with its colorful mane and flame-like energy continuously flowing around its body.
+
+This animation should make the creature appear naturally magical without requiring large movements.
+
+### MAIN BODY MOVEMENT
+
+The Kirin remains in a stable quadrupedal standing pose.
+
+All four hooves remain on the ground.
+
+Add:
+- Very subtle breathing.
+- Slight chest movement.
+- A small natural neck adjustment.
+- Occasional gentle head movement.
+- Minimal weight shifting between the legs.
+
+The creature must not walk in place.
+
+The overall body position should remain stable.
+
+### MANE MOVEMENT
+
+The mane must ALWAYS appear to float.
+
+Use gentle independent movement in its large geometric sections.
+
+The front locks can drift slightly upward and backward.
+
+The side sections should gently sway.
+
+The rear mane should follow the movement with a small delay.
+
+The mane must look as though it is continuously suspended in a soft supernatural breeze.
+
+Do not make it stiff or completely static.
+
+### WHISKER MOVEMENT
+
+The two white whiskers should float beside the muzzle.
+
+They should move independently with slow, gentle curves.
+
+Use subtle alternating movement.
+
+Their movement must be delicate and continuous.
+
+Do not make them stiff or rigid.
+
+### TAIL MOVEMENT
+
+The long tail should sway gently from side to side.
+
+Its tip should move slightly more than its base.
+
+The colorful flame-like details near the tail must follow its motion.
+
+Use natural delayed movement.
+
+### FLOATING FLAME EFFECTS — VERY IMPORTANT
+
+The Kirin should continuously emit small stylized flame-like energy ribbons.
+
+These effects are part of its visual identity.
+
+They should flow around the creature, moving gently from one side to another.
+
+Use separate effects around:
+- The head and mane.
+- The upper shoulders.
+- The spine.
+- The back.
+- The tail.
+
+Visual appearance:
+
+- Red.
+- Orange.
+- Golden yellow.
+- Turquoise accents.
+
+The effects should resemble small, flowing flames mixed with magical wind.
+
+Movement:
+
+1. A flame ribbon emerges from its attachment point.
+2. It curves gently sideways.
+3. It rises or flows backward.
+4. It gradually changes shape.
+5. It fades or transitions into another small ribbon.
+
+The effect should feel continuous and elegant.
+
+Do not create a massive fire aura.
+
+Do not cover the creature's body.
+
+Do not make the entire animal burn.
+
+The effects must remain separate from the body geometry.
+
+Use attachments or independent controls so the Roblox implementation can reproduce them.
+
+### LOOP REQUIREMENT
+
+The idle animation must loop seamlessly.
+
+The body, neck, tail and mane must return to their initial poses.
+
+The floating fire effects should continue independently without visible resets.
+
+################################################################################
+## 3. ANIMATION TWO — RUN
+## ACTION NAME: Kirin_Run
+################################################################################
+
+DURATION: Approximately 0.9 seconds.
+
+LOOP: YES.
+
+PURPOSE:
+
+Create a natural, elegant and powerful horse-like galloping animation.
+
+The Kirin must run using all four legs.
+
+The animation should resemble a stylized fantasy horse galloping at speed.
+
+It must not look like a humanoid running animation.
+
+### MAIN MOVEMENT — QUADRUPED GALLOP
+
+Create a repeating gallop cycle.
+
+Use a coordinated sequence of:
+- Hind-leg propulsion.
+- Body extension.
+- Front-leg reach.
+- Ground contact.
+- Weight transfer.
+- Recovery.
+
+The four legs must move with clear equine coordination.
+
+Use a stylized gallop with a readable airborne phase.
+
+During the running cycle:
+
+1. The hind legs push the body forward.
+2. The body rises slightly.
+3. The front legs extend forward.
+4. The front hooves prepare for landing.
+5. The body descends.
+6. The hind legs recover beneath the torso.
+7. The next gallop cycle begins.
+
+Use smooth quadrupedal mechanics.
+
+Do not animate each leg randomly.
+
+### BODY AND SPINE
+
+The torso should extend and compress naturally during galloping.
+
+The neck should stabilize the head.
+
+The head should remain relatively controlled while the body moves underneath it.
+
+Avoid excessive vertical bouncing.
+
+### HEAD AND MOUTH
+
+Keep the mouth closed during normal running.
+
+The blue eyes should maintain a focused expression.
+
+The golden horn must remain securely attached.
+
+### MANE MOVEMENT
+
+The mane should react strongly to forward momentum.
+
+The large locks should flow backward.
+
+The tips should move with a slight delay.
+
+The colorful mane should appear wind-swept while maintaining its original silhouette.
+
+### WHISKERS
+
+The white whiskers must flow backward naturally.
+
+Use controlled curved movement.
+
+They should never intersect the eyes or muzzle.
+
+### TAIL MOVEMENT
+
+The tail should extend slightly backward during acceleration.
+
+Its base follows the pelvis.
+
+Its middle and tip move with delayed follow-through.
+
+The tail should create a smooth sweeping motion.
+
+### FLAME EFFECTS DURING RUNNING
+
+The supernatural flame ribbons must remain active.
+
+Unlike idle, the effects should now flow more strongly backward because of the running momentum.
+
+The ribbons should:
+- Trail behind the shoulders.
+- Flow along the upper back.
+- Follow the mane.
+- Trail behind the tail.
+- React subtly to the galloping cycle.
+
+Use red, orange and golden-yellow flames with restrained turquoise accents.
+
+The effects should communicate speed and energy.
+
+Do not let the flames cover the head, legs or hooves.
+
+### HOOVES
+
+Preserve all four black hooves.
+
+Ensure each hoof has clear ground contact and correct alignment.
+
+Avoid foot sliding.
+
+The gallop should be a clean in-place cycle.
+
+Roblox will control actual horizontal movement.
+
+### LOOP REQUIREMENT
+
+The final frame must connect smoothly to the first.
+
+All four legs must transition naturally.
+
+The mane, tail and flame effects must preserve continuity across the loop.
+
+################################################################################
+## 4. ANIMATION THREE — ATTACK
+## ACTION NAME: Kirin_Attack
+################################################################################
+
+MAXIMUM DURATION: 0.25 SECONDS.
+
+TARGET DURATION: EXACTLY 0.25 SECONDS.
+
+FRAME RATE: 60 FPS.
+
+FRAME RANGE: 1–16.
+
+LOOP: NO.
+
+PURPOSE:
+
+The Kirin opens its mouth and releases one powerful, short burst of fire directly forward.
+
+The attack should be simple, extremely fast and visually strong.
+
+There must be no jumping, charging, body spinning or complicated preparation.
+
+The defining movement is the opening of the jaw and the immediate release of fire.
+
+################################################################################
+## ATTACK SEQUENCE
+################################################################################
+
+### PHASE 1 — MOUTH OPENING
+TIME: 0.00–0.05 SECONDS
+
+The Kirin quickly opens its mouth.
+
+Movement:
+
+- The lower jaw rotates downward.
+- The head tilts forward very slightly.
+- The muzzle opens clearly.
+- The neck makes a small forward adjustment.
+
+The body remains stable on all four legs.
+
+The character must not jump.
+
+The mouth opening should be clearly visible.
+
+### PHASE 2 — FIRE BREATH
+TIME: 0.05–0.18 SECONDS
+
+A short and concentrated blast of fire emerges directly from the Kirin's mouth.
+
+The effect should project forward in a clear direction.
+
+Use a visually strong combination of:
+
+- Bright yellow central flame.
+- Orange surrounding flames.
+- Red outer flame tips.
+- A small amount of warm glowing embers.
+
+The fire should travel forward as a short, concentrated burst.
+
+The effect must originate from:
+
+FireBreathOrigin
+
+The fire should have a clear starting point inside the mouth and expand immediately outward.
+
+Create a named animation event:
+
+KirinFireBreath
+
+Place the event at approximately 0.05 seconds.
+
+### PHASE 3 — QUICK RECOVERY
+TIME: 0.18–0.25 SECONDS
+
+The lower jaw quickly closes.
+
+The head returns to its neutral position.
+
+The neck stabilizes.
+
+The creature returns to its original standing posture.
+
+The fire effect is allowed to continue briefly through its independent particle lifetime after the animation has ended.
+
+IMPORTANT:
+
+The actual character animation must finish at 0.25 seconds or earlier.
+
+Do not extend the animation clip just to let the particles disappear.
+
+################################################################################
+## 5. ATTACK EFFECT REQUIREMENTS
+################################################################################
+
+The fire breath must look like an actual burst of fire, not merely a glowing sphere.
+
+Use:
+- A concentrated central flame.
+- Orange and red flame tongues.
+- A bright yellow core.
+- A short outward trail.
+- A few small embers.
+
+The blast should be readable in Roblox gameplay.
+
+Avoid enormous fire clouds that obscure the entire character.
+
+Do not permanently modify the ground.
+
+Do not create explosions, lightning, ice or unrelated magical effects.
+
+The attack is a simple fire-breath ability.
+
+################################################################################
+## 6. RIG CONSTRAINTS
+################################################################################
+
+Use the existing quadruped rig.
+
+Preserve:
+
+- Kirin_Root.
+- Pelvis.
+- Spine.
+- Chest.
+- Neck.
+- Head.
+- Jaw.
+- Front legs.
+- Hind legs.
+- Four hooves.
+- Mane controls.
+- Tail controls.
+- Whisker controls.
+- FlameFX attachments.
+
+The jaw must open independently.
+
+The neck and head must have enough articulation for the breath attack.
+
+All four legs must remain stable during attack.
+
+The mane, tail and floating whiskers must continue subtle secondary movement.
+
+The fire effect must not depend on a permanently modeled mesh.
+
+################################################################################
+## 7. ANIMATION EVENT AND VFX ATTACHMENTS
+################################################################################
+
+Create the following attachment:
+
+FireBreathOrigin
+
+It must be positioned slightly in front of the mouth and aligned to the forward direction.
+
+Create or preserve the floating effect attachment locations:
+
+- FlameFX_Head
+- FlameFX_Shoulder_L
+- FlameFX_Shoulder_R
+- FlameFX_Spine
+- FlameFX_Tail
+
+For the attack, create the event:
+
+KirinFireBreath
+
+This event should trigger the fire-breath ParticleEmitter or equivalent Roblox visual effect.
+
+For idle and run, use separate looping or continuously updated fire-ribbon effects.
+
+Keep gameplay effects separate from permanent character geometry.
+
+################################################################################
+## 8. TECHNICAL ANIMATION SETTINGS
+################################################################################
+
+Create three separate Blender Actions:
+
+Kirin_Idle
+Kirin_Run
+Kirin_Attack
+
+### IDLE
+
+- Approximately 3 seconds.
+- Seamless loop.
+- Four hooves grounded.
+- Subtle breathing.
+- Flowing mane.
+- Floating whiskers.
+- Gentle tail movement.
+- Continuously drifting flame effects.
+
+### RUN
+
+- Approximately 0.9 seconds.
+- Seamless loop.
+- Quadrupedal horse-like gallop.
+- In-place movement.
+- Mane and tail follow-through.
+- Flame effects trailing backward.
+
+### ATTACK
+
+- Exactly 0.25 seconds or shorter.
+- Non-looping.
+- 60 FPS.
+- Short jaw opening.
+- One fire-breath burst.
+- One KirinFireBreath event.
+- Quick return to neutral.
+
+The attack must contain only 16 frames at 60 FPS, using frame range 1–16.
+
+Do not exceed the maximum duration.
+
+################################################################################
+## 9. ROBLOX EXPORT REQUIREMENTS
+################################################################################
+
+Prepare all three animations for a Roblox custom quadruped creature.
+
+Preserve the quadruped rig and bone hierarchy.
+
+The creature must be compatible with a custom Roblox AnimationController workflow where appropriate.
+
+Do not assume R6 or R15 humanoid leg anatomy.
+
+Keep the running animation in-place.
+
+Prepare the VFX attachments for:
+
+- Continuous idle flame ribbons.
+- Continuous running flame trails.
+- Short attack fire breath.
+
+Provide the following:
+
+1. Organized Blender project.
+2. Kirin_Idle animation.
+3. Kirin_Run animation.
+4. Kirin_Attack animation.
+5. Individual exports when supported.
+6. FireBreathOrigin attachment documentation.
+7. KirinFireBreath event timing.
+8. Flame effect attachment positions.
+9. Roblox implementation notes.
+
+If the Roblox import workflow is not available, document the necessary setup rather than claiming it was tested.
+
+################################################################################
+## 10. FINAL QUALITY CHECK
+################################################################################
+
+### IDLE
+
+- Does the Kirin remain standing on all four legs?
+- Does the mane float continuously?
+- Do the whiskers move independently?
+- Does the tail sway?
+- Do flame ribbons drift from side to side?
+- Is the body mostly stationary?
+- Is the loop seamless?
+
+### RUN
+
+- Does the creature perform a recognizable horse-like gallop?
+- Are all four legs coordinated?
+- Are the hooves aligned correctly?
+- Does the mane flow backward?
+- Does the tail follow through?
+- Do the flame effects trail behind?
+- Is the loop seamless?
+
+### ATTACK
+
+- Does the jaw open?
+- Does the fire originate from the mouth?
+- Is the blast clearly visible?
+- Is the KirinFireBreath event synchronized?
+- Does the mouth close quickly?
+- Does the animation finish within 0.25 seconds?
+
+Perform one focused correction pass.
+
+################################################################################
+## FINAL OUTPUT
+################################################################################
+
+Deliver all three animations as part of this single animation-production task:
+
+1. Kirin_Idle
+2. Kirin_Run
+3. Kirin_Attack
+
+Include:
+- Organized Blender project.
+- Exported animations.
+- Animation frame ranges.
+- Fire effect attachment information.
+- Event marker documentation.
+- Roblox implementation notes.
+- Known limitations.
+
+The final Kirin must feel like a majestic, energetic and magical dragon-horse creature.
+
+Do not redesign the character or introduce unrequested features.
+
+Do not claim that files were saved, exported or tested unless the corresponding operation was actually completed.

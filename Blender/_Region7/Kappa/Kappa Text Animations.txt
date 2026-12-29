@@ -1,0 +1,573 @@
+################################################################################
+# KAPPA — COMPLETE ANIMATION PRODUCTION
+# ROBLOX GAME CHARACTER
+# IDLE + RUN + ATTACK
+################################################################################
+
+## GOAL
+
+Create THREE complete, polished, game-ready animations for the existing Kappa 3D character.
+
+Use the existing Blender model and animation-ready rig.
+
+Do not redesign the character.
+
+Preserve:
+- Turquoise skin.
+- Large expressive eyes.
+- Bright yellow beak.
+- Dark purple-black hair.
+- Rounded chubby body.
+- Short arms and legs.
+- Oversized Victoria Regia leaf hat.
+- Original proportions and colors.
+
+Create the following three animations as part of this single production task:
+
+1. Kappa_Idle
+2. Kappa_Run
+3. Kappa_Attack
+
+The animations must be suitable for Roblox.
+
+################################################################################
+## 1. ANIMATION STYLE
+################################################################################
+
+The Kappa is a cheerful, cute and slightly clumsy aquatic creature.
+
+Its movements should communicate:
+- Happiness.
+- Curiosity.
+- Playfulness.
+- Cartoon-like physicality.
+- Bouncy energy.
+
+Use:
+- Anticipation.
+- Clear acceleration and deceleration.
+- Squash and stretch where appropriate.
+- Secondary motion.
+- Follow-through.
+- Expressive head movement.
+- Natural timing.
+
+The character must feel alive, not mechanical.
+
+Preserve the stylized chunky geometric appearance.
+
+Use 30 FPS for all animations.
+
+Create three independent Blender Actions.
+
+################################################################################
+## 2. ANIMATION ONE — IDLE
+## ACTION NAME: Kappa_Idle
+################################################################################
+
+DURATION: Approximately 3 seconds.
+
+LOOP: YES.
+
+PURPOSE:
+
+The Kappa stands in a cheerful, confident and relaxed pose.
+
+Its two hands rest on its waist, with the elbows slightly pointed outward.
+
+It is happy and curious, looking around its surroundings.
+
+This animation must become the character's standard idle state.
+
+### STARTING POSE
+
+- The character stands upright.
+- Both hands rest naturally on its waist.
+- Elbows point slightly outward.
+- Feet remain planted on the ground.
+- The head faces forward.
+- The Victoria Regia rests naturally on top of its head.
+
+The expression is happy and relaxed.
+
+### HEAD MOVEMENT
+
+The character must periodically look around.
+
+Movement sequence:
+
+1. Look straight ahead.
+2. Slowly turn the head toward the left.
+3. Pause briefly.
+4. Return toward the center.
+5. Turn the head toward the right.
+6. Pause briefly.
+7. Return to the center.
+
+Use small and natural rotations.
+
+The eyes should follow the direction of the head whenever possible.
+
+Add occasional natural blinks.
+
+The character should look curious rather than nervous.
+
+### BODY MOVEMENT
+
+Add a subtle continuous body movement.
+
+The Kappa should:
+- Slightly shift its weight between its feet.
+- Make a small vertical bounce.
+- Gently move its torso.
+- Occasionally tilt its head.
+
+Keep the movement restrained.
+
+The hands should remain on the waist throughout the idle animation.
+
+### VICTORIA REGIA MOVEMENT
+
+The leaf should gently react to the character's body movement.
+
+Add a very subtle secondary wobble.
+
+The little droplets should remain visually attached to the leaf or use restrained secondary motion.
+
+Do not make the leaf fall or detach during idle.
+
+### LOOP REQUIREMENT
+
+The animation must loop seamlessly.
+
+The final frame must return to the initial position and pose.
+
+There must be no visible jump or abrupt change when looping.
+
+################################################################################
+## 3. ANIMATION TWO — RUN
+## ACTION NAME: Kappa_Run
+################################################################################
+
+DURATION: Approximately 0.85 seconds.
+
+LOOP: YES.
+
+PURPOSE:
+
+Create a cute, energetic and slightly clumsy cartoon running animation.
+
+The Kappa should run with little bounding hops, almost as if it is skipping or bouncing while moving forward.
+
+The running must not look like a standard realistic human running animation.
+
+The character should feel slightly uncoordinated but adorable.
+
+### MAIN MOVEMENT — BOUNCY RUNNING
+
+Create a repeated hopping run cycle.
+
+The movement must alternate between the left and right legs.
+
+Each step should have:
+
+1. A short preparation movement.
+2. A quick push from the supporting foot.
+3. A small upward jump.
+4. A brief airborne moment.
+5. A clear landing.
+6. A quick transition into the next step.
+
+The jumps should have a rounded, exaggerated cartoon trajectory.
+
+The character should have a noticeable vertical bounce.
+
+It should lean slightly forward, suggesting that it is running with enthusiasm.
+
+### LEGS AND FEET
+
+The legs should perform alternating movements.
+
+During each step:
+- One leg moves forward.
+- The other moves backward.
+- The feet briefly leave the ground.
+- The character changes support between the legs.
+
+Use slightly exaggerated knee bending.
+
+The feet should have a clear contact moment with the terrain.
+
+Do not make the feet slide continuously along the ground.
+
+### WATER SPLASH EFFECTS — VERY IMPORTANT
+
+Every time one of the Kappa's feet touches the ground, create a small water splash.
+
+The character should look naturally wet, as though it is running while carrying water with it.
+
+The splashes should occur precisely at foot contact.
+
+Create two animation events:
+
+LeftFootSplash
+
+RightFootSplash
+
+Each event must occur at the corresponding foot's ground-contact moment.
+
+The visual effect should include:
+- Small blue and cyan water splashes.
+- Short upward droplets.
+- A few outward-moving particles.
+- Small temporary puddle-like ripples.
+- A quick water burst around the foot.
+
+The splashes should be visible but not enormous.
+
+The effects should disappear quickly.
+
+Do not create permanent changes to the game terrain.
+
+### BODY AND HEAD
+
+The torso should bounce with the running movement.
+
+The head should move slightly with the body's momentum.
+
+The large eyes should remain readable.
+
+The expression should feel excited and happy.
+
+The arms should move naturally in a slightly exaggerated cartoon running motion.
+
+### VICTORIA REGIA MOVEMENT
+
+The leaf must stay on the Kappa's head.
+
+It should wobble naturally during the jumps.
+
+The hair and water droplets can have subtle secondary movements.
+
+The leaf must never fall off during normal running.
+
+### LOOP REQUIREMENT
+
+The running animation must be a seamless continuous cycle.
+
+The first and final poses must match.
+
+Keep the character's horizontal root position fixed.
+
+This is an in-place animation. Roblox will handle the actual forward movement.
+
+Ensure that left and right foot contacts alternate continuously without interruption.
+
+################################################################################
+## 4. ANIMATION THREE — ATTACK
+## ACTION NAME: Kappa_Attack
+################################################################################
+
+MAXIMUM DURATION: 0.75 SECONDS.
+
+LOOP: NO.
+
+TARGET DURATION: Approximately 0.73 seconds.
+
+FRAME RATE: 30 FPS.
+
+The entire attack must fit within a maximum of 23 frames.
+
+IMPORTANT:
+
+This attack must be quick, expressive and clearly readable.
+
+The Kappa physically removes its Victoria Regia leaf from its head, uses it to strike forward, then puts it back on its head.
+
+Do not simulate this by merely rotating the leaf while it remains attached to the head.
+
+The leaf must visibly leave the head and be held by the Kappa's hands.
+
+################################################################################
+## ATTACK SEQUENCE
+################################################################################
+
+### PHASE 1 — ANTICIPATION
+APPROXIMATELY 0.00–0.10 SECONDS
+
+The Kappa prepares to attack.
+
+Movement:
+
+1. It bends its knees slightly.
+2. It leans its torso forward.
+3. Both arms rapidly rise toward the sides of the Victoria Regia.
+4. Both hands visibly grab the edges of the leaf.
+
+The movement must be quick and expressive.
+
+### PHASE 2 — REMOVE THE HAT
+APPROXIMATELY 0.10–0.23 SECONDS
+
+The Kappa lifts the Victoria Regia off its head.
+
+The leaf must visibly separate from the head.
+
+Both hands must maintain contact with the leaf.
+
+The Kappa briefly holds the leaf in front of its upper body.
+
+The dark hair underneath should become more visible while the leaf is removed.
+
+Keep the action clean and avoid clipping the leaf through the head.
+
+### PHASE 3 — FORWARD STRIKE
+APPROXIMATELY 0.23–0.43 SECONDS
+
+The Kappa quickly swings the leaf forward.
+
+Use both arms to move the leaf in a fast horizontal-to-diagonal arc toward the front.
+
+The leaf acts like a large, flexible paddle.
+
+The character should lean forward and slightly rotate its torso to give the strike more force.
+
+The movement must clearly resemble a physical hit.
+
+The Kappa must actually be holding the leaf during the entire movement.
+
+At the exact impact moment, create the animation event:
+
+VictoriaRegiaHit
+
+Place the event approximately around the middle of the strike.
+
+### ATTACK VISUAL EFFECT
+
+At the impact moment, create a short water splash effect.
+
+The effect should include:
+- A quick outward burst of turquoise water droplets.
+- A small curved splash.
+- A few particles moving forward.
+- A subtle circular water ripple.
+
+The water droplets should come from the wet surface of the Victoria Regia.
+
+The effect must be short and readable.
+
+Do not add fire, lightning, magic or unrelated fantasy effects.
+
+### PHASE 4 — RETURN THE HAT
+APPROXIMATELY 0.43–0.63 SECONDS
+
+Immediately after the strike, the Kappa pulls the leaf back.
+
+Both hands guide the leaf upward and toward the head.
+
+The leaf returns to its original hat position.
+
+Make sure it is correctly aligned and seated on the head.
+
+Do not simply teleport the leaf.
+
+The movement must visibly show the leaf returning to the character.
+
+### PHASE 5 — RECOVERY
+APPROXIMATELY 0.63–0.73 SECONDS
+
+The Kappa finishes the attack.
+
+It releases the leaf.
+
+Both arms return to the waist.
+
+The character quickly returns to its neutral idle-ready pose.
+
+The final pose must match the starting pose closely enough to allow a smooth transition back to idle.
+
+################################################################################
+## 5. TECHNICAL REQUIREMENTS FOR THE ATTACK
+################################################################################
+
+The Victoria Regia must be an independent animated object.
+
+During the attack:
+- It must leave its resting position on the head.
+- Both hands must visibly grip it.
+- It must move with the hands.
+- It must swing forward.
+- It must return to the head.
+- It must finish in its original resting position.
+
+Use hand targets, IK or appropriate constraints to maintain contact.
+
+Avoid:
+- Floating leaf movement.
+- Hands passing through the leaf.
+- Leaf clipping through the character's head.
+- Sudden position teleportation.
+- Excessive deformation of the leaf.
+- Unnatural arm rotations.
+
+The leaf should remain rigid and retain its characteristic shape.
+
+The attack should have one clear impact event.
+
+Do not add additional strikes or repeated hits.
+
+################################################################################
+## 6. ANIMATION EVENT MARKERS
+################################################################################
+
+Create the following named markers:
+
+For RUN:
+
+- LeftFootSplash
+- RightFootSplash
+
+For ATTACK:
+
+- VictoriaRegiaHit
+
+If the animation is being prepared in Blender only, place clearly named markers at the relevant frames and document their locations.
+
+If Roblox Studio is available, configure animation event markers so gameplay scripts can trigger the corresponding visual effects.
+
+Create clear effect-origin references:
+
+- LeftFootSplashOrigin
+- RightFootSplashOrigin
+- VictoriaRegiaHitOrigin
+
+The attack event should be synchronized with the exact frame of the forward strike.
+
+################################################################################
+## 7. TECHNICAL ANIMATION SETTINGS
+################################################################################
+
+Create three separate Blender Actions:
+
+Kappa_Idle
+Kappa_Run
+Kappa_Attack
+
+Use 30 FPS.
+
+IDLE:
+- Approximately 3 seconds.
+- Seamless loop.
+- Hands on waist.
+- Head looking left and right.
+- Natural blinking.
+- Subtle body movement.
+
+RUN:
+- Approximately 0.85 seconds.
+- Seamless loop.
+- Cartoon hopping movement.
+- Alternating foot contacts.
+- Synchronized water splashes.
+- In-place root motion.
+
+ATTACK:
+- Approximately 0.73 seconds.
+- Non-looping.
+- Maximum duration of 0.75 seconds.
+- Remove Victoria Regia.
+- Strike forward with the leaf.
+- Return the leaf to the head.
+- Finish in idle-ready position.
+
+Use controlled interpolation.
+
+Keep the timing fast but readable.
+
+The attack must never exceed the requested duration.
+
+################################################################################
+## 8. ROBLOX EXPORT REQUIREMENTS
+################################################################################
+
+Prepare all three animations for a Roblox-oriented workflow.
+
+Preserve the existing rig structure.
+
+Keep the character's root behavior suitable for in-place animations.
+
+The game should control actual character movement.
+
+Export the animation data with clear names.
+
+If available, configure the corresponding animation events in Roblox Studio.
+
+Provide:
+
+- Organized Blender project with all three Actions.
+- Individual animation exports.
+- Frame ranges.
+- Exact event marker frames.
+- Water splash attachment positions.
+- VictoriaRegiaHit attachment position.
+- Brief Roblox implementation notes.
+
+The water effects should be implemented as temporary visual effects rather than permanent terrain modifications.
+
+If Roblox Studio is unavailable, document how the events should be connected to Roblox gameplay scripts.
+
+Do not claim that import compatibility has been tested unless an actual import test has been performed.
+
+################################################################################
+## 9. FINAL QUALITY CHECK
+################################################################################
+
+### IDLE
+
+- Are both hands resting on the waist?
+- Does the character look left and right?
+- Does it blink naturally?
+- Does it remain happy and relaxed?
+- Is the loop seamless?
+
+### RUN
+
+- Does the character run through cartoon-style hopping?
+- Are the legs clearly alternating?
+- Do the feet make distinct ground contacts?
+- Does every contact create a water splash?
+- Does the leaf remain attached?
+- Is the loop seamless?
+
+### ATTACK
+
+- Does the Kappa physically remove the Victoria Regia?
+- Do both hands hold the leaf?
+- Does the leaf swing forward in a clear striking motion?
+- Is the water impact effect synchronized?
+- Does the leaf return to the head?
+- Does the character return to the idle-ready pose?
+- Is the entire animation at most 0.75 seconds?
+
+Perform one focused correction pass.
+
+The final animations must be expressive, smooth, cute and satisfying for a Roblox game.
+
+Do not redesign the Kappa or introduce movements that contradict its anatomy.
+
+################################################################################
+## FINAL OUTPUT
+################################################################################
+
+Deliver:
+
+1. Kappa_Idle
+2. Kappa_Run
+3. Kappa_Attack
+4. Blender project containing all three animations.
+5. Exported animation files.
+6. Event marker documentation.
+7. Roblox implementation notes.
+8. Known limitations, if any.
+
+All three animations are part of this single animation-production task.

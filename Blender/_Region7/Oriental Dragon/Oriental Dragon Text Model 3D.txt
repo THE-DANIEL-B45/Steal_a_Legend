@@ -1,0 +1,591 @@
+################################################################################
+# BLENDER CREATURE BUILDER — ORIENTAL SERPENT DRAGON
+# STYLIZED FACETED ROBLOX CREATURE
+################################################################################
+
+## GOAL
+
+Rebuild the oriental serpentine dragon shown in the attached reference sheet as a real, organized and fully animation-ready 3D model in Blender.
+
+Preserve the reference's identity, silhouette, anatomy, colors, ornamental patterns, scales, horns, whiskers, beard, limbs and tail.
+
+CREATURE NAME: ORIENTAL SERPENT DRAGON
+
+The result must be suitable for a Roblox game.
+
+This is a long, floating oriental dragon with four short clawed limbs.
+
+It is NOT a European winged dragon.
+
+################################################################################
+## 1. DESIGN BRIEF
+################################################################################
+
+Create a long oriental serpentine dragon with:
+
+- A large ivory-white dragon head.
+- Long curved charcoal and ivory horns.
+- Narrow golden-yellow eyes.
+- Red eye accents.
+- Long white whiskers.
+- A flowing white beard.
+- Turquoise, emerald and teal body scales.
+- Pale gray and ivory segmented belly.
+- Red, orange and golden ornamental flame patterns.
+- Four short dark clawed limbs.
+- Black claws.
+- A long decorated tail.
+- Independent stylized smoke and flame effects.
+
+The dragon should look ancient, powerful, threatening and supernatural.
+
+Do not redesign it.
+
+################################################################################
+## 2. COORDINATE SYSTEM AND SCALE
+################################################################################
+
+Use:
+
++Z = Up
+-Y = Forward
+X = Left and right.
+
+The dragon's head faces toward -Y.
+
+Use the root at the approximate center of the floating body coil.
+
+Suggested initial total dimensions:
+
+- Height: approximately 4 Blender units.
+- Maximum width: approximately 2.5 units.
+- Total extended body centerline length: approximately 6–8 units.
+- Tail length: approximately 1.5–2 units.
+- Head length: approximately 0.8–1 unit.
+
+These dimensions are estimates and should be adjusted to match the reference.
+
+Keep a coherent scale across all components.
+
+################################################################################
+## 3. SERPENTINE BODY CONSTRUCTION
+################################################################################
+
+The body is the most important modeling component.
+
+Create one continuous serpentine body with a smooth but visibly faceted surface.
+
+Use a controlled sequence of mesh rings along a curved centerline or another suitable procedural mesh-generation method.
+
+The body must support an elegant floating S-shaped and spiral-like pose.
+
+Construct the body with clearly differentiated regions:
+
+- Neck.
+- Chest.
+- Main torso.
+- Midsection.
+- Tail base.
+- Tail.
+- Tail tip.
+
+Do not construct the entire body as separate disconnected spheres or cylinders.
+
+Use one continuous deformation-ready surface wherever practical.
+
+Create approximately 16 articulated spine sections for the rig.
+
+The mesh must deform smoothly between these sections.
+
+Keep the profile long and elegant.
+
+The belly and upper scales must remain correctly positioned during deformation.
+
+################################################################################
+## 4. HEAD SYSTEM
+################################################################################
+
+Create a large ivory-white oriental dragon head.
+
+Include:
+
+- Elongated muzzle.
+- Pronounced jaw.
+- Narrow golden-yellow eyes.
+- Dark pupils.
+- Red eyeliner and surrounding red facial accents.
+- Two prominent curved horns.
+- Long white whiskers.
+- Flowing white beard.
+- Simplified facial scale details.
+
+The expression must remain threatening.
+
+### HORNS
+
+Create two long curved horns.
+
+Use:
+- Dark charcoal bases.
+- Dark brown sections.
+- Ivory-white sections.
+- Selected orange tips.
+
+Each horn must be a separate, organized mesh object.
+
+Use clear smooth curves with subtle faceting.
+
+### BEARD
+
+Create several long white beard sections flowing below the muzzle and chin.
+
+Keep them independent enough for subtle secondary animation.
+
+### WHISKERS
+
+Create two long white whiskers extending from the sides of the muzzle.
+
+Use curved meshes or segmented controls.
+
+They must remain visually separate from the body.
+
+The whiskers should move independently with subtle follow-through.
+
+### JAW
+
+Create a separate lower-jaw component with a functional pivot.
+
+The jaw must be capable of opening quickly during the fire-breath attack.
+
+################################################################################
+## 5. SCALES AND MATERIAL DISTRIBUTION
+################################################################################
+
+Create the upper and lateral body scale system.
+
+Main scale colors:
+
+- Emerald turquoise.
+- Deep teal.
+- Blue-green.
+- Dark turquoise accents.
+
+Use large overlapping geometric scale plates.
+
+Do not create thousands of tiny scales.
+
+Use controlled scale groups that follow the underlying body deformation.
+
+### UNDERBELLY
+
+Create a pale segmented underbelly using:
+
+- Ivory.
+- Pearl gray.
+- Light warm gray.
+- Cream white.
+
+The belly should follow the entire body length.
+
+Use repeated broad segmented plates.
+
+Keep the transition between belly and upper scales clean.
+
+### ORNAMENTAL PATTERNS
+
+Create the distinctive patterns seen in the reference.
+
+Use:
+- Coral red.
+- Vivid orange.
+- Golden yellow.
+- Small turquoise details.
+
+These elements should resemble stylized flame patterns and traditional ornamental cloud motifs.
+
+Attach the decorations to the body so they follow its deformation.
+
+Avoid random placement.
+
+################################################################################
+## 6. FOUR LIMBS AND CLAWS
+################################################################################
+
+Create exactly four short dragon limbs.
+
+They should be positioned naturally along the serpentine body.
+
+Each limb must have:
+- A dark gray or charcoal base.
+- A muscular but compact shape.
+- Clearly defined joints.
+- Three or four dark curved claws.
+
+The limbs must resemble oriental dragon claws.
+
+Use independent geometry.
+
+Suggested hierarchy:
+
+FrontLimb_L
+FrontLimb_R
+RearLimb_L
+RearLimb_R
+
+Each limb needs appropriate articulated controls.
+
+The limbs should remain relatively compact and should not dominate the long serpentine silhouette.
+
+All claws must be nearly black or dark charcoal.
+
+################################################################################
+## 7. TAIL SYSTEM
+################################################################################
+
+Create a long tapered tail continuous with the main body.
+
+The tail must retain the turquoise and red-orange decorative color distribution.
+
+Create separate controls for:
+
+Tail_Base
+Tail_01
+Tail_02
+Tail_03
+Tail_Tip
+
+The tail must support:
+
+- Flexible undulation.
+- Side-to-side sweeping.
+- Forward acceleration.
+- Rapid whip movement.
+- Controlled recovery.
+
+The tail and final body segments must be able to act together during the attack animation.
+
+################################################################################
+## 8. MANE, BEARD AND WHISKERS
+################################################################################
+
+Create a separate flowing white mane and beard system.
+
+Use large stylized geometric locks.
+
+Keep the mane concentrated around the head, neck and jaw.
+
+The white beard should flow below the head.
+
+The whiskers should be separate curved objects with independent controls.
+
+Avoid realistic individual hair strands.
+
+Prepare secondary movement for:
+- Head mane.
+- Neck mane.
+- Beard tips.
+- Left whisker.
+- Right whisker.
+
+################################################################################
+## 9. SMOKE AND FLAME EFFECTS
+################################################################################
+
+The creature must be surrounded by stylized smoke and flowing energy.
+
+Create independent effect attachment points:
+
+- SmokeFX_Head
+- SmokeFX_Neck
+- SmokeFX_Spine
+- SmokeFX_Limb_L
+- SmokeFX_Limb_R
+- SmokeFX_Tail
+
+Use stylized smoke meshes or curve-based preview effects.
+
+### SMOKE PALETTE
+
+- Ivory white.
+- Pale cream.
+- Pearl gray.
+
+The smoke should resemble cel-shaded clouds with large, curved forms.
+
+### ENERGY PALETTE
+
+- Coral red.
+- Orange.
+- Golden yellow.
+- Turquoise.
+- Deep teal.
+
+Use elegant flowing ribbons.
+
+Do not permanently fuse these effects into the body.
+
+The final Roblox implementation should use independent particles, attachments or animated meshes.
+
+################################################################################
+## 10. ART STYLE
+################################################################################
+
+Use stylized faceted low-poly / chunky geometric 3D game art.
+
+The design must contain:
+
+- Large geometric volumes.
+- Clean planar facets.
+- Controlled curves.
+- Restrained bevels.
+- Readable silhouettes.
+- Organized scale plates.
+- Broad color patterns.
+- Mostly matte materials.
+
+This is voxel-inspired, NOT literal voxel construction.
+
+Avoid:
+- Thousands of tiny cubes.
+- Minecraft-like geometry.
+- Excessive subdivision.
+- Smooth photorealistic sculpting.
+- Procedural noise.
+- Excessive micro-details.
+- Disconnected decorative fragments.
+
+The dragon must look like a polished Roblox legendary creature.
+
+################################################################################
+## 11. MATERIALS
+################################################################################
+
+Create reusable materials:
+
+- Dragon_Ivory_White
+- Dragon_Pearl_Gray
+- Dragon_Teal
+- Dragon_Emerald
+- Dragon_Turquoise
+- Dragon_DarkTeal
+- Dragon_Coral_Red
+- Dragon_Orange
+- Dragon_Golden_Yellow
+- Dragon_Charcoal
+- Dragon_Claw_Black
+- Dragon_Eye_Gold
+- Dragon_Whisker_White
+- Dragon_Beard_White
+- Dragon_Smoke_Ivory
+- Dragon_Smoke_Pearl
+
+Use mostly matte or moderately rough materials.
+
+The eyes can have restrained gloss.
+
+Avoid excessive emissive materials.
+
+################################################################################
+## 12. ANIMATION-READY SERPENTINE RIG
+################################################################################
+
+Create a dedicated root:
+
+OrientalDragon_Root
+
+The rig must support the complete flexible body.
+
+Suggested bone structure:
+
+OrientalDragon_Root
+|
+|-- Spine_01
+|-- Spine_02
+|-- Spine_03
+|-- Spine_04
+|-- Spine_05
+|-- Spine_06
+|-- Spine_07
+|-- Spine_08
+|-- Spine_09
+|-- Spine_10
+|-- Spine_11
+|-- Spine_12
+|-- Spine_13
+|-- Spine_14
+|-- Spine_15
+|-- Spine_16
+|
+|-- Neck_01
+|-- Neck_02
+|-- Neck_03
+|-- Head
+|   |-- Jaw
+|   |-- Horn_L
+|   |-- Horn_R
+|   |-- Whisker_L
+|   |-- Whisker_R
+|   |-- Beard
+|
+|-- FrontLimb_L
+|-- FrontLimb_R
+|-- RearLimb_L
+|-- RearLimb_R
+|
+|-- Tail_01
+|-- Tail_02
+|-- Tail_03
+|-- Tail_Tip
+|
+|-- Mane_System
+|
+|-- SmokeFX_System
+|
+|-- FlameFX_System
+
+Adapt the final skeleton as necessary for clean deformations and Roblox export.
+
+The body must form smooth S-curves and spiral movements.
+
+Avoid visible bending joints or mesh gaps.
+
+The four legs must follow the body while retaining independent articulation.
+
+The head must have independent movement.
+
+The whiskers and beard must have secondary controls.
+
+The tail must be capable of a fast whip-like movement.
+
+The smoke and flame effects must remain separate from the deforming body mesh.
+
+Use bones and exportable animation controls rather than Blender-only procedural dependencies.
+
+################################################################################
+## 13. ANIMATION REQUIREMENTS
+################################################################################
+
+Prepare the character for three actions:
+
+1. OrientalDragon_Idle
+2. OrientalDragon_Run
+3. OrientalDragon_Attack
+
+### IDLE
+
+The body must float and form gentle spiral movements.
+
+The head must rise, lower and look from side to side.
+
+The smoke and energy effects must flow continuously.
+
+### RUN
+
+The body must undulate through the air like a swimming serpent.
+
+The wave should travel from the front toward the tail.
+
+The limbs must respond naturally.
+
+The smoke and energy should trail behind.
+
+### ATTACK
+
+The body must coil into anticipation and then snap forward like a whip.
+
+The last body sections and tail must produce one powerful sweeping hit.
+
+Create an impact attachment:
+
+WhipImpactOrigin
+
+Create an event:
+
+WhipImpact
+
+################################################################################
+## 14. CAMERAS AND PRESENTATION
+################################################################################
+
+Create:
+
+1. HERO — Three-quarter view.
+2. FRONT — True orthographic front view.
+3. SIDE — True orthographic side view.
+4. BACK — True orthographic rear view.
+
+Use the same model and consistent geometry in all views.
+
+Use a neutral light-gray studio environment with soft lighting.
+
+Keep the complete horns, whiskers, limbs and tail inside the camera frame.
+
+Render separate images and a combined reference sheet.
+
+################################################################################
+## 15. ROBLOX OPTIMIZATION AND EXPORT
+################################################################################
+
+Prepare the model for a Roblox custom quadruped/serpentine rig.
+
+Use a suitable custom AnimationController workflow.
+
+Do not force the character into a conventional humanoid R6 or R15 structure.
+
+Optimize:
+- Spine bone count.
+- Mesh deformation.
+- Scale plate geometry.
+- Limbs.
+- Facial details.
+- Tail controls.
+- Mane and beard controls.
+- VFX attachments.
+
+Use appropriate FBX export settings.
+
+Save:
+
+1. OrientalDragon.blend
+2. OrientalDragon.fbx
+3. Hero render.
+4. Front render.
+5. Side render.
+6. Back render.
+7. Rig hierarchy documentation.
+8. VFX attachment documentation.
+
+If the Blender tools are not accessible, provide one complete self-contained Python script using bpy.
+
+Do not claim that the model was built, exported or tested unless confirmed.
+
+################################################################################
+## 16. FINAL VALIDATION
+################################################################################
+
+Compare the model against the supplied reference.
+
+Check:
+
+- Serpentine body.
+- White head.
+- Curved horns.
+- Golden eyes.
+- Red eye accents.
+- White beard.
+- Long white whiskers.
+- Turquoise and teal scales.
+- Ivory segmented belly.
+- Red, orange and golden patterns.
+- Four dark clawed limbs.
+- Long decorated tail.
+- Cel-shaded smoke.
+- Separate flame effects.
+
+Verify that the body can form smooth coils and execute a whip movement without clipping or breaking.
+
+Perform one focused correction pass.
+
+Deliver the organized Blender project, animation-ready rig and all renders.
+
+Do not invent additional body parts or redesign the reference.

@@ -1,0 +1,616 @@
+################################################################################
+# BLENDER CREATURE BUILDER — KIRIN
+# STYLIZED FACETED ROBLOX GAME CREATURE
+################################################################################
+
+## GOAL
+
+Rebuild the Kirin shown in the attached reference sheet as a real, organized and animation-ready 3D quadrupedal creature in Blender.
+
+Preserve the reference's identity, anatomy, proportions, colors, markings, scales, mane, horn, whiskers, tail and flame decorations.
+
+CREATURE NAME: KIRIN
+
+The character must be suitable for a Roblox-style game.
+
+It is a mythical dragon-horse creature with four legs and a distinctive flowing mane.
+
+The final model must be a stylized faceted low-poly, chunky geometric 3D asset.
+
+Do not redesign the creature.
+
+################################################################################
+## 1. DESIGN BRIEF
+################################################################################
+
+The Kirin combines elegant horse anatomy with dragon-like facial features and ornamental flame details.
+
+Its main characteristics are:
+
+- Quadrupedal equine body.
+- Dragon-like head.
+- Emerald green and turquoise scales.
+- Pale cream and golden-yellow belly.
+- Four articulated legs.
+- Black hooves.
+- Turquoise and green lower-leg details.
+- Large colorful floating mane.
+- One golden curved horn.
+- Large pointed ears with reddish interiors.
+- Bright blue eyes with red eyeliner.
+- Long floating white whiskers.
+- Flowing tail with colorful flame-like details.
+- Red, orange and yellow flame ornaments around the upper body.
+
+Maintain the reference's recognizable visual language.
+
+################################################################################
+## 2. COORDINATE SYSTEM AND SCALE
+################################################################################
+
+Use:
+
++Z = Up
+-Y = Forward
+X = Left and right.
+
+The creature faces toward -Y.
+
+Use the ground contact beneath the four hooves as the root reference.
+
+Suggested initial dimensions:
+
+- Total height: approximately 2.0 Blender units.
+- Body length: approximately 2.5 units.
+- Shoulder height: approximately 1.4 units.
+- Neck height: approximately 0.7 units above the main torso.
+- Tail length: approximately 1.0 unit beyond the hindquarters.
+
+These are initial estimates and must be adjusted to match the reference.
+
+Maintain a coherent quadrupedal silhouette.
+
+################################################################################
+## 3. BODY CONSTRUCTION
+################################################################################
+
+Build the primary body from large, meaningful geometric masses.
+
+Include:
+
+- Torso.
+- Chest.
+- Belly.
+- Shoulders.
+- Hips.
+- Neck.
+- Head.
+- Muzzle.
+- Four legs.
+- Four hooves.
+- Tail.
+
+The body must remain clearly equine.
+
+The neck should rise gracefully from the shoulders.
+
+Use a stylized dragon-like head integrated naturally with the horse-like neck.
+
+The anatomy must support a galloping animation.
+
+Do not create wings or additional limbs.
+
+################################################################################
+## 4. HEAD SYSTEM
+################################################################################
+
+Create a dragon-horse head with:
+
+- Elongated muzzle.
+- Bright blue eyes.
+- Red eyeliner around the eyes.
+- Large pointed ears.
+- Reddish ear interiors.
+- One golden horn.
+- White floating whiskers.
+- Clearly defined mouth and jaw.
+
+The mouth must have a separate jaw control so it can open rapidly during the fire-breath attack.
+
+Suggested head components:
+
+Kirin_Head
+Kirin_Muzzle
+Kirin_Jaw
+Kirin_Eye_L
+Kirin_Eye_R
+Kirin_Eyeliner_L
+Kirin_Eyeliner_R
+Kirin_Ear_L
+Kirin_Ear_R
+Kirin_Horn
+Kirin_Whisker_L
+Kirin_Whisker_R
+
+### HORN
+
+Create one curved golden horn attached to the forehead.
+
+Keep it relatively slender and elegant.
+
+Use a few deliberate geometric segments or a clean faceted mesh.
+
+Do not create additional horns or antlers.
+
+### WHISKERS
+
+The two white whiskers must be separate articulated components.
+
+Use a simple segmented structure or curved meshes with control bones.
+
+They must float beside the muzzle.
+
+They should be capable of subtle secondary movement during idle and running.
+
+################################################################################
+## 5. SCALES AND COLOR DISTRIBUTION
+################################################################################
+
+Create a controlled reusable material palette.
+
+The upper body should have emerald green and turquoise scales.
+
+The underside should use warm cream and pale golden yellow.
+
+Use broad overlapping scale patterns.
+
+Do not create thousands of individual tiny scales.
+
+Construct the scale appearance using:
+- Large overlapping geometric plates.
+- Clean color regions.
+- Restrained surface variation.
+- A manageable number of meaningful mesh components.
+
+Keep the scales consistent around the torso and neck.
+
+The belly should have a lighter continuous surface with subtle geometric segmentation.
+
+################################################################################
+## 6. LEG AND HOOF CONSTRUCTION
+################################################################################
+
+Create four independent articulated legs.
+
+Each leg must have appropriate anatomical sections:
+
+- Shoulder or hip connection.
+- Upper leg.
+- Lower leg.
+- Ankle or fetlock.
+- Hoof.
+
+Use stylized equine anatomy with clean joints.
+
+### COLORS
+
+Upper legs should match the green and turquoise scales.
+
+Lower leg regions should transition into pale cream-white.
+
+Add turquoise and green plate-like details around selected lower-leg areas, following the reference.
+
+The hooves must be black or very dark charcoal.
+
+All four hooves must have clear ground-contact geometry.
+
+The rig must support:
+- Walking-like weight shifts.
+- Galloping.
+- Independent foot lifting.
+- Forward leg extension.
+- Hind-leg propulsion.
+- Landing and recovery.
+
+Do not allow the hooves to slide during the gallop cycle.
+
+################################################################################
+## 7. MANE AND HAIR SYSTEM
+################################################################################
+
+Create a large, flowing mane in:
+
+- Emerald green.
+- Turquoise.
+- Teal.
+- Red-orange.
+- Golden yellow.
+
+Build the mane with several large curved geometric sections.
+
+The mane should look as though it is floating continuously in the wind.
+
+It must be separately controllable.
+
+Suggested controls:
+
+Mane_Base
+Mane_Front
+Mane_Left
+Mane_Right
+Mane_Back
+Mane_Tip_01
+Mane_Tip_02
+Mane_Tip_03
+
+Use a few meaningful articulated sections rather than dozens of small locks.
+
+The mane must react naturally during idle and galloping.
+
+Do not use realistic hair particles or strands.
+
+################################################################################
+## 8. TAIL SYSTEM
+################################################################################
+
+Create a long, elegant tail.
+
+The base should emerge naturally from the hindquarters.
+
+The tail should have a green and turquoise foundation with flowing flame-like decorations near the end.
+
+Use at least three articulated tail sections where appropriate.
+
+Suggested controls:
+
+Tail_Base
+Tail_Mid
+Tail_Tip
+
+The tail must be capable of:
+- Gentle side-to-side swaying.
+- Vertical follow-through.
+- Delayed movement during running.
+- A natural curved resting position.
+
+Do not make the tail rigid.
+
+################################################################################
+## 9. FLAME DECORATION SYSTEM
+################################################################################
+
+Create the characteristic red, orange and yellow flame-shaped decorations around:
+
+- Upper shoulders.
+- Upper back.
+- Neck.
+- Selected torso areas.
+- Tail base and tip.
+
+These should be stylized geometric flame ornaments.
+
+Important distinction:
+
+The decorative flame shapes and the animated energy effects must be organized separately.
+
+The decorative shapes are part of the character model.
+
+The floating energy ribbons are independent animation and visual-effect elements.
+
+### FLOATING ENERGY RIBBONS
+
+Prepare several independent controls or attachments:
+
+FlameFX_Head
+FlameFX_Shoulder_L
+FlameFX_Shoulder_R
+FlameFX_Spine
+FlameFX_Tail
+
+Use stylized curve meshes or suitable attachment positions.
+
+They should be capable of flowing sideways and trailing behind the body.
+
+Do not create a constant large fire cloud.
+
+Keep effects visible but restrained.
+
+The main anatomy must remain unobstructed.
+
+################################################################################
+## 10. ART STYLE AND MATERIALS
+################################################################################
+
+Use stylized faceted low-poly / chunky geometric 3D game art.
+
+Use:
+- Large recognizable geometry.
+- Clear planar facets.
+- Restrained bevels.
+- Clean silhouettes.
+- Solid matte materials.
+- Controlled palette.
+- Simplified but recognizable scales.
+
+This is voxel-inspired, not literal voxel modeling.
+
+Avoid:
+- Thousands of tiny cubes.
+- Minecraft-like construction.
+- Excessive subdivision.
+- Photorealistic fur.
+- Procedural noise.
+- Unnecessary micro-details.
+- Excessively smooth sculpting.
+
+Create reusable materials:
+
+- Kirin_Scale_Emerald
+- Kirin_Scale_Turquoise
+- Kirin_Belly_Cream
+- Kirin_Belly_Gold
+- Kirin_Leg_White
+- Kirin_Leg_Turquoise
+- Kirin_Hoof_Black
+- Kirin_Eye_Blue
+- Kirin_Eyeliner_Red
+- Kirin_Horn_Gold
+- Kirin_Mane_Green
+- Kirin_Mane_Turquoise
+- Kirin_Mane_Red
+- Kirin_Mane_Orange
+- Kirin_Whisker_White
+- Kirin_Flame_Red
+- Kirin_Flame_Orange
+- Kirin_Flame_Gold
+
+Use matte or moderately rough surfaces.
+
+The horn can have a restrained golden sheen.
+
+Do not use excessively metallic materials or glow.
+
+################################################################################
+## 11. RIG AND SKELETON
+################################################################################
+
+Create a dedicated root:
+
+Kirin_Root
+
+Use an appropriate quadruped rig.
+
+Suggested skeleton:
+
+Kirin_Root
+|
+|-- Pelvis
+|-- Spine_01
+|-- Spine_02
+|-- Chest
+|-- Neck_01
+|-- Neck_02
+|-- Head
+|   |-- Jaw
+|   |-- Ear_L
+|   |-- Ear_R
+|   |-- Whisker_L
+|   |-- Whisker_R
+|   |-- Horn_Control
+|
+|-- FrontLeg_L
+|   |-- Shoulder_L
+|   |-- UpperLeg_L
+|   |-- LowerLeg_L
+|   |-- Hoof_L
+|
+|-- FrontLeg_R
+|   |-- Shoulder_R
+|   |-- UpperLeg_R
+|   |-- LowerLeg_R
+|   |-- Hoof_R
+|
+|-- HindLeg_L
+|   |-- UpperLeg_L
+|   |-- LowerLeg_L
+|   |-- Hoof_L
+|
+|-- HindLeg_R
+|   |-- UpperLeg_R
+|   |-- LowerLeg_R
+|   |-- Hoof_R
+|
+|-- Mane_System
+|
+|-- Tail_System
+|
+|-- FlameFX_System
+
+Adapt the exact bone hierarchy to the actual model and intended Roblox rig format.
+
+The four legs must be fully independent.
+
+Create suitable IK controls or equivalent tools for quadrupedal posing.
+
+The neck and head must move independently from the torso.
+
+The jaw must open independently.
+
+The mane, tail and whiskers must have secondary controls.
+
+The floating effects must never interfere with the skeleton deformation.
+
+################################################################################
+## 12. ANIMATION-READY REQUIREMENTS
+################################################################################
+
+Prepare the rig for three animations:
+
+1. Kirin_Idle
+2. Kirin_Run
+3. Kirin_Attack
+
+### IDLE
+
+- Stable four-legged stance.
+- Subtle breathing.
+- Slight head movement.
+- Tail swaying.
+- Mane floating.
+- Whisker movement.
+- Independently animated flame ribbons.
+
+### RUN
+
+- Full quadrupedal horse-like galloping.
+- Independent leg movement.
+- Natural spine movement.
+- Head stabilization.
+- Mane and tail follow-through.
+- Flame effects trailing behind.
+
+### ATTACK
+
+- Rapid jaw opening.
+- Short forward-directed fire breath.
+- Quick recovery.
+- Dedicated fire effect attachment.
+
+Create the attachment:
+
+FireBreathOrigin
+
+Place it slightly in front of the mouth.
+
+Orient it toward the forward direction.
+
+The fire effect should be produced by a temporary game particle system, not permanently modeled into the mouth.
+
+################################################################################
+## 13. OBJECT ORGANIZATION
+################################################################################
+
+Organize the model under:
+
+Kirin_Root
+
+Suggested collections:
+
+- Kirin_Body
+- Kirin_Head
+- Kirin_Scales
+- Kirin_Legs
+- Kirin_Hooves
+- Kirin_Mane
+- Kirin_Tail
+- Kirin_Flame_Details
+- Kirin_VFX_Attachments
+- Kirin_Rig
+- Kirin_Cameras
+- Kirin_Lighting
+
+Use descriptive names.
+
+Avoid merging objects that require independent animation.
+
+################################################################################
+## 14. CAMERAS AND PRESENTATION
+################################################################################
+
+Create real cameras:
+
+1. HERO — Three-quarter view at approximately 40 degrees.
+2. FRONT — True orthographic front view.
+3. SIDE — True orthographic side view.
+4. BACK — True orthographic rear view.
+
+All four cameras must show the same exact model.
+
+Use a neutral light-gray studio background.
+
+Use soft balanced lighting with subtle ground shadows.
+
+Ensure:
+- All four legs are visible.
+- The full horn remains inside the frame.
+- The full tail remains inside the frame.
+- The mane and whiskers are not cropped.
+
+Render individual views and a combined model sheet.
+
+################################################################################
+## 15. ROBLOX OPTIMIZATION AND EXPORT
+################################################################################
+
+Prepare the character for a Roblox custom quadruped pet rig.
+
+Keep geometry optimized and organized.
+
+Preserve independent bones for:
+- All four legs.
+- Neck.
+- Head.
+- Jaw.
+- Mane.
+- Tail.
+- Whiskers.
+
+Prepare VFX attachment locations.
+
+Use suitable naming and export settings.
+
+If the creature uses a custom Roblox AnimationController, prepare the rig and animation structure for that workflow.
+
+Do not assume a standard humanoid R6/R15 rig is appropriate for this quadruped.
+
+Save:
+
+1. Kirin.blend
+2. Kirin.fbx
+3. Hero render.
+4. Front render.
+5. Side render.
+6. Back render.
+7. Rig documentation.
+8. VFX attachment documentation.
+
+If Roblox import testing is unavailable, clearly state that compatibility has not been tested.
+
+If Blender cannot be accessed, provide one complete self-contained Python script using bpy.
+
+Do not claim that the character was built, exported or tested unless confirmed.
+
+################################################################################
+## 16. FINAL VALIDATION
+################################################################################
+
+Compare the final model with the attached reference.
+
+Check:
+
+- Quadrupedal anatomy.
+- Dragon-like head.
+- Golden horn.
+- Blue eyes and red eyeliner.
+- Large red-inner ears.
+- White floating whiskers.
+- Green and turquoise scales.
+- White and yellow belly.
+- Four legs.
+- Turquoise leg plates.
+- Black hooves.
+- Colorful floating mane.
+- Flame details.
+- Long tail.
+
+Verify the skeleton supports galloping.
+
+Verify the jaw opens independently.
+
+Verify the tail, mane and flame effects have independent controls.
+
+Perform one focused correction pass.
+
+Deliver the organized Blender project, FBX export, renders and animation-ready rig.
+
+Do not redesign the Kirin or introduce unrequested features.

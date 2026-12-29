@@ -1,0 +1,430 @@
+################################################################################
+# BLENDER CREATURE BUILDER — KAPPA
+# STYLIZED FACETED ROBLOX GAME PET
+################################################################################
+
+## GOAL
+
+Rebuild the Kappa creature shown in the attached reference sheet as a real, organized, animation-ready 3D model in Blender.
+
+The model must preserve the reference's identity, proportions, colors, anatomy, facial features and distinctive Victoria Regia hat.
+
+CREATURE NAME: KAPPA
+
+The final model must be suitable for use as a cute collectible pet or character in a Roblox-style game.
+
+This is a stylized faceted low-poly, chunky geometric 3D game asset.
+
+Do not redesign the character.
+
+################################################################################
+## 1. DESIGN BRIEF
+################################################################################
+
+The Kappa is a small, adorable aquatic mythological creature.
+
+It has a compact, chubby body, a large head, short limbs and an oversized Victoria Regia leaf worn as a hat.
+
+Its personality is happy, curious, playful and slightly clumsy.
+
+### HEAD
+
+Create a large rounded turquoise head.
+
+Include:
+
+- Two very large expressive eyes.
+- Pale eyeballs.
+- Blue-gray and soft violet irises.
+- Dark pupils.
+- Small eye highlights.
+- Bright yellow duck-like beak.
+- Friendly mouth.
+- Deep purple-black messy hair.
+
+The eyes must remain one of the most prominent visual elements.
+
+The hair should be built using several large, clean, rounded geometric clumps.
+
+Do not create realistic hair strands.
+
+### BODY
+
+Create a small, rounded and chubby torso.
+
+The belly must be noticeably prominent, with a pale mint-green color.
+
+The arms and legs must be short and slightly chunky.
+
+Create simple amphibious hands and feet with subtle webbed details.
+
+The character must look like a small pet, not a tall humanoid.
+
+Do not add clothing, armor or weapons.
+
+Do not add a visible shell or additional accessories.
+
+### VICTORIA REGIA HAT
+
+Create a large Victoria Regia leaf worn on top of the Kappa's head.
+
+It must be a separate object and a separately controllable rig element.
+
+The leaf should have:
+
+- Broad rounded geometry.
+- Slightly raised outer edges.
+- Bright green upper surface.
+- Dark teal-green underside.
+- Simplified veins.
+- A shallow center depression.
+- A small pool of turquoise water.
+- A few stylized water droplets.
+
+The leaf must be thick and structurally clean.
+
+It should look like a recognizable aquatic plant leaf rather than a fabric hat.
+
+IMPORTANT:
+
+The leaf must be removable during the attack animation.
+
+The rig must allow the Kappa to grab the leaf with both hands, lift it off its head, swing it forward and place it back on its head.
+
+The water surface and small water droplets must be organized as separate objects or subcomponents so secondary movement can be created.
+
+Do not permanently merge the leaf with the head.
+
+################################################################################
+## 2. REFERENCE REQUIREMENT
+################################################################################
+
+Use the attached Kappa reference sheet as the primary visual source.
+
+Analyze all four views.
+
+Identify:
+- Overall silhouette.
+- Head and body proportions.
+- Eye dimensions and placement.
+- Beak shape.
+- Hair volume.
+- Body color distribution.
+- Arm and leg dimensions.
+- Victoria Regia shape and thickness.
+- Water placement.
+
+If an anatomical detail is obscured, use a simple interpretation consistent with the reference.
+
+Do not invent additional features.
+
+################################################################################
+## 3. ART STYLE LOCK
+################################################################################
+
+Use a stylized faceted low-poly / chunky geometric 3D game-art style.
+
+Use:
+- Large recognizable geometric masses.
+- Rounded but visibly faceted forms.
+- Clean silhouettes.
+- Restrained bevels.
+- Simple organic geometry.
+- Solid matte materials.
+- Controlled colors.
+
+This is voxel-inspired geometry, not literal voxel modeling.
+
+Avoid:
+- Thousands of tiny cubes.
+- Minecraft-like construction.
+- Excessive subdivision.
+- Photorealistic anatomy.
+- Realistic hair strands.
+- Procedural noise.
+- Excessive organic sculpting.
+- Unnecessary small details.
+
+################################################################################
+## 4. COORDINATE SYSTEM AND SCALE
+################################################################################
+
+Use the following coordinate system:
+
++Z = Up
+-Y = Forward
+X = Left and right.
+
+The character faces toward -Y.
+
+Use the bottom-center of the feet as the character's root position.
+
+Suggested initial scale:
+
+- Total character height: approximately 1.8 Blender units.
+- Head: approximately 0.75 units tall.
+- Torso: approximately 0.55 units tall.
+- Legs: short and compact.
+- Victoria Regia width: approximately 1.3–1.5 times the head width.
+
+These measurements are initial estimates. Adjust them to match the reference image.
+
+The character must remain visually compact and chubby.
+
+################################################################################
+## 5. MODEL CONSTRUCTION
+################################################################################
+
+Build from large geometry to small geometry.
+
+Use a dedicated root:
+
+Kappa_Root
+
+Suggested organization:
+
+Kappa_Root
+|
+|-- Body_System
+|   |-- Kappa_Torso
+|   |-- Kappa_Belly
+|   |-- Kappa_Neck
+|
+|-- Head_System
+|   |-- Kappa_Head
+|   |-- Kappa_Eye_L
+|   |-- Kappa_Eye_R
+|   |-- Kappa_Iris_L
+|   |-- Kappa_Iris_R
+|   |-- Kappa_Pupil_L
+|   |-- Kappa_Pupil_R
+|   |-- Kappa_Beak
+|   |-- Kappa_Mouth
+|
+|-- Hair_System
+|   |-- Hair_Main
+|   |-- Hair_01
+|   |-- Hair_02
+|   |-- Hair_03
+|   |-- Hair_04
+|   |-- Hair_05
+|
+|-- Arms_System
+|   |-- UpperArm_L
+|   |-- Forearm_L
+|   |-- Hand_L
+|   |-- UpperArm_R
+|   |-- Forearm_R
+|   |-- Hand_R
+|
+|-- Legs_System
+|   |-- Leg_L
+|   |-- Foot_L
+|   |-- Leg_R
+|   |-- Foot_R
+|
+|-- VictoriaRegia_System
+|   |-- VictoriaRegia_Root
+|   |-- VictoriaRegia_Leaf
+|   |-- VictoriaRegia_Underside
+|   |-- VictoriaRegia_Water
+|   |-- WaterDroplet_01
+|   |-- WaterDroplet_02
+|   |-- WaterDroplet_03
+
+This hierarchy is a suggested organization.
+
+Use an appropriate number of objects for the actual model.
+
+All important movable parts must remain independently controllable.
+
+################################################################################
+## 6. MATERIALS
+################################################################################
+
+Create reusable named materials:
+
+- Kappa_Skin_Teal
+- Kappa_Skin_Dark
+- Kappa_Belly_Mint
+- Kappa_Beak_Yellow
+- Kappa_Eye_White
+- Kappa_Eye_Iris
+- Kappa_Eye_Pupil
+- Kappa_Hair_DarkPurple
+- VictoriaRegia_Green
+- VictoriaRegia_DarkGreen
+- VictoriaRegia_Water
+- WaterDroplet_Cyan
+
+Use solid, clean and slightly matte materials.
+
+The eyes may have modest highlights.
+
+The water should have a subtle translucent or watery appearance, without excessive glass effects.
+
+Avoid emission, magical glow, excessive gloss, gradients and procedural noise.
+
+################################################################################
+## 7. ANIMATION-READY RIG
+################################################################################
+
+IMPORTANT:
+
+The character will receive three animations:
+
+1. Kappa_Idle
+2. Kappa_Run
+3. Kappa_Attack
+
+The rig must be built to support all three.
+
+Suggested controls:
+
+- Root
+- Body
+- Head
+- Eye_L
+- Eye_R
+- Arm_Upper_L
+- Arm_Lower_L
+- Hand_L
+- Arm_Upper_R
+- Arm_Lower_R
+- Hand_R
+- Leg_L
+- Leg_R
+- Foot_L
+- Foot_R
+- VictoriaRegia_Root
+
+The Victoria Regia must be independent from the head.
+
+It must be possible to:
+
+1. Keep the leaf resting naturally on the head.
+2. Raise it vertically.
+3. Move it forward.
+4. Rotate it during a swinging movement.
+5. Return it to its original position.
+
+The two hands must be capable of gripping the two sides of the leaf.
+
+Use suitable IK controls, hand targets or constraints so the hands visibly maintain contact during the attack.
+
+The leaf must not float independently of the hands during the swing.
+
+The hat must also return to exactly the same position on the head.
+
+Keep the rig simple and optimized for real-time game animation.
+
+################################################################################
+## 8. MOVEMENT AND FOOT CONTACT
+################################################################################
+
+The Kappa has actual legs and feet.
+
+Prepare them for a cartoon-style bouncy running animation.
+
+Make sure the rig can:
+- Bend its knees.
+- Lift each foot independently.
+- Swing the arms.
+- Move the body vertically.
+- Lean slightly forward.
+- Recover naturally after landing.
+
+Create clearly identifiable left and right foot contact points for future water-splash effects.
+
+Suggested attachment/control names:
+
+LeftFootSplashOrigin
+RightFootSplashOrigin
+
+################################################################################
+## 9. CAMERAS AND PRESENTATION
+################################################################################
+
+Create real cameras:
+
+1. HERO: Three-quarter view at approximately 40 degrees.
+2. FRONT: True orthographic front view.
+3. SIDE: True orthographic profile.
+4. BACK: True orthographic rear view.
+
+All cameras must display the exact same model.
+
+Use a neutral light-gray studio environment.
+
+Use soft lighting, subtle floor shadows and enough space around the character.
+
+Render the individual views and a combined reference sheet.
+
+################################################################################
+## 10. ROBLOX OPTIMIZATION AND EXPORT
+################################################################################
+
+Prepare the character for a Roblox-oriented workflow.
+
+Use clean, reasonably optimized meshes.
+
+Keep the important facial features readable.
+
+Use an organized animation rig.
+
+Preserve the independent Victoria Regia control.
+
+Apply appropriate transforms.
+
+Verify that the feet align with the ground.
+
+Save:
+
+1. Kappa.blend
+2. Kappa.fbx
+3. Hero render.
+4. Front render.
+5. Side render.
+6. Back render.
+
+Prepare the model for animation export.
+
+If actual Roblox import testing is unavailable, clearly state that compatibility has not been tested.
+
+If Blender cannot be accessed, provide one complete self-contained Python script suitable for Blender's Scripting workspace, using bpy.
+
+Do not invent helper library functions or claim that the model was built without confirmation.
+
+################################################################################
+## 11. FINAL VALIDATION
+################################################################################
+
+Compare the final model with the reference sheet.
+
+Check:
+
+- Cute, chubby proportions.
+- Large expressive eyes.
+- Yellow beak.
+- Dark hair.
+- Correct turquoise and mint colors.
+- Victoria Regia shape.
+- Water surface placement.
+- Independent hat movement.
+- Hand-to-hat contact.
+- Correct foot articulation.
+- No intersections or floating parts.
+
+Perform one focused correction pass.
+
+Deliver the organized Blender project, exported model and documentation of the rig.
+
+################################################################################
+## FINAL REQUIREMENT
+################################################################################
+
+The Kappa must look like the same character in the reference sheet.
+
+It must be a cute, compact, game-ready pet with an independently removable Victoria Regia hat.
+
+The model must be fully prepared for the three animations described in the next production stage.

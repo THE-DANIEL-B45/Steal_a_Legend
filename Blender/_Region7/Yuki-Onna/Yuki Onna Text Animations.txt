@@ -1,0 +1,636 @@
+################################################################################
+# YUKI-ONNA — COMPLETE ANIMATION PRODUCTION
+# ROBLOX GAME CHARACTER
+# IDLE + RUN + ATTACK
+################################################################################
+
+## GOAL
+
+Create THREE complete, polished and game-ready animations for the existing Yuki-onna 3D character.
+
+Use the existing Blender model and animation-ready rig.
+
+Preserve:
+- Pale white skin.
+- Long black hair.
+- Snow accumulated on the hair.
+- Long white kimono.
+- Wide sleeves.
+- Clasped hands.
+- Fully concealed lower body.
+- No visible legs or feet.
+
+Create exactly three animations:
+
+1. YukiOnna_Idle
+2. YukiOnna_Run
+3. YukiOnna_Attack
+
+The character is a mysterious Japanese snow spirit.
+
+Her movement style must be elegant, delicate, quiet and supernatural.
+
+She should appear to float rather than walk like a normal humanoid.
+
+All animations must be suitable for a Roblox game.
+
+################################################################################
+## 1. GENERAL ANIMATION STYLE
+################################################################################
+
+The Yuki-onna must move slowly and gracefully.
+
+Use:
+- Soft vertical movement.
+- Subtle body tilting.
+- Gentle follow-through.
+- Smooth acceleration.
+- Elegant transitions.
+- Delicate hair movement.
+- Soft robe movement.
+- Controlled supernatural floating.
+
+Avoid:
+- Aggressive human movements.
+- Normal visible walking cycles.
+- Running leg animation.
+- Foot movements.
+- Sudden large gestures.
+- Excessive cartoon exaggeration.
+
+IMPORTANT:
+
+Both hands must remain gently clasped together in front of the body during ALL THREE animations.
+
+Never separate the hands.
+
+The robe must completely conceal the lower body throughout the entire animation.
+
+The character must NEVER reveal feet, legs, ankles or exposed lower anatomy.
+
+Use 30 FPS for all animations.
+
+Create three separate Blender Actions.
+
+################################################################################
+## 2. ANIMATION ONE — IDLE
+## ACTION NAME: YukiOnna_Idle
+################################################################################
+
+DURATION: Approximately 3.5 seconds.
+
+LOOP: YES.
+
+PURPOSE:
+
+Create a calm, mysterious idle animation based on slow breathing.
+
+The Yuki-onna stands or gently floats in place.
+
+Both hands remain clasped together in front of her body.
+
+The most important movement is the subtle vertical motion of breathing, combined with a repeated freezing breath effect emerging from her mouth.
+
+### MAIN MOVEMENT — BREATHING
+
+The character performs a continuous gentle breathing cycle.
+
+Movement sequence:
+
+1. The body starts in a neutral position.
+2. The upper chest and shoulders rise slightly as she inhales.
+3. The body pauses briefly.
+4. The chest and shoulders gently relax downward as she exhales.
+5. The entire character lowers slightly.
+6. She returns smoothly to the original position.
+
+The motion should feel soft and natural.
+
+Use very small vertical movements.
+
+The character must not visibly bend or move her legs.
+
+Her lower body stays hidden inside the kimono.
+
+### FROST BREATH — EVERY EXHALATION
+
+Every time the character exhales, a small freezing breath emerges from her mouth.
+
+This is one of the defining characteristics of the character.
+
+The effect should look like cold air escaping into a freezing environment.
+
+Create:
+- A soft pale-blue mist.
+- Small white snow particles.
+- Fine icy vapor trails.
+- Gentle swirling wind.
+- A short plume that expands forward and gradually disappears.
+
+The effect should emerge from the dedicated mouth attachment:
+
+FrostBreathOrigin
+
+The effect should be synchronized with the exhalation phase.
+
+It must not remain permanently active.
+
+Each exhalation generates one small breath plume.
+
+The first breath can happen shortly after the animation begins.
+
+Repeat the breathing pattern continuously.
+
+### HEAD MOVEMENT
+
+Keep the head mostly still.
+
+Add very small natural movements:
+- A gentle downward inclination during inhalation.
+- A slight upward inclination during exhalation.
+- Tiny side-to-side adjustments.
+
+Keep her expression calm and mysterious.
+
+Avoid large head turns.
+
+### HANDS
+
+Both hands remain clasped together throughout the entire animation.
+
+Do not move them independently.
+
+The sleeves should remain naturally positioned around the hands.
+
+### HAIR AND SNOW
+
+The long black hair should move extremely gently.
+
+Add subtle delayed movements to the hair tips.
+
+The accumulated snow should remain attached to the hair.
+
+Do not make snow fall continuously.
+
+### KIMONO
+
+The kimono should respond softly to the breathing motion.
+
+The wide sleeves may move slightly.
+
+The lower robe should remain stable and conceal the entire lower body.
+
+### LOOP REQUIREMENT
+
+Create a perfectly seamless loop.
+
+The breathing cycle must return to the initial body position.
+
+The FrostBreath effect should be triggered by an animation event or repeating timed event.
+
+Do not bake an endless plume into the character model.
+
+################################################################################
+## 3. ANIMATION TWO — RUN
+## ACTION NAME: YukiOnna_Run
+################################################################################
+
+DURATION: Approximately 1.0 seconds.
+
+LOOP: YES.
+
+PURPOSE:
+
+Create a gentle, elegant and supernatural floating locomotion cycle.
+
+Although this animation is assigned to the running or movement state in the game, the character must NOT look like a normal humanoid running.
+
+She should move as if quietly gliding over the ground.
+
+The movement must remain delicate and graceful.
+
+### MAIN MOVEMENT — FLOATING WALK
+
+The character performs a repeated, gentle forward-gliding movement.
+
+Movement sequence:
+
+1. The body starts in its neutral floating position.
+2. The character rises slightly.
+3. Her body moves forward with a subtle floating impression.
+4. The body lowers gently.
+5. The kimono follows the motion with slight delayed movement.
+6. She smoothly returns to the initial cycle position.
+
+Create small repeated up-and-down movements to suggest gentle steps.
+
+The character should appear to be taking small, elegant steps without showing the actual feet.
+
+### LOWER BODY CONSTRAINT
+
+IMPORTANT:
+
+DO NOT animate visible legs.
+
+DO NOT animate feet.
+
+DO NOT create visible foot contacts.
+
+The legs must remain completely hidden beneath the kimono.
+
+Prefer not to model visible feet or legs at all.
+
+The entire lower part of the character must remain covered by the robe throughout the animation.
+
+All locomotion must be communicated through:
+- Small vertical body movement.
+- Gentle forward root movement.
+- Slight body tilting.
+- Soft robe movement.
+
+### HANDS
+
+Both hands must remain clasped together in front of her body throughout the entire running animation.
+
+The hands must not separate.
+
+Preserve her elegant and polite posture.
+
+### HEAD AND BODY
+
+The head should remain relatively stable.
+
+Add a very subtle vertical movement following the body's floating rhythm.
+
+The character must maintain her calm expression.
+
+Avoid excessive bobbing.
+
+### HAIR MOVEMENT
+
+The hair should respond gently to forward movement.
+
+The long hair tips should move slightly backward and then settle.
+
+Do not exaggerate the movement.
+
+The snow on the hair must remain attached.
+
+### KIMONO MOVEMENT
+
+The robe is extremely important.
+
+During each floating step:
+- The lower hem rises slightly.
+- The fabric settles during the downward motion.
+- The wide sleeves move gently.
+- The front robe panels remain closed.
+- The hands remain covered or partially visible as in the default design.
+
+The robe must NEVER expose feet or legs.
+
+### LOOP REQUIREMENT
+
+Create a seamless continuous movement cycle.
+
+The first and final positions must match.
+
+The character should appear to glide continuously.
+
+Keep the horizontal root translation in place.
+
+Roblox will control actual forward movement.
+
+################################################################################
+## 4. ANIMATION THREE — ATTACK
+## ACTION NAME: YukiOnna_Attack
+################################################################################
+
+MAXIMUM DURATION: 0.75 SECONDS.
+
+TARGET DURATION: Approximately 0.70 SECONDS.
+
+FRAME RATE: 30 FPS.
+
+FRAME RANGE: 0–21.
+
+LOOP: NO.
+
+PURPOSE:
+
+Create a freezing breath attack.
+
+The Yuki-onna simply inhales briefly and releases a powerful stream of icy wind from her mouth.
+
+The attack should resemble a concentrated freezing blizzard.
+
+She does not use her hands, weapons or other objects.
+
+Both hands remain clasped together in front of the body throughout the entire attack.
+
+The power comes entirely from her breath.
+
+################################################################################
+## ATTACK SEQUENCE
+################################################################################
+
+### PHASE 1 — PREPARATION
+TIME: 0.00–0.12 SECONDS
+
+The character prepares to breathe out.
+
+Movement:
+
+1. The upper body rises slightly.
+2. The head lifts just a little.
+3. The chest expands gently.
+4. The mouth begins to open.
+5. A small amount of pale icy vapor forms near the mouth.
+
+Both hands remain clasped together.
+
+The kimono remains closed and stable.
+
+The preparation must be very short.
+
+### PHASE 2 — FROST BREATH RELEASE
+TIME: 0.12–0.40 SECONDS
+
+The Yuki-onna exhales a concentrated stream of freezing wind.
+
+The head tilts slightly forward.
+
+The mouth opens enough to clearly communicate the exhalation.
+
+A strong pale-blue freezing breath emerges from the mouth.
+
+The breath should move forward in a continuous, swirling stream.
+
+The attack should visually resemble a small horizontal blizzard.
+
+The effect must include:
+
+- A concentrated pale-blue mist plume.
+- Fast-moving white snow particles.
+- Swirling icy wind trails.
+- Small crystalline ice particles.
+- Expanding frost vapor.
+- Delicate snowflakes mixed into the wind.
+
+The effect should gradually widen as it travels forward.
+
+Use a cold color palette of white, pale cyan, icy blue and translucent gray-blue.
+
+The breath must clearly originate from:
+
+FrostBreathOrigin
+
+The direction of the attack must correspond to the character's forward-facing direction.
+
+### ATTACK EVENT
+
+Create a named animation event:
+
+FrostBreath
+
+Place the event at the exact start of the freezing breath release, approximately 0.12 seconds.
+
+If using Roblox Studio, configure an Animation Event or marker with this name.
+
+The event must allow the game to trigger the frost particle effect at the mouth attachment.
+
+### PHASE 3 — RELEASE AND RECOVERY
+TIME: 0.40–0.70 SECONDS
+
+The character gradually closes her mouth.
+
+The head returns to its original position.
+
+The chest settles.
+
+The freezing wind continues for a very short moment, expanding and gradually dissipating.
+
+The snow particles fade naturally.
+
+The upper body returns to its neutral breathing position.
+
+Both hands remain clasped together.
+
+The final pose must closely match the default idle pose.
+
+The attack must feel calm and elegant rather than aggressive.
+
+################################################################################
+## 5. ATTACK VISUAL EFFECT REQUIREMENTS
+################################################################################
+
+The freezing breath is the defining effect of the attack.
+
+It must be:
+
+- Clearly visible.
+- Directed forward.
+- Concentrated at the start.
+- Wider as it travels.
+- Filled with snow and icy vapor.
+- Short enough to remain readable in gameplay.
+
+Do not create:
+- Fire.
+- Lightning.
+- Explosions.
+- Large ice spikes.
+- Weapons.
+- Magical beams.
+- Unrelated runes.
+- Permanent terrain modifications.
+
+Do not make the attack look like a fire-breath animation with blue colors.
+
+It must communicate freezing cold air and a powerful snowstorm.
+
+The effect should feel like an intense winter gust.
+
+################################################################################
+## 6. RIG AND MOVEMENT CONSTRAINTS
+################################################################################
+
+Use the existing animation-ready character rig.
+
+Preserve:
+
+- Root.
+- Body_Root.
+- UpperBody.
+- Chest.
+- Neck.
+- Head.
+- Jaw.
+- Clasped hands.
+- Hair controls.
+- Sleeve controls.
+- Kimono controls.
+- FrostBreathOrigin.
+
+IMPORTANT CONSTRAINTS:
+
+1. Hands remain together during all animations.
+2. No visible legs.
+3. No visible feet.
+4. No normal walking cycle.
+5. No exposed lower body.
+6. No aggressive arm gestures.
+7. The kimono remains closed.
+8. Hair movement must remain gentle.
+9. Snow remains attached to the hair.
+
+Use a small number of meaningful controls.
+
+Avoid unnecessary bone complexity.
+
+################################################################################
+## 7. TECHNICAL ANIMATION SETTINGS
+################################################################################
+
+Create exactly three separate Blender Actions:
+
+YukiOnna_Idle
+YukiOnna_Run
+YukiOnna_Attack
+
+Use 30 FPS.
+
+### IDLE
+
+- Approximately 3.5 seconds.
+- Seamless loop.
+- Gentle breathing.
+- Small vertical movement.
+- Frost breath on every exhalation.
+- Subtle hair and robe motion.
+
+### RUN
+
+- Approximately 1 second.
+- Seamless loop.
+- Gentle floating walk.
+- Subtle up-and-down movement.
+- No visible leg or foot animation.
+- Hands remain clasped.
+- In-place root movement.
+
+### ATTACK
+
+- Approximately 0.70 seconds.
+- Non-looping.
+- Short inhalation.
+- Powerful freezing exhalation.
+- One FrostBreath event.
+- Quick return to idle-ready pose.
+- Maximum 0.75 seconds.
+
+Use smooth and delicate interpolation.
+
+Avoid robotic or overly exaggerated movement.
+
+################################################################################
+## 8. ROBLOX EXPORT REQUIREMENTS
+################################################################################
+
+Prepare all three animations for a Roblox-oriented workflow.
+
+Keep the custom pet rig organized.
+
+Preserve:
+- The character root.
+- Body movement.
+- Head movement.
+- Hair controls.
+- Kimono movement.
+- Clasped hand position.
+- FrostBreathOrigin attachment.
+
+The frost breath should be implemented as a temporary particle or visual effect in Roblox.
+
+Do not depend on permanently modeled particles.
+
+Use the animation event:
+
+FrostBreath
+
+The Roblox implementation should:
+1. Load the attack animation.
+2. Detect the FrostBreath event.
+3. Emit particles from FrostBreathOrigin.
+4. Orient the effect forward.
+5. Stop and clean up the temporary effect.
+
+For idle, trigger subtle breath effects using a corresponding animation marker or an equivalent timed system.
+
+For running, maintain the gentle gliding movement.
+
+If a custom pet AnimationController is being used, prepare the actions for that system rather than forcing a visible humanoid leg rig.
+
+Deliver:
+
+- Organized Blender project.
+- Three separate animation Actions.
+- Individual exports when supported.
+- Frame ranges.
+- FrostBreath event timing.
+- Attachment documentation.
+- Roblox setup instructions.
+
+Do not claim that Roblox compatibility has been tested unless an actual import test has been performed.
+
+################################################################################
+## 9. FINAL QUALITY CHECK
+################################################################################
+
+### IDLE
+
+- Does the character breathe gently?
+- Does her body move subtly up and down?
+- Does every exhalation produce a freezing breath?
+- Are the hands still clasped?
+- Is the hair movement subtle?
+- Is the loop seamless?
+
+### RUN
+
+- Does the character glide elegantly?
+- Is the up-and-down movement visible?
+- Are both hands still together?
+- Are the feet and legs completely invisible?
+- Does the kimono remain closed?
+- Is the loop seamless?
+
+### ATTACK
+
+- Does she perform a short inhalation?
+- Does she breathe a concentrated icy blast?
+- Does the effect emerge directly from her mouth?
+- Are the snow particles clearly visible?
+- Is the FrostBreath event correctly synchronized?
+- Does she return naturally to her idle pose?
+- Does the animation finish within 0.75 seconds?
+
+Perform one focused correction pass.
+
+################################################################################
+## FINAL OUTPUT
+################################################################################
+
+Deliver all three animations as part of this single animation-production task:
+
+1. YukiOnna_Idle
+2. YukiOnna_Run
+3. YukiOnna_Attack
+
+Include the organized Blender project, exported animations and the frost effect implementation notes.
+
+The final character must feel like an elegant, mysterious and adorable winter spirit.
+
+Do not redesign the character or introduce movements that contradict the requested concept.
+
+Do not claim that files were saved, exported or tested unless confirmed.
