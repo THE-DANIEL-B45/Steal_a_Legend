@@ -81,6 +81,15 @@
         "EmissiveMaskContent": "rbxassetid://74677421394023",
         "EmissiveStrength": 0
       }
+    },
+    {
+      "name": "cervo_celestial",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://76908177794964",
+        "EmissiveMaskContent": "rbxassetid://76908177794964",
+        "EmissiveStrength": 0
+      }
     }
   ]
 }

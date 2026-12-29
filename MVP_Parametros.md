@@ -534,6 +534,8 @@ A Fênix Celestial é, no `CreatureConfig`, uma Comum Perfeita da região 3, só
 | Distância de um evento para começar uma cena | 60 s | Provisório |
 | Cena interrompida | tenta de novo depois de 10 s; na 3ª vez, vale como vista | Provisório |
 | Tela da despedida | espera 120 s pela resposta | Provisório |
+| Distância do carinho e da fruta | 5,9 e 2,7 studs do meio do cervo | [TESTAR] Medida com o modelo da artista |
+| Passo (`gait`) | meio passo de 0,24 a 0,38 unidade do Blender; galope só no céu | Feito por nós [TESTAR] |
 
 Na simulação, o teste com $750/s e x2.2 adianta o primeiro rebirth (19 → 10 min para a criança casual; 12 → 8 min para o jogador ativo) e não muda a chegada à região 7. Com $2.5K/s o primeiro rebirth cairia para 5 a 7 min.
 
@@ -732,6 +734,9 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Tamanho da Fada das Trevas | 2,8 studs por unidade do Blender, 4,3 de altura, como a Fada | [TESTAR] |
 | Fumaça da Fada das Trevas (`particles`) | 9 por segundo, 2 studs, 2 s | [TESTAR] |
 | Ataque da Fada das Trevas (`DarkOrb`) | Tamanho e caminho da bola e da onda vêm da animação; 9 cacos | Arquivo da artista; os cacos são [TESTAR] |
+| Modelo do Cervo Celestial (`Moonveil_Stag`) | asset 120979958337099, textura 76908177794964 | Enviado em 28/12/2026 |
+| Tamanho do Cervo Celestial | 2,1 studs por unidade do Blender, 6,3 de altura com os chifres; 1,75x nas cenas | [TESTAR] |
+| Ataque do Cervo Celestial (`AntlerCharge`) | Anel verde e folhas aos 0,29 s | [TESTAR] |
 | Modelo do Ent Ancestral (guardião da região 1) | asset 122489434848513, textura 74677421394023 | Enviado em 28/12/2026 |
 | Tamanho do Ent Ancestral | 4,3 studs por unidade do Blender, 15 de altura, como `GuardianConfig.height` | [TESTAR] |
 | Cama do Ent Ancestral | Ninho de folhas, 7,7 studs de raio (`guardianNest` em `shared/Eggs/Forest`) | Pedido do dono; os outros guardiões ainda não têm |
@@ -739,7 +744,7 @@ Aparência dos modificadores (cores, brilho, luz, contorno, partículas e auréo
 | Parada do Ent Ancestral depois do golpe (`attackSeconds`) | 0,6 s | [TESTAR] Para a animação do golpe terminar |
 | Passada do Ent Ancestral (`GuardianView`) | Ritmo da artista a 28 studs/s, de 0,8x a 1,7x | [TESTAR] |
 | Golpe do Ent Ancestral (`RootSlam`) | Caminho das folhas vem da animação; o anel de terra é nosso | O anel é [TESTAR] |
-| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8 | [TESTAR] Para o golpe não sair dentro do caixote |
+| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8; Cervo Celestial 1,4 | [TESTAR] Para o golpe não sair dentro do caixote |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 

@@ -16,7 +16,8 @@ export type CreatureMesh = {
 		| "HornMagic"
 		| "DarkOrb"
 		| "RootSlam"
-		| "ChimeraSlash", -- módulo em client/World/AttackEffects
+		| "ChimeraSlash"
+		| "AntlerCharge", -- módulo em client/World/AttackEffects
 	attackGap: number?, -- studs a mais entre ela e o que ataca, para o golpe não sair dentro do caixote
 	flyHeight: number?, -- studs acima do chão ao seguir o jogador, sem contar a altura que já vem na animação
 	transparency: { [string]: number }?, -- por peça
@@ -84,6 +85,12 @@ return {
 			transparency = 0.1,
 			glow = 0,
 		},
+	},
+	cervo_celestial = {
+		assetId = 120979958337099,
+		scale = 2.1, -- [TESTAR] uns 6 studs de altura, com a galhada
+		attackGap = 1.4, -- [TESTAR]
+		attackEffect = "AntlerCharge",
 	},
 	-- Guardião da região 1 (GuardianConfig.models).
 	ent_ancestral = {

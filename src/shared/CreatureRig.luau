@@ -7,7 +7,7 @@ type Piece = { name: string, parent: string?, center: { number }, size: { number
 type Source = {
 	looped: boolean,
 	sampleRate: number,
-	tracks: { [string]: { { number } } },
+	tracks: { [string]: any }, -- { { number } }, com "at" quando a peça só gira: as amostras são só o quaternion
 	rates: { [string]: number }?, -- quantas vezes mais amostras uma peça tem, como as pálpebras
 }
 type Animation = {
@@ -58,8 +58,11 @@ local function load(creatureId: string): Rig
 		local count = 1
 		for piece, samples in source.tracks do
 			local frames = table.create(#samples)
-			for index, s in samples do
-				frames[index] = CFrame.new(s[1], s[2], s[3], s[4], s[5], s[6], s[7])
+			local at = samples.at
+			for index, s in ipairs(samples) do
+				frames[index] = if at
+					then CFrame.new(at[1], at[2], at[3], s[1], s[2], s[3], s[4])
+					else CFrame.new(s[1], s[2], s[3], s[4], s[5], s[6], s[7])
 			end
 			tracks[piece] = frames
 			count = math.max(count, #samples / (rates[piece] or 1))

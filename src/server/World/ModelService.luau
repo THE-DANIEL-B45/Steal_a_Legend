@@ -37,7 +37,6 @@ local function addPart(model: Model, piece: ModelShapes.Piece, color: Color3, ma
 		* CFrame.Angles(math.rad(angles.X), math.rad(angles.Y) * side, math.rad(angles.Z) * side)
 
 	local part = Instance.new("Part")
-	part.Name = piece.part or part.Name
 	part.Anchored = true
 	part.CanCollide = false
 	part.CanTouch = false

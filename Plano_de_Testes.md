@@ -449,6 +449,14 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] O ritmo de cada raridade, e se a do Mítico (7 s) não é longa demais.
 - [ ] [Você] A fluidez no celular.
 
+## Cervo Celestial da artista (28/12/2026)
+- [x] [Claude] Modelo novo no slot, no pedestal, na mão, seguindo, na barra de itens, na janela de Criaturas, na loja e nas telas do cervo.
+- [x] [Claude] Chegada inteira: galope no céu, espiral, passos com os cascos no chão, cabeça baixa no carinho.
+- [x] [Claude] Despedida pelos dois caminhos: ele vai embora voando e sai da mochila; com o passe ligado por comando, come a fruta e fica.
+- [x] [Claude] Cabeçada contra um caixote da região 1: os chifres encostam nele.
+- [ ] [Você] O tamanho do cervo e as três animações feitas por nós: andar, baixar a cabeça e comer.
+- [ ] [Você] As cenas em um celular de verdade (fluidez).
+
 ## Loja nova, rastros, polir e festa (28/12/2026)
 - [x] [Claude] Cada pacote entrega o que promete; o Pacote da Região vai da região mais distante para a primeira.
 - [x] [Claude] Festa do Servidor: banner, confete, foto, nome e tempo na tela; soma com o 2x pessoal (3x).
