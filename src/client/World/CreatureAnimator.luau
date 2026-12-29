@@ -22,6 +22,7 @@ local EFFECTS: { [string]: any } = {
 	SkyCharge = require(AttackEffects:WaitForChild("SkyCharge")),
 	TalonStrike = require(AttackEffects:WaitForChild("TalonStrike")),
 	VenomBite = require(AttackEffects:WaitForChild("VenomBite")),
+	ChimeraSlash = require(AttackEffects:WaitForChild("ChimeraSlash")),
 }
 
 local BLEND_SECONDS = 0.2

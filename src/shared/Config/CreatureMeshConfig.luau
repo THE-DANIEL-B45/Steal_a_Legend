@@ -7,6 +7,9 @@ export type CreatureMesh = {
 	assetId: number, -- modelo enviado ao Roblox
 	scale: number, -- studs por unidade do Blender
 	slotScale: number?, -- vezes maior só no slot do templo (6 x 6 studs); não muda quem segue nem a mão
+<<<<<<< HEAD
+	attackEffect: "HoofStomp" | "MagicOrb" | "VenomBite" | "ClawSlash" | "TalonStrike" | "ChimeraSlash", -- módulo em client/World/AttackEffects
+=======
 	attackEffect: "HoofStomp"
 		| "MagicOrb"
 		| "VenomBite"
@@ -16,6 +19,7 @@ export type CreatureMesh = {
 		| "HornMagic"
 		| "DarkOrb"
 		| "RootSlam", -- módulo em client/World/AttackEffects
+>>>>>>> 730d57ba5c0ea99385450ced8b58bebf705b74b1
 	attackGap: number?, -- studs a mais entre ela e o que ataca, para o golpe não sair dentro do caixote
 	flyHeight: number?, -- studs acima do chão ao seguir o jogador, sem contar a altura que já vem na animação
 	transparency: { [string]: number }?, -- por peça

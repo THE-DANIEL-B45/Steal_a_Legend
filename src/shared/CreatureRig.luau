@@ -4,8 +4,19 @@
 local CreatureMeshConfig = require(script.Parent.Config.CreatureMeshConfig)
 
 type Piece = { name: string, parent: string?, center: { number }, size: { number } }
-type Source = { looped: boolean, sampleRate: number, tracks: { [string]: { { number } } } }
-type Animation = { looped: boolean, seconds: number, sampleRate: number, tracks: { [string]: { CFrame } } }
+type Source = {
+	looped: boolean,
+	sampleRate: number,
+	tracks: { [string]: { { number } } },
+	rates: { [string]: number }?, -- quantas vezes mais amostras uma peça tem, como as pálpebras
+}
+type Animation = {
+	looped: boolean,
+	seconds: number,
+	sampleRate: number,
+	tracks: { [string]: { CFrame } },
+	rates: { [string]: number },
+}
 export type Pose = { [string]: CFrame } -- cada pivô em relação ao pivô pai, na unidade do Blender
 export type Rig = {
 	scale: number,
@@ -43,6 +54,7 @@ local function load(creatureId: string): Rig
 			continue -- só "look", "stop" e "wake" podem faltar
 		end
 		local tracks: { [string]: { CFrame } } = {}
+		local rates = source.rates or {}
 		local count = 1
 		for piece, samples in source.tracks do
 			local frames = table.create(#samples)
@@ -50,13 +62,14 @@ local function load(creatureId: string): Rig
 				frames[index] = CFrame.new(s[1], s[2], s[3], s[4], s[5], s[6], s[7])
 			end
 			tracks[piece] = frames
-			count = math.max(count, #samples)
+			count = math.max(count, #samples / (rates[piece] or 1))
 		end
 		rig.animations[name] = {
 			looped = source.looped,
 			seconds = (if source.looped then count else count - 1) / source.sampleRate,
 			sampleRate = source.sampleRate,
 			tracks = tracks,
+			rates = rates,
 		}
 	end
 	return rig
@@ -75,10 +88,10 @@ end
 function CreatureRig.pose(rig: Rig, name: string, seconds: number): Pose
 	local animation = rig.animations[name]
 	local time = if animation.looped then seconds % animation.seconds else math.min(seconds, animation.seconds)
-	local position = time * animation.sampleRate
-	local index = math.floor(position)
 	local pose: Pose = {}
 	for piece, frames in animation.tracks do
+		local position = time * animation.sampleRate * (animation.rates[piece] or 1)
+		local index = math.floor(position)
 		local from = frames[index % #frames + 1]
 		local to = frames[(index + 1) % #frames + 1]
 		pose[piece] = if #frames == 1 or index + 1 >= #frames and not animation.looped
