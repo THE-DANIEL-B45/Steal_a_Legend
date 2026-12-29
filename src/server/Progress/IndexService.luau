@@ -37,13 +37,13 @@ local function pay(player: Player, data: Types.PlayerData, creatureIds: { string
 	local parts = {}
 	if #creatureIds > 0 then
 		local amount = services.RewardService.giveMoney(player, RewardConfig.discoverySeconds * #creatureIds)
-		table.insert(parts, `+${Format.number(amount)}`)
+		table.insert(parts, `${Format.number(amount)}`)
 	end
 	if diamonds > 0 then
 		services.DiamondService.add(player, diamonds)
-		table.insert(parts, `+{Format.number(diamonds)} diamantes`)
+		table.insert(parts, `{Format.number(diamonds)} diamantes`)
 	end
-	Remotes.event("Notify"):FireClient(player, "Prêmio do Índice: " .. table.concat(parts, " e "))
+	Remotes.event("Notify"):FireClient(player, "Prêmio do Índice: " .. table.concat(parts, " + "))
 	return { ok = true }
 end
 

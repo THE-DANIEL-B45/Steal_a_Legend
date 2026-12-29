@@ -61,14 +61,14 @@ def horse_leg(code, name):
     }
 
 
-<<<<<<< HEAD
 def chimera_leg(code, name):
     return {
         f"{code}_Leg": (f"Leg{name}", "Body"),
         f"{code}_Lower_Leg": (f"Shin{name}", f"Leg{name}"),
         f"{code}_Paw": (f"Paw{name}", f"Shin{name}"),
     }
-=======
+
+
 # Pivôs que são as próprias malhas: o nome no jogo é o do Blender sem os "_".
 def mesh_pivots(tree, parent=None):
     pivots = {}
@@ -93,7 +93,6 @@ def guardian_tree():
     for i in range(1, 5):
         body["Tree_Wrist"].update(limb(f"Tree_Palm_{i}", *(f"Tree_Finger_{i}_{j}" for j in range(1, 4))))
     return {"Torso": body}
->>>>>>> 730d57ba5c0ea99385450ced8b58bebf705b74b1
 
 
 # pivots: pivô no Blender -> (nome no jogo, pivô pai no jogo), com os pais antes dos filhos.
@@ -222,7 +221,6 @@ CREATURES = {
         "effects": {},
         "elbows": {},
     },
-<<<<<<< HEAD
     "quimera": {
         "pivots": {
             "Main_Lion_Body": ("Body", None),
@@ -248,7 +246,19 @@ CREATURES = {
         "actions": {
             "1_Parada": ("idle", True, 4),
             "3_Correndo": ("move", True, 1),
-=======
+            "4_Ataque": ("attack", False, 1),
+        },
+        "effects": {},
+        "elbows": {},
+        "lids": {
+            "Lion_Lids": ("Lion_Lids_Closed", None, (0, 0.8, 0.2)),
+            "Goat_Lid_L": ("Goat_Lids_Closed", (0.292, 0.956, 0), (-0.064, -0.21, 0)),
+            "Goat_Lid_R": ("Goat_Lids_Closed", (-0.292, -0.956, 0), (0.064, 0.21, 0)),
+            "Snake_Lid_L": ("Snake_Lids_Closed", (-0.692, 0.722, 0), (0.152, -0.159, -0.06)),
+            "Snake_Lid_R": ("Snake_Lids_Closed", (0.692, -0.722, 0), (-0.152, 0.159, -0.06)),
+        },
+        "glow": "CH_Glow",
+    },
     "pegaso": {
         "pivots": {
             "Piv_Corpo": ("Body", None),
@@ -267,21 +277,10 @@ CREATURES = {
             "1_Parada": ("idle", True, 4),
             "2_Voando": ("move", True, 1),
             "3_Pairando": ("look", True, 2),
->>>>>>> 730d57ba5c0ea99385450ced8b58bebf705b74b1
             "4_Ataque": ("attack", False, 1),
         },
         "effects": {},
         "elbows": {},
-<<<<<<< HEAD
-        "lids": {
-            "Lion_Lids": ("Lion_Lids_Closed", None, (0, 0.8, 0.2)),
-            "Goat_Lid_L": ("Goat_Lids_Closed", (0.292, 0.956, 0), (-0.064, -0.21, 0)),
-            "Goat_Lid_R": ("Goat_Lids_Closed", (-0.292, -0.956, 0), (0.064, 0.21, 0)),
-            "Snake_Lid_L": ("Snake_Lids_Closed", (-0.692, 0.722, 0), (0.152, -0.159, -0.06)),
-            "Snake_Lid_R": ("Snake_Lids_Closed", (0.692, -0.722, 0), (-0.152, 0.159, -0.06)),
-        },
-        "glow": "CH_Glow",
-=======
         "palette": True,
     },
     "unicornio": {
@@ -339,7 +338,6 @@ CREATURES = {
         },
         "effects": {f"Falling_Leaf_{i}": f"leaf{i}" for i in range(1, 9)},
         "elbows": {},
->>>>>>> 730d57ba5c0ea99385450ced8b58bebf705b74b1
     },
 }
 CONFIG = CREATURES[CREATURE]
@@ -584,11 +582,7 @@ for material in bpy.data.materials if CONFIG.get("glow") else ():
 
 meshes = {pivot: [] for pivot in PIVOTS}
 for source in list(objects):
-<<<<<<< HEAD
     owner = source  # um pivô pode ser a própria malha
-=======
-    owner = source
->>>>>>> 730d57ba5c0ea99385450ced8b58bebf705b74b1
     while owner and owner.name not in PIVOTS:
         owner = owner.parent
     # Escala zero: efeitos que só aparecem durante a animação.

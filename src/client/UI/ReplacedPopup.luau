@@ -14,6 +14,7 @@ local Entrance = require(script.Parent.Parent:WaitForChild("World"):WaitForChild
 local Kit = require(script.Parent.Kit)
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 local OfflinePopup = require(script.Parent.OfflinePopup)
+local Translate = require(script.Parent:WaitForChild("Translate"))
 local itemTile = require(script.Parent:WaitForChild("itemTile"))
 local request = require(script.Parent.request)
 
@@ -43,12 +44,13 @@ local function addSide(row: Frame, creature: Types.Creature, left: number, pixel
 		max = 28,
 		color = if isNew then MenuKit.colors.gold else MenuKit.colors.soft,
 	})
-	MenuKit.text(row, details, {
+	local detailsLabel = MenuKit.text(row, "", {
 		size = Vector2.new(SIDE, 22),
 		at = Vector2.new(left, NEW_TILE + 38),
 		max = 20,
 		color = MenuKit.colors.soft,
 	})
+	Translate.set(detailsLabel, details)
 end
 
 local function addRow(replacement: Types.Replacement)

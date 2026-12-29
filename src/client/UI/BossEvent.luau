@@ -14,6 +14,7 @@ local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
 local StudUI = require(script.Parent:WaitForChild("StudUI"))
 local Toast = require(script.Parent.Toast)
+local Translate = require(script.Parent:WaitForChild("Translate"))
 local request = require(script.Parent.request)
 
 local EMOJI = "🐍"
@@ -173,9 +174,12 @@ function BossEvent.showResult(result: Types.BossResult)
 	resultLabel.Text = if result.won
 		then `Vocês derrotaram a {BossConfig.name}!`
 		else `O grupo tirou {Format.percent(math.floor(result.share * 100) / 100)} da vida dela.`
-	prizeLabel.Text = if result.prize
-		then `Você recebeu: {result.prize}`
-		else `Sem prêmio: tirem pelo menos {Format.percent(1 / BossConfig.prizeSteps)} da vida.`
+	Translate.set(
+		prizeLabel,
+		if result.prize
+			then `Você recebeu: {result.prize}`
+			else `Sem prêmio: tirem pelo menos {Format.percent(1 / BossConfig.prizeSteps)} da vida.`
+	)
 	resultWindow.open()
 end
 

@@ -1,0 +1,604 @@
+Key,Source,Context,Example,en
+,Roube uma Lenda,,,Steal a Legend
+,Carregando o mapa...,,,Loading the map...
+,Buscando seu progresso...,,,Loading your progress...
+,Está demorando mais que o normal. Ainda buscando seu progresso...,,,This is taking longer than usual. Still loading your progress...
+,Preparando as criaturas...,,,Getting the creatures ready...
+,Quem para de correr é alcançado pelo guardião.,,,Stop running and the guardian will catch you.
+,A esteira aumenta sua Velocidade e abre regiões mais difíceis.,,,The treadmill raises your Speed and opens harder regions.
+,"À noite, os ovos renascem em todas as regiões.",,,"At night, eggs respawn in every region."
+,Suas criaturas estão sempre seguras no templo.,,,Your creatures are always safe in the temple.
+,Duas criaturas iguais podem virar uma melhor na fusão.,,,Fuse two matching creatures to get a better one.
+,Comum,,,Common
+,Incomum,,,Uncommon
+,Raro,,,Rare
+,Épico,,,Epic
+,Lendário,,,Legendary
+,Mítico,,,Mythic
+,Exclusiva,,,Exclusive
+,COMUM,,,COMMON
+,INCOMUM,,,UNCOMMON
+,RARO,,,RARE
+,ÉPICO,,,EPIC
+,LENDÁRIO,,,LEGENDARY
+,MÍTICO,,,MYTHIC
+,EXCLUSIVA,,,EXCLUSIVE
+,Ovo Comum,,,Common Egg
+,Ovo Incomum,,,Uncommon Egg
+,Ovo Raro,,,Rare Egg
+,Ovo Épico,,,Epic Egg
+,Ovo Lendário,,,Legendary Egg
+,Ovo Mítico,,,Mythic Egg
+,Criatura Comum,,,Common Creature
+,Criatura Incomum,,,Uncommon Creature
+,Criatura Rara,,,Rare Creature
+,Criatura Épica,,,Epic Creature
+,Criatura Lendária,,,Legendary Creature
+,Criatura Mítica,,,Mythic Creature
+,Nenhum,,,None
+,Secreto,,,Secret
+,Diamante,,,Diamond
+,Cósmico,,,Cosmic
+,Divino,,,Divine
+,SECRETO,,,SECRET
+,DIAMANTE,,,DIAMOND
+,CÓSMICO,,,COSMIC
+,DIVINO,,,DIVINE
+,Normal,,,Normal
+,Bom,,,Good
+,Ótimo,,,Great
+,Perfeito,,,Perfect
+,Imaculado,,,Flawless
+,Normal!,,,Normal!
+,Bom!,,,Good!
+,Ótimo!,,,Great!
+,Perfeito!,,,Perfect!
+,Imaculado!,,,Flawless!
+,Ótimo+,,,Great+
+,Fada,,,Fairy
+,Centauro,,,Centaur
+,Basilisco,,,Basilisk
+,Mantícora,,,Manticore
+,Grifo,,,Griffin
+,Pégaso,,,Pegasus
+,Unicórnio,,,Unicorn
+,Fada das Trevas,,,Dark Fairy
+,Sátiro,,,Satyr
+,Harpia,,,Harpy
+,Cérbero,,,Cerberus
+,Quimera,,,Chimera
+,Medusa,,,Medusa
+,Hidra,,,Hydra
+,Salamandra,,,Salamander
+,Cão Infernal,,,Hellhound
+,Elemental de Lava,,,Lava Elemental
+,Ifrit,,,Ifrit
+,Dragão de Fogo,,,Fire Dragon
+,Fênix,,,Phoenix
+,Peixe Abissal,,,Abyssal Fish
+,Hipocampo,,,Hippocampus
+,Sereia,,,Mermaid
+,Serpente Marinha,,,Sea Serpent
+,Megalodon,,,Megalodon
+,Leviatã,,,Leviathan
+,Ratatoskr,,,Ratatoskr
+,Troll,,,Troll
+,Valquíria,,,Valkyrie
+,Gigante de Gelo,,,Frost Giant
+,Dragão de Gelo,,,Ice Dragon
+,Fenrir,,,Fenrir
+,Escaravelho Gigante,,,Giant Scarab
+,Gato Sagrado,,,Sacred Cat
+,Ammit,,,Ammit
+,Djinn,,,Djinn
+,Serpente Apep,,,Apep Serpent
+,Anúbis,,,Anubis
+,Tanuki,,,Tanuki
+,Kappa,,,Kappa
+,Tengu,,,Tengu
+,Yuki-onna,,,Yuki-onna
+,Kirin,,,Kirin
+,Kitsune,,,Kitsune
+,Fênix Celestial,,,Celestial Phoenix
+,Cervo Celestial,,,Celestial Stag
+,Ent Ancestral,,,Ancient Ent
+,Minotauro,,,Minotaur
+,Ciclope,,,Cyclops
+,Kraken,,,Kraken
+,Jörmungandr,,,Jörmungandr
+,Esfinge,,,Sphinx
+,Oni,,,Oni
+,Floresta Encantada,,,Enchanted Forest
+,Labirinto de Creta,,,Labyrinth of Crete
+,Forja Vulcânica,,,Volcanic Forge
+,Atlantis,,,Atlantis
+,Reinos Nórdicos,,,Norse Realms
+,Deserto Egípcio,,,Egyptian Desert
+,Floresta dos Yokais,,,Yokai Forest
+,Floresta Encantada!,,,Enchanted Forest!
+,Labirinto de Creta!,,,Labyrinth of Crete!
+,Forja Vulcânica!,,,Volcanic Forge!
+,Atlantis!,,,Atlantis!
+,Reinos Nórdicos!,,,Norse Realms!
+,Deserto Egípcio!,,,Egyptian Desert!
+,Floresta dos Yokais!,,,Yokai Forest!
+,TODOS OS OVOS RENASCERAM!,,,ALL EGGS HAVE RESPAWNED!
+,Um,,,One
+,surgiu na,,,appeared in
+,surgiu no,,,appeared in
+,surgiu em,,,appeared in
+,surgiu nos,,,appeared in
+,E mais 1 ovo especial!,,,And 1 more special egg!
+,E mais {n} ovos especiais!,,,And {n} more special eggs!
+,Bastão de Madeira,,,Wooden Bat
+,Bastão de Prata,,,Silver Bat
+,Bastão de Ouro,,,Golden Bat
+,Bastão Divino,,,Divine Bat
+,Madeira,,,Wood
+,Prata,,,Silver
+,Ouro,,,Gold
+,Estilingue,,,Slingshot
+,Atirar,,,Shoot
+,Dinheiro,,,Money
+,Velocidade,,,Speed
+,Diamantes,,,Diamonds
+,Loja,,,Shop
+,Índice,,,Index
+,Diário,,,Daily
+,Recompensas,,,Rewards
+,Criaturas,,,Creatures
+,Chances,,,Odds
+,Rebirth,,,Rebirth
+,Rebirths,,,Rebirths
+,Jogador,,,Player
+,Dinheiro/s,,,Money/s
+,VIP,,,VIP
+,Templo,,,Temple
+,Ovos,,,Eggs
+,O resto,,,Everything else
+,Pronto!,,,Ready!
+,Em breve,,,Coming soon
+,Confirmando...,,,Confirming...
+,Confirmar?,,,Confirm?
+,Tem certeza?,,,Are you sure?
+,Continuar,,,Continue
+,CONTINUAR,,,CONTINUE
+,PULAR,,,SKIP
+,Confirmar,,,Confirm
+,Participar,,,Join
+,Recusar,,,Decline
+,Aceitar,,,Accept
+,Desfazer,,,Undo
+,Máximo,,,Max
+,A coletar: {amount},,,To collect: {amount}
+,+{n} a coletar,,,+{n} to collect
+,Bônus de amigo: +{n}%,,,Friend bonus: +{n}%
+,em {m:int} minutos {s:int} segundos,,,in {m:int} minutes {s:int} seconds
+,em 1 minuto {s:int} segundos,,,in 1 minute {s:int} seconds
+,em {m:int} minutos 1 segundo,,,in {m:int} minutes 1 second
+,em 1 minuto 1 segundo,,,in 1 minute 1 second
+,em {m:int} minutos,,,in {m:int} minutes
+,em 1 minuto,,,in 1 minute
+,em {s:int} segundos,,,in {s:int} seconds
+,em 1 segundo,,,in 1 second
+,acaba em {m:int} minutos {s:int} segundos,,,ends in {m:int} minutes {s:int} seconds
+,acaba em 1 minuto {s:int} segundos,,,ends in 1 minute {s:int} seconds
+,acaba em {m:int} minutos 1 segundo,,,ends in {m:int} minutes 1 second
+,acaba em 1 minuto 1 segundo,,,ends in 1 minute 1 second
+,acaba em {m:int} minutos,,,ends in {m:int} minutes
+,acaba em 1 minuto,,,ends in 1 minute
+,acaba em {s:int} segundos,,,ends in {s:int} seconds
+,acaba em 1 segundo,,,ends in 1 second
+,Cervo {n}x {time},,,Stag {n}x {time}
+,Ent Ancestral está atrás de você!,,,The Ancient Ent is chasing you!
+,Minotauro está atrás de você!,,,The Minotaur is chasing you!
+,Ciclope está atrás de você!,,,The Cyclops is chasing you!
+,Kraken está atrás de você!,,,The Kraken is chasing you!
+,Jörmungandr está atrás de você!,,,Jörmungandr is chasing you!
+,Esfinge está atrás de você!,,,The Sphinx is chasing you!
+,Oni está atrás de você!,,,The Oni is chasing you!
+,A noite está caindo! Volte com seu ovo.,,,Night is falling! Get back with your egg.
+,ESTÁ DE NOITE!,,,IT'S NIGHT!
+,O caminho abre em,,,The path opens in
+,Siga a seta e segure o botão para pegar um ovo,,,Follow the arrow and hold the button to grab an egg
+,Fuja do guardião até a linha verde!,,,Run from the guardian to the green line!
+,O ovo caiu! Pegue-o antes que volte ao ninho,,,You dropped the egg! Grab it before it returns to the nest
+,Equipe o ovo e coloque em um slot do seu templo,,,Equip the egg and place it in a slot in your temple
+,Espere: o ovo vai rachar!,,,Wait: the egg is about to crack!
+,Sua criatura gera dinheiro. Pise no botão verde,,,Your creature makes money. Step on the green button
+,Compre mais slots na placa do templo,,,Buy more slots at the temple sign
+,Suba na esteira para ganhar Velocidade,,,Get on the treadmill to gain Speed
+,Tutorial concluído! Agora é com você.,,,Tutorial complete! It's up to you now.
+,Pegar ovo,,,Grab egg
+,Colocar ovo,,,Place egg
+,Colocar criatura,,,Place creature
+,Rachar ovo,,,Crack egg
+,Guardar na mochila,,,Put in backpack
+,Seguir,,,Follow
+,Parar,,,Stop
+,Parar de seguir,,,Stop following
+,Substituir {name:translate},,,Replace {name:translate}
+,Atacar,,,Attack
+,Caixote,,,Crate
+,Criatura fraca demais!,,,This creature is too weak!
+,Trocar criaturas,,,Trade creatures
+,Ver amuletos,,,View amulets
+,Vender,,,Sell
+,Fundir,,,Fuse
+,LOJA,,,SHOP
+,AMULETOS,,,AMULETS
+,FUSÃO,,,FUSION
+,Amuletos,,,Amulets
+,Fusão,,,Fusion
+,Amuleto de Dinheiro,,,Money Amulet
+,Amuleto de Velocidade,,,Speed Amulet
+,Mais dinheiro,,,More money
+,Mais Velocidade,,,More Speed
+,Equipado,,,Equipped
+,Equipar,,,Equip
+,Um de cada tipo por vez. O rebirth não tira!,,,One of each type at a time. Rebirth won't take them!
+,★ MELHOR CRIATURA ★,,,★ BEST CREATURE ★
+,{q:translate} · 1 em {n},,,{q:translate} · 1 in {n}
+,{q:translate} · Exclusiva,,,{q:translate} · Exclusive
+,1 em {n},,,1 in {n}
+,Dano {n},,,Damage {n}
+,MAIORES VELOCISTAS,,,TOP RUNNERS
+,{place}º,,,#{place}
+,{place}º {name},,,#{place} {name}
+,Fique aqui para coletar,,,Stand here to collect
+,Coleta automática,,,Auto collect
+,Coleta Automática,,,Auto Collect
+,COLETA,,,AUTO
+,AUTOMÁTICA,,,COLLECT
+,Esteira nível {n},,,Treadmill level {n}
+,{n} slots,,,{n} slots
+,{a} → {b} slots,,,{a} → {b} slots
+,{n} slots (+{c}),,,{n} slots (+{c})
+,{a} → {b} slots (+{c}),,,{a} → {b} slots (+{c})
+,Não dá para convidar amigos agora.,,,You can't invite friends right now.
+,Exclusiva da Loja,,,Shop Exclusive
+,Exclusivas da Loja,,,Shop Exclusives
+,Guardar,,,Store
+,Melhor seguidor,,,Best follower
+,NA MOCHILA: não geram renda,,,IN BACKPACK: no income
+,Equipar melhores,,,Equip best
+,Slot {n} vazio,,,Slot {n} empty
+,Dia {n},,,Day {n}
+,Faltou um dia? Continua daqui!,,,Missed a day? Keep going from here!
+,Recomeça em {time},,,Restarts in {time}
+,Nova criatura!,,,New creature!
+,Nova no Índice!,,,New in the Index!
+,Raridade: {x:translate},,,Rarity: {x:translate}
+,Qualidade: {x:translate},,,Quality: {x:translate}
+,Modificador: {x:translate},,,Modifier: {x:translate}
+,Renda: {n},,,Income: {n}
+,Dano: {n},,,Damage: {n}
+,Não descoberta,,,Undiscovered
+,Resgatado,,,Claimed
+,Após o tutorial,,,After the tutorial
+,RESGATAR!,,,CLAIM!
+,Feito,,,Done
+,RESGATAR TUDO,,,CLAIM ALL
+,RESGATAR TUDO ({n}),,,CLAIM ALL ({n})
+,{a} / {b} criaturas,,,{a} / {b} creatures
+,SORTE GARANTIDA!,,,GUARANTEED LUCK!
+,Sorte no próximo ovo!,,,Luck on the next egg!
+,Sorte em {n} ovos,,,Luck in {n} eggs
+,Raridade,,,Rarity
+,no ninho,,,in the nest
+,Modificador,,,Modifier
+,Qualidade,,,Quality
+,ao chocar,,,when hatching
+,Renda = região x raridade x modificador x qualidade,,,Income = region x rarity x modifier x quality
+,"Sorte garantida: a cada {n} ovos, 1 vem {q:translate} ou melhor",,,"Guaranteed luck: every {n} eggs, 1 is {q:translate} or better"
+,Você voltou!,,,Welcome back!
+,"{p} da renda, por até {h} h fora",,,"{p} of your income, for up to {h} h away"
+,"SUA LANTERNA ESTÁ SEM ÓLEO!
+Volte para a base agora ou reabasteça",,,"YOUR LANTERN IS OUT OF OIL!
+Go back to base now or refill it"
+,SEM ÓLEO!,,,OUT OF OIL!
+,ÓLEO DA LANTERNA,,,LANTERN OIL
+,"RECARREGUE A
+LANTERNA AQUI!",,,"REFILL YOUR
+LANTERN HERE!"
+,PARRY,,,PARRY
+,Multiplicador de renda,,,Income multiplier
+,Boa!,,,Nice!
+,Legal!,,,Cool!
+,Muito bom!,,,Very good!
+,Incrível!,,,Amazing!
+,Que legal!,,,So cool!
+,Parabéns!,,,Congratulations!
+,Inacreditável!,,,Unbelievable!
+,Junte mais dinheiro,,,Get more money
+,RENASCER!,,,REBIRTH!
+,AGORA,,,NOW
+,DEPOIS,,,AFTER
+,Esteira,,,Treadmill
+,Bastão,,,Bat
+,ZERA,,,RESETS
+,VOCÊ MANTÉM,,,YOU KEEP
+,"Todos os {n} rebirths feitos!
+{m}x dinheiro
+{t}x esteira
+Bastão Divino",,,"All {n} rebirths done!
+{m}x money
+{t}x treadmill
+Divine Bat"
+,"Estas criaturas mudaram no jogo, e você recebeu outras no lugar:",,,"These creatures changed in the game, so you got others instead:"
+,Você ganhou melhores!,,,You got better ones!
+,RECEBER!,,,CLAIM!
+,Não foi possível falar com o servidor. Tente de novo.,,,Couldn't reach the server. Try again.
+,Aperte ESPAÇO no tempo certo! Ande para sair,,,Press SPACE on the beat! Walk to leave
+,Aperte A no tempo certo! Ande para sair,,,Press A on the beat! Walk to leave
+,Toque na tela no tempo certo! Ande para sair,,,Tap the screen on the beat! Walk to leave
+,Ande para sair,,,Walk to leave
+,CEDO!,,,EARLY!
+,TARDE!,,,LATE!
+,OPS!,,,OOPS!
+,NA MOSCA!,,,PERFECT!
+,BOA!,,,NICE!
+,{n}x BOM,,,{n}x GOOD
+,{n}x CRAQUE,,,{n}x ACE
+,{n}x PERFEITO,,,{n}x PERFECT
+,{n}x PERFEITÍSSIMO,,,{n}x SUPER PERFECT
+,{n}x DIVINO,,,{n}x DIVINE
+,BOM! {n}x,,,GOOD! {n}x
+,CRAQUE! {n}x,,,ACE! {n}x
+,PERFEITO! {n}x,,,PERFECT! {n}x
+,PERFEITÍSSIMO! {n}x,,,SUPER PERFECT! {n}x
+,DIVINO! {n}x,,,DIVINE! {n}x
+,Configurações,,,Settings
+,Música,,,Music
+,Efeitos,,,Effects
+,Ambiente,,,Ambience
+,Nenhuma criatura na mochila.,,,No creatures in your backpack.
+,Nenhum ovo na mochila.,,,No eggs in your backpack.
+,"Exclusiva: não
+pode ser vendida",,,"Exclusive:
+can't be sold"
+,FUNDIR,,,FUSE
+,NOVA CRIATURA!,,,NEW CREATURE!
+,Junte 2 criaturas iguais!,,,Get 2 matching creatures!
+,2 iguais viram 1 melhor. É grátis!,,,2 of the same become 1 better. It's free!
+,Você tem {n},,,You have {n}
+,Você tem {n} ({t} no templo),,,You have {n} ({t} in the temple)
+,{name:translate} está na sua mão,,,{name:translate} is in your hand
+,Comprado,,,Owned
+,PACOTE INICIAL,,,STARTER PACK
+,Pacote Inicial,,,Starter Pack
+,SÓ 1 VEZ!,,,ONE TIME ONLY!
+,SUPER OFERTA!,,,SUPER DEAL!
+,2x DINHEIRO,,,2x MONEY
+,2x Dinheiro,,,2x Money
+,+ CERVO CELESTIAL,,,+ CELESTIAL STAG
+,PARA SEMPRE!,,,FOREVER!
+,PARA SEMPRE,,,FOREVER
+,Só {n} Robux,,,Only {n} Robux
+,{n}x TUDO POR {m} MIN,,,{n}x EVERYTHING FOR {m} MIN
+,Dinheiro e Velocidade. Só conta enquanto você joga.,,,Money and Speed. Only counts while you play.
+,{h} h de renda,,,{h} h of income
+,{m} min de renda,,,{m} min of income
+,VALE MAIS!,,,BEST VALUE!
+,DIAMANTES,,,DIAMONDS
+,DINHEIRO,,,MONEY
+,O rebirth zera o dinheiro!,,,Rebirth resets your money!
+,No modo de teste não dá para comprar. Entre de novo no jogo.,,,You can't buy in test mode. Rejoin the game.
+,Dobra a renda das criaturas,,,Doubles creature income
+,Vem com o Cervo Celestial,,,Comes with the Celestial Stag
+,+20% de ganho na esteira,,,+20% treadmill gain
+,"20% da renda offline, até 12 h",,,"20% offline income, up to 12 h"
+,Nome dourado com VIP,,,Golden name with VIP
+,+2 Slots,,,+2 Slots
+,2 slots a mais no templo,,,2 extra temple slots
+,Dinheiro e diamantes,,,Money and diamonds
+,direto para você,,,straight to you
+,2x por 30 minutos,,,2x for 30 minutes
+,Dinheiro: 30 minutos,,,Money: 30 minutes
+,Dinheiro: 1 hora,,,Money: 1 hour
+,Dinheiro: 3 horas,,,Money: 3 hours
+,120 Diamantes,,,120 Diamonds
+,300 Diamantes,,,300 Diamonds
+,750 Diamantes,,,750 Diamonds
+,{n}x por {m} min,,,{n}x for {m} min
+,PARABÉNS!,,,CONGRATULATIONS!
+,Você domou o,,,You tamed the
+,CERVO CELESTIAL,,,CELESTIAL STAG
+,da deusa Ártemis!,,,of the goddess Artemis!
+,Ele está na sua mochila,,,It's in your backpack
+,OBA!,,,YAY!
+,NÃO DEIXE ELE IR EMBORA!,,,DON'T LET IT LEAVE!
+,Tenha o Cervo Celestial,,,Keep the Celestial Stag
+,EXCLUSIVO!,,,EXCLUSIVE!
+,Deixar ele ir,,,Let it go
+,Fica com você por {m} minutos,,,Stays with you for {m} minutes
+,{n}x dinheiro enquanto isso,,,{n}x money meanwhile
+,{n}x dinheiro para sempre,,,{n}x money forever
+,Ele rende {n},,,It earns {n}
+,x{n} de Velocidade ao seguir você,,,x{n} Speed when it follows you
+,Não vai embora!,,,Don't go!
+,Fica comigo!,,,Stay with me!
+,O CERVO CELESTIAL É SEU PARA SEMPRE!,,,THE CELESTIAL STAG IS YOURS FOREVER!
+,O ovo rachou!,,,The egg cracked!
+,AAAH!,,,AAAH!
+,A LUZ!,,,THE LIGHT!
+,ARGH!,,,ARGH!
+,Você caiu. Assistindo: {name},,,You're down. Watching: {name}
+,Medusa Colossal,,,Colossal Medusa
+,Fúria dos Deuses,,,Wrath of the Gods
+,Eclipse,,,Eclipse
+,Medusa Colossal: {p} — {time},,,Colossal Medusa: {p} — {time}
+,Medusa Colossal: luta em andamento,,,Colossal Medusa: fight in progress
+,Medusa Colossal em {time}: você está inscrito,,,Colossal Medusa in {time}: you're signed up
+,Medusa Colossal começa em {time},,,Colossal Medusa starts in {time}
+,Fúria dos Deuses começa em {time},,,Wrath of the Gods starts in {time}
+,Eclipse começa em {time},,,Eclipse starts in {time}
+,Fúria dos Deuses: {time},,,Wrath of the Gods: {time}
+,Eclipse: {time},,,Eclipse: {time}
+,A luta começa em {time}. Quer participar?,,,The fight starts in {time}. Want to join?
+,Lutar com a Medusa: {time},,,Fight Medusa: {time}
+,Cancelar inscrição,,,Cancel sign-up
+,"Prêmio: dinheiro, Velocidade e {egg:translate}",,,"Prize: money, Speed and {egg:translate}"
+,Inscrição feita! Você será levado à arena.,,,You're in! You'll be taken to the arena.
+,Inscrição cancelada.,,,Sign-up canceled.
+,A cauda vem aí: pule quando ela passar!,,,Tail incoming: jump when it sweeps by!
+,Olhar de pedra: esconda-se atrás de uma rocha!,,,Stone gaze: hide behind a rock!
+,Serpentes! Use o estilingue: 2 tiros em cada.,,,Snakes! Use the slingshot: 2 shots each.
+,Fim da luta,,,Fight over
+,Vocês derrotaram a Medusa Colossal!,,,You defeated the Colossal Medusa!
+,O grupo tirou {p} da vida dela.,,,Your group took {p} of its health.
+,Sem prêmio: tirem pelo menos {p} da vida.,,,No prize: take at least {p} of its health.
+,A Medusa Colossal chega em {s} segundos! Um ovo roubado na mão volta ao ninho.,,,The Colossal Medusa arrives in {s} seconds! A stolen egg in your hand returns to the nest.
+,As inscrições não estão abertas.,,,Sign-ups aren't open.
+,Termine o tutorial para enfrentar a Medusa.,,,Finish the tutorial to fight Medusa.
+,Você precisa de uma criatura para enfrentar a Medusa.,,,You need a creature to fight Medusa.
+,FÚRIA DOS DEUSES!,,,WRATH OF THE GODS!
+,FÚRIA DOS DEUSES COMEÇANDO,,,WRATH OF THE GODS STARTING
+,ECLIPSE!,,,ECLIPSE!
+,ECLIPSE ACONTECENDO,,,ECLIPSE HAPPENING
+,OVOS,,,EGGS
+,+1 RARIDADE,,,+1 RARITY
+,+1 MODIFICADOR,,,+1 MODIFIER
+,Desvie dos raios!,,,Dodge the lightning!
+,Não deixe o óleo da sua lanterna acabar!,,,Don't let your lantern run out of oil!
+,Ovos com +1 raridade! Pegue enquanto dá tempo,,,Eggs with +1 rarity! Grab them while you can
+,Ovos com +1 modificador! Não deixe o óleo acabar,,,Eggs with +1 modifier! Don't run out of oil
+,Pegue enquanto dá tempo!,,,Grab them while you can!
+,Todos os ovos voltaram ao normal!,,,All eggs are back to normal!
+,Troca,,,Trade
+,Troca com {name},,,Trade with {name}
+,Você dá,,,You give
+,{name} dá,,,{name} gives
+,Suas criaturas,,,Your creatures
+,Você ainda não tem nenhuma.,,,You don't have any yet.
+,Na mochila,,,In backpack
+,No slot {n},,,In slot {n}
+,Confirmou · {n},,,Confirmed · {n}
+,Renda somada: {n},,,Total income: {n}
+,Criatura exclusiva: não pode ser trocada.,,,Exclusive creature: can't be traded.
+,"{name} só pode receber até a região {n}, {region:translate}.",,,"{name} can only receive up to region {n}, {region:translate}."
+,Tirar,,,Remove
+,Oferecer,,,Offer
+,Salvando a troca...,,,Saving the trade...
+,Cuidado: a troca é irreversível,,,Careful: trades can't be undone
+,Cuidado: a troca é irreversível. Trocando em {s} s,,,Careful: trades can't be undone. Trading in {s} s
+,Esperando {name} confirmar.,,,Waiting for {name} to confirm.
+,Atenção: {name} não está dando nada em troca.,,,Warning: {name} isn't giving anything in return.
+,{name} confirmou. Confira e decida.,,,{name} confirmed. Check it and decide.
+,Escolham até {n} criaturas cada um e confirmem.,,,Each of you: pick up to {n} creatures and confirm.
+,{name} quer trocar criaturas com você.,,,{name} wants to trade creatures with you.
+,Cancelar troca,,,Cancel trade
+,A oferta mudou. Confira e confirme de novo.,,,The offer changed. Check it and confirm again.
+,A oferta mudou. Confira de novo.,,,The offer changed. Check it again.
+,A troca foi cancelada: uma das criaturas não pode ser trocada.,,,Trade canceled: one of the creatures can't be traded.
+,A troca foi cancelada: {name} não pode recebê-la agora.,,,Trade canceled: {name} can't receive it right now.
+,A troca não terminou direito. Entre de novo para conferir suas criaturas.,,,The trade didn't finish properly. Rejoin to check your creatures.
+,Troca feita!,,,Trade complete!
+,Não foi possível salvar a troca. Nada mudou.,,,Couldn't save the trade. Nothing changed.
+,Esse jogador não está mais aqui.,,,That player is no longer here.
+,Termine o tutorial para trocar.,,,Finish the tutorial to trade.
+,Não dá para trocar no modo de teste.,,,You can't trade in test mode.
+,Só dá para trocar na zona segura.,,,You can only trade in the safe zone.
+,Você já está em uma troca.,,,You're already in a trade.
+,{name} não pode trocar agora.,,,{name} can't trade right now.
+,Chegue mais perto de {name}.,,,Get closer to {name}.
+,{name} já está em uma troca.,,,{name} is already in a trade.
+,{name} já tem um pedido para responder.,,,{name} already has a request to answer.
+,{name} recusou há pouco. Espere para pedir de novo.,,,{name} just declined. Wait before asking again.
+,Pedido de troca enviado para {name}.,,,Trade request sent to {name}.
+,{name} não respondeu.,,,{name} didn't answer.
+,{name} recusou a troca.,,,{name} declined the trade.
+,Esse pedido já acabou.,,,That request has expired.
+,A troca não pôde começar.,,,The trade couldn't start.
+,A troca não pôde começar: os dois precisam estar na zona segura.,,,The trade couldn't start: both of you must be in the safe zone.
+,Essa troca já acabou.,,,That trade is already over.
+,Só dá para trocar criaturas suas.,,,You can only trade your own creatures.
+,Uma criatura exclusiva não pode ser trocada.,,,Exclusive creatures can't be traded.
+,Dá para oferecer até {n} criaturas.,,,You can offer up to {n} creatures.
+,{name} ainda não pode receber criaturas dessa região.,,,{name} can't receive creatures from that region yet.
+,Ninguém ofereceu nada ainda.,,,Nobody has offered anything yet.
+,Sua mochila não tem espaço para essa troca.,,,Your backpack doesn't have room for this trade.
+,A troca já está sendo salva.,,,The trade is already being saved.
+,{name} cancelou a troca.,,,{name} canceled the trade.
+,A troca acabou: {name} entrou no modo de teste.,,,Trade over: {name} entered test mode.
+,A troca acabou: {name} saiu da zona segura.,,,Trade over: {name} left the safe zone.
+,A troca acabou: {name} saiu do jogo.,,,Trade over: {name} left the game.
+,Algo deu errado. Tente de novo.,,,Something went wrong. Try again.
+,Seu progresso ainda está carregando.,,,Your progress is still loading.
+,Sua esteira já está no nível máximo.,,,Your treadmill is already at max level.
+,Dinheiro insuficiente.,,,Not enough money.
+,Diamantes insuficientes.,,,Not enough diamonds.
+,Pedido inválido.,,,Invalid request.
+,Esse slot ainda não está liberado.,,,That slot isn't unlocked yet.
+,Chegue mais perto do slot.,,,Get closer to the slot.
+,Esse ovo ainda não está pronto.,,,That egg isn't ready yet.
+,Equipe um ovo ou uma criatura primeiro.,,,Equip an egg or a creature first.
+,Já há um ovo nesse slot. Espere ele chocar.,,,There's already an egg in that slot. Wait for it to hatch.
+,Só uma criatura que está em um slot pode seguir você.,,,Only a creature in a slot can follow you.
+,Essa criatura não está em um slot.,,,That creature isn't in a slot.
+,Sua mochila está cheia.,,,Your backpack is full.
+,Sua mochila está cheia. Libere espaço para resgatar.,,,Your backpack is full. Make room to claim.
+,Você ainda não tem criaturas.,,,You don't have any creatures yet.
+,Seus slots estão com ovos. Espere um chocar.,,,Your slots are full of eggs. Wait for one to hatch.
+,Só dá para vender o que está na mochila.,,,You can only sell what's in your backpack.
+,Uma criatura exclusiva não pode ser vendida.,,,Exclusive creatures can't be sold.
+,Termine o tutorial para vender.,,,Finish the tutorial to sell.
+,Espere a troca terminar.,,,Wait for the trade to finish.
+,Chegue mais perto da loja.,,,Get closer to the shop.
+,Essas duas não podem ser fundidas.,,,Those two can't be fused.
+,Termine o tutorial para fundir.,,,Finish the tutorial to fuse.
+,Chegue mais perto da máquina de fusão.,,,Get closer to the fusion machine.
+,Seu templo já tem todos os slots.,,,Your temple already has every slot.
+,Segure para atirar sem parar,,,Hold to keep shooting
+,Clique: bate. Botão direito: defende. Só no corredor,,,Click: hit. Right button: parry. Corridor only
+,O bastão só funciona no corredor.,,,The bat only works in the corridor.
+,O bastão é liberado no fim do tutorial.,,,The bat unlocks at the end of the tutorial.
+,Termine o tutorial para quebrar caixotes.,,,Finish the tutorial to break crates.
+,Escolha uma criatura para seguir você: ela quebra o caixote.,,,Choose a creature to follow you: it breaks the crate.
+,Cause pelo menos {p} do dano para ganhar o prêmio.,,,Deal at least {p} of the damage to win the prize.
+,Você já está carregando um ovo.,,,You're already carrying an egg.
+,Seu inventário está cheio.,,,Your inventory is full.
+,Não foi possível guardar o ovo. Ele voltou ao ninho.,,,Couldn't store the egg. It went back to the nest.
+,A noite caiu e você perdeu o ovo.,,,Night fell and you lost the egg.
+,O evento começou e você perdeu o ovo.,,,The event started and you lost the egg.
+,Seu progresso foi aberto em outro servidor. Entre de novo.,,,Your progress was opened on another server. Please rejoin.
+,Não foi possível carregar seu progresso. Entre de novo em instantes.,,,Couldn't load your progress. Please rejoin in a moment.
+,Termine o tutorial para usar amuletos.,,,Finish the tutorial to use amulets.
+,Chegue mais perto da loja de amuletos.,,,Get closer to the amulet shop.
+,Você já tem esse amuleto.,,,You already have that amulet.
+,Você ainda não tem esse amuleto.,,,You don't have that amulet yet.
+,Você já pegou o prêmio de hoje.,,,You already claimed today's prize.
+,Você coletou {n} diamante!,,,You collected {n} diamond!
+,Você coletou {n} diamantes!,,,You collected {n} diamonds!
+,Termine o tutorial para resgatar.,,,Finish the tutorial to claim.
+,Esse prêmio não está disponível.,,,That prize isn't available.
+,Descubra todas as criaturas da região primeiro.,,,Discover every creature in the region first.
+,Nenhum prêmio para resgatar.,,,No prizes to claim.
+,Termine o tutorial para fazer rebirth.,,,Finish the tutorial to rebirth.
+,Termine a luta para fazer rebirth.,,,Finish the fight to rebirth.
+,Leve o ovo roubado à base antes de fazer rebirth.,,,Take the stolen egg to your base before you rebirth.
+,Você já fez todos os rebirths.,,,You've done every rebirth.
+,"Rebirth {r}! {n}x dinheiro, {t}x esteira e {bat:translate}",,,"Rebirth {r}! {n}x money, {t}x treadmill and {bat:translate}"
+,{name:translate}: compra ativada. Obrigado!,,,{name:translate}: purchase activated. Thank you!
+,Modo de teste: sua compra chega quando você entrar de novo no jogo.,,,Test mode: your purchase arrives when you rejoin the game.
+,Você recebeu:,,,You received:
+,Prêmio do Índice:,,,Index prize:
+,{n} diamantes,,,{n} diamonds
+,{n} de Velocidade,,,{n} Speed
+,{n}x dinheiro e Velocidade por {m} min,,,{n}x money and Speed for {m} min
+,"Cervo Celestial (exclusiva, {q:translate}, {n})",,,"Celestial Stag (exclusive, {q:translate}, {n})"
+,"Você está no modo de teste,
+seu progresso não será salvo",,,"You are in test mode,
+your progress will not be saved"
+,Ovo Comum aleatório ({region:translate}),,,Random Common Egg ({region:translate})
+,Criatura Comum aleatória ({region:translate}),,,Random Common Creature ({region:translate})
+,Ovo Incomum aleatório ({region:translate}),,,Random Uncommon Egg ({region:translate})
+,Criatura Incomum aleatória ({region:translate}),,,Random Uncommon Creature ({region:translate})
+,Ovo Raro aleatório ({region:translate}),,,Random Rare Egg ({region:translate})
+,Criatura Rara aleatória ({region:translate}),,,Random Rare Creature ({region:translate})
+,Ovo Épico aleatório ({region:translate}),,,Random Epic Egg ({region:translate})
+,Criatura Épica aleatória ({region:translate}),,,Random Epic Creature ({region:translate})
+,Ovo Lendário aleatório ({region:translate}),,,Random Legendary Egg ({region:translate})
+,Criatura Lendária aleatória ({region:translate}),,,Random Legendary Creature ({region:translate})
+,Ovo Mítico aleatório ({region:translate}),,,Random Mythic Egg ({region:translate})
+,Criatura Mítica aleatória ({region:translate}),,,Random Mythic Creature ({region:translate})

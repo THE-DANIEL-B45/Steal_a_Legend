@@ -1,6 +1,7 @@
 --!strict
 -- Avisos curtos que somem sozinhos.
 local Kit = require(script.Parent.Kit)
+local Translate = require(script.Parent:WaitForChild("Translate"))
 
 local VISIBLE_SECONDS = 4
 local MAX_VISIBLE = 3
@@ -38,7 +39,8 @@ function Toast.show(message: string)
 	if #visible >= MAX_VISIBLE then
 		remove(visible[1])
 	end
-	local label = Kit.banner(container, message, Kit.colors.panel)
+	local label = Kit.banner(container, "", Kit.colors.panel)
+	Translate.set(label, message)
 	table.insert(visible, label)
 	task.delay(VISIBLE_SECONDS, remove, label)
 end

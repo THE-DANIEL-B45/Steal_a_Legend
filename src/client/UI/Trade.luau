@@ -14,6 +14,7 @@ local Types = require(Shared.Types)
 
 local Kit = require(script.Parent.Kit)
 local Toast = require(script.Parent.Toast)
+local Translate = require(script.Parent:WaitForChild("Translate"))
 local itemTile = require(script.Parent:WaitForChild("itemTile"))
 local createPhoto = require(script.Parent:WaitForChild("createPhoto"))
 local listCreatures = require(script.Parent.listCreatures)
@@ -116,6 +117,7 @@ end
 -- Linha da lista, com a foto da criatura.
 local function addRow(creature: Types.Creature, details: string, buttons: { Kit.RowButton }): TextLabel
 	local label, row = Kit.row(list, ItemText.title(creature), details, buttons, TILE + Kit.gap * 2)
+	Translate.set(label, details)
 	itemTile(row, creature, TILE)
 	return label
 end

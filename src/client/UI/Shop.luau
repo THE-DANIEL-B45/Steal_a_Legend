@@ -14,6 +14,7 @@ local Types = require(Shared.Types)
 local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
+local Translate = require(script.Parent:WaitForChild("Translate"))
 local itemTile = require(script.Parent:WaitForChild("itemTile"))
 local listCreatures = require(script.Parent.listCreatures)
 local request = require(script.Parent.request)
@@ -80,12 +81,13 @@ local function drawItem(page: Frame, item: Types.Item, at: Vector2)
 	if item.kind == "creature" then
 		table.insert(details, item.quality)
 	end
-	MenuKit.text(card, table.concat(details, " · "), {
+	local detailsLabel = MenuKit.text(card, "", {
 		size = Vector2.new(CARD.X - 12, 26),
 		at = Vector2.new(6, CARD.X + 28),
 		max = 20,
 		colors = if modifier then modifier.colors else nil,
 	})
+	Translate.set(detailsLabel, table.concat(details, " · "))
 	if exclusive then
 		MenuKit.chip(card, "Exclusiva: não\npode ser vendida", {
 			name = "NotForSale",

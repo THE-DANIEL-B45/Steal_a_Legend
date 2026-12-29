@@ -20,6 +20,7 @@ local Kit = require(script.Parent.Kit)
 local Toast = require(script.Parent.Toast)
 local MenuFx = require(script.Parent:WaitForChild("MenuFx"))
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
+local Translate = require(script.Parent:WaitForChild("Translate"))
 local fillPhoto = require(script.Parent:WaitForChild("fillPhoto"))
 
 local LOAD_ATTEMPTS = 3
@@ -347,13 +348,17 @@ local function addBanner(icon: string, theme: string, title: string, details: st
 		colors = colors,
 		align = Enum.TextXAlignment.Left,
 	})
-	MenuKit.text(banner, details, {
+	local detailsLabel = MenuKit.text(banner, "", {
 		size = Vector2.new(490, 34),
 		at = Vector2.new(134, 70),
 		max = 22,
 		colors = TEXT.sun,
 		align = Enum.TextXAlignment.Left,
 	})
+	-- A loja é montada ao entrar, talvez antes de as traduções chegarem.
+	Translate.whenReady(function()
+		Translate.set(detailsLabel, details)
+	end)
 	return banner, { size = Vector2.new(214, 76), at = Vector2.new(width - 230, 24) }
 end
 
