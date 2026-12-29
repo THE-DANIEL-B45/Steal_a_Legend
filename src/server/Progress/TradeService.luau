@@ -2,6 +2,7 @@
 -- Trocas de criaturas entre dois jogadores na zona segura. Único dono de regionReached.
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
+local PolicyService = game:GetService("PolicyService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
@@ -33,6 +34,7 @@ local TradeService = {}
 local services: Contracts.Services
 local trades: { [Player]: Trade } = {}
 local requests: { [Player]: Request } = {} -- por quem recebe
+local paidTrading: { [Player]: boolean } = {} -- o país dele deixa trocar o que foi melhorado com diamantes
 local refusedUntil: { [Player]: { [Player]: number } } = {} -- [quem pediu][quem recusou]
 
 local function fail(message: string): Types.Result
@@ -64,6 +66,10 @@ local function getLimit(player: Player): number
 	return TradeRules.regionLimit(if data then data.regionReached else 1)
 end
 
+local function isPaidAllowed(trade: Trade): boolean
+	return paidTrading[trade.players[1]] == true and paidTrading[trade.players[2]] == true
+end
+
 local function getOffered(trade: Trade, player: Player): { Types.Creature }
 	local data = services.DataService.get(player)
 	local creatures: { Types.Creature } = {}
@@ -83,6 +89,7 @@ local function send(trade: Trade)
 			partnerId = partner.UserId,
 			partnerName = partner.DisplayName,
 			partnerLimit = getLimit(partner),
+			paidAllowed = isPaidAllowed(trade),
 			mine = getOffered(trade, player),
 			theirs = getOffered(trade, partner),
 			myConfirmed = trade.confirmed[player] == true,
@@ -171,7 +178,7 @@ local function settle(trade: Trade)
 		local partner = getPartner(trade, player)
 		local limit = getLimit(partner)
 		for _, creature in getOffered(trade, player) do
-			if TradeRules.getBlock(creature, limit) then
+			if TradeRules.getBlock(creature, limit, isPaidAllowed(trade)) then
 				close(trade, "A troca foi cancelada: uma das criaturas não pode ser trocada.")
 				return
 			end
@@ -343,9 +350,11 @@ local function offerCreature(player: Player, itemId: any, offered: any): Types.R
 		return fail(`Dá para oferecer até {TradeConfig.maxOffer} criaturas.`)
 	end
 	local partner = getPartner(trade, player)
-	local block = TradeRules.getBlock(item, getLimit(partner))
+	local block = TradeRules.getBlock(item, getLimit(partner), isPaidAllowed(trade))
 	if block == "exclusive" then
 		return fail("Uma criatura exclusiva não pode ser trocada.")
+	elseif block == "polished" then
+		return fail("No país de um de vocês, uma criatura polida não pode ser trocada.")
 	elseif block then
 		return fail(`{partner.DisplayName} ainda não pode receber criaturas dessa região.`)
 	end
@@ -435,7 +444,18 @@ function TradeService.start()
 	end)
 end
 
+function TradeService.playerReady(player: Player)
+	task.spawn(function()
+		-- Sem resposta, vale como proibido.
+		local ok, policy = pcall(PolicyService.GetPolicyInfoForPlayerAsync, PolicyService, player)
+		if ok and player.Parent == Players then
+			paidTrading[player] = policy.IsPaidItemTradingAllowed == true
+		end
+	end)
+end
+
 function TradeService.playerRemoving(player: Player)
+	paidTrading[player] = nil
 	refusedUntil[player] = nil
 	for _, refused in refusedUntil do
 		refused[player] = nil

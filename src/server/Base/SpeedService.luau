@@ -101,7 +101,7 @@ local function buyTreadmill(player: Player): Types.Result
 		return { ok = false, message = "Sua esteira já está no nível máximo." }
 	end
 	if not services.EconomyService.trySpend(player, nextLevel.price) then
-		return { ok = false, message = "Dinheiro insuficiente." }
+		return { ok = false, missing = { kind = "money", amount = nextLevel.price - data.money } }
 	end
 	data.treadmillLevel += 1
 	services.WorldService.setTreadmillLevel(player, data.treadmillLevel)

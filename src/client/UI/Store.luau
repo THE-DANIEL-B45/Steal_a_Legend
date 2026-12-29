@@ -3,12 +3,15 @@
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage.Shared
 local CreatureConfig = require(Shared.Config.CreatureConfig)
 local DeerConfig = require(Shared.Config:WaitForChild("DeerConfig"))
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
+local RegionArtConfig = require(Shared.Config:WaitForChild("RegionArtConfig"))
+local RegionConfig = require(Shared.Config.RegionConfig)
 local RewardConfig = require(Shared.Config.RewardConfig)
 local StoreConfig = require(Shared.Config.StoreConfig)
 local Types = require(Shared.Types)
@@ -20,19 +23,25 @@ local Kit = require(script.Parent.Kit)
 local Toast = require(script.Parent.Toast)
 local MenuFx = require(script.Parent:WaitForChild("MenuFx"))
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
-local Translate = require(script.Parent:WaitForChild("Translate"))
 local fillPhoto = require(script.Parent:WaitForChild("fillPhoto"))
 
 local LOAD_ATTEMPTS = 3
 local SHORTCUT_KEY = "doubleMoney"
 local GAP = 14
-local CARDS = 3 -- por linha
-local CARD_WIDTH = 281
+local FOOTER = 78
+local HALF = 429 -- meia linha
+local QUARTER = 207 -- um quarto
+local PACK_HEIGHT = 206
+local OPEN_SECONDS = 0.36
+local SCROLL = TweenInfo.new(0.45, Enum.EasingStyle.Quint, Enum.EasingDirection.Out)
+local PACK_NAMES = { "PEQUENO", "MÉDIO", "GRANDE", "ENORME", "GIGANTE", "DIVINO" }
+local BALLOON, CHEST = "rbxassetid://97965574919706", "rbxassetid://96112047202196"
 local ICONS = MenuKit.icons
 local TEXT = MenuFx.text
 -- `colors`: dos textos; `glow`: do brilho atrás da imagem. O passe do cervo tem um banner só dele.
 local PASS_LOOKS: { [string]: { icon: string, theme: string, colors: { Color3 }, glow: Color3 } } = {
-	vip = { icon = ICONS.vip, theme = "orange", colors = TEXT.sun, glow = Color3.fromRGB(255, 255, 170) },
+	vip = { icon = ICONS.vip, theme = "red", colors = TEXT.sun, glow = Color3.fromRGB(255, 255, 170) },
+	fastHatch = { icon = "rbxassetid://110045546479942", theme = "orange", colors = TEXT.sun, glow = Color3.fromRGB(255, 240, 150) },
 	extraSlots = { icon = ICONS.house, theme = "purple", colors = TEXT.rose, glow = Color3.fromRGB(255, 205, 255) },
 	autoCollect = { icon = Icons.moneyBlue, theme = "blue", colors = TEXT.sky, glow = Color3.fromRGB(190, 245, 255) },
 }
@@ -43,7 +52,10 @@ type Offer = {
 	infoType: Enum.InfoType,
 	button: MenuKit.Button,
 	pulses: boolean, -- o botão pulsa, com a compra liberada
-	gleam: Frame, -- reflexo no botão, só com a compra liberada
+	shine: { Frame }, -- reflexo e luz na borda do botão, só com a compra liberada
+	value: number?, -- quanto o pacote dá, para comparar com o menor do mesmo tipo
+	bonus: Frame?, -- selo com quanto ele dá a mais por Robux
+	smallest: string?, -- chave do menor pacote do tipo
 	price: number?, -- nil = ainda não carregado ou fora de venda
 	loaded: boolean,
 	isOwned: (state: Types.PlayerState) -> boolean,
@@ -61,6 +73,10 @@ local shortcutPrice: TextLabel
 local banners: { { page: Frame, key: string, order: number } } = {}
 local offers: { [string]: Offer } = {}
 local moneyLabels: { { label: TextLabel, seconds: number } } = {} -- valores que acompanham a renda
+local velocidadeLabels: { { label: TextLabel, seconds: number } } = {} -- e o ganho da esteira
+local sections: { [string]: Frame } = {} -- onde começa cada parte, para o menu de baixo
+local regionPage: Frame
+local drawRegion: (pack: Types.RegionPack) -> ()
 local current: Types.PlayerState?
 
 local function draw()
@@ -81,9 +97,24 @@ local function draw()
 	for _, entry in moneyLabels do
 		entry.label.Text = `${Format.number(Formulas.moneyReward(state.incomePerSecond, entry.seconds))}`
 	end
+	for _, entry in velocidadeLabels do
+		entry.label.Text = Format.number(Formulas.velocidadeReward(state.velocidadePerSecond, entry.seconds))
+	end
+	regionPage.Visible = state.regionPack ~= nil
+	if state.regionPack then
+		drawRegion(state.regionPack)
+	end
 	for _, offer in offers do
+		local first = if offer.smallest then offers[offer.smallest] else nil
+		if offer.bonus and offer.value and offer.price and first and first.price and first.value then
+			local more = math.floor((offer.value / offer.price) / (first.value / first.price) * 100 - 100)
+			offer.bonus.Visible = more >= 5;
+			(offer.bonus:FindFirstChild("Text") :: TextLabel).Text = `+{more}%`
+		end
 		local available = offer.price ~= nil and not inTutorial and not offer.isOwned(state)
-		offer.gleam.Visible = available
+		for _, light in offer.shine do
+			light.Visible = available
+		end
 		offer.button.setPulse(offer.pulses and available)
 		if offer.isOwned(state) then
 			offer.button.set("Comprado", "gray", false, ICONS.check)
@@ -100,7 +131,7 @@ local function draw()
 end
 
 local function load(offer: Offer)
-	for attempt = 1, LOAD_ATTEMPTS do
+	for attempt = 1, if offer.id == 0 then 0 else LOAD_ATTEMPTS do -- 0: ainda não criado no Creator Hub
 		local ok, info = pcall(MarketplaceService.GetProductInfoAsync, MarketplaceService, offer.id, offer.infoType)
 		if ok then
 			offer.price = if info.IsForSale then info.PriceInRobux else nil
@@ -136,7 +167,10 @@ local function addOffer(
 		infoType = infoType,
 		button = button,
 		pulses = false,
-		gleam = MenuFx.gleam(button.frame, 12, 2.6),
+		shine = {
+			MenuFx.gleam(button.frame, 12, 2.6, place.size.X % 7 * 0.3),
+			MenuFx.edge(button.frame, 12, Color3.fromRGB(215, 255, 120), 2.2),
+		},
 		price = nil,
 		loaded = false,
 		isOwned = isOwned,
@@ -151,8 +185,20 @@ local function addProduct(parent: Instance, place: MenuKit.Place, product: Store
 	end)
 end
 
-local function addTitle(text: string, icon: string, colors: { Color3 }, warning: string?)
+local function addTitle(section: string, text: string, icon: string, colors: { Color3 }, warning: string?)
 	local page, width = Kit.page(window, 48)
+	sections[section] = page
+	-- Risco colorido até o fim da linha.
+	local line = Instance.new("Frame")
+	line.Name = "Line"
+	line.BackgroundColor3 = colors[1]
+	line.BorderSizePixel = 0
+	line.Position = UDim2.fromOffset(64, 47)
+	line.Size = UDim2.fromOffset(width - 64, 4)
+	local fade = Instance.new("UIGradient")
+	fade.Transparency = NumberSequence.new(0.1, 0.9)
+	fade.Parent = line
+	line.Parent = page
 	MenuFx.sway(MenuKit.image(page, icon, { size = Vector2.new(52, 52), at = Vector2.new(2, -2), rotation = -4 }), 9, 2)
 	MenuFx.wave(page, text, {
 		size = Vector2.new(400, 46),
@@ -178,6 +224,7 @@ local function addStarter(product: StoreConfig.Product)
 	local page, width = Kit.page(window, 250)
 	table.insert(banners, { page = page, key = product.key, order = page.LayoutOrder })
 	local banner = MenuKit.plate(page, { size = Vector2.new(width, 250), theme = "cosmic", corner = 13 })
+	MenuFx.edge(banner, 13, Color3.fromRGB(255, 220, 110), 3.4)
 	MenuFx.halo(banner, Vector2.new(140, 125), 140, Color3.fromRGB(255, 225, 110))
 	MenuFx.gleam(banner, 13, 4.2, 2)
 	MenuKit.sparkles(banner, Vector2.new(140, 125), 112)
@@ -263,6 +310,8 @@ local function addDeer(pass: StoreConfig.Pass)
 	local page, width = Kit.page(window, 304)
 	table.insert(banners, { page = page, key = pass.key, order = page.LayoutOrder })
 	local banner = MenuKit.plate(page, { size = Vector2.new(width, 304), theme = AURORA, corner = 13 })
+	sections.offers = page
+	MenuFx.edge(banner, 13, Color3.fromRGB(190, 255, 120), 3.4, 1)
 	local center = Vector2.new(168, 158)
 	MenuFx.halo(banner, center, 175, Color3.fromRGB(200, 255, 100))
 	MenuFx.gleam(banner, 13, 4.2)
@@ -334,134 +383,336 @@ local function addDeer(pass: StoreConfig.Pass)
 	offers[pass.key].pulses = true
 end
 
--- Faixa da largura da loja, com a imagem à esquerda e o botão à direita.
-local function addBanner(icon: string, theme: string, title: string, details: string, colors: { Color3 }): (Frame, MenuKit.Place)
-	local page, width = Kit.page(window, 124)
-	local banner = MenuKit.plate(page, { size = Vector2.new(width, 124), theme = theme })
-	MenuFx.halo(banner, Vector2.new(66, 60), 80, Color3.fromRGB(255, 255, 190))
-	MenuFx.gleam(banner, 12, 4.2, 3)
-	MenuFx.sway(MenuKit.image(banner, icon, { size = Vector2.new(124, 124), at = Vector2.new(4, -4), rotation = -8 }), 7, 1.8)
-	MenuKit.text(banner, title, {
-		size = Vector2.new(480, 58),
-		at = Vector2.new(134, 10),
-		max = 44,
-		colors = colors,
+local function setPhotoIcon(parent: Instance, look: { icon: string, glow: Color3 }, center: Vector2, pixels: number, order: number)
+	MenuFx.halo(parent :: GuiObject, center, pixels * 0.68, look.glow)
+	MenuKit.sparkles(parent, center, pixels * 0.56)
+	local icon = MenuKit.image(parent, look.icon, {
+		size = Vector2.new(pixels, pixels),
+		at = center - Vector2.new(pixels, pixels) / 2,
+		rotation = -6,
+	})
+	MenuFx.sway(icon, 6, 2 + order * 0.25)
+end
+
+-- Quadro escuro com um ícone e o valor embaixo: uma das partes de um pacote.
+local function addTile(parent: Instance, at: Vector2, theme: string, icon: string, colors: { Color3 }): TextLabel
+	local tile = MenuKit.plate(parent, { name = "Tile", size = Vector2.new(116, 112), at = at, theme = theme, z = 4 })
+	MenuKit.rays(tile, 0.5)
+	MenuFx.float(MenuKit.image(tile, icon, { size = Vector2.new(76, 76), at = Vector2.new(20, 2) }), 3, 2.2 + at.X % 5 * 0.2)
+	return MenuKit.text(tile, "", { size = Vector2.new(106, 34), at = Vector2.new(5, 74), max = 28, colors = colors })
+end
+
+-- O pacote da região mais distante que o jogador alcançou, com o cenário dela atrás. Some quando não há nenhum.
+local function addRegionPack(product: StoreConfig.Product)
+	local page, width = Kit.page(window, 212)
+	regionPage = page
+	local banner = MenuKit.plate(page, { size = Vector2.new(width, 212), theme = "storm", corner = 13 })
+	MenuKit.scene(banner, RegionArtConfig.regions[1], 0.3)
+	local scene = banner:FindFirstChild("Scene") :: ImageLabel
+	MenuFx.gleam(banner, 13, 4.2, 1)
+	MenuFx.edge(banner, 13, Color3.fromRGB(255, 235, 120), 3.4, 2)
+	MenuFx.wave(banner, "PACOTE DA REGIÃO", {
+		size = Vector2.new(430, 50),
+		at = Vector2.new(18, 6),
+		max = 40,
+		colors = MenuFx.flow.gold,
+		align = Enum.HorizontalAlignment.Left,
+	})
+	local name = MenuKit.text(banner, "", {
+		size = Vector2.new(350, 38),
+		at = Vector2.new(20, 52),
+		max = 30,
+		colors = TEXT.mint,
 		align = Enum.TextXAlignment.Left,
 	})
-	local detailsLabel = MenuKit.text(banner, "", {
-		size = Vector2.new(490, 34),
-		at = Vector2.new(134, 70),
-		max = 22,
-		colors = TEXT.sun,
-		align = Enum.TextXAlignment.Left,
-	})
-	-- A loja é montada ao entrar, talvez antes de as traduções chegarem.
-	Translate.whenReady(function()
-		Translate.set(detailsLabel, details)
-	end)
-	return banner, { size = Vector2.new(214, 76), at = Vector2.new(width - 230, 24) }
+	local money = addTile(banner, Vector2.new(20, 92), "green", ICONS.money, TEXT.lime)
+	local velocidade = addTile(banner, Vector2.new(184, 92), "purple", ICONS.velocidade, TEXT.sky)
+	local diamonds = addTile(banner, Vector2.new(348, 92), "blue", ICONS.diamond, TEXT.sky)
+	for _, x in { 136, 300 } do
+		MenuKit.text(banner, "+", { size = Vector2.new(48, 60), at = Vector2.new(x, 116), max = 52, colors = TEXT.sun })
+	end
+	MenuFx.sway(
+		MenuKit.sticker(banner, "1 POR REGIÃO!", { size = Vector2.new(190, 46), at = Vector2.new(width - 218, 26), theme = "red" }),
+		4,
+		1.6
+	)
+	addOffer(
+		banner,
+		{ size = Vector2.new(330, 84), at = Vector2.new(width - 352, 106) },
+		product.key,
+		product.id,
+		Enum.InfoType.Product,
+		function(state)
+			return state.regionPack == nil
+		end
+	)
+	offers[product.key].pulses = true
+	function drawRegion(pack: Types.RegionPack)
+		scene.Image = RegionArtConfig.regions[pack.regionId]
+		name.Text = RegionConfig[pack.regionId].name
+		money.Text = `${Format.number(pack.money)}`
+		velocidade.Text = Format.number(pack.velocidade)
+		diamonds.Text = Format.number(pack.diamonds)
+	end
 end
 
 local function addPasses()
-	addTitle("PARA SEMPRE", ICONS.crown, MenuFx.flow.gold)
+	addTitle("passes", "PARA SEMPRE", ICONS.crown, MenuFx.flow.gold)
 	local cards: { StoreConfig.Pass } = {}
 	for _, pass in StoreConfig.passes do
 		if pass.key ~= DeerConfig.pass then
 			table.insert(cards, pass)
 		end
 	end
-	local page = Kit.page(window, 330)
+	local page: Frame
 	for index, pass in cards do
-		local look = PASS_LOOKS[pass.key]
-		if index > CARDS then
-			-- Os que não cabem na linha.
-			local banner, place = addBanner(look.icon, look.theme, pass.name, table.concat(pass.perks, ". "), look.colors)
-			addPass(banner, place, pass)
-			continue
+		local column = (index - 1) % 2
+		if column == 0 then
+			page = Kit.page(window, 190)
 		end
+		local look = PASS_LOOKS[pass.key]
 		local card = MenuKit.plate(page, {
 			name = pass.key,
-			size = Vector2.new(CARD_WIDTH, 330),
-			at = Vector2.new((index - 1) * (CARD_WIDTH + GAP), 0),
+			size = Vector2.new(HALF, 190),
+			at = Vector2.new(column * (HALF + GAP), 0),
 			theme = look.theme,
 		})
-		local center = Vector2.new(CARD_WIDTH / 2, 72)
-		MenuFx.halo(card, center, 92, look.glow)
 		MenuFx.gleam(card, 12, 4.2, 4.2 - index * 0.35)
-		MenuKit.sparkles(card, center, 76)
-		local icon = MenuKit.image(card, look.icon, { size = Vector2.new(136, 136), at = center - Vector2.new(68, 68) })
-		MenuFx.sway(icon, 6, 2 + index * 0.25)
-		MenuKit.text(card, pass.name, {
-			size = Vector2.new(CARD_WIDTH - 16, 52),
-			at = Vector2.new(8, 134),
-			max = 42,
+		MenuFx.edge(card, 12, look.glow, 3.8, index)
+		setPhotoIcon(card, look, Vector2.new(82, 92), 138, index)
+		MenuFx.wave(card, pass.name, {
+			size = Vector2.new(HALF - 172, 44),
+			at = Vector2.new(162, 8),
+			max = 34,
 			colors = look.colors,
+			align = Enum.HorizontalAlignment.Left,
 		})
-		local top = 186 + (3 - #pass.perks) * 11
 		for line, perk in pass.perks do
 			MenuKit.text(card, perk, {
-				size = Vector2.new(CARD_WIDTH - 20, 24),
-				at = Vector2.new(10, top + (line - 1) * 22),
-				max = 20,
+				size = Vector2.new(HALF - 174, 23),
+				at = Vector2.new(162, 52 + (3 - #pass.perks) * 8 + (line - 1) * 23),
+				max = 19,
 				outline = 2.5,
-				colors = look.colors,
+				align = Enum.TextXAlignment.Left,
 			})
 		end
-		addPass(card, { size = Vector2.new(CARD_WIDTH - 32, 58), at = Vector2.new(16, 260) }, pass)
+		addPass(card, { size = Vector2.new(HALF - 180, 52), at = Vector2.new(162, 128) }, pass)
 	end
 end
 
-local function addBoost(product: StoreConfig.Product)
-	local minutes = (product.prize.boostSeconds or 0) // 60
-	local title = `{RewardConfig.boostMultiplier}x TUDO POR {minutes} MIN`
-	local banner, place = addBanner(ICONS.boost, "orange", title, "Dinheiro e Velocidade. Só conta enquanto você joga.", TEXT.sun)
-	addProduct(banner, place, product)
-end
-
--- Três pacotes do mesmo tipo, do menor para o maior, com a pilha de ícones crescendo.
-local function addPacks(products: { StoreConfig.Product }, icon: string, theme: string, colors: { Color3 }, glow: Color3)
-	local page = Kit.page(window, 270)
+-- Bônus só para quem compra: meia linha para cada duração.
+local function addBoosts(products: { StoreConfig.Product })
+	local page = Kit.page(window, 138)
 	for index, product in products do
 		local card = MenuKit.plate(page, {
 			name = product.key,
-			size = Vector2.new(CARD_WIDTH, 270),
-			at = Vector2.new((index - 1) * (CARD_WIDTH + GAP), 0),
-			theme = theme,
+			size = Vector2.new(HALF, 138),
+			at = Vector2.new((index - 1) * (HALF + GAP), 0),
+			theme = "orange",
 		})
-		local center = CARD_WIDTH / 2
-		MenuFx.halo(card, Vector2.new(center, 66), 74 + index * 10, glow)
+		MenuFx.gleam(card, 12, 4.2, 3 - index)
+		MenuFx.edge(card, 12, Color3.fromRGB(255, 245, 150), 3.8, index)
+		setPhotoIcon(card, { icon = ICONS.boost, glow = Color3.fromRGB(255, 255, 190) }, Vector2.new(66, 68), 104, index)
+		MenuFx.wave(card, `{RewardConfig.boostMultiplier}x TUDO`, {
+			size = Vector2.new(170, 44),
+			at = Vector2.new(128, 8),
+			max = 36,
+			colors = MenuFx.flow.gold,
+			align = Enum.HorizontalAlignment.Left,
+		})
+		MenuKit.chip(card, `{(product.prize.boostSeconds or 0) // 60} min`, {
+			size = Vector2.new(116, 40),
+			at = Vector2.new(HALF - 128, 12),
+			theme = "night",
+			icon = ICONS.clock,
+			max = 24,
+		})
+		addProduct(card, { size = Vector2.new(HALF - 146, 58), at = Vector2.new(130, 64) }, product)
+	end
+end
+
+-- O bônus para o servidor inteiro, com um botão por duração.
+local function addParty(products: { StoreConfig.Product })
+	addTitle("party", "PARA TODO MUNDO", BALLOON, MenuFx.flow.offer)
+	local page, width = Kit.page(window, 252)
+	local banner = MenuKit.plate(page, {
+		size = Vector2.new(width, 252),
+		theme = { Color3.fromRGB(255, 70, 160), Color3.fromRGB(150, 50, 240), Color3.fromRGB(50, 110, 255) },
+		corner = 13,
+	})
+	MenuFx.gleam(banner, 13, 3.4)
+	MenuFx.edge(banner, 13, Color3.fromRGB(255, 215, 90), 3)
+	setPhotoIcon(banner, { icon = BALLOON, glow = Color3.fromRGB(255, 235, 140) }, Vector2.new(120, 128), 200, 1)
+	MenuFx.wave(banner, "FESTA DO SERVIDOR", {
+		size = Vector2.new(600, 60),
+		at = Vector2.new(252, 8),
+		max = 52,
+		colors = MenuFx.flow.offer,
+		align = Enum.HorizontalAlignment.Left,
+	})
+	MenuKit.text(banner, `{RewardConfig.boostMultiplier}x dinheiro e Velocidade para todos os jogadores!`, {
+		size = Vector2.new(596, 32),
+		at = Vector2.new(254, 70),
+		max = 25,
+		colors = TEXT.sun,
+		align = Enum.TextXAlignment.Left,
+	})
+	MenuKit.text(banner, "Seu nome e sua foto aparecem para o servidor inteiro.", {
+		size = Vector2.new(596, 28),
+		at = Vector2.new(254, 102),
+		max = 21,
+		align = Enum.TextXAlignment.Left,
+	})
+	for index, product in products do
+		local left = 254 + (index - 1) * 304
+		MenuKit.chip(banner, `{(product.prize.partySeconds or 0) // 60} min`, {
+			size = Vector2.new(288, 40),
+			at = Vector2.new(left, 138),
+			theme = "night",
+			icon = ICONS.clock,
+			max = 26,
+			colors = TEXT.sun,
+		})
+		addProduct(banner, { size = Vector2.new(288, 58), at = Vector2.new(left, 184) }, product)
+	end
+end
+
+-- Pilha de ícones que cresce com o pacote; os maiores ganham um baú.
+local PILES = {
+	{ { 0, 0, 1 } },
+	{ { -24, 4, 0.85 }, { 20, 0, 1 } },
+	{ { -36, 8, 0.8 }, { 36, 8, 0.8 }, { 0, -2, 1 } },
+	{ { -44, -6, 0.75 }, { 44, -6, 0.75 }, { -22, 12, 0.85 }, { 24, 12, 0.85 }, { 0, -12, 1 } },
+}
+local function addPile(card: Frame, icon: string, center: Vector2, pixels: number, level: number)
+	local pile = PILES[math.min(level, #PILES)]
+	if level > #PILES then
+		local size = pixels * 1.75
+		MenuFx.float(MenuKit.image(card, CHEST, { size = Vector2.new(size, size), at = center - Vector2.new(size / 2, size * 0.42) }), 4, 3)
+	end
+	local spread = pixels / 78
+	for index, spot in pile do
+		local size = pixels * spot[3]
+		local top = if level > #PILES then -pixels * 0.72 else 0
+		local image = MenuKit.image(card, icon, {
+			size = Vector2.new(size, size),
+			at = center + Vector2.new(spot[1] * spread - size / 2, spot[2] * spread - size / 2 + top),
+			rotation = spot[1] * 0.45,
+			z = if index == #pile then 6 else 5,
+		})
+		MenuFx.float(image, 3.5, 2.2 + index * 0.27)
+	end
+end
+
+local function describeTime(seconds: number): string
+	return if seconds % 3600 == 0 then `{seconds // 3600} h` else `{seconds // 60} min`
+end
+
+type PackLook = { icon: string, icons: { string }?, theme: string, colors: { Color3 }, glow: Color3 }
+
+-- Do menor para o maior. Com seis, os quatro primeiros são pequenos, dois por linha, e os dois maiores ocupam a altura toda.
+local function addPacks(products: { StoreConfig.Product }, look: PackLook)
+	local many = #products > 3
+	local page, width = Kit.page(window, if many then PACK_HEIGHT * 2 + GAP else 250)
+	for index, product in products do
+		local tall = not many or index > 4
+		local size, at
+		if not many then
+			local each = (width - GAP * (#products - 1)) / #products
+			size, at = Vector2.new(each, 250), Vector2.new((index - 1) * (each + GAP), 0)
+		elseif tall then
+			size = Vector2.new(QUARTER, PACK_HEIGHT * 2 + GAP)
+			at = Vector2.new((index - 3) * (QUARTER + GAP), 0)
+		else
+			size = Vector2.new(QUARTER, PACK_HEIGHT)
+			at = Vector2.new((index - 1) % 2 * (QUARTER + GAP), (index - 1) // 2 * (PACK_HEIGHT + GAP))
+		end
+		local best = index == #products
+		local card = MenuKit.plate(page, { name = product.key, size = size, at = at, theme = if best then "gold" else look.theme })
+		local full = many and tall
+		local center = Vector2.new(size.X / 2, if full then 176 elseif many then 72 else 92)
+		MenuFx.halo(card, center, if full then 118 else 66, look.glow)
 		MenuFx.gleam(card, 12, 4.2, 4.2 - index * 0.35)
-		MenuKit.sparkles(card, Vector2.new(center, 66), 60 + index * 8)
-		for copy = index, 1, -1 do
-			local side = if copy == 1 then 0 elseif copy == 2 then -1 else 1
-			local pixels = 104 - math.abs(side) * 18
-			local image = MenuKit.image(card, icon, {
-				size = Vector2.new(pixels, pixels),
-				at = Vector2.new(center + side * 58 - pixels / 2, 14 + math.abs(side) * 22),
-				rotation = side * 14,
-				z = if side == 0 then 6 else 5,
-			})
-			MenuFx.float(image, 4, 2.4 + copy * 0.3)
-		end
-		local amount = MenuKit.text(card, if product.prize.diamonds then Format.number(product.prize.diamonds) else "", {
-			size = Vector2.new(CARD_WIDTH - 24, 54),
-			at = Vector2.new(12, 116),
-			max = 48,
-			colors = colors,
+		MenuFx.edge(card, 12, if best then MenuKit.colors.gold else look.glow, 3.8, index * 0.6)
+		MenuKit.sparkles(card, center, if full then 92 else 62)
+		addPile(card, if look.icons then look.icons[index] else look.icon, center, if full then 92 elseif many then 62 else 78, index)
+		MenuFx.wave(card, PACK_NAMES[index], {
+			size = Vector2.new(size.X - 20, if full then 44 else 28),
+			at = Vector2.new(10, if full then 12 else 5),
+			max = if full then 34 else 23,
+			colors = if best then MenuFx.flow.offer else MenuFx.flow.gold,
 		})
-		local seconds = product.prize.moneySeconds
+		local bottom = size.Y - (if full then 78 else 58)
+		local seconds = product.prize.moneySeconds or product.prize.velocidadeSeconds
+		local amountHeight = if full then 62 else 36
+		local amount = MenuKit.text(card, if product.prize.diamonds then Format.number(product.prize.diamonds) else "", {
+			size = Vector2.new(size.X - 16, amountHeight),
+			at = Vector2.new(8, bottom - amountHeight - (if seconds then 25 else 5)),
+			max = if full then 54 else 34,
+			colors = look.colors,
+		})
+		MenuFx.flowText(amount, look.colors)
 		if seconds then
-			table.insert(moneyLabels, { label = amount, seconds = seconds })
-			local time = if seconds >= 3600 then `{seconds // 3600} h de renda` else `{seconds // 60} min de renda`
-			MenuKit.text(card, time, { size = Vector2.new(CARD_WIDTH - 24, 28), at = Vector2.new(12, 166), max = 22, colors = TEXT.sun })
+			table.insert(if product.prize.moneySeconds then moneyLabels else velocidadeLabels, { label = amount, seconds = seconds })
+			local time = describeTime(seconds)
+			MenuKit.text(card, if product.prize.moneySeconds then `{time} de renda` else `{time} de esteira`, {
+				size = Vector2.new(size.X - 16, 22),
+				at = Vector2.new(8, bottom - 26),
+				max = 18,
+				outline = 2.5,
+			})
 		end
-		addProduct(card, { size = Vector2.new(CARD_WIDTH - 32, 60), at = Vector2.new(16, 200) }, product)
-		if index == #products then
-			-- O pacote maior é o que dá mais por Robux: conferir ao mudar os preços no Creator Hub.
-			local sticker =
-				MenuKit.sticker(card, "VALE MAIS!", { size = Vector2.new(150, 42), at = Vector2.new(CARD_WIDTH - 156, 12), theme = "red" })
-			MenuFx.sway(sticker, 5, 1.5)
+		addProduct(card, { size = Vector2.new(size.X - 24, if full then 62 else 46), at = Vector2.new(12, bottom) }, product)
+		local offer = offers[product.key]
+		offer.value = product.prize.diamonds or seconds
+		offer.smallest = products[1].key
+		if index > 1 then
+			local badge = MenuKit.sticker(card, "", {
+				size = if full then Vector2.new(96, 40) else Vector2.new(72, 32),
+				at = Vector2.new(size.X - (if full then 90 else 68), if full then 62 else 30),
+				theme = "red",
+			})
+			badge.Visible = false
+			offer.bonus = badge
+			MenuFx.sway(badge, 5, 1.4 + index * 0.1)
 		end
+		offer.pulses = best
+	end
+end
+
+-- Rola até a parte pedida.
+local function goTo(page: Frame)
+	local body = window.body
+	local top = body.CanvasPosition.Y + page.AbsolutePosition.Y - body.AbsolutePosition.Y - 8
+	TweenService:Create(body, SCROLL, { CanvasPosition = Vector2.new(0, math.max(0, top)) }):Play()
+end
+
+-- Um botão para cada parte da loja, sempre à vista.
+local function addMenu()
+	local footer = window.footer :: Frame
+	local entries = {
+		{ section = "offers", text = "Ofertas", icon = ICONS.gift, theme = "purple" },
+		{ section = "passes", text = "Passes", icon = ICONS.crown, theme = "red" },
+		{ section = "party", text = "Festa", icon = BALLOON, theme = "pink" },
+		{ section = "diamonds", text = "Diamantes", icon = ICONS.diamond, theme = "blue" },
+		{ section = "money", text = "Dinheiro", icon = ICONS.money, theme = "green" },
+		{ section = "velocidade", text = "Velocidade", icon = ICONS.velocidade, theme = "storm" },
+	}
+	local each = (window.size.X - 28 - 8 * (#entries - 1)) / #entries
+	for index, entry in entries do
+		local button = MenuKit.button(footer, {
+			name = entry.section,
+			size = Vector2.new(each, 58),
+			at = Vector2.new(14 + (index - 1) * (each + 8), 8),
+			theme = entry.theme,
+			text = entry.text,
+			icon = entry.icon,
+			max = 23,
+			onActivated = function()
+				goTo(sections[entry.section])
+			end,
+		})
+		MenuFx.gleam(button.frame, 12, 5, 5 - index * 0.25)
 	end
 end
 
@@ -472,7 +723,9 @@ local function createShortcut()
 	shortcut.BackgroundColor3 = Color3.new(1, 1, 1)
 	shortcut.Text = ""
 	shortcut.Visible = false
-	shortcut.Activated:Connect(Store.open)
+	shortcut.Activated:Connect(function()
+		Store.open()
+	end)
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, 8)
 	corner.Parent = shortcut
@@ -500,7 +753,8 @@ end
 
 function Store.start()
 	window = Kit.window(Store.title, {
-		maxSize = Vector2.new(900, 610),
+		maxSize = Vector2.new(900, 660),
+		footerHeight = FOOTER,
 		icon = Icons.store,
 		theme = "pink",
 		drawn = true,
@@ -508,19 +762,23 @@ function Store.start()
 	})
 	createShortcut()
 
-	local diamonds: { StoreConfig.Product } = {}
-	local money: { StoreConfig.Product } = {}
+	local groups: { [string]: { StoreConfig.Product } } = { diamonds = {}, money = {}, velocidade = {}, boost = {}, party = {} }
 	local starter: StoreConfig.Product?
-	local boost: StoreConfig.Product?
+	local region: StoreConfig.Product?
 	for _, product in StoreConfig.products do
+		local prize = product.prize
 		if product.once then
 			starter = product
-		elseif product.prize.diamonds then
-			table.insert(diamonds, product)
-		elseif product.prize.moneySeconds then
-			table.insert(money, product)
+		elseif product.regionPack then
+			region = product
 		else
-			boost = product
+			local group = if prize.diamonds
+				then "diamonds"
+				elseif prize.moneySeconds then "money"
+				elseif prize.velocidadeSeconds then "velocidade"
+				elseif prize.partySeconds then "party"
+				else "boost"
+			table.insert(groups[group], product)
 		end
 	end
 	for _, pass in StoreConfig.passes do
@@ -529,12 +787,23 @@ function Store.start()
 		end
 	end
 	addStarter(starter :: StoreConfig.Product)
+	addRegionPack(region :: StoreConfig.Product)
 	addPasses()
-	addBoost(boost :: StoreConfig.Product)
-	addTitle("DIAMANTES", ICONS.diamond, MenuFx.flow.sky)
-	addPacks(diamonds, ICONS.diamond, "blue", TEXT.sky, PASS_LOOKS.autoCollect.glow)
-	addTitle("DINHEIRO", ICONS.money, MenuFx.flow.lime, "O rebirth zera o dinheiro!")
-	addPacks(money, ICONS.money, "green", TEXT.lime, Color3.fromRGB(235, 255, 150))
+	addParty(groups.party)
+	addBoosts(groups.boost)
+	addTitle("diamonds", "DIAMANTES", ICONS.diamond, MenuFx.flow.sky)
+	addPacks(groups.diamonds, { icon = ICONS.diamond, theme = "blue", colors = MenuFx.flow.sky, glow = PASS_LOOKS.autoCollect.glow })
+	addTitle("money", "DINHEIRO", ICONS.money, MenuFx.flow.lime, "O rebirth zera o dinheiro!")
+	addPacks(groups.money, { icon = ICONS.money, theme = "green", colors = MenuFx.flow.lime, glow = Color3.fromRGB(235, 255, 150) })
+	addTitle("velocidade", "VELOCIDADE", ICONS.velocidade, MenuFx.flow.sky, "O rebirth zera a Velocidade!")
+	addPacks(groups.velocidade, {
+		icon = Icons.velocidade,
+		icons = { Icons.velocidade, Icons.velocidadeRed, Icons.velocidadeGold },
+		theme = "purple",
+		colors = MenuFx.flow.sky,
+		glow = PASS_LOOKS.extraSlots.glow,
+	})
+	addMenu()
 end
 
 function Store.buy(key: string)
@@ -555,9 +824,15 @@ function Store.getPrice(key: string): (number?, boolean)
 	return offers[key].price, offers[key].loaded
 end
 
-function Store.open()
+-- `section`: "offers", "passes", "party", "diamonds", "money" ou "velocidade"; sem isto, começa do alto.
+function Store.open(section: string?)
 	window.open()
 	draw()
+	local page = if section then sections[section] else nil
+	if page then
+		-- Durante a animação de abrir, as posições na tela ainda estão encolhidas.
+		task.delay(OPEN_SECONDS, goTo, page)
+	end
 end
 
 function Store.update(state: Types.PlayerState)

@@ -14,6 +14,7 @@ local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
 local Remotes = require(Shared.Remotes)
+local StoreConfig = require(Shared.Config.StoreConfig)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
 local Types = require(Shared.Types)
 local bindRemote = require(script.Parent.bindRemote)
@@ -299,6 +300,31 @@ local function hatchEgg(player: Player, slot: any): Types.Result
 	return result
 end
 
+local function hurryEgg(player: Player, slot: any): Types.Result
+	local data, result = checkSlot(player, slot)
+	if not data then
+		return result
+	end
+	local egg = findInSlot(data, slot)
+	if not egg or egg.kind ~= "egg" or not egg.hatchAt or isReady(egg) then
+		return fail("Esse ovo não precisa ser acelerado.")
+	end
+	if services.TutorialService.isActive(player) then
+		return fail("Termine o tutorial para acelerar ovos.")
+	end
+	local price = Formulas.hurryPrice(egg.hatchAt - os.time())
+	if not services.DiamondService.trySpend(player, price) then
+		return { ok = false, missing = { kind = "diamonds", amount = price - data.diamonds } }
+	end
+	egg.hatchAt = os.time()
+	services.DataService.markChanged(player)
+	local display = displays[player][slot]
+	if display then
+		refreshEgg(display, egg)
+	end
+	return result
+end
+
 -- Coloca no slot o item que está na mão do jogador.
 local function placeItem(player: Player, slot: any): Types.Result
 	local data, result = checkSlot(player, slot)
@@ -321,6 +347,9 @@ local function placeItem(player: Player, slot: any): Types.Result
 	item.slot = slot
 	if item.kind == "egg" then
 		local seconds = Formulas.hatchSeconds(item.regionId, item.rarity, item.modifier)
+		if services.StoreService.ownsPass(player, "fastHatch") then
+			seconds = math.ceil(seconds * StoreConfig.hatchScale)
+		end
 		if services.TutorialService.isActive(player) then
 			seconds = math.min(seconds, TutorialConfig.hatchSeconds)
 		end
@@ -521,6 +550,50 @@ local function fuseCreatures(player: Player, firstId: any, secondId: any): Types
 	return { ok = true }
 end
 
+-- Sobe a qualidade em um nível, sempre. Id novo, como na fusão: a mochila refaz a Tool, uma troca aberta tira a
+-- criatura da oferta e um toque repetido não acha mais a antiga.
+local function polishCreature(player: Player, itemId: any): Types.Result
+	local data = services.DataService.get(player)
+	if not data or not displays[player] then
+		return fail("Seu progresso ainda está carregando.")
+	end
+	local item = if type(itemId) == "string" then data.items[itemId] else nil
+	if not item or item.kind ~= "creature" then
+		return fail("Essa criatura mudou. Confira de novo.")
+	end
+	local result, price = Formulas.polish(item)
+	if not result then
+		return fail("Essa criatura não pode ser polida.")
+	end
+	if services.TutorialService.isActive(player) then
+		return fail("Termine o tutorial para polir.")
+	end
+	if services.TradeService.isSettling(player) then
+		return fail("Espere a troca terminar.")
+	end
+	if not isNearCounter(player, services.WorldService.getFusionCounter()) then
+		return fail("Chegue mais perto da máquina de fusão.")
+	end
+	if not services.DiamondService.trySpend(player, price) then
+		return { ok = false, missing = { kind = "diamonds", amount = price - data.diamonds } }
+	end
+	local held = InventoryTools.getHeldId(player) == item.id
+	result.id = HttpService:GenerateGUID(false)
+	data.items[item.id] = nil
+	data.items[result.id] = result
+	if data.followerId == item.id then
+		data.followerId = result.id
+	end
+	services.DataService.markChanged(player)
+	showItem(player, result)
+	syncTools(player, data)
+	if held then
+		InventoryTools.equip(player, result.id)
+	end
+	refreshShowcase(player, data, true)
+	return { ok = true }
+end
+
 local function buySlots(player: Player): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
@@ -531,7 +604,7 @@ local function buySlots(player: Player): Types.Result
 		return fail("Seu templo já tem todos os slots.")
 	end
 	if not services.EconomyService.trySpend(player, upgrade.price) then
-		return fail("Dinheiro insuficiente.")
+		return { ok = false, missing = { kind = "money", amount = upgrade.price - data.money } }
 	end
 	data.slotCount = upgrade.slots
 	showTemple(player, data)
@@ -550,6 +623,8 @@ end
 function TempleService.start()
 	bindRemote("PlaceItem", placeItem)
 	bindRemote("HatchEgg", hatchEgg)
+	bindRemote("HurryEgg", hurryEgg)
+	bindRemote("PolishCreature", polishCreature)
 	bindRemote("SetFollower", setFollower)
 	bindRemote("StoreCreature", storeCreature)
 	bindRemote("EquipBest", equipBest)
@@ -735,6 +810,17 @@ function TempleService.finishTrade(player: Player, committed: boolean)
 		syncTools(player, data)
 	end
 	data.pendingTrade = nil
+	services.DataService.markChanged(player)
+end
+
+function TempleService.shortenEggs(player: Player)
+	local data = services.DataService.get(player)
+	for _, item in if data then data.items else {} do
+		if item.kind == "egg" and item.slot and item.hatchAt then
+			local left = math.max(0, item.hatchAt - os.time())
+			item.hatchAt = os.time() + math.ceil(left * StoreConfig.hatchScale)
+		end
+	end
 	services.DataService.markChanged(player)
 end
 

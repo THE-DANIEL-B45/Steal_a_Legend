@@ -8,7 +8,6 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Format = require(Shared:WaitForChild("Format"))
 local Formulas = require(Shared.Formulas)
-local RewardConfig = require(Shared.Config.RewardConfig)
 local TextStyle = require(Shared:WaitForChild("TextStyle"))
 local Types = require(Shared.Types)
 
@@ -135,7 +134,7 @@ local function createSign()
 end
 
 local function getBoost(state: Types.PlayerState): number
-	return if state.boostEndsAt and state.boostEndsAt > Workspace:GetServerTimeNow() then RewardConfig.boostMultiplier else 1
+	return Formulas.boostMultiplier(state.boostEndsAt, state.party, Workspace:GetServerTimeNow())
 end
 
 -- Tudo o que multiplica a renda: rebirth, amigos, amuleto, passe e o bônus de tempo.

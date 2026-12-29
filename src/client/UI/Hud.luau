@@ -245,6 +245,22 @@ function Hud.addToResources(object: GuiObject)
 	object.Parent = leftColumn
 end
 
+-- Um "+" ao lado do dinheiro e dos diamantes, que abre a loja nos pacotes deles.
+function Hud.addBuyButtons(open: (section: string) -> ())
+	for section, label in { money = moneyLabel, diamonds = diamondLabel } do
+		local button = Instance.new("ImageButton")
+		button.Name = "Buy"
+		button.BackgroundTransparency = 1
+		button.Size = UDim2.fromOffset(40, 40)
+		button.LayoutOrder = 10
+		button.Activated:Connect(function()
+			open(section)
+		end)
+		HudKit.bounce(button, HudKit.icon(button, Icons.plus, 40))
+		button.Parent = label.Parent
+	end
+end
+
 -- Abaixo dos botões da direita.
 function Hud.addToRightMenu(object: GuiObject)
 	object.LayoutOrder = 2
@@ -255,7 +271,7 @@ function Hud.update(state: Types.PlayerState)
 	moneyLabel.Text = `${Format.number(state.money)}`
 	boostEndsAt = state.boostEndsAt
 	deerEndsAt = state.deerEndsAt
-	local multiplier = if boostEndsAt then RewardConfig.boostMultiplier else 1
+	local multiplier = Formulas.boostMultiplier(boostEndsAt, state.party, Workspace:GetServerTimeNow())
 	multiplier *= if deerEndsAt then StoreConfig.moneyMultiplier else 1
 	incomeLabel.Text = `+${Format.number(state.incomePerSecond * multiplier)}/s`
 	pendingLabel.Visible = not Formulas.collectsAlone(state.passes.autoCollect == true, state.tutorialStep)

@@ -333,7 +333,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 - O dinheiro é coletado no botão verde da base. Em cima dele, o dono vê o dinheiro, o multiplicador e os diamantes que esperam.
 - **Coleta Automática:** com esse passe, dinheiro e diamantes vão direto para o jogador, onde ele estiver. O botão fica azul e mostra a renda. Quem não tem o passe vê uma plaquinha de compra ao lado do botão. No tutorial, só começa a valer depois do passo de coletar.
 - Criaturas no inventário não geram dinheiro e podem ser vendidas na loja do spawn por 5x o valor que ela gera por segundo.
-- A loja do spawn tem as abas **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação. As criaturas **exclusivas** da loja de Robux podem ficar na mochila e aparecem ali, mas com o aviso "Exclusiva: não pode ser vendida" no lugar do preço.
+- A loja do spawn tem as abas **Vender** e **Comprar** (rastros). Em Vender, há **Criaturas** e **Ovos**. Um ovo da mochila vale 5x a renda que a criatura dele teria com qualidade Normal. Vender um ovo pede confirmação. As criaturas **exclusivas** da loja de Robux podem ficar na mochila e aparecem ali, mas com o aviso "Exclusiva: não pode ser vendida" no lugar do preço.
 
 ### Substituição
 Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior para o inventário. Se ela estiver seguindo o jogador, deixa de seguir.
@@ -552,9 +552,15 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 | +2 Slots | Passe | 149 | Dois slots além dos comprados com dinheiro. |
 | Coleta Automática | Passe | 49 **[TESTAR]** | Dinheiro e diamantes coletados sozinhos. Também à venda na plaquinha ao lado do botão. |
 | Pacote Inicial | Uma vez por jogador | 99 | Fênix Celestial, 5 minutos de renda em dinheiro e 10 minutos de 2x. |
-| Dinheiro | Pacotes | 49 / 99 / 199 | 30 minutos, 1 hora ou 3 horas da renda do jogador. |
-| 2x por 30 minutos | Pacote | 39 | Dobra dinheiro e Velocidade. Só corre com o jogador no jogo. |
-| Diamantes | Pacotes | 49 / 99 / 199 | 120, 300 ou 750 diamantes. |
+| Choco Rápido | Passe | 199 | Todos os ovos chocam na metade do tempo. |
+| Pacote da Região | Uma vez por região alcançada | 149 | Dinheiro, Velocidade e diamantes em boa quantidade para aquela região. |
+| Dinheiro | Pacotes | 9 / 49 / 99 / 199 / 399 / 799 | 5 min, 30 min, 70 min, 3 h, 7 h ou 16 h da renda do jogador. |
+| Diamantes | Pacotes | 9 / 49 / 99 / 199 / 399 / 799 | 20, 120, 300, 750, 1.700 ou 3.800 diamantes. |
+| Velocidade | Pacotes | 19 / 49 / 99 | 10, 30 ou 70 minutos de esteira. |
+| 2x por 10 ou 30 minutos | Pacote | 15 / 39 | Dobra dinheiro e Velocidade. Só corre com o jogador no jogo. |
+| Festa do Servidor | Pacote | 79 / 179 | 2x dinheiro e Velocidade para todos por 15 ou 45 minutos, com a foto e o nome de quem deu. |
+
+**Diamantes servem para:** amuletos; **polir** uma criatura na máquina de fusão (sobe um nível de qualidade, sempre com sucesso; exclusivas não); **acelerar** um ovo no slot, pelo tempo que falta; e **rastros**, só visuais, na aba Comprar da loja do spawn. Uma criatura polida não pode ser trocada se o país de um dos dois jogadores não permite trocar itens pagos. Quando falta dinheiro ou diamante, um aviso mostra quanto falta e leva à loja.
 
 - **Fênix Celestial:** exclusiva do Pacote Inicial. Branca e dourada, com asas brilhantes e uma coroa de luz, e deixa um rastro de fogo por onde passa. Vem sempre Perfeita e rende **$500/s**, tudo mostrado antes da compra. Não sai de ovos, não pode ser vendida, não conta para a "região mais distante" dos prêmios e tem uma seção própria no Índice.
 - **Cervo Celestial, da deusa Ártemis:** exclusivo do passe 2x Dinheiro, de bônus, sem aumentar o preço. Branco, com chifres de cristal verde, estrelas nas pontas e folhas no corpo. Impõe respeito pelo poder e pela luz, nunca pelo medo. Como toda exclusiva, não pode ser vendido, trocado nem fundido. Vem Perfeito, rende **$750/s** e dá x2.2 de Velocidade **[TESTAR]**. O modelo do jogo é provisório, até o da artista.

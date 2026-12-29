@@ -449,6 +449,19 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] O ritmo de cada raridade, e se a do Mítico (7 s) não é longa demais.
 - [ ] [Você] A fluidez no celular.
 
+## Loja nova, rastros, polir e festa (28/12/2026)
+- [x] [Claude] Cada pacote entrega o que promete; o Pacote da Região vai da região mais distante para a primeira.
+- [x] [Claude] Festa do Servidor: banner, confete, foto, nome e tempo na tela; soma com o 2x pessoal (3x).
+- [x] [Claude] Comprar, equipar e tirar um rastro; ver o rastro correndo.
+- [x] [Claude] Polir uma criatura no templo, acelerar um ovo e o Choco Rápido.
+- [x] [Claude] Sem diamantes: o aviso aparece e leva à parte certa da loja.
+- [ ] [Claude] Com os itens criados: preço e selo de "+%" nos botões.
+- [ ] [2+] A festa e o rastro vistos por outro jogador, e a mensagem no chat.
+- [ ] [2+] Troca de uma criatura polida.
+- [ ] [Você] O visual e a fluidez da loja no celular.
+- [x] [Claude] Rastros novos: bola grudada no corpo, partículas de cada tema e cauda na velocidade máxima; loja abre em Comprar, com as imagens.
+- [ ] [Você] Os 16 rastros: quais ficaram bons.
+
 ## Antes do lançamento
 - [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
 Ficou pendente das fases anteriores:

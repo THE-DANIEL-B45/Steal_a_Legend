@@ -15,6 +15,7 @@ local RebirthConfig = require("./Config/RebirthConfig")
 local RegionConfig = require("./Config/RegionConfig")
 local RewardConfig = require("./Config/RewardConfig")
 local SpeedConfig = require("./Config/SpeedConfig")
+local StoreConfig = require("./Config/StoreConfig")
 local TutorialConfig = require("./Config/TutorialConfig")
 local Types = require("./Types")
 local WorldConfig = require("./Config/WorldConfig")
@@ -235,6 +236,53 @@ function Formulas.fuse(a: Types.Item, b: Types.Item): Types.Creature?
 		rarity = a.rarity,
 		modifier = nextModifier.id,
 		quality = if indexOf(qualities, a.quality) >= indexOf(qualities, b.quality) then a.quality else b.quality,
+		polished = if a.polished or b.polished then true else nil,
+	}
+end
+
+-- A mesma criatura com a qualidade seguinte e o preço em diamantes; nil se ela não pode ser polida.
+function Formulas.polish(creature: Types.Creature): (Types.Creature?, number)
+	local price = DiamondConfig.polishPrices[creature.quality]
+	if not price or exclusives[creature.creatureId] then
+		return nil, 0
+	end
+	local result = table.clone(creature)
+	result.quality = nextId(EggConfig.qualities :: any, creature.quality)
+	result.polished = true
+	return result, price
+end
+
+-- Diamantes para um ovo ficar pronto agora.
+function Formulas.hurryPrice(secondsLeft: number): number
+	local hurry = DiamondConfig.hurry
+	return math.max(hurry.minimum, math.ceil(hurry.price * (math.max(secondsLeft, 0) / 60) ^ hurry.curve))
+end
+
+-- A região do próximo pacote: a mais distante já alcançada e ainda não comprada.
+function Formulas.nextRegionPack(bought: { [string]: boolean }, regionReached: number): number?
+	for regionId = regionReached, 1, -1 do
+		if not bought[tostring(regionId)] then
+			return regionId
+		end
+	end
+	return nil
+end
+
+-- Vale o ganho típico da região, com os multiplicadores do jogador, ou o ganho dele, se já for maior.
+function Formulas.regionPack(
+	regionId: number,
+	income: number,
+	gain: number,
+	incomeMultiplier: number,
+	gainMultiplier: number
+): Types.RegionPack
+	local pack = StoreConfig.regionPack
+	local typicalIncome, typicalGain = Formulas.crateGains(regionId)
+	return {
+		regionId = regionId,
+		money = Formulas.moneyReward(math.max(income, typicalIncome * incomeMultiplier), pack.moneySeconds),
+		velocidade = Formulas.velocidadeReward(math.max(gain, typicalGain * gainMultiplier), pack.velocidadeSeconds),
+		diamonds = pack.diamonds[regionId],
 	}
 end
 
@@ -246,6 +294,12 @@ end
 
 function Formulas.sellValue(incomePerSecond: number): number
 	return math.round(incomePerSecond * EconomyConfig.sellIncomeSeconds)
+end
+
+-- O 2x do jogador e o da Festa do Servidor se somam: os dois juntos dão 3x.
+function Formulas.boostMultiplier(boostEndsAt: number?, party: Types.Party?, now: number): number
+	local extra = RewardConfig.boostMultiplier - 1
+	return 1 + (if boostEndsAt and boostEndsAt > now then extra else 0) + (if party and party.endsAt > now then extra else 0)
 end
 
 -- Prêmios valem alguns segundos do ganho do jogador, nunca uma parte do saldo.

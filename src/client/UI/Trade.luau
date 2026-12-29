@@ -131,12 +131,12 @@ local function drawList(current: Types.TradeStatus, data: Types.PlayerState)
 	local creatures: { Types.Creature } = {}
 	local blocked: { Types.Creature } = {}
 	for _, creature in listCreatures(data) do
-		table.insert(if TradeRules.getBlock(creature, current.partnerLimit) then blocked else creatures, creature)
+		table.insert(if TradeRules.getBlock(creature, current.partnerLimit, current.paidAllowed) then blocked else creatures, creature)
 	end
 	table.move(blocked, 1, #blocked, #creatures + 1, creatures)
-	local ids = { tostring(current.partnerLimit), current.partnerName }
+	local ids = { tostring(current.partnerLimit), current.partnerName, tostring(current.paidAllowed) }
 	for _, creature in creatures do
-		table.insert(ids, `{creature.id}{offered[creature.id]}{creature.slot}`)
+		table.insert(ids, `{creature.id}{offered[creature.id]}{creature.slot}{creature.quality}`)
 	end
 	local description = table.concat(ids, "|")
 	if description == drawnList then
@@ -152,10 +152,11 @@ local function drawList(current: Types.TradeStatus, data: Types.PlayerState)
 	for _, creature in creatures do
 		local place = if creature.slot then `No slot {creature.slot}` else "Na mochila"
 		local details = `{ItemText.details(creature)}\n{place}`
-		local block = TradeRules.getBlock(creature, current.partnerLimit)
+		local block = TradeRules.getBlock(creature, current.partnerLimit, current.paidAllowed)
 		if block then
 			local reason = if block == "exclusive"
 				then "Criatura exclusiva: não pode ser trocada."
+				elseif block == "polished" then "Criatura polida: não pode ser trocada no país de um de vocês."
 				else `{current.partnerName} só pode receber até a região {current.partnerLimit}, `
 					.. `{RegionConfig[current.partnerLimit].name}.`
 			local label = addRow(creature, `{details}\n{reason}`, {})

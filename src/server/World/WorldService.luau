@@ -107,7 +107,7 @@ local SHOPS: { Shop } = {
 		x = 74,
 		title = "LOJA",
 		colors = { Color3.fromRGB(255, 236, 170), Color3.fromRGB(240, 160, 70) },
-		action = "Vender",
+		action = "Vender e comprar",
 		distance = EconomyConfig.shopDistance,
 	},
 	{

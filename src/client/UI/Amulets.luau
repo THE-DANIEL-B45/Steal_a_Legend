@@ -46,7 +46,7 @@ local function draw()
 			button.set("Equipar", "blue", true)
 		else
 			local canPay = state.diamonds >= amulet.price
-			button.set(Format.number(amulet.price), if canPay then "green" else "gray", canPay, MenuKit.icons.diamond)
+			button.set(Format.number(amulet.price), if canPay then "green" else "gray", true, MenuKit.icons.diamond)
 		end
 	end
 end

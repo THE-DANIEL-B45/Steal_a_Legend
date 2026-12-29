@@ -7,7 +7,7 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Format = require(Shared:WaitForChild("Format"))
-local RewardConfig = require(Shared.Config.RewardConfig)
+local Formulas = require(Shared.Formulas)
 local TextStyle = require(Shared:WaitForChild("TextStyle"))
 local TreadmillGainConfig = require(Shared.Config:WaitForChild("TreadmillGainConfig"))
 local Types = require(Shared.Types)
@@ -41,6 +41,7 @@ local player = Players.LocalPlayer
 local rng = Random.new()
 local gainPerSecond = 0
 local boostEndsAt: number?
+local party: Types.Party?
 
 local popGui: BillboardGui
 local pops: { Pop } = {}
@@ -57,7 +58,7 @@ local pulse: UIScale
 local function getMultiplier(): number
 	local now = Workspace:GetServerTimeNow()
 	-- Somam, como no servidor (SpeedService).
-	local multiplier = if boostEndsAt and boostEndsAt > now then RewardConfig.boostMultiplier else 1
+	local multiplier = Formulas.boostMultiplier(boostEndsAt, party, now)
 	local bonus = player:GetAttribute("TreadmillBonus") -- jogo de ritmo
 	return multiplier + (if type(bonus) == "number" then bonus - 1 else 0)
 end
@@ -252,6 +253,7 @@ end
 function TreadmillGain.update(state: Types.PlayerState)
 	gainPerSecond = state.velocidadePerSecond
 	boostEndsAt = state.boostEndsAt
+	party = state.party
 end
 
 return TreadmillGain

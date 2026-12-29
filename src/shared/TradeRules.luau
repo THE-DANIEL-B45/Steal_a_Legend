@@ -13,10 +13,13 @@ function TradeRules.regionLimit(regionReached: number): number
 	return math.min(regionReached + TradeConfig.regionsAhead, #RegionConfig)
 end
 
--- Por que a criatura não pode ir para quem recebe até `limit`; nil = pode.
-function TradeRules.getBlock(creature: Types.Creature, limit: number): ("exclusive" | "region")?
+-- Por que a criatura não pode ir para quem recebe até `limit`; nil = pode. `paidAllowed`: Types.TradeStatus.
+function TradeRules.getBlock(creature: Types.Creature, limit: number, paidAllowed: boolean): ("exclusive" | "region" | "polished")?
 	if Formulas.isExclusive(creature.creatureId) then
 		return "exclusive"
+	end
+	if creature.polished and not paidAllowed then
+		return "polished"
 	end
 	return if creature.regionId > limit then "region" else nil
 end

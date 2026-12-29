@@ -86,10 +86,13 @@ function MenuFx.gleam(parent: GuiObject, corner: number, every: number, offset: 
 	band.Rotation = 20
 	band.Transparency = NumberSequence.new({
 		NumberSequenceKeypoint.new(0, 1),
-		NumberSequenceKeypoint.new(0.4, 1),
-		NumberSequenceKeypoint.new(0.47, 0.5),
-		NumberSequenceKeypoint.new(0.53, 0.5),
-		NumberSequenceKeypoint.new(0.6, 1),
+		NumberSequenceKeypoint.new(0.36, 1),
+		NumberSequenceKeypoint.new(0.42, 0.38),
+		NumberSequenceKeypoint.new(0.5, 0.38),
+		NumberSequenceKeypoint.new(0.54, 1),
+		NumberSequenceKeypoint.new(0.58, 0.55), -- um segundo risco, mais fino
+		NumberSequenceKeypoint.new(0.61, 0.55),
+		NumberSequenceKeypoint.new(0.64, 1),
 		NumberSequenceKeypoint.new(1, 1),
 	})
 	band.Offset = Vector2.new(-1, 0)
@@ -100,6 +103,51 @@ function MenuFx.gleam(parent: GuiObject, corner: number, every: number, offset: 
 		band.Offset = Vector2.new(math.min(progress, 1) * 2 - 1, 0)
 	end)
 	return shine
+end
+
+-- Uma luz que corre pela borda da peça, por dentro do contorno.
+function MenuFx.edge(parent: GuiObject, corner: number, color: Color3, seconds: number, offset: number?): Frame
+	local frame = Instance.new("Frame")
+	frame.Name = "Edge"
+	frame.BackgroundTransparency = 1
+	frame.Position = UDim2.fromOffset(3, 3)
+	frame.Size = UDim2.new(1, -6, 1, -6)
+	frame.ZIndex = 7
+	MenuKit.corner(frame, math.max(corner - 3, 0))
+	local stroke = MenuKit.stroke(frame, WHITE, 4)
+	local light = Instance.new("UIGradient")
+	light.Color = ColorSequence.new({
+		ColorSequenceKeypoint.new(0, color),
+		ColorSequenceKeypoint.new(0.5, WHITE),
+		ColorSequenceKeypoint.new(1, color),
+	})
+	light.Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 0.75),
+		NumberSequenceKeypoint.new(0.3, 0.6),
+		NumberSequenceKeypoint.new(0.5, 0),
+		NumberSequenceKeypoint.new(0.7, 0.6),
+		NumberSequenceKeypoint.new(1, 0.75),
+	})
+	light.Parent = stroke
+	frame.Parent = parent
+	animate(frame, function(now)
+		light.Rotation = ((now + (offset or 0)) / seconds * 360) % 360
+	end)
+	return frame
+end
+
+-- Cores que correm por um texto que muda, como um valor. Para um texto fixo, `wave`.
+function MenuFx.flowText(label: TextLabel, colors: { Color3 })
+	local gradient = label:FindFirstChildOfClass("UIGradient") or Instance.new("UIGradient")
+	gradient.Rotation = 0
+	gradient.Parent = label
+	animate(label, function(now)
+		local keys = {}
+		for index = 0, 4 do
+			table.insert(keys, ColorSequenceKeypoint.new(index / 4, sample(colors, index * 0.2 - now * 0.45)))
+		end
+		gradient.Color = ColorSequence.new(keys)
+	end)
 end
 
 -- Raios girando e um clarão que respira, com o centro em `center`: ponha a foto em cima.

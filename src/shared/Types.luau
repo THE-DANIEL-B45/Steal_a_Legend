@@ -21,6 +21,7 @@ export type Creature = {
 	modifier: string,
 	quality: string,
 	slot: number?,
+	polished: boolean?, -- a qualidade subiu com diamantes: há países em que não pode ser trocada (TradeRules)
 }
 
 export type Item = Egg | Creature
@@ -37,7 +38,14 @@ export type Prize = {
 	diamonds: number?, -- quantidade exata
 	boostSeconds: number?, -- duração do bônus de dinheiro e Velocidade
 	exclusive: string?, -- creatureId de uma criatura exclusiva da loja
+	partySeconds: number?, -- duração da Festa do Servidor: o bônus vale para todos os jogadores dele
 }
+
+-- Festa do Servidor (BoostService). `giver`: quem deu a mais recente; o tempo de todas se soma.
+export type Party = { endsAt: number, giverId: number, giverName: string }
+
+-- Pacote da região mais distante que o jogador alcançou e ainda não comprou, já em quantidades.
+export type RegionPack = { regionId: number, money: number, velocidade: number, diamonds: number }
 
 -- Ovo em um ninho, como o servidor o anuncia.
 export type NestEgg = { regionId: number, rarity: string, modifier: string }
@@ -74,6 +82,9 @@ export type PlayerData = {
 	lastSeenAt: number?, -- os.time() do último salvamento da visita anterior; nil na primeira
 	receipts: { string }, -- compras com Robux já entregues, da mais antiga para a mais nova
 	starterPack: boolean, -- já comprou o Pacote Inicial
+	regionPacks: { [string]: boolean }, -- regiões cujo pacote já comprou
+	trails: { [string]: boolean }, -- ids de TrailConfig já comprados
+	equippedTrail: string?,
 	diamonds: number,
 	pendingDiamonds: number, -- encontrados pelas criaturas e ainda não coletados
 	amulets: { [string]: boolean }, -- ids de AmuletConfig já comprados
@@ -97,6 +108,8 @@ export type PlayerState = PlayerData & {
 	passes: { [string]: boolean }, -- StoreConfig.passes que o jogador tem
 	extraSlots: number, -- somados a slotCount
 	hasFriend: boolean, -- há um amigo no servidor: FriendConfig
+	party: Party?, -- nil = sem festa
+	regionPack: RegionPack?, -- nil = já comprou o de todas as regiões que alcançou
 }
 
 -- Evento do chefe. Horários em workspace:GetServerTimeNow().
@@ -134,6 +147,7 @@ export type TradeStatus = {
 	partnerId: number,
 	partnerName: string,
 	partnerLimit: number, -- região mais distante que o outro pode receber
+	paidAllowed: boolean, -- os dois estão em países que deixam trocar o que foi melhorado com diamantes
 	mine: { Creature },
 	theirs: { Creature },
 	myConfirmed: boolean,
@@ -143,7 +157,10 @@ export type TradeStatus = {
 	revision: number, -- muda com as ofertas; vai junto na confirmação
 }
 
-export type Result = { ok: boolean, message: string? }
+-- O que faltou para uma compra: a tela mostra quanto e oferece a loja.
+export type Missing = { kind: "money" | "diamonds", amount: number }
+
+export type Result = { ok: boolean, message: string?, missing: Missing? }
 
 -- O que saiu de um caixote para um jogador, já em quantidades.
 export type Gains = { money: number?, velocidade: number?, diamonds: number? }

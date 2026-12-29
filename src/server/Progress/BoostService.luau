@@ -1,17 +1,21 @@
 --!strict
 -- Único dono de boostSeconds: o bônus temporário de dinheiro e Velocidade.
 -- O tempo só corre com o jogador no jogo; quem sai continua de onde parou.
+-- A Festa do Servidor é o mesmo bônus para todos os jogadores: não vai para o save e continua se quem deu sair.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
 local Contracts = require(script.Parent.Parent.Contracts)
-local RewardConfig = require(ReplicatedStorage.Shared.Config.RewardConfig)
+local Formulas = require(ReplicatedStorage.Shared.Formulas)
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local Types = require(ReplicatedStorage.Shared.Types)
 
 local TICK_SECONDS = 1
 
 local BoostService = {}
 
 local services: Contracts.Services
+local party: Types.Party?
 local countedAt: { [Player]: number } = {} -- até quando boostSeconds já foi descontado
 
 local function step(player: Player)
@@ -27,6 +31,12 @@ local function step(player: Player)
 	end
 end
 
+local function updateAll()
+	for player in countedAt do
+		services.DataService.markChanged(player)
+	end
+end
+
 function BoostService.init(given: Contracts.Services)
 	services = given
 end
@@ -37,6 +47,10 @@ function BoostService.start()
 			task.wait(TICK_SECONDS)
 			for player in countedAt do
 				step(player)
+			end
+			if party and party.endsAt <= Workspace:GetServerTimeNow() then
+				party = nil
+				updateAll()
 			end
 		end
 	end)
@@ -62,6 +76,18 @@ function BoostService.add(player: Player, seconds: number)
 	end
 end
 
+-- O tempo se soma ao da festa que já estiver acontecendo.
+function BoostService.addParty(player: Player, seconds: number)
+	local from = if party then party.endsAt else Workspace:GetServerTimeNow()
+	party = { endsAt = from + seconds, giverId = player.UserId, giverName = player.DisplayName }
+	updateAll()
+	Remotes.event("PartyStarted"):FireAllClients(player.UserId, player.DisplayName, seconds)
+end
+
+function BoostService.getParty(): Types.Party?
+	return party
+end
+
 function BoostService.getEndsAt(player: Player): number?
 	local data = services.DataService.get(player)
 	local from = countedAt[player]
@@ -69,8 +95,8 @@ function BoostService.getEndsAt(player: Player): number?
 end
 
 function BoostService.getMultiplier(player: Player): number
-	local endsAt = BoostService.getEndsAt(player)
-	return if endsAt and endsAt > Workspace:GetServerTimeNow() then RewardConfig.boostMultiplier else 1
+	local now = Workspace:GetServerTimeNow()
+	return Formulas.boostMultiplier(BoostService.getEndsAt(player), party, now)
 end
 
 return BoostService

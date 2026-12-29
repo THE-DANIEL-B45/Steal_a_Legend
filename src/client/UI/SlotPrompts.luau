@@ -1,8 +1,8 @@
 --!strict
 -- Opções que aparecem ao chegar perto de um slot do próprio templo.
 -- Cada tecla faz sempre a mesma coisa, porque muita gente não lê o aviso:
--- E: colocar, rachar o ovo pronto, substituir ou guardar. F: seguir ou parar de seguir.
--- Colocar e rachar são um toque. Substituir e guardar, que tiram uma criatura do slot, pedem para segurar.
+-- E: colocar, rachar o ovo pronto, acelerar o que ainda choca, substituir ou guardar. F: seguir ou parar de seguir.
+-- Colocar e rachar são um toque. Substituir e guardar, que tiram uma criatura do slot, e acelerar, que gasta diamantes, pedem para segurar.
 -- Ficam no cliente para os outros jogadores não as verem; o servidor confere tudo de novo.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -10,6 +10,9 @@ local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage.Shared
 local EconomyConfig = require(Shared.Config.EconomyConfig)
+local DiamondConfig = require(Shared.Config.DiamondConfig)
+local Format = require(Shared.Format)
+local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
 local Types = require(Shared.Types)
 
@@ -52,12 +55,27 @@ local function getCreatureAction(occupant: Types.Item?, followerId: string?): Ac
 	}
 end
 
-local function getItemAction(slot: number, occupant: Types.Item?, held: Types.Item?): Action?
+local function getItemAction(slot: number, occupant: Types.Item?, held: Types.Item?, inTutorial: boolean): Action?
 	if occupant and occupant.kind == "egg" then
 		-- Com ovo no slot, só dá para rachá-lo, mesmo com outro item na mão.
 		-- hatchAt vem do relógio do servidor, não do aparelho do jogador.
-		if not occupant.hatchAt or occupant.hatchAt > Workspace:GetServerTimeNow() then
+		if not occupant.hatchAt then
 			return nil
+		end
+		local left = occupant.hatchAt - Workspace:GetServerTimeNow()
+		if left > 0 then
+			if inTutorial then
+				return nil
+			end
+			local price = Formulas.hurryPrice(left)
+			return {
+				text = `Acelerar: {price} 💎`,
+				object = `Pronto em {Format.duration(left)}`,
+				holdSeconds = DiamondConfig.hurry.holdSeconds,
+				run = function()
+					request("HurryEgg", slot)
+				end,
+			}
 		end
 		return {
 			text = "Rachar ovo",
@@ -163,7 +181,7 @@ function SlotPrompts.tick()
 		local pad = base:FindFirstChild(`Slot{slot}`)
 		if pad then
 			show(getPrompt(creaturePrompts, slot, pad), getCreatureAction(bySlot[slot], current.followerId))
-			show(getPrompt(itemPrompts, slot, pad), getItemAction(slot, bySlot[slot], held))
+			show(getPrompt(itemPrompts, slot, pad), getItemAction(slot, bySlot[slot], held, current.tutorialStep ~= "done"))
 		end
 	end
 end

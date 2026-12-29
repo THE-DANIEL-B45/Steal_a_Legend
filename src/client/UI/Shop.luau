@@ -1,5 +1,5 @@
 --!strict
--- Venda dos ovos e das criaturas da mochila, aberta no balcão da loja.
+-- Loja do spawn, aberta no balcão dela: vende os ovos e as criaturas da mochila e compra rastros com diamantes.
 -- As exclusivas aparecem com um aviso no lugar do preço; o servidor também recusa a venda delas.
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -8,11 +8,13 @@ local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
+local TrailConfig = require(Shared.Config:WaitForChild("TrailConfig"))
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 local Types = require(Shared.Types)
 
 local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
+local MenuFx = require(script.Parent:WaitForChild("MenuFx"))
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 local Translate = require(script.Parent:WaitForChild("Translate"))
 local itemTile = require(script.Parent:WaitForChild("itemTile"))
@@ -23,17 +25,31 @@ local SIZE = Vector2.new(900, 610)
 local COLUMNS = 4
 local GAP = 14
 local CARD = Vector2.new(206, 328)
+local TRAIL_CARD = Vector2.new(206, 252)
+local PREVIEW = Vector2.new(186, 124)
 
+type Mode = "sell" | "buy"
+local MODES: { { mode: Mode, text: string, icon: string } } = {
+	{ mode = "buy", text = "Comprar", icon = "rbxassetid://114764547154418" },
+	{ mode = "sell", text = "Vender", icon = Icons.money },
+}
 type Kind = "creature" | "egg"
 local TABS: { { kind: Kind, text: string, icon: string, empty: string } } = {
 	{ kind = "creature", text = "Criaturas", icon = MenuKit.icons.paw, empty = "Nenhuma criatura na mochila." },
 	{ kind = "egg", text = "Ovos", icon = MenuKit.icons.egg, empty = "Nenhum ovo na mochila." },
 }
 
+local TIERS = { "slate", "teal", "blue", "purple", "orange", "cosmic" }
+
 local Shop = {}
 
 local window: Kit.Window
-local tabButtons: { MenuKit.Button } = {}
+local modeButtons: { MenuKit.Button } = {}
+local mode: Mode = "buy"
+local trailButtons: { { trail: TrailConfig.Trail, button: MenuKit.Button, equipped: Frame } } = {}
+local balance: TextLabel?
+local openStore: (section: string) -> ()
+local waiting = false
 local state: Types.PlayerState?
 local selected = TABS[1]
 local drawn = ""
@@ -60,6 +76,8 @@ local function listItems(current: Types.PlayerState): { Types.Item }
 	end)
 	return items
 end
+
+local draw: (force: boolean) -> ()
 
 local function drawItem(page: Frame, item: Types.Item, at: Vector2)
 	local exclusive = item.kind == "creature" and Formulas.isExclusive(item.creatureId)
@@ -113,9 +131,159 @@ local function drawItem(page: Frame, item: Types.Item, at: Vector2)
 	})
 end
 
-local function draw(force: boolean)
+local function refreshTrails(current: Types.PlayerState)
+	if balance then
+		balance.Text = Format.number(current.diamonds)
+	end
+	for _, entry in trailButtons do
+		local trail, button = entry.trail, entry.button
+		local equipped = current.equippedTrail == trail.id
+		entry.equipped.Visible = equipped
+		if equipped then
+			button.set("Tirar", "gray", true)
+		elseif current.trails[trail.id] then
+			button.set("Equipar", "blue", true)
+		else
+			button.set(Format.number(trail.price), if current.diamonds >= trail.price then "green" else "gray", true, MenuKit.icons.diamond)
+		end
+	end
+end
+
+local function pressTrail(trail: TrailConfig.Trail)
+	local current = state
+	if not current or waiting then
+		return
+	end
+	waiting = true
+	request(if current.trails[trail.id] then "EquipTrail" else "BuyTrail", trail.id)
+	waiting = false
+end
+
+local function drawTrail(page: Frame, trail: TrailConfig.Trail, index: number, at: Vector2)
+	-- A cor da placa sobe com o preço, como a raridade das criaturas.
+	local tier = math.ceil(index / #TrailConfig.trails * #TIERS)
+	local card = MenuKit.plate(page, { name = trail.id, size = TRAIL_CARD, at = at, theme = TIERS[tier] })
+	MenuFx.gleam(card, 12, 4.4, 4.4 - index * 0.27)
+	MenuFx.edge(card, 12, trail.colors[1], 3.6, index * 0.4)
+	local preview = MenuKit.plate(card, { name = "Preview", size = PREVIEW, at = Vector2.new(10, 10), theme = "night", studs = false })
+	preview.ClipsDescendants = true
+	local photo = Instance.new("ImageLabel")
+	photo.Name = "Photo"
+	photo.BackgroundTransparency = 1
+	photo.Size = UDim2.fromScale(1, 1)
+	photo.Image = trail.image
+	photo.ScaleType = Enum.ScaleType.Crop
+	photo.ZIndex = 3
+	photo.Parent = preview
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 12)
+	corner.Parent = photo
+	MenuFx.wave(card, trail.name, {
+		size = Vector2.new(TRAIL_CARD.X - 16, 34),
+		at = Vector2.new(8, PREVIEW.Y + 16),
+		max = 24,
+		colors = MenuFx.flow.gold,
+	})
+	local equipped = Instance.new("Frame")
+	equipped.Name = "Equipped"
+	equipped.BackgroundTransparency = 1
+	equipped.Size = UDim2.fromScale(1, 1)
+	equipped.Visible = false
+	equipped.ZIndex = 8
+	equipped.Parent = card
+	MenuKit.sticker(equipped, "EM USO", { size = Vector2.new(104, 36), at = Vector2.new(TRAIL_CARD.X - 100, 4), theme = "red" })
+	local button = MenuKit.button(card, {
+		name = "Buy",
+		size = Vector2.new(TRAIL_CARD.X - 20, 56),
+		at = Vector2.new(10, TRAIL_CARD.Y - 66),
+		theme = "gray",
+		text = "",
+		max = 28,
+		onActivated = function()
+			pressTrail(trail)
+		end,
+	})
+	MenuFx.gleam(button.frame, 12, 3, index % 4 * 0.5)
+	table.insert(trailButtons, { trail = trail, button = button, equipped = equipped })
+end
+
+local function drawTrails(current: Types.PlayerState)
+	local top, width = Kit.page(window, 62)
+	MenuFx.wave(top, "RASTROS", {
+		size = Vector2.new(300, 54),
+		at = Vector2.new(8, 2),
+		max = 44,
+		colors = MenuFx.flow.offer,
+		align = Enum.HorizontalAlignment.Left,
+	})
+	MenuKit.text(top, "Todos veem quando você corre!", {
+		size = Vector2.new(286, 34),
+		at = Vector2.new(306, 13),
+		max = 22,
+		color = MenuKit.colors.soft,
+	})
+	balance = MenuKit.chip(top, "", {
+		size = Vector2.new(190, 52),
+		at = Vector2.new(width - 256, 4),
+		theme = "night",
+		icon = MenuKit.icons.diamond,
+		max = 30,
+	})
+	MenuKit.button(top, {
+		name = "BuyDiamonds",
+		size = Vector2.new(56, 54),
+		at = Vector2.new(width - 60, 3),
+		theme = "green",
+		text = "+",
+		max = 42,
+		onActivated = function()
+			openStore("diamonds")
+		end,
+	})
+	local count = #TrailConfig.trails
+	local page = Kit.page(window, math.ceil(count / COLUMNS) * (TRAIL_CARD.Y + GAP))
+	for index, trail in TrailConfig.trails do
+		local column, line = (index - 1) % COLUMNS, (index - 1) // COLUMNS
+		drawTrail(page, trail, index, Vector2.new(4 + column * (TRAIL_CARD.X + GAP), 2 + line * (TRAIL_CARD.Y + GAP)))
+	end
+	refreshTrails(current)
+end
+
+local function addTabs()
+	local page = Kit.page(window, 56)
+	for index, tab in TABS do
+		MenuKit.button(page, {
+			name = tab.text,
+			size = Vector2.new(210, 52),
+			at = Vector2.new(4 + (index - 1) * 222, 2),
+			theme = if tab == selected then "orange" else "slate",
+			text = tab.text,
+			icon = tab.icon,
+			max = 26,
+			onActivated = function()
+				selected = tab
+				draw(false)
+			end,
+		})
+	end
+end
+
+function draw(force: boolean)
 	local current = state
 	if not current or not window.isOpen() then
+		return
+	end
+	for index, entry in MODES do
+		modeButtons[index].set(entry.text, if entry.mode == mode then "orange" else "slate", entry.mode ~= mode, entry.icon)
+	end
+	if mode == "buy" then
+		if drawn ~= "buy" or force then
+			drawn = "buy"
+			trailButtons = {}
+			Kit.clear(window.body)
+			drawTrails(current)
+		end
+		refreshTrails(current)
 		return
 	end
 	local items = listItems(current)
@@ -129,10 +297,9 @@ local function draw(force: boolean)
 	end
 	drawn = description
 
+	trailButtons, balance = {}, nil
 	Kit.clear(window.body)
-	for index, tab in TABS do
-		tabButtons[index].set(tab.text, if tab == selected then "orange" else "slate", tab ~= selected, tab.icon)
-	end
+	addTabs()
 	local page, width = Kit.page(window, math.max(math.ceil(#items / COLUMNS) * (CARD.Y + GAP), 200))
 	if #items == 0 then
 		MenuKit.text(page, selected.empty, { size = Vector2.new(width, 60), at = Vector2.new(0, 80), max = 36 })
@@ -143,31 +310,36 @@ local function draw(force: boolean)
 	end
 end
 
-function Shop.start()
-	window = Kit.window("Vender", {
+-- `open` abre a loja de Robux em uma seção.
+function Shop.start(open: (section: string) -> ())
+	openStore = open
+	window = Kit.window("Lojinha", {
 		maxSize = SIZE,
 		icon = Icons.money,
 		theme = "green",
 		drawn = true,
 		scroll = true,
 	})
-	for index, tab in TABS do
-		tabButtons[index] = MenuKit.button(window.header, {
-			name = tab.text,
+	for index, entry in MODES do
+		modeButtons[index] = MenuKit.button(window.header, {
+			name = entry.text,
 			size = Vector2.new(200, 56),
-			at = Vector2.new(SIZE.X - 94 - (#TABS - index + 1) * 210, 13),
+			at = Vector2.new(SIZE.X - 94 - (#MODES - index + 1) * 210, 13),
 			theme = "slate",
-			text = tab.text,
-			icon = tab.icon,
+			text = entry.text,
+			icon = entry.icon,
 			max = 28,
 			onActivated = function()
-				selected = tab
+				mode = entry.mode
+				window.body.CanvasPosition = Vector2.zero
 				draw(false)
 			end,
 		})
 	end
 	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)
 		if prompt.Name == "ShopPrompt" then
+			mode = "buy" -- sempre abre em Comprar
+			window.body.CanvasPosition = Vector2.zero
 			window.open()
 			draw(true)
 		end

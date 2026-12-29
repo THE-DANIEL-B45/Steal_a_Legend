@@ -92,6 +92,7 @@ return table.freeze({
 
 		-- Três tons: a primeira metade, a segunda e o último segundo.
 		countdown = { id = BELL, volume = 0.55, speed = 0.667, endSpeed = 1.335, interval = 0.3, voices = 3 },
+		party = { id = FANFARE, volume = 0.5, also = { { sound = "fanfareBell", delay = 0.1 } } }, -- Festa do Servidor
 		event = { id = "rbxassetid://1846902219", volume = 0.6, skip = 0.02 }, -- aviso de que a Fúria ou o Eclipse começou
 		nightfall = { id = "rbxassetid://125706237686412", volume = 0.6 },
 

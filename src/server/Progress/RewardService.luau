@@ -3,6 +3,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Contracts = require(script.Parent.Parent.Contracts)
+local Format = require(ReplicatedStorage.Shared.Format)
 local Formulas = require(ReplicatedStorage.Shared.Formulas)
 local PrizeText = require(ReplicatedStorage.Shared.PrizeText)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
@@ -83,9 +84,32 @@ function RewardService.givePrize(player: Player, prize: Types.Prize): string
 	if prize.creature then
 		services.TempleService.addCreature(player, regionId, prize.creature)
 	end
+	if prize.partySeconds then
+		services.BoostService.addParty(player, prize.partySeconds)
+	end
 	services.DataService.markChanged(player)
 	Remotes.event("Notify"):FireClient(player, `Você recebeu: {text}`)
 	return text
+end
+
+function RewardService.getRegionPack(player: Player, regionId: number): Types.RegionPack
+	local economy, speed = services.EconomyService, services.SpeedService
+	return Formulas.regionPack(
+		regionId,
+		economy.getIncome(player),
+		speed.getGainPerSecond(player),
+		economy.getMultiplier(player),
+		speed.getMultiplier(player)
+	)
+end
+
+function RewardService.giveRegionPack(player: Player, regionId: number)
+	local pack = RewardService.getRegionPack(player, regionId)
+	services.EconomyService.addMoney(player, pack.money)
+	services.SpeedService.addVelocidade(player, pack.velocidade)
+	services.DiamondService.add(player, pack.diamonds)
+	local text = `${Format.number(pack.money)} + {Format.number(pack.velocidade)} de Velocidade + {Format.number(pack.diamonds)} diamantes`
+	Remotes.event("Notify"):FireClient(player, `Você recebeu: {text}`)
 end
 
 function RewardService.giveCratePrize(player: Player, prize: Types.Prize, regionId: number): Types.Gains
