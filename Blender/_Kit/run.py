@@ -48,6 +48,8 @@ CREATURES = {
                   studio=dict(TARGET=(0, .0, 4.3), WIDE=9.6, WORLD=.6, HERO_AZ=-28, HERO_UP=.06)),
     'raven': dict(folder=r'_Region5\Magic Raven', build='build_runic_raven.py', animate='animate_runic_raven.py', name='Runic_Raven', idle='1_Raven_Idle',
                   studio=dict(TARGET=(0, .9, 3.1), WIDE=8.7, WORLD=.75, HERO_AZ=-24, HERO_UP=.10)),
+    'lapner': dict(folder=r'_Region5\Sleipnir', build='build_lapner.py', animate='animate_lapner.py', name='Lapner', idle='1_Lapner_Idle',
+                   studio=dict(TARGET=(0, .3, 3.2), WIDE=8.0, WORLD=.8, HERO_AZ=40, HERO_UP=.12)),
 }
 
 
