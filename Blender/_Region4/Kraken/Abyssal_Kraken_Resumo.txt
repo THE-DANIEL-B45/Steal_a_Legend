@@ -1,0 +1,27 @@
+ABYSSAL KRAKEN (Lendário)
+
+COMPONENTES
+- Tamanho: 3,7 unidades de altura, apoiado no chão pelos oito tentáculos. 17.030 triângulos.
+- Cabeça: base, nariz, capuz blindado com ponta e saco traseiro (manto).
+- Testa: 5 riscos em V e 2 riscos laterais, em relevo.
+- Laterais: 1 barbatana, 1 espinho e 1 sifão de cada lado.
+- Olhos: 2, cada um com moldura, sobrancelha, íris ciano com brilho, pupila e pálpebra (escondida quando o olho está aberto).
+- Tentáculos: 8 (2 principais na frente, 2 frontais ao lado, 2 laterais, 2 traseiros).
+  Cada um tem 8 partes ligadas em sequência, com o eixo no lugar da dobra.
+- Ventosas: 108, na parte de baixo dos tentáculos.
+- Cores: uma única imagem pequena de cores e outra de brilho, guardadas dentro do .blend.
+- Câmeras: HERO (3/4), FRONT, SIDE e BACK. As três últimas são ortográficas.
+
+ANIMAÇÕES (60 quadros por segundo, só movimento e rotação)
+- 1_Kraken_Sleep: 6 s, repete. Sentado no chão, olhos fechados, respirando.
+- 2_Kraken_WakeUp: 0,8 s. Leva um susto, pula e cai já pronto para correr.
+- 3_Kraken_Run: 0,8 s, repete. Corre com os tentáculos, sem sair do lugar.
+- 4_Kraken_Attack: 0,8 s. Levanta os quatro da frente e bate no chão (marca TentacleImpact). Começa e termina na pose original.
+- Estão guardadas no Abyssal_Kraken.blend. São criadas por animate_abyssal_kraken.py.
+
+LIMITAÇÕES
+- A vista BACK da referência mostra dois tentáculos centrais que não aparecem nas outras vistas (seriam 10).
+  O modelo tem 8, como o texto pede, por isso as costas são diferentes nesse ponto.
+- Na referência, os tentáculos da frente descem mais que os outros. Aqui eles deitam no chão, para o Kraken ficar apoiado.
+- As ventosas são ciano, como na referência; o texto pedia ciano só nos olhos.
+- Não foi exportado e não foi testado no Roblox.

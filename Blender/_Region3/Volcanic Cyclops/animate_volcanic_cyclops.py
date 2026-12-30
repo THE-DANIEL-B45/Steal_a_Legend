@@ -1,5 +1,5 @@
 """Animations of the Volcanic Cyclops, one Action each, over the rigid pivots of the model (only movement and rotation, no scale).
-1_Cyclops_Sleep, 6 s loop: sits asleep, snores. 2_Cyclops_WakeUp, 2.4 s: from the first frame of the sleep to the original pose.
+1_Cyclops_Sleep, 6 s loop: asleep on his feet, leaning on the club. 2_Cyclops_WakeUp, 0.75 s: a short scare that ends in the first frame of the run.
 3_Cyclops_Run, 0.7 s loop, in place. 4_Cyclops_Attack, 0.75 s: overhead club smash (marker ClubImpact), starts and ends in the original pose.
 Run inside Blender with Volcanic_Cyclops.blend open. It replaces these four Actions; it adds the piece Eyelid once."""
 FPS = 60
@@ -98,6 +98,8 @@ joints(*MOVES)
 WRIST = {s: AT['Hand_' + s].copy() for s, _ in SIDES}
 ANKLE = {s: AT['Foot_' + s].copy() for s, _ in SIDES}
 CLUB = V((-1.407, -2.372, -.870)).normalized()                  # from the handle to the head, in the original pose
+GRIP = AT['Hand_L'] + V((-.02, -.10, -.50))                     # middle of the handle inside the hand
+REACH = 1.996                                                   # from there to the end of the head
 FOOT = {s: [v.co.copy() for v in O['Foot_' + s].data.vertices] for s, _ in SIDES}
 
 
@@ -127,7 +129,7 @@ def sole(s, r):
 REST = dict(pl=(0, 0, 0), pr=(0, 0, 0), tr=(0, 0, 0), hr=(0, 0, 0), jaw=0, lid=0, brow=0, ear=0, earL=0, look=0,
             fL=ANKLE['L'], fR=ANKLE['R'], fLr=(0, 0, 0), fRr=(0, 0, 0), knee=0, splay=.3,
             wL=WRIST['L'], wR=WRIST['R'], tL=WRIST['L'], tR=WRIST['R'], mL=1, mR=1, eL=(.6, .6, -.4), eR=(-.6, .6, -.4), ek=0,
-            club=CLUB, ck=0, hand=(0, 0, 0), front=0, back=0, neck=0)
+            club=CLUB, ck=0, grip=(0, 0, 0), gk=0, hand=(0, 0, 0), front=0, back=0, neck=0)
 
 
 def body(**c):
@@ -153,21 +155,28 @@ def body(**c):
         limb(p, *LEG[s], c['f' + s], rot(*c['f' + s + 'r']), (k * c['splay'], -1, .15), c['knee'])
         to = V(c['w' + s]).lerp(p.point('Torso', c['t' + s]), c['m' + s])
         q = p.world('Torso')[1]
-        limb(p, *ARM[s], to, ID, q @ V(c['e' + s]), c['ek'])
-        f = p.world('Forearm_' + s)[1]
-        if s == 'L':                                            # the club decides how the hand turns
-            aim_ = (f @ CLUB).rotation_difference(V(c['club'])).to_matrix() @ f
+        for i in range(40 if s == 'L' and c['gk'] else 1):       # gk = 1: the handle stays at `grip` in the world, and the arm follows it
+            limb(p, *ARM[s], to, ID, q @ V(c['e' + s]), c['ek'])
+            f = p.world('Forearm_' + s)[1]
+            if s == 'R':
+                p['Hand_R'] = (V(), rot(*c['hand']), 1)
+                break
+            aim_ = (f @ CLUB).rotation_difference(V(c['club'])).to_matrix() @ f          # the club decides how the hand turns
             h = f.to_quaternion().slerp(aim_.to_quaternion(), c['ck']).to_matrix()
             p['Hand_L'] = (V(), f.transposed() @ h, 1)
-        else:
-            p['Hand_R'] = (V(), rot(*c['hand']), 1)
+            if i == 0:
+                free = to
+            new = free.lerp(V(c['grip']) - h @ (GRIP - AT['Hand_L']), c['gk'])
+            if (new - to).length < 1e-6:
+                break
+            to = to.lerp(new, .7)
     return p
 
 
-# ================================================================ 1: asleep, sitting
+# ================================================================ 1: asleep on his feet, the club is his cane
 TS = 6.
-TOES = {'L': (-26, 0, 16), 'R': (-20, 0, -20)}
-SEAT = {s: V((k * .74, -.93 - .07 * (s == 'L'), sole(s, rot(*TOES[s])))) for s, k in SIDES}
+CANE = V((-.05, -.05, -1)).normalized()
+PLANT = V((1.12, -1.50, .02)) - CANE * REACH                    # the head of the club never leaves its place on the ground
 
 
 def breath(t):
@@ -183,69 +192,63 @@ def nod(t):
 
 def asleep(t):
     b, l, l2, n = breath(t), breath(t - .16), breath(t - .32), nod(t)
-    return dict(pl=(0, .47, -1.545), pr=(-9 - .8 * b, 0, 0), tr=(31 - 4.6 * b, 3, 0), hr=(10 + 3.2 * l + n, 7, -5),
+    sway = sin(2 * pi * t / TS)
+    return dict(pl=(.10 + .025 * sway, -.06, -.13 + .012 * b - .0025 * n), pr=(5, 3 + .6 * sway, 4), tr=(19 - 3.2 * b + .25 * n, 6 + .5 * sway, 5), hr=(5 + 2.6 * l + n, 17 + .25 * n, 9),
                 jaw=-13 + 9 * (1 - l2) * ease(0, .2, 1 - l2), lid=1, brow=-.012 + .006 * b, ear=-13 + 2 * l,
                 earL=16 * (pulse(t, 1.5, 1.56, 1.58, 1.66) + pulse(t, 1.70, 1.76, 1.78, 1.9)),
-                fL=SEAT['L'], fR=SEAT['R'], fLr=TOES['L'], fRr=TOES['R'], knee=1, splay=.45,
-                wL=V((1.40, .04, .89)), wR=V((-.98, -.50, 1.17 + .012 * b)), mL=0, mR=0, eL=(1, .5, .1), eR=(-1, .55, .1), ek=1,
-                club=(.21, -.98, .02), ck=1, hand=(-30, 0, 0), front=100, back=84, neck=-22 + 2.5 * b)
+                knee=1, splay=.35, tL=(1.40, -.75, 2.45), tR=V((-1.26, -.36 - .02 * sway, 1.96 + .02 * b)), eR=(-.7, .6, -.3), eL=(1, .35, -.25), ek=1,
+                club=CANE, ck=1, grip=PLANT, gk=1, hand=(-4, 0, 0), front=5 + .5 * b, back=7, neck=-22 + 2.5 * b)
 
 
 def sleep(t):
     return body(**asleep(t % TS))
 
 
-# ================================================================ 2: waking up
-TW = 2.4
+# ================================================================ 2: a short scare, and off he goes
+TW = .75
 
 
 def wake(t):
     s, r, c = asleep(0), REST, {}
     k = lambda name, *keys: c.__setitem__(name, flow(t, (0, s[name] if name in s else r[name]), *keys))
-    if t >= TW - 1e-6:
-        return body()
-    k('lid', (.20, 1), (.26, .0), (.42, .0), (.47, 1), (.50, 1), (.56, 0))
-    k('brow', (.18, s['brow']), (.27, .035), (.70, .02), (1.0, -.02), (1.50, -.03), (2.1, -.02), (TW, 0))
-    k('ear', (.16, s['ear']), (.28, 12), (.8, 4), (1.5, -14), (2.0, -10), (TW, 0))
-    k('jaw', (.18, -10), (.30, -16), (1.30, -15), (1.60, 11), (1.92, 10), (2.15, -5), (TW, 0))
-    k('hr', (.14, (13, 7, -5)), (.30, (-6, 0, 0)), (.40, (-3, 0, 6)), (.56, (-2, 2, 30)), (.64, (-2, 2, 30)), (.86, (2, -2, -28)), (.96, (4, -2, -24)),
-      (1.18, (-14, 0, 0)), (1.42, (4, 0, 0)), (1.62, (-22, 0, -4)), (1.88, (-20, 0, 4)), (2.12, (5, 0, 0)), (TW, (0, 0, 0)))
-    k('look', (.40, 0), (.50, .018), (.68, .018), (.80, -.018), (.98, -.018), (1.1, 0))
-    k('tr', (.16, (31, 3, 0)), (.32, (20, 0, 0)), (.90, (22, -2, 0)), (1.16, (50, 0, 4)), (1.36, (34, 0, 2)), (1.62, (-11, 0, 0)), (1.86, (-9, 0, 0)), (2.12, (5, 0, 0)), (TW, (0, 0, 0)))
-    k('pr', (.30, (-7, 0, 0)), (.86, (-7, 0, 0)), (1.16, (18, 0, 0)), (1.36, (14, 0, 0)), (1.62, (-3, 0, 0)), (2.0, (0, 0, 0)), (TW, (0, 0, 0)))
-    k('pl', (.30, (0, .47, -1.545)), (.80, (0, .47, -1.545)), (1.00, (0, .32, -1.42)), (1.18, (0, -.06, -1.02)), (1.40, (0, -.10, -.42)), (1.60, (0, -.05, -.10)), (1.72, (0, -.02, -.15)),
-      (1.90, (0, 0, -.06)), (2.12, (0, 0, -.09)), (TW, (0, 0, 0)))
-    k('knee', (1.5, 1), (2.2, 0))
-    k('splay', (1.2, .5), (1.8, .3))
-    for q, a, b in (('L', .66, .86), ('R', .80, 1.0)):          # the feet are pulled in, one at a time
-        near = V((SEAT[q].x * .92, -.42 if q == 'L' else -.50, ANKLE[q].z))
-        u = ease(a, b, t)
-        c['f' + q + 'r'] = V(TOES[q]) * (1 - u)
-        g = V(SEAT[q]).lerp(near, u)
-        g.z = sole(q, rot(*c['f' + q + 'r'])) + .16 * sin(pi * u)
-        x, y, h = (1.30, 1.48, .16) if q == 'L' else (1.50, 1.72, .38)        # back to their places: the second is a stomp
-        w = ease(x, y, t)
-        u2 = max(0, min(1, (t - x) / (y - x)))
-        g = g.lerp(ANKLE[q], w) + V((0, 0, h * sin(pi * u2 ** 1.4)))
-        tip = (10 if q == 'L' else 18) * sin(pi * u2)
-        c['f' + q + 'r'] = c['f' + q + 'r'] + V((tip, 0, 0))
-        c['f' + q] = g
-    k('front', (.70, 100), (1.18, 62), (1.45, 18), (1.62, 4), (1.76, 12), (1.95, 2), (TW, 0))
-    k('back', (.86, 78), (1.18, 40), (1.45, 12), (1.62, 16), (1.78, 3), (1.98, 6), (TW, 0))
-    k('neck', (.2, -20), (.36, -8), (1.16, -40), (1.45, -18), (1.66, 8), (1.85, -4), (2.1, 3), (TW, 0))
-    # left hand leans on the club, then opens wide in the roar; right hand pushes the knee
-    k('wL', (.9, s['wL']), (1.02, (1.42, -.10, 1.02)), (1.18, (1.46, -.34, 1.16)), (1.6, (1.6, -.3, 1.5)))
-    k('mL', (1.12, 0), (1.42, 1))
-    c['tL'] = flow(t, (1.10, (1.40, -.10, 1.95)), (1.60, (1.98, .05, 2.75)), (1.88, (1.95, .02, 2.70)), (2.14, (1.42, .10, 1.86)), (TW, WRIST['L']))
-    k('wR', (.18, s['wR']), (.32, (-1.0, -.50, 1.30)), (.84, (-1.02, -.54, 1.28)), (1.0, (-1.34, -.74, 1.46)), (1.20, (-1.42, -.70, 1.62)), (1.5, (-1.42, -.6, 1.75)))
-    k('mR', (1.16, 0), (1.42, 1))
-    c['tR'] = flow(t, (1.10, (-1.40, -.10, 1.95)), (1.60, (-2.02, -.02, 2.70)), (1.88, (-1.98, -.05, 2.65)), (2.14, (-1.42, .10, 1.86)), (TW, WRIST['R']))
-    k('hand', (1.12, (-30, 0, 0)), (1.6, (-30, 0, -10)), (1.88, (-26, 0, -10)), (2.2, (0, 0, 0)))
-    k('ek', (1.9, 1), (2.36, 0))
-    k('eL', (1.2, (1, .5, .1)), (1.6, (.5, .8, -.5)), (TW, (.5, .8, -.5)))
-    k('eR', (1.2, (-1, .55, .1)), (1.6, (-.5, .8, -.5)), (TW, (-.5, .8, -.5)))
-    k('club', (.95, s['club']), (1.20, (.22, -.97, -.10)), (1.60, (.50, -.62, .60)), (1.88, (.50, -.66, .55)), (2.16, (-.35, -.88, -.32)), (TW, CLUB))
-    k('ck', (1.95, 1), (2.36, 0))
+    k('lid', (.05, 1), (.10, 0))
+    k('brow', (.04, s['brow']), (.12, .04), (.34, .03), (.50, -.03))
+    k('ear', (.04, s['ear']), (.13, 16), (.40, 4), (.60, -18))
+    k('jaw', (.04, s['jaw']), (.13, 8), (.30, 6), (.46, -8))
+    k('hr', (.03, s['hr']), (.14, (-19, -5, -6)), (.28, (3, 0, 0)), (.40, (-6, 0, 0)), (.60, (-14, 0, 6)))
+    k('tr', (.03, s['tr']), (.15, (-12, -2, -4)), (.29, (15, 0, 0)), (.42, (16, 0, 6)), (.62, (14, 0, -10)))
+    k('pr', (.04, s['pr']), (.15, (-4, 0, 0)), (.29, (8, 0, 0)), (.62, (11, 0, 4)))
+    k('pl', (.04, s['pl']), (.09, (.08, .0, -.10)), (.16, (.02, .10, .10)), (.27, (0, .08, -.26)), (.36, (0, .03, -.30)), (.60, (0, -.05, -.30)))
+    k('knee', (TW, 1))
+    k('splay', (.6, .25))
+    for q, side in SIDES:                                       # little hop backwards
+        u = max(0, min(1, (t - .09) / .15))
+        g = ANKLE[q] + V((side * .04 * u, .12 * ease(0, 1, u), 0))
+        tip = 14 * sin(pi * u)
+        g.z = sole(q, rot(tip)) + .15 * sin(pi * u)
+        c['f' + q], c['f' + q + 'r'] = g, V((tip, 0, 0))
+    k('front', (.08, 5), (.16, -2), (.27, 24), (.40, 14), (.60, 28))
+    k('back', (.08, 7), (.17, -2), (.27, 22), (.40, 12), (.60, 24))
+    k('neck', (.05, s['neck']), (.15, -30), (.22, 18), (.34, -20), (.5, -10))
+    k('grip', (.03, PLANT), (.12, PLANT + V((.10, .25, .45))))                      # the club jumps off the ground with him
+    k('gk', (.06, 1), (.22, 0))
+    c['tL'] = flow(t, (0, s['tL']), (.12, (1.42, -.75, 2.55)), (.30, (1.62, -.62, 2.62)), (.55, (1.76, -.48, 2.80)))
+    c['club'] = V(flow(t, (0, CANE), (.08, CANE), (.20, (.20, -.62, -.75)), (.32, (.42, -.86, .10)), (.44, (.50, -.42, .74)), (.60, (.44, .30, .82)))).normalized()
+    c['ck'] = 1
+    k('eL', (.4, (.9, .5, -.6)))
+    k('ek', (TW, 1))
+    k('tR', (.04, s['tR']), (.16, (-1.78, -.42, 2.72)), (.30, (-1.55, -.55, 2.25)), (.45, (-1.45, -.60, 2.30)))
+    k('eR', (.5, (-.55, .9, -.3)))
+    k('hand', (.16, (-24, 0, 0)), (.4, (-12, 0, 0)))
+    go = ease(.40, .72, t)                                      # melts into the steps of the run, which is already moving
+    w = {**REST, **running((t - TW) % TR)}
+    c = {**REST, **c}
+    for n, x in c.items():
+        a, b = (V(x), V(w[n])) if hasattr(x, '__len__') else (x, w[n])
+        c[n] = a + (b - a) * go
+    c['club'] = c['club'].normalized()
+    for q, _ in SIDES:
+        c['f' + q].z = max(c['f' + q].z, sole(q, rot(*c['f' + q + 'r'])))
     return body(**c)
 
 
@@ -271,7 +274,7 @@ def step(s, k, u):
     return V((k * .42, y0 + y, z)), r
 
 
-def run_(t):
+def running(t):
     w = 2 * pi / TR
     a, u = w * t, t / TR                                        # the right foot lands at 0
     low = cos(2 * a - 4 * pi * .17)                             # 1 = body at its lowest, just after a landing
@@ -290,7 +293,11 @@ def run_(t):
     c['tL'] = V((1.76, -.46 - .12 * sw, 2.80 + .05 * late(.08)))
     c['club'] = V((.42, .40 + .06 * late(.12), .80)).normalized()
     c['ck'] = 1
-    return body(**c)
+    return c
+
+
+def run_(t):
+    return body(**running(t))
 
 
 # ================================================================ 4: overhead smash with the club
@@ -353,6 +360,5 @@ CLIPS = [('1_Cyclops_Sleep', sleep, TS, True), ('2_Cyclops_WakeUp', wake, TW, Fa
 if globals().get('BAKE', True):
     result = make_actions('Volcanic Cyclops', CLIPS, MOVES, [])
     bpy.data.actions['4_Cyclops_Attack'].pose_markers.new('ClubImpact').frame = 1 + round(HIT * FPS)
-    bpy.data.actions['2_Cyclops_WakeUp'].pose_markers.new('FootStomp').frame = 1 + round(1.72 * FPS)
-    bpy.data.actions['2_Cyclops_WakeUp'].pose_markers.new('Roar').frame = 1 + round(1.60 * FPS)
+    bpy.data.actions['2_Cyclops_WakeUp'].pose_markers.new('Scare').frame = 1 + round(.10 * FPS)
     usar('1_Cyclops_Sleep')
