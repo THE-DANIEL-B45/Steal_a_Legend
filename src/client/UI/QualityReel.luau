@@ -432,7 +432,7 @@ function QualityReel.open(creature: Types.Creature, lucky: boolean)
 	nameLabel.Text = Translate.text(ItemText.title(creature)) .. (if look then ` {Translate.text(look.text)}` else "")
 	TextStyle.setColors(nameLabel, if look then look.colors else HudKit.colors.white)
 	local chance = Formulas.chanceBeforeQuality(creature)
-	setOdds(if chance then `1 em {Format.full(1 / chance)}` else "", HudKit.colors.white)
+	setOdds(if chance then `1 em {Format.odds(1 / chance)}` else "", HudKit.colors.white)
 	incomeLabel.Visible = false
 	newLabel.Visible = false
 	cheer.Visible = false

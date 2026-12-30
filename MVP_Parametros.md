@@ -77,6 +77,53 @@ Os requisitos subiram junto (eram 200, 1.000, 5.000, 25.000, 120.000 e 600.000),
 
 Chances de raridade, modificador e qualidade aumentadas em 28/12/2026, a pedido do dono, porque os testadores acharam difícil demais. Mítico, Lendário, Secreto, Diamante, Divino e Normal são valores dele; os outros completam a conta [TESTAR]. Em média, um ovo rende 43% mais que antes. As simulações de ritmo deste documento são anteriores a isso, menos a da seção 8.2.
 
+### O que sai de cada ovo (`EggConfig.contents`, pedido do dono em 29/12/2026) [TESTAR]
+Inspirado no "Roube um Animal de Estimação". A tabela acima é a chance de cada ovo aparecer no ninho.
+
+Regiões 1 e 2:
+
+| Ovo | Comum | Incomum | Raro | Épico | Lendário | Mítico |
+|---|---|---|---|---|---|---|
+| Comum | 55% | 30% | 12% | 2,9% | 0,1% | – |
+| Incomum | 25% | 50% | 20% | 4,8% | 0,2% | – |
+| Raro | 8% | 30% | 45% | 16,5% | 0,5% | – |
+| Épico | – | 6% | 30% | 60% | 3,9% | 0,1% |
+| Lendário | – | – | 6% | 30% | 60% | 4% |
+| Mítico | – | – | – | 10% | 30% | 60% |
+
+Regiões 3 e 4:
+
+| Ovo | Comum | Incomum | Raro | Épico | Lendário | Mítico |
+|---|---|---|---|---|---|---|
+| Comum | 62% | 26% | 10% | 1,92% | 0,08% | – |
+| Incomum | 35% | 45% | 16% | 3,85% | 0,15% | – |
+| Raro | 14% | 36% | 37% | 12,6% | 0,4% | – |
+| Épico | – | 13% | 39% | 45% | 2,93% | 0,07% |
+| Lendário | – | – | 13% | 39% | 45% | 3% |
+| Mítico | – | – | – | 17% | 38% | 45% |
+
+Regiões 5 a 7 (o teto):
+
+| Ovo | Comum | Incomum | Raro | Épico | Lendário | Mítico |
+|---|---|---|---|---|---|---|
+| Comum | 70% | 22% | 7% | 0,95% | 0,05% | – |
+| Incomum | 45% | 38% | 14% | 2,9% | 0,1% | – |
+| Raro | 20% | 40% | 30% | 9,7% | 0,3% | – |
+| Épico | – | 20% | 47% | 30% | 2,95% | 0,05% |
+| Lendário | – | – | 20% | 48% | 30% | 2% |
+| Mítico | – | – | – | 25% | 45% | 30% |
+
+A renda média por ovo muda +7% nas regiões 1 e 2, 0% nas 3 e 4 e -7% nas 5 a 7, mas a de um ovo Mítico cai 17%, 24% e 31%. O tempo de choque segue a raridade do ovo.
+
+### Peso do "1 em X" (`RegionConfig.oddsScale`, 29/12/2026) [TESTAR]
+| Região | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Peso | 1 | 5 | 25 | 150 | 1.000 | 7.500 | 50.000 |
+| Comum, Bom | 24 | 60 | 249 | 1,492 | 8,444 | 63,000 | 420,000 |
+| Mítico, Normal | 316 | 1,580 | 10,000 | 63,000 | 630,000 | 4,700,000 | 31,000,000 |
+
+Só muda o número mostrado. De 10.000 para cima, `Format.odds` deixa os dois primeiros algarismos, para baixo. O quadro do ovo (`EggCard`) fica na tela enquanto o mouse está em cima; no celular, 5 s ao pegá-lo na mão.
+
 ### Tempo para chocar (`EggConfig.hatchSeconds`, GDD [TESTAR])
 | Região | Comum | Incomum | Raro | Épico | Lendário | Mítico (máximo) |
 |---|---|---|---|---|---|---|
@@ -380,6 +427,8 @@ Minuto em que cada jogador chega à região (mediana de 41 partidas, `tools/simu
 | Ativo, sem o jogo de ritmo | 3 | 10 | 27 | 54 | 100 | 161 |
 | Ativo, com 2x em média no jogo de ritmo | 3 | 9 | 24 | 44 | 85 | 134 |
 | Muito bom, com 4x | 2 | 5 | 14 | 30 | 50 | 88 |
+
+Com as chances por ovo (29/12/2026), na mesma simulação rodada antes e depois, o minuto de chegada à região 7 quase não muda: casual de 261 para 268, ativo de 162 para 167, com 2x de 145 para 144 e muito bom de 96 para 95.
 
 Com as chances antigas e a esteira 7 ainda a 50 bilhões, o casual chegaria à região 7 no minuto 300 e o ativo no 184. A garantia de sorte quase não muda o ritmo.
 

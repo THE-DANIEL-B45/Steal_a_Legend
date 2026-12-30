@@ -4,7 +4,7 @@ import fs from "fs";
 import path from "path";
 
 const LIST = "Traducao/textos.csv";
-const SKIP = /DevTools|Cheat|[\\/]Life[\\/]|Animations|Places[\\/]|StudUI|ChatTag/;
+const SKIP = /DevTools|[\\/]Life[\\/]|Animations|Places[\\/]|StudUI|ChatTag/;
 const IGNORE_LINE = /^\s*--|warn\(|error\(|print\(|assert\(|GetService|rbxasset|\.Name = |FindFirstChild|WaitForChild|:Kick\(/;
 
 function readSources(text) {

@@ -29,6 +29,7 @@ Key,Source,Context,Example,en
 ,Ovo Épico,,,Epic Egg
 ,Ovo Lendário,,,Legendary Egg
 ,Ovo Mítico,,,Mythic Egg
+,Abre em {time},,,Opens in {time}
 ,Criatura Comum,,,Common Creature
 ,Criatura Incomum,,,Uncommon Creature
 ,Criatura Rara,,,Rare Creature
@@ -382,7 +383,6 @@ can't be sold"
 ,DIAMANTES,,,DIAMONDS
 ,DINHEIRO,,,MONEY
 ,O rebirth zera o dinheiro!,,,Rebirth resets your money!
-,No modo de teste não dá para comprar. Entre de novo no jogo.,,,You can't buy in test mode. Rejoin the game.
 ,Dobra a renda das criaturas,,,Doubles creature income
 ,Vem com o Cervo Celestial,,,Comes with the Celestial Stag
 ,+20% de ganho na esteira,,,+20% treadmill gain
@@ -496,7 +496,6 @@ can't be sold"
 ,Não foi possível salvar a troca. Nada mudou.,,,Couldn't save the trade. Nothing changed.
 ,Esse jogador não está mais aqui.,,,That player is no longer here.
 ,Termine o tutorial para trocar.,,,Finish the tutorial to trade.
-,Não dá para trocar no modo de teste.,,,You can't trade in test mode.
 ,Só dá para trocar na zona segura.,,,You can only trade in the safe zone.
 ,Você já está em uma troca.,,,You're already in a trade.
 ,{name} não pode trocar agora.,,,{name} can't trade right now.
@@ -519,7 +518,6 @@ can't be sold"
 ,Sua mochila não tem espaço para essa troca.,,,Your backpack doesn't have room for this trade.
 ,A troca já está sendo salva.,,,The trade is already being saved.
 ,{name} cancelou a troca.,,,{name} canceled the trade.
-,A troca acabou: {name} entrou no modo de teste.,,,Trade over: {name} entered test mode.
 ,A troca acabou: {name} saiu da zona segura.,,,Trade over: {name} left the safe zone.
 ,A troca acabou: {name} saiu do jogo.,,,Trade over: {name} left the game.
 ,Algo deu errado. Tente de novo.,,,Something went wrong. Try again.
@@ -579,16 +577,12 @@ can't be sold"
 ,Você já fez todos os rebirths.,,,You've done every rebirth.
 ,"Rebirth {r}! {n}x dinheiro, {t}x esteira e {bat:translate}",,,"Rebirth {r}! {n}x money, {t}x treadmill and {bat:translate}"
 ,{name:translate}: compra ativada. Obrigado!,,,{name:translate}: purchase activated. Thank you!
-,Modo de teste: sua compra chega quando você entrar de novo no jogo.,,,Test mode: your purchase arrives when you rejoin the game.
 ,Você recebeu:,,,You received:
 ,Prêmio do Índice:,,,Index prize:
 ,{n} diamantes,,,{n} diamonds
 ,{n} de Velocidade,,,{n} Speed
 ,{n}x dinheiro e Velocidade por {m} min,,,{n}x money and Speed for {m} min
 ,"Cervo Celestial (exclusiva, {q:translate}, {n})",,,"Celestial Stag (exclusive, {q:translate}, {n})"
-,"Você está no modo de teste,
-seu progresso não será salvo",,,"You are in test mode,
-your progress will not be saved"
 ,Ovo Comum aleatório ({region:translate}),,,Random Common Egg ({region:translate})
 ,Criatura Comum aleatória ({region:translate}),,,Random Common Creature ({region:translate})
 ,Ovo Incomum aleatório ({region:translate}),,,Random Uncommon Egg ({region:translate})

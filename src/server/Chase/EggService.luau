@@ -301,7 +301,7 @@ local function deliver(nest: Nest, egg: Egg, player: Player)
 	nest.egg = nil
 	clearModel(egg)
 	endRun(egg)
-	if not services.TempleService.addEgg(player, egg.regionId, egg.rarity, egg.modifier) then
+	if not services.TempleService.addEgg(player, egg.regionId, egg.rarity, egg.modifier, false, egg.reservedFor ~= nil) then
 		nest.egg = egg
 		putInNest(nest, egg)
 		notify(player, "Não foi possível guardar o ovo. Ele voltou ao ninho.")

@@ -1,5 +1,6 @@
 --!strict
 -- Tela com todas as chances dos ovos, lidas da configuração.
+-- Desligada por decisão do dono (29/12/2026): as do ovo aparecem no EggCard. Para voltar: Odds.start() e um botão em Main.client.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared

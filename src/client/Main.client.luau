@@ -66,7 +66,6 @@ local BossEvent = require(UI.BossEvent)
 local BatBar = require(UI:WaitForChild("BatBar"))
 local Rhythm = require(UI:WaitForChild("Rhythm"))
 local ChatTag = require(UI.ChatTag)
-local Cheats = require(UI:WaitForChild("Cheats"))
 local Countdown = require(UI:WaitForChild("Countdown"))
 local Creatures = require(UI.Creatures)
 local Daily = require(UI.Daily)
@@ -89,7 +88,6 @@ local Index = require(UI.Index)
 local Leaderboard = require(UI:WaitForChild("Leaderboard"))
 local NotEnough = require(UI:WaitForChild("NotEnough"))
 local OfflinePopup = require(UI.OfflinePopup)
-local Odds = require(UI.Odds)
 local PartyView = require(UI:WaitForChild("PartyView"))
 local Playtime = require(UI.Playtime)
 local Rebirth = require(UI.Rebirth)
@@ -110,7 +108,6 @@ SoundMixer.start()
 GameSounds.start()
 Countdown.start()
 Toast.start()
-Odds.start()
 HatchPopup.start()
 QualityReel.start()
 OfflinePopup.start()
@@ -130,15 +127,14 @@ ChatTag.start()
 local playtime = Playtime.create()
 local daily = Daily.create()
 UpgradeSigns.start()
+-- Duas colunas, por decisão do dono: Rebirth, Loja e Diário; Recompensas, Criaturas e Índice.
 Hud.start({
 	{ text = Rebirth.title, icon = Icons.rebirth, open = Rebirth.open },
-	{ text = Store.title, icon = Icons.store, open = Store.open },
-	{ text = Index.title, icon = Icons.index, open = Index.open },
-	{ text = daily.title, icon = Icons.daily, open = daily.open },
-}, {
 	{ text = playtime.title, icon = Icons.playtime, open = playtime.open },
+	{ text = Store.title, icon = Icons.store, open = Store.open },
 	{ text = "Criaturas", icon = Icons.creatures, open = Creatures.open },
-	{ text = "Chances", icon = Icons.odds, open = Odds.open },
+	{ text = daily.title, icon = Icons.daily, open = daily.open },
+	{ text = Index.title, icon = Icons.index, open = Index.open },
 })
 -- Põem botões na tela principal, então vêm depois dela.
 Store.start()
@@ -149,7 +145,6 @@ BossEvent.start()
 EventNotice.start()
 WeakCreature.start()
 Leaderboard.start()
-Cheats.start()
 Settings.start()
 Announcements.start()
 Hotbar.start()

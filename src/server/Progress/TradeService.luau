@@ -58,7 +58,6 @@ local function canTrade(player: Player): boolean
 		and services.WorldService.isInSafeZone(root.Position)
 		and not services.TutorialService.isActive(player)
 		and not services.BossService.isFighting(player)
-		and not services.DataService.isTest(player) -- a criatura ficaria nos dois saves
 end
 
 local function getLimit(player: Player): number
@@ -252,8 +251,6 @@ local function requestTrade(player: Player, userId: any): Types.Result
 		return fail("Esse jogador não está mais aqui.")
 	elseif services.TutorialService.isActive(player) then
 		return fail("Termine o tutorial para trocar.")
-	elseif services.DataService.isTest(player) then
-		return fail("Não dá para trocar no modo de teste.")
 	elseif not canTrade(player) then
 		return fail("Só dá para trocar na zona segura.")
 	elseif trades[player] then
@@ -310,11 +307,7 @@ local function answerTrade(player: Player, accepted: any): Types.Result
 	end
 	if trades[from] or trades[player] or not canTrade(from) or not canTrade(player) then
 		notify(from, "A troca não pôde começar.")
-		return fail(
-			if services.DataService.isTest(player)
-				then "Não dá para trocar no modo de teste."
-				else "A troca não pôde começar: os dois precisam estar na zona segura."
-		)
+		return fail("A troca não pôde começar: os dois precisam estar na zona segura.")
 	end
 	begin(from, player)
 	return { ok = true }
@@ -416,9 +409,7 @@ local function checkTrades()
 		if trades[player] ~= trade or trade.settling then
 			continue
 		end
-		if services.DataService.isTest(player) then
-			close(trade, `A troca acabou: {player.DisplayName} entrou no modo de teste.`)
-		elseif not canTrade(player) then
+		if not canTrade(player) then
 			close(trade, `A troca acabou: {player.DisplayName} saiu da zona segura.`)
 		elseif dropMissing(trade) then
 			offersChanged(trade)

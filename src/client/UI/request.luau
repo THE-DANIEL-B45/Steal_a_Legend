@@ -28,7 +28,6 @@ local SOUNDS: { [string]: string } = {
 	SellItem = "sell",
 	SellItems = "sell",
 	Rebirth = "rebirth",
-	UseCheat = "claim",
 }
 
 local function request(name: string, ...: any): boolean

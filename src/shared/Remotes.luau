@@ -43,7 +43,6 @@ local FUNCTIONS = {
 	"CancelTrade", -- TradeService ()
 	"FinishDeerScene", -- DeerService (finished: boolean) a cena do Cervo Celestial acabou, ou foi interrompida
 	"JoinBoss", -- BossService (join: boolean)
-	"UseCheat", -- CheatService (code: string) CheatCode
 	"SaveVolumes", -- SettingsService (volumes: Types.Volumes)
 	"SaveQuality", -- SettingsService (quality: Types.Quality)
 	"ShootSlingshot", -- BossService (target: Vector3) ponto mirado
@@ -67,7 +66,7 @@ local EVENTS = {
 	"SpiritRingOver", -- (targetId: number) ele saiu ou foi atingido
 	"SpiritsRising", -- (targetId: number, risesAt: number, spots: { Vector3 }) yokais que brotam do chão
 	"Parried", -- (userId: number, blocked: boolean) levantou a defesa, ou defendeu um golpe
-	"EggHatched", -- (creature: Types.Creature, isNew: boolean, opened: number?) opened: posição na barra da sorte; nil = prêmio, não conta
+	"EggHatched", -- (creature: Types.Creature, isNew: boolean, opened: number?, eggRarity: string?) opened: posição na barra da sorte; nil = prêmio, não conta. eggRarity: do ovo, que pode ser outra
 	"Notify", -- (message: string, look: string?) look: o que o jogador ganhou, de client/UI/Toast; nil = aviso comum
 	"CratePrize", -- (position: Vector3, regionId: number, gains: Types.Gains) o caixote quebrou e o jogador ganhou
 	"CrateTooStrong", -- (creatureId: string, modifier: string) a seguidora é de uma região anterior à do caixote

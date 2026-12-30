@@ -209,6 +209,7 @@ local function readItem(id: any, raw: any): Types.Item?
 			modifier = raw.modifier,
 			slot = raw.slot,
 			hatchAt = raw.hatchAt,
+			sure = if raw.sure == true then true else nil,
 			sped = if type(raw.sped) == "number" then raw.sped else nil,
 		}
 	end

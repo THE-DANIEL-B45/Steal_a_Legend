@@ -14,7 +14,6 @@ local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
 local Remotes = require(Shared.Remotes)
-local StoreConfig = require(Shared.Config.StoreConfig)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
 local Types = require(Shared.Types)
 local bindRemote = require(script.Parent.bindRemote)
@@ -270,12 +269,13 @@ local function hatch(player: Player, data: Types.PlayerData, egg: Types.Egg, isP
 	if opened then
 		data.luck = if lucky then 0 else opened
 	end
+	local rarity = Formulas.rollContents(egg, rng:NextNumber())
 	local creature: Types.Creature = {
 		kind = "creature",
 		id = egg.id, -- o mesmo item, agora chocado: o ovo deixa de existir
-		creatureId = Formulas.rollCreature(egg.regionId, egg.rarity, rng:NextNumber()),
+		creatureId = Formulas.rollCreature(egg.regionId, rarity, rng:NextNumber()),
 		regionId = egg.regionId,
-		rarity = egg.rarity,
+		rarity = rarity,
 		modifier = egg.modifier,
 		quality = Formulas.rollQuality(rng:NextNumber(), lucky),
 		slot = egg.slot,
@@ -284,7 +284,7 @@ local function hatch(player: Player, data: Types.PlayerData, egg: Types.Egg, isP
 	local isNew = not data.discovered[creature.creatureId]
 	data.discovered[creature.creatureId] = true
 	services.DataService.markChanged(player)
-	Remotes.event("EggHatched"):FireClient(player, creature, isNew, opened)
+	Remotes.event("EggHatched"):FireClient(player, creature, isNew, opened, egg.rarity)
 	showItem(player, creature)
 end
 
@@ -347,14 +347,9 @@ local function placeItem(player: Player, slot: any): Types.Result
 	end
 	item.slot = slot
 	if item.kind == "egg" then
-		local seconds = Formulas.hatchSeconds(item.regionId, item.rarity, item.modifier)
 		local amulet = services.AmuletService.getMultiplier(player, "hatch")
-		seconds /= amulet
 		item.sped = if amulet > 1 then amulet else nil
-		if services.StoreService.ownsPass(player, "fastHatch") then
-			seconds *= StoreConfig.hatchScale
-		end
-		seconds = math.ceil(seconds)
+		local seconds = Formulas.playerHatchSeconds(item, amulet, services.StoreService.ownsPass(player, "fastHatch"))
 		if services.TutorialService.isActive(player) then
 			seconds = math.min(seconds, TutorialConfig.hatchSeconds)
 		end
@@ -735,14 +730,15 @@ function TempleService.addEgg(
 	regionId: number,
 	rarity: string,
 	modifier: string,
-	ignoreLimit: boolean?
+	ignoreLimit: boolean?,
+	sure: boolean?
 ): boolean
 	local data = services.DataService.get(player)
 	if not data or not (ignoreLimit or TempleService.hasInventorySpace(player)) then
 		return false
 	end
 	local id = HttpService:GenerateGUID(false)
-	data.items[id] = { kind = "egg", id = id, regionId = regionId, rarity = rarity, modifier = modifier }
+	data.items[id] = { kind = "egg", id = id, regionId = regionId, rarity = rarity, modifier = modifier, sure = sure }
 	services.DataService.markChanged(player)
 	syncTools(player, data)
 	return true
@@ -754,7 +750,7 @@ function TempleService.addCreature(player: Player, regionId: number, rarity: str
 		return false
 	end
 	local id = HttpService:GenerateGUID(false)
-	hatch(player, data, { kind = "egg", id = id, regionId = regionId, rarity = rarity, modifier = "Nenhum" }, true)
+	hatch(player, data, { kind = "egg", id = id, regionId = regionId, rarity = rarity, modifier = "Nenhum", sure = true }, true)
 	syncTools(player, data)
 	return true
 end

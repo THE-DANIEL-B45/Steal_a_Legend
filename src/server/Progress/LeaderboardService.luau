@@ -56,8 +56,8 @@ end
 
 -- Uma falha só atrasa o placar: a próxima gravação tenta de novo.
 local function saveGlobal(player: Player, state: State)
-	if player.UserId <= 0 or services.DataService.isTest(player) then
-		return -- jogador de mentira do teste local do Studio, ou no modo de teste
+	if player.UserId <= 0 then
+		return -- jogador de mentira do teste local do Studio
 	end
 	local velocidade = math.floor(services.SpeedService.getVelocidade(player))
 	if state.saving or velocidade == state.savedVelocidade or not services.DataService.isPersistent() then

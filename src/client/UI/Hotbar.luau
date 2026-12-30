@@ -2,6 +2,7 @@
 -- Barra de itens, no lugar da do Roblox, que só mostra o nome de cada um: aqui cada item tem a sua foto.
 -- Os itens continuam sendo as Tools da mochila do Roblox (InventoryTools); a barra só as mostra e põe na mão.
 -- O que não cabe na barra fica em uma grade, aberta pelo botão "+12".
+local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local StarterGui = game:GetService("StarterGui")
@@ -10,9 +11,11 @@ local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Formulas = require(Shared:WaitForChild("Formulas"))
 local ItemText = require(Shared:WaitForChild("ItemText"))
 local Types = require(Shared.Types)
 
+local EggCard = require(script.Parent:WaitForChild("EggCard"))
 local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 local Translate = require(script.Parent:WaitForChild("Translate"))
@@ -28,6 +31,7 @@ local WIDTH_SHARE = 0.46 -- da tela: dos lados ficam o dinheiro, o botão de pul
 local GRID_COLUMNS = 6
 local GRID_ROWS = 3
 local NAME_SECONDS = 2.5
+local EGG_SECONDS = 5 -- sem mouse, o quadro do ovo aparece ao pegá-lo na mão; com mouse, só enquanto ele está em cima
 local SELECTED = Color3.fromRGB(190, 255, 70)
 local PRESS = TweenInfo.new(0.15, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 local KEYS = {
@@ -74,6 +78,10 @@ local order: { Tool } = {}
 local slots: { [Tool]: Slot } = {}
 local capacity = MAX_SLOTS
 local items: { [string]: Types.Item } = {}
+local state: Types.PlayerState?
+local card: EggCard.Card
+local hovered: Tool? -- com o mouse em cima
+local shownEgg: Tool? -- acabou de ir para a mão, em um aparelho sem mouse
 local held: Tool?
 local nameShownAt = 0
 local queued = false
@@ -112,8 +120,46 @@ local function dress(tool: Tool, slot: Slot)
 	end)
 end
 
+-- O quadro do ovo com o mouse em cima ou, sem mouse, do que acabou de ir para a mão. Ele toma o lugar do nome.
+local function updateCard()
+	local tool = hovered or shownEgg
+	local item = if tool then getItem(tool) else nil
+	if not item or item.kind ~= "egg" or not state then
+		card.frame.Visible = false
+		return
+	end
+	local amulet = Formulas.equippedAmulet(state.equippedAmulets, "hatch")
+	card.show(item, Formulas.playerHatchSeconds(item, if amulet then amulet.multiplier else 1, state.passes.fastHatch == true))
+	local lift = if grid.Visible then grid.Size.Y.Offset + 14 else aboveHeight
+	card.frame.Position = UDim2.new(0.5, 0, 1, -(SLOT + 20 + lift))
+	card.frame.Visible = true
+	nameLabel.Visible, detailsLabel.Visible = false, false
+end
+
+-- O Roblox nem sempre avisa que o mouse saiu (o item muda de tamanho ou de lugar): confere enquanto o quadro está aberto.
+local watching = false
+local function watchMouse()
+	if watching then
+		return
+	end
+	watching = true
+	while hovered do
+		task.wait(0.1)
+		local slot = if hovered then slots[hovered] else nil
+		local mouse = UserInputService:GetMouseLocation() - GuiService:GetGuiInset()
+		local from = if slot then slot.button.AbsolutePosition else Vector2.zero
+		local to = if slot then from + slot.button.AbsoluteSize else Vector2.zero
+		if mouse.X < from.X or mouse.Y < from.Y or mouse.X > to.X or mouse.Y > to.Y then
+			hovered = nil
+		end
+	end
+	watching = false
+	updateCard()
+end
+
 local function setGridOpen(open: boolean)
 	grid.Visible = open and #order > capacity
+	updateCard()
 end
 
 local function select(tool: Tool)
@@ -178,6 +224,20 @@ local function createSlot(tool: Tool): Slot
 	button.Activated:Connect(function()
 		choose(tool)
 	end)
+	-- Só o mouse: no toque, o quadro abre ao pegar o ovo.
+	button.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseMovement then
+			hovered = tool
+			updateCard()
+			watchMouse()
+		end
+	end)
+	button.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseMovement and hovered == tool then
+			hovered = nil
+			updateCard()
+		end
+	end)
 	return {
 		button = button,
 		plate = plate,
@@ -189,16 +249,25 @@ local function createSlot(tool: Tool): Slot
 	}
 end
 
+local function hasMouse(): boolean
+	return UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse
+end
+
 local function showName(tool: Tool)
 	local item = getItem(tool)
 	nameLabel.Text = tool.Name
 	Translate.set(detailsLabel, if item then ItemText.details(item) else "")
 	nameLabel.Visible, detailsLabel.Visible = true, true
+	local isEgg = item ~= nil and item.kind == "egg" and not hasMouse()
+	shownEgg = if isEgg then tool else nil
+	updateCard()
 	local now = os.clock()
 	nameShownAt = now
-	task.delay(NAME_SECONDS, function()
+	task.delay(if isEgg then EGG_SECONDS else NAME_SECONDS, function()
 		if nameShownAt == now then
 			nameLabel.Visible, detailsLabel.Visible = false, false
+			shownEgg = nil
+			updateCard()
 		end
 	end)
 end
@@ -221,6 +290,8 @@ local function updateOrder()
 			table.remove(order, index)
 			slots[tool].button:Destroy()
 			slots[tool] = nil
+			hovered = if hovered == tool then nil else hovered
+			shownEgg = if shownEgg == tool then nil else shownEgg
 		end
 	end
 	for _, tool in found do
@@ -262,7 +333,11 @@ function Hotbar.refresh()
 	if nowHeld and nowHeld ~= held then
 		showName(nowHeld)
 	end
+	if not nowHeld then
+		shownEgg = nil
+	end
 	held = nowHeld
+	updateCard()
 	local extra = #order - capacity
 	moreHolder.Visible = extra > 0
 	more.set(`+{math.max(extra, 0)}`, "blue", true)
@@ -416,6 +491,7 @@ function Hotbar.start()
 	nameLabel = MenuKit.text(root, "", { size = Vector2.new(600, 38), at = Vector2.new(0, 500 - SLOT - 82), max = 34 })
 	detailsLabel = MenuKit.text(root, "", { size = Vector2.new(600, 26), at = Vector2.new(0, 500 - SLOT - 46), max = 22 })
 	nameLabel.Visible, detailsLabel.Visible = false, false
+	card = EggCard.create(root)
 	root.Parent = screen
 	barRoot = root
 	screen.Parent = player:WaitForChild("PlayerGui")
@@ -445,8 +521,9 @@ function Hotbar.start()
 	UserInputService.InputBegan:Connect(onKey)
 end
 
-function Hotbar.update(state: Types.PlayerState)
-	items = state.items
+function Hotbar.update(newState: Types.PlayerState)
+	state = newState
+	items = newState.items
 	queueRefresh()
 end
 
@@ -477,6 +554,7 @@ function Hotbar.setAbove(place: number, object: GuiObject?)
 		label.Position += UDim2.fromOffset(0, aboveHeight - height)
 	end
 	aboveHeight = height
+	updateCard()
 end
 
 -- Largura da fileira de itens, na escala da barra.
@@ -492,6 +570,10 @@ end
 function Hotbar.setVisible(visible: boolean)
 	if screen then
 		screen.Enabled = visible
+		if not visible then
+			hovered = nil
+			updateCard()
+		end
 	end
 end
 

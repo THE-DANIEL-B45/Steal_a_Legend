@@ -137,7 +137,8 @@ local function run(player, seed)
 				luck += 1
 				local lucky = Formulas.isLucky(luck)
 				luck = if lucky then 0 else luck
-				if add(egg.region, egg.rarity, egg.modifier, Formulas.rollQuality(math.random(), lucky)) then
+				local rarity = Formulas.rollContents({ regionId = egg.region, rarity = egg.rarity }, math.random())
+				if add(egg.region, rarity, egg.modifier, Formulas.rollQuality(math.random(), lucky)) then
 					table.insert(visible, t) -- criatura nova no Índice
 				end
 			end

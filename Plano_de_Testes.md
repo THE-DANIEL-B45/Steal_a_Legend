@@ -21,7 +21,6 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Nenhuma combinação rende menos que antes.
 - [x] [Claude] A Fênix Celestial continua em $500/s.
 - [x] [Claude] O ritmo simulado até a região 7 continua perto de 3 horas.
-- [ ] [Você] A tela Chances mostra os multiplicadores (2x, 3x...).
 
 **Caixotes**
 - [x] [Claude] O prêmio muda com a região do caixote e não com a renda do jogador.
@@ -320,7 +319,6 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] A troca acontece 5 segundos depois de os dois confirmarem.
 - [x] [Claude] O dano salta do caixote a cada golpe.
 - [ ] [2+] O bastão está justo para quem bate e para quem apanha, pela internet.
-- [ ] [Você] O botão Cheat e o aviso do modo de teste no celular.
 
 ## Bastão, esteira e destaque (28/12/2026)
 - [x] [Claude] A barra de recarga do bastão só aparece depois do golpe, fica abaixo da barra da lanterna e some quando enche.
@@ -502,7 +500,7 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 
 ## Antes do lançamento
 - [ ] [Você] Decidir se a Medusa volta ao sorteio: `enabled = true` em `EventConfig`.
-- [ ] [Claude] Desligar os códigos do playtest: `cheats = false` em `PlaytestConfig`.
+- [x] [Claude] Os códigos do playtest foram apagados do jogo (29/12/2026).
 Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.
 - [ ] [2+] A etiqueta VIP no chat, vista por outro jogador.
@@ -558,3 +556,12 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] A janela com as imagens dos anéis e as abas coloridas, com o anel e o multiplicador em uso.
 - [ ] [Você] Preço e força dos amuletos, principalmente o último.
 - [ ] [Você] O veneno ficou justo? E os rastros mais curtos?
+
+## Chances por ovo e peso das regiões (29/12/2026)
+- [x] [Claude] As chances de cada ovo somam 100% e o sorteio as respeita (testes).
+- [x] [Claude] Um ovo Mítico da região 7 e um Épico da 4 abertos no Studio: saíram um Épico e um Raro, e o número subiu até 870,000 com os algarismos arredondados.
+- [x] [Claude] O quadro do ovo aparece com o mouse em cima e some quando ele sai, mesmo com o ovo na mão; em um Galaxy A06 simulado, aparece ao pegá-lo.
+- [x] [Claude] Os 6 botões ficam à direita, em 2 colunas de 3, sem cobrir o placar, o botão de pular nem o de parry, no computador e em um Galaxy A06 simulado.
+- [ ] [Dono] Os 6 botões da direita são fáceis de tocar em um celular de verdade.
+- [ ] [Você] O ovo do tutorial dá sempre Comum, e o de presente, sempre Mítico.
+- [ ] [Você] Os testadores acham os números das últimas regiões mais empolgantes, e o ovo Mítico não frustra.
