@@ -73,7 +73,7 @@ def idle0(t):
     p.add('Tail_02', 8)
     p.add('Tail_03', 1)
     p.add('Tail_04', -3)
-    p.add('Tail_05', -4)
+    p.add('Tail_05', 2)
     wave(p, TAIL, t / TI, 5.0, 2, .55, 'z', 0, .15)
     wave(p, TAIL, t / TI, .7, 3, .6, 'x', .5, .1)
     stand(p, REST)
@@ -124,8 +124,8 @@ def fly0(t, slow=1):
     p.add('Jaw_Lower', CLOSED + 7 + 2.5 * sin(b))
     for s, k in SIDES:
         p.add('Horn_' + s, 1.2 * sin(b - 1), 0, 0)
-        p.add(f'Wing_{s}_Root', 8 + 9 * sin(b - .2), -k * (4 + 33 * up(0)), -k * (30 + 6 * sin(b)))
-        p.add(f'Wing_{s}_01', 0, -k * (4 + 11 * up(.55)), -k * 5 * sin(b - .5))
+        p.add(f'Wing_{s}_Root', 8 + 9 * sin(b - .2), -k * (-7 + 30 * up(0)), -k * (30 + 6 * sin(b)))
+        p.add(f'Wing_{s}_01', 0, -k * (1 + 10 * up(.55)), -k * 5 * sin(b - .5))
         for j, a, l, q in (('Tip', 12, .95, 1), ('02', 11, 1.1, .5), ('03', 8, 1.25, 0)):
             p.turn(f'Wing_{s}_{j}', turn(FAN[s], (-3 + 5 * sin(b - .8)) * q) @ rot(0, -k * a * up(l), 0))
     for (n, s), l in LEGS.items():
@@ -171,7 +171,7 @@ def attack0(t):
     p.add('Neck_02', 4 * push)
     p.add('Neck_03', -4 * push + shake)
     p.add('Head', -9 * push + shake)
-    p.add('Jaw_Lower', op * (15 + 1.5 * sin(2 * pi * 13 * t)))
+    p.add('Jaw_Lower', op * (27 + 1.5 * sin(2 * pi * 13 * t)))
     return p
 
 
@@ -185,14 +185,14 @@ def attack(t):
     r = V((0, -1, 0)).rotation_difference(f).to_matrix()
     glow = pulse(t, .02, .10, .45, .56)
     p['Mouth_Glow'] = (m + V((0, .12, 0)) - AT['Mouth_Glow'], r, 1.15 * glow)
-    L = track(t, (.08, 0), (.20, 1.0), (.44, 1.05), (.54, .9))
-    W = track(t, (.08, 0), (.18, 1.0), (.42, 1.0), (.54, 0)) * (1 + .09 * sin(2 * pi * 15 * t))
-    on = W > 1e-3
-    p['Breath_Core'] = (m + f * (0 if t < .44 else 5.0 * (t - .44)) - AT['Breath_Core'], r, V((W, L, W)) if on else 0)
-    p['Breath_Shards'] = (m + f * (0 if t < .44 else 7.0 * (t - .44)) - AT['Breath_Shards'], r @ rot(0, 420 * t, 0), V((W * 1.05, L * 1.03, W * 1.05)) if on else 0)
-    end = m + f * 4.7
-    p['Breath_Impact'] = (end - AT['Breath_Impact'], r @ rot(0, -260 * t, 0), track(t, (.18, 0), (.26, 1.25), (.42, 1.35), (.56, 0)))
-    for i, (names, t0, life, v, spread, size) in enumerate(((MIST, .10, .34, 12, 2.0, 1.9), (SPARK, .10, .28, 16, 2.6, 1.7), (FRAG, .12, .32, 14, 2.4, 1.5))):
+    L = track(t, (.08, 0), (.20, 1.0), (.42, 1.05), (.54, .25))
+    W = track(t, (.08, 0), (.18, 1.0), (.44, 1.0), (.53, 0)) * (1 + .09 * sin(2 * pi * 15 * t))
+    on = W > .08
+    p['Breath_Core'] = (m + f * (0 if t < .42 else 34 * (t - .42)) - AT['Breath_Core'], r, V((W, L, W)) if on else 0)
+    p['Breath_Shards'] = (m + f * (0 if t < .42 else 36 * (t - .42)) - AT['Breath_Shards'], r @ rot(0, 420 * t, 0), V((W * 1.05, L * 1.03, W * 1.05)) if on else 0)
+    end = m + f * 5.3
+    p['Breath_Impact'] = (end - AT['Breath_Impact'], r @ rot(0, -260 * t, 0), track(t, (.18, 0), (.26, 1.15), (.44, 1.3), (.53, .7), (.58, 0)))
+    for i, (names, t0, life, v, spread, size) in enumerate(((MIST, .10, .36, 14, 3.2, 1.8), (SPARK, .10, .28, 18, 4.0, 1.9), (FRAG, .12, .34, 16, 4.2, 1.6))):
         for j, n in enumerate(names):
             z = random.Random(100 * i + j)
             dt = t - (t0 + .32 * j / len(names))

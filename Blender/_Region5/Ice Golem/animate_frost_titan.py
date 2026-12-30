@@ -35,6 +35,14 @@ def legs(p, off=None):
         half(p, 'Knee_' + s, LEG[s][1])
 
 
+def floor(p, list_, z=.10):
+    """chips shrink to nothing as they reach the ground, so none goes through it"""
+    for n in list_:
+        if n in p:
+            o, q, s = p[n]
+            p[n] = o, q, s * max(0., min(1., (AT[n].z + o.z - z) / .25)) if not hasattr(s, '__len__') else V(s) * max(0., min(1., (AT[n].z + o.z - z) / .25))
+
+
 def half(p, joint, lower):
     p[joint] = (V(), ID.to_quaternion().slerp(p[lower][1].to_quaternion(), .5).to_matrix(), 1)
 
@@ -71,8 +79,8 @@ def crumble(p, list_, pose, tag, src, t, T, vel, size, g=16., grow=.05):
         p[n] = (q - AT[n], turn(ax, 380 * dt), sz * ease(0, grow, dt) * min(1, .2 + q.z / .4)) if q.z > .05 else (V(), ID, 0)
 
 
-CHIPS = [('Shoulder_L', (1.7, -.5, 5.3)), ('Chest', (-.6, .95, 5.4)), ('Shoulder_R', (-1.7, .4, 5.3)), ('Forearm_L', (2.3, .1, 4.2)), ('Back_Crystal_Control', (.4, 1.1, 4.8)), ('Forearm_R', (-2.0, .1, 4.4)),
-         ('LowerLeg_L', (1.4, -.4, 2.3)), ('LowerLeg_R', (-1.2, -.4, 2.3))]
+CHIPS = [('Shoulder_L', (1.7, -.5, 4.6)), ('Chest', (-.6, .95, 4.7)), ('Shoulder_R', (-1.7, .4, 4.6)), ('Forearm_L', (2.1, .1, 3.7)), ('Back_Crystal_Control', (.4, 1.1, 4.1)), ('Forearm_R', (-1.9, .1, 3.9)),
+         ('LowerLeg_L', (1.4, -.4, 2.0)), ('LowerLeg_R', (-1.2, -.4, 2.0))]
 TI, SLAM = 6., 5.0
 
 
@@ -110,7 +118,7 @@ def idle0(t):
     p.add('Thumb_L', 0, -4 - 4 * sin(2 * w - 1.6), 0)
     half(p, 'Elbow_L', 'Forearm_L')
     tilt = rot(-3.5 * lift, -3 * lift, 0)
-    spear(p, FOOT + V((0, 0, .95 * up)) + tilt @ (GRIP - FOOT), tilt)
+    spear(p, FOOT + V((0, 0, .85 * up)) + tilt @ (GRIP - FOOT), tilt)
     half(p, 'Elbow_R', 'Forearm_R')
     legs(p)
     loose(p, t, TI, 2, 1)
@@ -127,6 +135,7 @@ def idle(t):
     hide(p, FX)
     d = t - SLAM
     burst(p, SHARD[8:], t, SLAM - .01, FOOT + V((0, 0, .1)), lambda j, z: (3.0 * cos(j * .7), 3.0 * sin(j * .7), z.uniform(3.2, 5.5)), .75, 1.15, 4, 15, .8, align=False)
+    floor(p, SHARD[8:])
     if 0 < d < .95:
         g = track(d, (0, 0), (.07, 1), (.45, .95), (.85, 0))
         p['Ice_Burst'] = (FOOT - AT['Ice_Burst'], rot(0, 0, 20), V((.7 + .3 * g, .7 + .3 * g, max(g, .01))))
@@ -136,7 +145,7 @@ def idle(t):
     return p
 
 
-TS, DUTY, STR = .8, .54, 2.5
+TS, DUTY, STR = .8, .54, 2.15
 
 
 def step(s, k, u):
@@ -148,7 +157,7 @@ def step(s, k, u):
     q = (u - DUTY) / (1 - DUTY)
     y = STR / 2 - STR * q * q * (3 - 2 * q)
     f = track(q, (0, 0), (.35, 34), (.8, -14), (1, 0))
-    return V((x + k * .12 * sin(pi * q), y - a.y - .15, .95 * sin(pi * q) ** .85 + .42 * abs(sin(rad(f))))), rot(f)
+    return V((x + k * .12 * sin(pi * q), y - a.y - .15, .80 * sin(pi * q) ** .85 + .42 * abs(sin(rad(f))))), rot(f)
 
 
 def run0(t):
@@ -193,17 +202,18 @@ def run_(t):
     p = run0(t)
     p.size('Eyelids', pulse(t, .30, .34, .37, .42))
     p.size('Spear_Crystal', 1)
-    crumble(p, SHARD[:10], run0, 'run', CHIPS + [('Chest', (.6, .95, 5.3)), ('Knee_L', (1.2, -.5, 2.6))], t, TS, (0, 2.6, .3), .95, 19)
+    crumble(p, SHARD[:10], run0, 'run', CHIPS + [('Chest', (.6, .95, 4.6)), ('Knee_L', (1.2, -.5, 2.2))], t, TS, (0, 2.6, .3), .95, 19)
     hide(p, SHARD[10:] + FX)
     for i, (s, k) in enumerate(SIDES):                      # ice thrown up by each footfall
         d = (t - i * TS / 2) % TS
         spot = AT[LEG[s][2]] + step(s, k, 0)[0]
         burst(p, SHARD[10 + 4 * i:14 + 4 * i], d, -.031, V((spot.x, spot.y - .3, .12)), lambda j, z: ((-1.6, 1.6, -.7, .8)[j], z.uniform(-1, 1.5), z.uniform(1.8, 3)), .34, .85, 6 + i, 12, 1, align=False, grow=.05)
+    floor(p, SHARD[10:])
     return p
 
 
 TA, HIT = .75, .30
-NEAR, FAR = V((-2.10, .75, 3.95)), V((-1.35, -2.35, 4.35))
+NEAR, FAR = V((-1.95, .70, 3.35)), V((-1.35, -2.10, 3.72))
 
 
 def attack0(t):
@@ -232,7 +242,7 @@ def attack0(t):
     for i, n in enumerate(CLOTH):
         p.add(n, q((.13, -8), (.27, 14), (HIT + .08, -16 if i < 2 else 12), (.52, 6)), 0, 0)
     tilt = q((.12, 70), (.20, 84), (HIT, 87), (.41, 86), (.56, 40))
-    at = track(t, (0, GRIP), (.13, NEAR), (HIT, FAR), (.40, FAR + V((0, .06, 0))), (.56, GRIP + V((-.12, .15, .45))), (.72, GRIP), (TA, GRIP))
+    at = track(t, (0, GRIP), (.018, GRIP + V((0, 0, .05))), (.13, NEAR), (HIT, FAR), (.40, FAR + V((0, .06, 0))), (.56, GRIP + V((-.12, .15, .45))), (.72, GRIP), (TA, GRIP))
     k = track(t, (0, 0), (.10, 1), (.44, 1), (.68, 0), (TA, 0))
     spear(p, at, rot(tilt, 0, q((.12, 0), (HIT, 4), (.42, 4))), (-.55, .75, .35), k)
     half(p, 'Elbow_R', 'Forearm_R')

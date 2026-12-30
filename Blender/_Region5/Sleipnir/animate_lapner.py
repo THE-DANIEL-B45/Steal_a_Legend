@@ -1,4 +1,4 @@
-"""Animations of Lapner. 1_Lapner_Idle, 6 s loop: breathes, looks to both sides, lifts one front leg.
+"""Animations of Lapner. 1_Lapner_Idle, 6 s loop: breathes, looks to both sides, one front leg raised (it paws the ground twice).
 2_Lapner_Run, 0.8 s loop: eight-legged gallop, the four pairs landing one after the other. 3_Lapner_Attack, 0.75 s: charge and a blow with both front hooves."""
 FPS = 60
 KIT = r"C:\Users\ray83\Downloads\robloxgame\Steal_a_Legend\Blender\_Kit\animation_kit.py"
@@ -28,12 +28,18 @@ TI = 6.
 WI = 2 * pi / TI
 
 
+def raised(h):
+    """the front right leg held up, as in the reference. h: 1 up, 0 on the ground"""
+    return V((0, -.34 * h, .66 * h)), 46 * h
+
+
 def idle0(t):
     p = Pose()
     br = sin(3 * WI * t)
     sway = sin(WI * t)
-    lift = pulse(t, 2.7, 3.35, 3.75, 4.5)
-    p.add(BODY, .5 * br, .7 * sway, 0, (.035 * sway + .03 * lift, .02 * sin(2 * WI * t), -.035 + .03 * br))
+    paw = pulse(t, 2.7, 2.95, 3.05, 3.35) + pulse(t, 3.45, 3.7, 3.8, 4.2)
+    lift = 1 - paw
+    p.add(BODY, .5 * br, .7 * sway, 0, (.035 * sway + .04 * lift, .02 * sin(2 * WI * t), -.035 + .03 * br - .03 * paw))
     p.add('Chest', .9 * br)
     yaw = track(t, (0, 0), (.3, 0), (1.0, 19), (1.6, 18), (2.4, -16), (3.0, -17), (4.0, 0), (TI, 0))
     nod = track(t, (0, 0), (1.0, -3), (1.6, 3), (2.4, -2), (3.3, 6), (4.4, 0), (TI, 0))
@@ -49,8 +55,9 @@ def idle0(t):
     p.add('Divine_Halo', 0, 0, 0, (0, .02 * sin(2 * WI * t), .04 * sin(2 * WI * t + 1)))
 
     def feet(pr, k):
-        if pr == 'Front' and k > 0:
-            return (0, -.34 * lift, .95 * lift), 42 * lift
+        if pr == 'Front' and k < 0:
+            o, a = raised(lift)
+            return o + V((0, .02 * br, .035 * br)) * lift, a + 3 * br * lift
         g = pulse(t, *{('Hind', -1): (4.6, 4.85, 4.95, 5.2), ('MidRear', 1): (.9, 1.1, 1.15, 1.35)}.get((pr, k), (9, 10, 11, 12)))
         return (0, 0, .13 * g), 16 * g                        # two other legs shift their weight
     plant(p, feet)
@@ -67,7 +74,7 @@ def idle(t):
 
 
 TF = .8
-STAND, REACH = .32, .66
+STAND, REACH = .32, .58
 PHASE = {'Hind': 0., 'MidRear': .17, 'MidFront': .36, 'Front': .53}
 LEAD = {'Hind': .07, 'MidRear': -.06, 'MidFront': .07, 'Front': -.06}
 
@@ -77,11 +84,11 @@ def stride(u):
     u %= 1
     if u < STAND:
         q = u / STAND
-        return V((0, -REACH + 2 * REACH * q, 0)), 14 * ease(.75, 1, q)
+        return V((0, -REACH + 2 * REACH * q, .03 * ease(.75, 1, q))), 14 * ease(.75, 1, q)
     q = (u - STAND) / (1 - STAND)
     v = 2 * REACH * (1 - STAND) / STAND                       # leaves and arrives at the speed of the ground
     h = lambda a, b, c, d: (2 * q ** 3 - 3 * q * q + 1) * a + (q ** 3 - 2 * q * q + q) * c + (3 * q * q - 2 * q ** 3) * b + (q ** 3 - q * q) * d
-    return V((0, h(REACH, -REACH, v * .55, v * .30), .92 * sin(pi * q) ** 1.25 * (1.12 - .25 * q))), 14 * (1 - ease(0, .2, q)) + 74 * sin(pi * q) * (1 - .6 * q) - 10 * ease(.7, .9, q) * (1 - ease(.9, 1, q))
+    return V((0, h(REACH, -REACH, v * .55, v * .30), .92 * sin(pi * q) ** 1.25 * (1.12 - .25 * q) + .03 * (1 - ease(0, .25, q)))), 14 * (1 - ease(0, .2, q)) + 74 * sin(pi * q) * (1 - .6 * q) - 10 * ease(.7, .9, q) * (1 - ease(.9, 1, q))
 
 
 def beat(t, pr, k):
@@ -127,7 +134,7 @@ def run(t):
         dt = (t - t0) % TF
         life = .55
         at = V((a.x + z.uniform(-.5, .5) * dt, a.y - REACH + v * .05 + 4.2 * dt, .12 + z.uniform(1.6, 3.0) * dt - 3.2 * dt * dt))
-        p[n] = (at - AT[n], rot(0, 0, 200 * dt), 0 if dt > life else z.uniform(.8, 1.2) * ease(0, .06, dt) * (1 - ease(.25, life, dt)))
+        p[n] = (at - AT[n], rot(0, 0, 200 * dt), 0 if dt > life else z.uniform(.8, 1.2) * ease(0, .06, dt) * (1 - ease(.25, life, dt)) * ease(.06, .20, at.z))
     for j, n in enumerate(RUNE):
         d = j * TF / 8
         z = random.Random(20 + j)
@@ -167,8 +174,9 @@ def attack0(t):
         d = .010 * (k + 1)
         if pr == 'Front':                                     # rise and come down together, ahead of the chest
             y = track(t - d, (0, 0), (.08, .05), (.30, GO - .62), (HIT, GO - .74), (.53, GO - .74), (.70, 0))
-            z = track(t - d, (0, 0), (.10, 0), (.31, 1.95), (.345, 1.95), (HIT, 0), (.53, 0), (.61, .38), (.70, 0))
-            return (0, y, z), track(t - d, (0, 0), (.12, 10), (.28, 62), (.36, 10), (HIT, 0), (.55, 0), (.62, 28), (.70, 0))
+            z = track(t - d, (0, 0), (.05, .03), (.10, .07), (.31, 1.95), (.345, 1.95), (HIT, 0), (.53, 0), (.61, .38), (.70, 0))
+            o, u = raised((1 - ease(.02, .16, t) + ease(.60, .74, t)) if k < 0 else 0)
+            return V((0, y, z)) + o, u + track(t - d, (0, 0), (.12, 10), (.28, 62), (.36, 10), (HIT, 0), (.55, 0), (.62, 28), (.70, 0))
         a, b, c, e = {'MidFront': (.12, .30, .54, .70), 'MidRear': (.15, .34, .51, .68), 'Hind': (.18, .39, .49, .66)}[pr]
         y = GO * (ease(a, b, t - d) - ease(c, e, t - d))
         h = lambda m, n: sin(pi * max(0, min(1, (t - d - m) / (n - m))))
