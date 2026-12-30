@@ -1,0 +1,351 @@
+# BLENDER CHARACTER BUILDER — VALKYRIE
+## NORDIC WINGED WARRIOR — ROBLOX LOW-POLY
+
+### GOAL
+
+Create a complete, rigged, optimized and animation-ready 3D Valkyrie character based on the provided reference and model sheet.
+
+The character is a stylized female Nordic warrior with two large black feathered wings, blonde braided hair, a horned iron helmet, dark leather clothing, metallic accessories and a one-handed battle axe.
+
+The character is designed for a Roblox fantasy simulator.
+
+The final result must look like a polished Roblox avatar, not a realistic human.
+
+### 1. BODY AND PROPORTIONS
+
+Create a stylized humanoid female character with:
+- Slightly oversized head.
+- Compact torso.
+- Defined waist.
+- Stylized articulated arms.
+- Stylized articulated legs.
+- Geometric hands and feet.
+- Slightly exaggerated Roblox-inspired proportions.
+
+Maintain a consistent stylized anatomy.
+
+Use separate articulated mesh components where necessary.
+
+### 2. FACE
+
+Create a friendly but confident female warrior face.
+
+Include:
+- Two expressive eyes.
+- Defined eyebrows.
+- Small stylized nose.
+- Natural mouth.
+- Warm fair skin tone.
+
+The face should remain readable beneath the helmet.
+
+Avoid realistic skin pores or photorealistic facial details.
+
+### 3. HAIR
+
+Create long golden-blonde hair.
+
+The hairstyle must have two thick braids extending down past the shoulders.
+
+Build the braids using separate chunky geometric hair sections.
+
+Include:
+- Main blonde hair cap.
+- Front hair strands.
+- Left braid.
+- Right braid.
+- Loose side strands.
+- Rear hair sections.
+
+Create separate braid segments suitable for secondary animation.
+
+Use three blonde shades:
+- #D6A34E
+- #F2CD82
+- #A87535
+
+The braids must move independently during flight.
+
+### 4. HORNED IRON HELMET
+
+Create a Viking-inspired iron helmet.
+
+Include:
+- Main metallic helmet shell.
+- Two large curved horns.
+- Central forehead plate.
+- Metallic rivets.
+- Decorative Nordic engravings.
+- Side reinforcement plates.
+
+Material palette:
+- Dark iron: #45464A
+- Aged silver: #898B8D
+- Bright metal: #C3C5C4
+- Horn ivory: #D7C8A6
+
+The horns must be separate objects attached to the helmet.
+
+The helmet must remain securely attached to the head during all animations.
+
+### 5. BLACK FEATHERED WINGS
+
+The wings are one of the most important elements.
+
+Create TWO large black feathered wings attached to the upper back.
+
+Each wing must have:
+- Wing root.
+- Main structural bones.
+- Multiple rows of individual feathers.
+- Large outer flight feathers.
+- Smaller overlapping cover feathers.
+- Detailed feather tips.
+
+Use dark charcoal and black materials with subtle silver highlights.
+
+Selected feathers may contain small engraved Nordic rune patterns.
+
+The wings must be fully articulated.
+
+They must fold against the back during idle and spread widely during flight.
+
+Do not create leathery membranes.
+
+Do not replace the individual feathers with a single flat mesh.
+
+Each wing should have enough geometry to preserve its feathered appearance during movement.
+
+### 6. CLOTHING
+
+**UPPER BODY**
+
+Create a black leather warrior top.
+
+Include:
+- Dark leather chest garment.
+- Geometric leather sections.
+- Small shoulder straps.
+- Nordic necklace.
+- Ivory-colored pendant.
+
+**LOWER BODY**
+
+Create a layered black leather skirt.
+
+Include:
+- Multiple overlapping skirt panels.
+- Dark brown belts.
+- Metallic rivets.
+- Buckles.
+- Hanging leather straps.
+- Slightly irregular panel lengths.
+
+Use these colors:
+- #171719
+- #29282D
+- #503321
+- #805333
+
+The skirt panels must be separate objects or articulated sections to support movement during flight.
+
+### 7. METALLIC BRACERS
+
+Create two large Nordic metal bracers.
+
+Include:
+- Aged silver material.
+- Engraved geometric patterns.
+- Small metallic rivets.
+- Dark leather interior.
+
+The bracers must be attached to the forearms.
+
+### 8. LEATHER BOOTS
+
+Create two dark brown leather warrior boots.
+
+Include:
+- Thick soles.
+- Reinforced toe sections.
+- Ankle protection.
+- Leather laces.
+- Straps.
+- Small metallic buckles.
+
+The boots must follow the foot bones correctly.
+
+### 9. BATTLE AXE
+
+Create one large one-handed Nordic battle axe.
+
+The axe must be a separate object.
+
+Design:
+- Long dark brown wooden handle.
+- Large angular dark silver axe head.
+- Engraved Nordic runes.
+- Metallic reinforcement.
+- Small decorative details.
+- Slightly worn iron appearance.
+
+Create an attachment point named:
+
+Axe_Grip
+
+Attach the axe securely to the RIGHT HAND.
+
+The right hand must maintain a believable gripping pose.
+
+The left hand remains free.
+
+The axe must support controlled rotation during the attack animation.
+
+### 10. ARMATURE AND RIGGING
+
+Create a unified character armature.
+
+**CORE**
+- Root
+- Hips
+- Spine
+- Chest
+- Neck
+- Head
+
+**LEFT ARM**
+- Shoulder_L
+- UpperArm_L
+- Elbow_L
+- Forearm_L
+- Hand_L
+
+**RIGHT ARM**
+- Shoulder_R
+- UpperArm_R
+- Elbow_R
+- Forearm_R
+- Hand_R
+
+**LEFT LEG**
+- Thigh_L
+- Knee_L
+- LowerLeg_L
+- Foot_L
+
+**RIGHT LEG**
+- Thigh_R
+- Knee_R
+- LowerLeg_R
+- Foot_R
+
+**LEFT WING**
+- Wing_L_Root
+- Wing_L_01
+- Wing_L_02
+- Wing_L_03
+- Wing_L_Tip
+
+**RIGHT WING**
+- Wing_R_Root
+- Wing_R_01
+- Wing_R_02
+- Wing_R_03
+- Wing_R_Tip
+
+**HAIR**
+- Braid_L_01
+- Braid_L_02
+- Braid_L_03
+- Braid_R_01
+- Braid_R_02
+- Braid_R_03
+- Hair_Strand_L
+- Hair_Strand_R
+
+**ADDITIONAL CONTROLS**
+- Helmet_Control
+- Axe_Grip
+- Skirt_Control_01
+- Skirt_Control_02
+- Skirt_Control_03
+
+The feather geometry must be properly parented to the wing structure.
+
+The braids and skirt panels must have secondary movement.
+
+The axe must remain attached to the right hand.
+
+### 11. MODEL ORGANIZATION
+
+Create collections:
+
+Valkyrie_Root
+- Body
+- Head
+- Face
+- Hair
+- Braids
+- Helmet
+- Horns
+- Left_Wing
+- Right_Wing
+- Wing_Feathers
+- Upper_Clothing
+- Lower_Clothing
+- Bracers
+- Boots
+- Axe
+- Armature
+
+Keep all objects organized and correctly named.
+
+### 12. ROBLOX OPTIMIZATION
+
+Optimize for Roblox real-time performance.
+
+Use:
+- Separate meshes for articulated parts.
+- Reusable materials.
+- Simplified geometry for small accessories.
+- Individual feather meshes where visually necessary.
+- Textures for small rune engravings.
+- Appropriate mesh complexity.
+
+Preserve the silhouette and readability of the wings.
+
+Do not assume Blender-only shaders or physics systems automatically transfer into Roblox.
+
+### 13. VALIDATION
+
+Verify:
+- Correct humanoid proportions.
+- Two blonde braids.
+- Horned metallic helmet.
+- Two complete feathered wings.
+- Individual feather readability.
+- Functional wing articulation.
+- Correct leather clothing.
+- Two metallic bracers.
+- Two leather boots.
+- One battle axe.
+- Axe correctly attached to right hand.
+- Functional unified armature.
+- No major mesh intersections.
+- Proper Roblox export compatibility.
+
+### FINAL OUTPUT
+
+Produce:
+
+1. Complete Blender project (.blend).
+2. Rigged Valkyrie model.
+3. Separate battle axe mesh.
+4. Organized wing feather meshes.
+5. Materials and textures.
+6. Roblox-compatible FBX export.
+7. Front, side, back and hero renders.
+8. Animation-ready unified armature.
+9. Roblox implementation instructions.
+
+Do not claim successful exports or tests unless they were actually performed.

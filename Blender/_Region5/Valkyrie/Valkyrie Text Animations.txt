@@ -1,0 +1,389 @@
+# VALKYRIE — COMPLETE ANIMATION BUILDER
+## NORDIC WINGED WARRIOR — BLENDER
+
+### GOAL
+
+Using the existing rigged VALKYRIE model, create THREE complete animations in one Blender project.
+
+All animations must use the same character, armature, geometry, materials, wings, hair, clothing and battle axe.
+
+The axe must remain attached to the RIGHT HAND throughout all animations.
+
+The character must preserve her feminine stylized Roblox proportions and Nordic warrior appearance.
+
+Create all three animations in one production task.
+
+---
+
+# ANIMATION 01 — IDLE
+
+**ANIMATION NAME:** Valkyrie_Idle
+
+**LOOP:** YES — seamless infinite loop.
+
+**TOTAL DURATION:** EXACTLY 5 SECONDS.
+
+### PURPOSE
+
+The Valkyrie stands in a relaxed but confident warrior pose.
+
+Both wings remain folded against her back.
+
+She holds her battle axe in her right hand.
+
+The animation should communicate confidence, calmness and readiness for battle.
+
+### INITIAL POSE
+
+- Character standing upright.
+- Feet naturally positioned.
+- Both wings folded against the back.
+- Right hand holding the axe beside the body.
+- Left arm relaxed.
+- Head facing forward.
+- Braids resting naturally over the shoulders.
+
+### MOVEMENT SEQUENCE
+
+**0.00–1.00 SECONDS — BREATHING**
+
+The chest moves subtly to simulate breathing.
+
+The shoulders make very small movements.
+
+The character maintains her neutral standing posture.
+
+The wings remain folded.
+
+**1.00–2.00 SECONDS — HEAD MOVEMENT**
+
+The head slowly turns toward the left.
+
+The eyes follow the direction of the head.
+
+The head then returns toward the center and begins looking toward the right.
+
+**2.00–3.00 SECONDS — AXE MOVEMENT**
+
+The Valkyrie slightly raises her right arm.
+
+She brings the battle axe forward, lifting it to a comfortable position in front of her torso.
+
+The axe is briefly presented forward as if she is checking her weapon.
+
+The left arm makes a small natural balancing movement.
+
+**3.00–4.00 SECONDS — RETURN**
+
+She lowers the axe.
+
+The right arm returns to its original resting position.
+
+The head returns toward the front.
+
+The wings make a very subtle adjustment.
+
+**4.00–5.00 SECONDS — NEUTRAL POSE**
+
+The character returns to the exact original standing position.
+
+Breathing continues subtly.
+
+The braids and feathers settle.
+
+### SECONDARY MOTION
+
+Animate:
+- Subtle chest breathing.
+- Slight head movements.
+- Small braid movements.
+- Minimal feather adjustments.
+- Small leather skirt movements.
+- Subtle accessory movement.
+
+Do not exaggerate the movement.
+
+### LOOP REQUIREMENTS
+
+The entire animation must last exactly 5 seconds.
+
+The final frame must match the initial frame.
+
+All bones must return to their original positions.
+
+The axe must return to the exact initial position.
+
+The loop must play continuously without visible jumps.
+
+---
+
+# ANIMATION 02 — FLIGHT
+
+**ANIMATION NAME:** Valkyrie_Fly
+
+**LOOP:** YES — seamless infinite loop.
+
+### PURPOSE
+
+The Valkyrie flies forward using her large black feathered wings.
+
+She holds her battle axe in her right hand throughout the entire flight.
+
+The animation must look elegant, agile and powerful.
+
+### FLIGHT POSITION
+
+- Body positioned naturally in a horizontal flying posture.
+- Head facing forward.
+- Torso slightly inclined.
+- Legs extended slightly backward.
+- Both wings fully extended and actively flapping.
+- Right hand holding the battle axe.
+- Left hand free and slightly extended for balance.
+
+### WING MOVEMENT
+
+Both wings perform a coordinated flight cycle.
+
+Each wing must:
+- Rise during the recovery phase.
+- Extend outward.
+- Sweep downward with force.
+- Return upward smoothly.
+
+The feathers must respond naturally to the wing movement.
+
+Individual feathers should have subtle secondary motion.
+
+The wings must not behave like rigid flat boards.
+
+They should retain their feathered silhouette throughout the entire animation.
+
+### ARMS AND WEAPON
+
+The right hand maintains a firm grip on the battle axe.
+
+The right arm stays in a controlled flying position.
+
+The axe should be angled slightly backward or downward to avoid interfering with the wings.
+
+The left arm makes small balancing movements.
+
+The axe must never detach or rotate independently from the hand.
+
+### HAIR AND BRAIDS
+
+The two blonde braids must flow backward during flight.
+
+Each braid should move with subtle delayed motion.
+
+The individual braid sections should react to acceleration and wing movement.
+
+Loose hair strands should trail behind the head.
+
+### CLOTHING
+
+The leather skirt panels and hanging straps should move naturally in the airflow.
+
+Small clothing movements must remain controlled.
+
+The outfit must not deform excessively.
+
+### FEATHER EFFECTS
+
+A few black feathers may occasionally detach and fall behind the character.
+
+These should be separate particle effects, not permanent changes to the wing geometry.
+
+### LOOP REQUIREMENTS
+
+The flight animation must return to its exact initial pose.
+
+The wingbeat must be continuous.
+
+The hair, skirt and feather movement must remain smooth.
+
+The character must maintain the same flying direction and overall posture.
+
+The animation must support infinite playback in Roblox.
+
+---
+
+# ANIMATION 03 — AIRBORNE AXE ATTACK
+
+**ANIMATION NAME:** Valkyrie_Attack
+
+**LOOP:** NO.
+
+**TARGET DURATION:** 0.75 SECONDS.
+
+### PURPOSE
+
+The Valkyrie performs a powerful battle axe strike while remaining airborne.
+
+IMPORTANT: THE CHARACTER MUST CONTINUE FLYING THROUGHOUT THE ENTIRE ATTACK.
+
+She must not land.
+
+She must not transition into a ground attack.
+
+The attack must be performed using the battle axe in her RIGHT HAND.
+
+### MOVEMENT SEQUENCE
+
+**PHASE 1 — PREPARATION**
+
+The character continues her flight.
+
+The right arm draws the axe slightly backward.
+
+The torso rotates subtly to prepare the strike.
+
+The left arm moves forward to maintain balance.
+
+The wings continue flapping.
+
+The braids flow backward.
+
+**PHASE 2 — AXE STRIKE**
+
+The Valkyrie performs a fast and powerful diagonal axe swing.
+
+The right shoulder, elbow and wrist coordinate the movement.
+
+The torso rotates slightly to add force.
+
+The axe moves in a clear diagonal arc.
+
+The wings remain active and continue supporting flight.
+
+### IMPACT EFFECT
+
+At the strongest point of the swing, generate a short magical visual effect.
+
+Create:
+- A golden energy arc following the axe blade.
+- Small glowing golden particles.
+- A brief bright impact flash.
+- A subtle metallic energy trail.
+- A few small feather particles.
+
+The effect must follow the actual movement of the axe.
+
+Do not obscure the character.
+
+**PHASE 3 — RECOVERY**
+
+The right arm returns to the normal flight position.
+
+The axe returns to its original controlled orientation.
+
+The torso faces forward again.
+
+The left arm returns to its flying position.
+
+The wings continue their normal flight cycle.
+
+The character transitions seamlessly back into the flight animation.
+
+### TIMING
+
+The entire attack must last approximately 0.75 seconds.
+
+Use the following timing:
+
+- Preparation: 0.15 seconds.
+- Axe strike: 0.20 seconds.
+- Impact effect: 0.10 seconds.
+- Recovery: 0.30 seconds.
+
+TOTAL: 0.75 SECONDS.
+
+The attack must feel fast, decisive and powerful.
+
+Do not add a long anticipation phase.
+
+---
+
+# GLOBAL ANIMATION REQUIREMENTS
+
+### WING SYSTEM
+
+Both wings must be fully animated.
+
+The wings must work correctly during:
+- Idle.
+- Flight.
+- Airborne attack.
+
+The feathers must follow the wing structure.
+
+Avoid intersections between feathers and the character's body.
+
+### WEAPON CONSISTENCY
+
+The battle axe must remain attached to the right hand.
+
+The hand must preserve a believable grip.
+
+The weapon must follow the arm movement.
+
+Do not allow the axe to float, detach or intersect the character's body.
+
+### SECONDARY MOTION
+
+Animate:
+- Both wings.
+- Individual feather sections.
+- Head.
+- Neck.
+- Torso.
+- Both arms.
+- Both legs.
+- Both braids.
+- Loose hair strands.
+- Skirt panels.
+- Leather straps.
+- Battle axe.
+
+All secondary movements must complement the primary animation.
+
+### ROBLOX COMPATIBILITY
+
+Prepare all animations for Roblox Studio.
+
+Separate skeletal animations from visual effects whenever necessary.
+
+Provide implementation instructions for:
+- Wing feather particles.
+- Golden attack trail.
+- Impact flash.
+- Hair secondary movement.
+- Feather detachment.
+- Axe attachment.
+
+Do not assume Blender-only particle systems automatically transfer into Roblox.
+
+### FINAL OUTPUT
+
+Create all three animations in the same Blender project.
+
+Export:
+
+1. Valkyrie_Idle — looping, exactly 5 seconds.
+2. Valkyrie_Fly — looping.
+3. Valkyrie_Attack — non-looping, approximately 0.75 seconds.
+
+All animations must use the same armature.
+
+Provide animation previews and Roblox implementation instructions.
+
+Verify that:
+- The wings work correctly.
+- The axe remains in the right hand.
+- The braids move naturally.
+- The character remains airborne during flight and attack.
+- The attack transitions back into flight.
+- The idle loop is exactly 5 seconds and seamless.
+
+Do not claim successful exports or tests unless they were actually performed.
