@@ -1,5 +1,5 @@
 """Animations of Baihu. 1_Baihu_Idle, 7 s loop: looks left, then right, crouches, raises the head and roars rings of blue light.
-2_Baihu_Run, 0.8 s loop, always in the air: leaps on invisible platforms; each paw that touches one makes a ripple (markers Paw_BL...).
+2_Baihu_Run, 0.8 s loop, on the ground: bounding run, hind paws first, then the front ones; each paw that lands makes a ripple (markers Paw_BL...).
 3_Baihu_Attack, 0.75 s: 0.15 opening the mouth, 0.25 burst (marker MouthBurst), 0.15 spreading, 0.20 back."""
 import numpy as np
 FPS = 60
@@ -157,8 +157,8 @@ def idle0(t, fxs=True):
     return p
 
 
-TR, ALT, HOLD, SPEED = .8, 1.25, .22, 9.
-HITS = {'BL': .0, 'BR': .08, 'FL': .42, 'FR': .50}              # when each paw meets its platform (part of the cycle)
+TR, ALT, HOLD, SPEED = .8, 0., .32, 6.2
+HITS = {'BL': .0, 'BR': .10, 'FL': .38, 'FR': .50}              # when each paw lands (part of the cycle)
 SPAN = SPEED * HOLD * TR
 AHEAD = {'F': -.86, 'B': -.70}
 GROUND = {'FL': (18.5, -19), 'FR': (-18.5, -19), 'BL': (18, 35), 'BR': (-18, 35)}
@@ -193,6 +193,7 @@ def run0(t):
                 foot = V((0, track(g, (0, y1), (.16, y1 + (.38 if k == 'F' else .26)), (.80, y0 - (.10 if k == 'F' else .06)), (1, y0)), ALT + h * track(g, (0, 0), (.45, .70), (.80, .46), (1, 0))))
                 pitch = track(g, (0, 30), (.25, 62), (.62, 34), (.85, -8), (1, 0))
                 meta = track(g, (0, 40), (.25, 60), (.65, 12), (1, 0))
+            foot.z += .0022 * max(0, pitch)                     # the claws do not go into the ground
             if k == 'F':
                 p.add('Shoulder_F' + s, -9 * (foot.y / .8) * -1, 0, 0)
             paw_at(p, k, s, d, foot, pitch, meta)
@@ -200,18 +201,20 @@ def run0(t):
         p.add(n, (62, 18, -14, -18, -8)[i] + (5, 7, 9, 10, 10)[i] * sin(w - .8 * i - .6), 0, (2, 3, 4, 5, 5)[i] * sin(w - .7 * i))
     aura(p, t, TR, .8, .25 + .10 * sin(w), 1, 1)
     p['Cosmic_Smoke_Floor'] = (V(), ID, 0)
+    for n in SMOKE:                                             # the body is lower than when he stands
+        p.add(n, 0, 0, 0, (0, 0, .38 if 'Tail' in n else .12))
     hide(p, BURST)
     air = V((0, SPEED, 0))
-    for i, (k, h) in enumerate(HITS.items()):                   # the platform stays behind as he goes on
+    for i, (k, h) in enumerate(HITS.items()):                   # the place he stepped on stays behind
         dt = ((f0 - h) % 1) * TR
-        g = V((GROUND[k][0] * K, GROUND[k][1] * K + AHEAD[k[0]], ALT - .03))
+        g = V((GROUND[k][0] * K, GROUND[k][1] * K + AHEAD[k[0]], ALT + .05))
         x = dt / .50
         n = 'Ripple_' + k
         p[n] = (g + air * dt - AT[n], rot(0, 0, 90 * x), (.35 + 1.15 * x ** .6) * ease(0, .10, x) * (1 - ease(.70, 1, x)) if x < 1 else 0)
         r = random.Random(40 + i)
         for j, n in enumerate(BST[i * 5:i * 5 + 5] + BDU[i * 4:i * 4 + 4]):
             a = 2 * pi * (j + r.random()) / 9
-            v = V((sin(a), cos(a), 0)) * r.uniform(1.4, 3.0) + V((0, 0, r.uniform(-.5, 1.4)))
+            v = V((sin(a), cos(a), 0)) * r.uniform(1.4, 3.0) + V((0, 0, r.uniform(.2, 1.6)))
             life = r.uniform(.34, .58)
             x = dt / life
             p[n] = (g + (air * .85 + v * (1 - .4 * x)) * dt - AT[n], rot(0, 200 * dt, 0), r.uniform(.7, 1.05) * ease(0, .12, x) * (1 - ease(.45, 1, x)) if x < 1 else 0)

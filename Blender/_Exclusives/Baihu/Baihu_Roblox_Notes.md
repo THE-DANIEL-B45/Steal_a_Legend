@@ -11,10 +11,10 @@ Nada foi enviado nem testado no Roblox. Isto é o que o arquivo tem e os valores
 | Animação | Duração | Repete | Marcas |
 |---|---|---|---|
 | `1_Baihu_Idle` | 7 s | sim | `Roar` 4,22 s, `RoarEnd` 5,2 s |
-| `2_Baihu_Run` | 0,8 s | sim, sem sair do lugar | `Paw_BL` 0 s, `Paw_BR` 0,06 s, `Paw_FL` 0,34 s, `Paw_FR` 0,40 s |
+| `2_Baihu_Run` | 0,8 s | sim, sem sair do lugar | `Paw_BL` 0 s, `Paw_BR` 0,08 s, `Paw_FL` 0,30 s, `Paw_FR` 0,40 s |
 | `3_Baihu_Attack` | 0,75 s | não | `MouthBurst` 0,15 s, `BurstEnd` 0,40 s |
 
-Na corrida ele nunca toca o chão: as patas pisam em plataformas invisíveis a 1,25 stud de altura. O ritmo combina com 9 studs/s vezes a escala do modelo; em outra velocidade, acelere a animação na mesma proporção.
+Na corrida as patas pisam no chão. O ritmo combina com 6,2 studs/s vezes a escala do modelo; em outra velocidade, acelere a animação na mesma proporção.
 
 ## Pontos para os efeitos
 
