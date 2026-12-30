@@ -50,6 +50,8 @@ CREATURES = {
                   studio=dict(TARGET=(0, .9, 3.1), WIDE=8.7, WORLD=.75, HERO_AZ=-24, HERO_UP=.10)),
     'lapner': dict(folder=r'_Region5\Sleipnir', build='build_lapner.py', animate='animate_lapner.py', name='Lapner', idle='1_Lapner_Idle',
                    studio=dict(TARGET=(0, .3, 3.2), WIDE=8.0, WORLD=.8, HERO_AZ=40, HERO_UP=.12)),
+    'wyrm': dict(folder=r'_Region5\Ice Dragon', build='build_frost_wyrm.py', animate='animate_frost_wyrm.py', name='Frost_Wyrm', idle='1_FrostWyrm_Idle',
+                 studio=dict(TARGET=(0, 1.2, 3.1), WIDE=10.2, WORLD=.7, HERO_AZ=-42, HERO_UP=.10)),
 }
 
 
