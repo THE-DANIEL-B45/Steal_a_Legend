@@ -1,0 +1,21 @@
+EGYPTIAN SPHINX (Lendária, Região 6)
+
+O QUE TEM NO MODELO
+- Corpo de leão deitado: tronco, peito, 2 pernas da frente (braço, antebraço, pata) e 2 de trás (coxa, pé, pata).
+- 4 patas com 4 dedos e garras pequenas. Cauda em 5 partes, com o tufo marrom no chão.
+- Cabeça de faraó: rosto, 2 olhos, 2 pálpebras, sobrancelhas, orelhas e barba cerimonial.
+- Nemes com listras azuis e douradas que seguem o tecido e se juntam atrás. As pontas do peito e o rabo do nemes são peças separadas.
+- Cobra (Uraeus) na testa e colar real em faixas (ouro, turquesa, marrom e azul).
+- 38 peças, cerca de 9.050 triângulos, 3,7 unidades de altura deitada. Cada peça já gira no lugar da sua articulação.
+
+ANIMAÇÕES (60 quadros por segundo, botões na tecla N, aba "Egyptian Sphinx")
+- 1_Sphinx_Sleep, 5 s, repete: deitada, olhos fechados, respirando, a cabeça pende e volta.
+- 2_Sphinx_WakeUp, 0,7 s: abre os olhos e se levanta rápido. Termina em pé.
+- 3_Sphinx_Run, 0,6 s, repete: galope sem sair do lugar.
+- 4_Sphinx_Attack, 0,75 s: tapa com a pata esquerda da frente. Começa e termina em pé. A batida está no quadro 23.
+
+LIMITAÇÕES
+- Na referência, a cauda aparece de um lado na vista SIDE e do outro na BACK. Um modelo só pode ter um lado: segui HERO e SIDE.
+- As listras azuis e douradas são áreas de cor da mesma peça, não peças separadas.
+- As animações foram conferidas quadro a quadro, não em movimento.
+- Sem FBX e sem teste no Roblox.

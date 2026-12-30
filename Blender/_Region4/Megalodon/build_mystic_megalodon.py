@@ -145,17 +145,39 @@ for s in (-1, 1):                                           # plates of the skul
 hull(HD, mirror(P(24, 462, 797), P(20, 461, 806), P(28, 476, 815), P(22, 474, 788)), NAVY(.35), 3)
 horn(HD, P(0, 574, 748), P(0, 590, 716), 9 * K, STONE, .7)
 hull(HD, mirror(P(26, 476, 820), P(52, 530, 832), P(62, 590, 838), P(0, 476, 818), P(0, 596, 822), P(20, 476, 816), P(50, 590, 818)), MAW, 3)     # roof of the mouth
-for s in (-1, 1):
-    for k in range(9):
-        t = k / 8
-        if k == 0 and s < 0:
-            continue
-        a = P(s * (0 if k == 0 else 29 + 37 * t ** .9), 474 + 104 * max(0, t - .1) ** 1.05, 822 + 9 * t)
-        L = (15, 14, 17, 13, 16, 13, 14, 11, 9)[k]
-        horn(HD, a, a + V((-s * .02, .02, -L * K)), 5.2 * K * (1.05 - .25 * t), TOOTH, 1)
-        if 0 < k < 7:
-            b = P(s * (22 + 30 * t), 486 + 90 * t, 826 + 7 * t)
-            horn(HD, b, b + V((0, .03, -8 * K)), 3.6 * K, TOOTH, 1)
+
+
+def teeth(part, path, up, lens, r, first=.5):
+    """a gum that follows the edge of the mouth from one side to the other (path = half, from the middle), with the teeth set along its middle.
+    up = 1 for teeth that point up, -1 down"""
+    q = [V(p) for p in path]
+    q = [V((-p.x, p.y, p.z)) for p in q[:0:-1]] + q
+    out = []
+    for i, p in enumerate(q):
+        t = (q[min(i + 1, len(q) - 1)] - q[max(i - 1, 0)]).normalized()
+        n = t.cross(V((0, 0, 1))).normalized()                  # across the gum
+        out.append([p + n * w * K + V((0, 0, up * h * K)) for w, h in ((-6, -7), (6, -7), (6.5, -1), (-6.5, -1), (3.6, 2), (-3.6, 2))])
+    for a, b in zip(out, out[1:]):
+        hull(part, a + b, STONE, 2)
+    half = q[len(path) - 1:]
+    l = [0]
+    for a, b in zip(half, half[1:]):
+        l.append(l[-1] + (b - a).length)
+    m = len(lens)
+    step = (l[-1] - 3 * K) / (m - .5 + first)
+    for k, L in enumerate(lens):
+        x = step * (k + first)
+        i = max(j for j in range(len(half) - 1) if l[j] <= x)
+        p = half[i].lerp(half[i + 1], (x - l[i]) / (l[i + 1] - l[i]))
+        t = (half[i + 1] - half[i]).normalized()
+        w = min(r * K * (.62 + .38 * L / max(lens)), step * .47)
+        for s in (-1, 1):
+            f = V((s, 1, 1))
+            c = V((p.x * f.x, p.y, p.z))
+            horn(part, c, c + V((-s * .012, 0, up * (L + 2) * K)), w, TOOTH, 1, V((t.x * f.x, t.y, 0)))
+
+
+teeth(HD, [P(*p) for p in ((0, 469, 817), (15, 470, 817), (26, 476, 819), (36, 490, 822), (45, 508, 826), (54, 530, 830), (61, 556, 833), (66, 584, 836))], -1, (15, 12, 17, 13, 17, 13, 16, 12, 14, 11, 12, 9), 6)
 EY, LD = Part('Eyes', 'Eyes', HD.origin, 'Head'), Part('Eyelids', 'Eyes', HD.origin, 'Head')
 for s, _ in SIDES:
     d = V((s * .80, -.58, .14)).normalized()
@@ -171,14 +193,7 @@ for s in (-1, 1):                                           # blocks of the jaw
     hull(JW, [P(s * a, b, c) for a, b, c in ((48, 564, 879), (64, 594, 844), (74, 612, 850), (72, 612, 876), (54, 578, 897), (64, 598, 882))], STONE, 3)
 hull(JW, mirror(P(20, 534, 903), P(40, 564, 879), P(58, 596, 845), P(0, 532, 904), P(0, 598, 856), P(0, 566, 893), P(20, 600, 872)), MAW, 3)
 hull(JW, mirror(P(10, 546, 895), P(16, 570, 878), P(14, 594, 858), P(0, 544, 893), P(0, 572, 872), P(0, 594, 852), P(10, 594, 866)), ('maw', 3), 3)     # tongue of energy
-for s in (-1, 1):
-    for k in range(8):
-        t = k / 7
-        if k == 0 and s < 0:
-            continue
-        a = P(s * (0 if k == 0 else 20 + 36 * t ** .9), 530 + 56 * max(0, t - .08) ** 1.0, 903 - 50 * t)
-        L = (15, 13, 18, 13, 16, 12, 13, 9)[k]
-        horn(JW, a, a + V((-s * .02, -.05, L * K)), 5.2 * K * (1.05 - .25 * t), TOOTH, 1)
+teeth(JW, [P(*p) for p in ((0, 531, 902), (13, 531, 902), (23, 535, 899), (33, 548, 891), (43, 563, 879), (52, 579, 863), (60, 595, 846))], 1, (14, 11, 17, 12, 17, 12, 15, 11, 11, 8), 6)
 
 # ================================================================ cyan energy
 FLAMES = [('Mouth_Energy_1', 'Head', (10, 556, 856), (4, 462, 858), 15, 1), ('Mouth_Energy_2', 'Head', (-14, 560, 864), (-20, 492, 874), 10, -1), ('Mouth_Energy_3', 'Head', (0, 566, 846), (12, 500, 842), 8, 1),
