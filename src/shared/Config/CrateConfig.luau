@@ -20,7 +20,7 @@ return table.freeze({
 	typicalCommons = 8, -- [TESTAR] a renda típica é a de tantas criaturas Comuns da região
 	moneyChance = 0.5, -- o resto é Velocidade
 
-	guardianDistance = 28, -- [TESTAR] do guardião ao caixote, para não cair sobre os ovos
+	guardianDistance = 42, -- [TESTAR] do guardião ao caixote, para não cair sobre os ovos
 	crateDistance = 24, -- [TESTAR] entre caixotes
 	signDistance = 12, -- [TESTAR] da linha entre a entrada e a placa da região, para não tapar a placa
 	wallMargin = 11, -- [TESTAR] das bordas da região

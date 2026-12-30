@@ -43,7 +43,7 @@ local function load(creatureId: string): Rig
 		pieces = {},
 		animations = {},
 		stretchy = {},
-		effects = data.attack.effects,
+		effects = if data.attack then data.attack.effects else {},
 	}
 	for index, piece: Piece in data.pieces do
 		local center = piece.center
@@ -54,10 +54,10 @@ local function load(creatureId: string): Rig
 			size = Vector3.new(piece.size[1], piece.size[2], piece.size[3]),
 		}
 	end
-	for _, name in { "idle", "move", "attack", "look", "stop", "wake", "windup", "charge" } do
+	for _, name in { "idle", "move", "attack", "look", "stop", "wake", "windup", "charge", "grab" } do
 		local source: Source? = data[name]
 		if not source then
-			continue -- só "idle", "move" e "attack" são obrigatórias
+			continue -- só "idle", "move" e "attack" são obrigatórias, e o tentáculo do Kraken tem só "idle" e "grab"
 		end
 		local tracks: { [string]: { CFrame } } = {}
 		local rates = source.rates or {}

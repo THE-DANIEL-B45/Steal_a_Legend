@@ -28,6 +28,8 @@ local slotLayout = require(script.Parent.slotLayout)
 
 local FLOOR_THICKNESS = 2
 local SCALE = WorldConfig.templeScale
+local WIDE = WorldConfig.templeWidthScale
+local TEMPLE_SCALE = Vector3.new(WIDE, SCALE, SCALE)
 local WALL_THICKNESS = 4
 local MAX_SLOTS = EconomyConfig.slotUpgrades[#EconomyConfig.slotUpgrades].slots + StoreConfig.extraSlots
 
@@ -52,20 +54,20 @@ local COLORS = {
 }
 
 -- Medidas dentro da base: X para a direita, Z negativo para a frente (corredor).
--- As que têm SCALE estão no tamanho do arquivo da artista.
+-- As que têm SCALE ou WIDE (só a largura) estão no tamanho do arquivo da artista.
 -- O templo é um pouco mais alto que a praça, para os dois chãos não piscarem.
 local TEMPLE_OFFSET = CFrame.new(0, 0.2, -7)
 -- Dentro do templo, com a origem do arquivo da artista. O pátio vai até a escada; atrás dela fica o templo.
 local YARD_FRONT_Z = -25 * SCALE
 local TEMPLE_FRONT_Z = -11 * SCALE
-local STAIRS = { width = 8.2 * SCALE, frontZ = -14 * SCALE, backZ = -9 * SCALE }
+local STAIRS = { width = 8.2 * WIDE, frontZ = -14 * SCALE, backZ = -9 * SCALE }
 local TEMPLE_HEIGHT = 3 * SCALE
--- Painel para o corredor. Sobram uns 5 studs entre a esteira e o templo.
-local TREADMILL_OFFSET = CFrame.new(-10, 0, -24.2) * CFrame.Angles(0, math.pi, 0)
+-- Painel para o corredor. Sobram uns 8 studs entre a esteira e o templo.
+local TREADMILL_OFFSET = CFrame.new(-15, 0, -29) * CFrame.Angles(0, math.pi, 0)
 local BELT = { center = Vector3.new(0, 0, -0.3), size = Vector3.new(5, 0.7, 8.8) }
 local CONSOLE = { center = Vector3.new(0, 0, 4.8), size = Vector3.new(6, 5, 1.4) }
-local COLLECT_OFFSET = CFrame.new(9 * SCALE, 0, -18 * SCALE)
-local COLLECT_SIZE = Vector3.new(6, 0.55, 6) * SCALE
+local COLLECT_OFFSET = CFrame.new(9 * WIDE, 0, -18 * SCALE)
+local COLLECT_SIZE = Vector3.new(6, 0.55, 6) * TEMPLE_SCALE
 -- Camadas que cobrem o botão verde da artista, de quem tem a Coleta Automática. Lado e altura.
 local AUTO_COLLECT_LAYERS = { Vector2.new(6.9, 0.2) * SCALE, Vector2.new(6.3, 0.6) * SCALE, Vector2.new(5.5, 0.64) * SCALE }
 local AUTO_COLLECT_IMAGE = "rbxassetid://104524954351557" -- dinheiro azul
@@ -73,18 +75,20 @@ local AUTO_COLLECT_IMAGE = "rbxassetid://104524954351557" -- dinheiro azul
 local SPAWN_OFFSET = CFrame.new(0, 0.4 * SCALE, -20 * SCALE)
 -- Placas de upgrade da artista. A da esteira ficava atrás dela, que agora é alta: foi para o lado de fora,
 -- virada para o círculo e atrás do painel. O dono vê o botão de compra na frente do quadro.
-local SIGN_BOARD = { size = Vector3.new(5.2 * SCALE, 3.2 * SCALE, 0.1), height = 1.25 * SCALE, front = -0.45 * SCALE }
+local SIGN_BOARD = { size = Vector3.new(5.2 * WIDE, 3.2 * SCALE, 0.1), height = 1.25 * SCALE, front = -0.45 * SCALE }
 local SIGN_OFFSETS = {
-	TreadmillSign = CFrame.new(-15, 0, -17.6) * CFrame.Angles(0, -math.pi / 2, 0),
-	TempleSign = CFrame.new(9 * SCALE, 0, -11.94 * SCALE),
+	TreadmillSign = CFrame.new(-21, 0, -21.5) * CFrame.Angles(0, -math.pi / 2, 0),
+	TempleSign = CFrame.new(9 * WIDE, 0, -11.94 * SCALE),
 }
 -- Slot de destaque, na frente do pátio e do lado do botão de coleta: à direita de quem sai do templo.
-local SHOWCASE_OFFSET = CFrame.new(12, 0, -36)
-local GIFT_OFFSET = CFrame.new(-12, 0, -36) -- o do ovo de presente, do outro lado do caminho
-local SHOWCASE_STEP = Vector3.new(7.4, 1, 7.4) -- degrau embaixo dele
+local SHOWCASE_OFFSET = CFrame.new(16, 0, -42.25)
+local GIFT_OFFSET = CFrame.new(-16, 0, -42.25) -- o do ovo de presente, do outro lado do caminho
+local PEDESTAL_SCALE = SceneryConfig.pedestalScale
+local SHOWCASE_STEP = Vector3.new(7.4 * PEDESTAL_SCALE, 1, 7.4 * PEDESTAL_SCALE) -- degrau embaixo dele
+local SLOT_SIZE = Vector3.new(6, 0.5, 6) -- da artista
 local SHOWCASE_FRAME = "PassFrame6" -- a moldura roxa dos slots do passe
 local GIFT_FRAME = "Frame6"
-local TREADMILL_SIGN_ART = CFrame.new(-9 * SCALE, 0, -11.94 * SCALE) -- onde ela está no modelo
+local TREADMILL_SIGN_ART = CFrame.new(-9 * WIDE, 0, -11.94 * SCALE) -- onde ela está no modelo
 -- Foto e nome do dono acima da entrada, por estágio do templo.
 local OWNER_SIZE = Vector2.new(10, 6.5) * SCALE
 local OWNER_HEIGHTS = { 16, 16, 18, 17.5, 17.5, 17.5 }
@@ -411,7 +415,7 @@ local function buildCorridor(parent: Instance)
 			CollectionService:AddTag(nest, "EggNest")
 		end
 		-- Também só marca o lugar. A cama existe nas regiões com guardianNest em shared/Eggs.
-		local bed = block(folder, "GuardianNest", Vector3.new(14, 0.2, 14), WorldService.getGuardianCFrame(regionId), COLORS.nest)
+		local bed = block(folder, "GuardianNest", Vector3.new(28, 0.2, 28), WorldService.getGuardianCFrame(regionId), COLORS.nest)
 		bed.CanCollide = false
 		bed.Transparency = 1
 		bed:SetAttribute("RegionId", regionId)
@@ -500,8 +504,8 @@ local function buildTempleColliders(parent: Instance, center: CFrame, data: Scen
 	ramp.Transparency = if hidden then 1 else 0
 	ramp.Parent = parent
 	for _, item in data.boxes or {} do
-		local size = Scenery.vector(item.size) * SCALE
-		local bottom = Scenery.vector(item.center) * SCALE - Vector3.yAxis * size.Y / 2
+		local size = Scenery.vector(item.size) * TEMPLE_SCALE
+		local bottom = Scenery.vector(item.center) * TEMPLE_SCALE - Vector3.yAxis * size.Y / 2
 		collider(parent, "TempleWall", size, center * CFrame.new(bottom), COLORS.temple, hidden)
 	end
 end
@@ -527,7 +531,7 @@ local function showTemple(base: Base, slotCount: number, openSlots: number)
 	local center = base.templeCenter
 	local folder = Instance.new("Folder")
 	folder.Name = "Temple"
-	local art = Scenery.place(name, center, folder, SCALE)
+	local art = Scenery.place(name, center, folder, TEMPLE_SCALE)
 	local sign = art and art:FindFirstChild("SignTreadmill")
 	if sign and sign:IsA("BasePart") then
 		sign.CFrame = center
@@ -537,7 +541,7 @@ local function showTemple(base: Base, slotCount: number, openSlots: number)
 	end
 	buildTempleColliders(folder, center, data, art ~= nil)
 
-	local places = slotLayout(data.slots or {}, openSlots, SceneryConfig.minSlotSpacing, SCALE)
+	local places = slotLayout(data.slots or {}, openSlots, SceneryConfig.minSlotSpacing, SCALE, SceneryConfig.slotSideOffset)
 	for slot, pad in base.slots do
 		local place = places[slot]
 		pad.Parent = if place then base.model else nil
@@ -549,8 +553,8 @@ local function showTemple(base: Base, slotCount: number, openSlots: number)
 			pad.Transparency = if art then 1 else 0
 			-- Os do passe, sempre os últimos, são roxos.
 			local kind = if slot > slotCount then "Pass" else ""
-			Scenery.placePiece("slots", `{kind}Frame{stage}`, position, folder)
-			Scenery.placePiece("slots", `{kind}Number{slot}`, position, folder)
+			Scenery.placePiece("slots", `{kind}Frame{stage}`, position, folder, SceneryConfig.slotScale)
+			Scenery.placePiece("slots", `{kind}Number{slot}`, position, folder, SceneryConfig.slotScale)
 		end
 	end
 	base.ownerSign.StudsOffsetWorldSpace = Vector3.new(0, OWNER_HEIGHTS[stage] * SCALE, OWNER_Z - (YARD_FRONT_Z + TEMPLE_FRONT_Z) / 2)
@@ -581,7 +585,7 @@ local function showAutoCollect(base: Base, on: boolean)
 	local model = Instance.new("Model")
 	model.Name = "AutoCollect"
 	for index, layer in AUTO_COLLECT_LAYERS do
-		local size = Vector3.new(layer.X, layer.Y, layer.X)
+		local size = Vector3.new(layer.X * WIDE / SCALE, layer.Y, layer.X)
 		local part = block(model, "Layer", size, base.templeCenter * COLLECT_OFFSET, COLORS.autoCollect[index])
 		part.CanCollide = false
 		if index == #AUTO_COLLECT_LAYERS then
@@ -599,18 +603,18 @@ end
 local function buildPedestal(parent: Instance, name: string, center: CFrame, frame: string, color: Color3): BasePart
 	block(parent, `{name}Step`, SHOWCASE_STEP, center, COLORS.temple)
 	local top = center * CFrame.new(0, SHOWCASE_STEP.Y, 0)
-	local pad = block(parent, name, Vector3.new(6, 0.5, 6), top, color)
-	if Scenery.placePiece("slots", frame, top, parent) then
+	local pad = block(parent, name, SLOT_SIZE * PEDESTAL_SCALE, top, color)
+	if Scenery.placePiece("slots", frame, top, parent, PEDESTAL_SCALE) then
 		pad.Transparency = 1
 	end
 	return pad
 end
 
 local function buildBase(parent: Instance, index: number): Base
-	-- Lado a lado, de frente para o corredor. As primeiras ficam no meio,
-	-- ímpares para a esquerda e pares para a direita.
-	local side = if index % 2 == 1 then -1 else 1
-	local x = side * (math.ceil(index / 2) - 0.5) * WorldConfig.baseSpacing
+	-- Lado a lado, de frente para o corredor. A primeira fica no meio; as outras se afastam dela,
+	-- pares para a esquerda e ímpares para a direita.
+	local side = if index % 2 == 0 then -1 else 1
+	local x = side * math.floor(index / 2) * WorldConfig.baseSpacing
 	local center = CFrame.new(x, 0, WorldConfig.baseCenterZ)
 	local templeCenter = center * TEMPLE_OFFSET
 
@@ -631,7 +635,7 @@ local function buildBase(parent: Instance, index: number): Base
 
 	local slots = {}
 	for slot = 1, MAX_SLOTS do
-		local pad = block(model, `Slot{slot}`, Vector3.new(6, 0.5, 6), center, COLORS.slot)
+		local pad = block(model, `Slot{slot}`, SLOT_SIZE * SceneryConfig.slotScale, center, COLORS.slot)
 		pad:SetAttribute("Slot", slot)
 		table.insert(slots, pad)
 	end
@@ -819,12 +823,13 @@ function WorldService.isAtShop(player: Player, name: string): boolean
 	return isNear(player, shopRings[name].Position, EconomyConfig.shopRingRadius + EconomyConfig.shopTolerance)
 end
 
--- No chão, virado para a saída, com espaço livre atrás.
+-- No chão, virado para a saída e um pouco para o meio do corredor.
 function WorldService.getGuardianCFrame(regionId: number): CFrame
 	local side = if RegionConfig[regionId].eggSide == "Left" then -1 else 1
 	local z = -((regionId - 1) * WorldConfig.regionLength + WorldConfig.guardianOffsetInRegion)
 	local position = Vector3.new(side * WorldConfig.guardianSideOffset, 0, z)
 	return CFrame.lookAt(position, position + Vector3.zAxis)
+		* CFrame.Angles(0, -side * math.rad(WorldConfig.guardianTurnDegrees), 0)
 end
 
 -- Em arco ao redor do guardião, no chão, sem ovos atrás dele.

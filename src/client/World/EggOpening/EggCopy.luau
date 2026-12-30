@@ -10,6 +10,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local EggLookConfig = require(Shared:WaitForChild("Config"):WaitForChild("EggLookConfig"))
 local EggOpenConfig = require(Shared.Config:WaitForChild("EggOpenConfig"))
 local EggShape = require(Shared:WaitForChild("Eggs"):WaitForChild("EggShape"))
+local SceneryConfig = require(Shared.Config:WaitForChild("SceneryConfig"))
 local buildEgg = require(Shared.Eggs:WaitForChild("buildEgg"))
 
 local COLUMNS = { 6, 8, 8, 6 } -- placas em cada fileira; uma fileira cobre duas camadas da casca
@@ -82,7 +83,7 @@ end
 function EggCopy.new(regionId: number, rarity: string, modifier: string, getRest: () -> CFrame?)
 	local rest = getRest() or CFrame.identity
 	local model, pieces = buildEgg(regionId, rarity, modifier)
-	local scale = EggLookConfig.looks[rarity].heldSize
+	local scale = EggLookConfig.looks[rarity].heldSize * SceneryConfig.slotScale -- o do slot (TempleService)
 	model:ScaleTo(scale)
 	local self = {
 		model = model,

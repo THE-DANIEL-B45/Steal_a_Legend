@@ -59,7 +59,7 @@ local EVENTS = {
 	"ChaseChanged", -- (regionId: number?) nil = ninguém perseguindo
 	"RocksFalling", -- (landsAt: number, spots: { Vector3 }) pedras do Ciclope
 	"TentaclesRising", -- (risesAt: number, spots: { Vector3 }) tentáculos do Kraken
-	"TentacleGrabbed", -- (risesAt: number, index: number) um deles prendeu o jogador
+	"TentacleGrabbed", -- (risesAt: number, index: number, player: Player, direction: Vector3) um deles prendeu o jogador
 	"VenomSpat", -- (targetId: number, from: Vector3, landsAt: number, spots: { Vector3 }) veneno de Jörmungandr
 	"PortalsOpened", -- (targetId: number, closesAt: number, spots: { Vector3 }, safeIndex: number) portais da Esfinge
 	"SpiritRing", -- (targetId: number, ring: ParadeMath.Ring, guardianPosition: Vector3) círculo de yokais do Oni

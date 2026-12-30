@@ -8,7 +8,7 @@ return table.freeze({
 	wallSeconds = 0.9, -- o paredão cai
 	returnSeconds = 1, -- a câmera chega perto do jogador e o jogo volta
 	maxLateSeconds = 2, -- quem recebe o aviso depois disto (acabou de entrar) não vê a cena
-	eye = Vector3.new(0, 13, 80), -- de onde todos assistem; o cipreste do meio da praça fica em Z = 92
+	eye = Vector3.new(0, 13, 60), -- de onde todos assistem: na frente do templo do meio, que começa em Z = 65
 
 	-- O que o paredão mostra.
 	walls = {

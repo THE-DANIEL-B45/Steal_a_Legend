@@ -441,6 +441,60 @@
         "EmissiveMaskContent": "rbxassetid://127994229762051",
         "EmissiveStrength": 0
       }
+    },
+    {
+      "name": "ciclope",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://111964054545946",
+        "EmissiveMaskContent": "rbxassetid://111964054545946",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "kraken",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://88095189369914",
+        "EmissiveMaskContent": "rbxassetid://88095189369914",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "jormungandr",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://100284631729983",
+        "EmissiveMaskContent": "rbxassetid://100284631729983",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "esfinge",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://106882022585941",
+        "EmissiveMaskContent": "rbxassetid://106882022585941",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "oni",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://132407194175991",
+        "EmissiveMaskContent": "rbxassetid://132407194175991",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "tentaculo",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://133093437952456",
+        "EmissiveMaskContent": "rbxassetid://133093437952456",
+        "EmissiveStrength": 0
+      }
     }
   ]
 }

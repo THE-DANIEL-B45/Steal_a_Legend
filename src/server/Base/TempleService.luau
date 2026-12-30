@@ -14,6 +14,7 @@ local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
 local Remotes = require(Shared.Remotes)
+local SceneryConfig = require(Shared.Config.SceneryConfig)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
 local Types = require(Shared.Types)
 local bindRemote = require(script.Parent.bindRemote)
@@ -28,7 +29,7 @@ type Display = { itemId: string, model: Model, timer: TextLabel? }
 -- No destaque: a criatura e desde quando outra mais rara espera a vez.
 type Showcase = { id: string?, model: Model?, waiting: string?, since: number }
 
-local SHOWCASE_SCALE = 1.25 -- [TESTAR] em relação ao slot
+local SHOWCASE_SCALE = 1.1 -- [TESTAR] em relação ao slot
 local SHOWCASE_TITLE = "★ BEST CREATURE ★"
 local SHOWCASE_DELAY = 11.5 -- da criatura saindo do ovo até o fim da roleta: só depois o destaque mostra a qualidade
 
@@ -107,7 +108,7 @@ end
 
 local function getSlotScale(item: Types.Item, model: Model): number
 	local mesh = if item.kind == "creature" then CreatureMeshConfig[item.creatureId] else nil
-	return if mesh and mesh.slotScale then mesh.slotScale else model:GetScale()
+	return (if mesh and mesh.slotScale then mesh.slotScale else model:GetScale()) * SceneryConfig.slotScale
 end
 
 -- A de menor chance; no empate, a de maior renda. As exclusivas da loja não têm chance: só entram se não houver outra.

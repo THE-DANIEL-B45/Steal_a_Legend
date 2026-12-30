@@ -43,7 +43,7 @@ function Tentacles.start(player: Player, root: BasePart): Volley
 	return volley
 end
 
--- "grab" vem com o lugar em que o jogador fica preso, encostado no tentáculo.
+-- "grab" vem com o lugar em que o jogador fica preso: dentro da volta do tentáculo, fora do chão.
 function Tentacles.update(volley: Volley, player: Player, root: BasePart): ("active" | "over" | "grab", Vector3?)
 	local seenAt = Workspace:GetServerTimeNow() - getViewDelay(player)
 	if seenAt < volley.risesAt then
@@ -55,9 +55,9 @@ function Tentacles.update(volley: Volley, player: Player, root: BasePart): ("act
 		local offset = (root.Position - spot) * Vector3.new(1, 0, 1)
 		if not volley.used[index] and offset.Magnitude <= config.width / 2 + config.grabMargin then
 			volley.used[index] = true
-			Remotes.event("TentacleGrabbed"):FireAllClients(volley.risesAt, index)
 			local direction = if offset.Magnitude > 0.1 then offset.Unit else Vector3.zAxis
-			return "grab", spot + direction * (config.width / 2 + config.grabMargin)
+			Remotes.event("TentacleGrabbed"):FireAllClients(volley.risesAt, index, player, direction)
+			return "grab", spot + direction * config.holdOffset + Vector3.yAxis * config.holdHeight
 		end
 	end
 	return "active"

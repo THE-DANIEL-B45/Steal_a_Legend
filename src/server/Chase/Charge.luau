@@ -8,6 +8,7 @@ local Workspace = game:GetService("Workspace")
 local GuardianConfig = require(ReplicatedStorage.Shared.Config.GuardianConfig)
 
 local config = GuardianConfig.charge
+local HIT_DISTANCE = GuardianConfig.hitDistances[config.regionId]
 
 export type Charge = {
 	phase: "warning" | "running" | "resting",
@@ -23,7 +24,7 @@ function Charge.reach(walkSpeed: number): number
 end
 
 function Charge.start(position: Vector3, direction: Vector3, walkSpeed: number, parent: Instance): Charge
-	local length = Charge.reach(walkSpeed) + GuardianConfig.hitDistance
+	local length = Charge.reach(walkSpeed) + HIT_DISTANCE
 	local strip = Instance.new("Part")
 	strip.Name = "ChargeWarning"
 	strip.Anchored = true
@@ -63,7 +64,7 @@ end
 function Charge.hits(charge: Charge, offset: Vector3, step: number): boolean
 	local along = offset:Dot(charge.direction)
 	local aside = (offset - charge.direction * along).Magnitude
-	return along >= 0 and along <= step + GuardianConfig.hitDistance and aside <= config.hitWidth / 2
+	return along >= 0 and along <= step + HIT_DISTANCE and aside <= config.hitWidth / 2
 end
 
 function Charge.stop(charge: Charge)

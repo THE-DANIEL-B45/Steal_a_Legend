@@ -214,6 +214,17 @@ def scripted(root, body, prefix, names, glow, attack_step=2, steps=(6, 3), **opt
             "fast_step": 2, "compact": True, "split": True, **options}
 
 
+# Guardião feito por script: "look", de pé, é o último quadro de quando ele acorda.
+def guardian(root, body, prefix, names, glow, wake_end, **options):
+    sleep, wake, run, attack = names
+    return {"auto": (root, body), "pivots": {}, "effects": {}, "elbows": {}, "glow": glow, "fast_step": 2,
+            "compact": True, "split": True, "still": {"look": (f"{prefix}_{wake}".replace("#", "2"), wake_end)},
+            "actions": {f"{prefix}_{sleep}".replace("#", "1"): ("idle", True, 10),
+                        f"{prefix}_{wake}".replace("#", "2"): ("wake", False, 2),
+                        **{f"{prefix}_{name}".replace("#", number): (game, looped, 2)
+                           for number, name, game, looped in (run, attack)}}, **options}
+
+
 SWIM, RUN, FLY = (("Idle", move, "Attack") for move in ("Swim", "Run", "Fly"))
 CREATURES = {
     "fada": {
@@ -640,6 +651,22 @@ CREATURES = {
         "effects": {},
         "elbows": {},
     },
+    "ciclope": guardian("Volcanic_Cyclops_Rig_Root", "Pelvis", "#_Cyclops",
+                        ("Sleep", "WakeUp", ("3", "Run", "move", True), ("4", "Attack", "attack", False)), "VC_Glow", 45),
+    "kraken": guardian("Abyssal_Kraken_Rig_Root", "Central_Body", "#_Kraken",
+                       ("Sleep", "WakeUp", ("3", "Run", "move", True), ("4", "Attack", "attack", False)), "AK_Glow", 48),
+    "jormungandr": guardian("Ancient_Frost_Serpent_Root", "Body_01", "#_FrostSerpent",
+                            ("Sleep", "Wake", ("4", "Run", "move", True), ("3", "Bite", "attack", False)), "AFS_Glow", 126),
+    "esfinge": guardian("Egyptian_Sphinx_Rig_Root", "Main_Lion_Torso", "#_Sphinx",
+                        ("Sleep", "WakeUp", ("3", "Run", "move", True), ("4", "Attack", "attack", False)), "ES_Glow", 42),
+    "oni": guardian("Crimson_Oni_Root", "Hips", "#_CrimsonOni",
+                    ("Sleep", "Wake", ("4", "Run", "move", True), ("3", "Attack", "attack", False)), "Oni_Glow", 54),
+    # O que brota do chão no ataque do Kraken. "grab" fecha em 1,45 s e começa a soltar em 2,75 s.
+    "tentaculo": {
+        "auto": ("Kraken_Tentacles_Root", "Tentacle_01"), "pivots": {}, "effects": {}, "elbows": {}, "glow": "KT_Glow",
+        "compact": True, "split": True,
+        "actions": {"1_Tentacle_Curl": ("idle", True, 6), "2_Tentacle_Grab": ("grab", False, 3)},
+    },
 }
 CONFIG = CREATURES[CREATURE]
 PIVOTS = CONFIG["pivots"]
@@ -742,7 +769,9 @@ def find_pivots(root, body):
 
 # Os efeitos soltos do ataque, no maior tamanho deles: segundos no jogo e lugar nos eixos do Roblox.
 def show_effects(root):
-    name = next(a for a, (game, *_) in CONFIG["actions"].items() if game == "attack")
+    name = next((a for a, (game, *_) in CONFIG["actions"].items() if game == "attack"), None)
+    if not name:
+        return
     last, best = use_action(name), {}
     fit = CONFIG.get("fit", {}).get("attack")
     seconds = lambda frame: (frame - 1) * (fit / (last - 1) if fit else 1 / scene.render.fps)
@@ -904,11 +933,13 @@ for action_name, (name, looped, step) in CONFIG["actions"].items():
 for name, (action_name, frame) in CONFIG.get("still", {}).items():
     use_action(action_name)
     scene.frame_set(frame)
-    lines.append(f"\t{name} = {{\n\t\tlooped = true,\n\t\tsampleRate = 1,\n\t\ttracks = {{")
+    starts[name] = len(lines)
+    lines.append(f"\t{name} = {{\n\t\tlooped = true,")
+    lines.append("\t\tsampleRate = 1,\n\t\ttracks = {")
     for pivot, (game, _) in PIVOTS.items():
         at, rotation, _ = (AXES @ local(pivot) @ AXES.inverted()).decompose()
         lines += track(game, [(*at, rotation.x, rotation.y, rotation.z, rotation.w)])
-    lines.append("\t\t},\n\t},")
+    lines += ["\t\t},", "\t},"]
 
 # As malhas saem da ação parada, no primeiro quadro.
 use_action(next(iter(CONFIG["actions"])))
@@ -1155,7 +1186,6 @@ def write(path, content):
 
 
 if CONFIG.get("split"):
-    assert not CONFIG.get("still")
     os.makedirs(f"{ROOT}/src/shared/Animations/{CREATURE}", exist_ok=True)
     ends = [*starts.values(), len(lines)][1:]
     for (name, first), end in zip(starts.items(), ends):

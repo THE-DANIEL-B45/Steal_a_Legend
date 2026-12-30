@@ -83,22 +83,21 @@ function CombatService.isHeld(player: Player): boolean
 	return entry ~= nil and entry.character == player.Character
 end
 
--- Prende o jogador em `position`, sem derrubar nem tirar o ovo. Ser derrubado o solta.
+-- Prende o jogador em `position`, que pode ser no ar, sem derrubar nem tirar o ovo. Ser derrubado o solta.
 function CombatService.hold(player: Player, position: Vector3, seconds: number)
 	local living = getLiving(player)
 	if not living or CombatService.isDown(player) or CombatService.isHeld(player) then
 		return
 	end
 	local humanoid, root = living.humanoid, living.root
-	-- Ele já passou um pouco do ponto na própria tela: o puxão o traz de volta. Só na horizontal.
+	-- Ele já passou um pouco do ponto na própria tela: o puxão o traz de volta.
 	local attachment = Instance.new("Attachment")
 	attachment.Name = "Hold"
 	local align = Instance.new("AlignPosition")
 	align.Mode = Enum.PositionAlignmentMode.OneAttachment
 	align.Attachment0 = attachment
 	align.Position = position
-	align.ForceLimitMode = Enum.ForceLimitMode.PerAxis
-	align.MaxAxesForce = Vector3.new(1, 0, 1) * root.AssemblyMass * CombatConfig.knockbackAcceleration
+	align.MaxForce = root.AssemblyMass * CombatConfig.knockbackAcceleration
 	align.Responsiveness = 40
 	align.Parent = attachment
 	attachment.Parent = root

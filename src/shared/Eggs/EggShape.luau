@@ -8,6 +8,7 @@ export type Theme = {
 	-- Studs de verdade, a partir do chão. Até 3,4 de raio, e baixo no meio, onde o ovo se apoia.
 	nest: (Builder) -> (),
 	guardianNest: ((Builder) -> ())?, -- a cama do guardião
+	guardianNestScale: number?, -- vezes o tamanho desenhado
 	-- `level`: 1 = Comum até 6 = Mítico; cada um soma peças aos anteriores. `tone`: a cor da raridade.
 	body: (b: Builder, level: number, tone: Color3) -> (),
 	-- O que gira em volta, só dentro de `b:spin`. Começa no nível 3.

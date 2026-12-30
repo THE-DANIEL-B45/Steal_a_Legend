@@ -122,8 +122,8 @@ local function clearCurrent(guardian: Guardian)
 	end
 end
 
-local function getRecoverDistance(player: Player): number
-	return services.SpeedService.getWalkSpeed(player) * GuardianConfig.recoverSeconds
+local function getRecoverDistance(guardian: Guardian, player: Player): number
+	return services.SpeedService.getWalkSpeed(player) * GuardianConfig.recoverSeconds + GuardianConfig.hitDistances[guardian.regionId]
 end
 
 -- Quem está com o ovo no chão espera na fila até pegá-lo de novo.
@@ -138,7 +138,7 @@ local function chooseNext(guardian: Guardian)
 			showMood(guardian, "chasing")
 			guardian.nextAbilityAt = os.clock() + getFirstDelay(guardian.regionId)
 			-- Quem acabou de roubar no ninho mantém a vantagem que abriu.
-			guardian.rushing = not run.chaseAt and distance > getRecoverDistance(run.player)
+			guardian.rushing = not run.chaseAt and distance > getRecoverDistance(guardian, run.player)
 			run.chaseAt = nil
 			Remotes.event("ChaseChanged"):FireClient(run.player, guardian.regionId)
 			return
@@ -237,13 +237,13 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 	end
 	if guardian.rushing then
 		-- Atrás é para o fundo do corredor, longe da zona segura.
-		local behind = corridor.clamp(target - Vector3.zAxis * getRecoverDistance(player), GuardianConfig.corridorMargin)
+		local behind = corridor.clamp(target - Vector3.zAxis * getRecoverDistance(guardian, player), GuardianConfig.corridorMargin)
 		guardian.rushing = not moveTowards(guardian, behind, GuardianConfig.rushSpeed * dt, 0)
 		return
 	end
 
 	if guardian.pouncing then
-		if moveTowards(guardian, target, GuardianConfig.rushSpeed * dt, GuardianConfig.hitDistance) then
+		if moveTowards(guardian, target, GuardianConfig.rushSpeed * dt, GuardianConfig.hitDistances[guardian.regionId]) then
 			guardian.pouncing = false
 			attack(guardian, run, flatten(target - guardian.position))
 		end
@@ -257,7 +257,7 @@ local function chase(guardian: Guardian, run: Run, dt: number)
 	local velocidade = services.SpeedService.getChaseVelocidade(player)
 	local requirement = RegionConfig[guardian.regionId].requirement
 	local offset = flatten(target - guardian.position)
-	if offset.Magnitude <= GuardianConfig.hitDistance then
+	if offset.Magnitude <= GuardianConfig.hitDistances[guardian.regionId] then
 		attack(guardian, run, offset)
 		return
 	end

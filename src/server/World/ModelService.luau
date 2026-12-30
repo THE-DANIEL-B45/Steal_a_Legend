@@ -79,6 +79,14 @@ local function build(name: string, shape: ModelShapes.Shape, scale: number): Mod
 	return model
 end
 
+-- Os corpos que cada cliente copia e anima: guardiões e o tentáculo do Kraken.
+local function shareBody(body: Model)
+	local folder = ReplicatedStorage:FindFirstChild("GuardianModels") or Instance.new("Folder")
+	folder.Name = "GuardianModels"
+	folder.Parent = ReplicatedStorage
+	body.Parent = folder
+end
+
 -- Um modelo de cada criatura, para o cliente montar as fotos do Índice.
 function ModelService.start()
 	CreatureMeshes.load()
@@ -92,6 +100,10 @@ function ModelService.start()
 		build(id, ModelShapes.missing, 1).Parent = folder
 	end
 	folder.Parent = ReplicatedStorage
+	local tentacle = CreatureMeshes.clone("tentaculo")
+	if tentacle then
+		shareBody(tentacle)
+	end
 end
 
 -- `wild`: no ninho ou no chão, onde o ovo é maior e tem mais aura. Senão, na mão ou no templo.
@@ -139,10 +151,7 @@ function ModelService.createGuardian(regionId: number): Model
 	local id = GuardianConfig.models[regionId]
 	local body = id and CreatureMeshes.clone(id)
 	if body then
-		local folder = ReplicatedStorage:FindFirstChild("GuardianModels") or Instance.new("Folder")
-		folder.Name = "GuardianModels"
-		folder.Parent = ReplicatedStorage
-		body.Parent = folder
+		shareBody(body)
 		local model = Instance.new("Model")
 		model.Name = RegionConfig[regionId].guardian
 		local root = (body.PrimaryPart :: BasePart):Clone()

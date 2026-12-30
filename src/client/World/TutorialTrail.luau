@@ -22,10 +22,10 @@ local ARM_BORDER = Vector3.new(0.4, -0.08, 0.4) -- a mais, na parte escura de ba
 local HEAD = Vector3.new(0.9, 1.5, 2.8) -- ponta da seta de cima: grossura, altura e largura
 local SHAFT = Vector3.new(0.9, 1.5, 1.1)
 -- Lugares da base, a partir de onde o jogador nasce: Z negativo é para dentro do templo.
-local BASE_HALF_WIDTH = 20
-local FRONT_Z = 17 -- passa entre os dois pedestais
-local TEMPLE_Z = -11
-local STAIRS_BOTTOM, STAIRS_TOP = Vector3.new(0, 0, -6), Vector3.new(0, 3.75, -15)
+local BASE_HALF_WIDTH = 26
+local FRONT_Z = 18 -- passa entre os dois pedestais
+local TEMPLE_Z = -13
+local STAIRS_BOTTOM, STAIRS_TOP = Vector3.new(0, 0, -7), Vector3.new(0, 4.5, -18)
 -- Entrada do corredor: quem vem das bases da ponta contorna as lojas e o pódio.
 local ENTRANCE_X, ENTRANCE_Z = 72, 14
 

@@ -524,7 +524,7 @@ Ficou pendente das fases anteriores:
 - [ ] [Você] Uma compra real de um passe e de um pacote.
 - [ ] [2+] A etiqueta VIP no chat, vista por outro jogador.
 - [ ] [Você] Uma sessão inteira no celular.
-- [ ] [2+] Um servidor com 8 jogadores.
+- [ ] [2+] Um servidor com 7 jogadores.
 - [ ] [Você] Entrar no jogo publicado depois de um rebirth e conferir que está tudo lá.
 
 ## Minotauro da artista (29/12/2026)
@@ -606,3 +606,27 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] Os textos em inglês cabem em um Galaxy A06 simulado (tela principal e janelas; Troca, Fusão, Criaturas e Amuletos só vazias).
 - [ ] [Você] No Creator Hub: mudar o idioma de origem para inglês, apagar a tabela antiga e enviar `Traducao/textos.csv`.
 - [ ] [Você] O tamanho da criatura que segue agrada?
+
+## Guardiões das regiões 3 a 7, tentáculo e templos maiores (30/12/2026)
+- [x] [Claude] Ciclope, Kraken, Jörmungandr, Esfinge e Oni com o modelo da artista: dormindo, de pé, correndo e golpeando.
+- [x] [Claude] O tentáculo ergue o jogador, prende dentro da volta por 1,5 s e solta.
+- [x] [Claude] Sete bases, uma no meio; templos dos 6 estágios, com os slots junto às colunas e o tapete livre.
+- [x] [Claude] Subir a escada, atravessar o templo e voltar; placas, esteira, botão de coleta e pedestais no lugar.
+- [x] [Claude] Cena de entrada, Cervo Celestial e Fúria com a praça nova; tela de um Galaxy A06 simulado.
+- [ ] [Você] No Creator Hub: baixar o limite de jogadores por servidor de 8 para 7.
+- [ ] [Você] O tamanho dos templos, a largura do tapete e o tamanho dos guardiões agradam?
+- [ ] [Você] Roubar um ovo do Kraken e ser pego pelo tentáculo: dá para entender o que aconteceu?
+- [ ] [2+] Dois jogadores: um vê o outro preso no tentáculo.
+
+## Guardiões maiores e arco dos ovos aberto (30/12/2026)
+- [x] [Claude] Os 7 dormindo atrás dos ovos, com os 6 ovos à vista de quem entra na região.
+- [x] [Claude] Os 7 perseguem e golpeiam quem para; quem tem o requisito e corre escapa do Minotauro.
+- [x] [Claude] A faixa da investida acompanha o Minotauro, e os caixotes não caem sobre os ovos.
+- [ ] [Você] O tamanho de cada um agrada? Jörmungandr, Minotauro e Ente Ancestral foram diminuídos em 1,5x a seu pedido.
+- [ ] [Você] A fuga continua justa com o alcance maior dos golpes?
+
+## Slots e criaturas maiores no templo (30/12/2026)
+- [x] [Claude] Os slots cabem nos 6 templos, com e sem o passe, sem encostar em colunas (teste automático).
+- [x] [Claude] No maior templo com o passe, as criaturas de asa larga não encostam nas vizinhas.
+- [x] [Claude] O ovo racha no tamanho novo e a revelação enquadra a criatura.
+- [ ] [Você] O tamanho dos slots e o espaço entre eles agradam?

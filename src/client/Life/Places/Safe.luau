@@ -284,7 +284,7 @@ local function buildLake(kit: Kit.Kit, config: any, lake: any)
 	local lotus = {}
 	for index = 1, 4 do
 		local angle = (index * 90 + kit:between(20, 60)) * math.pi / 180
-		local pink = kit:pick(colors.vines)
+		local pink = kit:pick(colors.lotus)
 		local parts = kit:build({
 			disc(2.4, 0.36, colors.leaves[1]),
 			piece(0.9, 0.35, 0.9, 0.2, 0.5, 0, pink, { turn = Vector3.new(0, 20, 0) }),
@@ -379,7 +379,7 @@ end
 ---- Penhascos ----
 
 -- Beira do primeiro degrau, procurada de fora para dentro da parede.
-local function findRim(kit: Kit.Kit, x: number, z: number, inward: Vector3): Vector3
+local function findRim(kit: Kit.Kit, x: number, z: number, inward: Vector3): Vector3?
 	for step = 0, 12 do
 		local spot = Vector3.new(x, 0, z) + inward * (step * 0.4 - 1.2)
 		local height = kit:ground(spot.X, spot.Z)
@@ -387,10 +387,11 @@ local function findRim(kit: Kit.Kit, x: number, z: number, inward: Vector3): Vec
 			return Vector3.new(spot.X, height, spot.Z)
 		end
 	end
-	return Vector3.new(x, 12, z)
+	return nil
 end
 
 local function buildVines(kit: Kit.Kit, config: any)
+	local half, back = Kit.plazaHalf, Kit.plazaDepth
 	-- Pé da parede, direção para dentro da rocha e giro de quem olha para a praça.
 	local walls = {
 		{ x = -90, z = 0, inward = -Vector3.zAxis, turn = 180 },
@@ -399,19 +400,22 @@ local function buildVines(kit: Kit.Kit, config: any)
 		{ x = -134, z = 0, inward = -Vector3.zAxis, turn = 180 },
 		{ x = 158, z = 0, inward = -Vector3.zAxis, turn = 180 },
 		{ x = -172, z = 0, inward = -Vector3.zAxis, turn = 180 },
-		{ x = -188, z = 18, inward = -Vector3.xAxis, turn = -90 },
-		{ x = 188, z = 18, inward = Vector3.xAxis, turn = 90 },
-		{ x = -188, z = 56, inward = -Vector3.xAxis, turn = -90 },
-		{ x = 188, z = 56, inward = Vector3.xAxis, turn = 90 },
-		{ x = -188, z = 102, inward = -Vector3.xAxis, turn = -90 },
-		{ x = 188, z = 102, inward = Vector3.xAxis, turn = 90 },
-		{ x = -46, z = 165, inward = Vector3.zAxis, turn = 0 },
-		{ x = 46, z = 165, inward = Vector3.zAxis, turn = 0 },
-		{ x = 0, z = 165, inward = Vector3.zAxis, turn = 0 },
+		{ x = -half, z = 18, inward = -Vector3.xAxis, turn = -90 },
+		{ x = half, z = 18, inward = Vector3.xAxis, turn = 90 },
+		{ x = -half, z = 56, inward = -Vector3.xAxis, turn = -90 },
+		{ x = half, z = 56, inward = Vector3.xAxis, turn = 90 },
+		{ x = -half, z = 102, inward = -Vector3.xAxis, turn = -90 },
+		{ x = half, z = 102, inward = Vector3.xAxis, turn = 90 },
+		{ x = -30.5, z = back, inward = Vector3.zAxis, turn = 0 },
+		{ x = 30.5, z = back, inward = Vector3.zAxis, turn = 0 },
+		{ x = 0, z = back, inward = Vector3.zAxis, turn = 0 },
 	}
 	for index = 1, math.min(config.vines, #walls) do
 		local wall = walls[index]
 		local rim = findRim(kit, wall.x, wall.z, wall.inward)
+		if not rim then
+			continue -- sem parede ali, ela ficaria solta no ar
+		end
 		local color = config.colors.vines[index % #config.colors.vines + 1]
 		kit:build(Props.hanging(color, kit:between(5, 7.5)), kit:at(rim.X, rim.Y + 0.1, rim.Z, wall.turn) * CFrame.new(0, 0, -0.35), 1.6)
 	end

@@ -13,7 +13,7 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Jogadores por servidor | 8 | GDD |
+| Jogadores por servidor | 7 (era 8); o limite do Creator Hub precisa ser o mesmo | Pedido do dono (30/12/2026) |
 | Dinheiro inicial | 0 | GDD |
 | Velocidade inicial | 5 | GDD |
 | Velocidade de movimento base | 16 studs/s | Provisório (padrão do Roblox) |
@@ -24,26 +24,27 @@ Medidas em studs. Um personagem padrão tem cerca de 5 studs de altura.
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Praça (largura × profundidade) | 376 × 165 (era 328 × 135) | O maior templo termina uns 3 studs antes da parede |
-| Tamanho do templo e do pátio (`templeScale`) | 1,25x o arquivo da artista; slots e esteira ficam em 1x | Pedido dos jogadores [TESTAR] |
-| Largura da base de cada jogador | 32,5 | 26 do arquivo × 1,25 |
-| Centro das bases | 108,25 da linha segura, com o pátio começando em 70 (era 40): espaço livre para lojas | Pedido do dono (29/12/2026) [TESTAR] |
+| Praça (largura × profundidade) | 430 × 184 (era 376 × 165) | O maior templo termina uns 3 studs antes da parede |
+| Tamanho do templo e do pátio (`templeWidthScale` e `templeScale`) | 1,75x de largura e 1,5x de altura e comprimento em relação ao arquivo da artista (era 1,25x em tudo); a esteira fica em 1x e os slots, em 1,4x | Pedido do dono: 40% maior, principalmente na largura (30/12/2026) [TESTAR] |
+| Lugar das bases | Uma no meio e três de cada lado | Pedido do dono (30/12/2026) |
+| Largura da base de cada jogador | 45,5 | 26 do arquivo × 1,75 |
+| Centro das bases | 114,5 da linha segura, com o pátio começando em 70 (era 40): espaço livre para lojas | Pedido do dono (29/12/2026) [TESTAR] |
 | Largura do corredor | 168 | Pedido do dono, 40% a mais (era 120) (29/12/2026) [TESTAR] |
 | Comprimento de cada região | 144 | Pedido do dono, 60% a mais (era 90) (29/12/2026) [TESTAR] |
 | Trecho de enfeites (`decorLength`) | 90, repetido até o fim da região (`shared/Stretches`) | Pedido do dono: replicar a decoração que já existe |
-| Espaço entre bases vizinhas, de centro a centro | 46 (era 40) | Provisório |
+| Espaço entre bases vizinhas, de centro a centro | 61 (era 46) | O maior templo tem 55,7 de largura |
 | Altura da parede da noite | 30 | Provisório |
-| Distância do meio do corredor ao guardião | 42 | Acompanha a largura do corredor [TESTAR] |
+| Distância do meio do corredor ao guardião | 36 (era 42), virado 20° para o meio | Pedido do dono (30/12/2026) [TESTAR] |
 | Distância do começo da região ao guardião | 90 (era 58) | Provisório |
-| Distância do guardião a cada ovo | 14, em arco de 200° na frente e nos lados | Provisório |
+| Distância do guardião a cada ovo | 28 (era 14), em arco de 120° (era 200°) na frente dele; o do tutorial, a 34 | Pedido do dono: guardiões maiores e nenhum ovo escondendo o outro (30/12/2026) [TESTAR] |
 | Espaço livre atrás do guardião | 54 | Provisório |
-| Distância da linha segura aos ovos da região 1 | 76 a 92, lado esquerdo | Provisório |
-| Distância da linha segura aos ovos da região 2 | 220 a 236, lado direito | Provisório |
-| Distância da linha segura aos ovos da região 3 | 364 a 380, lado esquerdo | Provisório |
-| Distância da linha segura aos ovos da região 4 | 508 a 524, lado direito | Provisório |
-| Distância da linha segura aos ovos da região 5 | 652 a 668, lado esquerdo | Provisório |
-| Distância da linha segura aos ovos da região 6 | 796 a 812, lado direito | Provisório |
-| Distância da linha segura aos ovos da região 7 | 940 a 956, lado esquerdo | Provisório |
+| Distância da linha segura aos ovos da região 1 | 62 a 85, lado esquerdo | Provisório |
+| Distância da linha segura aos ovos da região 2 | 206 a 229, lado direito | Provisório |
+| Distância da linha segura aos ovos da região 3 | 350 a 373, lado esquerdo | Provisório |
+| Distância da linha segura aos ovos da região 4 | 494 a 517, lado direito | Provisório |
+| Distância da linha segura aos ovos da região 5 | 638 a 661, lado esquerdo | Provisório |
+| Distância da linha segura aos ovos da região 6 | 782 a 805, lado direito | Provisório |
+| Distância da linha segura aos ovos da região 7 | 926 a 949, lado esquerdo | Provisório |
 
 Medido no Studio: do ovo mais distante da região 1, andando a 16 studs/s, a fuga até a linha leva 6 s.
 
@@ -260,7 +261,9 @@ Só o jogador perseguido pode ser atingido. O servidor compara a posição dele 
 | Tempo na superfície | 3 s | GDD |
 | Tempo preso | 1,5 s, sem contar como golpe | GDD |
 | Tentáculos por ataque | 3 a 5 | GDD |
-| Tamanho | 5 de largura, 12 de altura | Provisório |
+| Tamanho | 5 de largura, 14,6 de altura | Modelo da artista [TESTAR] |
+| Modelo do tentáculo | asset 99521806386738, textura 132407194175991 | Enviado em 30/12/2026 |
+| Lugar de quem fica preso (`holdOffset`, `holdHeight`) | 1,8 do centro e 6,9 de altura, dentro da volta do tentáculo | Pedido do dono [TESTAR] |
 | Folga do toque além da borda | 1,2 | Provisório |
 | Onde brotam | até 30 à frente do jogador e 20 para cada lado | Provisório |
 | Espaço mínimo entre dois | 6 | Provisório |
@@ -373,7 +376,7 @@ No nível 1 e sem o jogo de ritmo, ir de 5 a 200 de Velocidade leva cerca de 3 m
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Slots iniciais | 2 | GDD |
-| Destaque na frente do templo | criatura 1,25x maior que no slot; troca 11,5 s depois, mais o tempo do ovo rachando, para não estragar a revelação | [TESTAR] |
+| Destaque na frente do templo | criatura 1,1x maior que no slot (era 1,25x, com os slots menores), em um pedestal 1,25x maior (`pedestalScale`); troca 11,5 s depois, mais o tempo do ovo rachando, para não estragar a revelação | [TESTAR] |
 | Ovo de presente dos novatos (`GiftConfig`) | Mítico Divino, da região que o jogador alcançou na hora de pegar | Pedido do dono |
 | Espera do ovo de presente | 24 h desde a primeira entrada, também fora do jogo | Pedido do dono |
 | Tamanho do ovo de presente | 1,15x o do slot | [TESTAR] |
@@ -899,17 +902,24 @@ Trilha de setinhas (`TutorialTrailConfig`), pedida pelo dono em 29/12/2026. Medi
 | Tamanho do Cervo Celestial | 2,1 studs por unidade do Blender, 6,3 de altura com os chifres; 1,75x nas cenas | [TESTAR] |
 | Ataque do Cervo Celestial (`AntlerCharge`) | Anel verde e folhas aos 0,29 s | [TESTAR] |
 | Modelo do Ent Ancestral (guardião da região 1) | asset 122489434848513, textura 74677421394023 | Enviado em 28/12/2026 |
-| Tamanho do Ent Ancestral | 4,3 studs por unidade do Blender, 15 de altura, como `GuardianConfig.height` | [TESTAR] |
+| Tamanho do Ent Ancestral | 5,73 studs por unidade do Blender (era 4,3), 20 de altura | Pedido do dono, 1,33x (30/12/2026) [TESTAR] |
 | Cama do Ent Ancestral | Ninho de folhas, 7,7 studs de raio (`guardianNest` em `shared/Eggs/Forest`) | Pedido do dono; os outros guardiões ainda não têm |
 | Nome dos guardiões (`NameTagConfig`) | 2,6 studs de altura, visível a até 150 studs; cores por região em `guardians` | [TESTAR] |
 | Parada do Ent Ancestral depois do golpe (`attackSeconds`) | 0,6 s | [TESTAR] Para a animação do golpe terminar |
-| Passada do Ent Ancestral (`GuardianView`) | Ritmo da artista a 28 studs/s, de 0,8x a 1,7x | [TESTAR] |
+| Passada do Ent Ancestral (`GuardianView`) | Ritmo da artista a 37 studs/s, de 0,8x a 1,7x | [TESTAR] |
 | Golpe do Ent Ancestral (`RootSlam`) | Caminho das folhas vem da animação; o anel de terra é nosso | O anel é [TESTAR] |
 | Modelo do Minotauro (guardião da região 2) | asset 105972336876193, textura 97570903136172 | Enviado em 29/12/2026 |
-| Tamanho do Minotauro | 5,05 studs por unidade do Blender, 15 de altura, como `GuardianConfig.height` | [TESTAR] |
+| Tamanho do Minotauro | 6,73 studs por unidade do Blender (era 5,05), 20 de altura | Pedido do dono, 1,33x (30/12/2026) [TESTAR] |
 | Parada do Minotauro depois do golpe (`attackSeconds`) | 0,6 s, a mesma do Ent Ancestral | [TESTAR] Antes, com o modelo de blocos, não parava |
-| Passada do Minotauro (`GuardianView`) | Ritmo da artista a 24 studs/s correndo e a 30 na investida, de 0,8x a 1,7x | [TESTAR] |
+| Passada do Minotauro (`GuardianView`) | Ritmo da artista a 32 studs/s correndo e a 40 na investida, de 0,8x a 1,7x | [TESTAR] |
 | Preparo da investida do Minotauro | A animação de 1,83 s toca em 1 s, o tempo do aviso (`warningSeconds`) | O aviso não mudou |
+| Modelos dos guardiões das regiões 3 a 7 | Ciclope 136802293907646, Kraken 90668156225929, Jörmungandr 131643132224681, Esfinge 95547746877917, Oni 134318384425950 | Enviados em 30/12/2026 |
+| Tamanho deles, em studs por unidade do Blender | Ciclope 4,89 (1,5x); Kraken 7 (2x); Jörmungandr 4,52 (2x); Esfinge 6,4 (2x); Oni 3,7 (2x) | Pedido do dono (30/12/2026) [TESTAR] |
+| Alcance do golpe por região (`hitDistances`) | 7; 7; 7,5; 10; 15; 10; 10 (era 5 em todas) | Acompanha o tamanho de cada um [TESTAR] |
+| Folga do guardião até as bordas do corredor | 5 (era 3) | Menor que o menor alcance |
+| Largura da investida do Minotauro | 8 (era 6) | Acompanha o tamanho dele [TESTAR] |
+| Distância do guardião ao caixote | 42 (era 28) | Os ovos ficaram mais longe [TESTAR] |
+| Golpes deles (`Strikes`) | `ClubSlam`, `KrakenSlam`, `SerpentBite`, `SphinxPaw`, `KanaboSlam` | O tempo é da artista; os efeitos são [TESTAR] |
 | Chifrada do Minotauro (`HornGore`) e poeira dos cascos | Anel laranja e poeira na ponta dos chifres; poeira na investida e ao raspar o chão | [TESTAR] Os efeitos são nossos |
 | Tamanho da criatura que segue o jogador (`FollowerConfig.scale`) | 0,8 do tamanho no slot (era 0,6); a distância do ataque cresce junto | Testadores, pedido do dono (30/12/2026) [TESTAR] |
 | Distância extra ao atacar (`attackGap`), medida com a escala 0,6 | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8; Cervo Celestial 1,4; Sátiro e Quimera 0,9; Harpia 0,4; Cérbero 1,6; Hidra 2,8; Medusa 0,8; Hipocampo 2,4; Sereia 0,9; Megalodon 2; Tritão 2,4; Dragão Aquático 4,5; Leviatã 2,9; Tanuki 2; Kappa 3; Tengu 0,6; Yuki-onna 2,2; Kirin 1,6; Dragão Oriental 3 | [TESTAR] Para o golpe não sair dentro do caixote |
@@ -925,7 +935,8 @@ Trilha de setinhas (`TutorialTrailConfig`), pedida pelo dono em 29/12/2026. Medi
 | Lado do templo que tapa a câmera | 80% transparente, em 0,2 s | [TESTAR] |
 | Lona da esteira | 3 studs/s vazia, 14 com alguém correndo | [TESTAR] |
 | Animações das esteiras (`TreadmillMotionConfig`) | ciclo de 2,5 s, o do arquivo da artista; 2x mais rápidas com alguém correndo; paradas a mais de 170 studs da câmera | [TESTAR] |
-| Lugar dos slots | o do arquivo × 1,25, por estágio | Arquivo da artista |
+| Lugar dos slots | no comprimento, o do arquivo × 1,5, por estágio; na largura, 10,8 do meio (`slotSideOffset`), perto das colunas: 13 studs livres no tapete | Pedido do dono (30/12/2026) [TESTAR] |
+| Tamanho dos slots (`slotScale`) | 1,4x o da artista: 8,4 studs (eram 6), com a criatura e o ovo 1,4x maiores juntos. Entre dois slots sobram uns 6 studs (eram uns 9); com o passe, de 0,2 (templos 1 e 2) a 4. Mais que 1,4x, o templo inicial não cabe com o passe. A mão e a seguidora não mudam | Pedido do dono (30/12/2026) [TESTAR] |
 | Espaço mínimo entre slots com o passe | 6,2 de centro a centro | Provisório |
 | Imagem da grama da zona segura | 105130767125228, repetida a cada 40 studs | Molde da artista [TESTAR] |
 | Penhascos (degraus) | `CliffConfig`: topos em 13, 29 e 41 studs, recuos de 0, 6 e 13, para fora do mapa | Pedido do dono [TESTAR] |

@@ -1,6 +1,6 @@
 --!strict
 -- Zona segura: tudo o que se ajusta neste lugar, do penhasco aos bichos. Quem desenha é client/Life/Places/Safe. Tudo [TESTAR].
--- Posições em studs do mundo: x de -188 a 188, z de 0 (entrada do corredor) a 70 (começo dos pátios).
+-- Posições em studs do mundo: x de -215 a 215, z de 0 (entrada do corredor) a 70 (começo dos pátios).
 local rgb = Color3.fromRGB
 
 local GREENS = { rgb(76, 190, 40), rgb(92, 208, 48), rgb(62, 170, 38) }
@@ -50,7 +50,8 @@ return {
 		cypress = { rgb(36, 122, 36), rgb(48, 138, 40), rgb(30, 106, 38) },
 		leaves = LEAVES,
 		petals = { rgb(255, 84, 160), rgb(255, 206, 50), rgb(250, 248, 255), rgb(164, 92, 250), rgb(255, 120, 60) },
-		vines = { rgb(232, 60, 146), rgb(190, 74, 226), rgb(250, 110, 176) },
+		vines = { rgb(38, 118, 40), rgb(30, 100, 40), rgb(48, 132, 42) }, -- verde-escuro, por decisão do dono
+		lotus = { rgb(232, 60, 146), rgb(190, 74, 226), rgb(250, 110, 176) },
 		water = rgb(64, 190, 246),
 		waterDeep = rgb(36, 146, 226),
 		waterLight = rgb(186, 238, 255),
@@ -67,23 +68,23 @@ return {
 		{ x = 75, z = 6, light = true },
 		{ x = -75, z = 41, light = true },
 		{ x = 75, z = 41, light = true },
-		{ x = -46, z = 68.7 },
-		{ x = 46, z = 68.7 },
-		{ x = -92, z = 68.7, light = true },
-		{ x = 92, z = 68.7, light = true },
+		{ x = -30.5, z = 68.7 },
+		{ x = 30.5, z = 68.7 },
+		{ x = -91.5, z = 68.7, light = true },
+		{ x = 91.5, z = 68.7, light = true },
 		{ x = -128, z = 14 },
 		{ x = 134, z = 15 },
-		{ x = -138, z = 68.7, light = true },
-		{ x = 138, z = 68.7, light = true },
-		{ x = -184, z = 67 },
-		{ x = 184, z = 67 },
+		{ x = -152.5, z = 68.7, light = true },
+		{ x = 152.5, z = 68.7, light = true },
+		{ x = -211, z = 67 },
+		{ x = 211, z = 67 },
 	},
 	lampLight = { color = rgb(255, 190, 100), range = 24, brightness = 1.2 },
 	lampGlass = { day = rgb(92, 84, 70), night = rgb(255, 140, 20) },
 
 	medallion = { x = 0, z = 33 },
 	pathHalfWidth = 14, -- do caminho de lajes até o corredor
-	rowsEnd = 155, -- até onde vão as lajes na frente dos templos
+	rowsEnd = 197, -- até onde vão as lajes na frente dos templos
 	rowsZ = 63, -- a primeira das duas fileiras
 	fountains = { { x = -90, z = 35 }, { x = 90, z = 35 } },
 	lakes = { { x = -146, z = 20, width = 26 }, { x = 172, z = 20, width = 22 } },
@@ -113,23 +114,23 @@ return {
 		{ x = 134, z = 3.5 },
 		{ x = 155, z = 4 },
 	},
-	cypresses = {
-		{ x = 0, z = 92 },
-		{ x = -46, z = 88 },
-		{ x = 46, z = 88 },
-		{ x = -92, z = 88 },
-		{ x = 92, z = 88 },
-		{ x = -138, z = 88 },
-		{ x = 138, z = 88 },
-		{ x = 0, z = 132 },
-		{ x = -46, z = 130 },
-		{ x = 46, z = 130 },
-		{ x = -92, z = 130 },
-		{ x = 92, z = 130 },
+	cypresses = { -- entre um templo e outro
+		{ x = -30.5, z = 88 },
+		{ x = 30.5, z = 88 },
+		{ x = -91.5, z = 88 },
+		{ x = 91.5, z = 88 },
+		{ x = -152.5, z = 88 },
+		{ x = 152.5, z = 88 },
+		{ x = -30.5, z = 130 },
+		{ x = 30.5, z = 130 },
+		{ x = -91.5, z = 130 },
+		{ x = 91.5, z = 130 },
+		{ x = -152.5, z = 130 },
+		{ x = 152.5, z = 130 },
 	},
 	banners = { { x = -87, z = 10 }, { x = 87, z = 10 }, { x = -165, z = 4 }, { x = 159.5, z = 5 } },
 	columns = { 89, 136, 162, -89, -133, -158 }, -- X das colunas quebradas no primeiro degrau
-	vines = 14, -- trepadeiras floridas penduradas nos penhascos
+	vines = 14, -- trepadeiras penduradas nos penhascos
 	tufts = 30,
 	zeus = { x = -124, z = -9.5, scale = 1.1, flashEvery = 12 },
 	olympus = { x = 122, z = -19 },
@@ -188,6 +189,6 @@ return {
 		color = rgb(150, 230, 30),
 		scale = 0.75,
 		speed = 2.5,
-		spots = { { x = -138, z = 63 }, { x = -104, z = 36 }, { x = -46, z = 66 }, { x = 0, z = 66 }, { x = 46, z = 66 }, { x = 104, z = 36 }, { x = 138, z = 63 } },
+		spots = { { x = -152, z = 63 }, { x = -104, z = 36 }, { x = -30.5, z = 66 }, { x = 0, z = 66 }, { x = 30.5, z = 66 }, { x = 104, z = 36 }, { x = 152, z = 63 } },
 	},
 }

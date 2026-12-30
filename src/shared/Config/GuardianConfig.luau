@@ -1,9 +1,17 @@
 --!strict
 return table.freeze({
-	height = 15, -- 3x o jogador
+	height = 30, -- 6x o jogador; só dos de blocos: o tamanho dos da artista está em CreatureMeshConfig
 	wakeSeconds = 1, -- [TESTAR]
-	-- Região -> modelo da artista em CreatureMeshConfig; os outros são de blocos.
-	models = table.freeze({ [1] = "ent_ancestral", [2] = "minotauro" }) :: { [number]: string },
+	-- Região -> modelo da artista em CreatureMeshConfig. Se um não carregar, aparece o de blocos.
+	models = table.freeze({
+		[1] = "ent_ancestral",
+		[2] = "minotauro",
+		[3] = "ciclope",
+		[4] = "kraken",
+		[5] = "jormungandr",
+		[6] = "esfinge",
+		[7] = "oni",
+	}) :: { [number]: string },
 	attackSeconds = 0.6, -- [TESTAR] só os da artista: ficam parados até o golpe terminar
 	hitsToReturnEgg = 2,
 
@@ -14,12 +22,13 @@ return table.freeze({
 	maxExtraSpeed = 1.2,
 	minExtraSpeed = 0.05,
 
-	hitDistance = 5, -- [TESTAR]
-	recoverSeconds = 1.25, -- [TESTAR] ao alcançar um ladrão de longe, fica a este tempo de corrida atrás dele
+	-- Por região, do centro do guardião ao jogador: acompanha o tamanho do corpo; a cobra dá um bote longo. [TESTAR]
+	hitDistances = table.freeze({ 7, 7, 7.5, 10, 15, 10, 10 }) :: { number },
+	recoverSeconds = 1.25, -- [TESTAR] ao alcançar um ladrão de longe, fica a este tempo de corrida atrás dele, além do alcance do golpe
 	rushSpeed = 150, -- [TESTAR] studs/s ao voltar ao ninho ou se aproximar de um ladrão distante
-	-- Do centro do guardião às bordas do corredor. Precisa ser menor que hitDistance, senão quem
+	-- Do centro do guardião às bordas do corredor. Precisa ser menor que hitDistances, senão quem
 	-- corre encostado na parede nunca é atingido. [TESTAR]
-	corridorMargin = 3,
+	corridorMargin = 5,
 
 	-- Investida do Minotauro. [TESTAR]
 	charge = table.freeze({
@@ -30,7 +39,7 @@ return table.freeze({
 		speedScale = 2.8,
 		durationSeconds = 1.2,
 		restSeconds = 0.5, -- parado depois de correr, sem golpear
-		hitWidth = 6,
+		hitWidth = 8, -- da faixa no chão
 	}),
 
 	-- Pedras do Ciclope. [TESTAR], menos o que está marcado como decidido.
@@ -59,7 +68,9 @@ return table.freeze({
 		minCount = 3, -- decidido
 		maxCount = 5, -- decidido
 		width = 5,
-		height = 12,
+		height = 14.6, -- do modelo da artista, "tentaculo" em CreatureMeshConfig
+		holdOffset = 1.8, -- do centro do tentáculo ao meio da volta que ele dá no jogador
+		holdHeight = 6.9, -- altura dessa volta: ele tira o jogador do chão
 		grabMargin = 1.2, -- além da borda, para o corpo do jogador
 		depth = 30, -- até onde brotam, à frente do jogador
 		sideSpread = 20, -- para cada lado dele

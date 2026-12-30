@@ -6,8 +6,9 @@ local ModifierLookConfig = require(script.Parent.ModifierLookConfig)
 export type CreatureMesh = {
 	assetId: number, -- modelo enviado ao Roblox
 	scale: number, -- studs por unidade do Blender
-	slotScale: number?, -- vezes maior só no slot do templo (6 x 6 studs); não muda quem segue nem a mão
-	attackEffect: "HoofStomp"
+	slotScale: number?, -- vezes maior só no slot do templo, além de SceneryConfig.slotScale; não muda quem segue nem a mão
+	-- nil em quem não golpeia, como o tentáculo
+	attackEffect: ("HoofStomp"
 		| "MagicOrb"
 		| "VenomBite"
 		| "ClawSlash"
@@ -55,7 +56,12 @@ export type CreatureMesh = {
 		| "AnubisSnap"
 		| "ApepBite"
 		| "StarRoar"
-		| "TalonBolts", -- módulo em client/World/AttackEffects
+		| "TalonBolts"
+		| "ClubSlam"
+		| "KrakenSlam"
+		| "SerpentBite"
+		| "SphinxPaw"
+		| "KanaboSlam")?, -- módulo em client/World/AttackEffects
 	attackGap: number?, -- com a criatura no tamanho 0.6 (FollowerConfig): studs a mais entre ela e o que ataca, para o golpe não sair dentro do caixote
 	flyHeight: number?, -- studs acima do chão ao seguir o jogador, sem contar a altura que já vem na animação
 	transparency: { [string]: number }?, -- por peça
@@ -664,12 +670,42 @@ return {
 	-- Guardião da região 1 (GuardianConfig.models).
 	ent_ancestral = {
 		assetId = 122489434848513,
-		scale = 4.3, -- 15 studs de altura de pé, como GuardianConfig.height
+		scale = 5.73, -- 20 studs de altura de pé
 		attackEffect = "RootSlam",
 	},
 	minotauro = {
 		assetId = 105972336876193,
-		scale = 5.05, -- 15 studs de altura de pé, como GuardianConfig.height
+		scale = 6.73, -- 20 studs de altura de pé
 		attackEffect = "HornGore",
+	},
+	ciclope = {
+		assetId = 136802293907646,
+		scale = 4.89, -- 23 studs de altura de pé
+		attackEffect = "ClubSlam",
+	},
+	kraken = {
+		assetId = 90668156225929,
+		scale = 7, -- 28 studs de altura e uns 40 de um tentáculo ao outro
+		attackEffect = "KrakenSlam",
+	},
+	jormungandr = {
+		assetId = 131643132224681,
+		scale = 4.52, -- 30 studs de altura acordado, 15 enrolado
+		attackEffect = "SerpentBite",
+	},
+	esfinge = {
+		assetId = 95547746877917,
+		scale = 6.4, -- 30 studs de altura de pé
+		attackEffect = "SphinxPaw",
+	},
+	oni = {
+		assetId = 134318384425950,
+		scale = 3.7, -- 30 studs de altura de pé, sem contar o porrete
+		attackEffect = "KanaboSlam",
+	},
+	-- O que brota do chão no ataque do Kraken (GuardianConfig.tentacles e client/World/TentacleView).
+	tentaculo = {
+		assetId = 99521806386738,
+		scale = 2.6, -- a base tem a largura em que ele prende
 	},
 } :: { [string]: CreatureMesh }

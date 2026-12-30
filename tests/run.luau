@@ -56,7 +56,7 @@ test("Eclipse: em toda região dá para buscar qualquer ovo e voltar à luz com 
 		local side = if region.eggSide == "Left" then -1 else 1
 		local guardianZ = -((regionId - 1) * WorldConfig.regionLength + WorldConfig.guardianOffsetInRegion)
 		for index = 1, region.eggCount do
-			local angle = math.rad(((index - 1) / (region.eggCount - 1) - 0.5) * WorldConfig.eggArcDegrees)
+			local angle = math.rad(((index - 1) / (region.eggCount - 1) - 0.5) * WorldConfig.eggArcDegrees - side * WorldConfig.guardianTurnDegrees)
 			local x = side * WorldConfig.guardianSideOffset + math.sin(angle) * WorldConfig.eggRadius
 			local z = guardianZ + math.cos(angle) * WorldConfig.eggRadius
 			local nearest = -z -- a praça
@@ -81,15 +81,17 @@ test("cada compra de slots tem um templo, e os slots do passe cabem sem se sobre
 		assert(#data.slots == bought and SceneryConfig.assets[`templo{stage}`], `templo{stage}`)
 		for _, count in { bought, bought + StoreConfig.extraSlots } do
 			local scale = WorldConfig.templeScale
-			local places = slotLayout(data.slots, count, SceneryConfig.minSlotSpacing, scale)
+			local scales = { WorldConfig.templeWidthScale, scale, scale }
+			local half = 6 * SceneryConfig.slotScale / 2
+			local places = slotLayout(data.slots, count, SceneryConfig.minSlotSpacing, scale, SceneryConfig.slotSideOffset)
 			assert(#places == count)
 			for a, one in places do
-				assert(one[3] - 3 > -9 * scale and one[3] + 3 < data.backZ * scale, `templo{stage}: slot {a} fora do chão`)
+				assert(one[3] - half > -9 * scale and one[3] + half < data.backZ * scale, `templo{stage}: slot {a} fora do chão`)
 				for _, box in data.boxes do
 					local apart = false
 					for _, axis in { 1, 3 } do
-						local distance = math.abs(one[axis] - box.center[axis] * scale)
-						apart = apart or distance >= 3 + box.size[axis] * scale / 2
+						local distance = math.abs(one[axis] - box.center[axis] * scales[axis])
+						apart = apart or distance >= half + box.size[axis] * scales[axis] / 2
 					end
 					assert(apart, `templo{stage} com {count}: slot {a} dentro de uma coluna ou parede`)
 				end
@@ -98,11 +100,22 @@ test("cada compra de slots tem um templo, e os slots do passe cabem sem se sobre
 				end
 				for b = a + 1, count do
 					local two = places[b]
-					assert(math.abs(one[1] - two[1]) >= 6 or math.abs(one[3] - two[3]) >= 6, `templo{stage}: {a} e {b}`)
+					assert(math.abs(one[1] - two[1]) >= half * 2 or math.abs(one[3] - two[3]) >= half * 2, `templo{stage}: {a} e {b}`)
 				end
 			end
 		end
 	end
+end)
+
+test("as bases cabem lado a lado, com uma no meio, e o maior templo cabe na praça", function()
+	assert(WorldConfig.baseCount % 2 == 1, "sem base no meio")
+	local widest = 31.8 * WorldConfig.templeWidthScale -- com as fontes do último templo
+	assert(WorldConfig.baseSpacing > widest, "templos encostados")
+	assert((WorldConfig.baseCount - 1) * WorldConfig.baseSpacing + widest < WorldConfig.plazaWidth, "fora da praça")
+	local back = (require :: any)("../src/server/World/Scenery/templo6").backZ
+	local center = WorldConfig.baseCenterZ - 7 -- TEMPLE_OFFSET, em WorldService
+	near(center - 25 * WorldConfig.templeScale, 70)
+	assert(center + back * WorldConfig.templeScale < WorldConfig.plazaDepth, "o fundo passa da parede")
 end)
 
 test("cada rebirth dá um bastão novo, mais rápido que o anterior", function()
@@ -792,7 +805,7 @@ local function escapes(regionId, velocidade, walkSpeed)
 		end
 		gap += (walkSpeed - speed) * dt
 		remaining -= walkSpeed * dt
-		if gap <= GuardianConfig.hitDistance then
+		if gap <= GuardianConfig.hitDistances[regionId] then
 			return false
 		end
 	end

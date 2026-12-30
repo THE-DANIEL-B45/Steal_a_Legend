@@ -1,5 +1,5 @@
 --!strict
--- Os golpes das criaturas das regiões 3 a 7 e das exclusivas: um anel com lascas no ponto do impacto (SkyCharge), gotas ou um sopro
+-- Os golpes das criaturas das regiões 3 a 7, das exclusivas e dos guardiões delas: um anel com lascas no ponto do impacto (SkyCharge), gotas ou um sopro
 -- que saem da boca (VenomBite), ou os dois. Tempo e lugar são os dos efeitos do arquivo da artista (as linhas FX
 -- de tools/exportar_criatura.py); as cores e os tamanhos são [TESTAR]. Um nome por criatura, em `attackEffect`.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -208,4 +208,20 @@ return {
 		size = 0.4,
 		breath = 14,
 	}),
+	-- Guardiões (GuardianView). Porrete do Ciclope: brasas.
+	ClubSlam = strike(ring(0.38, Vector3.new(-0.6, 2.2, -4.2), 1.7, rgb(255, 120, 35), rgb(255, 190, 80))),
+	-- Os dois tentáculos do Kraken no chão: água.
+	KrakenSlam = strike(ring(0.42, Vector3.new(0, 0.15, -3.5), 2.2, rgb(70, 175, 245), rgb(170, 225, 255), true)),
+	-- Mordida de gelo de Jörmungandr.
+	SerpentBite = strike(ring(0.36, Vector3.new(0, 2.4, -8.2), 2.4, rgb(110, 215, 245), rgb(225, 248, 255)), {
+		at = 0.36,
+		seconds = 0.4,
+		jaw = "Jaw",
+		colors = { rgb(110, 215, 245), rgb(225, 248, 255) },
+		size = 0.4,
+	}),
+	-- Pata da Esfinge: areia e ouro.
+	SphinxPaw = strike(ring(0.37, Vector3.new(0, 1.2, -2.8), 1.5, rgb(245, 195, 60), rgb(240, 215, 150))),
+	-- Kanabo do Oni no chão.
+	KanaboSlam = strike(ring(0.37, Vector3.new(1.2, 0.2, -6.8), 3.2, rgb(235, 45, 45), rgb(255, 150, 60), true)),
 }

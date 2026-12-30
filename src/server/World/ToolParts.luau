@@ -71,7 +71,7 @@ function ToolParts.attachment(part: BasePart, name: string, position: Vector3): 
 	return attachment
 end
 
--- Estrelinhas que sobem devagar e uma luz fraca: 8 jogadores podem estar juntos.
+-- Estrelinhas que sobem devagar e uma luz fraca: 7 jogadores podem estar juntos.
 function ToolParts.glow(attachment: Attachment, color: Color3, rate: number)
 	local sparkles = Instance.new("ParticleEmitter")
 	sparkles.Name = "Sparkles"

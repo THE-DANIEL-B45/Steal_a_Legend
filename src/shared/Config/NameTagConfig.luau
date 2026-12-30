@@ -19,9 +19,9 @@ return {
 	timerHeight = 0.8,
 	titleHeight = 1.15, -- "MELHOR CRIATURA", no destaque da frente do templo
 	readyHeight = 1.4, -- "Pronto!", maior que o nome
-	guardianHeight = 2.6,
-	guardianWidth = 18,
-	guardianMaxDistance = 150,
+	guardianHeight = 4.2,
+	guardianWidth = 29,
+	guardianMaxDistance = 200,
 
 	rarities = {
 		["Comum"] = { rgb(255, 255, 255), rgb(190, 200, 215) },

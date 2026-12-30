@@ -32,7 +32,7 @@ local BOARD_DISTANCE = 70
 local MONEY_ROW, DIAMOND_ROW, HINT_ROW = 0.4, 0.33, 0.27
 
 -- Plaquinha, a partir do centro do botão: do lado de fora da base, virada para quem chega.
-local SIGN_OFFSET = CFrame.new(5.9, -0.35, -2.6) * CFrame.Angles(0, math.rad(32), 0)
+local SIGN_OFFSET = CFrame.new(7.4, -0.35, -3) * CFrame.Angles(0, math.rad(32), 0)
 local SIGN_SIZE = Vector2.new(3.8, 2.3)
 local SIGN_HEIGHT = 1.3 -- do chão à borda de baixo
 local SIGN_PIXELS = 100 -- por stud

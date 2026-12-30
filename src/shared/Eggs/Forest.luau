@@ -36,6 +36,7 @@ local function leaf(b: EggShape.Builder, spot: CFrame, width: number, length: nu
 end
 
 return {
+	guardianNestScale = 1.35,
 	-- A cama do Ent Ancestral: um tapete redondo de folhas caídas, cercado de gravetos trançados.
 	guardianNest = function(b)
 		b:cylinder(0.2, 15, at(0, 0.1, 0), BARK_DARK)

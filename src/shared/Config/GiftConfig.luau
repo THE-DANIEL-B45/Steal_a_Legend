@@ -6,7 +6,7 @@ return table.freeze({
 	waitSeconds = 24 * 60 * 60, -- desde a primeira entrada; correm também com o jogador fora do jogo
 	rarity = "Mítico",
 	modifier = "Divino",
-	eggScale = 1.15, -- em relação ao ovo no slot do templo
+	eggScale = 1.5, -- em relação ao ovo na mão
 	distance = 10, -- studs do jogador ao pedestal
 	distanceTolerance = 4, -- a mais no servidor, que vê o jogador com atraso
 

@@ -30,7 +30,10 @@ return table.freeze({
 	rockScale = 5, -- [TESTAR] as pedras do molde têm menos de 1 stud
 	rockGroups = 20, -- [TESTAR]
 	glow = 1, -- [TESTAR] força do brilho de chamas, cristais e luzes
-	minSlotSpacing = 6.2, -- entre os centros de dois slots de 6 studs, quando os do passe apertam o templo
+	slotScale = 1.4, -- [TESTAR] vezes o slot da artista, que tem 6 studs: a moldura, a criatura e o ovo crescem juntos. Com mais que isto, o templo inicial não cabe com o passe
+	slotSideOffset = 10.8, -- [TESTAR] do meio do templo ao centro de cada slot, perto das colunas: sobram 13 studs de tapete
+	minSlotSpacing = 8.6, -- entre os centros de dois slots, quando os do passe apertam o templo
+	pedestalScale = 1.25, -- [TESTAR] os pedestais do pátio (melhor criatura e ovo de presente), vezes o slot da artista
 	fadeTransparency = 0.8, -- [TESTAR] do lado do templo que tapa a câmera
 	fadeSeconds = 0.2, -- [TESTAR]
 	beltSpeed = 14, -- [TESTAR] studs por segundo da lona com alguém correndo

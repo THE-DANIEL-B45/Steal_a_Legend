@@ -245,9 +245,6 @@ local function buildPortal(kit: KitType, config: any)
 			piece(6.6, 3, 6.4, 0, 36.6, 1, lighter(leaf, 0.14), { turn = vec(0, 32, 0) }),
 			piece(4.6, 3.4, 4.8, -4, 32.4, 0, darker(leaf, 0.14), { turn = vec(0, 24, 6) }),
 			piece(4.6, 3.2, 4.4, 4, 34.4, -0.4, lighter(leaf, 0.06), { turn = vec(0, -14, -6) }),
-			piece(3, 0.7, 2.6, -1.4, 7.4, -2.8, colors.magenta), -- cogumelos-prateleira
-			piece(2.4, 0.6, 2.2, 1.2, 9.6, -2.8, lighter(colors.magenta, 0.15)),
-			piece(2, 0.5, 1.8, -0.4, 13.2, -2.6, colors.magenta),
 			piece(1.8, 0.5, 5.2, -0.6, 19.6, -3.4, bark), -- galho da lanterna
 			piece(0.2, 1.8, 0.2, -0.6, 18.6, -5.4, colors.woodDark),
 			piece(1.9, 0.4, 1.9, -0.6, 17.7, -5.4, colors.woodDark),

@@ -125,14 +125,22 @@ function Scenery.load()
 	folder.Parent = ReplicatedStorage
 end
 
--- Com a origem do modelo em `cframe`, a partir da qual ele cresce com `scale`. nil se ele não carregou: WorldService mostra as caixas de colisão.
-function Scenery.place(name: string, cframe: CFrame, parent: Instance, scale: number?): Model?
+-- Com a origem do modelo em `cframe`, a partir da qual ele cresce com `scale`, que pode ser diferente em cada eixo. nil se ele não carregou: WorldService mostra as caixas de colisão.
+function Scenery.place(name: string, cframe: CFrame, parent: Instance, scale: Vector3?): Model?
 	local template = templates[name]
 	if not template then
 		return nil
 	end
 	local model = template:Clone()
-	model:ScaleTo(scale or 1)
+	if scale then
+		-- As peças só giram meia volta: o tamanho de cada uma está nos mesmos eixos do modelo.
+		for _, part in model:GetChildren() do
+			if part:IsA("BasePart") then
+				part.Size *= scale
+				part.CFrame = part.CFrame.Rotation + part.Position * scale
+			end
+		end
+	end
 	model:PivotTo(cframe)
 	model.Parent = parent
 	return model

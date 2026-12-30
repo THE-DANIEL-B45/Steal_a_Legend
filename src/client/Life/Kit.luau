@@ -55,6 +55,8 @@ local Kit = {}
 Kit.__index = Kit
 Kit.half = WorldConfig.corridorWidth / 2 -- do meio do corredor à parede
 Kit.length = WorldConfig.regionLength
+Kit.plazaHalf = WorldConfig.plazaWidth / 2 -- do meio da praça às paredes dos lados
+Kit.plazaDepth = WorldConfig.plazaDepth
 
 local columns: { Column }?
 local movedParts: { BasePart } = {}

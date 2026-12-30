@@ -1,6 +1,6 @@
 # Roube uma Lenda — Game Design Document
 
-**Plataforma:** Roblox · **Jogadores por servidor:** 8 · **Status:** MVP jogável com as 7 regiões, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline, chefe, rebirth e compras com Robux; próximos sistemas em `Fase3_Plano.md`
+**Plataforma:** Roblox · **Jogadores por servidor:** 7 · **Status:** MVP jogável com as 7 regiões, mais tutorial, Índice, recompensas, Diário, placares, caixotes, ganho offline, chefe, rebirth e compras com Robux; próximos sistemas em `Fase3_Plano.md`
 
 **Legenda:** texto sem marca é decisão fechada · **[TESTAR]** valor de exemplo, precisa de balanceamento · **[PROPOSTA]** sugestão ainda não aprovada · **[DECIDIR]** em aberto · **[FASE 3]** decidido, mas ainda não está no jogo (etapas em `Fase3_Plano.md`)
 
@@ -32,7 +32,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 ## 3. Mundo
 
 ### Spawn (zona segura)
-- Praça retangular com **8 templos** lado a lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
+- Praça retangular com **7 templos** lado a lado, um no meio e três de cada lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
 - Cada base tem templo, slots, esteira e botão verde de coleta. O jogador nasce no círculo do pátio, entre a esteira e o botão.
 - **Destaque:** na frente do pátio, do lado do botão de coleta (à direita de quem sai do templo), um slot roxo sem número mostra a **criatura mais rara** do dono, com o título "Melhor criatura" (a de menor chance, do templo ou da mochila), com o mesmo texto dos slots. É só para ver: ninguém interage com ela. As exclusivas da loja, que não têm chance, só aparecem se não houver outra.
 - **Ovo de presente dos novatos:** do outro lado (à esquerda de quem sai do templo), um pedestal com um **ovo Mítico Divino** da região a que o jogador já chegou. O ovo muda conforme ele chega a outras regiões; vale a região da hora em que ele pega. Em cima, o tempo que falta para 24 horas desde a primeira entrada, contadas também fora do jogo, e o texto "Volte amanhã" com as letras em onda. Antes disso dá para ver, mas não para pegar. Depois, o texto vira "Pegue seu ovo!". Só uma vez: o pedestal some e nunca mais aparece. Quem já tinha terminado o tutorial antes desta novidade não o recebe.
@@ -51,7 +51,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 ### Corredor
 - Um corredor gigante com as regiões em sequência, cada uma com tema próprio.
 - Os ovos ficam no final de cada região, alternando entre o lado esquerdo e o direito.
-- O guardião dorme no meio dos ovos, que ficam em arco na frente e nos lados dele. Atrás dele não há ovos.
+- O guardião dorme atrás dos ovos, que ficam em um arco aberto na frente dele, virado para quem chega, para nenhum ovo esconder o outro. Atrás dele não há ovos.
 - Caixotes caem do céu nas regiões (seção 11).
 
 ### Cenário vivo
@@ -259,7 +259,7 @@ A contagem de golpes zera quando o ovo volta ao ninho ou muda de dono. Golpes de
 | 1 | Ent Ancestral | Nenhuma. É a região de aprendizado: o jogador só precisa aprender a roubar e fugir. |
 | 2 | Minotauro | Investida em linha reta, mais rápida que o normal e sem fazer curvas. O jogador desvia para o lado. Uma faixa com setas vermelhas que correm para a frente mostra o caminho 1 s antes, e ela acerta até quem atingiu o requisito, se não desviar. |
 | 3 | Ciclope | A cada 3,5 s, várias pedras com o dobro do tamanho do jogador caem do céu, espalhadas ao acaso em volta dele e um pouco à frente. Círculos vermelhos no chão avisam 1 s antes, e uma delas sempre mira onde ele vai estar se continuar reto. As pedras quebram ao bater no chão. Ser atingido conta como um golpe do guardião. O Ciclope continua correndo enquanto elas caem. |
-| 4 | Kraken | Persegue enquanto 3 a 5 tentáculos por vez brotam do chão à frente do jogador, em lugares aleatórios. Círculos vermelhos avisam 1 s antes, e os tentáculos ficam 3 s. Encostar em um prende o jogador por 1,5 s, sem contar como golpe: o golpe só vem se o Kraken alcançar. |
+| 4 | Kraken | Persegue enquanto 3 a 5 tentáculos por vez brotam do chão à frente do jogador, em lugares aleatórios. Círculos vermelhos avisam 1 s antes, e os tentáculos ficam 3 s. Encostar em um faz ele agarrar o jogador, que fica erguido dentro da volta do tentáculo por 1,5 s e depois é solto, sem contar como golpe: o golpe só vem se o Kraken alcançar. |
 | 5 | Jörmungandr | A cada 4 s, cospe veneno, que forma uma linha de poças atravessando o caminho do jogador. Círculos vermelhos avisam 1 s antes, e as poças ficam 4 s. Cada linha tem uma abertura, e a posição das poças e da abertura é sempre aleatória. As poças são largas: quem corre reto quase sempre é pego. O jogador pula por cima da linha ou passa pela abertura. Pisar em uma poça conta como um golpe do guardião. |
 | 6 | Esfinge | A cada 5 s, três portais aparecem lado a lado na frente do jogador, no caminho da saída: um azul e dois vermelhos, com o azul em posição sorteada. Passar pelo azul é seguro. Passar por um vermelho causa knockback e conta como um golpe do guardião. Se ele não passar por nenhum, dando a volta ou demorando, a Esfinge salta sobre ele, o que também conta como golpe. |
 | 7 | Oni | **Desfile dos Cem Demônios:** invoca um exército de yokais (almas penadas, lanternas e guarda-chuvas assombrados), que repete dois ataques até o fim da fuga. **Círculo:** eles cercam o jogador e correm junto com ele por 1,5 s, sem acertar; então o círculo se solta dele, fica vermelho e fecha em 2 s, ainda avançando para a saída na metade da velocidade do jogador, para dar tempo de reagir. Só há uma abertura, sempre para um lado e marcada por uma faixa azul-clara no chão; perto de uma parede ela troca para o lado livre, para haver sempre uma saída, e sair por qualquer outro ponto ou ficar dentro conta como um golpe. **Emboscada:** pouco depois, yokais brotam do chão em 4 ondas, com círculos vermelhos avisando 1,1 s antes; um deles sempre onde o jogador vai estar se correr reto. É de propósito o ataque mais difícil do jogo **[TESTAR]**. |
@@ -691,19 +691,21 @@ Loja do spawn (venda), revelação do ovo, ganho offline, convite do chefe, tela
 - Evitar milhares de cubinhos, aparência de Minecraft, ruído e fotorrealismo.
 - **Outline** aplicado dentro do jogo (`Highlight` ou malha de contorno). As imagens de referência e os modelos são feitos **sem** contorno pintado.
 - O `Highlight` tem limite de 255 instâncias visíveis. Usar só em criaturas, guardiões e ovos.
-- Usar o personagem padrão do Roblox como régua. Exemplo: guardião com 3x a altura do jogador.
+- Usar o personagem padrão do Roblox como régua. Exemplo: guardião com 4x a 6x a altura do jogador.
 
 Os prompts de criaturas e mapas seguem o arquivo `Guia_Gerador_de_Prompts_3D.md`, com quatro vistas por referência.
 
 **Thumbnail e ícone:** chamativos, com várias versões para testar. São prioridade, pois atraem novos jogadores.
 
-**Modelos da artista no jogo:** todas as criaturas da região 1 (**Fada**, **Centauro**, **Basilisco**, **Mantícora**, **Grifo**, **Pégaso**, **Unicórnio** e **Fada das Trevas**) já usam os modelos 3D e as animações deles; as das outras regiões ainda são de blocos.
+**Modelos da artista no jogo:** todas as criaturas da região 1 (**Fada**, **Centauro**, **Basilisco**, **Mantícora**, **Grifo**, **Pégaso**, **Unicórnio** e **Fada das Trevas**) já usam os modelos 3D e as animações deles. As das outras seis regiões também.
 - **Parada:** no slot do templo e quando segue o jogador e ele está parado. O Basilisco tem uma para cada caso: enrolado no slot e, ao seguir, esticado e olhando em volta. A Mantícora, ao parar de correr, freia e se senta. O Grifo e o Pégaso ficam de pé no slot e, ao seguir, sempre voando. O Unicórnio empina de vez em quando no slot. A Fada das Trevas solta sempre uma fumaça preta e roxa.
 - **Voando ou andando:** quando a criatura se move.
 - **Atacando:** uma vez por segundo, enquanto ataca o caixote ou o chefe. A Fada lança uma bola de magia; o Centauro empina e pisa, levantando terra; o Basilisco dá um bote e espirra veneno; a Mantícora se ergue e desce as patas, com três riscos de garra; o Grifo se ergue no ar e desce as garras da frente, soltando penas; o Pégaso investe com a cabeça, abrindo um anel de vento e soltando penas; o Unicórnio junta magia na ponta do chifre e golpeia com ela, com estilhaços nas cores do arco-íris; a Fada das Trevas lança uma bola preta e roxa, com uma onda.
 - Na base, o Centauro é um pouco maior que o jogador; ao seguir, continua pequeno.
-- **Guardião da região 1 (Ent Ancestral):** também usa o modelo e as animações da artista. Dorme encolhido no ninho, desperta e fica de pé quando roubam um ovo, corre na perseguição e golpeia com um braço de árvore que cresce e bate no chão, levantando terra e folhas. Depois do golpe, fica 0,6 s parado **[TESTAR]**. Os outros guardiões ainda são de blocos.
+- **Guardião da região 1 (Ent Ancestral):** também usa o modelo e as animações da artista. Dorme encolhido no ninho, desperta e fica de pé quando roubam um ovo, corre na perseguição e golpeia com um braço de árvore que cresce e bate no chão, levantando terra e folhas. Depois do golpe, fica 0,6 s parado **[TESTAR]**.
 - **Guardião da região 2 (Minotauro):** também usa o modelo e as animações da artista. Dorme de pé, de braços cruzados, desperta quando roubam um ovo e corre na perseguição. No aviso da investida, para, abaixa a cabeça e raspa o casco no chão; na investida, corre reto de cabeça baixa, levantando poeira. Golpeia com uma chifrada e, como o Ent Ancestral, fica 0,6 s parado depois dela.
+- **Guardiões das regiões 3 a 7:** também usam os modelos e as animações da artista: dormem, despertam, correm e golpeiam. O Ciclope bate com a clava, o Kraken com os tentáculos, Jörmungandr dá um bote, a Esfinge desce a pata e o Oni bate com o tacape.
+- **Tentáculo do Kraken:** também é da artista. Fica curvado enquanto ninguém encosta e se enrola em quem agarra.
 - **Nome e cama dos guardiões:** cada guardião tem o nome em cima, nas suas cores, e o nome anda com ele. O Ent Ancestral dorme em um ninho de folhas; as camas dos outros vêm depois.
 - O modificador muda a cor e o brilho da textura do modelo. Se o modelo não carregar, aparece a versão de blocos.
 

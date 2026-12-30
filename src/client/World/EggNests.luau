@@ -43,6 +43,9 @@ local function add(spot: Instance)
 			return
 		end
 		local nest = getTemplate(regionId, draw):Clone()
+		if spot:GetAttribute("Guardian") then
+			nest:ScaleTo(looks.guardianNestScale or 1)
+		end
 		nest:PivotTo(spot.CFrame * CFrame.new(0, -spot.Size.Y / 2, 0))
 		nests[spot] = nest
 	end

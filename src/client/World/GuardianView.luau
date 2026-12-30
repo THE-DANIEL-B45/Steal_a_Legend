@@ -13,9 +13,10 @@ local GuardianConfig = require(ReplicatedStorage.Shared:WaitForChild("Config"):W
 local AttackEffects = script.Parent:WaitForChild("AttackEffects")
 local HornGore = require(AttackEffects:WaitForChild("HornGore"))
 local RootSlam = require(AttackEffects:WaitForChild("RootSlam"))
+local Strikes = require(AttackEffects:WaitForChild("Strikes")) :: any
 
 local MAX_DISTANCE = 350 -- studs da câmera; mais longe, sai do mapa
-local REST_DISTANCE = 70 -- studs da câmera
+local REST_DISTANCE = 110 -- studs da câmera
 local REST_SECONDS = 1 / 12
 local REST_AFTER = 1 -- segundos dormindo
 local FOLLOW_RATE = 25 -- por segundo: suaviza os passos do servidor
@@ -38,17 +39,52 @@ local LOOKS: { [string]: Look } = {
 	ent_ancestral = {
 		effect = RootSlam,
 		attackFrom = 0.4,
-		strides = { move = 28 },
-		nameHeights = { idle = 13.5, move = 15 },
-		nameStanding = 17.2,
+		strides = { move = 37.3 },
+		nameHeights = { idle = 18, move = 20 },
+		nameStanding = 22.9,
 	},
 	minotauro = {
 		effect = HornGore,
 		attackFrom = 0.29,
-		strides = { move = 24, charge = 30 },
-		nameHeights = { move = 16.5, windup = 14, charge = 14 },
-		nameStanding = 17.2,
+		strides = { move = 32, charge = 40 },
+		nameHeights = { move = 22, windup = 18.7, charge = 18.7 },
+		nameStanding = 22.9,
 		dust = { "LeftHoof", "RightHoof" },
+	},
+	ciclope = {
+		effect = Strikes.ClubSlam,
+		attackFrom = 0.25,
+		strides = { move = 22.5 },
+		nameHeights = { idle = 25.8 },
+		nameStanding = 26.5,
+	},
+	kraken = {
+		effect = Strikes.KrakenSlam,
+		attackFrom = 0.28,
+		strides = { move = 20 },
+		nameHeights = { idle = 28.4 },
+		nameStanding = 32,
+	},
+	jormungandr = {
+		effect = Strikes.SerpentBite,
+		attackFrom = 0.24,
+		strides = { move = 37.6 },
+		nameHeights = { idle = 19.4, move = 30 },
+		nameStanding = 34.4,
+	},
+	esfinge = {
+		effect = Strikes.SphinxPaw,
+		attackFrom = 0.24,
+		strides = { move = 38 },
+		nameHeights = { idle = 29.4 },
+		nameStanding = 34,
+	},
+	oni = {
+		effect = Strikes.KanaboSlam,
+		attackFrom = 0.24,
+		strides = { move = 38 },
+		nameHeights = { idle = 32.6, move = 35.6 },
+		nameStanding = 36.6,
 	},
 }
 local SCRAPE = NumberRange.new(0.75, 1.5) -- segundos de "windup" em que o casco raspa o chão
@@ -206,11 +242,11 @@ local function addDust(model: Model, hoof: string): ParticleEmitter
 	emitter.Texture = "rbxasset://textures/particles/smoke_main.dds"
 	emitter.Color = ColorSequence.new(DUST_COLOR)
 	emitter.LightInfluence = 1
-	emitter.Size = NumberSequence.new(1.2, 4.5)
+	emitter.Size = NumberSequence.new(2.4, 9)
 	emitter.Transparency = NumberSequence.new(0.35, 1)
 	emitter.Lifetime = NumberRange.new(0.4, 0.8)
 	emitter.Rate = DUST_RATE
-	emitter.Speed = NumberRange.new(2, 6)
+	emitter.Speed = NumberRange.new(4, 12)
 	emitter.SpreadAngle = Vector2.new(60, 60)
 	emitter.Rotation = NumberRange.new(0, 360)
 	emitter.Parent = model:FindFirstChild(hoof)
@@ -234,7 +270,7 @@ local function add(guardian: Model)
 		local light = Instance.new("PointLight")
 		light.Color = LIGHT_COLOR
 		light.Brightness = 1.2
-		light.Range = 16
+		light.Range = 30
 		light.Parent = lantern
 	end
 	local name = (model.PrimaryPart :: BasePart):FindFirstChild("NameTag") :: BillboardGui
