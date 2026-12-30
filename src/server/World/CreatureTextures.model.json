@@ -153,6 +153,114 @@
         "EmissiveMaskContent": "rbxassetid://108498622332496",
         "EmissiveStrength": 0
       }
+    },
+    {
+      "name": "hipocampo",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://115099689683580",
+        "EmissiveMaskContent": "rbxassetid://115099689683580",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "sereia",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://137623662307032",
+        "EmissiveMaskContent": "rbxassetid://137623662307032",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "megalodon",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://134332337275949",
+        "EmissiveMaskContent": "rbxassetid://134332337275949",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "tritao",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://123997125866159",
+        "EmissiveMaskContent": "rbxassetid://123997125866159",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "dragao_aquatico",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://79815677262572",
+        "EmissiveMaskContent": "rbxassetid://79815677262572",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "leviata",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://111011617308407",
+        "EmissiveMaskContent": "rbxassetid://111011617308407",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "tanuki",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://107063290409901",
+        "EmissiveMaskContent": "rbxassetid://107063290409901",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "kappa",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://114625064523171",
+        "EmissiveMaskContent": "rbxassetid://114625064523171",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "tengu",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://75287297083561",
+        "EmissiveMaskContent": "rbxassetid://75287297083561",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "yuki_onna",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://86129440300602",
+        "EmissiveMaskContent": "rbxassetid://86129440300602",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "kirin",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://101009992080529",
+        "EmissiveMaskContent": "rbxassetid://101009992080529",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "dragao_oriental",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://122577431438103",
+        "EmissiveMaskContent": "rbxassetid://122577431438103",
+        "EmissiveStrength": 0
+      }
     }
   ]
 }

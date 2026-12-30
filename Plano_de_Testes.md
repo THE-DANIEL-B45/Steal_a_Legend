@@ -470,6 +470,16 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] A Hidra andando: voa baixo e pousa ao parar.
 - [ ] [Você] A fluidez no celular com Medusas na base (132 peças cada, a mais pesada até agora).
 
+## Regiões 4 e 7 da artista (30/12/2026)
+- [x] [Claude] As 12 criaturas no lugar dos blocos: paradas, andando e atacando, com as cores do arquivo.
+- [x] [Claude] Nos slots do templo (8 delas), na vitrine e no Índice (6 de 6 em cada região).
+- [x] [Claude] As 12 atacando um bloco do tamanho do caixote da região 4: a distância e os efeitos certos, que somem no fim, a 60 FPS no computador.
+- [x] [Claude] Um save com Peixe Abissal, Serpente Marinha, Kitsune e raridades antigas: cada uma vira outra melhor, no mesmo slot, e a janela da troca mostra os nomes antigos.
+- [ ] [Você] O tamanho e os efeitos do ataque de cada uma agradam?
+- [ ] [Você] As mãos do Kappa: no arquivo da artista elas somem na animação parada; no jogo ficam visíveis.
+- [ ] [Você] Uma base cheia delas em um celular de verdade.
+- [ ] [Você] Enviar `Traducao/textos.csv` de novo ao Creator Hub: há nomes novos.
+
 ## Loja nova, rastros, polir e festa (28/12/2026)
 - [x] [Claude] Cada pacote entrega o que promete; o Pacote da Região vai da região mais distante para a primeira.
 - [x] [Claude] Festa do Servidor: banner, confete, foto, nome e tempo na tela; soma com o 2x pessoal (3x).

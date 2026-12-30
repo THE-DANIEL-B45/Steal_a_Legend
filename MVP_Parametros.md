@@ -59,7 +59,7 @@ Com 7 regiões de 144 studs e movimento de 5x, ir e voltar pelo corredor inteiro
 | Renda base por segundo (5x a cada região) | 10 | 50 | 250 | 1.250 | 6.250 | 31.250 | 156.250 | GDD [TESTAR] |
 | Ovos | 6 | 6 | 6 | 6 | 6 | 6 | 6 | GDD |
 
-O multiplicador da criatura cresce com a raridade (`velocidadeScale` em `EggConfig`): Comum 1, Incomum 1,1, Raro 1,2, Épico 1,3, Lendário 1,45 e Mítico 1,667. O resultado é arredondado para uma casa; só a Kitsune chega a x10. Qualidade e modificador não contam.
+O multiplicador da criatura cresce com a raridade (`velocidadeScale` em `EggConfig`): Comum 1, Incomum 1,1, Raro 1,2, Épico 1,3, Lendário 1,45 e Mítico 1,667. O resultado é arredondado para uma casa; só o Dragão Oriental chega a x10. Qualidade e modificador não contam.
 
 Os requisitos subiram junto (eram 200, 1.000, 5.000, 25.000, 120.000 e 600.000), para o jogo não acelerar. Na simulação, a região 7 chega no minuto 167; antes da mudança, na mesma simulação, 169.
 
@@ -188,18 +188,18 @@ O ninho some a mais de 190 studs da câmera, e a aura a mais de 150.
 
 ## 5. Criaturas (`CreatureConfig`)
 
-Os nomes vêm do GDD. As raridades das regiões 1 e 2 são as do dono (28/12/2026); as das outras são provisórias. Com duas criaturas na mesma raridade, o ovo sorteia meio a meio. Renda mostrada sem modificador e com qualidade Normal.
+Os nomes vêm do GDD. As das regiões 1, 2, 4 e 7 são as listas finais do dono (28 e 30/12/2026); as das regiões 3, 5 e 6 são provisórias. Com duas criaturas na mesma raridade, o ovo sorteia meio a meio. Renda mostrada sem modificador e com qualidade Normal.
 
 | Raridade | Região 1 | Renda | Região 2 | Renda | Região 3 | Renda | Região 4 | Renda | Região 5 | Renda | Região 6 | Renda | Região 7 | Renda |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Comum | Fada, Centauro | 10/s | Sátiro | 50/s | Salamandra | 250/s | Peixe Abissal | 1.250/s | Ratatoskr | 6.250/s | Escaravelho Gigante | 31.250/s | Tanuki | 156.250/s |
-| Incomum | Basilisco, Mantícora | 15/s | Quimera | 75/s | Cão Infernal | 375/s | Hipocampo | 1.875/s | Troll | 9.375/s | Gato Sagrado | 46.875/s | Kappa | 234.375/s |
-| Raro | Grifo | 20/s | Harpia | 100/s | Elemental de Lava | 500/s | Sereia | 2.500/s | Valquíria | 12.500/s | Ammit | 62.500/s | Tengu | 312.500/s |
-| Épico | Pégaso | 35/s | Cérbero | 175/s | Ifrit | 875/s | Serpente Marinha | 4.375/s | Gigante de Gelo | 21.875/s | Djinn | 109.375/s | Yuki-onna | 546.875/s |
-| Lendário | Unicórnio | 50/s | Hidra | 250/s | Dragão de Fogo | 1.250/s | Megalodon | 6.250/s | Dragão de Gelo | 31.250/s | Serpente Apep | 156.250/s | Kirin | 781.250/s |
-| Mítico | Fada das Trevas | 80/s | Medusa | 400/s | Fênix | 2.000/s | Leviatã | 10.000/s | Fenrir | 50.000/s | Anúbis | 250.000/s | Kitsune | 1.250.000/s |
+| Comum | Fada, Centauro | 10/s | Sátiro | 50/s | Salamandra | 250/s | Hipocampo | 1.250/s | Ratatoskr | 6.250/s | Escaravelho Gigante | 31.250/s | Tanuki | 156.250/s |
+| Incomum | Basilisco, Mantícora | 15/s | Quimera | 75/s | Cão Infernal | 375/s | Sereia | 1.875/s | Troll | 9.375/s | Gato Sagrado | 46.875/s | Kappa | 234.375/s |
+| Raro | Grifo | 20/s | Harpia | 100/s | Elemental de Lava | 500/s | Megalodon | 2.500/s | Valquíria | 12.500/s | Ammit | 62.500/s | Tengu | 312.500/s |
+| Épico | Pégaso | 35/s | Cérbero | 175/s | Ifrit | 875/s | Tritão | 4.375/s | Gigante de Gelo | 21.875/s | Djinn | 109.375/s | Yuki-onna | 546.875/s |
+| Lendário | Unicórnio | 50/s | Hidra | 250/s | Dragão de Fogo | 1.250/s | Dragão Aquático | 6.250/s | Dragão de Gelo | 31.250/s | Serpente Apep | 156.250/s | Kirin | 781.250/s |
+| Mítico | Fada das Trevas | 80/s | Medusa | 400/s | Fênix | 2.000/s | Leviatã | 10.000/s | Fenrir | 50.000/s | Anúbis | 250.000/s | Dragão Oriental | 1.250.000/s |
 
-**Criatura que mudou** (`Formulas.replaceCreature`): ao entrar, quem a tinha recebe outra da mesma região, uma raridade acima da antiga, com o mesmo modificador, qualidade e slot. Uma Mítica sobe a qualidade ou, se já for Imaculado, o modificador.
+**Criatura que mudou ou saiu do jogo** (`Formulas.replaceCreature`; as que saíram ficam em `RetiredCreatureConfig`: Peixe Abissal, Serpente Marinha e Kitsune): ao entrar, quem a tinha recebe outra da mesma região, uma raridade acima da antiga, com o mesmo modificador, qualidade e slot. Uma Mítica sobe a qualidade ou, se já for Imaculado, o modificador.
 
 **Fórmula (GDD):** renda = base da região × (raridade + modificador + qualidade).
 
@@ -848,6 +848,42 @@ Trilha de setinhas (`TutorialTrailConfig`), pedida pelo dono em 29/12/2026. Medi
 | Modelo da Medusa | asset 70370597090171, textura 108498622332496 | Enviado em 30/12/2026 |
 | Tamanho da Medusa | 0,85 stud por unidade do Blender, 5,7 de altura | [TESTAR] |
 | Ataque da Medusa (`CompanionBite`) | A cobra dos braços morde aos 0,33 s, com veneno verde | Tempo do arquivo da artista; o veneno é [TESTAR] |
+| Modelo do Hipocampo | asset 136039448950549, textura 115099689683580 | Enviado em 30/12/2026 |
+| Tamanho do Hipocampo | 0,75 stud por unidade do Blender, 5 de altura e 8 de comprimento | [TESTAR] |
+| Ataque do Hipocampo (`HoofSplash`) | Coice aos 0,30 s, com água | Tempo e lugar do arquivo da artista; cores e tamanho do efeito são [TESTAR] |
+| Modelo da Sereia | asset 88323809407271, textura 137623662307032 | Enviado em 30/12/2026 |
+| Tamanho da Sereia | 0,8 stud por unidade do Blender, 5,5 de altura | [TESTAR] |
+| Ataque da Sereia (`MermaidSpin`) | Giro com a cauda aos 0,32 s | Tempo e lugar do arquivo da artista; cores e tamanho do efeito são [TESTAR] |
+| Modelo do Megalodon | asset 123014096758576, textura 134332337275949 | Enviado em 30/12/2026 |
+| Tamanho do Megalodon | 0,75 stud por unidade do Blender, 3,5 de altura e 7,5 de comprimento; solta uma névoa azul, como as chamas do arquivo | [TESTAR] |
+| Ataque do Megalodon (`RuneBite`) | Mordida aos 0,30 s, com a energia das runas | Tempo e lugar do arquivo da artista; cores e tamanho do efeito são [TESTAR] |
+| Modelo do Tritão | asset 117991237257333, textura 123997125866159 | Enviado em 30/12/2026 |
+| Tamanho do Tritão | 0,85 stud por unidade do Blender, 5,5 de altura | [TESTAR] |
+| Ataque do Tritão (`TridentThrust`) | Estocada do tridente aos 0,33 s | Tempo e lugar do arquivo da artista; cores e tamanho do efeito são [TESTAR] |
+| Modelo do Dragão Aquático | asset 77278119877680, textura 79815677262572 | Enviado em 30/12/2026 |
+| Tamanho do Dragão Aquático | 0,8 stud por unidade do Blender, 5 de altura e 6,5 de comprimento | [TESTAR] |
+| Ataque do Dragão Aquático (`AbyssWhip`) | Chicotada da cauda aos 0,38 s | Tempo e lugar do arquivo da artista; cores e tamanho do efeito são [TESTAR] |
+| Modelo do Leviatã | asset 124439131063523, textura 111011617308407 | Enviado em 30/12/2026 |
+| Tamanho do Leviatã | 0,8 stud por unidade do Blender, 6 de altura e 7,5 de comprimento | [TESTAR] |
+| Ataque do Leviatã (`LeviathanBite`) | Mordida aos 0,37 s, com água | Tempo e lugar do arquivo da artista; cores e tamanho do efeito são [TESTAR] |
+| Modelo do Tanuki | asset 110213495337871, textura 107063290409901 | Enviado em 30/12/2026 |
+| Tamanho do Tanuki | 0,85 stud por unidade do Blender, 4 de altura | [TESTAR] |
+| Ataque do Tanuki (`PotSlam`) | A cauda bate no chão aos 0,48 s, com terra | Tempo e lugar do arquivo da artista; cores e tamanho do efeito são [TESTAR] |
+| Modelo do Kappa | asset 127236602514554, textura 114625064523171 | Enviado em 30/12/2026 |
+| Tamanho do Kappa | 1,1 studs por unidade do Blender, 4,3 de altura | [TESTAR] |
+| Ataque do Kappa (`LeafSlap`) | Tapa com a vitória-régia aos 0,33 s, com água | Tempo e lugar do arquivo da artista; cores e tamanho do efeito são [TESTAR] |
+| Modelo do Tengu | asset 126886753115268, textura 75287297083561 | Enviado em 30/12/2026 |
+| Tamanho do Tengu | 0,8 stud por unidade do Blender, 4,5 de altura | [TESTAR] |
+| Ataque do Tengu (`KaratePunch`) | Soco aos 0,30 s | Tempo e lugar do arquivo da artista; cores e tamanho do efeito são [TESTAR] |
+| Modelo da Yuki-onna | asset 132780384593152, textura 86129440300602 | Enviado em 30/12/2026 |
+| Tamanho da Yuki-onna | 0,9 stud por unidade do Blender, 5 de altura; solta flocos de neve | [TESTAR] |
+| Ataque da Yuki-onna (`FrostBreath`) | Sopro de neve dos 0,12 s aos 0,52 s | Tempo e lugar do arquivo da artista; cores e tamanho do efeito são [TESTAR] |
+| Modelo do Kirin | asset 101237937794296, textura 101009992080529 | Enviado em 30/12/2026 |
+| Tamanho do Kirin | 0,85 stud por unidade do Blender, 5,5 de altura; solta fagulhas | [TESTAR] |
+| Ataque do Kirin (`FireBreath`) | Sopro de fogo dos 0,05 s aos 0,30 s | Tempo e lugar do arquivo da artista; cores e tamanho do efeito são [TESTAR] |
+| Modelo do Dragão Oriental | asset 86872080531693, textura 122577431438103 | Enviado em 30/12/2026 |
+| Tamanho do Dragão Oriental | 0,9 stud por unidade do Blender, 6 de altura; solta névoa clara | [TESTAR] |
+| Ataque do Dragão Oriental (`DragonWhip`) | Chicotada aos 0,43 s | Tempo e lugar do arquivo da artista; cores e tamanho do efeito são [TESTAR] |
 | Modelo do Cervo Celestial (`Moonveil_Stag`) | asset 120979958337099, textura 76908177794964 | Enviado em 28/12/2026 |
 | Tamanho do Cervo Celestial | 2,1 studs por unidade do Blender, 6,3 de altura com os chifres; 1,75x nas cenas | [TESTAR] |
 | Ataque do Cervo Celestial (`AntlerCharge`) | Anel verde e folhas aos 0,29 s | [TESTAR] |
@@ -864,7 +900,7 @@ Trilha de setinhas (`TutorialTrailConfig`), pedida pelo dono em 29/12/2026. Medi
 | Passada do Minotauro (`GuardianView`) | Ritmo da artista a 24 studs/s correndo e a 30 na investida, de 0,8x a 1,7x | [TESTAR] |
 | Preparo da investida do Minotauro | A animação de 1,83 s toca em 1 s, o tempo do aviso (`warningSeconds`) | O aviso não mudou |
 | Chifrada do Minotauro (`HornGore`) e poeira dos cascos | Anel laranja e poeira na ponta dos chifres; poeira na investida e ao raspar o chão | [TESTAR] Os efeitos são nossos |
-| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8; Cervo Celestial 1,4; Sátiro e Quimera 0,9; Harpia 0,4; Cérbero 1,6; Hidra 2,8; Medusa 0,8 | [TESTAR] Para o golpe não sair dentro do caixote |
+| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8; Cervo Celestial 1,4; Sátiro e Quimera 0,9; Harpia 0,4; Cérbero 1,6; Hidra 2,8; Medusa 0,8; Hipocampo 2,4; Sereia 0,9; Megalodon 2; Tritão 2,4; Dragão Aquático 4,5; Leviatã 2,9; Tanuki 2; Kappa 3; Tengu 0,6; Yuki-onna 2,2; Kirin 1,6; Dragão Oriental 3 | [TESTAR] Para o golpe não sair dentro do caixote |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 

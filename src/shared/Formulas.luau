@@ -16,6 +16,7 @@ local OfflineConfig = require("./Config/OfflineConfig")
 local PlayerConfig = require("./Config/PlayerConfig")
 local RebirthConfig = require("./Config/RebirthConfig")
 local RegionConfig = require("./Config/RegionConfig")
+local RetiredCreatureConfig = require("./Config/RetiredCreatureConfig")
 local RewardConfig = require("./Config/RewardConfig")
 local SpeedConfig = require("./Config/SpeedConfig")
 local StoreConfig = require("./Config/StoreConfig")
@@ -192,13 +193,15 @@ function Formulas.raiseModifier(modifier: string): string
 	return nextId(EggConfig.modifiers :: any, modifier)
 end
 
--- A criatura melhor que substitui uma cuja raridade ou região mudou em CreatureConfig, ou nil se está igual.
+-- A criatura melhor que substitui uma que saiu do jogo ou cuja raridade ou região mudou, ou nil se está igual.
 -- Fica com o modificador, a qualidade e o slot da antiga, uma raridade acima da que ela tinha. As Míticas
 -- já estão no topo: sobem a qualidade ou, se ela for a melhor, o modificador.
 function Formulas.replaceCreature(old: Types.Creature): Types.Creature?
-	local entry = find(CreatureConfig :: any, old.creatureId) :: CreatureConfig.Creature
-	if entry.exclusiveQuality or (entry.rarity == old.rarity and entry.regionId == old.regionId) then
-		return nil
+	if not RetiredCreatureConfig[old.creatureId] then
+		local entry = find(CreatureConfig :: any, old.creatureId) :: CreatureConfig.Creature
+		if entry.exclusiveQuality or (entry.rarity == old.rarity and entry.regionId == old.regionId) then
+			return nil
+		end
 	end
 	local new = table.clone(old)
 	new.rarity = Formulas.raiseRarity(old.rarity)

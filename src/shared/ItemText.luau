@@ -4,6 +4,7 @@
 local CreatureConfig = require("./Config/CreatureConfig")
 local Formulas = require("./Formulas")
 local RegionConfig = require("./Config/RegionConfig")
+local RetiredCreatureConfig = require("./Config/RetiredCreatureConfig")
 local Types = require("./Types")
 
 local Format = require("./Format")
@@ -19,7 +20,7 @@ local function creatureName(creatureId: string): string
 			return creature.name
 		end
 	end
-	return creatureId
+	return RetiredCreatureConfig[creatureId] or creatureId
 end
 
 function ItemText.rarity(creatureId: string, rarity: string): string

@@ -1,7 +1,8 @@
 --!strict
 -- Pode haver mais de uma criatura por raridade: o ovo sorteia entre elas com chances iguais.
 -- Ao mudar a raridade ou a região de uma, quem já a tem recebe outra melhor ao entrar (Formulas.replaceCreature).
--- `id` vai para o save: não renomear depois que houver jogadores.
+-- `id` vai para o save: não renomear depois que houver jogadores. Ao tirar uma do jogo, passe-a para
+-- RetiredCreatureConfig, senão quem a tem fica sem ela.
 -- `flies`: voa quando segue o jogador; só visual.
 -- `exclusiveQuality`: só vem da loja de Robux, com esta qualidade; nunca sai de ovos.
 export type Creature = {
@@ -37,11 +38,11 @@ local creatures: { Creature } = {
 	{ id = "dragao_fogo", name = "Dragão de Fogo", regionId = 3, rarity = "Lendário", flies = true },
 	{ id = "fenix", name = "Fênix", regionId = 3, rarity = "Mítico", flies = true },
 
-	{ id = "peixe_abissal", name = "Peixe Abissal", regionId = 4, rarity = "Comum" },
-	{ id = "hipocampo", name = "Hipocampo", regionId = 4, rarity = "Incomum" },
-	{ id = "sereia", name = "Sereia", regionId = 4, rarity = "Raro" },
-	{ id = "serpente_marinha", name = "Serpente Marinha", regionId = 4, rarity = "Épico" },
-	{ id = "megalodon", name = "Megalodon", regionId = 4, rarity = "Lendário" },
+	{ id = "hipocampo", name = "Hipocampo", regionId = 4, rarity = "Comum" },
+	{ id = "sereia", name = "Sereia", regionId = 4, rarity = "Incomum" },
+	{ id = "megalodon", name = "Megalodon", regionId = 4, rarity = "Raro" },
+	{ id = "tritao", name = "Tritão", regionId = 4, rarity = "Épico" },
+	{ id = "dragao_aquatico", name = "Dragão Aquático", regionId = 4, rarity = "Lendário" },
 	{ id = "leviata", name = "Leviatã", regionId = 4, rarity = "Mítico" },
 
 	{ id = "ratatoskr", name = "Ratatoskr", regionId = 5, rarity = "Comum" },
@@ -60,10 +61,10 @@ local creatures: { Creature } = {
 
 	{ id = "tanuki", name = "Tanuki", regionId = 7, rarity = "Comum" },
 	{ id = "kappa", name = "Kappa", regionId = 7, rarity = "Incomum" },
-	{ id = "tengu", name = "Tengu", regionId = 7, rarity = "Raro", flies = true },
+	{ id = "tengu", name = "Tengu", regionId = 7, rarity = "Raro" },
 	{ id = "yuki_onna", name = "Yuki-onna", regionId = 7, rarity = "Épico" },
 	{ id = "kirin", name = "Kirin", regionId = 7, rarity = "Lendário" },
-	{ id = "kitsune", name = "Kitsune", regionId = 7, rarity = "Mítico" },
+	{ id = "dragao_oriental", name = "Dragão Oriental", regionId = 7, rarity = "Mítico" },
 
 	-- Região e raridade só definem a renda ($500/s) e a Velocidade (x2).
 	{

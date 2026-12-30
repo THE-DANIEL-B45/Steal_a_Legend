@@ -23,7 +23,19 @@ export type CreatureMesh = {
 		| "TalonRake"
 		| "HoundClaws"
 		| "TripleBite"
-		| "CompanionBite", -- módulo em client/World/AttackEffects
+		| "CompanionBite"
+		| "HoofSplash"
+		| "MermaidSpin"
+		| "RuneBite"
+		| "TridentThrust"
+		| "AbyssWhip"
+		| "LeviathanBite"
+		| "PotSlam"
+		| "LeafSlap"
+		| "KaratePunch"
+		| "FrostBreath"
+		| "FireBreath"
+		| "DragonWhip", -- módulo em client/World/AttackEffects
 	attackGap: number?, -- studs a mais entre ela e o que ataca, para o golpe não sair dentro do caixote
 	flyHeight: number?, -- studs acima do chão ao seguir o jogador, sem contar a altura que já vem na animação
 	transparency: { [string]: number }?, -- por peça
@@ -153,6 +165,127 @@ return {
 		scale = 0.85, -- [TESTAR] uns 5,5 studs de altura
 		attackGap = 0.8, -- [TESTAR]
 		attackEffect = "CompanionBite",
+	},
+	-- Regiões 4 e 7. Flutuam ou correm pela própria animação: por isso não têm `flies`.
+	hipocampo = {
+		assetId = 136039448950549,
+		scale = 0.75, -- [TESTAR] uns 5 studs de altura e 8 de comprimento, com a cauda
+		attackGap = 2.4, -- [TESTAR]
+		attackEffect = "HoofSplash",
+	},
+	sereia = {
+		assetId = 88323809407271,
+		scale = 0.8, -- [TESTAR] uns 5,5 studs de altura
+		attackGap = 0.9, -- [TESTAR]
+		attackEffect = "MermaidSpin",
+	},
+	megalodon = {
+		assetId = 123014096758576,
+		scale = 0.75, -- [TESTAR] uns 3,5 studs de altura e 7,5 de comprimento
+		attackGap = 2, -- [TESTAR]
+		attackEffect = "RuneBite",
+		particles = { -- [TESTAR]
+			{
+				texture = "smoke",
+				colors = { Color3.fromRGB(60, 210, 255), Color3.fromRGB(20, 90, 200) },
+				rate = 9,
+				seconds = 1.2,
+				speed = 1.5,
+				size = 2,
+				transparency = 0.4,
+				glow = 0.8,
+			},
+		},
+	},
+	tritao = {
+		assetId = 117991237257333,
+		scale = 0.85, -- [TESTAR] uns 5,5 studs de altura
+		attackGap = 2.4, -- [TESTAR]
+		attackEffect = "TridentThrust",
+	},
+	dragao_aquatico = {
+		assetId = 77278119877680,
+		scale = 0.8, -- [TESTAR] uns 5 studs de altura e 6,5 de comprimento
+		attackGap = 4.5, -- [TESTAR]
+		attackEffect = "AbyssWhip",
+	},
+	leviata = {
+		assetId = 124439131063523,
+		scale = 0.8, -- [TESTAR] uns 6 studs de altura e 7,5 de comprimento
+		attackGap = 2.9, -- [TESTAR]
+		attackEffect = "LeviathanBite",
+	},
+	tanuki = {
+		assetId = 110213495337871,
+		scale = 0.85, -- [TESTAR] uns 4 studs de altura
+		attackGap = 2, -- [TESTAR]
+		attackEffect = "PotSlam",
+	},
+	kappa = {
+		assetId = 127236602514554,
+		scale = 1.1, -- [TESTAR] uns 4,3 studs de altura
+		attackGap = 3, -- [TESTAR]
+		attackEffect = "LeafSlap",
+	},
+	tengu = {
+		assetId = 126886753115268,
+		scale = 0.8, -- [TESTAR] uns 4,5 studs de altura
+		attackGap = 0.6, -- [TESTAR]
+		attackEffect = "KaratePunch",
+	},
+	yuki_onna = {
+		assetId = 132780384593152,
+		scale = 0.9, -- [TESTAR] uns 5 studs de altura
+		attackGap = 2.2, -- [TESTAR]
+		attackEffect = "FrostBreath",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 255, 255), Color3.fromRGB(170, 225, 255) },
+				rate = 16,
+				seconds = 2,
+				speed = 2,
+				size = 0.6,
+				transparency = 0,
+				glow = 0.5,
+			},
+		},
+	},
+	kirin = {
+		assetId = 101237937794296,
+		scale = 0.85, -- [TESTAR] uns 5,5 studs de altura
+		attackGap = 1.6, -- [TESTAR]
+		attackEffect = "FireBreath",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 205, 80), Color3.fromRGB(255, 90, 20) },
+				rate = 18,
+				seconds = 1.4,
+				speed = 2.6,
+				size = 0.7,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	dragao_oriental = {
+		assetId = 86872080531693,
+		scale = 0.9, -- [TESTAR] uns 6 studs de altura
+		attackGap = 3, -- [TESTAR]
+		attackEffect = "DragonWhip",
+		particles = { -- [TESTAR]
+			{
+				texture = "smoke",
+				colors = { Color3.fromRGB(255, 250, 235), Color3.fromRGB(215, 225, 230) },
+				rate = 8,
+				seconds = 1.8,
+				speed = 1,
+				size = 2.2,
+				transparency = 0.5,
+				glow = 0.1,
+			},
+		},
 	},
 	cervo_celestial = {
 		assetId = 120979958337099,

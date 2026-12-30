@@ -14,6 +14,7 @@ export type Look = {
 	jaw: string, -- peça de onde elas saem
 	colors: { Color3 },
 	size: number, -- na unidade do Blender
+	breath: number?, -- sopro: as gotas vão retas, sem cair, a esta velocidade
 }
 
 local BASILISCO: Look = {
@@ -69,10 +70,12 @@ function VenomBite.update(effect: Effect, rig: CreatureRig.Rig, model: Model, ti
 	for index, part in effect.drops do
 		-- Um leque sempre igual: cada gota com lado, altura e alcance próprios.
 		local side = (index - (DROPS + 1) / 2) / (DROPS / 2)
-		local reach = SPEED * (0.75 + 0.5 * (index * 0.618 % 1))
+		local reach = (look.breath or SPEED) * (0.75 + 0.5 * (index * 0.618 % 1))
 		local at = Vector3.new(
 			side * SPREAD * flight,
-			(RISE * (index * 0.382 % 1)) * flight - GRAVITY / 2 * flight * flight,
+			if look.breath
+				then (index * 0.382 % 1 - 0.5) * SPREAD * flight
+				else (RISE * (index * 0.382 % 1)) * flight - GRAVITY / 2 * flight * flight,
 			-reach * flight
 		)
 		part.Transparency = 0

@@ -307,6 +307,13 @@ test("criatura que mudou de raridade vira outra sempre melhor", function()
 		{ regionId = 2, id = "quimera", rarity = "Épico", expected = "hidra" },
 		{ regionId = 2, id = "medusa", rarity = "Lendário", expected = "medusa" },
 		{ regionId = 2, id = "hidra", rarity = "Mítico", expected = "medusa" },
+		{ regionId = 4, id = "hipocampo", rarity = "Incomum", expected = "megalodon" },
+		{ regionId = 4, id = "sereia", rarity = "Raro", expected = "tritao" },
+		{ regionId = 4, id = "megalodon", rarity = "Lendário", expected = "leviata" },
+		-- As que saíram do jogo.
+		{ regionId = 4, id = "peixe_abissal", rarity = "Comum", expected = "sereia" },
+		{ regionId = 4, id = "serpente_marinha", rarity = "Épico", expected = "dragao_aquatico" },
+		{ regionId = 7, id = "kitsune", rarity = "Mítico", expected = "dragao_oriental" },
 	}
 	local function income(c)
 		return Formulas.incomePerSecond(c.regionId, c.rarity, c.modifier, c.quality)
@@ -956,7 +963,7 @@ test("criatura seguidora: x10 é só a melhor, e cresce com a raridade e a regi�
 	local best = 0
 	for _, creature in CreatureConfig do
 		local multiplier = Formulas.followerMultiplier(creature)
-		assert(multiplier > 1 and (multiplier < 10 or creature.id == "kitsune"), creature.id)
+		assert(multiplier > 1 and (multiplier < 10 or creature.id == "dragao_oriental"), creature.id)
 		best = math.max(best, multiplier)
 	end
 	near(best, 10)
@@ -1085,7 +1092,7 @@ end
 
 test("troca: até uma região à frente, e nunca a exclusiva", function()
 	assert(TradeRules.regionLimit(1) == 2 and TradeRules.regionLimit(7) == 7)
-	local wolf = creature("a", "kitsune", 3)
+	local wolf = creature("a", "dragao_oriental", 3)
 	assert(TradeRules.getBlock(wolf, 3, false) == nil and TradeRules.getBlock(wolf, 2, true) == "region")
 	assert(TradeRules.getBlock(creature("b", "fenix_celestial", 1), 7, true) == "exclusive")
 	local polished = Formulas.polish(wolf)
@@ -1095,9 +1102,9 @@ end)
 test("troca: espaço na mochila", function()
 	local items = {}
 	for index = 1, PlayerConfig.inventoryLimit do
-		items[`i{index}`] = creature(`i{index}`, "kitsune", 1)
+		items[`i{index}`] = creature(`i{index}`, "dragao_oriental", 1)
 	end
-	items.slot = creature("slot", "kitsune", 1)
+	items.slot = creature("slot", "dragao_oriental", 1)
 	items.slot.slot = 1
 	assert(not TradeRules.fits(items, {}, 1))
 	assert(TradeRules.fits(items, { "i1" }, 1) and not TradeRules.fits(items, { "i1" }, 2))
@@ -1107,7 +1114,7 @@ end)
 
 test("troca: região alcançada de saves antigos", function()
 	assert(Formulas.guessRegionReached({}, {}) == 1)
-	assert(Formulas.guessRegionReached({ a = creature("a", "kitsune", 4) }, {}) == 4)
+	assert(Formulas.guessRegionReached({ a = creature("a", "dragao_oriental", 4) }, {}) == 4)
 	assert(Formulas.guessRegionReached({ a = creature("a", "fenix_celestial", 7) }, {}) == 1)
 	local last = CreatureConfig[1]
 	for _, entry in CreatureConfig do
