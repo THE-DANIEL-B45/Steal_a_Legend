@@ -44,6 +44,8 @@ CREATURES = {
                    studio=dict(TARGET=(0, .05, 2.75), WIDE=7.7, WORLD=.6, HERO_AZ=36, HERO_UP=.16)),
     'cat': dict(folder=r'_Region6\Sacred Cat', build='build_sacred_egyptian_cat.py', animate='animate_sacred_egyptian_cat.py', name='Sacred_Egyptian_Cat', idle='1_Sacred_Cat_Idle',
                 studio=dict(TARGET=(0, .1, 2.35), WIDE=6.1, WORLD=.6, HERO_AZ=32, HERO_UP=.08)),
+    'golem': dict(folder=r'_Region5\Ice Golem', build='build_frost_titan.py', animate='animate_frost_titan.py', name='Frost_Titan', idle='1_FrostTitan_Idle',
+                  studio=dict(TARGET=(0, .0, 4.3), WIDE=9.6, WORLD=.6, HERO_AZ=-28, HERO_UP=.06)),
 }
 
 
