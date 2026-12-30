@@ -52,6 +52,8 @@ CREATURES = {
                    studio=dict(TARGET=(0, .3, 3.2), WIDE=8.0, WORLD=.8, HERO_AZ=40, HERO_UP=.12)),
     'wyrm': dict(folder=r'_Region5\Ice Dragon', build='build_frost_wyrm.py', animate='animate_frost_wyrm.py', name='Frost_Wyrm', idle='1_FrostWyrm_Idle',
                  studio=dict(TARGET=(0, 1.2, 3.1), WIDE=10.2, WORLD=.7, HERO_AZ=-42, HERO_UP=.10)),
+    'valkyrie': dict(folder=r'_Region5\Valkyrie', build='build_valkyrie.py', animate='animate_valkyrie.py', name='Valkyrie', idle='1_Valkyrie_Idle',
+                     studio=dict(TARGET=(0, .1, 3.15), WIDE=7.6, WORLD=.8, HERO_AZ=-28, HERO_UP=.08)),
 }
 
 
