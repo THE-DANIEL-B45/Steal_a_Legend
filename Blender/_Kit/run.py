@@ -56,6 +56,8 @@ CREATURES = {
                      studio=dict(TARGET=(0, .1, 3.15), WIDE=7.6, WORLD=.8, HERO_AZ=-28, HERO_UP=.08)),
     'kappa': dict(folder=r'_Region7\Kappa', build='build_kappa.py', animate='animate_kappa.py', name='Kappa', idle='1_Kappa_Idle',
                   studio=dict(TARGET=(0, .15, 1.9), WIDE=5.0, WORLD=.8, HERO_AZ=-35, HERO_UP=.08)),
+    'kirin': dict(folder=r'_Region7\Kirin', build='build_kirin.py', animate='animate_kirin.py', name='Kirin', idle='1_Kirin_Idle',
+                  studio=dict(TARGET=(0, .2, 3.1), WIDE=7.6, WORLD=.8, HERO_AZ=-38, HERO_UP=.08)),
 }
 
 
