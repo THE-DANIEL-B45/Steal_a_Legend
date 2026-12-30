@@ -134,9 +134,7 @@ COL = Part('Collar', 'Kimono_System', UB.origin, UB.name)
 turned(COL, [(299, 17, 19, -16), (298, 19, 21, -16), (308, 25, 27, -16), (312, 26, 26, -16)], tone('robe', 1, 3, 2.2, .5, .05), 14)
 for s, l in ((1, 0), (-1, .035)):                            # the left side of the front view goes on top
     pts = [spot(tu, P(s * x, 900, y), F) + F * (.045 + l) for x, y in ((17, 306), (13, 311), (8, 317), (0, 326), (-12, 337), (-22, 349))]
-    pts[-1] = pts[-1] + Y * .10
     lock(COL, pts, 8.5 * K, 4 * K, tone('robe', 1, 3, 2.3, .6, .1), up=F, n=8, shape=((0, .8), (.2, 1), (1, 1)))
-    lock(COL, [p + F * .012 + V((-s * .055, 0, -.055)) if i > 1 else p for i, p in enumerate(pts)], 1.4 * K, 4.4 * K, ('shade', 0), up=F, n=8, shape=((0, .3), (.5, 1), (.8, .8), (.9, .05)))
 
 SL = {}
 for s, side in SIDES:
