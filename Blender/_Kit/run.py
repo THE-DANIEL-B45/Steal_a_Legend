@@ -46,6 +46,8 @@ CREATURES = {
                 studio=dict(TARGET=(0, .1, 2.35), WIDE=6.1, WORLD=.6, HERO_AZ=32, HERO_UP=.08)),
     'golem': dict(folder=r'_Region5\Ice Golem', build='build_frost_titan.py', animate='animate_frost_titan.py', name='Frost_Titan', idle='1_FrostTitan_Idle',
                   studio=dict(TARGET=(0, .0, 4.3), WIDE=9.6, WORLD=.6, HERO_AZ=-28, HERO_UP=.06)),
+    'raven': dict(folder=r'_Region5\Magic Raven', build='build_runic_raven.py', animate='animate_runic_raven.py', name='Runic_Raven', idle='1_Raven_Idle',
+                  studio=dict(TARGET=(0, .9, 3.1), WIDE=8.7, WORLD=.75, HERO_AZ=-24, HERO_UP=.10)),
 }
 
 
