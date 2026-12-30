@@ -43,7 +43,7 @@ CREATURES = {
     'scarab': dict(folder=r'_Region6\Giant Scarab', build='build_giant_scarab.py', animate='animate_giant_scarab.py', name='Giant_Scarab', idle='1_Giant_Scarab_Idle',
                    studio=dict(TARGET=(0, .05, 2.75), WIDE=7.7, WORLD=.6, HERO_AZ=36, HERO_UP=.16)),
     'cat': dict(folder=r'_Region6\Sacred Cat', build='build_sacred_egyptian_cat.py', animate='animate_sacred_egyptian_cat.py', name='Sacred_Egyptian_Cat', idle='1_Sacred_Cat_Idle',
-                studio=dict(TARGET=(0, .1, 2.35), WIDE=6.1, WORLD=.6, HERO_AZ=32, HERO_UP=.08)),
+                studio=dict(TARGET=(0, .1, 2.75), WIDE=6.7, WORLD=.6, HERO_AZ=32, HERO_UP=.08)),
     'golem': dict(folder=r'_Region5\Ice Golem', build='build_frost_titan.py', animate='animate_frost_titan.py', name='Frost_Titan', idle='1_FrostTitan_Idle',
                   studio=dict(TARGET=(0, .0, 4.3), WIDE=9.6, WORLD=.6, HERO_AZ=-28, HERO_UP=.06)),
     'raven': dict(folder=r'_Region5\Magic Raven', build='build_runic_raven.py', animate='animate_runic_raven.py', name='Runic_Raven', idle='1_Raven_Idle',
@@ -64,6 +64,8 @@ CREATURES = {
                   studio=dict(TARGET=(0, .5, 2.4), WIDE=5.8, WORLD=.8, HERO_AZ=-32, HERO_UP=.10)),
     'tengu': dict(folder=r'_Region7\Tengu', build='build_tengu.py', animate='animate_tengu.py', name='Tengu', idle='1_Tengu_Idle',
                   studio=dict(TARGET=(0, -.1, 2.8), WIDE=6.6, WORLD=.8, HERO_AZ=-32, HERO_UP=.10)),
+    'yuki': dict(folder=r'_Region7\Yuki-Onna', build='build_yuki_onna.py', animate='animate_yuki_onna.py', name='Yuki_Onna', idle='1_YukiOnna_Idle',
+                 studio=dict(TARGET=(0, .3, 2.6), WIDE=6.4, WORLD=.8, HERO_AZ=-36, HERO_UP=.10)),
 }
 
 

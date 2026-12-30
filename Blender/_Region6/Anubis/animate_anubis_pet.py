@@ -13,11 +13,12 @@ SKIRT = ['Skirt_Back', 'Skirt_R', 'Skirt_L', 'Skirt_Apron']
 CLOUD = names('Cloud_Core', 'Cloud_Puff_')
 GOLD = names('Gold_Particle_')
 MOVES = [BODY, 'Cloud_Control', 'Hips', 'Chest', 'Head', 'Ear_R', 'Ear_L', 'Eyebrow_R', 'Eyebrow_L', 'Pupil_R', 'Pupil_L', 'Digit_R', 'Thumb_R', 'Digit_L', 'Thumb_L'] + sum(ARM.values(), []) + sum(LEG.values(), []) + TAIL + SKIRT
-SCALED = ['ForePaw_R', 'Digit_R', 'Thumb_R', 'Eyelids', 'Snap_Flash', 'Snap_Ring'] + GOLD + CLOUD
+SCALED = ['ForePaw_R', 'Digit_R', 'Thumb_R', 'Lash_R', 'Lash_L', 'Snap_Flash', 'Snap_Ring'] + GOLD + CLOUD + names('Eyelid_')
 clear_animations()
 joints(*(MOVES + SCALED))
 REST = {s: rest_dirs(ARM[s][:2], AT[ARM[s][2]]) for s, _ in SIDES}
-HEAD = V((0, -.10, .75))                                    # centre of the skull, from the neck
+LIDS = names('Eyelid_')
+WAY = {s: list(bpy.data.objects['Lash_' + s]['way']) for s, _ in SIDES}
 UP = .22                                                    # everything floats this much above the ground
 
 
@@ -73,14 +74,22 @@ def lying(t):
 
 def drowsy(t):
     """how closed the eyes are, 0 to 1: heavy most of the time, open for a moment"""
-    return track(t, (0, .58), (.7, .62), (1.0, 1), (1.25, 1), (1.5, .60), (1.75, .75), (1.95, 1), (2.1, 1), (2.25, .12), (2.9, .20), (3.4, .60), (3.8, .66), (4.0, 1), (4.25, 1), (4.5, .58), (TI, .58))
+    return track(t, (0, .42), (.7, .47), (1.0, 1), (1.25, 1), (1.5, .44), (1.75, .58), (1.95, 1), (2.1, 1), (2.25, 0), (2.9, .10), (3.4, .44), (3.8, .50), (4.0, 1), (4.25, 1), (4.5, .42), (TI, .42))
 
 
 def lids(p, k):
-    """k = 0 open, 1 shut: the lids turn round the skull, from under the forehead"""
-    r = rot(-44 * (1 - k), 0, 0)
-    p['Eyelids'] = (HEAD - r @ HEAD + V((0, .13 * (1 - k), 0)), r, 1 if k > .03 else 0)
-
+    """k = 0 open, 1 shut: the bands unroll from the top of the eye, one after the other, and the dark edge goes with them"""
+    for j, n in enumerate(LIDS):
+        f = max(0, min(1, k * len(LIDS) - j))
+        p[n] = (V(), ID, V((1, 1, f)) if f > .02 else 0)
+    y = max(-.62, 1 - 1.97 * k)                             # a shut eye keeps its line
+    out = .045 * ease(.78, .95, k)                          # and there it lies over the lid
+    for s, d in SIDES:
+        r = [WAY[s][i:i + 5] for i in range(0, len(WAY[s]), 5)]
+        q = max(0, min(len(r) - 1.001, (r[0][0] - y) / (r[0][0] - r[1][0])))
+        a, b, u = r[int(q)], r[int(q) + 1], q % 1
+        x, yy, z, w = [m + (n - m) * u for m, n in zip(a[1:], b[1:])]
+        p['Lash_' + s] = (V((x + d * out * .36, yy - out * .93, z)), ID, V((w, w, 1)) if k > .03 else 0)
 
 def idle(t):
     p = lying(t)
@@ -120,7 +129,7 @@ def ride0(t):
 
 def ride(t):
     p = ride0(t)
-    lids(p, max(.30, pulse(t, .62, .70, .74, .84)))
+    lids(p, max(.20, pulse(t, .62, .70, .74, .84)))
     stream(p, GOLD, t, TS, lambda q: V((1.3 * sin(40 * q), 1.5, .5 + .5 * abs(cos(31 * q)))), (0, 2.4, .15), .8, .95, 5, (.3, .3, .2), 0, spin=90)
     hide(p, ['Snap_Flash', 'Snap_Ring'])
     return p
@@ -176,7 +185,7 @@ def tip(t):
 
 def attack(t):
     p = attack0(t)
-    lids(p, track(t, (0, .58), (.10, .28), (.46, .28), (.68, .58), (TA, .58)))
+    lids(p, track(t, (0, .42), (.10, .14), (.46, .14), (.68, .42), (TA, .42)))
     at = tip(HIT) + V((0, -.42, .10))
     g = track(t, (HIT - .015, 0), (HIT + .035, 1.15), (HIT + .09, 1.0), (HIT + .17, 0)) if HIT - .015 < t < HIT + .17 else 0
     p['Snap_Flash'] = (at, rot(0, 160 * t, 0), g)

@@ -29,6 +29,15 @@ def tendrils(p, t, T, beats, k=1., back=0.):
             p.add(n, g * k * (3.5 + 2.5 * j) * sin(a) + lift, 0, g * k * d * (3 + 2.5 * j) * sin(a - 1.1))
 
 
+def loose(p, jaw):
+    """the roots go with the jaw, but the tendrils do not turn with it; jaw = the degrees it has just been given"""
+    r = rot(-jaw, 0, 0)
+    for (s, i), l in TEN.items():
+        if i > 1:
+            a, b, c = p[l[0]]
+            p[l[0]] = (a, r @ b, c)
+
+
 def wings(p, base, mid, tip, twist=0., sweep=0.):
     """degrees upwards of each piece; twist lowers the front edge, sweep takes the wing back"""
     for s, d in SIDES:
@@ -54,6 +63,7 @@ def idle0(t):
         d = 1 if n.endswith('_L') else -1
         p.add(n, 4 * sin(a - .5 * i), d * 6 * sin(a - .9), 0)
     tendrils(p, t, TI, 2)
+    loose(p, -8 + 3.5 * sin(2 * w - .5))
     return p
 
 
@@ -84,6 +94,7 @@ def swim0(t):
         d = 1 if n.endswith('_L') else -1
         p.add(n, -4 + 6 * sin(b - .5 * i), d * 10 * sin(b - .9), 0)
     tendrils(p, t, TS, 1, 1.5, 15)
+    loose(p, -7 + 2 * sin(b))
     return p
 
 
@@ -103,7 +114,8 @@ def attack0(t):
     q = lambda *v: track(t, (0, 0), *v, (TA, 0))
     p.add(BODY, q((.12, -8), (.30, 5), (HIT, 9), (.48, 4)), 0, 0, (0, q((.12, .75), (.32, -2.1), (HIT, -2.2), (.46, -1.9)), q((.12, .35), (.32, .45), (.46, .25))))
     p.add('Head', q((.12, -7), (.29, -15), (HIT, 9), (.44, 6)))
-    p.add('Jaw_Lower', track(t, (0, 0), (.12, 14), (.28, 34), (.31, 34), (HIT, -9), (.45, -8), (TA, 0)))
+    jaw = track(t, (0, 0), (.12, 14), (.28, 34), (.31, 34), (HIT, -9), (.45, -8), (TA, 0))
+    p.add('Jaw_Lower', jaw)
     wings(p, q((.12, 27), (.30, -52), (.45, -30)), track(t - .03, (0, 0), (.12, 12), (.30, -10), (.45, 14), (TA - .03, 0)), track(t - .06, (0, 0), (.12, 8), (.27, 20), (.45, -10), (TA - .06, 0)), q((.12, -6), (.24, 14), (.45, 0)), q((.12, -8), (.30, 16)))
     for i, n in enumerate(TAIL):
         p.add(n, track(t - .014 * i, (0, 0), (.12, 5), (.27, -4), (.42, 5), (.56, -1.5), (TA - .08, 0)))
@@ -117,6 +129,7 @@ def attack0(t):
         for j, n in enumerate(l):
             g = (0, .3, .4, .75, 1, 1, .9)[i] * (1, .5, .4)[j]
             p.add(n, g * track(t - .025 * j, (0, 0), (.13, -10), (.30, 25), (HIT + .05, 9), (.55, -5), (TA - .06, 0)), 0, g * d * track(t - .025 * j, (0, 0), (.13, 9), (.32, -9), (.50, 5), (TA - .06, 0)))
+    loose(p, jaw)
     return p
 
 

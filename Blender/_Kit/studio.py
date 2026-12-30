@@ -77,4 +77,5 @@ if G.get('RENDER', True):
     sc.camera = cams['HERO']
 for area in (a for win in bpy.context.window_manager.windows for a in win.screen.areas if a.type == 'VIEW_3D'):
     area.spaces[0].shading.type = 'MATERIAL'
+    area.spaces[0].shading.studio_light = 'studio.exr'       # neutral: the default forest tints dark models green
 result = {'rendered': list(VIEWS) if G.get('RENDER', True) else []}

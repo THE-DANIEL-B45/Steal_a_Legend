@@ -107,7 +107,11 @@ for x in (-16, -8, 0, 8, 16):
     dot(GN, HD, P(x, 640, 348.5), F, 2.2 * K, 2.6 * K, ('gold', 0), (0, 0, 1), 4, .034, .02)
 
 # eyes with the golden Egyptian line
-EY, LD, EL = Part('Eyes', 'Eyes', HD.origin, 'Head'), Part('Eyelids', 'Eyes', HD.origin, 'Head'), Part('Eyeliner', 'Face', HD.origin, 'Head')
+EY, EL = Part('Eyes', 'Eyes', HD.origin, 'Head'), Part('Eyeliner', 'Face', HD.origin, 'Head')
+# the lids are bands that unroll one after the other, from the top of the eye to the bottom, always inside its outline
+BANDS = [1 - 1.97 * j / 7 for j in range(8)]
+LIDS = [Part('Eyelid_%d' % (j + 1), 'Eyes', P(0, 846, 332) + V((0, 0, BANDS[j] * 27 * K)), 'Head') for j in range(7)]
+LASH = {}
 PU = {side: Part('Pupil_' + side, 'Eyes', face(s * 48, 332), 'Head') for s, side in SIDES}
 for s, side in SIDES:
     d = V((s * .36, -.93, .02)).normalized()
@@ -129,7 +133,25 @@ for s, side in SIDES:
     flatdisc(m, pc + V((0, 0, 1.5 * q)), d, egg(11 * q, 13 * q), .055, .02, ('dark', 0))
     flatdisc(m, pc + V((-5 * q, 0, 9 * q)), d, egg(5 * q, 5.6 * q, 8), .068, .02, ('ivory', 3))
     flatdisc(m, pc + V((6 * q, 0, -9 * q)), d, egg(2.6 * q, 2.6 * q, 6), .068, .02, ('ivory', 3))
-    flatdisc(LD, c, d, OUTL(26.5 * q, 27 * q), .15, .02, NAVY)
+    up = d.cross(ax)
+
+    def span(y):
+        """inner and outer edge of the eye at a height"""
+        xs = [a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) for a, b in zip(o, o[1:] + o[:1]) if (a[1] - y) * (b[1] - y) <= 0 and a[1] != b[1]]
+        return (min(xs), max(xs)) if xs else (0, 0)
+
+    def lid(y, f):
+        """point of the closed lid: a soft dome over the iris"""
+        a, b = span(max(-.975, min(.995, y)))
+        x = (a + b) / 2 + (b - a) / 2 * f
+        far = min(1, max(abs(f), abs(y)))
+        return c + ax * s * x * 26.9 * q + up * y * 27.3 * q + d * (.046 + .12 * (1 - far ** 4))
+    for j, L_ in enumerate(LIDS):
+        L_.origin.z = c.z + BANDS[j] * 27 * q
+        sheet(L_, [[lid(BANDS[j] + (BANDS[j + 1] - BANDS[j]) * r / 2, f) for f in (-1, -.8, -.5, 0, .5, .8, 1)] for r in range(3)], .03, lambda i, k, sd: ('navy', 2))
+    LA = Part('Lash_' + side, 'Eyes', c.copy(), 'Head')    # dark edge of the lid; it follows the lid down
+    tube(LA, Curve([c + ax * s * x * q * 26.6 + d * (.012 - .115 * abs(x) ** 4) for x in (-.98, -.86, -.6, 0, .6, .86, .98)], (0, 0, 1), 10), [(0, .010, .02), (.2, .020, .03), (.8, .020, .03), (1, .010, .02)], ('navy', 0), 5)
+    LASH[side] = [[y] + [v for v in (lid(y, 0) - c)] + [(span(y)[1] - span(y)[0]) / 2] for y in [.97 - 1.93 * k / 24 for k in range(25)]]
     ln = lambda pts, w: tube(EL, Curve([face(s * x, g, .02) for x, g in pts], F, 5), [(0, .025, w * K), (.6, .025, w * K * .85), (1, .012, w * K * .25)], ('gold', 2), 4)
     ln([(74, 318), (82, 315), (89, 314)], 4)                # tail of the eye
     ln([(30, 350), (24, 357), (17, 358)], 3.2)              # to the nose
@@ -224,7 +246,7 @@ for k in range(11):
         feather(q, p - dd * .10, p + dd * L_, 17 * K * (1.1 - .45 * x), 7 * K, n, NAVY, shape=((0, .7), (.35, 1), (.7, .62), (.9, .25)))
 
 # ================================================================ cloud and magic (hidden at rest)
-HIDE = ['Eyelids']
+HIDE = [L_.name for L_ in LIDS] + ['Lash_R', 'Lash_L']
 CL = [('Cloud_Core', (0, .05, .70), (1.45, 1.30, .52))]
 for k, (a, r, z, w) in enumerate(((0, 1.30, .62, .62), (42, 1.42, .72, .66), (86, 1.55, .66, .60), (130, 1.48, .74, .66), (180, 1.42, .70, .68), (228, 1.48, .72, .64), (272, 1.55, .66, .60), (318, 1.42, .74, .66))):
     CL.append((f'Cloud_Puff_{k + 1}', (sin(rad(a)) * r, .05 - cos(rad(a)) * r * .88, z), (w, w * .92, w * .72)))
@@ -251,3 +273,5 @@ for k, key in enumerate(('ankh', 'eye', 'sun', 'wave', 'ankh')):
     rune(p, V((cos(a) * 1.12, 0, sin(a) * 1.12)), (0, -1, 0), SIGNS[key], .15, .045, (cos(a), 0, sin(a)), 'magic', 0, .04, .7, 1)
 HIDE.append(p.name)
 result = build(HIDE)
+for side in LASH:                                          # height, place and width of the edge of the lid, for the animations
+    bpy.data.objects['Lash_' + side]['way'] = [v for r in LASH[side] for v in r]

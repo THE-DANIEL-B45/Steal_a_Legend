@@ -1,5 +1,5 @@
-"""Animations of the Sacred Egyptian Cat. 1_..._Idle, 5 s loop: sitting, looks around and swats at an insect with one paw.
-2_..._Run, 1 s loop with two gallop strides. 3_..._Attack, 0.75 s, strikes with both front paws (marker PawStrike)."""
+"""Animations of the Sacred Egyptian Cat. 1_..._Idle, 8 s loop: sitting, sways slowly from side to side and licks one paw.
+2_..._Run, 1 s loop with two gallop strides. 3_..._Attack, 0.75 s, strikes with the left front paw only, the claws out on that paw (marker PawStrike)."""
 FPS = 60
 KIT = r"C:\Users\ray83\Downloads\robloxgame\Steal_a_Legend\Blender\_Kit\animation_kit.py"
 exec(open(KIT, encoding="utf-8").read())
@@ -9,7 +9,7 @@ FRONT = {s: [f'FrontLeg_{s}_Upper', f'FrontLeg_{s}_Lower', f'FrontPaw_{s}'] for 
 REAR = {s: [f'RearLeg_{s}_Upper', f'RearLeg_{s}_Lower', f'RearPaw_{s}', f'RearToes_{s}'] for s, _ in SIDES}
 TAIL = ['Tail_Base', 'Tail_01', 'Tail_02', 'Tail_03', 'Tail_04', 'Tail_Tip']
 MOVES = [BODY, 'Hips', 'Spine', 'Chest', 'Neck', 'Egyptian_Collar', 'Head', 'Ear_R', 'Ear_L', 'Earring_R', 'Earring_L', 'Pupil_R', 'Pupil_L'] + sum(FRONT.values(), []) + sum(REAR.values(), []) + TAIL
-SCALED = ['Eyelids', 'Claws_R', 'Claws_L']
+SCALED = ['Eyelid_R', 'Eyelid_L', 'Claws_R', 'Claws_L', 'Tongue']
 clear_animations()
 joints(*(MOVES + SCALED))
 
@@ -30,7 +30,14 @@ def rear(p, s, ball, a=0., toe=0., yaw=0., out=0.):
 def eyes(p, x, z):
     """x = towards the creature's left, z = up, from -1 to 1"""
     for s, d in SIDES:
-        p.add('Pupil_' + s, 0, 0, 0, (.045 * x, .010 * d * x, .028 * z))
+        p.add('Pupil_' + s, 0, 0, 0, (.045 * x, .020 * d * x, .028 * z))
+
+
+def wink(p, t, times, d=.12, hold=.03, half=0.):
+    """the lids come down from the top of the eyes; half = how closed they rest"""
+    f = max([half] + [pulse(t, a, a + d * .4, a + d * .4 + hold, a + d + hold) for a in times])
+    for s, _ in SIDES:
+        p['Eyelid_' + s] = (V(), ID, V((1, 1, f)) if f > .02 else 0)
 
 
 def ears(p, back=0., r=0., l=0.):
@@ -61,13 +68,14 @@ def seated_tail(p, w, k=1., up=0.):
         p.add(n, x + up + k * 1.6 * sin(2 * w - .5 * i), k * (6 + 1.8 * i) * sin(w - .55 * i), 0)
 
 
-TI = 5.
+TI = 8.                                                     # two slow sways, and one bout of licking
+LICK, LICKS, STROKE = 2.2, 6, .6                            # start, how many, seconds of each
 
 
 def head(p, pitch, yaw, roll=0.):
     """head levelled whatever the body does; the neck takes part of the turn"""
     p.add('Neck', 0, 0, 0)
-    p.add('Egyptian_Collar', 6, 0, yaw * .05)
+    p['Egyptian_Collar'] = (V(), rot(6, 0, yaw * .05), 1)
     base = p.world('Chest')[1]
     want = rot(pitch * .3, 0, yaw * .35) @ rot(6, 0, 0)
     q = base.to_quaternion().slerp(want.to_quaternion(), .72).to_matrix()
@@ -75,40 +83,55 @@ def head(p, pitch, yaw, roll=0.):
     p['Head'] = (V(), q.transposed() @ rot(pitch, roll, yaw), 1)
 
 
+def sway(p, x):
+    """leans the seated body to one side, with the paws planted; x from -1 (right) to 1 (left)"""
+    p.add(BODY, 0, 7.5 * x, 0, (.15 * x, 0, -.03 * x * x))
+    p.add('Spine', 0, 3.5 * x, 0)
+    p.add('Chest', 0, 2 * x, 0)
+
+
 def idle0(t):
     p = Pose()
     w = 2 * pi * t / TI
-    br = sin(3 * w)
-    hunt = pulse(t, 2.0, 2.45, 4.0, 4.55)
-    bug = track(t, (0, 0), (2.0, 0), (2.3, 14), (2.6, 24), (2.85, 14), (3.1, 20), (3.45, 8), (3.75, 18), (4.05, 8), (4.6, 0), (TI, 0))
-    yaw = track(t, (0, 0), (.12, 0), (.65, 26), (1.0, 25), (1.55, -27), (1.95, -25), (2.3, 0), (TI, 0)) + bug
-    pit = track(t, (0, 0), (2.0, 0), (2.4, -15), (2.75, -9), (3.05, -16), (3.4, -4), (3.7, -12), (4.0, -4), (4.6, 0), (TI, 0))
-    tap = track(t, (0, 0), (3.02, 0), (3.20, 1), (3.40, .1), (3.62, .9), (3.85, 0), (TI, 0))
-    sit(p, -.05 * tap, .012 * br, -.8 * br + 2.5 * hunt + 3 * tap, track(t, (0, 0), (.7, 2), (1.6, -2), (2.4, 0), (TI, 0)))
-    p.add('Chest', -.9 * br, -3 * hunt, 0)
+    br = sin(4 * w)
+    end = LICK + LICKS * STROKE
+    up = pulse(t, LICK - 1., LICK - .05, end, end + 1.05)                # the paw is at the mouth
+    busy = pulse(t, LICK - .8, LICK, end - .1, end + .7)
+    u = (t - LICK) / STROKE
+    on = LICK <= t <= end
+    out = track(u % 1, (0, 0), (.22, 1), (.62, 1), (.90, 0), (1, 0)) if on else 0
+    nod = track(u % 1, (0, 0), (.24, 5), (.68, -5), (1, 0)) if on else 0
+    slip = track(u % 1, (0, 0), (.22, -1), (.66, 1), (1, 0)) if on else 0    # the tongue runs from the middle of the paw to the toes
+    side = sin(2 * w)
+    sit(p, 0, .012 * br, -.8 * br + 2 * up)
+    sway(p, side * (1 - .25 * up) - .35 * up)
+    p.add('Chest', -.9 * br, 0, 0)
     haunches(p)
     front(p, 'R', PAWS['R'])
-    up = track(t, (0, 0), (2.0, 0), (2.6, 1), (3.9, 1), (4.6, 0), (TI, 0))
-    held = V((.42, -1.62, 2.02))
-    reach = V((.40, -2.30, 2.42)) if t < 3.4 else V((.62, -2.22, 2.10))
-    q = PAWS['L'].lerp(held, up) + (reach - held) * tap + V((0, -.30 * sin(pi * up), 0))
-    front(p, 'L', q, track(t, (0, 0), (2.0, 0), (2.25, 34), (2.65, 20), (3.02, 8), (3.14, -28), (3.24, 30), (3.42, 6), (3.55, -24), (3.68, 34), (3.95, 20), (4.3, 26), (4.6, 0), (TI, 0)), 0)
-    head(p, pit + .8 * br, yaw, track(t, (0, 0), (2.1, 0), (2.6, 7), (3.2, -5), (3.7, 6), (4.4, 0), (TI, 0)))
-    eyes(p, track(t, (0, 0), (.1, 0), (.35, 1), (1.05, .7), (1.35, -1), (1.95, -.7), (2.15, .9), (2.5, 1), (2.8, .1), (3.1, .8), (3.4, -.4), (3.75, .9), (4.1, 0), (TI, 0)), track(t, (0, 0), (2.0, 0), (2.2, 1), (2.7, .4), (3.05, 1), (3.4, -.4), (3.7, .8), (4.2, 0), (TI, 0)))
+    yaw, pit, roll = 13 * side * (1 - busy), 17 * busy, 4 * side * (1 - busy)
+    yaw, roll = yaw + 13 * busy, roll + 9 * busy
+    head(p, pit + .6 * br + nod, yaw, roll)
+    m, q = p.point('Head', AT['Tongue']), p.world('Head')[1]
+    a = track(t, (0, 0), (LICK - 1., 0), (LICK - .6, 34), (LICK - .05, -42), (end, -42), (end + .55, 30), (end + 1.05, 0), (TI, 0))
+    turn_ = rot(a, 0, 8 * up)
+    held = m + q @ V((.02, -.40, -.16)) - turn_ @ V((0, -.26 - .11 * slip, -.09 - .04 * slip - .10 * max(0, slip)))     # the top of the toes under the tongue
+    front(p, 'L', PAWS['L'].lerp(held, up) + V((0, -.45 * sin(pi * up), 0)), a, 8 * up)
+    eyes(p, .9 * side * (1 - busy) + .5 * busy, -.8 * busy)
     tw = lambda *a: sum(pulse(t, x, x + .06, x + .09, x + .22) for x in a)
-    ears(p, -5 * hunt, 14 * tw(1.15, 1.4, 4.2), -14 * tw(1.25, 2.1))
+    ears(p, 5 * busy, 14 * tw(.8, 3.3, 7.0), -14 * tw(1.0, 4.6, 7.2))
     for s, d in SIDES:
-        p.add('Earring_' + s, 5 * sin(3 * w - 1), 4 * sin(2 * w), 0)
-    seated_tail(p, 2 * w)
-    p['Claws_R'], p['Claws_L'] = (V(), ID, 0), (V(), ID, .8 * pulse(t, 2.9, 3.05, 3.75, 3.95))
+        p.add('Earring_' + s, 4 * sin(4 * w - 1), -5 * side, 0)
+    seated_tail(p, 2 * w, up=.6)
+    p['Claws_R'] = p['Claws_L'] = (V(), ID, 0)
+    p['Tongue'] = (V(), rot(6 - 10 * out, 0, 0), V((1, out, 1)) if out > .03 else 0)
+    p.half = .36 * busy
     return p
 
 
 def idle(t):
     p = idle0(t)
-    blink(p, 'Eyelids', t, (.45, 1.28, 1.95, 4.35), .12)
+    wink(p, t, (.55, 1.5, 3.55, 6.9), .14, half=p.half)
     return p
-
 
 TS, STRIDES = 1., 2
 
@@ -147,13 +170,13 @@ def run0(t):
         p.add('Earring_' + s, -10 + 7 * sin(w - 1.4), 0, 0)
     for i, (n, x) in enumerate(zip(TAIL, (-26, -14, -4, 6, 10, 10))):
         p.add(n, x + (3.5 + 1.2 * i) * sin(w - 1.2 - .5 * i), 3.5 * sin(2 * pi * t / TS - .5 * i), 0)
-    hide(p, ['Claws_R', 'Claws_L'])
+    hide(p, ['Claws_R', 'Claws_L', 'Tongue'])
     return p
 
 
 def run(t):
     p = run0(t)
-    blink(p, 'Eyelids', t, (.55,), .11)
+    wink(p, t, (.55,), .11)
     return p
 
 
@@ -163,24 +186,27 @@ TA, HIT = .75, .35
 def attack0(t):
     p = Pose()
     q = lambda *v: track(t, (0, 0), *v, (TA, 0))
-    sit(p, q((.12, .16), (.17, .14), (HIT, -.42), (.43, -.38), (.60, -.08)), q((.12, -.10), (.20, -.04), (HIT, .12), (.45, .08), (.60, 0)), q((.12, -5), (.18, -7), (HIT, 19), (.43, 17), (.60, 3)), 0, q((.12, 3), (HIT, 1), (.60, 0)))
+    sit(p, q((.12, .16), (.17, .14), (HIT, -.42), (.43, -.38), (.60, -.08)), q((.12, -.10), (.20, -.04), (HIT, .02), (.45, .0), (.60, 0)), q((.12, -5), (.18, -7), (HIT, 17), (.43, 15), (.60, 3)), q((.10, 5), (.20, 9), (HIT, -9), (.44, -10), (.60, -2)), q((.12, 3), (HIT, 1), (.60, 0)))
+    p.add('Chest', 0, q((.20, -5), (HIT, 5), (.60, 0)), q((.20, 8), (HIT, -9), (.44, -8), (.60, 0)))
     haunches(p, q((.18, 0), (HIT, 30), (.43, 27), (.60, 4)))
+    front(p, 'R', PAWS['R'])
+    r = PAWS['L']
+    way = track(t, (0, r), (.10, V((.62, -1.25, 1.45))), (.20, V((.98, -1.25, 2.55))), (.27, V((.80, -2.40, 2.65))), (HIT, V((.14, -3.38, 1.92))), (.44, V((-.16, -3.05, 1.20))), (.58, V((.20, -1.70, .72))), (.70, r), (TA, r))
+    front(p, 'L', way, track(t, (0, 0), (.10, 36), (.20, -14), (.27, -36), (HIT, -4), (.44, 26), (.58, 30), (.70, 0), (TA, 0)))
+    hide(p, ['Claws_R', 'Tongue'])
+    p['Claws_L'] = (V(), ID, 1.5 * pulse(t, .06, .17, .47, .60))
     for s, d in SIDES:
-        r = PAWS[s]
-        way = track(t, (0, r), (.12, V((d * .34, -1.45, 1.62))), (.19, V((d * .38, -1.30, 2.32))), (.27, V((d * .30, -2.30, 2.40))), (HIT, V((d * .24, -3.02, 1.92))), (.45, V((d * .24, -2.92, 1.74))), (.58, V((d * .32, -1.70, .95))), (.69, r), (TA, r))
-        front(p, s, way, track(t, (0, 0), (.12, 40), (.19, 8), (.27, -34), (HIT, -8), (.45, 14), (.58, 34), (.69, 0), (TA, 0)))
-        p['Claws_' + s] = (V(), ID, 1.35 * pulse(t, .08, .20, .46, .60))
-        p.add('Earring_' + s, 5 * sin(-1) + 22 * sin(2 * pi * t / TA * 2) * sin(pi * t / TA) ** 2, 0, 0)
+        p.add('Earring_' + s, 4 * sin(-1) + 22 * sin(2 * pi * t / TA * 2) * sin(pi * t / TA) ** 2, 0, 0)
     head(p, q((.12, 7), (.20, 4), (HIT, 9), (.45, 6), (.62, 0)), 0)
     eyes(p, 0, 0)
     ears(p, 26 * pulse(t, .03, .14, .46, .66), 6 * pulse(t, .03, .14, .46, .66), -6 * pulse(t, .03, .14, .46, .66))
-    seated_tail(p, 0, 1, q((.12, 6), (.20, 6), (HIT, 7), (.47, 4), (.62, -1)))
+    seated_tail(p, 0, 1, .6 + q((.12, 9), (.20, 8), (HIT, 7), (.47, 4), (.62, 1)))
     return p
 
 
 def attack(t):
     p = attack0(t)
-    blink(p, 'Eyelids', t, (.55,), .11)
+    wink(p, t, (.55,), .11)
     return p
 
 
