@@ -209,7 +209,7 @@ local function countChance(label: TextLabel, scale: UIScale, result: Types.Creat
 		scale.Scale = math.max(0.8 + 0.2 * progress, scale.Scale - 0.02)
 		if value ~= shown then
 			shown = value
-			label.Text = `1 em {Format.full(value)}`
+			label.Text = `1 em {Format.odds(value)}`
 			scale.Scale = 0.88 + 0.22 * progress
 			GameSounds.play("hatchCount", progress)
 		end

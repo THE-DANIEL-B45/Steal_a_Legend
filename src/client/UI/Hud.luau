@@ -3,6 +3,7 @@
 -- esquerda e o tempo até a noite embaixo à direita.
 local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
@@ -28,8 +29,10 @@ local TOPBAR_LEFT = 60 -- depois dos ícones do Roblox: o botão das configuraç
 local NARROW = 600 -- telas mais estreitas não têm espaço para o evento entre os botões do Roblox
 local EVENT_SIZE = 32
 local NIGHT_SPACE = 44 -- em pixels, para o tempo até a noite
-local COLUMN_TOP = 4 -- no celular deitado, a coluna da esquerda começa logo abaixo da barra do Roblox
+local COLUMN_TOP = 4 -- a coluna da esquerda nunca passa da barra do Roblox
 local COLUMN_SPACE = 50 -- entre os botões da esquerda e o que fica embaixo
+local DRAWER_GAP = 8
+local PUSH = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out) -- os botões subindo para dar lugar a um cartão
 local JUMP_SPACE = 90 -- e para o botão de pular, no celular
 
 export type MenuEntry = { text: string, icon: string, open: () -> () }
@@ -58,6 +61,7 @@ local objectiveDrawer: HudKit.Drawer
 local drawers: Frame -- passo do tutorial e, embaixo, a noite caindo
 local drawersScale: UIScale
 local leftSpace: Frame
+local drawersHeight = 0 -- para onde a altura dos cartões está indo, na escala da coluna
 local eventGroup: Frame
 local eventEmoji: TextLabel
 local eventLabel: TextLabel
@@ -217,15 +221,13 @@ local function createEvent()
 	GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(placeEvent)
 end
 
--- No celular deitado, a coluna ocupa a altura toda: botões e cartões em cima, bônus e recursos embaixo, e a sobra no meio.
--- Se não couber tudo, ela encolhe, para nada sair da tela nem ir para o meio dela.
+-- Tudo se apoia embaixo, com os botões logo acima dos bônus e recursos. Na tela baixa (celular deitado), os cartões entram
+-- entre os dois e empurram os botões para cima; se não couber, a sobra diminui e depois a coluna encolhe.
 local function fitLeftColumn()
 	local scale = leftColumn:FindFirstChildOfClass("UIScale") :: UIScale
 	local normal = HudKit.getScale()
 	if not HudKit.isShort() then
 		scale.Scale = normal
-		leftColumn.AutomaticSize = Enum.AutomaticSize.XY
-		leftColumn.Size = UDim2.new()
 		leftSpace.Size = UDim2.fromOffset(0, COLUMN_SPACE)
 		return
 	end
@@ -234,22 +236,31 @@ local function fitLeftColumn()
 	for _, child in leftColumn:GetChildren() do
 		if child:IsA("GuiObject") and child.Visible then
 			needed += layout.Padding.Offset
-			if child ~= leftSpace then
+			if child ~= leftSpace and child ~= drawers then
 				needed += child.AbsoluteSize.Y / scale.Scale
 			end
 		end
 	end
+	local cards = 0
+	for _, drawer in { objectiveDrawer, nightDrawer } do
+		if drawer and drawer.frame.Visible then
+			cards += drawer.frame.AbsoluteSize.Y / scale.Scale + (if cards > 0 then DRAWER_GAP * drawersScale.Scale else 0)
+		end
+	end
+	needed += cards
+	if drawers and math.abs(cards - drawersHeight) > 1 then
+		drawersHeight = cards
+		TweenService:Create(drawers, PUSH, { Size = UDim2.fromOffset(0, cards / drawersScale.Scale) }):Play()
+	end
 	local height = (leftColumn.Parent :: ScreenGui).AbsoluteSize.Y - EDGE - COLUMN_TOP
 	local fitted = math.min(normal, height / needed)
-	leftColumn.AutomaticSize = Enum.AutomaticSize.X
-	leftColumn.Size = UDim2.fromOffset(0, height / fitted)
-	leftSpace.Size = UDim2.fromOffset(0, math.max(0, height / fitted - needed))
+	leftSpace.Size = UDim2.fromOffset(0, math.clamp(height / fitted - needed, 0, COLUMN_SPACE))
 	scale.Scale = fitted
 end
 
--- Acima dos botões da esquerda; no celular deitado, logo abaixo deles, dentro da coluna.
+-- Acima dos botões da esquerda; na tela baixa, logo abaixo deles, dentro da coluna.
 local function createDrawers(screen: ScreenGui)
-	drawers = HudKit.group(screen, "Drawers", Enum.FillDirection.Vertical, 8)
+	drawers = HudKit.group(screen, "Drawers", Enum.FillDirection.Vertical, DRAWER_GAP)
 	drawers.LayoutOrder = 2
 	drawersScale = Instance.new("UIScale")
 	drawersScale.Parent = drawers
@@ -266,8 +277,11 @@ local function createDrawers(screen: ScreenGui)
 	local function place()
 		local short = HudKit.isShort()
 		drawers.Parent = if short then leftColumn else screen
-		drawers.AutomaticSize = if short then Enum.AutomaticSize.XY else Enum.AutomaticSize.None
-		drawers.Size = UDim2.new()
+		drawers.AutomaticSize = Enum.AutomaticSize.None
+		if not short then
+			drawersHeight = 0
+			drawers.Size = UDim2.new()
+		end
 		layout.VerticalAlignment = if short then Enum.VerticalAlignment.Top else Enum.VerticalAlignment.Bottom
 		-- Na coluna, o cartão segue só a escala dela, sem a mínima que ele tem sozinho.
 		local own = objectiveDrawer.frame:FindFirstChildOfClass("UIScale") :: UIScale

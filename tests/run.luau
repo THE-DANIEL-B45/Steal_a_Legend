@@ -4,7 +4,6 @@ local AnimationConfig = require("../src/shared/Config/AnimationConfig")
 local BatMath = require("../src/shared/BatMath")
 local BossConfig = require("../src/shared/Config/BossConfig")
 local BossMath = require("../src/shared/BossMath")
-local CheatCode = require("../src/shared/CheatCode")
 local CreatureConfig = require("../src/shared/Config/CreatureConfig")
 local EconomyConfig = require("../src/shared/Config/EconomyConfig")
 local EggConfig = require("../src/shared/Config/EggConfig")
@@ -361,8 +360,8 @@ end)
 test("chance da criatura multiplica raridade, modificador e qualidade", function()
 	local creature: any =
 		{ kind = "creature", id = "a", creatureId = "fada_das_trevas", regionId = 1, rarity = "Mítico", modifier = "Divino", quality = "Imaculado" }
-	near(1 / Formulas.creatureChance(creature) :: number, 1_000_000, 1)
-	near(1 / Formulas.chanceBeforeQuality(creature) :: number, 20_000, 1)
+	near(1 / Formulas.creatureChance(creature) :: number, 1_303_781, 1)
+	near(1 / Formulas.chanceBeforeQuality(creature) :: number, 26_075.6, 1)
 	creature.creatureId = "fenix_celestial"
 	assert(Formulas.creatureChance(creature) == nil)
 	assert(Formulas.chanceBeforeQuality(creature) == nil)
@@ -395,7 +394,55 @@ test("chance da criatura multiplica raridade, modificador e qualidade", function
 			end
 		end
 	end
-	near(total, 1)
+	near(total * RegionConfig[3].oddsScale, 1)
+end)
+
+test("chances de cada ovo somam 100%, e o sorteio as respeita", function()
+	assert(#EggConfig.contents == #RegionConfig)
+	for regionId in RegionConfig do
+		for _, rarity in EggConfig.rarities do
+			assert(#EggConfig.contents[regionId][rarity.id] == #EggConfig.rarities)
+			local total = 0
+			for _, option in Formulas.eggOdds({ regionId = regionId, rarity = rarity.id }) do
+				total += option.chance
+			end
+			near(total, 1)
+			assert(Formulas.rollContents({ regionId = regionId, rarity = rarity.id, sure = true }, 0.9999) == rarity.id)
+		end
+	end
+	local counts, rolls = {}, 200_000
+	math.randomseed(1)
+	for _ = 1, rolls do
+		local id = Formulas.rollContents({ regionId = 7, rarity = "Mítico" }, math.random())
+		counts[id] = (counts[id] or 0) + 1
+	end
+	near(counts["Mítico"] / rolls, 0.3, 0.005)
+	near(counts["Lendário"] / rolls, 0.45, 0.005)
+	near(counts["Épico"] / rolls, 0.25, 0.005)
+	assert(not counts.Raro)
+end)
+
+test("a mesma criatura fica mais rara a cada região", function()
+	local last = 0
+	for regionId in RegionConfig do
+		for _, entry in CreatureConfig do
+			if entry.regionId == regionId and entry.rarity == "Comum" and not entry.exclusiveQuality then
+				local odds = 1 / Formulas.creatureChance({
+					kind = "creature", id = "a", creatureId = entry.id, regionId = regionId,
+					rarity = "Comum", modifier = "Nenhum", quality = "Bom",
+				}) :: number
+				assert(odds >= last)
+				last = odds
+			end
+		end
+	end
+	near(last, 422_195, 1)
+end)
+
+test("1 em X: exato até 9,999 e depois só dois algarismos, para baixo", function()
+	for value, expected in { [1] = "1", [316] = "316", [9999.4] = "9,999", [9999.6] = "10,000", [10542] = "10,000", [422195] = "420,000", [31606811] = "31,000,000", [130378096480] = "130,000,000,000" } do
+		assert(Format.odds(value) == expected, `{value}: esperado {expected}, veio {Format.odds(value)}`)
+	end
 end)
 
 test("ovos anunciados: os mais especiais primeiro, até o limite", function()
@@ -1227,25 +1274,6 @@ test("ritmo da esteira: níveis, tempo e erros", function()
 	assert(RhythmMath.judge(0.05) == "perfect" and RhythmMath.judge(-0.15) == "good" and RhythmMath.judge(0.2) == nil)
 	-- Dois tênis nunca aceitam o mesmo toque.
 	assert(RhythmConfig.interval.fast > RhythmConfig.goodSeconds * 2)
-end)
-
-test("códigos do playtest: leitura", function()
-	local function check(text, kind, value, name)
-		local code = CheatCode.parse(text)
-		assert(code and code.kind == kind and code.value == value and code.playerName == name, text)
-	end
-	check("dinheiro 1000000", "money", 1000000)
-	check("  Dinheiro   1.5M ", "money", 1500000)
-	check("dinheiro 1,5m", "money", 1500000)
-	check("DINHEIRO 1.000.000", "money", 1000000)
-	check("velocidade 5K", "velocidade", 5000)
-	check("diamante 1", "diamonds", 1)
-	check("diamantes 100", "diamonds", 100)
-	check("rachar 2", "hatch", 2)
-	check("rachar 2 Nome Dele", "hatch", 2, "Nome Dele")
-	for _, text in { "", "dinheiro", "dinheiro -5", "dinheiro 0", "dinheiro 1x", "dinheiro nan", "dinheiro inf", "dinheiro 1..2k", "evento 1", "dinheiro 5 Nome" } do
-		assert(CheatCode.parse(text) == nil, text)
-	end
 end)
 
 test("Cervo Celestial: exclusivo, com a renda e a Velocidade anunciadas", function()

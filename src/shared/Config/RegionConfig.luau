@@ -6,6 +6,7 @@ export type Region = {
 	requirement: number, -- Velocidade exigida, já com o multiplicador da criatura seguidora
 	velocidadeMultiplier: number, -- da criatura seguidora Comum desta região; as raridades de EggConfig aumentam
 	baseIncome: number, -- dinheiro por segundo
+	oddsScale: number, -- multiplica o "1 em X" das criaturas daqui; só o número mostrado, nunca o sorteio
 	eggCount: number,
 	eggSide: "Left" | "Right",
 }
@@ -19,6 +20,7 @@ local regions: { Region } = {
 		requirement = 5, -- [TESTAR]
 		velocidadeMultiplier = 1.2, -- [TESTAR]
 		baseIncome = 10, -- [TESTAR]
+		oddsScale = 1, -- [TESTAR]
 		eggCount = 6,
 		eggSide = "Left",
 	},
@@ -28,6 +30,7 @@ local regions: { Region } = {
 		requirement = 300, -- [TESTAR]
 		velocidadeMultiplier = 1.5, -- [TESTAR]
 		baseIncome = 50, -- [TESTAR]
+		oddsScale = 5, -- [TESTAR]
 		eggCount = 6,
 		eggSide = "Right",
 	},
@@ -37,6 +40,7 @@ local regions: { Region } = {
 		requirement = 1_800, -- [TESTAR]
 		velocidadeMultiplier = 2, -- [TESTAR]
 		baseIncome = 250, -- [TESTAR] cada região rende 5x a anterior
+		oddsScale = 25, -- [TESTAR]
 		eggCount = 6,
 		eggSide = "Left",
 	},
@@ -46,6 +50,7 @@ local regions: { Region } = {
 		requirement = 12_500, -- [TESTAR]
 		velocidadeMultiplier = 2.6, -- [TESTAR]
 		baseIncome = 1250, -- [TESTAR]
+		oddsScale = 150, -- [TESTAR]
 		eggCount = 6,
 		eggSide = "Right",
 	},
@@ -55,6 +60,7 @@ local regions: { Region } = {
 		requirement = 90_000, -- [TESTAR]
 		velocidadeMultiplier = 3.4, -- [TESTAR]
 		baseIncome = 6250, -- [TESTAR]
+		oddsScale = 1_000, -- [TESTAR]
 		eggCount = 6,
 		eggSide = "Left",
 	},
@@ -64,6 +70,7 @@ local regions: { Region } = {
 		requirement = 550_000, -- [TESTAR]
 		velocidadeMultiplier = 4.5, -- [TESTAR]
 		baseIncome = 31250, -- [TESTAR]
+		oddsScale = 7_500, -- [TESTAR]
 		eggCount = 6,
 		eggSide = "Right",
 	},
@@ -73,6 +80,7 @@ local regions: { Region } = {
 		requirement = 3_500_000, -- [TESTAR]
 		velocidadeMultiplier = 6, -- [TESTAR]
 		baseIncome = 156250, -- [TESTAR]
+		oddsScale = 50_000, -- [TESTAR]
 		eggCount = 6,
 		eggSide = "Left",
 	},

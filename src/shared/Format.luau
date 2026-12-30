@@ -43,6 +43,16 @@ function Format.full(value: number): string
 	return text
 end
 
+-- O X de "1 em X": exato até 9,999; a partir daí, só os dois primeiros algarismos, para baixo: 31606811 -> "31,000,000".
+function Format.odds(value: number): string
+	local rounded = math.round(value)
+	if rounded < 10_000 then
+		return Format.full(rounded)
+	end
+	local digits = string.format("%.0f", rounded)
+	return Format.full(tonumber(string.sub(digits, 1, 2) .. string.rep("0", #digits - 2)) :: number)
+end
+
 -- 0.025 -> "2.5%"
 function Format.percent(chance: number): string
 	return string.gsub(string.format("%.2f", chance * 100), "%.?0+$", "") .. "%"

@@ -109,6 +109,34 @@ function Formulas.rollCreature(regionId: number, rarity: string, roll: number): 
 	return options[math.min(math.floor(roll * #options) + 1, #options)]
 end
 
+-- O que pode sair do ovo, da raridade mais baixa para a mais alta. Só as possíveis; a soma é 1.
+function Formulas.eggOdds(egg: { regionId: number, rarity: string, sure: boolean? }): { { id: string, chance: number } }
+	if egg.sure then
+		return { { id = egg.rarity, chance = 1 } }
+	end
+	local odds = {}
+	for index, percent in EggConfig.contents[egg.regionId][egg.rarity] do
+		if percent > 0 then
+			table.insert(odds, { id = EggConfig.rarities[index].id, chance = percent / 100 })
+		end
+	end
+	return odds
+end
+
+-- A raridade da criatura que sai do ovo.
+function Formulas.rollContents(egg: { regionId: number, rarity: string, sure: boolean? }, roll: number): string
+	return Formulas.pick(Formulas.eggOdds(egg), roll)
+end
+
+-- Um ovo qualquer da região dar uma criatura desta raridade.
+local function contentsChance(regionId: number, rarity: string): number
+	local total, index = 0, table.find(EggConfig.rarities, find(EggConfig.rarities :: any, rarity)) :: number
+	for _, egg in EggConfig.rarities do
+		total += egg.chance * EggConfig.contents[regionId][egg.id][index] / 100
+	end
+	return total
+end
+
 function Formulas.incomePerSecond(regionId: number, rarity: string, modifier: string, quality: string): number
 	return RegionConfig[regionId].baseIncome
 		* find(EggConfig.rarities :: any, rarity).multiplier
@@ -116,16 +144,18 @@ function Formulas.incomePerSecond(regionId: number, rarity: string, modifier: st
 		* find(EggConfig.qualities :: any, quality).multiplier
 end
 
--- Chance de um ovo da região dar exatamente esta criatura, com o modificador e a qualidade dela.
+-- Chance de um ovo qualquer da região dar exatamente esta criatura, com o modificador e a qualidade dela, dividida pelo
+-- peso da região (oddsScale). É o "1 em X" mostrado, por decisão do dono; as chances reais do ovo são as de eggOdds.
 -- São sorteios separados, então as chances se multiplicam. nil = não sai de ovos.
 function Formulas.creatureChance(creature: Types.Creature): number?
 	if exclusives[creature.creatureId] then
 		return nil
 	end
-	return find(EggConfig.rarities :: any, creature.rarity).chance
+	return contentsChance(creature.regionId, creature.rarity)
 		* find(EggConfig.modifiers :: any, creature.modifier).chance
 		* find(EggConfig.qualities :: any, creature.quality).chance
 		/ #eggCreatures(creature.regionId, creature.rarity)
+		/ RegionConfig[creature.regionId].oddsScale
 end
 
 -- A mesma chance, sem a qualidade: a do que se sabe antes da roleta.
@@ -587,6 +617,12 @@ function Formulas.hatchSeconds(regionId: number, rarity: string, modifier: strin
 	local times = EggConfig.hatchSeconds[regionId]
 	local seconds = times[rarity] * find(EggConfig.modifiers :: any, modifier).hatchScale
 	return math.ceil(math.min(seconds, times["Mítico"]))
+end
+
+-- O tempo para este jogador: `amulet` é o multiplicador do anel de incubar; `fast`, o passe Choco Rápido.
+function Formulas.playerHatchSeconds(egg: { regionId: number, rarity: string, modifier: string }, amulet: number, fast: boolean): number
+	local seconds = Formulas.hatchSeconds(egg.regionId, egg.rarity, egg.modifier) / amulet
+	return math.ceil(if fast then seconds * StoreConfig.hatchScale else seconds)
 end
 
 -- Escuridão do céu, de 0 (dia) a 1 (noite), e se está amanhecendo. `left`: segundos até a próxima troca.

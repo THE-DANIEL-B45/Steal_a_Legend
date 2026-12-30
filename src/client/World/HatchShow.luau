@@ -55,6 +55,7 @@ type Entry = {
 	creature: Types.Creature,
 	isNew: boolean,
 	opened: number?, -- EggHatched, em Remotes
+	eggRarity: string, -- a criatura pode ter outra: o ovo não pode dar pista
 	-- Perto do slot: a cópia do ovo, e a função que mostra a criatura escondida atrás dela.
 	egg: EggOpening.Copy?,
 	reveal: (() -> ())?,
@@ -265,7 +266,7 @@ local function revealChance(current: Show): boolean
 		scale.Scale = math.max(0.75 + 0.25 * progress, scale.Scale - 0.02)
 		if value ~= shown then
 			shown = value
-			label.Text = `1 em {Format.full(value)}`
+			label.Text = `1 em {Format.odds(value)}`
 			scale.Scale = 0.83 + 0.25 * progress
 			GameSounds.play("hatchCount", progress)
 		end
@@ -423,7 +424,7 @@ local function prepare(entry: Entry)
 		return
 	end
 	entry.reveal = hideItem(creature.id)
-	entry.egg = EggOpening.new(creature.regionId, creature.rarity, creature.modifier, function()
+	entry.egg = EggOpening.new(creature.regionId, entry.eggRarity, creature.modifier, function()
 		return getRest(slot)
 	end)
 end
@@ -471,7 +472,7 @@ local function openEgg(entry: Entry, rest: CFrame): boolean
 	end
 	local current: Opening = { rest = rest, height = egg.height, cancelled = false, faded = false }
 	opening = current
-	local opened = EggOpening.play(egg, entry.creature.rarity, function()
+	local opened = EggOpening.play(egg, entry.eggRarity, function()
 		return current.cancelled
 	end)
 	opening = nil
@@ -577,12 +578,19 @@ local function runQueue()
 	running = false
 end
 
-function HatchShow.show(creature: Types.Creature, isNew: boolean, opened: number?)
+function HatchShow.show(creature: Types.Creature, isNew: boolean, opened: number?, eggRarity: string?)
 	if not creature.slot then
 		HatchPopup.show(creature, isNew) -- prêmios vão direto para a mochila
 		return
 	end
-	local entry: Entry = { creature = creature, isNew = isNew, opened = opened, egg = nil, reveal = nil }
+	local entry: Entry = {
+		creature = creature,
+		isNew = isNew,
+		opened = opened,
+		eggRarity = eggRarity or creature.rarity,
+		egg = nil,
+		reveal = nil,
+	}
 	local ok, message = pcall(prepare, entry)
 	if not ok then
 		warn(`[HatchShow] {message}`)

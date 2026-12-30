@@ -68,7 +68,7 @@ local function claim(player: Player): Types.Result
 	end
 	-- Sem yield entre as duas linhas: o save nunca guarda só uma delas.
 	data.giftStartedAt = nil
-	services.TempleService.addEgg(player, data.regionReached, GiftConfig.rarity, GiftConfig.modifier)
+	services.TempleService.addEgg(player, data.regionReached, GiftConfig.rarity, GiftConfig.modifier, false, true)
 	refresh(player)
 	local region = RegionConfig[data.regionReached].name
 	Remotes.event("Notify"):FireClient(player, `Você recebeu: Ovo {GiftConfig.rarity} {GiftConfig.modifier} ({region})`, "egg")

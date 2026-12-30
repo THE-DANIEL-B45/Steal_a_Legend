@@ -84,7 +84,7 @@ O comprimento do corredor e o movimento de cada Velocidade devem ser calibrados 
 - Cada região tem **6 ovos**.
 - A aparência do ovo indica **bioma e raridade**. Ele nunca revela a criatura.
 - Cada região tem o seu ovo e o seu ninho, no tema dela. O ninho é igual para todos os ovos da região. A cada raridade o ovo fica maior, mais enfeitado e com mais aura, do Comum simples ao Mítico absurdo. Pedras na cor da raridade, iguais em todas as regiões, ajudam a reconhecê-la.
-- Um ovo gera qualquer criatura da sua raridade naquele bioma.
+- A raridade do ovo é só a **chance**: a criatura pode vir pior ou melhor que ele ("O que sai de cada ovo", abaixo), sempre daquele bioma. Entre as da mesma raridade, a chance é igual.
 - Para pegar um ovo, no ninho ou caído no chão, o jogador segura o botão por **1,5 s**.
 - Durante a fuga, o jogador carrega **um ovo roubado por vez**, na mão.
 - Ao entrar na zona segura, o ovo vai para o **inventário padrão do Roblox** (a mochila). Não existe uma tela de inventário própria.
@@ -94,7 +94,7 @@ O comprimento do corredor e o movimento de cada Velocidade devem ser calibrados 
 - Os ovos só reaparecem quando cai a noite.
 
 ### Raridades
-| Raridade | Multiplicador de renda **[TESTAR]** | Chance no ovo **[TESTAR]** |
+| Raridade | Multiplicador de renda **[TESTAR]** | Chance do ovo no ninho **[TESTAR]** |
 |---|---|---|
 | Comum | 1 | 48% |
 | Incomum | 1,5 | 25% |
@@ -102,6 +102,44 @@ O comprimento do corredor e o movimento de cada Velocidade devem ser calibrados 
 | Épico | 3,5 | 7% |
 | Lendário | 5 | 4% |
 | Mítico | 8 | 1% |
+
+### O que sai de cada ovo **[TESTAR]**
+Mais generoso nas primeiras regiões e mais difícil nas últimas, até um teto. O ovo do tutorial (Comum) e o de presente (Mítico) dão sempre a própria raridade, e uma criatura dada como prêmio também.
+
+Regiões 1 e 2:
+
+| Ovo | Comum | Incomum | Raro | Épico | Lendário | Mítico |
+|---|---|---|---|---|---|---|
+| Comum | 55% | 30% | 12% | 2,9% | 0,1% | – |
+| Incomum | 25% | 50% | 20% | 4,8% | 0,2% | – |
+| Raro | 8% | 30% | 45% | 16,5% | 0,5% | – |
+| Épico | – | 6% | 30% | 60% | 3,9% | 0,1% |
+| Lendário | – | – | 6% | 30% | 60% | 4% |
+| Mítico | – | – | – | 10% | 30% | 60% |
+
+Regiões 3 e 4:
+
+| Ovo | Comum | Incomum | Raro | Épico | Lendário | Mítico |
+|---|---|---|---|---|---|---|
+| Comum | 62% | 26% | 10% | 1,92% | 0,08% | – |
+| Incomum | 35% | 45% | 16% | 3,85% | 0,15% | – |
+| Raro | 14% | 36% | 37% | 12,6% | 0,4% | – |
+| Épico | – | 13% | 39% | 45% | 2,93% | 0,07% |
+| Lendário | – | – | 13% | 39% | 45% | 3% |
+| Mítico | – | – | – | 17% | 38% | 45% |
+
+Regiões 5 a 7 (o teto):
+
+| Ovo | Comum | Incomum | Raro | Épico | Lendário | Mítico |
+|---|---|---|---|---|---|---|
+| Comum | 70% | 22% | 7% | 0,95% | 0,05% | – |
+| Incomum | 45% | 38% | 14% | 2,9% | 0,1% | – |
+| Raro | 20% | 40% | 30% | 9,7% | 0,3% | – |
+| Épico | – | 20% | 47% | 30% | 2,95% | 0,05% |
+| Lendário | – | – | 20% | 48% | 30% | 2% |
+| Mítico | – | – | – | 25% | 45% | 30% |
+
+- **Quadro do ovo:** só enquanto o mouse está em cima dele na barra de itens, ou, no celular, por 5 segundos ao pegá-lo na mão, aparecem as chances e o tempo para abrir.
 
 ### Tempo para chocar **[TESTAR]**
 Depende da região e da raridade: rápido no começo, para o jogador novo não desistir, e longo no fim.
@@ -192,7 +230,7 @@ A base de cada bioma é **5 vezes** a do anterior, começando em 10/s **[TESTAR]
 
 A animação nunca dá pista da criatura nem da qualidade.
 
-Todas as chances (raridade, modificador e qualidade) ficam visíveis em uma tela de probabilidades.
+As chances de cada ovo ficam no quadro dele. A tela com todas as probabilidades (raridade, modificador e qualidade) está pronta, mas **desligada**, por decisão do dono.
 
 ## 5. Guardiões
 
@@ -605,12 +643,12 @@ Textos com contorno e ícones, soltos sobre o jogo, sem painéis. As medidas enc
 - **Embaixo à esquerda:** bônus de amigo com o botão de convidar (depois do tutorial), diamantes, Velocidade e dinheiro. Ao lado do dinheiro, um selo com tudo o que o multiplica junto ("x8"), de cor mais forte quanto maior (branco, amarelo, laranja, vermelho, rosa, roxo e, no máximo possível do jogo, arco-íris), e a renda por segundo; embaixo, quanto há a coletar. Acima dos recursos, os bônus que acabam (2x, Cervo e Festa), com o tempo de cada um.
 - **Embaixo à direita:** uma lua e o tempo até a noite. No celular fica no topo, ao lado do troféu, porque o de baixo é do botão de pular.
 - **No topo, no centro:** o próximo evento e quanto falta, pequeno. Abaixo, só o que exige atenção, como a perseguição (vermelho), em um cartão com ícone.
-- **No canto esquerdo, acima dos botões:** o passo do tutorial (azul) e, embaixo dele, a noite caindo (laranja). Entram deslizando da esquerda, como uma gaveta, e saem de volta. No celular, sem altura ali, ficam logo abaixo dos botões, nunca no meio da tela. Embaixo deles vêm a Festa do Servidor, em uma linha só dela, e depois os outros bônus com tempo; se tudo aparecer junto, a coluna encolhe para caber.
+- **No canto esquerdo, acima dos botões:** o passo do tutorial (azul) e, embaixo dele, a noite caindo (laranja). Entram deslizando da esquerda, como uma gaveta, e saem de volta. Em telas baixas, como a do celular, entram logo abaixo dos botões, que sobem para dar lugar e depois descem. Os 4 botões da esquerda ficam sempre logo acima dos bônus e recursos, nunca no alto da tela. Embaixo deles vêm a Festa do Servidor, em uma linha só dela, e depois os outros bônus com tempo; se tudo aparecer junto, a coluna encolhe para caber.
 
 Ao entrar em uma região, uma faixa mostra o nome dela e um emoji por 3 segundos **[TESTAR]**. Na luta, o contador do chefe vira a barra de vida dele, com o tempo restante. No celular, aparece o botão "Atirar".
 
 ### Botões
-Cada um é um ícone com o nome embaixo. Um círculo verde mostra quantos prêmios esperam nele, ou "!" quando dá para fazer o rebirth. À **esquerda**: Rebirth, Loja, Índice e Diário. À **direita**, de cima para baixo: Recompensas, Criaturas e Chances. O chefe não tem botão: usa o convite no topo.
+Cada um é um ícone com o nome embaixo. Um círculo verde mostra quantos prêmios esperam nele, ou "!" quando dá para fazer o rebirth. À **esquerda**: Rebirth, Loja, Índice e Diário. À **direita**, de cima para baixo: Recompensas e Criaturas. O chefe não tem botão: usa o convite no topo.
 
 | Botão | Função |
 |---|---|
@@ -618,7 +656,7 @@ Cada um é um ícone com o nome embaixo. Um círculo verde mostra quantos prêmi
 | Criaturas | Mostra cada slot: criatura, ovo (com o tempo que falta) ou vazio. Permite escolher o seguidor, guardar uma criatura na mochila e "Equipar melhores". Mostra também as criaturas da mochila. |
 | Índice | Coleção por região, com botão para resgatar o prêmio de cada descoberta. |
 | Diário | Os 7 prêmios do ciclo, com botão de resgatar o do dia. |
-| Chances | Tela com todas as probabilidades. |
+| Chances | Tela com todas as probabilidades. Desligada. |
 | Rebirth | Preço, o que se ganha, o que se perde e o que se mantém. O botão ganha um "!" quando dá para fazer. |
 | Loja | Itens pagos com Robux (seção 13). |
 
@@ -631,7 +669,7 @@ Loja do spawn (venda), revelação do ovo, ganho offline, convite do chefe, tela
 - Dinheiro, renda e Velocidade aparecem abreviados em inglês, com até 3 algarismos: 950, 1.23K, 405K, 3.45M, 54B. As porcentagens também usam ponto (2.5%).
 - **Texto em cima das criaturas** no templo, em letra arredondada com contorno escuro: o modificador em maiúsculas, se houver; o nome, em um degradê da cor da raridade; a renda, em verde; e a qualidade com a chance, na cor da qualidade ("Ótimo · 1 em 6,250"). A que segue o jogador mostra só o nome, no mesmo degradê.
 - **Texto em cima dos ovos**, no mesmo estilo: o nome ("Ovo Lendário") no degradê da raridade e, se houver, o modificador em maiúsculas acima dele, na cor do modificador. Aparece nos ninhos, no chão e no templo, onde também mostra o tempo que falta. Na mão não aparece.
-- **Chance da criatura:** a de um ovo da região dela dar aquela criatura, com aquele modificador e aquela qualidade. São sorteios separados, então as chances se multiplicam. Uma criatura da loja mostra "Exclusiva".
+- **Chance da criatura ("1 em X"):** a de um ovo qualquer da região dela dar aquela criatura, com aquele modificador e aquela qualidade, multiplicada pelo **peso da região** (1, 5, 25, 150, 1.000, 7.500 e 50.000) **[TESTAR]**, para os números impressionarem mais a cada região. Por decisão do dono, continua escrito "1 em X", por extenso; de 10.000 para cima, só com os dois primeiros algarismos (31,000,000). O peso não muda sorteio nem renda. Uma criatura da loja mostra "Exclusiva".
 - Criar a interface como um **kit único** de botões, janelas, fontes e cores.
 - **Tela de carregamento:** ao entrar, cobre o jogo até o mapa, o progresso salvo do jogador e os modelos das criaturas chegarem. Mostra a etapa atual, uma barra e uma dica. Só abre depois que o progresso chegou; se demorar mais de 20 s, avisa.
 - **Cena de entrada**, toda vez que alguém entra no jogo (não ao renascer), com uns 12 segundos **[TESTAR]**: a câmera sobe para o céu, sempre de dia, e ele racha e se rasga. Do outro lado aparece o paraíso dos deuses gregos, com profundidade, e a câmera se aproxima um pouco, sempre com a rachadura inteira na tela: um mar de nuvens, uma pérgula com cachos de uva, a escadaria de um templo, ilhas flutuantes com cascatas e montanhas ao longe, com música de harpa. De uma nuvem escura sai a mão gigante de Zeus com um raio; ela treme de raiva e o lança, como se expulsasse o jogador do paraíso. **O jogador é o raio:** cai dentro dele, tomado pela energia, e os dois batem juntos no círculo da base, em um impacto só. A explosão levanta pedras, faíscas e poeira e deixa uma marca preta rachada, que some depois. Ele fica em pose de herói, com a câmera na frente e na mesma altura, enquanto a energia deixa o corpo; depois se levanta, a câmera vai para trás dele e o jogo começa, virado para o corredor. Cada um vê só a própria cena.
