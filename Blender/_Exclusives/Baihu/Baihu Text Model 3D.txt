@@ -1,0 +1,342 @@
+# BLENDER CHARACTER BUILDER — BAIHU
+## CELESTIAL WHITE TIGER — PREMIUM ROBLOX LOW-POLY
+
+### GOAL
+
+Create a complete, optimized, rigged and animation-ready 3D Baihu character based on the provided reference and model sheet.
+
+Baihu is a legendary celestial white tiger with:
+- White fur.
+- Silver tiger stripes.
+- Glowing cyan-blue stripes.
+- Bright blue eyes.
+- A luminous blue mouth.
+- Powerful feline anatomy.
+- A flowing cosmic universal aura.
+- Nebulas, stars and galaxies surrounding the body.
+
+The character must look like a premium legendary collectible for a Roblox fantasy simulator.
+
+### 1. BODY ANATOMY
+
+Create a powerful, athletic feline character.
+
+Include:
+- Main torso.
+- Chest.
+- Shoulders.
+- Neck.
+- Head.
+- Four articulated legs.
+- Four feline paws.
+- Separate toes and claws.
+- Long articulated tail.
+
+Use stylized feline anatomy with Roblox-friendly proportions.
+
+The body must look muscular but elegant.
+
+### 2. FUR AND MATERIALS
+
+Create separate materials:
+
+- Baihu_Fur_White
+- Baihu_Fur_Shadow
+- Baihu_Silver_Stripes
+- Baihu_Blue_Stripes
+- Baihu_Eye_Emission
+- Baihu_Mouth_Emission
+- Baihu_Claws
+- Baihu_Cosmic_Blue
+- Baihu_Cosmic_White
+- Baihu_Nebula
+
+Color palette:
+
+- #F5F7FA
+- #DCE4EF
+- #BFC9D8
+- #8796AA
+- #36CFFF
+- #176CA7
+- #39DFFF
+- #087EBD
+- #3156A8
+- #B9F4FF
+
+The main body must remain white.
+
+### 3. TIGER STRIPES
+
+Create separate geometric or textured stripe elements.
+
+Distribute the stripes across:
+- Head.
+- Forehead.
+- Cheeks.
+- Neck.
+- Shoulders.
+- Back.
+- Sides.
+- Front legs.
+- Rear legs.
+- Tail.
+
+Create two stripe categories:
+
+**Silver Stripes**
+Metallic silver-gray appearance.
+
+**Celestial Blue Stripes**
+Bright cyan-blue emission.
+
+The blue stripes must be independently controllable.
+
+The stripes must follow the body deformation and remain aligned during animation.
+
+Avoid stripes floating above the fur.
+
+### 4. HEAD AND FACE
+
+Create:
+
+- Head_Main
+- Ear_L
+- Ear_R
+- Eye_L
+- Eye_R
+- Muzzle
+- Nose
+- Whiskers
+- Jaw_Upper
+- Jaw_Lower
+- Fang_L
+- Fang_R
+- Teeth
+
+The eyes must have separate emission materials.
+
+The jaw must be articulated to support opening and closing during the idle roar and attack.
+
+### 5. LUMINOUS MOUTH
+
+Create a separate inner-mouth mesh.
+
+The inside of the mouth must be dark electric blue with a bright cyan energy core.
+
+When the mouth opens, it must emit blue light.
+
+Use separate materials for:
+- Mouth_Interior
+- Tongue
+- Teeth
+- Cosmic_Mouth_Glow
+
+The mouth glow must be controllable independently.
+
+The jaw movement must work without distorting the teeth.
+
+### 6. LEGS AND PAWS
+
+Create four articulated feline legs.
+
+Each leg must include:
+- Upper leg.
+- Elbow or knee joint.
+- Lower leg.
+- Wrist or ankle.
+- Paw.
+- Individual toes.
+- Claws.
+
+Create a separate attachment point on each paw:
+
+- Cosmic_Paw_FL
+- Cosmic_Paw_FR
+- Cosmic_Paw_BL
+- Cosmic_Paw_BR
+
+These attachment points will generate cosmic particles whenever the paws touch invisible surfaces during floating locomotion.
+
+### 7. TAIL
+
+Create an articulated long feline tail.
+
+Use several connected sections:
+
+- Tail_Base
+- Tail_01
+- Tail_02
+- Tail_03
+- Tail_Tip
+
+The tail must have white fur and silver-blue stripes.
+
+It should support natural secondary motion.
+
+### 8. COSMIC AURA SYSTEM
+
+This is the most important visual effect of Baihu.
+
+Create a completely separate cosmic aura system surrounding the character.
+
+Do not merge the aura with the main body.
+
+Organize it into:
+
+**COSMIC SMOKE**
+- Cosmic_Smoke_Head
+- Cosmic_Smoke_Chest
+- Cosmic_Smoke_Back
+- Cosmic_Smoke_Left
+- Cosmic_Smoke_Right
+- Cosmic_Smoke_Tail
+
+**NEBULA EFFECTS**
+- Nebula_01
+- Nebula_02
+- Nebula_03
+- Nebula_04
+
+**STAR PARTICLES**
+- Cosmic_Stars
+- Cosmic_Dust
+- Cosmic_Sparkles
+- Galaxy_Fragments
+
+**ENERGY DETAILS**
+- Cosmic_Energy_Head
+- Cosmic_Energy_Paws
+- Cosmic_Energy_Tail
+
+The smoke must appear to flow around the entire character.
+
+Use flowing curved geometry, layered transparent effects or Roblox-compatible particle effects.
+
+The smoke must contain blue and white gradients.
+
+Create visible star clusters and galaxy-like patterns within selected smoke elements.
+
+The effect must feel like a small moving universe surrounding the tiger.
+
+### 9. ARMATURE AND RIGGING
+
+Create one unified character armature.
+
+**CORE**
+- Root
+- Hips
+- Spine
+- Chest
+- Neck
+- Head
+
+**FRONT LEFT LEG**
+- Shoulder_FL
+- UpperLeg_FL
+- LowerLeg_FL
+- Paw_FL
+
+**FRONT RIGHT LEG**
+- Shoulder_FR
+- UpperLeg_FR
+- LowerLeg_FR
+- Paw_FR
+
+**BACK LEFT LEG**
+- UpperLeg_BL
+- Knee_BL
+- LowerLeg_BL
+- Paw_BL
+
+**BACK RIGHT LEG**
+- UpperLeg_BR
+- Knee_BR
+- LowerLeg_BR
+- Paw_BR
+
+**TAIL**
+- Tail_Base
+- Tail_01
+- Tail_02
+- Tail_03
+- Tail_Tip
+
+**FACE**
+- Jaw_Control
+- Mouth_Control
+
+The cosmic aura must follow the body through attachments or independent controls.
+
+### 10. ROBLOX ORGANIZATION
+
+Create collections:
+
+Baihu_Root
+- Body
+- Head
+- Face
+- Jaw
+- Teeth
+- Eyes
+- Silver_Stripes
+- Blue_Stripes
+- Front_Legs
+- Back_Legs
+- Paws
+- Claws
+- Tail
+- Cosmic_Smoke
+- Nebula_Effects
+- Star_Particles
+- Cosmic_Energy
+- Effect_Attachments
+- Armature
+
+### 11. ROBLOX OPTIMIZATION
+
+Use:
+- Optimized feline geometry.
+- Separate articulated limbs.
+- Reusable materials.
+- Emission-compatible eye and stripe materials.
+- Lightweight particle systems.
+- Independent cosmic effects.
+- Optimized mesh complexity.
+
+Do not rely on Blender-only volumetric shaders or simulations.
+
+Prepare the cosmic smoke and galaxy particles for Roblox Studio using compatible particle systems and geometry.
+
+### 12. VALIDATION
+
+Verify:
+- White tiger anatomy.
+- Silver stripes.
+- Glowing blue stripes.
+- Bright blue eyes.
+- Blue luminous mouth.
+- Articulated jaw.
+- Four functional legs.
+- Four paws with individual claws.
+- Articulated tail.
+- Independent cosmic smoke.
+- Galaxy and star elements.
+- Paw particle attachment points.
+- Unified armature.
+
+### FINAL OUTPUT
+
+Produce:
+
+1. Complete Blender project (.blend).
+2. Rigged Baihu character.
+3. Separate cosmic aura assets.
+4. Separate galaxy and star particle assets.
+5. Materials and textures.
+6. Roblox-compatible FBX export.
+7. Front, side, back and hero renders.
+8. Animation-ready unified armature.
+9. Roblox implementation instructions.
+
+Do not claim successful exports or tests unless they were actually performed.

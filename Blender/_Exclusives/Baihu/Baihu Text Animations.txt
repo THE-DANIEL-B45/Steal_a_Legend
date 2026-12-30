@@ -1,0 +1,461 @@
+# BAIHU — COMPLETE ANIMATION BUILDER
+## CELESTIAL WHITE TIGER — BLENDER
+
+### GOAL
+
+Using the existing rigged BAIHU model, create THREE complete animations in one Blender project.
+
+All animations must use the same character, armature, geometry, materials, tiger stripes, paws, claws, tail and cosmic aura.
+
+Baihu is a celestial white tiger that moves through the air as if walking on invisible cosmic surfaces.
+
+His animations must communicate majesty, supernatural power and celestial elegance.
+
+Create all three animations in one production task.
+
+---
+
+# ANIMATION 01 — IDLE: CELESTIAL ROAR
+
+**ANIMATION NAME:** Baihu_Idle
+
+**LOOP:** YES — seamless infinite loop.
+
+### PURPOSE
+
+Baihu stands majestically with all four paws touching the ground.
+
+He looks around calmly.
+
+His universal cosmic smoke continuously flows around his body.
+
+After a brief moment, he lowers his body, raises his head and releases a powerful celestial roar.
+
+A magical blue energy effect emerges from his mouth.
+
+He then closes his mouth and returns to his initial standing position.
+
+### INITIAL POSE
+
+- Four paws firmly on the ground.
+- Head facing forward.
+- Mouth closed.
+- Ears naturally positioned.
+- Tail gently curved.
+- Body relaxed but alert.
+
+### MOVEMENT SEQUENCE
+
+**PHASE 1 — LOOKING AROUND**
+
+Baihu slowly turns his head toward the left.
+
+He pauses briefly.
+
+Then he looks toward the right.
+
+His eyes emit a subtle cyan glow.
+
+His tail moves gently.
+
+The cosmic smoke continues flowing around the body.
+
+**PHASE 2 — LOWERING THE BODY**
+
+Baihu slightly bends all four legs.
+
+The shoulders and chest move downward.
+
+The head lowers slightly.
+
+The body adopts a subtle crouching posture.
+
+**PHASE 3 — CELESTIAL ROAR**
+
+Baihu raises his head.
+
+His jaw opens.
+
+The mouth interior becomes intensely illuminated with bright blue energy.
+
+He performs a powerful tiger roar.
+
+At the moment of the roar, create a visible magical sound-wave effect.
+
+IMPORTANT: Create a stylized visual representation of the roar, not literal text or comic-book lettering.
+
+The visual effect should resemble expanding blue cosmic rings mixed with luminous particles.
+
+The effect emerges from the mouth and expands forward.
+
+Add:
+- Blue-white energy waves.
+- Small stars.
+- Cosmic dust.
+- Tiny galaxy-like fragments.
+- Brief cyan flashes.
+
+**PHASE 4 — RECOVERY**
+
+Baihu gradually closes his mouth.
+
+His head lowers naturally.
+
+The legs return to their original position.
+
+The cosmic aura continues flowing.
+
+**PHASE 5 — RETURN TO INITIAL POSE**
+
+Baihu returns to the exact initial standing pose.
+
+His head faces forward.
+
+His mouth is closed.
+
+All four paws remain firmly on the ground.
+
+### COSMIC AURA ANIMATION
+
+The cosmic smoke must remain active throughout the entire idle animation.
+
+Animate:
+- Nebulas flowing around the shoulders.
+- Blue and white smoke wrapping around the torso.
+- Tiny stars drifting through the aura.
+- Galaxy fragments rotating slowly.
+- Subtle energy pulses along the tiger stripes.
+- Small blue particles floating around the paws.
+
+The aura must feel like a living universe surrounding Baihu.
+
+### LOOP REQUIREMENTS
+
+The final pose must match the initial pose.
+
+The roar effect must finish before the loop restarts.
+
+The cosmic smoke must remain continuous.
+
+The animation must loop infinitely without abrupt transitions.
+
+---
+
+# ANIMATION 02 — COSMIC FLOATING MOVEMENT
+
+**ANIMATION NAME:** Baihu_Run
+
+**LOOP:** YES — seamless infinite loop.
+
+### PURPOSE
+
+Baihu does not run or walk normally.
+
+He moves through the air by performing continuous supernatural jumps.
+
+Imagine that invisible cosmic platforms exist beneath his paws.
+
+He jumps from one invisible surface to another.
+
+Each time a paw touches the air, a magical burst of blue cosmic dust emerges from the contact point.
+
+The character should appear to float through the universe while moving forward.
+
+IMPORTANT: The character must remain airborne throughout the movement animation.
+
+Do not create a normal terrestrial running cycle.
+
+### INITIAL FLIGHT POSE
+
+- Body slightly elevated.
+- Torso facing forward.
+- Head directed toward movement.
+- All four paws positioned naturally.
+- Legs slightly bent.
+- Tail floating behind the body.
+
+### MOVEMENT SEQUENCE
+
+**PHASE 1 — COSMIC LEAP**
+
+Baihu bends his four legs slightly.
+
+The body compresses.
+
+He performs a forward and upward leap.
+
+All four paws leave the ground.
+
+The body moves forward through the air.
+
+**PHASE 2 — AIRBORNE MOVEMENT**
+
+Baihu remains floating.
+
+The legs move in an alternating feline bounding pattern.
+
+The front paws extend slightly forward.
+
+The rear paws follow the body.
+
+The torso remains stable.
+
+The tail floats naturally behind him.
+
+**PHASE 3 — INVISIBLE COSMIC CONTACT**
+
+This is the most important feature.
+
+Each time one of Baihu's paws reaches the position of an invisible platform, create a small cosmic impact effect.
+
+The paw should appear to briefly touch an invisible surface.
+
+At each contact, generate:
+
+- A circular cyan energy ripple.
+- Blue cosmic dust.
+- Tiny luminous stars.
+- Small nebula particles.
+- A brief magical sparkle burst.
+
+The effect should appear directly beneath the contacting paw.
+
+The invisible platform itself must NOT be visible.
+
+The character must look as if he is stepping on empty air.
+
+**PHASE 4 — NEXT LEAP**
+
+The paw pushes away from the invisible cosmic surface.
+
+The body moves forward and slightly upward.
+
+The remaining legs follow.
+
+Baihu continues the floating bounding cycle.
+
+Repeat the sequence continuously.
+
+### BODY AND TAIL
+
+The torso should respond subtly to each leap.
+
+The head remains stable and directed forward.
+
+The tail follows with smooth secondary movement.
+
+The shoulders and hips must move naturally.
+
+Avoid excessive body bouncing.
+
+### COSMIC TRAIL
+
+Create a beautiful cosmic trail behind Baihu.
+
+Include:
+- Blue-white smoke.
+- Tiny stars.
+- Galaxy dust.
+- Nebula fragments.
+- Luminous particles.
+- Short fading energy trails.
+
+The trail must follow the character's movement direction.
+
+The particles must fade gradually.
+
+### LOOP REQUIREMENTS
+
+The floating leap cycle must be seamless.
+
+The character must return to the initial flight position.
+
+The paw contacts must be distributed consistently throughout the loop.
+
+The cosmic trail must support infinite playback.
+
+---
+
+# ANIMATION 03 — CELESTIAL ROAR ATTACK
+
+**ANIMATION NAME:** Baihu_Attack
+
+**LOOP:** NO.
+
+**MAXIMUM DURATION:** 0.75 SECONDS.
+
+### PURPOSE
+
+Baihu attacks by opening his mouth and releasing an intense explosion of blue celestial energy.
+
+The attack is based on his supernatural roar.
+
+IMPORTANT: The attack must be performed while Baihu remains in his normal stance or floating movement posture.
+
+Do not make him perform a physical claw attack.
+
+The main attack comes directly from the mouth.
+
+### MOVEMENT SEQUENCE
+
+**PHASE 1 — PREPARATION**
+
+Baihu slightly inclines his head and upper body forward.
+
+His eyes become brighter.
+
+His mouth begins opening.
+
+A strong blue light appears inside his mouth.
+
+Small cosmic particles gather around his muzzle.
+
+**PHASE 2 — COSMIC RELEASE**
+
+Baihu opens his mouth completely.
+
+A powerful burst of blue cosmic particles emerges.
+
+The attack should resemble an explosive stream of magical celestial dust.
+
+Create:
+- Bright cyan particles.
+- Blue-white stars.
+- Glowing cosmic dust.
+- Tiny nebula fragments.
+- Small luminous energy streaks.
+- A subtle expanding energy wave.
+
+The particles must travel forward toward the target.
+
+The effect should look like a concentrated cosmic roar, not an ordinary fireball.
+
+**PHASE 3 — ENERGY EXPANSION**
+
+The emitted particles spread slightly outward.
+
+Some particles form a small expanding nebula-like cloud.
+
+Add a brief bright cyan flash at the initial release.
+
+The mouth remains visibly illuminated during the release.
+
+**PHASE 4 — RECOVERY**
+
+Baihu closes his mouth.
+
+The head returns to its original orientation.
+
+The mouth glow gradually fades.
+
+The body returns to its normal posture.
+
+The character transitions back into idle or floating movement.
+
+### TIMING
+
+The entire attack must never exceed 0.75 seconds.
+
+Use this timing:
+
+- Preparation: 0.15 seconds.
+- Cosmic particle release: 0.25 seconds.
+- Energy expansion: 0.15 seconds.
+- Recovery: 0.20 seconds.
+
+TOTAL: 0.75 SECONDS.
+
+The particles may continue traveling and fading after the animation finishes.
+
+The character animation itself must finish within 0.75 seconds.
+
+### ATTACK EFFECT DIRECTION
+
+The attack must originate from the center of the mouth.
+
+Create an attachment point:
+
+Cosmic_Mouth_Attachment
+
+The particles must travel in the direction Baihu is facing.
+
+Do not emit the attack from the eyes, chest or paws.
+
+---
+
+# GLOBAL ANIMATION REQUIREMENTS
+
+### COSMIC AURA SYSTEM
+
+The cosmic aura must remain a defining characteristic of Baihu.
+
+Create independent effects for:
+- Universal smoke.
+- Blue nebulas.
+- White cosmic mist.
+- Galaxy fragments.
+- Star particles.
+- Cosmic dust.
+- Paw contact effects.
+- Mouth attack particles.
+- Celestial roar energy waves.
+
+The smoke must flow continuously around the body.
+
+It must never completely hide the tiger.
+
+### EYES AND STRIPES
+
+The eyes must remain luminous.
+
+The blue stripes should have subtle emission.
+
+During the roar and attack, the stripes can temporarily increase in brightness.
+
+The silver stripes must remain visible and metallic.
+
+### ROBLOX IMPLEMENTATION
+
+Prepare the cosmic effects for Roblox Studio.
+
+Provide implementation instructions for:
+- ParticleEmitters.
+- Attachments.
+- Trails.
+- Beams.
+- Cosmic paw impacts.
+- Nebula particles.
+- Mouth attack effects.
+- Energy rings.
+
+Do not rely on Blender-only volumetric shaders or simulations.
+
+### FINAL OUTPUT
+
+Create all three animations in the same Blender project.
+
+Export:
+
+1. Baihu_Idle — looping.
+2. Baihu_Run — looping.
+3. Baihu_Attack — non-looping, maximum 0.75 seconds.
+
+All animations must use the same armature.
+
+Provide animation previews and Roblox implementation instructions.
+
+Verify:
+- Correct feline anatomy.
+- Four articulated paws.
+- Idle head movement.
+- Correct lowering and raising of the body.
+- Jaw opening and closing.
+- Cosmic roar effect.
+- Continuous floating leaps.
+- Invisible paw contact effects.
+- Cosmic trail.
+- Mouth-originated attack particles.
+- Seamless idle and movement loops.
+- Attack duration within 0.75 seconds.
+
+Do not claim successful exports or tests unless they were actually performed.
