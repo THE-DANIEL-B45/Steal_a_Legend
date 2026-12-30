@@ -67,7 +67,7 @@ local function addMedal(parent: Instance, frame: CFrame, place: number, metal: P
 	label.Font = Enum.Font.GothamBlack
 	label.TextScaled = true
 	label.TextColor3 = metal.dark:Lerp(Color3.new(), 0.35)
-	label.Text = `{place}º`
+	label.Text = `#{place}`
 	label.Parent = gui
 end
 

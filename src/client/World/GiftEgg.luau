@@ -10,6 +10,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local EggLookConfig = require(Shared:WaitForChild("Config"):WaitForChild("EggLookConfig"))
 local Format = require(Shared:WaitForChild("Format"))
 local Formulas = require(Shared:WaitForChild("Formulas"))
+local Label = require(Shared:WaitForChild("Label"))
 local GiftConfig = require(Shared.Config:WaitForChild("GiftConfig"))
 local NameTagConfig = require(Shared.Config:WaitForChild("NameTagConfig"))
 local TextStyle = require(Shared:WaitForChild("TextStyle"))
@@ -72,8 +73,8 @@ local function getPrompt(pad: BasePart, height: number): ProximityPrompt
 		prompt:Destroy()
 	end
 	local new = Instance.new("ProximityPrompt")
-	new.ActionText = "Pegar ovo"
-	new.ObjectText = `Ovo {GiftConfig.rarity}`
+	new.ActionText = "Grab egg"
+	new.ObjectText = Label.egg(GiftConfig.rarity)
 	new.MaxActivationDistance = GiftConfig.distance
 	new.RequiresLineOfSight = false
 	new.Enabled = false

@@ -22,7 +22,7 @@ local AMBER = rgb(255, 180, 70)
 local HEIGHT = 11 -- do chão ao centro da lanterna
 local DEPTH = 16 -- quanto fica enterrado antes de brotar
 local RISE_SECONDS = 1
-local TEXT = "RECARREGUE A\nLANTERNA AQUI!"
+local TEXT = "REFILL YOUR\nLANTERN HERE!"
 local ICON = "rbxassetid://132160586991855" -- fogo
 -- Círculo de luz no chão, do tamanho da área que protege.
 local SEGMENTS = 36

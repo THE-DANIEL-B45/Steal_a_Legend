@@ -7,6 +7,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local EggConfig = require(Shared.Config.EggConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
+local Label = require(Shared.Label)
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 local Types = require(Shared.Types)
 
@@ -66,15 +67,15 @@ function EggCard.create(parent: Instance): Card
 			corner = 9,
 			outline = 3,
 		})
-		MenuKit.text(plate, rarity.id, { size = Vector2.new(CHIP.X - 8, 24), at = Vector2.new(4, 4), max = 21 })
+		MenuKit.text(plate, Label.of(rarity.id), { size = Vector2.new(CHIP.X - 8, 24), at = Vector2.new(4, 4), max = 21 })
 		local percent = MenuKit.text(plate, "", { name = "Percent", size = Vector2.new(CHIP.X - 8, 32), at = Vector2.new(4, 27), max = 28 })
 		chips[rarity.id] = { plate = plate, percent = percent }
 	end
 
 	local function show(egg: Types.Egg, seconds: number)
-		title.Text = `Ovo {egg.rarity}`
+		title.Text = Label.egg(egg.rarity)
 		title.TextColor3 = NameTagConfig.rarities[egg.rarity][1]
-		time.Text = `Abre em {Format.duration(seconds)}`
+		time.Text = `Opens in {Format.duration(seconds)}`
 		local odds = Formulas.eggOdds(egg)
 		for _, chip in chips do
 			chip.plate.Visible = false

@@ -66,7 +66,7 @@ local function createBat(level: number): Tool
 	local look = LOOKS[level]
 	local tool = Instance.new("Tool")
 	tool.Name = CombatConfig.bats[level].name
-	tool.ToolTip = "Clique: bate. Botão direito: defende. Só no corredor"
+	tool.ToolTip = "Click: hit. Right button: parry. Corridor only"
 	tool.CanBeDropped = false
 	tool:SetAttribute("IsBat", true)
 	tool:SetAttribute("Cooldown", CombatConfig.bats[level].cooldownSeconds) -- client/UI/BatBar

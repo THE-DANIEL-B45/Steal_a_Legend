@@ -134,7 +134,7 @@ Hud.start({
 	{ text = Rebirth.title, icon = Icons.rebirth, open = Rebirth.open },
 	{ text = playtime.title, icon = Icons.playtime, open = playtime.open },
 	{ text = Store.title, icon = Icons.store, open = Store.open },
-	{ text = "Criaturas", icon = Icons.creatures, open = Creatures.open },
+	{ text = "Creatures", icon = Icons.creatures, open = Creatures.open },
 	{ text = daily.title, icon = Icons.daily, open = daily.open },
 	{ text = Index.title, icon = Icons.index, open = Index.open },
 })

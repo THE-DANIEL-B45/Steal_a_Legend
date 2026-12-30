@@ -11,6 +11,7 @@ local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local FusionShowConfig = require(Shared.Config:WaitForChild("FusionShowConfig"))
 local ItemText = require(Shared.ItemText)
+local Label = require(Shared:WaitForChild("Label"))
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 local TextStyle = require(Shared:WaitForChild("TextStyle"))
 local Types = require(Shared.Types)
@@ -87,7 +88,7 @@ local function newTile(parent: Instance, creature: Types.Creature, pixels: numbe
 	itemTile(holder, creature, pixels)
 	local modifier = NameTagConfig.modifiers[creature.modifier]
 	if modifier then
-		MenuKit.sticker(holder, creature.modifier, {
+		MenuKit.sticker(holder, Label.of(creature.modifier), {
 			size = Vector2.new(132, 40),
 			at = Vector2.new(-26, -14),
 			theme = modifier.colors,
@@ -209,7 +210,7 @@ local function countChance(label: TextLabel, scale: UIScale, result: Types.Creat
 		scale.Scale = math.max(0.8 + 0.2 * progress, scale.Scale - 0.02)
 		if value ~= shown then
 			shown = value
-			label.Text = `1 em {Format.odds(value)}`
+			label.Text = `1 in {Format.odds(value)}`
 			scale.Scale = 0.88 + 0.22 * progress
 			GameSounds.play("hatchCount", progress)
 		end

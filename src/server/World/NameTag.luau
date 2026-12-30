@@ -10,6 +10,7 @@ local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
+local Label = require(Shared.Label)
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local TextStyle = require(Shared.TextStyle)
@@ -88,7 +89,7 @@ end
 
 local function eggLines(rarity: string, modifier: string): { Line }
 	local lines = modifierLines(modifier)
-	table.insert(lines, nameLine(`Ovo {rarity}`, rarity))
+	table.insert(lines, nameLine(Label.egg(rarity), rarity))
 	return lines
 end
 
@@ -170,7 +171,7 @@ function NameTag.setReady(model: Model, rarity: string, modifier: string)
 	local lines = eggLines(rarity, modifier)
 	table.insert(lines, {
 		name = "Ready",
-		text = "Pronto!",
+		text = "Ready!",
 		colors = NameTagConfig.ready,
 		height = NameTagConfig.readyHeight,
 	})

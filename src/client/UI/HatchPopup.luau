@@ -7,6 +7,7 @@ local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
+local Label = require(Shared.Label)
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 local Types = require(Shared.Types)
 
@@ -45,7 +46,7 @@ local function addChips(card: Frame, top: number, chips: { Chip })
 end
 
 function HatchPopup.start()
-	window = Kit.window("Nova criatura!", { maxSize = SIZE, icon = Icons.creatures, theme = "orange", drawn = true })
+	window = Kit.window("New creature!", { maxSize = SIZE, icon = Icons.creatures, theme = "orange", drawn = true })
 end
 
 function HatchPopup.show(creature: Types.Creature, isNew: boolean)
@@ -79,15 +80,15 @@ function HatchPopup.show(creature: Types.Creature, isNew: boolean)
 		colors = MenuFx.flow.gold,
 	})
 	if isNew then
-		MenuKit.sticker(card, "NOVA!", { size = Vector2.new(120, 46), at = Vector2.new(CARD.X - 112, 14), theme = "pink" })
+		MenuKit.sticker(card, "NEW!", { size = Vector2.new(120, 46), at = Vector2.new(CARD.X - 112, 14), theme = "pink" })
 	end
 
 	local kinds: { Chip } = {
-		{ text = rarity, theme = theme },
-		{ text = creature.quality, theme = NameTagConfig.qualities[creature.quality] },
+		{ text = Label.of(rarity), theme = theme },
+		{ text = Label.of(creature.quality), theme = NameTagConfig.qualities[creature.quality] },
 	}
 	if creature.modifier ~= NO_MODIFIER then
-		table.insert(kinds, { text = creature.modifier, theme = NameTagConfig.modifiers[creature.modifier].colors })
+		table.insert(kinds, { text = Label.of(creature.modifier), theme = NameTagConfig.modifiers[creature.modifier].colors })
 	end
 	local top = CARD.Y - 2 * (CHIP_HEIGHT + GAP)
 	addChips(card, top, kinds)
@@ -101,7 +102,7 @@ function HatchPopup.show(creature: Types.Creature, isNew: boolean)
 		size = Vector2.new(CARD.X, 74),
 		at = Vector2.new(EDGE, CARD.Y + 24),
 		theme = "green",
-		text = "CONTINUAR",
+		text = "CONTINUE",
 		max = 40,
 		onActivated = window.close,
 	})

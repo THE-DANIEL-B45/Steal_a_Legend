@@ -54,7 +54,7 @@ local function apply(step: string, target: Vector3?)
 		else { icon = ICONS[step], text = TutorialConfig.texts[step], note = `{number}/{#TutorialConfig.order}` })
 	TutorialTrail.set(target, step == "escape" or step == "recover")
 	if done then
-		Toast.show("Tutorial concluído! Agora é com você.", "done")
+		Toast.show("Tutorial complete! It's up to you now.", "done")
 	end
 end
 

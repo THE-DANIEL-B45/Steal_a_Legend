@@ -18,35 +18,35 @@ export type Notice = {
 
 local notices: { [string]: Notice } = {
 	fury = {
-		title = "FÚRIA DOS DEUSES!",
+		title = "WRATH OF THE GODS!",
 		icon = "rbxassetid://103129368324258",
 		colors = { rgb(90, 130, 255), rgb(60, 45, 170) },
 		flash = rgb(215, 230, 255),
-		effect = "+1 RARIDADE",
+		effect = "+1 RARITY",
 		eggs = { { rgb(175, 182, 200), rgb(110, 116, 138) }, { rgb(120, 230, 110), rgb(35, 160, 75) } },
 		sparkles = false,
-		danger = "Desvie dos raios!",
+		danger = "Dodge the lightning!",
 		dangerIcon = "rbxassetid://127328968787687",
-		reminder = "Ovos com +1 raridade!",
+		reminder = "Eggs with +1 rarity!",
 	},
 	eclipse = {
 		title = "ECLIPSE!",
 		icon = "rbxassetid://103037150363045",
 		colors = { rgb(185, 45, 85), rgb(50, 15, 65) },
 		flash = rgb(120, 10, 40),
-		effect = "+1 MODIFICADOR",
+		effect = "+1 MODIFIER",
 		eggs = { { rgb(175, 182, 200), rgb(110, 116, 138) }, { rgb(255, 130, 240), rgb(165, 90, 255), rgb(90, 150, 255) } },
 		sparkles = true,
-		danger = "Não deixe o óleo da sua lanterna acabar!",
+		danger = "Don't let your lantern run out of oil!",
 		dangerIcon = "rbxassetid://132160586991855",
-		reminder = "Ovos com +1 modificador!",
+		reminder = "Eggs with +1 modifier!",
 	},
 }
 
 return table.freeze({
 	notices = notices,
-	hurry = "Pegue enquanto dá tempo!", -- porque no fim os ovos voltam ao que eram
-	ended = "Todos os ovos voltaram ao normal!",
+	hurry = "Grab them while you can!", -- porque no fim os ovos voltam ao que eram
+	ended = "All eggs are back to normal!",
 	endedSeconds = 6,
 	stepSeconds = 0.15, -- entre a chegada de um cartão e a do próximo
 	readSeconds = 2, -- na tela, depois que o último chegou. Pedido do dono: curto, para não tapar o jogo

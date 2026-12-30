@@ -57,7 +57,7 @@ local function setSign(partName: string, title: string, details: string, price: 
 	local sign = signs[partName]
 	sign.title.Text = title
 	Translate.set(sign.details, details)
-	sign.button.Text = if price then `${Format.number(price)}` else "Máximo"
+	sign.button.Text = if price then `${Format.number(price)}` else "Max"
 	sign.button.Active = price ~= nil
 	sign.button.BackgroundColor3 = if price and money >= price then Kit.colors.buy else Kit.colors.disabled
 end
@@ -71,7 +71,7 @@ function UpgradeSigns.update(state: Types.PlayerState)
 	local slots = Formulas.nextSlotUpgrade(state.slotCount)
 	setSign(
 		"TempleSign",
-		"Templo",
+		"Temple",
 		(if slots then `{state.slotCount} → {slots.slots} slots` else `{state.slotCount} slots`)
 			.. (if state.extraSlots > 0 then ` (+{state.extraSlots})` else ""),
 		slots and slots.price,
@@ -83,7 +83,7 @@ function UpgradeSigns.update(state: Types.PlayerState)
 	local nextLevel = SpeedConfig.treadmillLevels[level + 1]
 	setSign(
 		"TreadmillSign",
-		`Esteira nível {level}`,
+		`Treadmill level {level}`,
 		(if nextLevel then `+{gain} → +{nextLevel.gainPerSecond * multiplier} /s` else `+{gain} /s`)
 			.. (if state.passes.vip then "\nVIP: +20%" else ""),
 		nextLevel and nextLevel.price,

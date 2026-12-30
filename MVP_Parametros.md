@@ -666,6 +666,7 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Espera: Fúria / Eclipse | 20 / 20 min (eram 5) | Playtest, pedido do dono (29/12/2026) |
+| Eclipse | fora do sorteio (`enabled = false`), pela classificação indicativa; só a Fúria acontece, a cada 20 min | Pedido do dono (30/12/2026) |
 | Medusa Colossal | fora do sorteio (`enabled = false`), até ficar pronta; a espera dela é de 15 min | Pedido do dono (29/12/2026) |
 | Duração da Fúria e do Eclipse | 90 s (eram 60) | Playtest, pedido do dono (29/12/2026) |
 | Raios | um por vez em cada região, a cada 0,5 a 1,8 s, com aviso de 1,5 s | Provisório |
@@ -910,7 +911,8 @@ Trilha de setinhas (`TutorialTrailConfig`), pedida pelo dono em 29/12/2026. Medi
 | Passada do Minotauro (`GuardianView`) | Ritmo da artista a 24 studs/s correndo e a 30 na investida, de 0,8x a 1,7x | [TESTAR] |
 | Preparo da investida do Minotauro | A animação de 1,83 s toca em 1 s, o tempo do aviso (`warningSeconds`) | O aviso não mudou |
 | Chifrada do Minotauro (`HornGore`) e poeira dos cascos | Anel laranja e poeira na ponta dos chifres; poeira na investida e ao raspar o chão | [TESTAR] Os efeitos são nossos |
-| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8; Cervo Celestial 1,4; Sátiro e Quimera 0,9; Harpia 0,4; Cérbero 1,6; Hidra 2,8; Medusa 0,8; Hipocampo 2,4; Sereia 0,9; Megalodon 2; Tritão 2,4; Dragão Aquático 4,5; Leviatã 2,9; Tanuki 2; Kappa 3; Tengu 0,6; Yuki-onna 2,2; Kirin 1,6; Dragão Oriental 3 | [TESTAR] Para o golpe não sair dentro do caixote |
+| Tamanho da criatura que segue o jogador (`FollowerConfig.scale`) | 0,8 do tamanho no slot (era 0,6); a distância do ataque cresce junto | Testadores, pedido do dono (30/12/2026) [TESTAR] |
+| Distância extra ao atacar (`attackGap`), medida com a escala 0,6 | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8; Cervo Celestial 1,4; Sátiro e Quimera 0,9; Harpia 0,4; Cérbero 1,6; Hidra 2,8; Medusa 0,8; Hipocampo 2,4; Sereia 0,9; Megalodon 2; Tritão 2,4; Dragão Aquático 4,5; Leviatã 2,9; Tanuki 2; Kappa 3; Tengu 0,6; Yuki-onna 2,2; Kirin 1,6; Dragão Oriental 3 | [TESTAR] Para o golpe não sair dentro do caixote |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 

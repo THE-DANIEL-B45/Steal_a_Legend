@@ -16,6 +16,7 @@ local TutorialConfig = require(Shared.Config.TutorialConfig)
 local Types = require(Shared.Types)
 local WorldConfig = require(Shared.Config.WorldConfig)
 local Formulas = require(Shared.Formulas)
+local Label = require(Shared.Label)
 local Remotes = require(Shared.Remotes)
 local Contracts = require(script.Parent.Parent.Contracts)
 local NameTag = require(script.Parent.Parent.World.NameTag)
@@ -137,11 +138,11 @@ local function pickUp(player: Player, egg: Egg)
 		return
 	end
 	if EggService.isCarrying(player) then
-		notify(player, "Você já está carregando um ovo.")
+		notify(player, "You're already carrying an egg.")
 		return
 	end
 	if not services.TempleService.hasInventorySpace(player) then
-		notify(player, "Seu inventário está cheio.")
+		notify(player, "Your inventory is full.")
 		return
 	end
 
@@ -176,8 +177,8 @@ local function showOnGround(egg: Egg, cframe: CFrame): (Model, number)
 	local textTop = NameTag.addToEgg(model, egg.rarity, egg.modifier)
 
 	local prompt = Instance.new("ProximityPrompt")
-	prompt.ActionText = "Pegar ovo"
-	prompt.ObjectText = `Ovo {egg.rarity}`
+	prompt.ActionText = "Grab egg"
+	prompt.ObjectText = Label.egg(egg.rarity)
 	prompt.MaxActivationDistance = EggConfig.pickupDistance
 	prompt.HoldDuration = EggConfig.pickupHoldSeconds
 	prompt.RequiresLineOfSight = false
@@ -304,7 +305,7 @@ local function deliver(nest: Nest, egg: Egg, player: Player)
 	if not services.TempleService.addEgg(player, egg.regionId, egg.rarity, egg.modifier, false, egg.reservedFor ~= nil) then
 		nest.egg = egg
 		putInNest(nest, egg)
-		notify(player, "Não foi possível guardar o ovo. Ele voltou ao ninho.")
+		notify(player, "Couldn't store the egg. It went back to the nest.")
 	else
 		clearReserved(player)
 		services.TradeService.regionReached(player, egg.regionId)

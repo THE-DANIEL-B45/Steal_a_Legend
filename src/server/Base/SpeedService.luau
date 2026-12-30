@@ -94,11 +94,11 @@ end
 local function buyTreadmill(player: Player): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
-		return { ok = false, message = "Seu progresso ainda está carregando." }
+		return { ok = false, message = "Your progress is still loading." }
 	end
 	local nextLevel = SpeedConfig.treadmillLevels[data.treadmillLevel + 1]
 	if not nextLevel then
-		return { ok = false, message = "Sua esteira já está no nível máximo." }
+		return { ok = false, message = "Your treadmill is already at max level." }
 	end
 	if not services.EconomyService.trySpend(player, nextLevel.price) then
 		return { ok = false, missing = { kind = "money", amount = nextLevel.price - data.money } }

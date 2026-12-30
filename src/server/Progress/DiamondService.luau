@@ -85,8 +85,8 @@ function DiamondService.collect(player: Player)
 	if data and amount > 0 then
 		data.pendingDiamonds = 0
 		DiamondService.add(player, amount)
-		local word = if amount == 1 then "diamante" else "diamantes"
-		Remotes.event("Notify"):FireClient(player, `Você coletou {amount} {word}!`, "diamonds")
+		local word = if amount == 1 then "diamond" else "diamonds"
+		Remotes.event("Notify"):FireClient(player, `You collected {amount} {word}!`, "diamonds")
 	end
 end
 

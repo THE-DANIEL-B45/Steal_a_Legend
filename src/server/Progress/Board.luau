@@ -93,7 +93,7 @@ local function newRow(gui: Instance, place: number, width: number, height: numbe
 		UDim.new(0.5, 0),
 		if metal then metal.dark else rgb(40, 52, 105)
 	)
-	newText(medal, 4, height - 22, height - 32, WHITE, Enum.TextXAlignment.Center).Text = `{place}º`
+	newText(medal, 4, height - 22, height - 32, WHITE, Enum.TextXAlignment.Center).Text = `#{place}`
 	local photo = newImage(plate, "", height + 12, height - 10)
 	photo.BackgroundTransparency = 0.6
 	photo.BackgroundColor3 = Color3.new()

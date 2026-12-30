@@ -362,7 +362,7 @@ local function plead(stage: Stage)
 		})
 	end
 	for index, steps in DeerConfig.leaveSteps do
-		balloon(stage, if index == 1 then "Não vai embora!" else "Fica comigo!", 2.4, Vector2.new(6.4, 1.7), Vector3.new(-3, 7.6, 0))
+		balloon(stage, if index == 1 then "Don't go!" else "Stay with me!", 2.4, Vector2.new(6.4, 1.7), Vector3.new(-3, 7.6, 0))
 		walkTo(stage, getLanding() - Vector3.zAxis * steps, SECONDS.steps, beg)
 		-- Para e olha para trás.
 		deer.head, deer.headYaw = 4, 62
@@ -474,7 +474,7 @@ local function stay(stage: Stage)
 	local distance = 16.5 * math.max(1, 1.5 / aspect)
 	look(stage, Vector3.new(-1, 5, -distance), Vector3.new(-1.9, 5.6, 0), 3.5)
 	turnTo(stage, CFrame.Angles(0, -0.25, 0), 0.7)
-	banner(stage, "O CERVO CELESTIAL É SEU PARA SEMPRE!")
+	banner(stage, "THE CELESTIAL STAG IS YOURS FOREVER!")
 	GameSounds.play("rebirth")
 	EffectParts.burst(deer.getHead(), GREEN, 40, 10)
 	balloon(stage, "👍", SECONDS.thumbsUp, Vector2.new(2.1, 2.1), Vector3.new(2.3, 5.9, -1.2))

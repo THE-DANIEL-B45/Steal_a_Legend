@@ -25,14 +25,14 @@ local function check(player: Player, id: any): (Types.PlayerData?, AmuletConfig.
 	local data = services.DataService.get(player)
 	local amulet = if type(id) == "string" then byId[id] else nil
 	if not data then
-		return nil, nil, fail("Seu progresso ainda está carregando.")
+		return nil, nil, fail("Your progress is still loading.")
 	elseif not amulet then
-		return nil, nil, fail("Pedido inválido.")
+		return nil, nil, fail("Invalid request.")
 	elseif services.TutorialService.isActive(player) then
-		return nil, nil, fail("Termine o tutorial para usar amuletos.")
+		return nil, nil, fail("Finish the tutorial to use amulets.")
 	end
 	if not services.WorldService.isAtShop(player, "Amulet") then
-		return nil, nil, fail("Chegue mais perto da loja de amuletos.")
+		return nil, nil, fail("Get closer to the amulet shop.")
 	end
 	return data, amulet, { ok = true }
 end
@@ -43,7 +43,7 @@ local function buy(player: Player, id: any): Types.Result
 		return result
 	end
 	if data.amulets[amulet.id] then
-		return fail("Você já tem esse amuleto.")
+		return fail("You already have that amulet.")
 	end
 	if not services.DiamondService.trySpend(player, amulet.price) then
 		return { ok = false, missing = { kind = "diamonds", amount = amulet.price - data.diamonds } }
@@ -69,7 +69,7 @@ local function equip(player: Player, id: any): Types.Result
 		return result
 	end
 	if not data.amulets[amulet.id] then
-		return fail("Você ainda não tem esse amuleto.")
+		return fail("You don't have that amulet yet.")
 	end
 	local equipped = data.equippedAmulets[amulet.kind] == amulet.id
 	data.equippedAmulets[amulet.kind] = if equipped then nil else amulet.id

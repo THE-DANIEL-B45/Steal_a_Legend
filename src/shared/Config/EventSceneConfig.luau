@@ -12,8 +12,8 @@ return table.freeze({
 
 	-- O que o paredão mostra.
 	walls = {
-		fury = { text = "FÚRIA DOS DEUSES COMEÇANDO", pixels = 80, sky = { rgb(25, 20, 85), rgb(70, 60, 190), rgb(150, 170, 255) } },
-		eclipse = { text = "ECLIPSE ACONTECENDO", pixels = 100, sky = { rgb(15, 4, 20), rgb(80, 12, 45), rgb(185, 45, 60) } },
+		fury = { text = "WRATH OF THE GODS STARTING", pixels = 80, sky = { rgb(25, 20, 85), rgb(70, 60, 190), rgb(150, 170, 255) } },
+		eclipse = { text = "ECLIPSE HAPPENING", pixels = 100, sky = { rgb(15, 4, 20), rgb(80, 12, 45), rgb(185, 45, 60) } },
 	} :: { [string]: { text: string, pixels: number, sky: { Color3 } } },
 
 	-- Luz do mapa, da cena até o fim do evento: de noite, para os raios e as cores de néon brilharem.

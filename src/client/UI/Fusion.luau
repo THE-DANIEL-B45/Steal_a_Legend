@@ -7,6 +7,7 @@ local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
+local Label = require(Shared.Label)
 local EggConfig = require(Shared.Config.EggConfig)
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 local Types = require(Shared.Types)
@@ -31,8 +32,8 @@ type Mode = "fuse" | "polish"
 type Pair = { best: Types.Creature, worst: Types.Creature, result: Types.Creature, count: number, inTemple: number }
 
 local MODES: { { mode: Mode, text: string, icon: string } } = {
-	{ mode = "fuse", text = "Fundir", icon = MenuKit.icons.fusion },
-	{ mode = "polish", text = "Polir", icon = MenuKit.icons.star },
+	{ mode = "fuse", text = "Fuse", icon = MenuKit.icons.fusion },
+	{ mode = "polish", text = "Polish", icon = MenuKit.icons.star },
 }
 
 local Fusion = { window = {} :: Kit.Handle }
@@ -104,7 +105,7 @@ end
 -- Foto, qualidade e renda de uma das três criaturas da conta.
 local function drawCreature(plate: Frame, creature: Types.Creature, x: number, pixels: number)
 	itemTile(plate, creature, pixels, Vector2.new(x, 12 + (TILE_BIG - pixels) / 2))
-	MenuKit.text(plate, creature.quality, {
+	MenuKit.text(plate, Label.of(creature.quality), {
 		size = Vector2.new(pixels + 20, 26),
 		at = Vector2.new(x - 10, TILE_BIG + 14),
 		max = 22,
@@ -118,7 +119,7 @@ local function drawCreature(plate: Frame, creature: Types.Creature, x: number, p
 	})
 	local modifier = NameTagConfig.modifiers[creature.modifier]
 	if modifier then
-		MenuKit.sticker(plate, creature.modifier, {
+		MenuKit.sticker(plate, Label.of(creature.modifier), {
 			size = Vector2.new(104, 32),
 			at = Vector2.new(x + pixels / 2 - 52, 4),
 			theme = modifier.colors,
@@ -145,7 +146,7 @@ local function drawPair(pair: Pair)
 		max = 32,
 		colors = NameTagConfig.rarities[ItemText.rarity(pair.result.creatureId, pair.result.rarity)],
 	})
-	MenuKit.text(plate, `Você tem {pair.count}` .. (if pair.inTemple > 0 then ` ({pair.inTemple} no templo)` else ""), {
+	MenuKit.text(plate, `You have {pair.count}` .. (if pair.inTemple > 0 then ` ({pair.inTemple} in the temple)` else ""), {
 		size = Vector2.new(width - 562, 28),
 		at = Vector2.new(550, 52),
 		max = 22,
@@ -157,7 +158,7 @@ local function drawPair(pair: Pair)
 		size = Vector2.new(width - 582, 72),
 		at = Vector2.new(560, 96),
 		theme = "purple",
-		text = "FUNDIR",
+		text = "FUSE",
 		icon = MenuKit.icons.fusion,
 		max = 36,
 		onActivated = function()
@@ -238,7 +239,7 @@ local function drawPolish(creature: Types.Creature, result: Types.Creature, pric
 		colors = NameTagConfig.rarities[ItemText.rarity(result.creatureId, result.rarity)],
 	})
 	local more = getIncome(result) / getIncome(creature)
-	MenuKit.text(plate, `Rende {Format.gain(more * 100 - 100)}% a mais` .. (if creature.slot then " (no templo)" else ""), {
+	MenuKit.text(plate, `Earns {Format.gain(more * 100 - 100)}% more` .. (if creature.slot then " (in the temple)" else ""), {
 		size = Vector2.new(width - 412, 28),
 		at = Vector2.new(400, 52),
 		max = 22,
@@ -261,7 +262,7 @@ end
 
 local function drawPolishList(current: Types.PlayerState)
 	local top, width = Kit.page(window, 56)
-	MenuKit.text(top, "Sobe um nível de qualidade. Sempre dá certo!", {
+	MenuKit.text(top, "Raises quality by one level. It always works!", {
 		size = Vector2.new(width - 290, 44),
 		at = Vector2.new(8, 6),
 		max = 26,
@@ -297,7 +298,7 @@ local function drawPolishList(current: Types.PlayerState)
 	if not found then
 		local page = Kit.page(window, 200)
 		MenuKit.image(page, MenuKit.icons.star, { size = Vector2.new(120, 120), at = Vector2.new(width / 2 - 60, 10) })
-		MenuKit.text(page, "Nenhuma criatura para polir.", { size = Vector2.new(width, 50), at = Vector2.new(0, 140), max = 38 })
+		MenuKit.text(page, "No creatures to polish.", { size = Vector2.new(width, 50), at = Vector2.new(0, 140), max = 38 })
 	end
 end
 
@@ -333,8 +334,8 @@ function draw()
 		drawCreature(plate, lastResult, 40, TILE_BIG)
 		MenuFx.gleam(plate, 12, 2)
 		MenuFx.edge(plate, 12, MenuKit.colors.gold, 2.6)
-		MenuKit.text(plate, if mode == "fuse" then "NOVA CRIATURA!" else "BRILHANDO!", { size = Vector2.new(width - 220, 60), at = Vector2.new(200, 24), max = 48 })
-		MenuKit.text(plate, if mode == "fuse" then `{ItemText.title(lastResult)} está na sua mão` else ItemText.title(lastResult), {
+		MenuKit.text(plate, if mode == "fuse" then "NEW CREATURE!" else "SHINING!", { size = Vector2.new(width - 220, 60), at = Vector2.new(200, 24), max = 48 })
+		MenuKit.text(plate, if mode == "fuse" then `{ItemText.title(lastResult)} is in your hand` else ItemText.title(lastResult), {
 			size = Vector2.new(width - 220, 44),
 			at = Vector2.new(200, 90),
 			max = 32,
@@ -346,12 +347,12 @@ function draw()
 		return
 	end
 	local hint, hintWidth = Kit.page(window, 30)
-	MenuKit.text(hint, "2 iguais viram 1 melhor. É grátis!", { size = Vector2.new(hintWidth, 30), max = 26 })
+	MenuKit.text(hint, "2 of the same become 1 better. It's free!", { size = Vector2.new(hintWidth, 30), max = 26 })
 	drawLadder()
 	if #found == 0 then
 		local page, width = Kit.page(window, 230)
 		MenuKit.image(page, MenuKit.icons.fusion, { size = Vector2.new(120, 120), at = Vector2.new(width / 2 - 60, 20) })
-		MenuKit.text(page, "Junte 2 criaturas iguais!", {
+		MenuKit.text(page, "Get 2 matching creatures!", {
 			size = Vector2.new(width, 60),
 			at = Vector2.new(0, 150),
 			max = 42,
@@ -365,7 +366,7 @@ end
 -- `open` abre a loja de Robux em uma seção.
 function Fusion.start(open: (section: string) -> ())
 	openStore = open
-	window = Kit.window("Fusão", {
+	window = Kit.window("Fusion", {
 		maxSize = SIZE,
 		icon = MenuKit.icons.fusion,
 		theme = "purple",

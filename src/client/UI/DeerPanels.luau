@@ -112,18 +112,18 @@ function DeerPanels.showTamed(gui: ScreenGui): { isOpen: () -> boolean, close: (
 		end
 	end
 	local minutes = DeerConfig.trialSeconds // 60
-	addTitle(panel, "PARABÉNS!", 72)
-	addText(panel, "Você domou o", 106, 36, 30, MenuFx.text.sun)
-	addText(panel, "CERVO CELESTIAL", 142, 62, 48, MenuFx.text.lime)
-	addText(panel, "da deusa Ártemis!", 204, 36, 30, MenuFx.text.mint)
-	addChip(panel, `Fica com você por {minutes} minutos`, ICONS.clock, 256, "night", MenuFx.text.sky)
-	addChip(panel, `{StoreConfig.moneyMultiplier}x dinheiro enquanto isso`, ICONS.money, 316, "night", MenuFx.text.lime)
-	addChip(panel, "Ele está na sua mochila", ICONS.paw, 376, "night", MenuFx.text.gold)
+	addTitle(panel, "CONGRATULATIONS!", 72)
+	addText(panel, "You tamed the", 106, 36, 30, MenuFx.text.sun)
+	addText(panel, "CELESTIAL STAG", 142, 62, 48, MenuFx.text.lime)
+	addText(panel, "of the goddess Artemis!", 204, 36, 30, MenuFx.text.mint)
+	addChip(panel, `Stays with you for {minutes} minutes`, ICONS.clock, 256, "night", MenuFx.text.sky)
+	addChip(panel, `{StoreConfig.moneyMultiplier}x money meanwhile`, ICONS.money, 316, "night", MenuFx.text.lime)
+	addChip(panel, "It's in your backpack", ICONS.paw, 376, "night", MenuFx.text.gold)
 	local button = MenuKit.button(panel, {
 		size = Vector2.new(410, 78),
 		at = Vector2.new(456, 440),
 		theme = "green",
-		text = "OBA!",
+		text = "YAY!",
 		max = 46,
 		onActivated = close,
 	})
@@ -144,13 +144,13 @@ function DeerPanels.showOffer(gui: ScreenGui): Offer
 	local income = Formulas.incomePerSecond(deer.regionId, deer.rarity, "Nenhum", deer.exclusiveQuality :: string)
 	local choice: ("leave" | "waiting")? = nil
 	local open, bought = true, false
-	addTitle(panel, "NÃO DEIXE ELE IR EMBORA!", 62)
-	addText(panel, "Tenha o Cervo Celestial", 100, 40, 32, MenuFx.text.mint)
-	addText(panel, "PARA SEMPRE", 138, 62, 56, MenuFx.text.lime)
-	addChip(panel, `{StoreConfig.moneyMultiplier}x dinheiro para sempre`, ICONS.money, 210, "night", MenuFx.text.lime)
-	addChip(panel, `Ele rende ${Format.number(income)}/s`, ICONS.star, 268, "night", MenuFx.text.gold)
-	addChip(panel, `x{Formulas.followerMultiplier(deer)} de Velocidade ao seguir você`, ICONS.velocidade, 326, "night", MenuFx.text.sky)
-	local sticker = MenuKit.sticker(panel, "EXCLUSIVO!", { size = Vector2.new(190, 50), at = Vector2.new(22, 108), theme = "red", rotation = -10 })
+	addTitle(panel, "DON'T LET IT LEAVE!", 62)
+	addText(panel, "Keep the Celestial Stag", 100, 40, 32, MenuFx.text.mint)
+	addText(panel, "FOREVER", 138, 62, 56, MenuFx.text.lime)
+	addChip(panel, `{StoreConfig.moneyMultiplier}x money forever`, ICONS.money, 210, "night", MenuFx.text.lime)
+	addChip(panel, `It earns ${Format.number(income)}/s`, ICONS.star, 268, "night", MenuFx.text.gold)
+	addChip(panel, `x{Formulas.followerMultiplier(deer)} Speed when it follows you`, ICONS.velocidade, 326, "night", MenuFx.text.sky)
+	local sticker = MenuKit.sticker(panel, "EXCLUSIVE!", { size = Vector2.new(190, 50), at = Vector2.new(22, 108), theme = "red", rotation = -10 })
 	MenuFx.sway(sticker, 4, 1.6)
 
 	local passId = 0
@@ -176,7 +176,7 @@ function DeerPanels.showOffer(gui: ScreenGui): Offer
 		size = Vector2.new(410, 50),
 		at = Vector2.new(456, 476),
 		theme = "slate",
-		text = "Deixar ele ir",
+		text = "Let it go",
 		max = 26,
 		onActivated = function()
 			if not bought then
@@ -190,7 +190,7 @@ function DeerPanels.showOffer(gui: ScreenGui): Offer
 			bought = purchased
 			choice = if purchased then "waiting" else nil
 			if purchased then
-				buy.set("Confirmando...", "gray", false)
+				buy.set("Confirming...", "gray", false)
 			end
 		end
 	end)
@@ -209,7 +209,7 @@ function DeerPanels.showOffer(gui: ScreenGui): Offer
 			buy.setPulse(true)
 			MenuFx.gleam(buy.frame, 12, 2.4)
 		else
-			buy.set("Em breve", "gray", false)
+			buy.set("Coming soon", "gray", false)
 		end
 	end)
 	return {

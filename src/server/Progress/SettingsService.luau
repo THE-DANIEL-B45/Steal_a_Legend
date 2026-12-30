@@ -16,7 +16,7 @@ local services: Contracts.Services
 local function saveVolumes(player: Player, volumes: any): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
-		return { ok = false, message = "Seu progresso ainda está carregando." }
+		return { ok = false, message = "Your progress is still loading." }
 	end
 	data.volumes = readVolumes(volumes)
 	return { ok = true }
@@ -25,7 +25,7 @@ end
 local function saveQuality(player: Player, quality: any): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
-		return { ok = false, message = "Seu progresso ainda está carregando." }
+		return { ok = false, message = "Your progress is still loading." }
 	end
 	data.quality = readQuality(quality)
 	return { ok = true }

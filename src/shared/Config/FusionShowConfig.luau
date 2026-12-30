@@ -28,9 +28,9 @@ return table.freeze({
 
 	-- Pelo modificador que a criatura nova ganhou.
 	results = {
-		["Secreto"] = { cheer = "Que legal!", confetti = 24, rings = 1 },
-		["Diamante"] = { cheer = "Ótimo!", confetti = 36, rings = 2 },
-		["Cósmico"] = { cheer = "Parabéns!", confetti = 55, rings = 3 },
-		["Divino"] = { cheer = "Inacreditável!", confetti = 85, rings = 4 },
+		["Secreto"] = { cheer = "So cool!", confetti = 24, rings = 1 },
+		["Diamante"] = { cheer = "Great!", confetti = 36, rings = 2 },
+		["Cósmico"] = { cheer = "Congratulations!", confetti = 55, rings = 3 },
+		["Divino"] = { cheer = "Unbelievable!", confetti = 85, rings = 4 },
 	} :: { [string]: Result },
 })

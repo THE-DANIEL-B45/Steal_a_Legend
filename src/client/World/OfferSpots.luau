@@ -11,6 +11,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CreatureConfig = require(Shared:WaitForChild("Config"):WaitForChild("CreatureConfig"))
 local Format = require(Shared:WaitForChild("Format"))
 local Formulas = require(Shared:WaitForChild("Formulas"))
+local Label = require(Shared:WaitForChild("Label"))
 local NameTagConfig = require(Shared.Config:WaitForChild("NameTagConfig"))
 local OfferSpotConfig = require(Shared.Config:WaitForChild("OfferSpotConfig"))
 local TextStyle = require(Shared:WaitForChild("TextStyle"))
@@ -143,7 +144,7 @@ local function addTexts(spot: OfferSpotConfig.Spot, adornee: BasePart): Billboar
 	addLine(canvas, creature.name, NameTagConfig.rarities["Exclusiva"], top, LINES.name)
 	addLine(canvas, `${Format.number(income)}/s`, NameTagConfig.income, top + LINES.name, LINES.income)
 	local last = addLine(canvas, "", NameTagConfig.qualities[quality], top + LINES.name + LINES.income, LINES.quality)
-	Translate.set(last, `{quality} · Exclusiva`)
+	Translate.set(last, `{Label.of(quality)} · Exclusive`)
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 	return gui
 end

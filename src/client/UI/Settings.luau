@@ -27,9 +27,9 @@ local MUTED: MenuKit.Theme = "gray"
 
 type Row = { kind: SoundMixer.Kind, title: string, theme: MenuKit.Theme, icon: string, mutedIcon: string }
 local ROWS: { Row } = {
-	{ kind = "music", title = "Música", theme = "purple", icon = Icons.musicOn, mutedIcon = Icons.musicOff },
-	{ kind = "effects", title = "Efeitos", theme = "orange", icon = Icons.soundOn, mutedIcon = Icons.soundOff },
-	{ kind = "ambience", title = "Ambiente", theme = "green", icon = Icons.ambience, mutedIcon = Icons.ambience },
+	{ kind = "music", title = "Music", theme = "purple", icon = Icons.musicOn, mutedIcon = Icons.musicOff },
+	{ kind = "effects", title = "Effects", theme = "orange", icon = Icons.soundOn, mutedIcon = Icons.soundOff },
+	{ kind = "ambience", title = "Ambience", theme = "green", icon = Icons.ambience, mutedIcon = Icons.ambience },
 }
 
 local Settings = {}
@@ -189,7 +189,7 @@ local function addQuality()
 		at = Vector2.new(GAP, 12 + #ROWS * (ROW.Y + 12)),
 		theme = "slate",
 	})
-	MenuKit.text(plate, "Qualidade", {
+	MenuKit.text(plate, "Quality", {
 		size = Vector2.new(260, 36),
 		at = Vector2.new(16, 6),
 		max = 32,
@@ -281,7 +281,7 @@ function Settings.update(state: Types.PlayerState)
 end
 
 function Settings.start()
-	window = Kit.window("Configurações", { maxSize = SIZE, icon = Icons.settings, theme = "blue", drawn = true })
+	window = Kit.window("Settings", { maxSize = SIZE, icon = Icons.settings, theme = "blue", drawn = true })
 	for index, row in ROWS do
 		addRow(index, row)
 	end

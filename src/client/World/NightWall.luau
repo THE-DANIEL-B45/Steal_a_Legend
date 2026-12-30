@@ -108,8 +108,8 @@ local function build(wall: BasePart): SurfaceGui
 		end
 	end
 
-	table.insert(nightOnly, text(sky, "ESTÁ DE NOITE!", 62, 92, WHITE))
-	table.insert(nightOnly, text(sky, "O caminho abre em", 146, 48, WHITE))
+	table.insert(nightOnly, text(sky, "IT'S NIGHT!", 62, 92, WHITE))
+	table.insert(nightOnly, text(sky, "The path opens in", 146, 48, WHITE))
 	timer = text(sky, "", 225, 100, GOLD)
 	table.insert(nightOnly, timer)
 	eventTitle = text(sky, "", 180, 100, GOLD)

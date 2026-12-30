@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local Shared = ReplicatedStorage.Shared
 local AnnouncementConfig = require(Shared.Config.AnnouncementConfig)
 local Formulas = require(Shared.Formulas)
+local Label = require(Shared:WaitForChild("Label"))
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local TextStyle = require(Shared:WaitForChild("TextStyle"))
@@ -131,16 +132,16 @@ local function describeEgg(egg: Types.NestEgg): { Piece }
 	local region = AnnouncementConfig.regions[egg.regionId]
 	return {
 		{ text = AnnouncementConfig.modifierEmojis[egg.modifier], colors = EMOJI_COLORS },
-		{ text = "Um", colors = white },
-		{ text = `Ovo {egg.rarity}`, colors = NameTagConfig.rarities[egg.rarity] },
+		{ text = "One", colors = white },
+		{ text = Label.egg(egg.rarity), colors = NameTagConfig.rarities[egg.rarity] },
 		{ text = modifier.text, colors = modifier.colors },
-		{ text = `surgiu {region.place}`, colors = white },
+		{ text = "appeared in", colors = white },
 		{ text = `{RegionConfig[egg.regionId].name}!`, colors = region.colors },
 	}
 end
 
 local function describeOthers(count: number): { Piece }
-	local text = if count == 1 then "E mais 1 ovo especial!" else `E mais {count} ovos especiais!`
+	local text = if count == 1 then "And 1 more special egg!" else `And {count} more special eggs!`
 	return { { text = text, colors = AnnouncementConfig.white } }
 end
 
@@ -158,7 +159,7 @@ local function showEggsShort(eggs: { Types.NestEgg })
 	eggList = list
 	addLine(
 		list,
-		{ { text = "TODOS OS OVOS RENASCERAM!", colors = AnnouncementConfig.white } },
+		{ { text = "ALL EGGS HAVE RESPAWNED!", colors = AnnouncementConfig.white } },
 		0,
 		SHORT_TITLE_HEIGHT,
 		SHORT_TITLE_TEXT,
@@ -209,7 +210,7 @@ function Announcements.showEggs(eggs: { Types.NestEgg })
 	local list = newFrame(BAND_HEIGHT + Kit.gap, 0)
 	eggList = list
 	local white = AnnouncementConfig.white
-	addLine(list, { { text = "TODOS OS OVOS RENASCERAM!", colors = white } }, 0, TITLE_HEIGHT, 46, 0)
+	addLine(list, { { text = "ALL EGGS HAVE RESPAWNED!", colors = white } }, 0, TITLE_HEIGHT, 46, 0)
 
 	local limit = AnnouncementConfig.maxEggs
 	if math.min(#eggs, limit + 1) > rows then

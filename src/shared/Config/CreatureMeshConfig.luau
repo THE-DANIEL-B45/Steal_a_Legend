@@ -56,7 +56,7 @@ export type CreatureMesh = {
 		| "ApepBite"
 		| "StarRoar"
 		| "TalonBolts", -- módulo em client/World/AttackEffects
-	attackGap: number?, -- studs a mais entre ela e o que ataca, para o golpe não sair dentro do caixote
+	attackGap: number?, -- com a criatura no tamanho 0.6 (FollowerConfig): studs a mais entre ela e o que ataca, para o golpe não sair dentro do caixote
 	flyHeight: number?, -- studs acima do chão ao seguir o jogador, sem contar a altura que já vem na animação
 	transparency: { [string]: number }?, -- por peça
 	aura: "storm"?, -- raios em volta dela (client/World/CreatureAura)

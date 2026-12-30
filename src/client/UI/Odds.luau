@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage.Shared
 local EggConfig = require(Shared.Config.EggConfig)
 local Format = require(Shared.Format)
+local Label = require(Shared.Label)
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 
 local Icons = require(script.Parent:WaitForChild("Icons"))
@@ -56,7 +57,7 @@ local function addPanel(
 			corner = 9,
 			outline = 3,
 		})
-		MenuKit.text(row, entry.id, {
+		MenuKit.text(row, Label.of(entry.id), {
 			size = Vector2.new(112, 40),
 			at = Vector2.new(10, 5),
 			max = 26,
@@ -78,25 +79,25 @@ local function addPanel(
 end
 
 function Odds.start()
-	window = Kit.window("Chances", { maxSize = SIZE, icon = Icons.odds, theme = "teal", drawn = true })
-	addPanel(1, "Raridade", "no ninho", MenuKit.icons.egg, EggConfig.rarities :: any, function(id)
+	window = Kit.window("Odds", { maxSize = SIZE, icon = Icons.odds, theme = "teal", drawn = true })
+	addPanel(1, "Rarity", "in the nest", MenuKit.icons.egg, EggConfig.rarities :: any, function(id)
 		return MenuKit.rarityThemes[id]
 	end)
-	addPanel(2, "Modificador", "no ninho", MenuKit.icons.star, EggConfig.modifiers :: any, function(id)
+	addPanel(2, "Modifier", "in the nest", MenuKit.icons.star, EggConfig.modifiers :: any, function(id)
 		local modifier = NameTagConfig.modifiers[id]
 		return if modifier then modifier.colors else "gray"
 	end)
-	addPanel(3, "Qualidade", "ao chocar", MenuKit.icons.medal, EggConfig.qualities :: any, function(id)
+	addPanel(3, "Quality", "when hatching", MenuKit.icons.medal, EggConfig.qualities :: any, function(id)
 		return NameTagConfig.qualities[id]
 	end)
-	MenuKit.text(window.body, "Renda = região x raridade x modificador x qualidade", {
+	MenuKit.text(window.body, "Income = region x rarity x modifier x quality", {
 		size = Vector2.new(SIZE.X - 40, 36),
 		at = Vector2.new(20, 444),
 		max = 26,
 		color = MenuKit.colors.money,
 	})
 	local luck = EggConfig.luck
-	MenuKit.text(window.body, `Sorte garantida: a cada {luck.eggs} ovos, 1 vem {luck.quality} ou melhor`, {
+	MenuKit.text(window.body, `Guaranteed luck: every {luck.eggs} eggs, 1 is {Label.of(luck.quality)} or better`, {
 		size = Vector2.new(SIZE.X - 40, 36),
 		at = Vector2.new(20, 480),
 		max = 26,

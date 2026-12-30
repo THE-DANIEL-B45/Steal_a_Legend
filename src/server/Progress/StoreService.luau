@@ -182,7 +182,7 @@ function StoreService.start()
 				if pass.key == "fastHatch" then
 					services.TempleService.shortenEggs(player, StoreConfig.hatchScale) -- os que já estão chocando também
 				end
-				notify(player, `{pass.name}: compra ativada. Obrigado!`, "done")
+				notify(player, `{pass.name}: purchase activated. Thank you!`, "done")
 				Remotes.event("Purchased"):FireClient(player)
 			end
 		end

@@ -19,7 +19,7 @@ local services: Contracts.Services
 local function getData(player: Player): (Types.PlayerData?, Types.Result)
 	-- O dinheiro do prêmio pularia o passo de coletar.
 	if services.TutorialService.isActive(player) then
-		return nil, { ok = false, message = "Termine o tutorial para resgatar." }
+		return nil, { ok = false, message = "Finish the tutorial to claim." }
 	end
 	return services.DataService.get(player), { ok = false }
 end
@@ -41,10 +41,10 @@ local function pay(player: Player, data: Types.PlayerData, creatureIds: { string
 	end
 	if diamonds > 0 then
 		services.DiamondService.add(player, diamonds)
-		table.insert(parts, `{Format.number(diamonds)} diamantes`)
+		table.insert(parts, `{Format.number(diamonds)} diamonds`)
 	end
 	local look = if #parts > 1 then "gift" elseif diamonds > 0 then "diamonds" else "money"
-	Remotes.event("Notify"):FireClient(player, "Prêmio do Índice: " .. table.concat(parts, " + "), look)
+	Remotes.event("Notify"):FireClient(player, "Index prize: " .. table.concat(parts, " + "), look)
 	return { ok = true }
 end
 
@@ -54,7 +54,7 @@ local function claimCreature(player: Player, creatureId: any): Types.Result
 		return refusal
 	end
 	if not Formulas.canClaimDiscovery(data, creatureId) then
-		return { ok = false, message = "Esse prêmio não está disponível." }
+		return { ok = false, message = "That prize isn't available." }
 	end
 	return pay(player, data, { creatureId }, {})
 end
@@ -65,7 +65,7 @@ local function claimRegion(player: Player, regionId: any): Types.Result
 		return refusal
 	end
 	if not Formulas.canClaimRegion(data, regionId) then
-		return { ok = false, message = "Descubra todas as criaturas da região primeiro." }
+		return { ok = false, message = "Discover every creature in the region first." }
 	end
 	return pay(player, data, {}, { regionId })
 end
@@ -87,7 +87,7 @@ local function claimAll(player: Player): Types.Result
 		end
 	end
 	if #creatureIds + #regionIds == 0 then
-		return { ok = false, message = "Nenhum prêmio para resgatar." }
+		return { ok = false, message = "No prizes to claim." }
 	end
 	return pay(player, data, creatureIds, regionIds)
 end

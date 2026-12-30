@@ -12,8 +12,8 @@ end
 
 local function createSlingshot(): Tool
 	local tool = Instance.new("Tool")
-	tool.Name = "Estilingue"
-	tool.ToolTip = "Segure para atirar sem parar"
+	tool.Name = "Slingshot"
+	tool.ToolTip = "Hold to keep shooting"
 	tool.CanBeDropped = false
 	tool.ManualActivationOnly = true
 	tool:SetAttribute("IsSlingshot", true)

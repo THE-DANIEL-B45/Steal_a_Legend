@@ -7,6 +7,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage.Shared
 local Contracts = require(script.Parent.Parent.Contracts)
 local Formulas = require(Shared.Formulas)
+local Label = require(Shared.Label)
 local GiftConfig = require(Shared.Config.GiftConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local Remotes = require(Shared.Remotes)
@@ -52,26 +53,26 @@ end
 local function claim(player: Player): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
-		return fail("Seu progresso ainda está carregando.")
+		return fail("Your progress is still loading.")
 	elseif not data.giftStartedAt then
-		return fail("Você já pegou esse ovo.")
+		return fail("You already took this egg.")
 	elseif Formulas.giftSecondsLeft(data.giftStartedAt, Workspace:GetServerTimeNow()) > 0 then
-		return fail("Esse ovo ainda não está pronto. Volte amanhã!")
+		return fail("This egg is not ready yet. Come back tomorrow!")
 	elseif services.TutorialService.isActive(player) then
-		return fail("Termine o tutorial para resgatar.")
+		return fail("Finish the tutorial to claim.")
 	elseif not services.TempleService.hasInventorySpace(player) then
-		return fail("Sua mochila está cheia. Libere espaço para resgatar.")
+		return fail("Your backpack is full. Make room to claim.")
 	end
 	local pedestal = services.WorldService.getGiftPosition(player)
 	if not pedestal or not isNear(player, pedestal, GiftConfig.distance + GiftConfig.distanceTolerance) then
-		return fail("Chegue mais perto do ovo.")
+		return fail("Get closer to the egg.")
 	end
 	-- Sem yield entre as duas linhas: o save nunca guarda só uma delas.
 	data.giftStartedAt = nil
 	services.TempleService.addEgg(player, data.regionReached, GiftConfig.rarity, GiftConfig.modifier, false, true)
 	refresh(player)
 	local region = RegionConfig[data.regionReached].name
-	Remotes.event("Notify"):FireClient(player, `Você recebeu: Ovo {GiftConfig.rarity} {GiftConfig.modifier} ({region})`, "egg")
+	Remotes.event("Notify"):FireClient(player, `You received: {Label.of(GiftConfig.modifier)} {Label.egg(GiftConfig.rarity)} ({region})`, "egg")
 	return { ok = true }
 end
 

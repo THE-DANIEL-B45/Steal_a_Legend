@@ -50,7 +50,7 @@ end
 
 local function join(player: Player, wants: any): Types.Result
 	if phase ~= "signup" then
-		return { ok = false, message = "As inscrições não estão abertas." }
+		return { ok = false, message = "Sign-ups aren't open." }
 	end
 	local index = table.find(signups, player)
 	if wants ~= true then
@@ -59,9 +59,9 @@ local function join(player: Player, wants: any): Types.Result
 		end
 	elseif not index then
 		if services.TutorialService.isActive(player) then
-			return { ok = false, message = "Termine o tutorial para enfrentar a Medusa." }
+			return { ok = false, message = "Finish the tutorial to fight Medusa." }
 		elseif not services.TempleService.getBestCreature(player) then
-			return { ok = false, message = "Você precisa de uma criatura para enfrentar a Medusa." }
+			return { ok = false, message = "You need a creature to fight Medusa." }
 		end
 		table.insert(signups, player)
 	end
@@ -126,7 +126,7 @@ local function step()
 	if phase == "signup" and not warned and left <= BossConfig.warningSeconds then
 		warned = true
 		for _, player in signups do
-			notify(player, `A {BossConfig.name} chega em {math.ceil(left)} segundos! Um ovo roubado na mão volta ao ninho.`)
+			notify(player, `The {BossConfig.name} arrives in {math.ceil(left)} seconds! A stolen egg in your hand returns to the nest.`)
 		end
 	end
 end

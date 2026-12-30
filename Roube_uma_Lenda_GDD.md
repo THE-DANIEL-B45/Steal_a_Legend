@@ -40,6 +40,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 - **O templo nunca segura a câmera:** o lado que fica entre ela e o jogador (colunas, paredes ou telhado) fica transparente.
 - Perto da entrada do corredor fica a loja do spawn. Ao lado dela ficam a **loja de amuletos** e a **máquina de fusão**. A loja é uma barraca medieval; a de amuletos, uma barraca de rituais. Na frente de cada uma há um **aro brilhante** no chão: entrar nele abre a loja, e sair (ou o X) fecha. Não há tecla.
 - Na linha da zona segura, no meio, está escrito **ZONA SEGURA** no chão, em uma moldura grega. O texto é fixo, para ser lido da praça.
+- **O idioma de origem do jogo é o inglês:** todos os textos da tela são escritos em inglês e traduzidos pelo Roblox. Se uma tradução falhar, aparece o inglês. Este documento usa os nomes em português.
 - **Nenhum modelo 3D tem texto em português:** ele não pode ser traduzido. O que é essencial está em inglês (máquina de fusão, nome do templo), e o nome de cada loja é um texto do jogo, acima dela.
 - Do outro lado da entrada ficam o quadro de Velocidade e, na frente dele, o pódio dos três maiores velocistas (seção 12).
 - A foto e o nome do dono ficam na fachada da base ocupada, para todos verem. Sem dono, não aparece nada.
@@ -379,7 +380,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior para o inventário. Se ela estiver seguindo o jogador, deixa de seguir.
 
 ### Seguidor
-- Só **uma** criatura segue o jogador por vez.
+- Só **uma** criatura segue o jogador por vez. Ela aparece com 80% do tamanho que tem no slot **[TESTAR]**.
 - O jogador escolhe o seguidor no menu Criaturas ou chegando perto dela no slot e apertando **F**.
 - Ela continua no slot, marcada como "Seguindo", e continua gerando dinheiro.
 - Multiplica a Velocidade contra os guardiões (seção 6), quebra caixotes e luta no evento de chefe.
@@ -390,8 +391,9 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 ## 10. Eventos
 
 ### Sorteio dos eventos
-- Existem três eventos: **Medusa Colossal**, **Fúria dos Deuses** e **Eclipse**. Quando um termina, o jogo sorteia o próximo, que **nunca é igual ao anterior**.
-- **Por enquanto a Medusa está fora do sorteio**, porque ainda não está pronta. Com só dois eventos, a Fúria e o Eclipse se alternam.
+- Existem três eventos: **Medusa Colossal**, **Fúria dos Deuses** e **Eclipse**. Quando um termina, o jogo sorteia o próximo, que **nunca é igual ao anterior** (a não ser que só um esteja ligado).
+- **Por enquanto a Medusa está fora do sorteio**, porque ainda não está pronta.
+- **O Eclipse também está fora do sorteio** desde 30/12/2026, pela classificação indicativa (terror), por decisão do dono e da equipe. Ele não foi apagado e pode voltar. Por enquanto só acontece a **Fúria dos Deuses**, a cada 20 min.
 - O jogo sorteia um evento, espera o tempo dele e só então ele acontece: Medusa 15 min, Fúria 20 min e Eclipse 20 min. Quando acaba, sorteia outro e mostra o tempo dele.
 - O HUD mostra o próximo evento e quanto falta.
 - **A noite nunca cai durante a Fúria ou o Eclipse.** Ela espera e só vem pelo menos **30 s [TESTAR]** depois do fim, renovando os ovos como sempre. Com a Medusa ela pode coincidir.
@@ -410,6 +412,7 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - No começo, todos os ovos nos ninhos sobem **1 raridade**, só até o evento acabar. Mítico não sobe.
 
 ### Eclipse
+- **Desligado por enquanto** (veja "Sorteio dos eventos").
 - Dura **1 minuto e meio**. É noite, mas dá para ver o mapa, e a lua do eclipse, com o anel vermelho, fica no céu até o fim.
 - **Lanterna:** cada jogador ganha uma lanterna que flutua atrás dele. O óleo dura **11,5 s [TESTAR]** e aparece em uma barra acima da barra de itens. Ele enche sozinho na zona segura e perto dos dois **postes de óleo**, que brotam perto do meio do corredor, um pouco à direita na 2ª região e um pouco à esquerda na 4ª, e somem no fim. Cada um tem um círculo de luz no chão, que mostra até onde protege, e a placa "Recarregue a lanterna aqui!" em cima. Quem está no tutorial não tem lanterna, nem é perseguido.
 - **Regra do óleo:** com a Velocidade esperada em cada região, quem joga perfeito busca o ovo mais distante e volta à luz com **pelo menos 2 s de sobra**. O novato faz isso na região 1 sem usar poste; da 2 em diante, é preciso passar por um.

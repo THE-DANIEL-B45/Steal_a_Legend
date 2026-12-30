@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
+local Label = require(Shared.Label)
 local RewardConfig = require(Shared.Config.RewardConfig)
 local Types = require(Shared.Types)
 
@@ -18,15 +19,14 @@ local function prizeLook(prize: Types.Prize, state: Types.PlayerState): { Piece 
 	if prize.egg then
 		table.insert(pieces, {
 			icon = MenuKit.icons.egg,
-			text = `Ovo {prize.egg}`,
+			text = Label.egg(prize.egg),
 			theme = MenuKit.rarityThemes[prize.egg],
 		})
 	end
 	if prize.creature then
-		local rarity = string.gsub(prize.creature, "o$", "a") -- Épico -> Épica
 		table.insert(pieces, {
 			icon = MenuKit.icons.paw,
-			text = `Criatura {rarity}`,
+			text = `{Label.of(prize.creature)} Creature`,
 			theme = MenuKit.rarityThemes[prize.creature],
 		})
 	end
@@ -48,7 +48,7 @@ local function prizeLook(prize: Types.Prize, state: Types.PlayerState): { Piece 
 	if prize.boostSeconds then
 		table.insert(pieces, {
 			icon = MenuKit.icons.boost,
-			text = `{RewardConfig.boostMultiplier}x por {math.round(prize.boostSeconds / 60)} min`,
+			text = `{RewardConfig.boostMultiplier}x for {math.round(prize.boostSeconds / 60)} min`,
 			theme = "orange",
 		})
 	end

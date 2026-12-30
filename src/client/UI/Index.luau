@@ -8,6 +8,7 @@ local CreatureConfig = require(Shared.Config.CreatureConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
+local Label = require(Shared.Label)
 local OfferSpotConfig = require(Shared.Config:WaitForChild("OfferSpotConfig"))
 local RegionArtConfig = require(Shared.Config.RegionArtConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
@@ -45,7 +46,7 @@ type Section = { setProgress: (number, string) -> (), prize: MenuKit.Button? }
 local Index = {}
 
 -- O mesmo texto está no botão que o Main cria no HUD.
-Index.title = "Índice"
+Index.title = "Index"
 
 local window: Kit.Window
 local state: Types.PlayerState?
@@ -101,14 +102,14 @@ local function drawDetail(current: Types.PlayerState)
 	local rarity = ItemText.rarity(creature.id, creature.rarity)
 	detailPhoto.ImageColor3 = if discovered then Color3.new(1, 1, 1) else UNKNOWN
 	detailName.Text = if discovered then creature.name else "???"
-	detailRarity.Text = rarity
+	detailRarity.Text = Label.of(rarity)
 	local income =
 		Formulas.incomePerSecond(creature.regionId, creature.rarity, "Nenhum", creature.exclusiveQuality or NORMAL)
 	detailIncome.Text = `${Format.number(income)}/s`
 	detailDamage.Text = Format.number(Formulas.crateDamage(income))
 	detailPlace.Text = if creature.id == OfferSpotConfig.spots.baihu.creatureId
-		then "Grátis no spawn"
-		elseif creature.exclusiveQuality then "Loja"
+		then "Free at spawn"
+		elseif creature.exclusiveQuality then "Shop"
 		else RegionConfig[creature.regionId].name
 	local reward = Formulas.moneyReward(current.incomePerSecond, RewardConfig.discoverySeconds)
 	detailReward.Text = `+${Format.number(reward)}`
@@ -116,13 +117,13 @@ local function drawDetail(current: Types.PlayerState)
 	local canClaim = Formulas.canClaimDiscovery(current, creature.id)
 	local inTutorial = current.tutorialStep ~= "done"
 	if not discovered then
-		detailButton.set("Não descoberta", "gray", false, ICONS.lock)
+		detailButton.set("Undiscovered", "gray", false, ICONS.lock)
 	elseif not canClaim then
-		detailButton.set("Resgatado", "gray", false, ICONS.check)
+		detailButton.set("Claimed", "gray", false, ICONS.check)
 	elseif inTutorial then
-		detailButton.set("Após o tutorial", "gray", false)
+		detailButton.set("After the tutorial", "gray", false)
 	else
-		detailButton.set("RESGATAR!", "green", true)
+		detailButton.set("CLAIM!", "green", true)
 	end
 	detailButton.setPulse(canClaim and not inTutorial)
 end
@@ -155,7 +156,7 @@ local function draw(current: Types.PlayerState)
 			local claimed = current.indexClaimed[Formulas.regionPrizeKey(id)] == true
 			local text = `+{RewardConfig.regionDiamonds[id]}`
 			prize.set(
-				if claimed then "Feito" else text,
+				if claimed then "Done" else text,
 				if canClaim then "green" elseif claimed then "gray" else "slate",
 				canClaim,
 				if claimed then ICONS.check else ICONS.diamond
@@ -163,11 +164,11 @@ local function draw(current: Types.PlayerState)
 			prize.setPulse(canClaim)
 		end
 	end
-	setTotal(allFound / #CreatureConfig, `{allFound} / {#CreatureConfig} criaturas`)
+	setTotal(allFound / #CreatureConfig, `{allFound} / {#CreatureConfig} creatures`)
 
 	local claimable = countClaimable(current)
 	claimAll.set(
-		if claimable > 0 then `RESGATAR TUDO ({claimable})` else "RESGATAR TUDO",
+		if claimable > 0 then `CLAIM ALL ({claimable})` else "CLAIM ALL",
 		if claimable > 0 then "green" else "gray",
 		claimable > 0
 	)
@@ -250,7 +251,7 @@ local function addHeading(parent: Instance, id: number, y: number)
 		theme = if exclusive then "exclusive" else "blue",
 	})
 	MenuKit.scene(plate, getScene(id), 0.18)
-	MenuKit.text(plate, if exclusive then "Exclusivas" else RegionConfig[id].name, {
+	MenuKit.text(plate, if exclusive then "Exclusives" else RegionConfig[id].name, {
 		size = Vector2.new(276, 60),
 		at = Vector2.new(16, 16),
 		max = 34,

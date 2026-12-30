@@ -3,10 +3,10 @@
 export type Bat = { name: string, short: string, cooldownSeconds: number }
 
 local bats: { Bat } = {
-	{ name = "Bastão de Madeira", short = "Madeira", cooldownSeconds = 3 },
-	{ name = "Bastão de Prata", short = "Prata", cooldownSeconds = 2.5 }, -- [TESTAR]
-	{ name = "Bastão de Ouro", short = "Ouro", cooldownSeconds = 2 }, -- [TESTAR]
-	{ name = "Bastão Divino", short = "Divino", cooldownSeconds = 1.5 }, -- [TESTAR]
+	{ name = "Wooden Bat", short = "Wood", cooldownSeconds = 3 },
+	{ name = "Silver Bat", short = "Silver", cooldownSeconds = 2.5 }, -- [TESTAR]
+	{ name = "Golden Bat", short = "Gold", cooldownSeconds = 2 }, -- [TESTAR]
+	{ name = "Divine Bat", short = "Divine", cooldownSeconds = 1.5 }, -- [TESTAR]
 }
 
 return table.freeze({

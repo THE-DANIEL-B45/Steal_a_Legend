@@ -16,11 +16,11 @@ local SLOW_SECONDS = 20
 local FADE_SECONDS = 0.5
 local ENTRANCE_TIMEOUT = 14 -- até o jogador estar na base e a cena de entrada pôr a câmera no lugar
 local TIPS = {
-	"Quem para de correr é alcançado pelo guardião.",
-	"A esteira aumenta sua Velocidade e abre regiões mais difíceis.",
-	"À noite, os ovos renascem em todas as regiões.",
-	"Suas criaturas estão sempre seguras no templo.",
-	"Duas criaturas iguais podem virar uma melhor na fusão.",
+	"Stop running and the guardian will catch you.",
+	"The treadmill raises your Speed and opens harder regions.",
+	"At night, eggs respawn in every region.",
+	"Your creatures are always safe in the temple.",
+	"Fuse two matching creatures to get a better one.",
 }
 
 local player = Players.LocalPlayer
@@ -56,7 +56,7 @@ local function addText(text: string, y: number, height: number, maxSize: number)
 	return label
 end
 
-addText("Roube uma Lenda", 0.36, 0.16, 64).TextColor3 = FILL
+addText("Steal a Legend", 0.36, 0.16, 64).TextColor3 = FILL
 local status = addText("", 0.62, 0.06, 20)
 addText(TIPS[Random.new():NextInteger(1, #TIPS)], 0.86, 0.08, 18).TextTransparency = 0.3
 
@@ -85,22 +85,22 @@ end
 screen.Parent = player:WaitForChild("PlayerGui")
 ReplicatedFirst:RemoveDefaultLoadingScreen()
 
-setStep("Carregando o mapa...", 0.15)
+setStep("Loading the map...", 0.15)
 if not game:IsLoaded() then
 	game.Loaded:Wait()
 end
 
 -- Sem prazo: ninguém joga antes de o progresso chegar. Se o servidor não conseguir ler os dados,
 -- ele mesmo avisa e desconecta o jogador (Main.server).
-setStep("Buscando seu progresso...", 0.45)
+setStep("Loading your progress...", 0.45)
 while not player:GetAttribute("DataReady") do
 	if os.clock() - startedAt > SLOW_SECONDS then
-		status.Text = "Está demorando mais que o normal. Ainda buscando seu progresso..."
+		status.Text = "This is taking longer than usual. Still loading your progress..."
 	end
 	task.wait(0.1)
 end
 
-setStep("Preparando as criaturas...", 0.75)
+setStep("Getting the creatures ready...", 0.75)
 local preloaded = false
 task.spawn(function()
 	ContentProvider:PreloadAsync({ ReplicatedStorage:WaitForChild("CreatureModels") })
@@ -114,7 +114,7 @@ if not player.Character then
 	player.CharacterAdded:Wait()
 end
 
-setStep("Pronto!", 1)
+setStep("Ready!", 1)
 task.wait(0.4)
 -- A cena de entrada (client/World/Entrance) se prepara por baixo desta tela.
 player:SetAttribute("LoadingDone", true)

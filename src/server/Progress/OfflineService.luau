@@ -24,12 +24,12 @@ local function claim(player: Player): Types.Result
 	end
 	-- O dinheiro pularia o passo de coletar.
 	if services.TutorialService.isActive(player) then
-		return { ok = false, message = "Termine o tutorial para resgatar." }
+		return { ok = false, message = "Finish the tutorial to claim." }
 	end
 	local amount = data.offlineMoney
 	data.offlineMoney = 0
 	services.EconomyService.addMoney(player, amount)
-	Remotes.event("Notify"):FireClient(player, `Você recebeu: ${Format.number(amount)}`, "money")
+	Remotes.event("Notify"):FireClient(player, `You received: ${Format.number(amount)}`, "money")
 	return { ok = true }
 end
 

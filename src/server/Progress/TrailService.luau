@@ -32,14 +32,14 @@ local function check(player: Player, id: any): (Types.PlayerData?, TrailConfig.T
 	local data = services.DataService.get(player)
 	local trail = if type(id) == "string" then byId[id] else nil
 	if not data then
-		return nil, nil, fail("Seu progresso ainda está carregando.")
+		return nil, nil, fail("Your progress is still loading.")
 	elseif not trail then
-		return nil, nil, fail("Pedido inválido.")
+		return nil, nil, fail("Invalid request.")
 	elseif services.TutorialService.isActive(player) then
-		return nil, nil, fail("Termine o tutorial para usar rastros.")
+		return nil, nil, fail("Finish the tutorial to use trails.")
 	end
 	if not services.WorldService.isAtShop(player, "Shop") then
-		return nil, nil, fail("Chegue mais perto da loja.")
+		return nil, nil, fail("Get closer to the shop.")
 	end
 	return data, trail, { ok = true }
 end
@@ -51,7 +51,7 @@ local function buy(player: Player, id: any): Types.Result
 		return result
 	end
 	if data.trails[trail.id] then
-		return fail("Você já tem esse rastro.")
+		return fail("You already have this trail.")
 	end
 	if not services.DiamondService.trySpend(player, trail.price) then
 		return { ok = false, missing = { kind = "diamonds", amount = trail.price - data.diamonds } }
@@ -68,7 +68,7 @@ local function equip(player: Player, id: any): Types.Result
 		return result
 	end
 	if not data.trails[trail.id] then
-		return fail("Você ainda não tem esse rastro.")
+		return fail("You don't have this trail yet.")
 	end
 	setEquipped(player, data, if data.equippedTrail == trail.id then nil else trail.id)
 	return result

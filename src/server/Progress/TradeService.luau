@@ -178,12 +178,12 @@ local function settle(trade: Trade)
 		local limit = getLimit(partner)
 		for _, creature in getOffered(trade, player) do
 			if TradeRules.getBlock(creature, limit, isPaidAllowed(trade)) then
-				close(trade, "A troca foi cancelada: uma das criaturas não pode ser trocada.")
+				close(trade, "Trade canceled: one of the creatures can't be traded.")
 				return
 			end
 		end
 		if not canTrade(player) or not hasRoom(trade, player) then
-			close(trade, `A troca foi cancelada: {player.DisplayName} não pode recebê-la agora.`)
+			close(trade, `Trade canceled: {player.DisplayName} can't receive it right now.`)
 			return
 		end
 	end
@@ -211,11 +211,11 @@ local function settle(trade: Trade)
 		-- O estado certo está nos saves; em jogo, não dá para saber.
 		warn(`[TradeService] erro ao gravar a troca {id}: {committed}`)
 		for _, player in trade.players do
-			player:Kick("A troca não terminou direito. Entre de novo para conferir suas criaturas.")
+			player:Kick("The trade didn't finish properly. Rejoin to check your creatures.")
 		end
 		return
 	end
-	close(trade, if committed then "Troca feita!" else "Não foi possível salvar a troca. Nada mudou.", if committed then "done" else nil)
+	close(trade, if committed then "Trade complete!" else "Couldn't save the trade. Nothing changed.", if committed then "done" else nil)
 end
 
 local function begin(first: Player, second: Player)
@@ -248,19 +248,19 @@ end
 local function requestTrade(player: Player, userId: any): Types.Result
 	local target = if type(userId) == "number" then Players:GetPlayerByUserId(userId) else nil
 	if not target or target == player then
-		return fail("Esse jogador não está mais aqui.")
+		return fail("That player is no longer here.")
 	elseif services.TutorialService.isActive(player) then
-		return fail("Termine o tutorial para trocar.")
+		return fail("Finish the tutorial to trade.")
 	elseif not canTrade(player) then
-		return fail("Só dá para trocar na zona segura.")
+		return fail("You can only trade in the safe zone.")
 	elseif trades[player] then
-		return fail("Você já está em uma troca.")
+		return fail("You're already in a trade.")
 	elseif not canTrade(target) then
-		return fail(`{target.DisplayName} não pode trocar agora.`)
+		return fail(`{target.DisplayName} can't trade right now.`)
 	elseif not areNear(player, target) then
-		return fail(`Chegue mais perto de {target.DisplayName}.`)
+		return fail(`Get closer to {target.DisplayName}.`)
 	elseif trades[target] then
-		return fail(`{target.DisplayName} já está em uma troca.`)
+		return fail(`{target.DisplayName} is already in a trade.`)
 	end
 	local reverse = requests[player]
 	if reverse and reverse.from == target then
@@ -269,22 +269,22 @@ local function requestTrade(player: Player, userId: any): Types.Result
 		return { ok = true }
 	end
 	if requests[target] then
-		return fail(`{target.DisplayName} já tem um pedido para responder.`)
+		return fail(`{target.DisplayName} already has a request to answer.`)
 	end
 	local refused = refusedUntil[player]
 	if refused and refused[target] and os.clock() < refused[target] then
-		return fail(`{target.DisplayName} recusou há pouco. Espere para pedir de novo.`)
+		return fail(`{target.DisplayName} just declined. Wait before asking again.`)
 	end
 
 	local entry: Request = { from = player }
 	requests[target] = entry
 	Remotes.event("TradeRequested"):FireClient(target, player.UserId, player.DisplayName)
-	notify(player, `Pedido de troca enviado para {target.DisplayName}.`)
+	notify(player, `Trade request sent to {target.DisplayName}.`)
 	task.delay(TradeConfig.answerSeconds, function()
 		if requests[target] == entry then
 			requests[target] = nil
 			Remotes.event("TradeRequested"):FireClient(target, nil)
-			notify(player, `{target.DisplayName} não respondeu.`)
+			notify(player, `{target.DisplayName} didn't answer.`)
 		end
 	end)
 	return { ok = true }
@@ -293,7 +293,7 @@ end
 local function answerTrade(player: Player, accepted: any): Types.Result
 	local entry = requests[player]
 	if not entry then
-		return fail("Esse pedido já acabou.")
+		return fail("That request has expired.")
 	end
 	requests[player] = nil
 	Remotes.event("TradeRequested"):FireClient(player, nil)
@@ -302,12 +302,12 @@ local function answerTrade(player: Player, accepted: any): Types.Result
 		local refused = refusedUntil[from] or {}
 		refused[player] = os.clock() + TradeConfig.refusedSeconds
 		refusedUntil[from] = refused
-		notify(from, `{player.DisplayName} recusou a troca.`)
+		notify(from, `{player.DisplayName} declined the trade.`)
 		return { ok = true }
 	end
 	if trades[from] or trades[player] or not canTrade(from) or not canTrade(player) then
-		notify(from, "A troca não pôde começar.")
-		return fail("A troca não pôde começar: os dois precisam estar na zona segura.")
+		notify(from, "The trade couldn't start.")
+		return fail("The trade couldn't start: both of you must be in the safe zone.")
 	end
 	begin(from, player)
 	return { ok = true }
@@ -323,7 +323,7 @@ local function offerCreature(player: Player, itemId: any, offered: any): Types.R
 	local trade = getOpenTrade(player)
 	local data = services.DataService.get(player)
 	if not trade or not data then
-		return fail("Essa troca já acabou.")
+		return fail("That trade is already over.")
 	end
 	local offer = trade.offers[player]
 	local index = table.find(offer, itemId)
@@ -336,20 +336,20 @@ local function offerCreature(player: Player, itemId: any, offered: any): Types.R
 	end
 	local item = if type(itemId) == "string" then data.items[itemId] else nil
 	if not item or item.kind ~= "creature" then
-		return fail("Só dá para trocar criaturas suas.")
+		return fail("You can only trade your own creatures.")
 	elseif index then
 		return { ok = true }
 	elseif #offer >= TradeConfig.maxOffer then
-		return fail(`Dá para oferecer até {TradeConfig.maxOffer} criaturas.`)
+		return fail(`You can offer up to {TradeConfig.maxOffer} creatures.`)
 	end
 	local partner = getPartner(trade, player)
 	local block = TradeRules.getBlock(item, getLimit(partner), isPaidAllowed(trade))
 	if block == "exclusive" then
-		return fail("Uma criatura exclusiva não pode ser trocada.")
+		return fail("Exclusive creatures can't be traded.")
 	elseif block == "polished" then
-		return fail("No país de um de vocês, uma criatura polida não pode ser trocada.")
+		return fail("In one of your countries, a polished creature can't be traded.")
 	elseif block then
-		return fail(`{partner.DisplayName} ainda não pode receber criaturas dessa região.`)
+		return fail(`{partner.DisplayName} can't receive creatures from that region yet.`)
 	end
 	table.insert(offer, item.id)
 	offersChanged(trade)
@@ -359,7 +359,7 @@ end
 local function confirmTrade(player: Player, revision: any, confirmed: any): Types.Result
 	local trade = getOpenTrade(player)
 	if not trade then
-		return fail("Essa troca já acabou.")
+		return fail("That trade is already over.")
 	end
 	if confirmed ~= true then
 		trade.confirmed[player] = nil
@@ -372,11 +372,11 @@ local function confirmTrade(player: Player, revision: any, confirmed: any): Type
 	end
 	local partner = getPartner(trade, player)
 	if revision ~= trade.revision then
-		return fail("A oferta mudou. Confira de novo.")
+		return fail("The offer changed. Check it again.")
 	elseif #trade.offers[player] + #trade.offers[partner] == 0 then
-		return fail("Ninguém ofereceu nada ainda.")
+		return fail("Nobody has offered anything yet.")
 	elseif not hasRoom(trade, player) then
-		return fail("Sua mochila não tem espaço para essa troca.")
+		return fail("Your backpack doesn't have room for this trade.")
 	end
 	trade.confirmed[player] = true
 	if trade.confirmed[partner] and not trade.finishAt then
@@ -398,9 +398,9 @@ local function cancelTrade(player: Player): Types.Result
 	if not trade then
 		return { ok = true }
 	elseif trade.settling then
-		return fail("A troca já está sendo salva.")
+		return fail("The trade is already being saved.")
 	end
-	close(trade, `{player.DisplayName} cancelou a troca.`)
+	close(trade, `{player.DisplayName} canceled the trade.`)
 	return { ok = true }
 end
 
@@ -410,7 +410,7 @@ local function checkTrades()
 			continue
 		end
 		if not canTrade(player) then
-			close(trade, `A troca acabou: {player.DisplayName} saiu da zona segura.`)
+			close(trade, `Trade over: {player.DisplayName} left the safe zone.`)
 		elseif dropMissing(trade) then
 			offersChanged(trade)
 		end
@@ -462,7 +462,7 @@ function TradeService.playerRemoving(player: Player)
 	trades[player] = nil
 	-- Durante a gravação, `Settlement` decide o que vale para quem ficou e para quem saiu.
 	if trade and not trade.settling then
-		close(trade, `A troca acabou: {player.DisplayName} saiu do jogo.`)
+		close(trade, `Trade over: {player.DisplayName} left the game.`)
 	end
 end
 

@@ -16,6 +16,7 @@ local DailyConfig = require("../src/shared/Config/DailyConfig")
 local ParadeMath = require("../src/shared/ParadeMath")
 local PlayerConfig = require("../src/shared/Config/PlayerConfig")
 local PlaytimeConfig = require("../src/shared/Config/PlaytimeConfig")
+local Label = require("../src/shared/Label")
 local PrizeText = require("../src/shared/PrizeText")
 local CombatConfig = require("../src/shared/Config/CombatConfig")
 local RebirthConfig = require("../src/shared/Config/RebirthConfig")
@@ -148,14 +149,16 @@ test("eventos: nunca repete, só saem os ligados, e todos têm a mesma chance", 
 	local previous: string? = nil
 	for _ = 1, 30000 do
 		local event = Formulas.pickEvent(previous, math.random())
-		assert(event.id ~= previous)
+		assert(event.id ~= previous or enabled == 1)
 		previous = event.id
 		count[event.id] = (count[event.id] or 0) + 1
 	end
 	for _, event in EventConfig.events do
 		near((count[event.id] or 0) / 30000, if event.enabled then 1 / enabled else 0, 0.02)
 	end
-	assert(Formulas.pickEvent(nil, 0.9999).id == "eclipse")
+	-- Pedido do dono em 30/12/2026: só a Fúria, sempre 20 minutos depois do fim da anterior.
+	assert(enabled == 1 and Formulas.pickEvent("fury", 0.9999).id == "fury")
+	assert(Formulas.pickEvent("fury", 0).waitSeconds == 20 * 60)
 	-- Depois de uma Medusa chamada pelo comando de teste, o sorteio continua só com os ligados.
 	assert(Formulas.pickEvent("medusa", 0).enabled and Formulas.pickEvent("medusa", 0.9999).enabled)
 end)
@@ -170,6 +173,15 @@ end)
 test("eventos: ovos sobem um nível, sem passar do último", function()
 	assert(Formulas.raiseRarity("Comum") == "Incomum" and Formulas.raiseRarity("Mítico") == "Mítico")
 	assert(Formulas.raiseModifier("Nenhum") == "Secreto" and Formulas.raiseModifier("Divino") == "Divino")
+end)
+
+test("nomes na tela: toda raridade, modificador e qualidade tem o seu em inglês", function()
+	for _, list in { EggConfig.rarities, EggConfig.modifiers, EggConfig.qualities } :: { any } do
+		for _, entry in list do
+			assert(Label.of(entry.id) ~= entry.id or entry.id == "Normal", entry.id)
+		end
+	end
+	assert(Label.egg("Mítico") == "Mythic Egg" and Label.of("Exclusiva") == "Exclusive")
 end)
 
 test("fusão: duas iguais viram uma com o próximo modificador e a melhor qualidade", function()
@@ -386,7 +398,7 @@ test("números por extenso e porcentagens em inglês", function()
 	for value, expected in { [3] = "3", [999] = "999", [1000] = "1,000", [123456] = "123,456", [26e9] = "26,000,000,000" } do
 		assert(Format.full(value) == expected, `esperado {expected}, veio {Format.full(value)}`)
 	end
-	for value, expected in { [0] = "0 segundos", [1] = "1 segundo", [60] = "1 minuto", [203.2] = "3 minutos 24 segundos" } do
+	for value, expected in { [0] = "0 seconds", [1] = "1 second", [60] = "1 minute", [203.2] = "3 minutes 24 seconds" } do
 		assert(Format.longDuration(value) == expected, `esperado {expected}, veio {Format.longDuration(value)}`)
 	end
 	for value, expected in { [0.025] = "2.5%", [0.1] = "10%", [1] = "100%", [0] = "0%" } do
@@ -703,7 +715,7 @@ test("loja: chaves e ids não se repetem, e todo produto tem conteúdo", functio
 		end
 	end
 	local starter = PrizeText.describe(StoreConfig.products[1].prize, 0, 1, 1)
-	assert(starter == "Thunderbird (exclusiva, Perfeito, $500/s) + $3K + 2x dinheiro e Velocidade por 10 min", starter)
+	assert(starter == "Thunderbird (exclusive, Perfect, $500/s) + $3K + 2x money and Speed for 10 min", starter)
 end)
 
 test("todo prêmio tem texto e raridade válida", function()

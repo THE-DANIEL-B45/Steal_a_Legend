@@ -5,9 +5,9 @@ export type Event = { id: string, name: string, emoji: string, waitSeconds: numb
 -- `waitSeconds`: do sorteio, no fim do evento anterior, até ele começar. Decidido.
 -- `enabled`: false = nunca é sorteado; só acontece pelos comandos de teste. Um ou mais precisam ficar ligados.
 local events: { Event } = {
-	{ id = "medusa", name = "Medusa Colossal", emoji = "🐍", waitSeconds = 15 * 60, enabled = false }, -- ainda não está pronta
-	{ id = "fury", name = "Fúria dos Deuses", emoji = "⚡", waitSeconds = 20 * 60, enabled = true },
-	{ id = "eclipse", name = "Eclipse", emoji = "🌑", waitSeconds = 20 * 60, enabled = true },
+	{ id = "medusa", name = "Colossal Medusa", emoji = "🐍", waitSeconds = 15 * 60, enabled = false }, -- ainda não está pronta
+	{ id = "fury", name = "Wrath of the Gods", emoji = "⚡", waitSeconds = 20 * 60, enabled = true },
+	{ id = "eclipse", name = "Eclipse", emoji = "🌑", waitSeconds = 20 * 60, enabled = false }, -- desligado pelo dono em 30/12/2026, pela classificação indicativa; para voltar: true
 }
 
 return table.freeze({

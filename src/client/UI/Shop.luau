@@ -7,6 +7,7 @@ local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
+local Label = require(Shared.Label)
 local TrailConfig = require(Shared.Config:WaitForChild("TrailConfig"))
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 local Types = require(Shared.Types)
@@ -29,13 +30,13 @@ local PREVIEW = Vector2.new(186, 124)
 
 type Mode = "sell" | "buy"
 local MODES: { { mode: Mode, text: string, icon: string } } = {
-	{ mode = "buy", text = "Comprar", icon = "rbxassetid://114764547154418" },
-	{ mode = "sell", text = "Vender", icon = Icons.money },
+	{ mode = "buy", text = "Buy", icon = "rbxassetid://114764547154418" },
+	{ mode = "sell", text = "Sell", icon = Icons.money },
 }
 type Kind = "creature" | "egg"
 local TABS: { { kind: Kind, text: string, icon: string, empty: string } } = {
-	{ kind = "creature", text = "Criaturas", icon = MenuKit.icons.paw, empty = "Nenhuma criatura na mochila." },
-	{ kind = "egg", text = "Ovos", icon = MenuKit.icons.egg, empty = "Nenhum ovo na mochila." },
+	{ kind = "creature", text = "Creatures", icon = MenuKit.icons.paw, empty = "No creatures in your backpack." },
+	{ kind = "egg", text = "Eggs", icon = MenuKit.icons.egg, empty = "No eggs in your backpack." },
 }
 
 local SELL_ALL_WIDTH = 324
@@ -94,10 +95,10 @@ local function drawItem(page: Frame, item: Types.Item, at: Vector2)
 	local modifier = NameTagConfig.modifiers[item.modifier]
 	local details = {}
 	if modifier then
-		table.insert(details, item.modifier)
+		table.insert(details, Label.of(item.modifier))
 	end
 	if item.kind == "creature" then
-		table.insert(details, item.quality)
+		table.insert(details, Label.of(item.quality))
 	end
 	local detailsLabel = MenuKit.text(card, "", {
 		size = Vector2.new(CARD.X - 12, 26),
@@ -107,7 +108,7 @@ local function drawItem(page: Frame, item: Types.Item, at: Vector2)
 	})
 	Translate.set(detailsLabel, table.concat(details, " · "))
 	if exclusive then
-		MenuKit.chip(card, "Exclusiva: não\npode ser vendida", {
+		MenuKit.chip(card, "Exclusive:\ncan't be sold", {
 			name = "NotForSale",
 			size = Vector2.new(CARD.X - 20, 54),
 			at = Vector2.new(10, CARD.Y - 64),
@@ -140,9 +141,9 @@ local function refreshTrails(current: Types.PlayerState)
 		local equipped = current.equippedTrail == trail.id
 		entry.equipped.Visible = equipped
 		if equipped then
-			button.set("Tirar", "gray", true)
+			button.set("Remove", "gray", true)
 		elseif current.trails[trail.id] then
-			button.set("Equipar", "blue", true)
+			button.set("Equip", "blue", true)
 		else
 			button.set(Format.number(trail.price), if current.diamonds >= trail.price then "green" else "gray", true, MenuKit.icons.diamond)
 		end
@@ -191,7 +192,7 @@ local function drawTrail(page: Frame, trail: TrailConfig.Trail, index: number, a
 	equipped.Visible = false
 	equipped.ZIndex = 8
 	equipped.Parent = card
-	MenuKit.sticker(equipped, "EM USO", { size = Vector2.new(104, 36), at = Vector2.new(TRAIL_CARD.X - 100, 4), theme = "red" })
+	MenuKit.sticker(equipped, "IN USE", { size = Vector2.new(104, 36), at = Vector2.new(TRAIL_CARD.X - 100, 4), theme = "red" })
 	local button = MenuKit.button(card, {
 		name = "Buy",
 		size = Vector2.new(TRAIL_CARD.X - 20, 56),
@@ -209,14 +210,14 @@ end
 
 local function drawTrails(current: Types.PlayerState)
 	local top, width = Kit.page(window, 62)
-	MenuFx.wave(top, "RASTROS", {
+	MenuFx.wave(top, "TRAILS", {
 		size = Vector2.new(300, 54),
 		at = Vector2.new(8, 2),
 		max = 44,
 		colors = MenuFx.flow.offer,
 		align = Enum.HorizontalAlignment.Left,
 	})
-	MenuKit.text(top, "Todos veem quando você corre!", {
+	MenuKit.text(top, "Everyone sees it when you run!", {
 		size = Vector2.new(286, 34),
 		at = Vector2.new(306, 13),
 		max = 22,
@@ -283,8 +284,8 @@ local function addTabs(items: { Types.Item })
 		size = Vector2.new(SELL_ALL_WIDTH, 56),
 		at = Vector2.new(width - SELL_ALL_WIDTH - 4, 0),
 		theme = "green",
-		text = "VENDER TUDO",
-		confirmText = "TEM CERTEZA?",
+		text = "SELL ALL",
+		confirmText = "ARE YOU SURE?",
 		icon = MenuKit.icons.money,
 		max = 28,
 		onActivated = function()
@@ -340,7 +341,7 @@ end
 -- `open` abre a loja de Robux em uma seção.
 function Shop.start(open: (section: string) -> ())
 	openStore = open
-	window = Kit.window("Lojinha", {
+	window = Kit.window("Market", {
 		maxSize = SIZE,
 		icon = Icons.money,
 		theme = "green",

@@ -30,7 +30,7 @@ local function addName(model: Model, step: BasePart, place: number, name: string
 	label.Font = Enum.Font.GothamBold
 	label.TextColor3 = PodiumConfig.places[place].name
 	label.TextStrokeTransparency = 0
-	label.Text = `{place}º {name}`
+	label.Text = `#{place} {name}`
 	label.Parent = gui
 	gui.Parent = model
 end

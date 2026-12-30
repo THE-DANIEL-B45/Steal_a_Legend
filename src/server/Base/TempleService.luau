@@ -29,7 +29,7 @@ type Display = { itemId: string, model: Model, timer: TextLabel? }
 type Showcase = { id: string?, model: Model?, waiting: string?, since: number }
 
 local SHOWCASE_SCALE = 1.25 -- [TESTAR] em relação ao slot
-local SHOWCASE_TITLE = "★ MELHOR CRIATURA ★"
+local SHOWCASE_TITLE = "★ BEST CREATURE ★"
 local SHOWCASE_DELAY = 11.5 -- da criatura saindo do ovo até o fim da roleta: só depois o destaque mostra a qualidade
 
 local TempleService = {}
@@ -243,16 +243,16 @@ end
 local function checkSlot(player: Player, slot: any): (Types.PlayerData?, Types.Result)
 	local data = services.DataService.get(player)
 	if not data or not displays[player] then
-		return nil, fail("Seu progresso ainda está carregando.")
+		return nil, fail("Your progress is still loading.")
 	end
 	if type(slot) ~= "number" or slot % 1 ~= 0 then
-		return nil, fail("Pedido inválido.")
+		return nil, fail("Invalid request.")
 	end
 	if slot < 1 or slot > getOpenSlots(player, data) then
-		return nil, fail("Esse slot ainda não está liberado.")
+		return nil, fail("That slot isn't unlocked yet.")
 	end
 	if not isNearSlot(player, slot) then
-		return nil, fail("Chegue mais perto do slot.")
+		return nil, fail("Get closer to the slot.")
 	end
 	return data, { ok = true }
 end
@@ -295,7 +295,7 @@ local function hatchEgg(player: Player, slot: any): Types.Result
 	end
 	local egg = findInSlot(data, slot)
 	if not egg or egg.kind ~= "egg" or not isReady(egg) then
-		return fail("Esse ovo ainda não está pronto.")
+		return fail("That egg isn't ready yet.")
 	end
 	hatch(player, data, egg)
 	return result
@@ -308,10 +308,10 @@ local function hurryEgg(player: Player, slot: any): Types.Result
 	end
 	local egg = findInSlot(data, slot)
 	if not egg or egg.kind ~= "egg" or not egg.hatchAt or isReady(egg) then
-		return fail("Esse ovo não precisa ser acelerado.")
+		return fail("This egg doesn't need speeding up.")
 	end
 	if services.TutorialService.isActive(player) then
-		return fail("Termine o tutorial para acelerar ovos.")
+		return fail("Finish the tutorial to speed up eggs.")
 	end
 	local price = Formulas.hurryPrice(egg.hatchAt - os.time())
 	if not services.DiamondService.trySpend(player, price) then
@@ -335,13 +335,13 @@ local function placeItem(player: Player, slot: any): Types.Result
 	local heldId = InventoryTools.getHeldId(player)
 	local item = heldId and data.items[heldId]
 	if not item or item.slot then
-		return fail("Equipe um ovo ou uma criatura primeiro.")
+		return fail("Equip an egg or a creature first.")
 	end
 
 	local previous = findInSlot(data, slot)
 	if previous then
 		if previous.kind == "egg" then
-			return fail("Já há um ovo nesse slot. Espere ele chocar.")
+			return fail("There's already an egg in that slot. Wait for it to hatch.")
 		end
 		removeFromSlot(player, data, previous)
 	end
@@ -364,12 +364,12 @@ end
 local function setFollower(player: Player, itemId: any): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
-		return fail("Seu progresso ainda está carregando.")
+		return fail("Your progress is still loading.")
 	end
 	if itemId ~= nil then
 		local item = if type(itemId) == "string" then data.items[itemId] else nil
 		if not item or item.kind ~= "creature" or not item.slot then
-			return fail("Só uma criatura que está em um slot pode seguir você.")
+			return fail("Only a creature in a slot can follow you.")
 		end
 	end
 	changeFollower(player, data, itemId)
@@ -380,14 +380,14 @@ end
 local function storeCreature(player: Player, itemId: any): Types.Result
 	local data = services.DataService.get(player)
 	if not data or not displays[player] then
-		return fail("Seu progresso ainda está carregando.")
+		return fail("Your progress is still loading.")
 	end
 	local item = if type(itemId) == "string" then data.items[itemId] else nil
 	if not item or item.kind ~= "creature" or not item.slot then
-		return fail("Essa criatura não está em um slot.")
+		return fail("That creature isn't in a slot.")
 	end
 	if not TempleService.hasInventorySpace(player) then
-		return fail("Sua mochila está cheia.")
+		return fail("Your backpack is full.")
 	end
 	removeFromSlot(player, data, item)
 	services.DataService.markChanged(player)
@@ -399,7 +399,7 @@ end
 local function equipBest(player: Player): Types.Result
 	local data = services.DataService.get(player)
 	if not data or not displays[player] then
-		return fail("Seu progresso ainda está carregando.")
+		return fail("Your progress is still loading.")
 	end
 	local creatures: { Types.Creature } = {}
 	local available = getOpenSlots(player, data)
@@ -442,11 +442,11 @@ end
 local function followBest(player: Player): Types.Result
 	local data = services.DataService.get(player)
 	if not data or not displays[player] then
-		return fail("Seu progresso ainda está carregando.")
+		return fail("Your progress is still loading.")
 	end
 	local best = Formulas.bestFollower(data.items, data.followerId)
 	if not best then
-		return fail("Você ainda não tem criaturas.")
+		return fail("You don't have any creatures yet.")
 	end
 	if not best.slot then
 		local slot: number? = nil
@@ -464,7 +464,7 @@ local function followBest(player: Player): Types.Result
 				end
 			end
 			if not weakest then
-				return fail("Seus slots estão com ovos. Espere um chocar.")
+				return fail("Your slots are full of eggs. Wait for one to hatch.")
 			end
 			slot = weakest.slot
 			removeFromSlot(player, data, weakest)
@@ -484,17 +484,17 @@ end
 local function checkSale(player: Player): (Types.PlayerData?, Types.Result)
 	local data = services.DataService.get(player)
 	if not data then
-		return nil, fail("Seu progresso ainda está carregando.")
+		return nil, fail("Your progress is still loading.")
 	end
 	-- O dinheiro da venda pularia passos do tutorial.
 	if services.TutorialService.isActive(player) then
-		return nil, fail("Termine o tutorial para vender.")
+		return nil, fail("Finish the tutorial to sell.")
 	end
 	if services.TradeService.isSettling(player) then
-		return nil, fail("Espere a troca terminar.")
+		return nil, fail("Wait for the trade to finish.")
 	end
 	if not services.WorldService.isAtShop(player, "Shop") then
-		return nil, fail("Chegue mais perto da loja.")
+		return nil, fail("Get closer to the shop.")
 	end
 	return data, { ok = true }
 end
@@ -506,10 +506,10 @@ local function sellItem(player: Player, itemId: any): Types.Result
 	end
 	local item = if type(itemId) == "string" then data.items[itemId] else nil
 	if not item or item.slot then
-		return fail("Só dá para vender o que está na mochila.")
+		return fail("You can only sell what's in your backpack.")
 	end
 	if not Formulas.canSell(item) then
-		return fail("Uma criatura exclusiva não pode ser vendida.")
+		return fail("Exclusive creatures can't be sold.")
 	end
 	data.items[item.id] = nil
 	syncTools(player, data)
@@ -524,7 +524,7 @@ local function sellItems(player: Player, itemIds: any): Types.Result
 		return result
 	end
 	if type(itemIds) ~= "table" then
-		return fail("Pedido inválido.")
+		return fail("Invalid request.")
 	end
 	local count, value = 0, 0
 	for _, id in itemIds do
@@ -536,11 +536,11 @@ local function sellItems(player: Player, itemIds: any): Types.Result
 		end
 	end
 	if count == 0 then
-		return fail("Não há nada para vender.")
+		return fail("There is nothing to sell.")
 	end
 	syncTools(player, data)
 	services.EconomyService.addMoney(player, value)
-	Remotes.event("Notify"):FireClient(player, `Vendeu {count} por ${Format.number(value)}!`, "money")
+	Remotes.event("Notify"):FireClient(player, `Sold {count} for ${Format.number(value)}!`, "money")
 	return result
 end
 
@@ -548,26 +548,26 @@ end
 local function fuseCreatures(player: Player, firstId: any, secondId: any): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
-		return fail("Seu progresso ainda está carregando.")
+		return fail("Your progress is still loading.")
 	end
 	local first = if type(firstId) == "string" then data.items[firstId] else nil
 	local second = if type(secondId) == "string" then data.items[secondId] else nil
 	local result = if first and second then Formulas.fuse(first, second) else nil
 	if not first or not second or not result then
-		return fail("Essas duas não podem ser fundidas.")
+		return fail("Those two can't be fused.")
 	end
 	if services.TutorialService.isActive(player) then
-		return fail("Termine o tutorial para fundir.")
+		return fail("Finish the tutorial to fuse.")
 	end
 	if services.TradeService.isSettling(player) then
-		return fail("Espere a troca terminar.")
+		return fail("Wait for the trade to finish.")
 	end
 	if not services.WorldService.isAtShop(player, "Fusion") then
-		return fail("Chegue mais perto da máquina de fusão.")
+		return fail("Get closer to the fusion machine.")
 	end
 	-- Só ocupa um lugar novo se as duas estavam em slots.
 	if first.slot and second.slot and not TempleService.hasInventorySpace(player) then
-		return fail("Sua mochila está cheia.")
+		return fail("Your backpack is full.")
 	end
 	-- Id novo: a mochila troca as duas Tools por outra.
 	result.id = HttpService:GenerateGUID(false)
@@ -587,24 +587,24 @@ end
 local function polishCreature(player: Player, itemId: any): Types.Result
 	local data = services.DataService.get(player)
 	if not data or not displays[player] then
-		return fail("Seu progresso ainda está carregando.")
+		return fail("Your progress is still loading.")
 	end
 	local item = if type(itemId) == "string" then data.items[itemId] else nil
 	if not item or item.kind ~= "creature" then
-		return fail("Essa criatura mudou. Confira de novo.")
+		return fail("This creature changed. Check again.")
 	end
 	local result, price = Formulas.polish(item)
 	if not result then
-		return fail("Essa criatura não pode ser polida.")
+		return fail("This creature can't be polished.")
 	end
 	if services.TutorialService.isActive(player) then
-		return fail("Termine o tutorial para polir.")
+		return fail("Finish the tutorial to polish.")
 	end
 	if services.TradeService.isSettling(player) then
-		return fail("Espere a troca terminar.")
+		return fail("Wait for the trade to finish.")
 	end
 	if not services.WorldService.isAtShop(player, "Fusion") then
-		return fail("Chegue mais perto da máquina de fusão.")
+		return fail("Get closer to the fusion machine.")
 	end
 	if not services.DiamondService.trySpend(player, price) then
 		return { ok = false, missing = { kind = "diamonds", amount = price - data.diamonds } }
@@ -629,11 +629,11 @@ end
 local function buySlots(player: Player): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
-		return fail("Seu progresso ainda está carregando.")
+		return fail("Your progress is still loading.")
 	end
 	local upgrade = Formulas.nextSlotUpgrade(data.slotCount)
 	if not upgrade then
-		return fail("Seu templo já tem todos os slots.")
+		return fail("Your temple already has every slot.")
 	end
 	if not services.EconomyService.trySpend(player, upgrade.price) then
 		return { ok = false, missing = { kind = "money", amount = upgrade.price - data.money } }

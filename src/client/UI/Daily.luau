@@ -12,7 +12,7 @@ local PrizeWindow = require(script.Parent.PrizeWindow)
 
 local Daily = {}
 
-Daily.title = "Diário"
+Daily.title = "Daily"
 
 function Daily.create(): PrizeWindow.PrizeWindow
 	return PrizeWindow.create({
@@ -20,12 +20,12 @@ function Daily.create(): PrizeWindow.PrizeWindow
 		icon = Icons.daily,
 		theme = "blue",
 		note = function()
-			return "Faltou um dia? Continua daqui!"
+			return "Missed a day? Keep going from here!"
 		end,
 		remote = "ClaimDaily",
 		prizes = DailyConfig.prizes,
 		getName = function(index)
-			return `Dia {index}`
+			return `Day {index}`
 		end,
 		getKey = function(index)
 			return index

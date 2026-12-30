@@ -13,7 +13,7 @@ Funcionam só no Studio. No jogo publicado eles não existem.
 ## Comandos
 
 ### Escolher o próximo evento
-Troca o evento que está na contagem. Nomes: `fury` (Fúria dos Deuses), `eclipse` e `medusa`. O número é em quantos segundos começa. Não funciona enquanto um evento está acontecendo.
+Troca o evento que está na contagem. Nomes: `fury` (Fúria dos Deuses), `eclipse` e `medusa`. O número é em quantos segundos começa. Não funciona enquanto um evento está acontecendo. O Eclipse e a Medusa estão fora do sorteio e só acontecem com o comando.
 ```lua
 game.ServerStorage.Dev:Invoke("eventIn", "fury", 5)
 ```

@@ -69,7 +69,7 @@ function WeakCreature.start()
 	photo.Position = UDim2.fromOffset(4, 4)
 	photo.ZIndex = 4
 	photo.Parent = tile
-	MenuKit.text(drawer, "Criatura fraca demais!", {
+	MenuKit.text(drawer, "This creature is too weak!", {
 		size = Vector2.new(SIZE.X - PHOTO - 40, 60),
 		at = Vector2.new(PHOTO + 26, HIDDEN + 20),
 		max = 36,

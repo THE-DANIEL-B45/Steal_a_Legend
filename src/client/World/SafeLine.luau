@@ -74,7 +74,7 @@ function SafeLine.start()
 	label.Size = UDim2.fromOffset(PLATE.X * PIXELS - 30, PLATE.Y * PIXELS - 16)
 	label.Rotation = 90 -- de pé para quem olha da praça para o corredor
 	label.TextScaled = true
-	label.Text = "ZONA SEGURA"
+	label.Text = "SAFE ZONE"
 	TextStyle.apply(label, { Color3.new(1, 1, 1), rgb(120, 255, 160) })
 	label.Parent = gui
 

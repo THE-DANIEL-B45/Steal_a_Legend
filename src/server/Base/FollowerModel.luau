@@ -1,9 +1,10 @@
 --!strict
 -- Cópia da criatura que acompanha o jogador. A original continua no slot.
 -- O servidor só diz de quem ela é e o que ataca; cada cliente a move (client/World/Followers).
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
 
-local SCALE = 0.6
+local FollowerConfig = require(ReplicatedStorage.Shared.Config.FollowerConfig)
 
 local FollowerModel = {}
 
@@ -25,7 +26,7 @@ end
 
 function FollowerModel.show(player: Player, model: Model)
 	FollowerModel.clear(player)
-	model:ScaleTo(SCALE)
+	model:ScaleTo(FollowerConfig.scale)
 	-- No servidor o modelo não sai do lugar: sem isto, sumiria para quem está longe dele.
 	model.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
 	model:SetAttribute("OwnerUserId", player.UserId)

@@ -13,6 +13,7 @@ local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local HatchShowConfig = require(Shared.Config:WaitForChild("HatchShowConfig"))
 local ItemText = require(Shared.ItemText)
+local Label = require(Shared:WaitForChild("Label"))
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 local TextStyle = require(Shared:WaitForChild("TextStyle"))
 local Types = require(Shared.Types)
@@ -255,7 +256,7 @@ local function createSkip()
 	gloss.BackgroundColor3 = Color3.new(1, 1, 1)
 	gloss.BackgroundTransparency = 0.84
 	corner(gloss, 11)
-	skipLabel = centeredText(face, "PULAR", 46, HudKit.colors.white, UDim2.fromScale(0.5, 0.5))
+	skipLabel = centeredText(face, "SKIP", 46, HudKit.colors.white, UDim2.fromScale(0.5, 0.5))
 	skipLabel.ZIndex = 2
 	button.Parent = side
 	HudKit.bounce(button, button)
@@ -279,7 +280,7 @@ local function createInfo()
 	oddsLabel = add(3, 50, HudKit.colors.white)
 	incomeLabel = add(4, 46, NameTagConfig.income)
 	newLabel = add(5, 38, HudKit.colors.bonus)
-	newLabel.Text = "Nova no Índice!"
+	newLabel.Text = "New in the Index!"
 end
 
 local function createCheer()
@@ -322,7 +323,7 @@ function QualityReel.start()
 	})
 	multiplierLabel = centeredText(side, "", 100, HudKit.colors.white, UDim2.new(0.5, 0, 0, 62))
 	multiplierScale = newScale(multiplierLabel)
-	centeredText(side, "Multiplicador de renda", 36, HudKit.colors.white, UDim2.new(0.5, 0, 0, 134))
+	centeredText(side, "Income multiplier", 36, HudKit.colors.white, UDim2.new(0.5, 0, 0, 134))
 	createFrame()
 	createSelector()
 	createCheer()
@@ -352,7 +353,7 @@ local function addStrip(index: number, quality: EggConfig.Quality)
 	stroke(frame, DARK, 4)
 	local art = newImage(frame, "Art", HatchShowConfig.strips[quality.id], UDim2.fromScale(1, 1), UDim2.fromScale(0.5, 0.5))
 	corner(art, 10)
-	local label = centeredText(frame, quality.id, 58, HudKit.colors.white, UDim2.fromScale(0.5, 0.5))
+	local label = centeredText(frame, Label.of(quality.id), 58, HudKit.colors.white, UDim2.fromScale(0.5, 0.5))
 	label.ZIndex = 2
 	local shade = newFrame(frame, "Shade", UDim2.fromScale(1, 1), UDim2.fromScale(0.5, 0.5))
 	shade.BackgroundColor3 = NIGHT
@@ -423,23 +424,21 @@ function QualityReel.open(creature: Types.Creature, lucky: boolean)
 	setMultiplier(qualities[1])
 
 	local rarity = ItemText.rarity(creature.creatureId, creature.rarity)
-	rarityLabel.Text = string.upper(rarity)
-	-- string.upper não muda as letras com acento.
-	rarityLabel.Text = string.gsub(string.gsub(string.gsub(rarityLabel.Text, "é", "É"), "á", "Á"), "í", "Í")
+	rarityLabel.Text = string.upper(Label.of(rarity))
 	TextStyle.setColors(rarityLabel, NameTagConfig.rarities[rarity])
 	local look = NameTagConfig.modifiers[creature.modifier]
 	nameLabel.AutoLocalize = false
 	nameLabel.Text = Translate.text(ItemText.title(creature)) .. (if look then ` {Translate.text(look.text)}` else "")
 	TextStyle.setColors(nameLabel, if look then look.colors else HudKit.colors.white)
 	local chance = Formulas.chanceBeforeQuality(creature)
-	setOdds(if chance then `1 em {Format.odds(1 / chance)}` else "", HudKit.colors.white)
+	setOdds(if chance then `1 in {Format.odds(1 / chance)}` else "", HudKit.colors.white)
 	incomeLabel.Visible = false
 	newLabel.Visible = false
 	cheer.Visible = false
 	halo.Transparency = 1
 	selector.Size = OPEN
 	rays.ImageTransparency = 1
-	skipLabel.Text = "PULAR"
+	skipLabel.Text = "SKIP"
 
 	screen.Enabled = true
 	pop(sideScale, 0.6)
@@ -465,7 +464,7 @@ local function land(creature: Types.Creature, isNew: boolean)
 	burst(effects, colors, result.rings, result.confetti)
 
 	cheerTop.Text = result.cheer
-	cheerName.Text = `{quality.id}!`
+	cheerName.Text = `{Label.of(quality.id)}!`
 	TextStyle.setColors(cheerName, colors)
 	-- "1 em 4", e "1 em 1.7" na mais comum.
 	local chance = quality.chance
@@ -474,7 +473,7 @@ local function land(creature: Types.Creature, isNew: boolean)
 			chance = option.chance
 		end
 	end
-	cheerOdds.Text = `1 em {string.gsub(string.format("%.1f", 1 / chance), "%.0$", "")}`
+	cheerOdds.Text = `1 in {string.gsub(string.format("%.1f", 1 / chance), "%.0$", "")}`
 	cheer.Visible = true
 	pop(cheerScale, 0.2)
 
@@ -483,7 +482,7 @@ local function land(creature: Types.Creature, isNew: boolean)
 	incomeLabel.Text = `${Format.number(income)}/s`
 	incomeLabel.Visible = true
 	newLabel.Visible = isNew
-	skipLabel.Text = "CONTINUAR"
+	skipLabel.Text = "CONTINUE"
 end
 
 -- Gira até a qualidade sorteada. Espera acabar; `isCancelled` interrompe.

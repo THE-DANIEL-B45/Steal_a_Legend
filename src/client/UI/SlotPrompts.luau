@@ -46,7 +46,7 @@ local function getCreatureAction(occupant: Types.Item?, followerId: string?): Ac
 	end
 	local following = followerId == occupant.id
 	return {
-		text = if following then "Parar de seguir" else "Seguir",
+		text = if following then "Stop following" else "Follow",
 		object = ItemText.title(occupant),
 		holdSeconds = 0,
 		run = function()
@@ -69,8 +69,8 @@ local function getItemAction(slot: number, occupant: Types.Item?, held: Types.It
 			end
 			local price = Formulas.hurryPrice(left)
 			return {
-				text = `Acelerar: {price} 💎`,
-				object = `Pronto em {Format.duration(left)}`,
+				text = `Speed up: {price} 💎`,
+				object = `Ready in {Format.duration(left)}`,
 				holdSeconds = DiamondConfig.hurry.holdSeconds,
 				run = function()
 					request("HurryEgg", slot)
@@ -78,7 +78,7 @@ local function getItemAction(slot: number, occupant: Types.Item?, held: Types.It
 			}
 		end
 		return {
-			text = "Rachar ovo",
+			text = "Crack egg",
 			object = ItemText.title(occupant),
 			holdSeconds = 0,
 			run = function()
@@ -91,7 +91,7 @@ local function getItemAction(slot: number, occupant: Types.Item?, held: Types.It
 			return nil
 		end
 		return {
-			text = "Guardar na mochila",
+			text = "Put in backpack",
 			object = ItemText.title(occupant),
 			holdSeconds = EconomyConfig.slotHoldSeconds,
 			run = function()
@@ -101,9 +101,9 @@ local function getItemAction(slot: number, occupant: Types.Item?, held: Types.It
 	end
 	return {
 		text = if occupant
-			then `Substituir {ItemText.title(occupant)}`
-			elseif held.kind == "egg" then "Colocar ovo"
-			else "Colocar criatura",
+			then `Replace {ItemText.title(occupant)}`
+			elseif held.kind == "egg" then "Place egg"
+			else "Place creature",
 		object = ItemText.title(held),
 		holdSeconds = if occupant then EconomyConfig.slotHoldSeconds else 0,
 		run = function()

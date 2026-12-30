@@ -12,7 +12,7 @@ local function bindRemote(name: string, handler: (player: Player, ...any) -> Typ
 			return result
 		end
 		warn(`[{name}] {result}`)
-		return { ok = false, message = "Algo deu errado. Tente de novo." }
+		return { ok = false, message = "Something went wrong. Try again." }
 	end
 end
 

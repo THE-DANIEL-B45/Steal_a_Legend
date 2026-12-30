@@ -139,8 +139,8 @@ local function createSign()
 	signGui.MaxDistance = SIGN_DISTANCE
 	signGui.Enabled = false
 	local width = SIGN_SIZE.X * SIGN_PIXELS
-	MenuKit.text(signGui, "COLETA", { size = Vector2.new(width - 40, 56), at = Vector2.new(20, 14), max = 52 })
-	MenuKit.text(signGui, "AUTOMÁTICA", { size = Vector2.new(width - 40, 56), at = Vector2.new(20, 64), max = 52 })
+	MenuKit.text(signGui, "AUTO", { size = Vector2.new(width - 40, 56), at = Vector2.new(20, 14), max = 52 })
+	MenuKit.text(signGui, "COLLECT", { size = Vector2.new(width - 40, 56), at = Vector2.new(20, 64), max = 52 })
 	signButton = MenuKit.button(signGui, {
 		name = "Buy",
 		size = Vector2.new(width - 70, 76),
@@ -184,7 +184,7 @@ local function drawBoard(state: Types.PlayerState, automatic: boolean)
 	drawAmulet(diamondRow, state, "diamonds")
 	diamondRow.frame.Visible = not automatic
 	diamondRow.label.Text = Format.number(state.pendingDiamonds)
-	hintRow.label.Text = if automatic then "Coleta automática" else "Fique aqui para coletar"
+	hintRow.label.Text = if automatic then "Auto collect" else "Stand here to collect"
 end
 
 function CollectSpot.start()
@@ -248,7 +248,7 @@ function CollectSpot.tick()
 	if price then
 		signButton.set(tostring(price), "purple", true, MenuKit.icons.robux)
 	else
-		signButton.set(if loaded then "Em breve" else "...", "gray", false)
+		signButton.set(if loaded then "Coming soon" else "...", "gray", false)
 	end
 end
 

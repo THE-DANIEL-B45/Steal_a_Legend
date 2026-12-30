@@ -81,7 +81,7 @@ function LeaderboardService.init(given: Contracts.Services)
 end
 
 function LeaderboardService.start()
-	drawBoard = Board.create(services.WorldService.getBoard(), "MAIORES VELOCISTAS", LeaderboardConfig.velocidadeIcon, Format.number)
+	drawBoard = Board.create(services.WorldService.getBoard(), "TOP RUNNERS", LeaderboardConfig.velocidadeIcon, Format.number)
 	drawPodium = Podium.create(services.WorldService.getPodium())
 	task.spawn(function()
 		while true do

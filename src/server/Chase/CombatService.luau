@@ -237,10 +237,10 @@ local function checkBat(player: Player): (getLiving.Living?, Types.Result)
 		return nil, { ok = false }
 	end
 	if services.WorldService.isInSafeZone(living.root.Position) then
-		return nil, { ok = false, message = "O bastão só funciona no corredor." }
+		return nil, { ok = false, message = "The bat only works in the corridor." }
 	end
 	if services.TutorialService.isActive(player) then
-		return nil, { ok = false, message = "O bastão é liberado no fim do tutorial." }
+		return nil, { ok = false, message = "The bat unlocks at the end of the tutorial." }
 	end
 	return living, { ok = true }
 end

@@ -15,8 +15,8 @@ export type Region = {
 -- confira o ritmo de novo.
 local regions: { Region } = {
 	{
-		name = "Floresta Encantada",
-		guardian = "Ent Ancestral",
+		name = "Enchanted Forest",
+		guardian = "Ancient Ent",
 		requirement = 5, -- [TESTAR]
 		velocidadeMultiplier = 1.2, -- [TESTAR]
 		baseIncome = 10, -- [TESTAR]
@@ -25,8 +25,8 @@ local regions: { Region } = {
 		eggSide = "Left",
 	},
 	{
-		name = "Labirinto de Creta",
-		guardian = "Minotauro",
+		name = "Labyrinth of Crete",
+		guardian = "Minotaur",
 		requirement = 300, -- [TESTAR]
 		velocidadeMultiplier = 1.5, -- [TESTAR]
 		baseIncome = 50, -- [TESTAR]
@@ -35,8 +35,8 @@ local regions: { Region } = {
 		eggSide = "Right",
 	},
 	{
-		name = "Forja Vulcânica",
-		guardian = "Ciclope",
+		name = "Volcanic Forge",
+		guardian = "Cyclops",
 		requirement = 1_800, -- [TESTAR]
 		velocidadeMultiplier = 2, -- [TESTAR]
 		baseIncome = 250, -- [TESTAR] cada região rende 5x a anterior
@@ -55,7 +55,7 @@ local regions: { Region } = {
 		eggSide = "Right",
 	},
 	{
-		name = "Reinos Nórdicos",
+		name = "Norse Realms",
 		guardian = "Jörmungandr",
 		requirement = 90_000, -- [TESTAR]
 		velocidadeMultiplier = 3.4, -- [TESTAR]
@@ -65,8 +65,8 @@ local regions: { Region } = {
 		eggSide = "Left",
 	},
 	{
-		name = "Deserto Egípcio",
-		guardian = "Esfinge",
+		name = "Egyptian Desert",
+		guardian = "Sphinx",
 		requirement = 550_000, -- [TESTAR]
 		velocidadeMultiplier = 4.5, -- [TESTAR]
 		baseIncome = 31250, -- [TESTAR]
@@ -75,7 +75,7 @@ local regions: { Region } = {
 		eggSide = "Right",
 	},
 	{
-		name = "Floresta dos Yokais",
+		name = "Yokai Forest",
 		guardian = "Oni",
 		requirement = 3_500_000, -- [TESTAR]
 		velocidadeMultiplier = 6, -- [TESTAR]

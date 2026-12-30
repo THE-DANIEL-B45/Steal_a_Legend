@@ -70,7 +70,7 @@ function Spectate.tick()
 	local target = Players:GetPlayerByUserId(userId)
 	local humanoid = getHumanoid(target)
 	bar.Visible = true
-	label.Text = `Você caiu. Assistindo: {if target then target.DisplayName else "..."}`
+	label.Text = `You're down. Watching: {if target then target.DisplayName else "..."}`
 	if humanoid and camera.CameraSubject ~= humanoid then
 		camera.CameraSubject = humanoid
 	end

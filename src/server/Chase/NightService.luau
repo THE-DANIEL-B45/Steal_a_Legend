@@ -40,7 +40,7 @@ local function setNight(value: boolean)
 	if value then
 		for _, player in Players:GetPlayers() do
 			if services.EggService.isCarrying(player) then
-				Remotes.event("Notify"):FireClient(player, "A noite caiu e você perdeu o ovo.")
+				Remotes.event("Notify"):FireClient(player, "Night fell and you lost the egg.")
 			end
 		end
 		-- Antes de mandar para a base: chegar à zona segura com o ovo na mão o entregaria.
@@ -93,7 +93,7 @@ function NightService.holdCorridor(eventEndsAt: number)
 		if state then
 			services.EggService.returnEgg(player)
 			if state == "carried" then
-				Remotes.event("Notify"):FireClient(player, "O evento começou e você perdeu o ovo.")
+				Remotes.event("Notify"):FireClient(player, "The event started and you lost the egg.")
 			end
 		end
 	end

@@ -2,7 +2,7 @@
 -- Evento da Medusa Colossal. Medidas em studs, tempos em segundos. Tudo [TESTAR], menos o que está
 -- marcado como decidido.
 return table.freeze({
-	name = "Medusa Colossal",
+	name = "Colossal Medusa",
 
 	-- Agenda
 	signupSeconds = 180, -- decidido: inscrições abertas antes do começo

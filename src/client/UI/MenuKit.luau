@@ -430,7 +430,7 @@ function MenuKit.confirmButton(parent: Instance, options: ButtonOptions): Button
 			return
 		end
 		confirming = true
-		button.set(options.confirmText or "Confirmar?", "red", true)
+		button.set(options.confirmText or "Confirm?", "red", true)
 		task.delay(CONFIRM_SECONDS, function()
 			confirming = false
 			if button.frame.Parent then -- a lista pode ter sido refeita

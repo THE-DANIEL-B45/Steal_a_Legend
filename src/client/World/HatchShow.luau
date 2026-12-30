@@ -266,7 +266,7 @@ local function revealChance(current: Show): boolean
 		scale.Scale = math.max(0.75 + 0.25 * progress, scale.Scale - 0.02)
 		if value ~= shown then
 			shown = value
-			label.Text = `1 em {Format.odds(value)}`
+			label.Text = `1 in {Format.odds(value)}`
 			scale.Scale = 0.83 + 0.25 * progress
 			GameSounds.play("hatchCount", progress)
 		end

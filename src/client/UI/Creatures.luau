@@ -7,6 +7,7 @@ local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
+local Label = require(Shared.Label)
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 local RegionArtConfig = require(Shared.Config.RegionArtConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
@@ -53,7 +54,7 @@ local function addRow(theme: MenuKit.Theme, item: Types.Item?): Frame
 		-- O cenário e o nome da região de onde ela veio.
 		local exclusive = item.kind == "creature" and Formulas.isExclusive(item.creatureId)
 		MenuKit.scene(plate, if exclusive then RegionArtConfig.exclusive else RegionArtConfig.regions[item.regionId], 0.3)
-		MenuKit.text(plate, if exclusive then "Exclusiva" else RegionConfig[item.regionId].name, {
+		MenuKit.text(plate, if exclusive then "Exclusive" else RegionConfig[item.regionId].name, {
 			name = "Region",
 			size = Vector2.new(520, 34),
 			at = Vector2.new(LEFT, 98),
@@ -93,7 +94,7 @@ local function addChips(plate: Frame, creature: Types.Creature)
 	add(`x{Formulas.followerMultiplier(creature)}`, MenuKit.icons.velocidade, 152)
 
 	-- Qualidade e modificador ao lado do nome.
-	MenuKit.chip(plate, creature.quality, {
+	MenuKit.chip(plate, Label.of(creature.quality), {
 		size = Vector2.new(112, 36),
 		at = Vector2.new(442, 12),
 		theme = NameTagConfig.qualities[creature.quality],
@@ -101,7 +102,7 @@ local function addChips(plate: Frame, creature: Types.Creature)
 	})
 	local modifier = NameTagConfig.modifiers[creature.modifier]
 	if modifier then
-		MenuKit.chip(plate, creature.modifier, {
+		MenuKit.chip(plate, Label.of(creature.modifier), {
 			size = Vector2.new(108, 36),
 			at = Vector2.new(562, 12),
 			theme = modifier.colors,
@@ -113,7 +114,7 @@ end
 local function describeEgg(egg: Types.Egg): string
 	-- hatchAt vem do relógio do servidor, não do aparelho do jogador.
 	local left = (egg.hatchAt or 0) - Workspace:GetServerTimeNow()
-	return if left > 0 then Format.duration(left) else "Pronto!"
+	return if left > 0 then Format.duration(left) else "Ready!"
 end
 
 local function addSlot(slot: number, item: Types.Item?, followerId: string?)
@@ -124,7 +125,7 @@ local function addSlot(slot: number, item: Types.Item?, followerId: string?)
 			at = Vector2.new(38, 10),
 			color = Color3.fromRGB(70, 74, 100),
 		})
-		MenuKit.text(plate, `Slot {slot} vazio`, {
+		MenuKit.text(plate, `Slot {slot} empty`, {
 			size = Vector2.new(500, 48),
 			at = Vector2.new(LEFT, 18),
 			max = 32,
@@ -151,7 +152,7 @@ local function addSlot(slot: number, item: Types.Item?, followerId: string?)
 			size = Vector2.new(168, 54),
 			at = Vector2.new(width - 180, 14),
 			theme = if following then "red" else "green",
-			text = if following then "Parar" else "Seguir",
+			text = if following then "Stop" else "Follow",
 			onActivated = function()
 				request("SetFollower", if following then nil else item.id)
 			end,
@@ -161,7 +162,7 @@ local function addSlot(slot: number, item: Types.Item?, followerId: string?)
 			size = Vector2.new(168, 48),
 			at = Vector2.new(width - 180, 77),
 			theme = "blue",
-			text = "Guardar",
+			text = "Store",
 			max = 24,
 			onActivated = function()
 				request("StoreCreature", item.id)
@@ -198,7 +199,7 @@ local function draw(force: boolean)
 	local best = Formulas.bestFollower(current.items, current.followerId)
 	local alreadyBest = best ~= nil and best.id == current.followerId
 	followBest.set(
-		"Melhor seguidor",
+		"Best follower",
 		if best and not alreadyBest then "teal" else "gray",
 		best ~= nil and not alreadyBest,
 		if alreadyBest then MenuKit.icons.check else MenuKit.icons.paw
@@ -215,7 +216,7 @@ local function draw(force: boolean)
 	end
 	if #stored > 0 then
 		local page = Kit.page(window, 46)
-		MenuKit.text(page, "NA MOCHILA: não geram renda", {
+		MenuKit.text(page, "IN BACKPACK: no income", {
 			size = Vector2.new(600, 42),
 			at = Vector2.new(4, 2),
 			max = 30,
@@ -229,7 +230,7 @@ local function draw(force: boolean)
 end
 
 function Creatures.start()
-	window = Kit.window("Criaturas", {
+	window = Kit.window("Creatures", {
 		maxSize = SIZE,
 		icon = Icons.creatures,
 		theme = "orange",
@@ -258,7 +259,7 @@ function Creatures.start()
 		size = buttonSize,
 		at = Vector2.new(16, 10),
 		theme = "green",
-		text = "Equipar melhores",
+		text = "Equip best",
 		icon = MenuKit.icons.treadmill,
 		max = 34,
 		onActivated = function()
@@ -270,7 +271,7 @@ function Creatures.start()
 		size = buttonSize,
 		at = Vector2.new(32 + buttonSize.X, 10),
 		theme = "teal",
-		text = "Melhor seguidor",
+		text = "Best follower",
 		icon = MenuKit.icons.paw,
 		max = 34,
 		onActivated = function()

@@ -78,7 +78,7 @@ local releasing: { [Player]: boolean } = {}
 local function onPlayerAdded(player: Player)
 	local data = services.DataService
 	if data and not data.load(player) then
-		player:Kick("Não foi possível carregar seu progresso. Entre de novo em instantes.")
+		player:Kick("Couldn't load your progress. Please rejoin in a moment.")
 		return
 	end
 	if player.Parent ~= Players then

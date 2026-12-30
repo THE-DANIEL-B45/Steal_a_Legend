@@ -9,11 +9,11 @@ export type Level = {
 }
 
 local levels: { Level } = {
-	{ name = "BOM", from = 0.12, multiplier = 1.2, colors = { { 190, 255, 120 }, { 50, 190, 75 } } },
-	{ name = "CRAQUE", from = 0.32, multiplier = 1.5, colors = { { 120, 225, 255 }, { 40, 120, 245 } } },
-	{ name = "PERFEITO", from = 0.53, multiplier = 2, colors = { { 235, 160, 255 }, { 140, 65, 240 } } },
-	{ name = "PERFEITÍSSIMO", from = 0.74, multiplier = 3, colors = { { 255, 175, 120 }, { 245, 55, 95 } } },
-	{ name = "DIVINO", from = 0.95, multiplier = 5, colors = { { 255, 250, 150 }, { 255, 170, 20 } } },
+	{ name = "GOOD", from = 0.12, multiplier = 1.2, colors = { { 190, 255, 120 }, { 50, 190, 75 } } },
+	{ name = "ACE", from = 0.32, multiplier = 1.5, colors = { { 120, 225, 255 }, { 40, 120, 245 } } },
+	{ name = "PERFECT", from = 0.53, multiplier = 2, colors = { { 235, 160, 255 }, { 140, 65, 240 } } },
+	{ name = "SUPER PERFECT", from = 0.74, multiplier = 3, colors = { { 255, 175, 120 }, { 245, 55, 95 } } },
+	{ name = "DIVINE", from = 0.95, multiplier = 5, colors = { { 255, 250, 150 }, { 255, 170, 20 } } },
 }
 
 return table.freeze({

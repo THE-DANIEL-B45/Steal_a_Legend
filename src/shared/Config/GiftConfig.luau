@@ -11,8 +11,8 @@ return table.freeze({
 	distanceTolerance = 4, -- a mais no servidor, que vê o jogador com atraso
 
 	-- Texto acima do ovo, só para o dono da base.
-	waitingText = "Volte amanhã",
-	readyText = "Pegue seu ovo!",
+	waitingText = "Come back tomorrow",
+	readyText = "Grab your egg!",
 	textWidth = 9, -- studs
 	textDistance = 90,
 })

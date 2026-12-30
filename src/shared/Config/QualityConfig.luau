@@ -11,10 +11,10 @@ export type Level = {
 }
 
 local levels: { Level } = {
-	{ name = "Leve", animals = 0, particles = 0.3, shadows = false, details = false, glow = false },
-	{ name = "Média", animals = 0.3, particles = 0.6, shadows = false, details = true, glow = true },
-	{ name = "Alta", animals = 0.6, particles = 1, shadows = true, details = true, glow = true },
-	{ name = "Máxima", animals = 1, particles = 1, shadows = true, details = true, glow = true },
+	{ name = "Low", animals = 0, particles = 0.3, shadows = false, details = false, glow = false },
+	{ name = "Medium", animals = 0.3, particles = 0.6, shadows = false, details = true, glow = true },
+	{ name = "High", animals = 0.6, particles = 1, shadows = true, details = true, glow = true },
+	{ name = "Max", animals = 1, particles = 1, shadows = true, details = true, glow = true },
 }
 
 return table.freeze({

@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local EggConfig = require(Shared.Config.EggConfig)
 local Formulas = require(Shared.Formulas)
+local Label = require(Shared.Label)
 local NameTagConfig = require(Shared.Config.NameTagConfig)
 
 local GameSounds = require(script.Parent:WaitForChild("GameSounds"))
@@ -47,9 +48,9 @@ local shownAt = 0
 local function getText(opened: number): string
 	local left = EggConfig.luck.eggs - opened
 	if left <= 0 then
-		return "SORTE GARANTIDA!"
+		return "GUARANTEED LUCK!"
 	end
-	return if left == 1 then "Sorte no próximo ovo!" else `Sorte em {left} ovos`
+	return if left == 1 then "Luck on the next egg!" else `Luck in {left} eggs`
 end
 
 local function setText(text: string)
@@ -119,7 +120,7 @@ function LuckBar.start()
 	rays = StudUI.Sunburst(star, 170, { Position = UDim2.fromScale(0.5, 0.5), Transparency = 1, Color = rgb(255, 235, 120), ZIndex = 9 })
 	StudUI.Image(star, Icons.star, { Size = UDim2.fromOffset(104, 104), Rotation = 8, ZIndex = 10 })
 	local colors = NameTagConfig.qualities[EggConfig.luck.quality]
-	StudUI.Text(star, `{EggConfig.luck.quality}+`, {
+	StudUI.Text(star, `{Label.of(EggConfig.luck.quality)}+`, {
 		Max = 30,
 		Size = UDim2.fromOffset(110, 34),
 		Position = UDim2.fromOffset(55, 92),

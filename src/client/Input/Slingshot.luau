@@ -135,7 +135,7 @@ end
 function Slingshot.start()
 	button = Kit.button(
 		Kit.screen("Slingshot", 5),
-		"Atirar",
+		"Shoot",
 		UDim2.fromOffset(92, 92),
 		Kit.colors.danger,
 		function() end

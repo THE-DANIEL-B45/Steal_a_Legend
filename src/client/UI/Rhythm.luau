@@ -16,9 +16,9 @@ local Hotbar = require(script.Parent:WaitForChild("Hotbar"))
 local RhythmView = require(script.Parent:WaitForChild("RhythmView"))
 
 local HINTS = {
-	[Enum.PreferredInput.KeyboardAndMouse] = "Aperte ESPAÇO no tempo certo! Ande para sair",
-	[Enum.PreferredInput.Gamepad] = "Aperte A no tempo certo! Ande para sair",
-	[Enum.PreferredInput.Touch] = "Toque na tela no tempo certo! Ande para sair",
+	[Enum.PreferredInput.KeyboardAndMouse] = "Press SPACE on the beat! Walk to leave",
+	[Enum.PreferredInput.Gamepad] = "Press A on the beat! Walk to leave",
+	[Enum.PreferredInput.Touch] = "Tap the screen on the beat! Walk to leave",
 }
 local KEYS = {
 	[Enum.KeyCode.F] = true,
@@ -61,7 +61,7 @@ local function report(hit: RhythmMath.Hit)
 end
 
 local function refreshHint()
-	RhythmView.setHint(if hits < 6 then HINTS[UserInputService.PreferredInput] or "" else "Ande para sair")
+	RhythmView.setHint(if hits < 6 then HINTS[UserInputService.PreferredInput] or "" else "Walk to leave")
 end
 
 local function miss(note: Note, text: string)
@@ -89,7 +89,7 @@ local function press()
 	local hit = RhythmMath.judge(offset)
 	if not hit then
 		if offset < 0 and -offset <= RhythmConfig.earlySeconds then
-			miss(note, "CEDO!")
+			miss(note, "EARLY!")
 		end
 		return
 	end
@@ -146,7 +146,7 @@ local function moveNotes(now: number)
 		end
 		if now > note.hitAt + RhythmConfig.goodSeconds then
 			misses += 1
-			miss(note, if misses > 1 then "OPS!" else "TARDE!")
+			miss(note, if misses > 1 then "OOPS!" else "LATE!")
 		end
 	end
 	if halfBeatAt and now >= halfBeatAt then

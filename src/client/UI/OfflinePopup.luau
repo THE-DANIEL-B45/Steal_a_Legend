@@ -46,7 +46,7 @@ function OfflinePopup.whenDone(callback: () -> ())
 end
 
 function OfflinePopup.start()
-	window = Kit.window("Você voltou!", {
+	window = Kit.window("Welcome back!", {
 		maxSize = SIZE,
 		icon = Icons.money,
 		theme = "green",
@@ -73,7 +73,7 @@ function OfflinePopup.start()
 		size = Vector2.new(SIZE.X - 32, 72),
 		at = Vector2.new(16, 286),
 		theme = "green",
-		text = "RESGATAR!",
+		text = "CLAIM!",
 		max = 38,
 		onActivated = function()
 			if claiming then
@@ -96,7 +96,7 @@ function OfflinePopup.update(state: Types.PlayerState)
 	if state.offlineMoney > 0 and state.tutorialStep == "done" then
 		amountLabel.Text = `+${Format.number(state.offlineMoney)}`
 		local share, maxSeconds = Formulas.offlineTerms(state.passes.vip)
-		termsLabel.Text = `{Format.percent(share)} da renda, por até {maxSeconds // 3600} h fora`
+		termsLabel.Text = `{Format.percent(share)} of your income, for up to {maxSeconds // 3600} h away`
 		Entrance.whenDone(window.open)
 	else
 		finish()

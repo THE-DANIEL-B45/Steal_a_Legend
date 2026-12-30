@@ -65,14 +65,14 @@ end
 function RewardService.claimPrize(player: Player, prize: Types.Prize, markClaimed: () -> ()): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
-		return { ok = false, message = "Seu progresso ainda está carregando." }
+		return { ok = false, message = "Your progress is still loading." }
 	end
 	-- Um prêmio no meio do tutorial pularia passos dele.
 	if services.TutorialService.isActive(player) then
-		return { ok = false, message = "Termine o tutorial para resgatar." }
+		return { ok = false, message = "Finish the tutorial to claim." }
 	end
 	if (prize.egg or prize.creature) and not services.TempleService.hasInventorySpace(player) then
-		return { ok = false, message = "Sua mochila está cheia. Libere espaço para resgatar." }
+		return { ok = false, message = "Your backpack is full. Make room to claim." }
 	end
 	markClaimed()
 	RewardService.givePrize(player, prize)
@@ -113,7 +113,7 @@ function RewardService.givePrize(player: Player, prize: Types.Prize): string
 		services.BoostService.addParty(player, prize.partySeconds)
 	end
 	services.DataService.markChanged(player)
-	Remotes.event("Notify"):FireClient(player, `Você recebeu: {text}`, getLook(prize))
+	Remotes.event("Notify"):FireClient(player, `You received: {text}`, getLook(prize))
 	return text
 end
 
@@ -133,8 +133,8 @@ function RewardService.giveRegionPack(player: Player, regionId: number)
 	services.EconomyService.addMoney(player, pack.money)
 	services.SpeedService.addVelocidade(player, pack.velocidade)
 	services.DiamondService.add(player, pack.diamonds)
-	local text = `${Format.number(pack.money)} + {Format.number(pack.velocidade)} de Velocidade + {Format.number(pack.diamonds)} diamantes`
-	Remotes.event("Notify"):FireClient(player, `Você recebeu: {text}`, "gift")
+	local text = `${Format.number(pack.money)} + {Format.number(pack.velocidade)} Speed + {Format.number(pack.diamonds)} diamonds`
+	Remotes.event("Notify"):FireClient(player, `You received: {text}`, "gift")
 end
 
 function RewardService.giveCratePrize(player: Player, prize: Types.Prize, regionId: number): Types.Gains

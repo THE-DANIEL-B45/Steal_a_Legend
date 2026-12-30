@@ -53,7 +53,7 @@ function EventBanner.tick()
 	if status.active then
 		Hud.setEvent(event.emoji, `{event.name}: {Format.duration(left)}`, true)
 	else
-		Hud.setEvent(event.emoji, `{event.name} começa em {Format.duration(left)}`, left <= EventConfig.warningSeconds)
+		Hud.setEvent(event.emoji, `{event.name} starts in {Format.duration(left)}`, left <= EventConfig.warningSeconds)
 	end
 end
 

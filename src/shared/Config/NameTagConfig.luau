@@ -48,10 +48,10 @@ return {
 	timer = { rgb(255, 255, 255), rgb(215, 220, 235) }, -- tempo que falta para o ovo chocar
 	-- Acima do nome, nos ovos e nas criaturas do templo.
 	modifiers = {
-		["Secreto"] = { text = "SECRETO", colors = { rgb(190, 200, 255), rgb(95, 105, 190) } },
-		["Diamante"] = { text = "DIAMANTE", colors = { rgb(235, 255, 255), rgb(90, 205, 255) } },
-		["Cósmico"] = { text = "CÓSMICO", colors = { rgb(255, 130, 240), rgb(165, 90, 255), rgb(90, 150, 255) } },
-		["Divino"] = { text = "DIVINO", colors = { rgb(255, 255, 215), rgb(255, 205, 50) } },
+		["Secreto"] = { text = "SECRET", colors = { rgb(190, 200, 255), rgb(95, 105, 190) } },
+		["Diamante"] = { text = "DIAMOND", colors = { rgb(235, 255, 255), rgb(90, 205, 255) } },
+		["Cósmico"] = { text = "COSMIC", colors = { rgb(255, 130, 240), rgb(165, 90, 255), rgb(90, 150, 255) } },
+		["Divino"] = { text = "DIVINE", colors = { rgb(255, 255, 215), rgb(255, 205, 50) } },
 	} :: { [string]: { text: string, colors: { Color3 } } },
 	qualities = {
 		["Normal"] = { rgb(235, 235, 240), rgb(185, 190, 205) },

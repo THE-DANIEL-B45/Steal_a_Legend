@@ -50,10 +50,10 @@ return table.freeze({
 	},
 
 	results = {
-		["Normal"] = { cheer = "Boa!", confetti = 10, rings = 1, punch = 1, volume = 0.8 },
-		["Bom"] = { cheer = "Legal!", confetti = 18, rings = 1, punch = 2, volume = 0.9 },
-		["Ótimo"] = { cheer = "Muito bom!", confetti = 30, rings = 2, punch = 3, volume = 1 },
-		["Perfeito"] = { cheer = "Incrível!", confetti = 50, rings = 3, punch = 5, volume = 1.15 },
-		["Imaculado"] = { cheer = "Inacreditável!", confetti = 80, rings = 4, punch = 7, volume = 1.3 },
+		["Normal"] = { cheer = "Nice!", confetti = 10, rings = 1, punch = 1, volume = 0.8 },
+		["Bom"] = { cheer = "Cool!", confetti = 18, rings = 1, punch = 2, volume = 0.9 },
+		["Ótimo"] = { cheer = "Very good!", confetti = 30, rings = 2, punch = 3, volume = 1 },
+		["Perfeito"] = { cheer = "Amazing!", confetti = 50, rings = 3, punch = 5, volume = 1.15 },
+		["Imaculado"] = { cheer = "Unbelievable!", confetti = 80, rings = 4, punch = 7, volume = 1.3 },
 	} :: { [string]: Result },
 })

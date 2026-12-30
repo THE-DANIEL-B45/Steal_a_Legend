@@ -17,11 +17,11 @@ local services: Contracts.Services
 local function claim(player: Player): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
-		return { ok = false, message = "Seu progresso ainda está carregando." }
+		return { ok = false, message = "Your progress is still loading." }
 	end
 	local today = Formulas.dayNumber(Workspace:GetServerTimeNow())
 	if not Formulas.canClaimDaily(data.daily, today) then
-		return { ok = false, message = "Você já pegou o prêmio de hoje." }
+		return { ok = false, message = "You already claimed today's prize." }
 	end
 	local step = data.daily.nextStep
 	return services.RewardService.claimPrize(player, DailyConfig.prizes[step], function()

@@ -37,7 +37,7 @@ end
 local function claim(player: Player, minutes: any): Types.Result
 	local data = services.DataService.get(player)
 	if not data or not countedAt[player] then
-		return { ok = false, message = "Seu progresso ainda está carregando." }
+		return { ok = false, message = "Your progress is still loading." }
 	end
 	step(player)
 	for _, prize in PlaytimeConfig.prizes do
@@ -50,7 +50,7 @@ local function claim(player: Player, minutes: any): Types.Result
 			end)
 		end
 	end
-	return { ok = false, message = "Esse prêmio não está disponível." }
+	return { ok = false, message = "That prize isn't available." }
 end
 
 function PlaytimeService.init(given: Contracts.Services)

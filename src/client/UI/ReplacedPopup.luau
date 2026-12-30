@@ -8,6 +8,7 @@ local Shared = ReplicatedStorage.Shared
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
+local Label = require(Shared.Label)
 local Types = require(Shared.Types)
 
 local Entrance = require(script.Parent.Parent:WaitForChild("World"):WaitForChild("Entrance"))
@@ -37,7 +38,7 @@ end
 
 local function addSide(row: Frame, creature: Types.Creature, left: number, pixels: number, isNew: boolean)
 	itemTile(row, creature, pixels, Vector2.new(left + (SIDE - pixels) / 2, 10 + (NEW_TILE - pixels) / 2))
-	local details = if creature.modifier == NO_MODIFIER then creature.quality else `{creature.modifier} · {creature.quality}`
+	local details = if creature.modifier == NO_MODIFIER then Label.of(creature.quality) else `{Label.of(creature.modifier)} · {Label.of(creature.quality)}`
 	MenuKit.text(row, ItemText.title(creature), {
 		size = Vector2.new(SIDE, 30),
 		at = Vector2.new(left, NEW_TILE + 10),
@@ -82,7 +83,7 @@ end
 
 local function open(replaced: { Types.Replacement })
 	local page, width = Kit.page(window, 34)
-	MenuKit.text(page, "Estas criaturas mudaram no jogo, e você recebeu outras no lugar:", {
+	MenuKit.text(page, "These creatures changed in the game, so you got others instead:", {
 		size = Vector2.new(width, 32),
 		at = Vector2.new(0, 0),
 		max = 24,
@@ -95,7 +96,7 @@ local function open(replaced: { Types.Replacement })
 end
 
 function ReplacedPopup.start()
-	window = Kit.window("Você ganhou melhores!", {
+	window = Kit.window("You got better ones!", {
 		maxSize = SIZE,
 		icon = MenuKit.icons.gift,
 		theme = "purple",
@@ -110,7 +111,7 @@ function ReplacedPopup.start()
 		size = Vector2.new(SIZE.X - 32, 70),
 		at = Vector2.new(16, 10),
 		theme = "green",
-		text = "RECEBER!",
+		text = "CLAIM!",
 		max = 38,
 		onActivated = window.close,
 	})

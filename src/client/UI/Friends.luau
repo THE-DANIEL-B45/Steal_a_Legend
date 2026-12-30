@@ -29,7 +29,7 @@ local function invite()
 	local player = Players.LocalPlayer
 	local ok, canInvite = pcall(SocialService.CanSendGameInviteAsync, SocialService, player)
 	if not (ok and canInvite and pcall(SocialService.PromptGameInvite, SocialService, player)) then
-		Toast.show("Não dá para convidar amigos agora.")
+		Toast.show("You can't invite friends right now.")
 	end
 	asking = false
 end
@@ -50,7 +50,7 @@ end
 
 function Friends.update(state: Types.PlayerState)
 	button.Visible = state.tutorialStep == "done"
-	label.Text = `Bônus de amigo: +{if state.hasFriend then BONUS else 0}%`
+	label.Text = `Friend bonus: +{if state.hasFriend then BONUS else 0}%`
 end
 
 return Friends

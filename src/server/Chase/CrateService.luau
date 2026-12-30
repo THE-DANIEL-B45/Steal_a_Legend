@@ -8,6 +8,7 @@ local Shared = ReplicatedStorage.Shared
 local Contracts = require(script.Parent.Parent.Contracts)
 local CrateConfig = require(Shared.Config.CrateConfig)
 local DiamondConfig = require(Shared.Config.DiamondConfig)
+local FollowerConfig = require(Shared.Config.FollowerConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local RegionConfig = require(Shared.Config.RegionConfig)
@@ -20,7 +21,7 @@ local getLiving = require(script.Parent.getLiving)
 local TICK_SECONDS = 0.25
 local EMPTY = 1e-6 -- vida; folga para a soma de frações não deixar um resto invisível
 local BREAK_SECONDS = 0.1 -- até sumir, para os clientes receberem a vida zerada e mostrarem a quebra
-local FOLLOWER_GAP = 1.8 -- da face do caixote à criatura que o ataca
+local FOLLOWER_GAP = 1.8 * FollowerConfig.gapScale -- da face do caixote à criatura que o ataca
 
 type Crate = {
 	regionId: number,
@@ -67,7 +68,7 @@ local function startAttack(player: Player, crate: Crate)
 		return
 	end
 	if services.TutorialService.isActive(player) then
-		notify(player, "Termine o tutorial para quebrar caixotes.")
+		notify(player, "Finish the tutorial to break crates.")
 		return
 	end
 	local living = getLiving(player)
@@ -76,7 +77,7 @@ local function startAttack(player: Player, crate: Crate)
 		return
 	end
 	if not follower then
-		notify(player, "Escolha uma criatura para seguir você: ela quebra o caixote.")
+		notify(player, "Choose a creature to follow you: it breaks the crate.")
 		return
 	end
 	if not Formulas.canAttackCrate(follower.regionId, crate.regionId) then
@@ -116,7 +117,7 @@ local function breakCrate(crate: Crate)
 			local gains = services.RewardService.giveCratePrize(player, prize, crate.regionId)
 			Remotes.event("CratePrize"):FireClient(player, crate.position, crate.regionId, gains)
 		else
-			notify(player, `Cause pelo menos {Format.percent(CrateConfig.minDamageShare)} do dano para ganhar o prêmio.`)
+			notify(player, `Deal at least {Format.percent(CrateConfig.minDamageShare)} of the damage to win the prize.`)
 		end
 	end
 end
@@ -256,8 +257,8 @@ function CrateService.spawn(regionId: number): Vector3?
 	-- Só dá para atacar depois que ele chega ao chão.
 	task.delay(CrateConfig.fallSeconds, function()
 		local prompt = Instance.new("ProximityPrompt")
-		prompt.ActionText = "Atacar"
-		prompt.ObjectText = "Caixote"
+		prompt.ActionText = "Attack"
+		prompt.ObjectText = "Crate"
 		prompt.MaxActivationDistance = CrateConfig.promptDistance
 		prompt.RequiresLineOfSight = false
 		prompt.Triggered:Connect(function(player: Player)

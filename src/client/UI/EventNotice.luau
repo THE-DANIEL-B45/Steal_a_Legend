@@ -95,7 +95,7 @@ local function build(notice: EventNoticeConfig.Notice): Frame
 		end
 	end
 	MenuKit.image(eggs, MenuKit.icons.arrow, { size = Vector2.new(42, 42), at = Vector2.new(112, 36) })
-	MenuKit.text(eggs, "OVOS", { size = Vector2.new(160, 64), at = Vector2.new(262, 24), max = 50 })
+	MenuKit.text(eggs, "EGGS", { size = Vector2.new(160, 64), at = Vector2.new(262, 24), max = 50 })
 	MenuKit.text(eggs, notice.effect, {
 		size = Vector2.new(CARD.X - 24, 48),
 		at = Vector2.new(12, 106),

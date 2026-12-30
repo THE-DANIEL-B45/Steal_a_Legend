@@ -189,13 +189,13 @@ function PrizeWindow.create(options: Options): PrizeWindow
 			card.cover.Visible = status.kind == "claimed"
 			card.badge.Visible = canClaim
 			if status.kind == "claimed" then
-				card.button.set("Resgatado", "gray", false)
+				card.button.set("Claimed", "gray", false)
 			elseif status.kind == "locked" then
 				card.button.set(status.text or "", "slate", false, if status.text then nil else MenuKit.icons.lock)
 			elseif inTutorial then
-				card.button.set("Após o tutorial", "gray", false)
+				card.button.set("After the tutorial", "gray", false)
 			else
-				card.button.set("RESGATAR!", "green", true)
+				card.button.set("CLAIM!", "green", true)
 			end
 			card.button.setPulse(canClaim)
 		end

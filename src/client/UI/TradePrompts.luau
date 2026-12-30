@@ -31,7 +31,7 @@ end
 local function createPrompt(target: Player, root: BasePart): ProximityPrompt
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "TradePrompt"
-	prompt.ActionText = "Trocar criaturas"
+	prompt.ActionText = "Trade creatures"
 	prompt.ObjectText = target.DisplayName
 	prompt.HoldDuration = TradeConfig.holdSeconds
 	prompt.MaxActivationDistance = TradeConfig.distance

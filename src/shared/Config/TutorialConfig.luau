@@ -10,13 +10,13 @@ return table.freeze({
 	order = table.freeze({ "steal", "escape", "place", "hatch", "collect", "upgrade", "train" }) :: { string },
 	-- Dizem a ação, nunca o botão nem as setas. O ícone de cada um está em client/UI/Tutorial.
 	texts = table.freeze({
-		steal = "Vá até o ovo e pegue-o",
-		escape = "Fuja do guardião até a linha verde!",
-		recover = "O ovo caiu! Pegue-o antes que volte ao ninho",
-		place = "Coloque o ovo em um slot do seu templo",
-		hatch = "Espere o ovo rachar!",
-		collect = "Colete o dinheiro da sua criatura",
-		upgrade = "Compre mais slots para o seu templo",
-		train = "Treine na esteira para ganhar Velocidade",
+		steal = "Go to the egg and grab it",
+		escape = "Run from the guardian to the green line!",
+		recover = "You dropped the egg! Grab it before it returns to the nest",
+		place = "Place the egg in a slot in your temple",
+		hatch = "Wait for the egg to crack!",
+		collect = "Collect your creature's money",
+		upgrade = "Buy more slots for your temple",
+		train = "Train on the treadmill to gain Speed",
 	}) :: { [string]: string },
 })

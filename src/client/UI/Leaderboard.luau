@@ -164,9 +164,9 @@ function Leaderboard.start()
 	header.BackgroundTransparency = 1
 	header.Size = UDim2.new(1, 0, 0, HEADER_HEIGHT)
 	header.Parent = board
-	alignLeft(addText(header, "Jogador", NAME_X, NAME_WIDTH, 15))
-	addText(header, "Dinheiro/s", INCOME_X, 110, 15)
-	addText(header, "Velocidade", VELOCIDADE_X, 110, 15)
+	alignLeft(addText(header, "Player", NAME_X, NAME_WIDTH, 15))
+	addText(header, "Money/s", INCOME_X, 110, 15)
+	addText(header, "Speed", VELOCIDADE_X, 110, 15)
 	addText(header, "Rebirths", REBIRTHS_X, 80, 15)
 	for _, label in header:GetChildren() do
 		(label :: TextLabel).TextColor3 = HEADER_TEXT

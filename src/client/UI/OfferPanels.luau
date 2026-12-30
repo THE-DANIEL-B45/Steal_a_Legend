@@ -9,6 +9,7 @@ local Shared = ReplicatedStorage.Shared
 local CreatureConfig = require(Shared.Config.CreatureConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
+local Label = require(Shared.Label)
 local OfferSpotConfig = require(Shared.Config:WaitForChild("OfferSpotConfig"))
 local Remotes = require(Shared.Remotes)
 local RewardConfig = require(Shared.Config.RewardConfig)
@@ -89,7 +90,7 @@ local function addStats(plate: Frame, creature: CreatureConfig.Creature)
 		{
 			{ `${Format.number(income)}/s`, ICONS.money, TEXT.lime },
 			{ `x{Formulas.followerMultiplier(creature)}`, ICONS.velocidade, TEXT.sky },
-			{ creature.exclusiveQuality :: string, ICONS.star, TEXT.gold },
+			{ Label.of(creature.exclusiveQuality :: string), ICONS.star, TEXT.gold },
 		} :: { any }
 	do
 		MenuKit.chip(plate, chip[1], {
@@ -119,7 +120,7 @@ local function refreshRow(name: string)
 	elseif row.busy then
 		row.button.set("...", "gray", false)
 	else
-		row.button.set(if name == "like" and likeUntil then "Conferir" else row.text, "green", true)
+		row.button.set(if name == "like" and likeUntil then "Check" else row.text, "green", true)
 	end
 end
 
@@ -136,7 +137,7 @@ local function refreshBaihu()
 	end
 	local ready = count == #OfferSpotConfig.tasks
 	claimButton.set(
-		if ready then "PEGAR BAIHU!" else `{count} de {#OfferSpotConfig.tasks}`,
+		if ready then "GET BAIHU!" else `{count} of {#OfferSpotConfig.tasks}`,
 		if ready then "gold" else "gray",
 		ready,
 		if ready then ICONS.gift else ICONS.lock
@@ -203,20 +204,20 @@ local TASKS: { [string]: () -> () } = {
 		if not likeUntil then
 			likeUntil = os.clock() + OfferSpotConfig.likeWaitSeconds
 		end
-		finishTask("like", "Você precisa dar like no jogo!")
+		finishTask("like", "You need to like the game!")
 	end,
 	favorite = function()
 		if promptFavorite() then
-			finishTask("favorite", "Você não favoritou esse jogo!")
+			finishTask("favorite", "You haven't favorited this game!")
 		else
-			showError(rows.favorite, "Você não favoritou esse jogo!")
+			showError(rows.favorite, "You haven't favorited this game!")
 		end
 	end,
 	community = function()
 		if promptCommunity() then
-			finishTask("community", "Você não entrou na comunidade!")
+			finishTask("community", "You haven't joined the community!")
 		else
-			showError(rows.community, "Você não entrou na comunidade!")
+			showError(rows.community, "You haven't joined the community!")
 		end
 	end,
 }
@@ -294,7 +295,7 @@ local function buildBaihu()
 	for _, at in { Vector2.new(60, 130), Vector2.new(400, 120), Vector2.new(440, 420), Vector2.new(860, 505) } do
 		MenuKit.sparkles(plate, at, 46)
 	end
-	addTitle(plate, "RECOMPENSA GRÁTIS!", 66, OfferSpotConfig.spots.baihu.flow)
+	addTitle(plate, "FREE REWARD!", 66, OfferSpotConfig.spots.baihu.flow)
 	MenuKit.text(plate, creature.name, {
 		size = Vector2.new(420, 50),
 		at = Vector2.new(15, 426),
@@ -303,9 +304,9 @@ local function buildBaihu()
 		z = 7,
 	})
 	addStats(plate, creature)
-	addRow(plate, 1, "like", "Dê like no jogo", "Dar like", nil)
-	addRow(plate, 2, "favorite", "Favorite o jogo", "Favoritar", ICONS.star)
-	addRow(plate, 3, "community", "Entre na comunidade", "Entrar", PEOPLE)
+	addRow(plate, 1, "like", "Like the game", "Like", nil)
+	addRow(plate, 2, "favorite", "Favorite the game", "Favorite", ICONS.star)
+	addRow(plate, 3, "community", "Join the community", "Join", PEOPLE)
 	claimButton = MenuKit.button(plate, {
 		name = "Claim",
 		size = Vector2.new(RIGHT_WIDTH, 84),
@@ -321,7 +322,7 @@ local function buildBaihu()
 	})
 	MenuFx.gleam(claimButton.frame, 12, 2.6)
 	MenuFx.sway(
-		MenuKit.sticker(plate, "EXCLUSIVO!", { size = Vector2.new(170, 46), at = Vector2.new(20, 106), theme = "pink", rotation = -10 }),
+		MenuKit.sticker(plate, "EXCLUSIVE!", { size = Vector2.new(170, 46), at = Vector2.new(20, 106), theme = "pink", rotation = -10 }),
 		4,
 		1.6
 	)
@@ -386,18 +387,18 @@ local function buildStarter()
 		end
 	end
 	local creature = getCreature(OfferSpotConfig.spots.starter.creatureId)
-	starter = newPanel("Pacote Inicial", creature.id, THUNDER, rgb(130, 220, 255))
+	starter = newPanel("Starter Pack", creature.id, THUNDER, rgb(130, 220, 255))
 	local plate = starter.plate
 	addThunder(plate)
-	addTitle(plate, "ÓTIMA OFERTA!", 70, OfferSpotConfig.spots.starter.flow)
-	MenuKit.text(plate, "PACOTE INICIAL", { size = Vector2.new(RIGHT_WIDTH, 62), at = Vector2.new(RIGHT, 98), max = 52, colors = TEXT.gold })
+	addTitle(plate, "GREAT DEAL!", 70, OfferSpotConfig.spots.starter.flow)
+	MenuKit.text(plate, "STARTER PACK", { size = Vector2.new(RIGHT_WIDTH, 62), at = Vector2.new(RIGHT, 98), max = 52, colors = TEXT.gold })
 	MenuKit.text(plate, creature.name, { size = Vector2.new(420, 50), at = Vector2.new(15, 426), max = 42, colors = TEXT.sky, z = 7 })
 	addStats(plate, creature)
 	local minutes = (product.prize.boostSeconds or 0) // 60
 	local gains = {
 		{ creature.name, ICONS.paw, TEXT.sky },
 		{ "", ICONS.money, TEXT.lime },
-		{ `{RewardConfig.boostMultiplier}x tudo por {minutes} minutos`, ICONS.boost, TEXT.gold },
+		{ `{RewardConfig.boostMultiplier}x everything for {minutes} minutes`, ICONS.boost, TEXT.gold },
 	} :: { any }
 	for index, gain in gains do
 		local label = MenuKit.chip(plate, gain[1], {
@@ -425,7 +426,7 @@ local function buildStarter()
 	})
 	MenuFx.gleam(starterButton.frame, 12, 2.4)
 	MenuFx.sway(
-		MenuKit.sticker(plate, "SÓ 1 VEZ!", { size = Vector2.new(160, 46), at = Vector2.new(20, 106), theme = "red", rotation = -10 }),
+		MenuKit.sticker(plate, "ONE TIME ONLY!", { size = Vector2.new(160, 46), at = Vector2.new(20, 106), theme = "red", rotation = -10 }),
 		4,
 		1.6
 	)
@@ -439,7 +440,7 @@ local function buildStarter()
 			starterButton.set(tostring(price), "green", true, ICONS.robux)
 			starterButton.setPulse(true)
 		else
-			starterButton.set("Em breve", "gray", false)
+			starterButton.set("Coming soon", "gray", false)
 		end
 	end)
 end

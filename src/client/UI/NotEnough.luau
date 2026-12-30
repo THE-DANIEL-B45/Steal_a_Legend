@@ -18,20 +18,20 @@ export type Kind = "money" | "diamonds"
 type Look = { title: string, icon: string, theme: string, colors: { Color3 }, glow: Color3, hint: string }
 local LOOKS: { [string]: Look } = {
 	money = {
-		title = "FALTA DINHEIRO!",
+		title = "NOT ENOUGH MONEY!",
 		icon = MenuKit.icons.money,
 		theme = "green",
 		colors = MenuFx.text.lime,
 		glow = Color3.fromRGB(235, 255, 150),
-		hint = "Suas criaturas continuam ganhando dinheiro!",
+		hint = "Your creatures keep earning money!",
 	},
 	diamonds = {
-		title = "FALTAM DIAMANTES!",
+		title = "NOT ENOUGH DIAMONDS!",
 		icon = MenuKit.icons.diamond,
 		theme = "blue",
 		colors = MenuFx.text.sky,
 		glow = Color3.fromRGB(190, 245, 255),
-		hint = "Suas criaturas também encontram diamantes!",
+		hint = "Your creatures find diamonds too!",
 	},
 }
 
@@ -100,7 +100,7 @@ function NotEnough.show(kind: Kind, amount: number)
 		max = 46,
 		colors = MenuFx.flow.offer,
 	})
-	MenuKit.text(card, "Faltam", { size = Vector2.new(270, 40), at = Vector2.new(226, 82), max = 32 })
+	MenuKit.text(card, "You still need", { size = Vector2.new(270, 40), at = Vector2.new(226, 82), max = 32 })
 	MenuKit.text(card, if kind == "money" then `${Format.number(math.ceil(amount))}` else Format.number(math.ceil(amount)), {
 		size = Vector2.new(270, 84),
 		at = Vector2.new(226, 120),
@@ -113,7 +113,7 @@ function NotEnough.show(kind: Kind, amount: number)
 		size = Vector2.new(SIZE.X - 60, 78),
 		at = Vector2.new(30, SIZE.Y - 98),
 		theme = "orange",
-		text = "VER NA LOJA",
+		text = "SEE IN SHOP",
 		icon = look.icon,
 		max = 38,
 		onActivated = function()

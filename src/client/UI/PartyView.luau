@@ -125,7 +125,7 @@ local function build(id: number, name: string, seconds: number)
 		local at = if index == 1 then Vector2.new(-34, -46) else Vector2.new(SIZE.X - 82, -44)
 		MenuFx.float(MenuKit.image(card, image, { size = Vector2.new(112, 112), at = at, rotation = index * 20 - 30, z = 8 }), 7, 2 + index * 0.4)
 	end
-	MenuFx.wave(card, "FESTA DO SERVIDOR!", {
+	MenuFx.wave(card, "SERVER PARTY!", {
 		size = Vector2.new(570, 66),
 		at = Vector2.new(222, 8),
 		max = 54,
@@ -135,7 +135,7 @@ local function build(id: number, name: string, seconds: number)
 	local nameText = MenuKit.text(card, name, { size = Vector2.new(570, 50), at = Vector2.new(222, 74), max = 44 })
 	nameText.AutoLocalize = false
 	MenuFx.flowText(nameText, MenuFx.flow.gold)
-	MenuKit.text(card, `deu {RewardConfig.boostMultiplier}x dinheiro e Velocidade para todos por {seconds // 60} minutos!`, {
+	MenuKit.text(card, `gave everyone {RewardConfig.boostMultiplier}x money and Speed for {seconds // 60} minutes!`, {
 		size = Vector2.new(590, 58),
 		at = Vector2.new(214, 128),
 		max = 25,
@@ -178,7 +178,7 @@ local function tellChat(name: string, seconds: number)
 	if general and general:IsA("TextChannel") then
 		-- O nome pode ter sinais que o RichText entenderia como marcação.
 		local safe = string.gsub(string.gsub(string.gsub(name, "&", "&amp;"), "<", "&lt;"), ">", "&gt;")
-		local text = Translate.text(`{safe} deu {RewardConfig.boostMultiplier}x para todos por {seconds // 60} minutos!`)
+		local text = Translate.text(`{safe} gave everyone {RewardConfig.boostMultiplier}x for {seconds // 60} minutes!`)
 		pcall(general.DisplaySystemMessage, general, `<font color="#FFD24A"><b>🎉 {text}</b></font>`)
 	end
 end
@@ -215,7 +215,7 @@ function PartyView.tick()
 	local left = if party then party.endsAt - Workspace:GetServerTimeNow() else 0
 	row.Visible = left > 0
 	if left > 0 then
-		timeLabel.Text = `Festa: {RewardConfig.boostMultiplier}x dinheiro {Format.duration(left)}`
+		timeLabel.Text = `Party: {RewardConfig.boostMultiplier}x money {Format.duration(left)}`
 	end
 end
 

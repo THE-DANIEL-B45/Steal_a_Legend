@@ -235,7 +235,7 @@ local function autosave(player: Player, session: Session)
 	end
 	write(session, false)
 	if session.lost and sessions[player] == session then
-		player:Kick("Seu progresso foi aberto em outro servidor. Entre de novo.")
+		player:Kick("Your progress was opened on another server. Please rejoin.")
 	end
 end
 

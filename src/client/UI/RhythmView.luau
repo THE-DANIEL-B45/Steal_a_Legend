@@ -315,7 +315,7 @@ end
 function RhythmView.hit(note: Note, perfect: boolean, combo: number)
 	local level = LEVELS[shownLevel]
 	local colors = if level then level.colors else TARGET_COLORS
-	judge(if perfect then "NA MOSCA!" else "BOA!", if perfect then colors else GOOD_COLORS)
+	judge(if perfect then "PERFECT!" else "NICE!", if perfect then colors else GOOD_COLORS)
 	comboLabel.Text = if combo >= 3 then `x{combo}` else ""
 
 	-- O tênis encaixa na moldura, cresce e some; um anel abre em volta.

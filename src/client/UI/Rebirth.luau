@@ -75,7 +75,7 @@ local function draw()
 	comparison.Visible = nextRebirth ~= nil
 	finished.Visible = nextRebirth == nil
 	if not nextRebirth then
-		finished.Text = `Todos os {total} rebirths feitos!\n{moneyNow}x dinheiro\n{treadmillNow}x esteira\n{CombatConfig.bats[state.rebirths + 1].name}`
+		finished.Text = `All {total} rebirths done!\n{moneyNow}x money\n{treadmillNow}x treadmill\n{CombatConfig.bats[state.rebirths + 1].name}`
 		return
 	end
 	money.now.Text = `{moneyNow}x`
@@ -93,13 +93,13 @@ local function draw()
 		`${Format.number(math.min(state.money, nextRebirth.price))} / ${Format.number(nextRebirth.price)}`
 	)
 	if not canPay then
-		button.set("Junte mais dinheiro", "gray", not inTutorial, ICONS.lock)
+		button.set("Get more money", "gray", not inTutorial, ICONS.lock)
 	elseif inTutorial then
-		button.set("Após o tutorial", "gray", false, ICONS.lock)
+		button.set("After the tutorial", "gray", false, ICONS.lock)
 	elseif os.clock() < confirmUntil then
-		button.set("Tem certeza?", "red", true)
+		button.set("Are you sure?", "red", true)
 	else
-		button.set("RENASCER!", "green", true)
+		button.set("REBIRTH!", "green", true)
 	end
 	button.setPulse(canPay and not inTutorial)
 end
@@ -189,28 +189,28 @@ function Rebirth.start()
 	comparison.Size = UDim2.fromScale(1, 1)
 	comparison.Parent = window.body
 
-	MenuKit.text(comparison, "AGORA", { size = Vector2.new(CARD.X, 36), at = Vector2.new(LEFT, 6), max = 32 })
-	MenuKit.text(comparison, "DEPOIS", {
+	MenuKit.text(comparison, "NOW", { size = Vector2.new(CARD.X, 36), at = Vector2.new(LEFT, 6), max = 32 })
+	MenuKit.text(comparison, "AFTER", {
 		size = Vector2.new(CARD.X, 36),
 		at = Vector2.new(RIGHT, 6),
 		max = 32,
 		color = MenuKit.colors.gold,
 	})
-	money = addComparison(44, ICONS.money, "Dinheiro")
-	treadmill = addComparison(136, ICONS.velocidade, "Esteira")
-	local now, nowText, after, afterText = addRow(228, "Bastão")
+	money = addComparison(44, ICONS.money, "Money")
+	treadmill = addComparison(136, ICONS.velocidade, "Treadmill")
+	local now, nowText, after, afterText = addRow(228, "Bat")
 	batNow = { photo = addPhoto(now), name = nowText }
 	batAfter = { photo = addPhoto(after), name = afterText }
-	addList(20, "ZERA", "red", {
-		{ icon = ICONS.money, text = "Dinheiro" },
-		{ icon = ICONS.velocidade, text = "Velocidade" },
-		{ icon = ICONS.treadmill, text = "Esteira" },
+	addList(20, "RESETS", "red", {
+		{ icon = ICONS.money, text = "Money" },
+		{ icon = ICONS.velocidade, text = "Speed" },
+		{ icon = ICONS.treadmill, text = "Treadmill" },
 	})
-	addList(390, "VOCÊ MANTÉM", "teal", {
-		{ icon = ICONS.house, text = "Templo" },
-		{ icon = ICONS.paw, text = "Criaturas" },
-		{ icon = ICONS.egg, text = "Ovos" },
-		{ icon = ICONS.diamond, text = "O resto" },
+	addList(390, "YOU KEEP", "teal", {
+		{ icon = ICONS.house, text = "Temple" },
+		{ icon = ICONS.paw, text = "Creatures" },
+		{ icon = ICONS.egg, text = "Eggs" },
+		{ icon = ICONS.diamond, text = "Everything else" },
 	})
 	setProgress = MenuKit.progress(comparison, {
 		size = Vector2.new(SIZE.X - 40, 44),

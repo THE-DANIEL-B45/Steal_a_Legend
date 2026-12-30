@@ -36,7 +36,7 @@ local function request(name: string, ...: any): boolean
 		return Remotes.func(name):InvokeServer(...)
 	end, ...)
 	if not ok then
-		Toast.show("Não foi possível falar com o servidor. Tente de novo.")
+		Toast.show("Couldn't reach the server. Try again.")
 		return false
 	end
 	if result.missing then

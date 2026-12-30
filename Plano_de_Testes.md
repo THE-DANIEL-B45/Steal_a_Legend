@@ -597,3 +597,12 @@ Ficou pendente das fases anteriores:
 - [ ] [Você] O tamanho e os efeitos do ataque de cada uma agradam?
 - [ ] [Você] $350/s para o Baihu é pouco ou muito?
 - [ ] [Você] Enviar `Traducao/textos.csv` de novo ao Creator Hub: há textos novos.
+
+## Textos em inglês, criatura maior e Eclipse desligado (30/12/2026)
+- [x] [Claude] Textos em inglês na tela principal, nas janelas, nos avisos e na revelação do ovo.
+- [x] [Claude] As 742 linhas da tabela saem certas em português no tradutor do Roblox (testado no Studio).
+- [x] [Claude] A criatura que segue o jogador está maior, e o ataque ao caixote continua do lado de fora dele (Leviatã).
+- [x] [Claude] Depois de uma Fúria, o próximo evento é outra Fúria, em 20 minutos.
+- [x] [Claude] Os textos em inglês cabem em um Galaxy A06 simulado (tela principal e janelas; Troca, Fusão, Criaturas e Amuletos só vazias).
+- [ ] [Você] No Creator Hub: mudar o idioma de origem para inglês, apagar a tabela antiga e enviar `Traducao/textos.csv`.
+- [ ] [Você] O tamanho da criatura que segue agrada?

@@ -375,7 +375,7 @@ function Hud.update(state: Types.PlayerState)
 	multiplierBadge.set(total)
 	incomeLabel.Text = `+${Format.number(state.incomePerSecond * timed)}/s`
 	pendingLabel.Visible = not Formulas.collectsAlone(state.passes.autoCollect == true, state.tutorialStep)
-	pendingLabel.Text = `A coletar: ${Format.number(math.floor(state.pendingMoney))}`
+	pendingLabel.Text = `To collect: ${Format.number(math.floor(state.pendingMoney))}`
 	-- Com uma seguidora, o total já pronto e, ao lado, o que sobra sem ela.
 	local follower = if state.followerId then state.items[state.followerId] else nil
 	velocidadeLabel.Text = Format.number(state.velocidade * Formulas.followerMultiplier(follower))
@@ -384,7 +384,7 @@ function Hud.update(state: Types.PlayerState)
 	baseLabel.Text = `({Format.number(state.velocidade)})`
 	diamondLabel.Text = Format.number(state.diamonds)
 	pendingDiamondLabel.Visible = state.pendingDiamonds > 0
-	pendingDiamondLabel.Text = `+{Format.number(state.pendingDiamonds)} a coletar`
+	pendingDiamondLabel.Text = `+{Format.number(state.pendingDiamonds)} to collect`
 end
 
 -- Fim dos avisos do topo, em pixels.
@@ -393,7 +393,7 @@ function Hud.getAlertsBottom(): number
 end
 
 function Hud.setChase(regionId: number?)
-	chaseAlert.set(if regionId then `{RegionConfig[regionId].guardian} está atrás de você!` else nil)
+	chaseAlert.set(if regionId then `{RegionConfig[regionId].guardian} is chasing you!` else nil)
 end
 
 -- Mostra em um botão do menu quantos prêmios esperam nele.
@@ -441,8 +441,8 @@ function Hud.setNight(night: boolean, changesAt: number)
 end
 
 function Hud.tick()
-	local boosted = setTimed(boostLabel, boostEndsAt, `{RewardConfig.boostMultiplier}x dinheiro`)
-	local deer = setTimed(deerLabel, deerEndsAt, `Cervo: {StoreConfig.moneyMultiplier}x dinheiro`)
+	local boosted = setTimed(boostLabel, boostEndsAt, `{RewardConfig.boostMultiplier}x money`)
+	local deer = setTimed(deerLabel, deerEndsAt, `Stag: {StoreConfig.moneyMultiplier}x money`)
 	timedRow.Visible = boosted or deer
 	fitLeftColumn()
 	multiplierBadge.set((getMoneyMultiplier()))
@@ -451,9 +451,9 @@ function Hud.tick()
 		-- Curto no celular, onde divide o topo com os avisos.
 		local left = if isTouch() then Format.duration(seconds) else Format.longDuration(seconds)
 		local warning = not isNight and seconds <= NightConfig.warningSeconds
-		nightLabel.Text = if isNight then `acaba em {left}` else `em {left}`
+		nightLabel.Text = if isNight then `ends in {left}` else `in {left}`
 		TextStyle.setColors(nightLabel, if warning then HudKit.colors.warning else HudKit.colors.night)
-		nightDrawer.set(if warning then { icon = Icons.warning, text = "A noite está caindo! Volte com seu ovo." } else nil)
+		nightDrawer.set(if warning then { icon = Icons.warning, text = "Night is falling! Get back with your egg." } else nil)
 	end
 end
 

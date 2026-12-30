@@ -27,9 +27,9 @@ type KindLook = {
 }
 local LOOKS: { [string]: KindLook } = {
 	treadmill = {
-		tab = "Esteira",
-		title = "TREINE MAIS RÁPIDO",
-		effect = "Velocidade na esteira",
+		tab = "Treadmill",
+		title = "TRAIN FASTER",
+		effect = "treadmill Speed",
 		icon = MenuKit.icons.velocidade,
 		theme = "orange",
 		color = rgb(255, 190, 60),
@@ -38,9 +38,9 @@ local LOOKS: { [string]: KindLook } = {
 		end,
 	},
 	money = {
-		tab = "Dinheiro",
-		title = "GANHE MAIS DINHEIRO",
-		effect = "dinheiro",
+		tab = "Money",
+		title = "EARN MORE MONEY",
+		effect = "money",
 		icon = MenuKit.icons.money,
 		theme = "green",
 		color = rgb(110, 255, 130),
@@ -49,9 +49,9 @@ local LOOKS: { [string]: KindLook } = {
 		end,
 	},
 	diamonds = {
-		tab = "Diamantes",
-		title = "ACHE MAIS DIAMANTES",
-		effect = "diamantes",
+		tab = "Diamonds",
+		title = "FIND MORE DIAMONDS",
+		effect = "diamonds",
 		icon = MenuKit.icons.diamond,
 		theme = "blue",
 		color = rgb(100, 215, 255),
@@ -60,9 +60,9 @@ local LOOKS: { [string]: KindLook } = {
 		end,
 	},
 	hatch = {
-		tab = "Incubar",
-		title = "CHOQUE OVOS MAIS RÁPIDO",
-		effect = "mais rápido",
+		tab = "Hatching",
+		title = "HATCH EGGS FASTER",
+		effect = "faster",
 		icon = MenuKit.icons.egg,
 		theme = "pink",
 		color = rgb(255, 135, 220),
@@ -151,9 +151,9 @@ local function draw()
 		card.equipped.Visible = equipped
 		card.result.Text = LOOKS[selected].result(state, amulet.multiplier, if worn then worn.multiplier else 1)
 		if equipped then
-			button.set("Tirar", "gray", true)
+			button.set("Remove", "gray", true)
 		elseif state.amulets[amulet.id] then
-			button.set("Equipar", "blue", true)
+			button.set("Equip", "blue", true)
 		else
 			local canPay = state.diamonds >= amulet.price
 			button.set(Format.number(amulet.price), if canPay then "green" else "gray", true, MenuKit.icons.diamond)
@@ -269,7 +269,7 @@ local function addCard(page: Frame, amulet: AmuletConfig.Amulet): Card
 	MenuKit.corner(equipped, 9)
 	MenuKit.stroke(equipped, MenuKit.colors.gold, 5)
 	equipped.Parent = plate
-	MenuKit.sticker(equipped, "EM USO", { size = Vector2.new(104, 36), at = Vector2.new(width - 102, 40), theme = "gold" })
+	MenuKit.sticker(equipped, "IN USE", { size = Vector2.new(104, 36), at = Vector2.new(width - 102, 40), theme = "gold" })
 	return { amulet = amulet, button = button, equipped = equipped, result = result }
 end
 
@@ -291,7 +291,7 @@ function addPage(kind: AmuletConfig.Kind)
 		colors = { look.color, rgb(255, 255, 235) },
 		align = Enum.HorizontalAlignment.Left,
 	})
-	MenuKit.text(frame, "Um de cada tipo por vez. O rebirth não tira!", {
+	MenuKit.text(frame, "One of each type at a time. Rebirth won't take them!", {
 		size = Vector2.new(304, 50),
 		at = Vector2.new(SIZE.X - LEFT - 324, 8),
 		max = 20,
@@ -356,8 +356,8 @@ end
 
 -- `openStore` leva aos pacotes de diamantes.
 function Amulets.start(openStore: () -> ())
-	window = Kit.window("Amuletos", { maxSize = SIZE, icon = MenuKit.amuletImage(findAmulet("money", 4)), theme = "purple", drawn = true })
-	MenuKit.text(window.header, "Equipados", { size = Vector2.new(150, 40), at = Vector2.new(SIZE.X - 640, 22), max = 26 })
+	window = Kit.window("Amulets", { maxSize = SIZE, icon = MenuKit.amuletImage(findAmulet("money", 4)), theme = "purple", drawn = true })
+	MenuKit.text(window.header, "Equipped", { size = Vector2.new(150, 40), at = Vector2.new(SIZE.X - 640, 22), max = 26 })
 	count = MenuKit.chip(window.header, "", { size = Vector2.new(96, 54), at = Vector2.new(SIZE.X - 480, 15), theme = "night", max = 32 })
 	balance = MenuKit.chip(window.header, "", {
 		size = Vector2.new(190, 54),

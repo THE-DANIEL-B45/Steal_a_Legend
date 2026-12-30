@@ -16,7 +16,7 @@ local ICON = "rbxassetid://132160586991855" -- fogo
 local LOW = 0.35
 local FULL_THEME = { rgb(255, 220, 90), rgb(240, 135, 30) }
 local LOW_THEME = { rgb(255, 120, 110), rgb(210, 40, 55) }
-local EMPTY_TEXT = "SUA LANTERNA ESTÁ SEM ÓLEO!\nVolte para a base agora ou reabasteça"
+local EMPTY_TEXT = "YOUR LANTERN IS OUT OF OIL!\nGo back to base now or refill it"
 
 local OilBar = {}
 
@@ -79,7 +79,7 @@ local function update(dt: number)
 		low = isLow
 		MenuKit.setTheme(plate:FindFirstChild("Bar") :: GuiObject, if low then LOW_THEME else FULL_THEME)
 	end
-	setBar(shown, if oil <= 0 then "SEM ÓLEO!" else "ÓLEO DA LANTERNA")
+	setBar(shown, if oil <= 0 then "OUT OF OIL!" else "LANTERN OIL")
 	-- Treme quando está acabando.
 	plate.Rotation = if low then math.sin(os.clock() * 26) * 1.2 else 0
 	setEmpty(oil <= 0)

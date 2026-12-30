@@ -22,17 +22,17 @@ end
 local function rebirth(player: Player): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
-		return fail("Seu progresso ainda está carregando.")
+		return fail("Your progress is still loading.")
 	elseif services.TutorialService.isActive(player) then
-		return fail("Termine o tutorial para fazer rebirth.")
+		return fail("Finish the tutorial to rebirth.")
 	elseif services.BossService.isFighting(player) then
-		return fail("Termine a luta para fazer rebirth.")
+		return fail("Finish the fight to rebirth.")
 	elseif services.EggService.getEggState(player) then
-		return fail("Leve o ovo roubado à base antes de fazer rebirth.")
+		return fail("Take the stolen egg to your base before you rebirth.")
 	end
 	local nextRebirth = RebirthConfig.rebirths[data.rebirths + 1]
 	if not nextRebirth then
-		return fail("Você já fez todos os rebirths.")
+		return fail("You've done every rebirth.")
 	elseif data.money < nextRebirth.price then
 		return { ok = false, missing = { kind = "money", amount = nextRebirth.price - data.money } }
 	end
@@ -47,7 +47,7 @@ local function rebirth(player: Player): Types.Result
 	local bat = CombatConfig.bats[data.rebirths + 1]
 	Remotes.event("Notify"):FireClient(
 		player,
-		`Rebirth {data.rebirths}! {nextRebirth.money}x dinheiro, {nextRebirth.treadmill}x esteira e {bat.name}`,
+		`Rebirth {data.rebirths}! {nextRebirth.money}x money, {nextRebirth.treadmill}x treadmill and {bat.name}`,
 		"rebirth"
 	)
 	return { ok = true }

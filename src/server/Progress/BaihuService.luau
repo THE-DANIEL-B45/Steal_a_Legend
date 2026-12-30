@@ -44,7 +44,7 @@ end
 local function finishTask(player: Player, name: any): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
-		return fail("Seu progresso ainda está carregando.")
+		return fail("Your progress is still loading.")
 	elseif type(name) ~= "string" or not table.find(OfferSpotConfig.tasks, name) then
 		return { ok = false }
 	elseif data.baihu.tasks[name] then
@@ -54,7 +54,7 @@ local function finishTask(player: Player, name: any): Types.Result
 		local askedAt = likeAskedAt[player]
 		if not askedAt or os.clock() - askedAt < OfferSpotConfig.likeWaitSeconds - LIKE_TOLERANCE then
 			likeAskedAt[player] = askedAt or os.clock()
-			return fail("Você precisa dar like no jogo!")
+			return fail("You need to like the game!")
 		end
 	elseif name == "community" then
 		if checking[player] then
@@ -64,7 +64,7 @@ local function finishTask(player: Player, name: any): Types.Result
 		local member = isMember(player)
 		checking[player] = nil
 		if not member then
-			return fail("Você não entrou na comunidade!")
+			return fail("You haven't joined the community!")
 		end
 	end
 	-- A consulta demora: o jogador pode ter saído.
@@ -79,20 +79,20 @@ end
 local function claim(player: Player): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
-		return fail("Seu progresso ainda está carregando.")
+		return fail("Your progress is still loading.")
 	elseif data.baihu.claimed then
-		return fail("Você já pegou essa recompensa.")
+		return fail("You already claimed this reward.")
 	elseif services.TutorialService.isActive(player) then
-		return fail("Termine o tutorial para resgatar.")
+		return fail("Finish the tutorial to claim.")
 	end
 	for _, name in OfferSpotConfig.tasks do
 		if not data.baihu.tasks[name] then
-			return fail("Complete as 3 tarefas primeiro!")
+			return fail("Complete the 3 tasks first!")
 		end
 	end
 	local spot = OfferSpotConfig.spots.baihu
 	if not isNear(player, spot.position, OfferSpotConfig.radius + OfferSpotConfig.claimTolerance) then
-		return fail("Chegue mais perto do Baihu.")
+		return fail("Get closer to Baihu.")
 	end
 	-- Sem yield entre as duas linhas: o save nunca guarda só uma delas.
 	data.baihu.claimed = true

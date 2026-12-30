@@ -6,7 +6,7 @@ local Players = game:GetService("Players")
 
 local SEPARATORS = { "\n", " + ", " · ", ". " }
 -- O que vem depois delas é uma lista de pedaços.
-local HEADERS = { "Você recebeu:", "Prêmio do Índice:" }
+local HEADERS = { "You received:", "Index prize:" }
 
 local Translate = {}
 
@@ -33,14 +33,14 @@ local function pieces(text: string, level: number): string
 	return table.concat(parts, separator)
 end
 
--- Sem tradução, o pedaço continua em português.
+-- Sem tradução, o pedaço continua em inglês.
 function Translate.text(text: string): string
 	for _, header in HEADERS do
 		if string.sub(text, 1, #header + 1) == header .. " " then
 			return `{whole(header)} {pieces(string.sub(text, #header + 2), 1)}`
 		end
 	end
-	-- Uma lista não pode ir inteira: "{n} diamantes" aceitaria tudo o que vem antes da última palavra.
+	-- Uma lista não pode ir inteira: "{n} diamonds" aceitaria tudo o que vem antes da última palavra.
 	if not string.find(text, " + ", 1, true) and not string.find(text, " · ", 1, true) then
 		local complete = whole(text)
 		if complete ~= text then

@@ -2,12 +2,12 @@
 -- Criaturas que saíram do jogo: id do save -> nome. Quem tem uma recebe outra melhor, da mesma região, ao entrar
 -- (Formulas.replaceCreature), e a janela da troca ainda mostra o nome da antiga. Nunca apagar daqui.
 return {
-	peixe_abissal = "Peixe Abissal",
-	serpente_marinha = "Serpente Marinha",
+	peixe_abissal = "Abyssal Fish",
+	serpente_marinha = "Sea Serpent",
 	kitsune = "Kitsune",
-	salamandra = "Salamandra",
-	cao_infernal = "Cão Infernal",
+	salamandra = "Salamander",
+	cao_infernal = "Hellhound",
 	ratatoskr = "Ratatoskr",
 	troll = "Troll",
-	fenix_celestial = "Fênix Celestial", -- virou o Thunderbird (`replaces`, em CreatureConfig)
+	fenix_celestial = "Celestial Phoenix", -- virou o Thunderbird (`replaces`, em CreatureConfig)
 } :: { [string]: string }

@@ -17,20 +17,20 @@ export type Level = { name: string, multiplier: number, price: number }
 -- (750, 1700 e 3800, ou 199, 399 e 799 Robux). [TESTAR]
 local levels: { Level } = {
 	{ name = "MORTAL", multiplier = 1.25, price = 75 },
-	{ name = "HERÓI", multiplier = 1.5, price = 250 },
-	{ name = "TITÃ", multiplier = 1.75, price = 750 },
-	{ name = "OLIMPO", multiplier = 2, price = 1700 },
-	{ name = "CAOS PRIMORDIAL", multiplier = 2.5, price = 3800 },
+	{ name = "HERO", multiplier = 1.5, price = 250 },
+	{ name = "TITAN", multiplier = 1.75, price = 750 },
+	{ name = "OLYMPUS", multiplier = 2, price = 1700 },
+	{ name = "PRIMAL CHAOS", multiplier = 2.5, price = 3800 },
 }
 -- Na ordem das abas. O multiplicador vale para:
 --   treadmill: o ganho da esteira; money: a renda das criaturas; diamonds: a chance de cada criatura dar um diamante;
 --   hatch: a velocidade dos ovos (2x = metade do tempo).
 local kinds: { Kind } = { "treadmill", "money", "diamonds", "hatch" }
 local names: { [string]: { string } } = {
-	treadmill = { "Anel do Corredor", "Anel de Aquiles", "Anel de Atalanta", "Anel de Hermes", "Velocidade do Caos" },
-	money = { "Anel do Mercador", "Anel de Creso", "Anel de Midas", "Anel de Pluto", "Fortuna do Caos" },
-	diamonds = { "Anel do Mineiro", "Anel de Perseu", "Anel de Hefesto", "Anel de Hades", "Tesouro do Caos" },
-	hatch = { "Anel do Ninho", "Anel de Quíron", "Anel de Gaia", "Anel de Cronos", "Gênese do Caos" },
+	treadmill = { "Runner's Ring", "Ring of Achilles", "Ring of Atalanta", "Ring of Hermes", "Speed of Chaos" },
+	money = { "Merchant's Ring", "Ring of Croesus", "Ring of Midas", "Ring of Plutus", "Fortune of Chaos" },
+	diamonds = { "Miner's Ring", "Ring of Perseus", "Ring of Hephaestus", "Ring of Hades", "Treasure of Chaos" },
+	hatch = { "Nest Ring", "Ring of Chiron", "Ring of Gaia", "Ring of Cronus", "Genesis of Chaos" },
 }
 local images: { [string]: { string } } = {
 	treadmill = {

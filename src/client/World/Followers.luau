@@ -7,8 +7,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
-local CreatureMeshConfig =
-	require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"):WaitForChild("CreatureMeshConfig"))
+local Config = ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config")
+local CreatureMeshConfig = require(Config:WaitForChild("CreatureMeshConfig"))
+local FollowerConfig = require(Config:WaitForChild("FollowerConfig"))
 
 local CreatureAnimator = require(script.Parent:WaitForChild("CreatureAnimator"))
 
@@ -212,7 +213,7 @@ function Followers.start()
 				position = nil,
 				flies = model:GetAttribute("Flies") == true,
 				flyHeight = if mesh and mesh.flyHeight then mesh.flyHeight else FLY_HEIGHT,
-				attackGap = if mesh and mesh.attackGap then mesh.attackGap else 0,
+				attackGap = if mesh and mesh.attackGap then mesh.attackGap * FollowerConfig.gapScale else 0,
 				flightY = nil,
 				phase = random:NextNumber(0, 2 * math.pi),
 				yaw = 0,

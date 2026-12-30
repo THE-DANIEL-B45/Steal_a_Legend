@@ -13,7 +13,7 @@ local PrizeWindow = require(script.Parent.PrizeWindow)
 
 local Playtime = {}
 
-Playtime.title = "Recompensas"
+Playtime.title = "Rewards"
 
 function Playtime.create(): PrizeWindow.PrizeWindow
 	return PrizeWindow.create({
@@ -21,7 +21,7 @@ function Playtime.create(): PrizeWindow.PrizeWindow
 		icon = Icons.playtime,
 		theme = "purple",
 		note = function(now)
-			return `Recomeça em {Format.duration(Formulas.secondsToNextDay(now))}`
+			return `Restarts in {Format.duration(Formulas.secondsToNextDay(now))}`
 		end,
 		remote = "ClaimPlaytime",
 		prizes = PlaytimeConfig.prizes :: { Types.Prize },
