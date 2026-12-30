@@ -62,6 +62,8 @@ CREATURES = {
                   studio=dict(TARGET=(0, -.1, 3.6), WIDE=7.8, WORLD=.8, HERO_AZ=-38, HERO_UP=.08)),
     'tanuki': dict(folder=r'_Region7\Tanuki', build='build_tanuki.py', animate='animate_tanuki.py', name='Tanuki', idle='1_PotTanuki_Idle',
                   studio=dict(TARGET=(0, .5, 2.4), WIDE=5.8, WORLD=.8, HERO_AZ=-32, HERO_UP=.10)),
+    'tengu': dict(folder=r'_Region7\Tengu', build='build_tengu.py', animate='animate_tengu.py', name='Tengu', idle='1_Tengu_Idle',
+                  studio=dict(TARGET=(0, -.1, 2.8), WIDE=6.6, WORLD=.8, HERO_AZ=-32, HERO_UP=.10)),
 }
 
 
