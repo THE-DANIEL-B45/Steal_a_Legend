@@ -1,0 +1,341 @@
+# BLENDER CHARACTER BUILDER — IFRIT
+## SMALL FIRE SPIRIT — ROBLOX LOW-POLY
+
+### GOAL
+
+Create a complete, optimized, rigged and animation-ready 3D Ifrit character based on the provided reference and model sheet.
+
+The character must be a small, thin, dark-blue humanoid fire spirit with:
+- Two large red horns.
+- Long white hair.
+- Long white pointed beard.
+- Bright glowing eyes.
+- Goat-like digitigrade legs.
+- Cloven hooves.
+- Geometric fire formations surrounding the head and upper body.
+- Magical flames in both palms.
+
+The character must be designed for a Roblox fantasy simulator.
+
+### 1. BODY ANATOMY
+
+Create a small, lightweight humanoid character.
+
+Proportions:
+- Oversized stylized head.
+- Narrow shoulders.
+- Thin torso.
+- Slim waist.
+- Long slender arms.
+- Slightly oversized hands.
+- Digitigrade goat legs.
+- Two cloven hooves.
+
+The character must look agile and supernatural.
+
+Avoid bulky muscles.
+
+### 2. SKIN MATERIALS
+
+Create separate materials:
+
+- Ifrit_Skin
+- Ifrit_Skin_Shadow
+- Ifrit_Hair
+- Ifrit_Beard
+- Ifrit_Horn
+- Ifrit_Gold
+- Ifrit_Eye_Emission
+- Ifrit_Fire_Orange
+- Ifrit_Fire_Yellow
+- Ifrit_Fire_Core
+
+Color palette:
+- #10243F
+- #173C67
+- #24578B
+- #102B49
+- #F2F0E9
+- #861D35
+- #C99B42
+- #FF7518
+- #FFD447
+- #FFF19A
+
+The skin must remain dark blue across the entire visible body.
+
+### 3. HEAD AND FACE
+
+Create a stylized demon head.
+
+Include:
+- Main head mesh.
+- Two glowing eyes.
+- Defined eyebrows.
+- Small angular nose.
+- Pointed chin.
+- Two large red horns.
+- Smaller facial details.
+
+The eyes must have separate emission materials.
+
+Create a slight eye glow effect for Roblox.
+
+The horns must be separate meshes attached to the head.
+
+### 4. WHITE HAIR AND BEARD
+
+Create a distinctive white hairstyle and long beard.
+
+Objects:
+- Hair_Main
+- Hair_Front
+- Hair_Side_L
+- Hair_Side_R
+- Beard_Main
+- Beard_01
+- Beard_02
+- Beard_03
+
+The beard must have multiple pointed geometric sections.
+
+The hair should extend around the sides and back of the head.
+
+Use faceted geometric strands rather than realistic individual hairs.
+
+The beard and hair must have subtle secondary movement.
+
+### 5. GOAT LEGS
+
+Create two anatomically recognizable digitigrade goat legs.
+
+Each leg must include:
+- Upper leg.
+- Knee.
+- Long lower leg.
+- Elevated hock.
+- Ankle.
+- Cloven hoof.
+
+The hock must be clearly visible.
+
+The hooves must be dark, angular and divided into two distinct cloven sections.
+
+The legs must support spring-like hopping movements.
+
+Do not create ordinary human feet.
+
+Do not use human-style straight legs.
+
+### 6. ARMS AND HANDS
+
+Create two slender blue arms.
+
+Each arm must include:
+- Shoulder.
+- Upper arm.
+- Elbow.
+- Forearm.
+- Wrist.
+- Hand.
+- Five stylized fingers.
+
+The palms should be slightly oversized.
+
+Create attachment points:
+
+- FirePalm_L
+- FirePalm_R
+
+Both palms must be capable of displaying separate magical fire effects.
+
+The right hand is the primary attack hand.
+
+### 7. FIRE GEOMETRY
+
+The flames are essential to the character's identity.
+
+Create separate geometric flame meshes around:
+
+- Top of the head.
+- Back of the head.
+- Left shoulder.
+- Right shoulder.
+- Upper chest.
+- Upper back.
+- Left palm.
+- Right palm.
+
+Use angular, pointed flame shapes.
+
+Create multiple layers:
+
+- Outer orange flame.
+- Middle orange-yellow flame.
+- Inner bright yellow flame.
+
+Use separate mesh objects for the largest flame formations.
+
+Suggested object names:
+
+- Flame_Head_01
+- Flame_Head_02
+- Flame_Head_03
+- Flame_Back_01
+- Flame_Shoulder_L
+- Flame_Shoulder_R
+- Flame_Chest
+- Flame_Palm_L
+- Flame_Palm_R
+
+The main flame geometry must remain recognizable even when particle effects are disabled.
+
+Create separate small flame fragments for particle systems.
+
+### 8. ORNAMENTS
+
+Create subtle decorative accessories:
+- Gold wrist bands.
+- Gold ankle bands.
+- Small necklace.
+- Decorative waist belt.
+- Small gold chest ornament.
+
+Keep the character lightweight and visually readable.
+
+Avoid excessive armor.
+
+### 9. ARMATURE AND RIGGING
+
+Create a unified character armature.
+
+**CORE**
+- Root
+- Hips
+- Spine
+- Chest
+- Neck
+- Head
+
+**LEFT ARM**
+- Shoulder_L
+- UpperArm_L
+- Elbow_L
+- Forearm_L
+- Hand_L
+- Fingers_L
+
+**RIGHT ARM**
+- Shoulder_R
+- UpperArm_R
+- Elbow_R
+- Forearm_R
+- Hand_R
+- Fingers_R
+
+**LEFT GOAT LEG**
+- Thigh_L
+- Knee_L
+- Hock_L
+- Ankle_L
+- Hoof_L
+
+**RIGHT GOAT LEG**
+- Thigh_R
+- Knee_R
+- Hock_R
+- Ankle_R
+- Hoof_R
+
+**HAIR AND BEARD**
+- Hair_Control
+- Beard_01
+- Beard_02
+- Beard_03
+
+**FIRE CONTROLS**
+- Flame_Head_Control
+- Flame_Back_Control
+- Flame_Chest_Control
+- Flame_Palm_L_Control
+- Flame_Palm_R_Control
+
+The main flame meshes must be attached to appropriate body bones or independent controls.
+
+Do not permanently merge the fire geometry into the body.
+
+### 10. ROBLOX ORGANIZATION
+
+Create collections:
+
+Ifrit_Root
+- Body
+- Head
+- Face
+- Horns
+- Hair
+- Beard
+- Arms
+- Hands
+- Goat_Legs
+- Hooves
+- Ornaments
+- Fire_Geometry
+- Fire_Particles
+- Armature
+- Effect_Attachments
+
+Create the two palm attachment points.
+
+Organize all flames by body location.
+
+### 11. ROBLOX OPTIMIZATION
+
+Use stylized faceted Low-Poly geometry.
+
+Voxel-inspired construction, not literal Minecraft blocks.
+
+Use:
+- Separate articulated body meshes.
+- Simplified geometric accessories.
+- Reusable materials.
+- Separate flame meshes.
+- Lightweight particle effects.
+- Appropriate mesh complexity.
+
+Do not rely on Blender-only shaders or simulations.
+
+Prepare the character for Roblox-compatible materials and attachments.
+
+### 12. VALIDATION
+
+Verify:
+- Small overall proportions.
+- Dark blue skin.
+- Two red horns.
+- White hair and beard.
+- Glowing eyes.
+- Two digitigrade goat legs.
+- Two cloven hooves.
+- Correct articulated knees and hocks.
+- Flames around head and torso.
+- Separate fire geometry.
+- Fire effects on both palms.
+- Functional armature.
+- No major mesh intersections.
+
+### FINAL OUTPUT
+
+Produce:
+
+1. Complete Blender project (.blend).
+2. Rigged Ifrit character.
+3. Separate flame geometry.
+4. Separate fire particle assets.
+5. Materials and textures.
+6. Roblox-compatible FBX export.
+7. Front, side, back and hero renders.
+8. Animation-ready unified armature.
+9. Roblox implementation instructions.
+
+Do not claim successful exports or tests unless they were actually performed.

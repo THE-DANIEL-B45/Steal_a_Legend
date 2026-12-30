@@ -1,0 +1,384 @@
+# IFRIT — COMPLETE ANIMATION BUILDER
+## SMALL FIRE SPIRIT — BLENDER
+
+### GOAL
+
+Using the existing rigged IFRIT model, create THREE complete animations in one Blender project.
+
+All animations must use the same character, armature, geometry, materials, horns, beard, goat legs and fire geometry.
+
+The character must preserve its small, thin and agile proportions.
+
+The fire effects must remain visually active throughout all animations.
+
+Create all three animations in one production task.
+
+---
+
+# ANIMATION 01 — IDLE
+
+**ANIMATION NAME:** Ifrit_Idle
+
+**LOOP:** YES — seamless infinite loop.
+
+### PURPOSE
+
+The Ifrit stands in place performing a playful, energetic warm-up movement.
+
+He looks like a small creature that is always restless and ready to start moving.
+
+IMPORTANT: He must NOT actually begin running.
+
+The movement should resemble someone warming up before a sprint, alternating their weight between their feet with small bouncing movements.
+
+### INITIAL POSE
+
+- Standing upright.
+- Both goat hooves touching the ground.
+- Knees slightly bent.
+- Torso slightly leaning forward.
+- Arms naturally bent.
+- Hands relaxed.
+- Head facing forward.
+
+### MOVEMENT SEQUENCE
+
+1. The Ifrit looks toward the left.
+
+2. The head returns to the center and looks toward the right.
+
+3. The character begins alternating its weight between the left and right legs.
+
+4. He performs small alternating bounces:
+   - Slightly bends one leg.
+   - Pushes off the ground.
+   - Briefly lifts one hoof.
+   - Lands and transfers weight to the other leg.
+
+5. The arms move naturally to balance the body.
+
+6. The torso makes small forward and backward movements.
+
+7. The character occasionally performs a slightly stronger bounce, as if getting ready to sprint.
+
+8. He returns to the original warm-up rhythm.
+
+### LEG ANIMATION
+
+The goat legs are the main feature of this animation.
+
+Use the correct digitigrade anatomy.
+
+The knees and hocks must bend naturally.
+
+The hooves must alternate between touching and leaving the ground.
+
+Do not animate the legs like ordinary human walking legs.
+
+### FIRE ANIMATION
+
+The flames surrounding the head and torso remain active.
+
+Animate:
+- Head flames flickering upward.
+- Shoulder flames moving independently.
+- Chest flames pulsing.
+- Small embers floating upward.
+- Palm flames flickering subtly.
+
+The fire must remain attached to the correct body regions.
+
+### SECONDARY MOTION
+
+Animate:
+- White beard moving subtly.
+- Hair sections responding to head movement.
+- Horns remaining fixed to the head.
+- Wrist ornaments following the arms.
+- Fire geometry flickering.
+- Small ember particles rising.
+
+### LOOP REQUIREMENTS
+
+The character must return to the initial pose.
+
+The alternating bouncing must be continuous.
+
+The animation must loop seamlessly without abrupt transitions.
+
+---
+
+# ANIMATION 02 — GOAT HOPPING MOVEMENT
+
+**ANIMATION NAME:** Ifrit_Run
+
+**LOOP:** YES — seamless infinite loop.
+
+### PURPOSE
+
+This animation represents the Ifrit moving forward using a continuous goat-like hopping motion.
+
+IMPORTANT: DO NOT CREATE A NORMAL HUMAN RUNNING ANIMATION.
+
+The character must move through energetic, spring-like jumps.
+
+His goat legs and cloven hooves must be clearly visible.
+
+### MOVEMENT SEQUENCE
+
+**PHASE 1 — PUSH OFF**
+
+The Ifrit bends both legs slightly.
+
+The body lowers.
+
+Both legs generate a strong upward and forward impulse.
+
+The hooves leave the ground.
+
+**PHASE 2 — AIRBORNE HOP**
+
+The character moves forward through the air.
+
+The knees and hocks bend.
+
+The legs tuck slightly beneath the body.
+
+The torso leans forward.
+
+The arms swing naturally to maintain balance.
+
+The head remains directed toward the movement direction.
+
+**PHASE 3 — LANDING**
+
+The character lands using the goat hooves.
+
+The knees and hocks absorb the impact.
+
+The torso compresses slightly.
+
+The arms adjust to maintain balance.
+
+**PHASE 4 — NEXT HOP**
+
+The legs immediately prepare for the next jump.
+
+The character performs another forward-moving hop.
+
+Repeat the movement continuously.
+
+### BODY MOVEMENT
+
+The character should have a lively and slightly exaggerated bouncing rhythm.
+
+The movement should feel light, agile and supernatural.
+
+The character should travel forward, not simply jump vertically in place.
+
+### ARM MOVEMENT
+
+Both arms swing naturally.
+
+The elbows remain slightly bent.
+
+The hands move to balance the body.
+
+The fingers can make subtle movements.
+
+### FIRE TRAIL
+
+The fire surrounding the head and body must follow the character.
+
+Create:
+- Flames trailing backward during each jump.
+- Small orange embers.
+- Yellow sparks.
+- Short-lived fire fragments.
+- A subtle orange fire trail.
+
+The flames should stretch slightly backward during forward movement.
+
+### LOOP REQUIREMENTS
+
+The jumping cycle must be seamless.
+
+The landing and next takeoff must connect naturally.
+
+The character must maintain a consistent forward movement rhythm.
+
+The animation must support infinite playback in Roblox.
+
+---
+
+# ANIMATION 03 — FIREWORK SPARK ATTACK
+
+**ANIMATION NAME:** Ifrit_Attack
+
+**LOOP:** NO.
+
+**MAXIMUM DURATION:** 0.75 SECONDS.
+
+### PURPOSE
+
+The Ifrit raises his RIGHT HAND and launches a magical explosion of fiery sparks from his palm.
+
+This is not a fireball attack.
+
+The attack should resemble a small magical firework, with dozens of bright sparks spreading outward.
+
+The character remains in place or maintains his current movement posture.
+
+### MOVEMENT SEQUENCE
+
+**PHASE 1 — HAND RAISING**
+
+The Ifrit quickly raises his right arm forward.
+
+The elbow bends slightly.
+
+The palm faces the target.
+
+The fingers spread open.
+
+The center of the palm begins glowing bright yellow-orange.
+
+**PHASE 2 — SPARK RELEASE**
+
+A burst of magical fire sparks launches from the right palm.
+
+Create a forward-directed explosion of small glowing particles.
+
+The particles must spread outward in multiple directions, like a miniature firework.
+
+Include:
+- Bright yellow sparks.
+- Orange embers.
+- Small flame fragments.
+- Short luminous trails.
+- Tiny red-orange particles.
+
+The sparks should travel forward and slightly outward.
+
+They must not form one large solid fireball.
+
+The effect should feel magical, energetic and visually spectacular.
+
+**PHASE 3 — RECOVERY**
+
+The spark emission stops.
+
+The right arm begins lowering.
+
+The fingers return to their natural position.
+
+The palm glow gradually fades.
+
+The character returns to its normal pose.
+
+### TIMING
+
+The entire attack must never exceed 0.75 seconds.
+
+Use the following timing:
+
+- Hand raising: 0.15 seconds.
+- Spark release: 0.30 seconds.
+- Arm recovery: 0.30 seconds.
+
+TOTAL: 0.75 SECONDS.
+
+The sparks may continue existing briefly after emission, but the animation itself must finish within 0.75 seconds.
+
+### ATTACK EFFECT DIRECTION
+
+The attack must emerge from:
+
+FirePalm_R
+
+The effect should follow the character's forward-facing direction.
+
+The particles must be emitted from the center of the palm.
+
+Do not emit the sparks from the wrist or fingers.
+
+---
+
+# GLOBAL ANIMATION REQUIREMENTS
+
+### FIRE SYSTEM
+
+The fire must remain a defining characteristic of the character.
+
+Prepare separate effects for:
+- Head flames.
+- Shoulder flames.
+- Chest flames.
+- Palm flames.
+- Floating embers.
+- Firework sparks.
+- Movement fire trail.
+
+The main flame geometry should flicker through subtle independent movement.
+
+Use separate particle effects for small flames and embers.
+
+### GOAT LEG CONSISTENCY
+
+The goat legs must function correctly in all three animations.
+
+Preserve:
+- Digitigrade anatomy.
+- Visible hocks.
+- Cloven hooves.
+- Natural joint movement.
+
+Never turn the goat legs into normal human legs.
+
+### ROBLOX IMPLEMENTATION
+
+Prepare the effects for Roblox Studio.
+
+Use separate attachment points:
+
+- FirePalm_L
+- FirePalm_R
+- Flame_Head
+- Flame_Chest
+- Flame_Back
+
+Provide instructions for:
+- ParticleEmitter settings.
+- Spark emission.
+- Ember particles.
+- Fire trail.
+- Flame geometry animation.
+- Attack timing.
+
+Do not assume Blender particle systems automatically transfer into Roblox.
+
+### FINAL OUTPUT
+
+Create all three animations in the same Blender project.
+
+Export:
+
+1. Ifrit_Idle — looping.
+2. Ifrit_Run — looping.
+3. Ifrit_Attack — non-looping, maximum 0.75 seconds.
+
+All animations must use the same armature.
+
+Provide animation previews and Roblox implementation instructions.
+
+Verify:
+- Correct goat-leg articulation.
+- Idle alternating warm-up movement.
+- Continuous forward hopping.
+- Fire effects following the body.
+- Correct right-hand attack.
+- Sparks emitted from the palm.
+- Seamless idle and movement loops.
+- Attack duration within 0.75 seconds.
+
+Do not claim successful exports or tests unless they were actually performed.
