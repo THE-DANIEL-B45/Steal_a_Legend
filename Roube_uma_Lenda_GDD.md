@@ -276,7 +276,7 @@ A **Velocidade** vem da esteira e das recompensas e faz duas coisas:
 
 **Dentro dos templos**, da escada ao fundo, todos andam a 1x, para ninguém ficar desenfreado lá.
 
-A criatura seguidora **não** muda o andar. A tela mostra a Velocidade já multiplicada, em laranja, e ao lado, menor e em branco, a que sobra sem ela: "6M (600K)". Sem seguidora, só a Velocidade, em branco. Ele depende da região e da raridade: vai de x1.2 (Fada) a x10 (Kitsune, a melhor do jogo).
+A criatura seguidora **não** muda o andar. A tela mostra a Velocidade já multiplicada, em laranja, e ao lado, menor e em branco, a que sobra sem ela: "6M (600K)". Sem seguidora, só a Velocidade, em branco. Ele depende da região e da raridade: vai de x1.2 (Fada) a x10 (Dragão Oriental, o melhor do jogo).
 
 ### Regra da perseguição
 - O guardião não tem uma velocidade fixa: cada um exige um **requisito de Velocidade**, comparado com a Velocidade já multiplicada pela criatura.
@@ -385,7 +385,7 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - Multiplica a Velocidade contra os guardiões (seção 6), quebra caixotes e luta no evento de chefe.
 - **Melhor seguidor:** um botão na janela Criaturas escolhe a de maior multiplicador de Velocidade e, no empate, a de maior dano. Se ela está na mochila, vai para um slot vazio ou troca de lugar com a de menor renda.
 - Anda solto do jogador, no chão ou voando: demora um instante para segui-lo e passeia em volta quando ele para. O giro e o empurrão do jogador não o afetam.
-- **Voam** as criaturas com asas e o Djinn: Fada, Fada das Trevas, Grifo, Pégaso, Harpia, Fênix, Dragão de Fogo, Dragão de Gelo, Valquíria, Tengu e Fênix Celestial. Ficam a uns 3 studs do chão **[TESTAR]**, também ao atacar um caixote ou o chefe. É só visual: não muda a velocidade nem o dano.
+- **Voam** as criaturas com asas e o Djinn: Fada, Fada das Trevas, Grifo, Pégaso, Harpia, Fênix, Dragão de Fogo, Dragão de Gelo, Valquíria e Fênix Celestial. Ficam a uns 3 studs do chão **[TESTAR]**, também ao atacar um caixote ou o chefe. É só visual: não muda a velocidade nem o dano.
 
 ## 10. Eventos
 
@@ -723,19 +723,19 @@ A biblioteca de áudio gratuita do Roblox pode ser usada.
 
 ## 18. Regiões e criaturas
 
-Raridades da região 1: Fada e Centauro (Comum), Basilisco e Mantícora (Incomum), Grifo (Raro), Pégaso (Épico), Unicórnio (Lendário) e Fada das Trevas (Mítico). As das outras regiões são **[DECIDIR]**. Várias criaturas do mesmo bioma podem ter a mesma raridade, mas todas as raridades sorteáveis precisam ter ao menos uma criatura. Por enquanto, cada uma das outras regiões tem 6 criaturas, uma por raridade, com raridades provisórias, listadas em `MVP_Parametros.md` (seção 5).
+Raridades da região 1: Fada e Centauro (Comum), Basilisco e Mantícora (Incomum), Grifo (Raro), Pégaso (Épico), Unicórnio (Lendário) e Fada das Trevas (Mítico). Região 2: Sátiro (Comum), Quimera (Incomum), Harpia (Raro), Cérbero (Épico), Hidra (Lendário) e Medusa (Mítico). Região 4: Hipocampo (Comum), Sereia (Incomum), Megalodon (Raro), Tritão (Épico), Dragão Aquático (Lendário) e Leviatã (Mítico). Região 7: Tanuki (Comum), Kappa (Incomum), Tengu (Raro), Yuki-onna (Épico), Kirin (Lendário) e Dragão Oriental (Mítico). As listas das regiões 1, 2, 4 e 7 são finais: não entra mais nenhuma criatura nelas. As raridades das regiões 3, 5 e 6 são **[DECIDIR]**. Várias criaturas do mesmo bioma podem ter a mesma raridade, mas todas as raridades sorteáveis precisam ter ao menos uma criatura. Por enquanto, as regiões 3, 5 e 6 têm no jogo 6 criaturas, uma por raridade, com raridades provisórias, listadas em `MVP_Parametros.md` (seção 5).
 
-**Quando uma criatura muda de raridade ou de região**, quem já a tinha recebe sempre uma melhor no lugar, no mesmo slot. Ao voltar ao jogo, depois da janela do ganho com ele fora, o jogador vê o que mudou e o que ganhou.
+**Quando uma criatura muda de raridade ou de região, ou sai do jogo**, quem já a tinha recebe sempre uma melhor no lugar, no mesmo slot. Ao voltar ao jogo, depois da janela do ganho com ele fora, o jogador vê o que mudou e o que ganhou.
 
 | #   | Região              | Guardião      | Criaturas                                                                                                      |
 | --- | ------------------- | ------------- | -------------------------------------------------------------------------------------------------------------- |
 | 1   | Floresta Encantada  | Ent Ancestral | Unicórnio, Fada, Pégaso, Grifo, Basilisco, Centauro, Fada das Trevas, Mantícora                                |
 | 2   | Labirinto de Creta  | Minotauro     | Hidra, Cérbero, Harpia, Quimera, Medusa, Sátiro                                                                |
 | 3   | Forja Vulcânica     | Ciclope       | Fênix, Dragão de Fogo, Salamandra, Cão Infernal, Quimera de Fogo, Elemental de Lava, Ifrit, Salamandra Dourada |
-| 4   | Atlantis            | Kraken        | Sereia, Hipocampo, Leviatã, Serpente Marinha, Tritão, Peixe Abissal, Dragão Aquático, Megalodon                |
+| 4   | Atlantis            | Kraken        | Hipocampo, Sereia, Megalodon, Tritão, Dragão Aquático, Leviatã                                                 |
 | 5   | Reinos Nórdicos     | Jörmungandr   | Fenrir, Sleipnir, Valquíria, Gigante de Gelo, Troll, Dragão de Gelo, Ratatoskr, Corvo Mágico                   |
 | 6   | Deserto Egípcio     | Esfinge       | Anúbis, Ammit, Bennu, Escaravelho Gigante, Serpente Apep, Djinn, Gato Sagrado, Guardião das Areias             |
-| 7   | Floresta dos Yokais | Oni           | Kitsune, Kappa, Tengu, Tanuki, Kirin, Bakeneko, Dragão Oriental, Yuki-onna                                     |
+| 7   | Floresta dos Yokais | Oni           | Tanuki, Kappa, Tengu, Yuki-onna, Kirin, Dragão Oriental                                                        |
 
 ### Criaturas especiais
 Homenagens a ícones conhecidos (referências: Verity, Poppy Playtime, Sonic amaldiçoado, SCPs, Grinch), com o mesmo clima, mas com **nome, silhueta, cores e detalhes próprios**. Exemplo: um ladrão de presentes peludo, inspirado no Grinch, nos Reinos Nórdicos. Semelhança forte demais pode causar a remoção do jogo por direitos autorais.

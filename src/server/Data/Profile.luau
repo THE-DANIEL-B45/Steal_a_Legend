@@ -15,6 +15,7 @@ local Formulas = require(Shared.Formulas)
 local PlayerConfig = require(Shared.Config.PlayerConfig)
 local RebirthConfig = require(Shared.Config.RebirthConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
+local RetiredCreatureConfig = require(Shared.Config.RetiredCreatureConfig)
 local SpeedConfig = require(Shared.Config.SpeedConfig)
 local StoreConfig = require(Shared.Config.StoreConfig)
 local TutorialConfig = require(Shared.Config.TutorialConfig)
@@ -213,7 +214,9 @@ local function readItem(id: any, raw: any): Types.Item?
 			sped = if type(raw.sped) == "number" then raw.sped else nil,
 		}
 	end
-	if raw.kind == "creature" and CREATURES[raw.creatureId] and QUALITIES[raw.quality] then
+	-- As que saíram do jogo também são lidas: addItem as troca por outra.
+	local known = CREATURES[raw.creatureId] or RetiredCreatureConfig[raw.creatureId]
+	if raw.kind == "creature" and known and QUALITIES[raw.quality] then
 		return {
 			kind = "creature" :: "creature",
 			id = id,

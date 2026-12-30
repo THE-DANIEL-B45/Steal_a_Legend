@@ -199,6 +199,20 @@ def stag_side(side):
 # fast_step: quadros entre as amostras das peças de fast; padrão 1. Só vale nas ações com um múltiplo dele.
 # fit: ação -> segundos que ela dura no jogo. O golpe precisa caber em 1 s (ATTACK_PERIOD, em CreatureAnimator).
 # split: para as maiores: uma pasta em Shared/Animations, com um script por animação.
+# auto: (raiz, peça do corpo). Para os modelos feitos com Blender/_Kit: os pivôs são as malhas abaixo da raiz, sem
+# precisar escrevê-los. Malha que nunca se mexe em relação à de cima vira parte dela; a que some com escala zero
+# (pálpebra, boca) se esconde no meio dela; a que estica ganha uma lista em `sizes`, que CreatureRig aplica.
+# Os efeitos do ataque ficam de fora: o exportador só mostra onde e quando aparecem (linhas FX).
+# freeze: malha que só pulsa -> escala fixa com que ela sai, presa à peça de cima.
+# solid: peça que no arquivo some por engano (escala zero) e no jogo aparece, como as mãos do Kappa parado.
+def scripted(root, body, prefix, names, glow, attack_step=2, **options):
+    actions = {f"{i}_{prefix}_{name}": game for i, (name, game) in enumerate(zip(names, (
+        ("idle", True, 6), ("move", True, 3), ("attack", False, attack_step))), 1)}
+    return {"auto": (root, body), "pivots": {}, "actions": actions, "effects": {}, "elbows": {}, "glow": glow,
+            "fast_step": 2, "compact": True, "split": True, **options}
+
+
+SWIM, RUN = ("Idle", "Swim", "Attack"), ("Idle", "Run", "Attack")
 CREATURES = {
     "fada": {
         "pivots": {
@@ -554,6 +568,21 @@ CREATURES = {
         "compact": True,
         "split": True,
     },
+    "hipocampo": scripted("Anim_Corpo", "Torso", "Hippocampus", SWIM, "HC_Glow"),
+    "sereia": scripted("Anim_Corpo", "Torso", "Mermaid", SWIM, "ME_Glow"),
+    "megalodon": scripted("Anim_Corpo", "Spine_01", "Mystic_Megalodon", SWIM, "MM_Glow",
+                          skip=[f"Mouth_Energy_{i}" for i in (1, 2, 3)],
+                          freeze={name: 1.3 for name in ("Fin_Energy_L", "Fin_Energy_R", "Belly_Energy_L",
+                                                         "Belly_Energy_R", "Dorsal_Energy", "Rear_Energy", "Tail_Energy")}),
+    "tritao": scripted("Anim_Corpo", "Hips", "Arcane_Merman", RUN, "AM_Glow"),
+    "dragao_aquatico": scripted("Anim_Corpo", "Spine_01", "Abyssal_Night_Dragon", SWIM, "AN_Glow"),
+    "leviata": scripted("Anim_Corpo", "Body_Front", "Abyssal_Leviathan", SWIM, "AL_Glow"),
+    "tanuki": scripted("Anim_Corpo", "Pot_Body", "PotTanuki", RUN, "Tanuki_Glow", fit={"attack": 1}),
+    "kappa": scripted("Anim_Corpo", "Kappa_Torso", "Kappa", RUN, "KP_Glow", solid=["Hand_L", "Hand_R"]),
+    "tengu": scripted("Anim_Corpo", "Torso", "Tengu", RUN, "Tengu_Glow"),
+    "yuki_onna": scripted("Body_Root", "Kimono_Lower", "YukiOnna", RUN, "YukiOnna_Glow", skip=["FrostBreathOrigin"]),
+    "kirin": scripted("Anim_Corpo", "Pelvis", "Kirin", RUN, "Kirin_Glow", attack_step=1),
+    "dragao_oriental": scripted("Anim_Corpo", "Spine_08", "OrientalDragon", RUN, "Dragon_Glow"),
     "ent_ancestral": {
         "pivots": mesh_pivots(guardian_tree()),
         "actions": {
@@ -584,7 +613,6 @@ CREATURES = {
 }
 CONFIG = CREATURES[CREATURE]
 PIVOTS = CONFIG["pivots"]
-BLENDER_NAME = {game: pivot for pivot, (game, _) in PIVOTS.items()}
 # Blender (frente -Y, cima Z) para Roblox (frente -Z, cima Y).
 AXES = Matrix(((-1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
 # O exportador glTF já troca os eixos; falta só virar a frente.
@@ -626,7 +654,78 @@ for lid, (source, side, _) in LIDS.items():
         data.free()
 
 
-FAST = {*LIDS, *HIDES, *CONFIG.get("fast", ())}
+TUCKS = {}  # peça que some -> onde ela fica escondida, em relação à de cima
+STRETCHES = set()
+
+
+# Monta PIVOTS a partir do próprio arquivo: ver `auto`.
+def find_pivots(root, body):
+    skip = CONFIG.get("skip", ())
+    pieces = []
+
+    def walk(owner):
+        for child in sorted(owner.children, key=lambda o: o.name):
+            if child.type == "MESH" and child.name not in skip:
+                pieces.append(child)
+                walk(child)
+
+    walk(objects[root])
+    frozen, solid = CONFIG.get("freeze", {}), CONFIG.get("solid", ())
+    first, moved, small, big = {}, set(), {}, {}
+    for action in CONFIG["actions"]:
+        for frame in range(1, use_action(action) + 1):
+            scene.frame_set(frame)
+            for piece in pieces:
+                size = piece.matrix_world.to_scale()
+                small[piece] = min(small.get(piece, 1), *size)
+                big[piece] = max(big.get(piece, 1), *size)
+                if piece.name in frozen:
+                    continue
+                if min(piece.parent.matrix_world.to_scale()) < 0.05 or min(size) < 0.05:
+                    moved.add(piece)
+                    continue
+                now = piece.parent.matrix_world.inverted() @ piece.matrix_world
+                was = first.setdefault(piece, now)
+                # Até 1 grau e 0,02 de distância ninguém nota.
+                if max(abs(a - b) for x, y in zip(now, was) for a, b in zip(x, y)) > 0.02:
+                    moved.add(piece)
+    for piece in pieces:
+        if piece.parent != objects[root] and piece not in moved:
+            continue
+        owner = piece.parent
+        while owner.name not in PIVOTS and owner != objects[root]:
+            owner = owner.parent
+        game = "Body" if piece.name == body else piece.name.replace("_", "")
+        assert game not in [g for g, _ in PIVOTS.values()], game
+        PIVOTS[piece.name] = (game, PIVOTS[owner.name][0] if owner.name in PIVOTS else None)
+        middle = lambda o: sum((Vector(c) for c in o.bound_box), Vector()) / 8
+        if small[piece] < 0.05 and piece.name not in solid:
+            TUCKS[piece.name] = middle(owner) - middle(piece)
+        elif max(big[piece] - 1, 1 - small[piece]) > 0.035:
+            STRETCHES.add(piece.name)
+    print("AUTO", len(pieces), "malhas,", len(PIVOTS), "peças; escondem:", sorted(TUCKS), "esticam:", sorted(STRETCHES))
+
+
+# Os efeitos soltos do ataque, no maior tamanho deles: segundos no jogo e lugar nos eixos do Roblox.
+def show_effects(root):
+    name = next(a for a, (game, *_) in CONFIG["actions"].items() if game == "attack")
+    last, best = use_action(name), {}
+    fit = CONFIG.get("fit", {}).get("attack")
+    seconds = lambda frame: (frame - 1) * (fit / (last - 1) if fit else 1 / scene.render.fps)
+    for frame in range(1, last + 1):
+        scene.frame_set(frame)
+        for o in objects[root].parent.children:
+            size = max(o.matrix_world.to_scale())
+            if o.type == "MESH" and size > best.get(o.name, (0.05,))[0]:
+                points = [AXES @ (o.matrix_world @ Vector(c)) for c in o.bound_box]
+                best[o.name] = (size, frame, AXES @ o.matrix_world.translation,
+                                [max(p[i] for p in points) - min(p[i] for p in points) for i in range(3)])
+    for effect, (_, frame, at, size) in sorted(best.items()):
+        print("FX", effect, f"{seconds(frame):.2f}s", [round(v, 2) for v in at], "tamanho", [round(v, 2) for v in size])
+    for mark in bpy.data.actions[name].pose_markers:
+        print("FX marca", mark.name, f"{seconds(mark.frame):.2f}s")
+
+
 # Peça que encolhe -> a ponta dela, o vértice mais longe do pivô.
 SHRINKS = {name: max((v.co.copy() for v in objects[name].data.vertices), key=lambda co: co.length)
            for name in CONFIG.get("shrinks", ())}
@@ -644,9 +743,21 @@ def use_action(name):
     return int(action.frame_range[1])
 
 
+def unscaled(matrix):
+    at, rotation, _ = matrix.decompose()
+    return Matrix.LocRotScale(at, rotation.normalized(), None)
+
+
 def local(name):
     pivot = objects[name]
     parent = PIVOTS[name][1]
+    if CONFIG.get("auto"):
+        over = unscaled(objects[BLENDER_NAME[parent]].matrix_world) if parent else Matrix()
+        if name in TUCKS and min(pivot.matrix_world.to_scale()) < 0.5:
+            return Matrix.Translation((over.inverted() @ pivot.matrix_world).translation + TUCKS[name])
+        if min(pivot.matrix_world.to_scale()) < 0.05:  # sem escala não há giro: vale o que está escrito na peça
+            return Matrix.LocRotScale((over.inverted() @ pivot.matrix_world).translation, pivot.rotation_euler, None)
+        return over.inverted() @ unscaled(pivot.matrix_world)
     if name in HIDES:
         at, rotation, scale = pivot.matrix_world.decompose()
         return Matrix.Translation(HIDES[name]) if scale.x < 0.5 else Matrix.LocRotScale(at, rotation, None)
@@ -659,6 +770,13 @@ def local(name):
     if name in LIDS and objects[LIDS[name][0]].scale.x < 0.5:
         matrix = matrix @ Matrix.Translation(LIDS[name][2])
     return matrix
+
+
+if CONFIG.get("auto"):
+    show_effects(CONFIG["auto"][0])
+    find_pivots(*CONFIG["auto"])
+BLENDER_NAME = {game: pivot for pivot, (game, _) in PIVOTS.items()}
+FAST = {*LIDS, *HIDES, *TUCKS, *CONFIG.get("fast", ())}
 
 
 def fmt(value):
@@ -703,6 +821,7 @@ for action_name, (name, looped, step) in CONFIG["actions"].items():
     fast_step = CONFIG.get("fast_step", 1)
     fast_step = fast_step if step % fast_step == 0 else step
     tracks = {game: [] for game, _ in PIVOTS.values()}
+    sizes = {PIVOTS[pivot][0]: [] for pivot in PIVOTS if pivot in STRETCHES}
     effects = {game: [] for game in CONFIG["effects"].values()} if name == "attack" else {}
     for frame in range(1, last + 1):
         sampled = (frame - 1) % step == 0
@@ -716,6 +835,9 @@ for action_name, (name, looped, step) in CONFIG["actions"].items():
             at, rotation, scale = (AXES @ local(pivot) @ AXES.inverted()).decompose()
             assert (scale - Vector((1, 1, 1))).length < 1e-3, pivot
             tracks[game].append((*at, rotation.x, rotation.y, rotation.z, rotation.w))
+        for pivot in STRETCHES if sampled else ():
+            x, y, z = objects[pivot].matrix_world.to_scale()
+            sizes[PIVOTS[pivot][0]].append((x, z, y) if min(x, y, z) > 0.05 else (1, 1, 1))
         for source, game in CONFIG["effects"].items() if effects and sampled else ():
             matrix = objects[source].matrix_world
             effects[game].append((*(AXES @ matrix.translation), matrix.to_scale().x))
@@ -726,6 +848,13 @@ for action_name, (name, looped, step) in CONFIG["actions"].items():
     for game, samples in tracks.items():
         lines += track(game, one_cycle(samples, looped))
     lines.append("\t\t},")
+    sizes = {game: s for game, s in sizes.items() if max(abs(v - 1) for row in s for v in row)
+             > (0.08 if name == "idle" else 0.035)}  # parada, a base está cheia: só o que se nota
+    if sizes:
+        lines.append("\t\tsizes = { -- vezes o tamanho da peça")
+        lines += [f"\t\t\t{game} = {{{','.join(row(s) for s in one_cycle(samples, looped))}}},"
+                  for game, samples in sizes.items()]
+        lines.append("\t\t},")
     if FAST and step > fast_step:
         rates = ", ".join(f"{game} = {step // fast_step}" for pivot, (game, _) in PIVOTS.items() if pivot in FAST)
         lines.append(f"\t\trates = {{ {rates} }}, -- amostras a mais dessas peças")
@@ -869,7 +998,10 @@ def copy_mesh(source, pivot):
     if FLAT_ROWS:
         paint_flat(mesh)
     if source != objects[pivot]:
-        mesh.transform(objects[pivot].matrix_world.inverted() @ source.matrix_world)
+        matrix = objects[pivot].matrix_world.inverted() @ source.matrix_world
+        if source.name in CONFIG.get("freeze", {}):
+            matrix = unscaled(matrix) @ Matrix.Scale(CONFIG["freeze"][source.name], 4)
+        mesh.transform(matrix)
     return mesh
 
 
@@ -922,7 +1054,7 @@ for source in list(objects):
     # Escala zero: efeitos que só aparecem durante a animação.
     if source.type != "MESH" or source.hide_render or not owner or source.name in CONFIG.get("skip", ()):
         continue
-    if source.matrix_world.to_scale().x < 0.5 and source.name not in HIDES:
+    if source.matrix_world.to_scale().x < 0.5 and source.name not in HIDES and source.name not in TUCKS:
         continue
     elbow = next((e for e, shoulder in CONFIG["elbows"].items() if shoulder == owner.name), None)
     if not elbow:

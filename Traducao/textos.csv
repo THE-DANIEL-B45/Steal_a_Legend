@@ -76,11 +76,11 @@ Key,Source,Context,Example,en
 ,Ifrit,,,Ifrit
 ,Dragão de Fogo,,,Fire Dragon
 ,Fênix,,,Phoenix
-,Peixe Abissal,,,Abyssal Fish
 ,Hipocampo,,,Hippocampus
 ,Sereia,,,Mermaid
-,Serpente Marinha,,,Sea Serpent
 ,Megalodon,,,Megalodon
+,Tritão,,,Triton
+,Dragão Aquático,,,Aquatic Dragon
 ,Leviatã,,,Leviathan
 ,Ratatoskr,,,Ratatoskr
 ,Troll,,,Troll
@@ -99,6 +99,9 @@ Key,Source,Context,Example,en
 ,Tengu,,,Tengu
 ,Yuki-onna,,,Yuki-onna
 ,Kirin,,,Kirin
+,Dragão Oriental,,,Oriental Dragon
+,Peixe Abissal,,,Abyssal Fish
+,Serpente Marinha,,,Sea Serpent
 ,Kitsune,,,Kitsune
 ,Fênix Celestial,,,Celestial Phoenix
 ,Cervo Celestial,,,Celestial Stag

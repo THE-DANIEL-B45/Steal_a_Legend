@@ -30,6 +30,9 @@ local EFFECTS: { [string]: any } = {
 	TripleBite = require(AttackEffects:WaitForChild("TripleBite")),
 	CompanionBite = require(AttackEffects:WaitForChild("CompanionBite")),
 }
+for name, strike in require(AttackEffects:WaitForChild("Strikes")) :: { [string]: any } do
+	EFFECTS[name] = strike
+end
 
 local BLEND_SECONDS = 0.2
 local ATTACK_PERIOD = 1 -- um golpe por segundo, como o dano
@@ -110,7 +113,7 @@ local function update(state: State, cameraPosition: Vector3)
 		pose = CreatureRig.blend(state.blendFrom, pose, elapsed / BLEND_SECONDS)
 	end
 	state.pose = pose
-	CreatureRig.apply(state.rig, model, pose)
+	CreatureRig.apply(state.rig, model, pose, CreatureRig.sizes(state.rig, state.animation, time))
 	local halo = model:FindFirstChild("Halo")
 	local head = halo and model:FindFirstChild(halo:GetAttribute("Piece") :: string)
 	if halo and head then

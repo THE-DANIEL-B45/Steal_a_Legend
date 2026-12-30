@@ -9,6 +9,7 @@ local CreatureMeshConfig = require(Config.CreatureMeshConfig)
 local EggLookConfig = require(Config.EggLookConfig)
 local GuardianConfig = require(Config.GuardianConfig)
 local RegionConfig = require(Config.RegionConfig)
+local RetiredCreatureConfig = require(Config.RetiredCreatureConfig)
 
 local CreatureMeshes = require(script.Parent.CreatureMeshes)
 local ModelShapes = require(script.Parent.ModelShapes)
@@ -19,17 +20,6 @@ local buildEgg = require(ReplicatedStorage.Shared.Eggs.buildEgg)
 local ModelService = {}
 
 local eggs: { [string]: Model } = {} -- um molde de cada, porque a noite refaz todos de uma vez
-
--- Um modelo de cada criatura, para o cliente montar as fotos do Índice.
-function ModelService.start()
-	CreatureMeshes.load()
-	local folder = Instance.new("Folder")
-	folder.Name = "CreatureModels"
-	for _, creature in CreatureConfig do
-		ModelService.createCreature(creature.id).Parent = folder
-	end
-	folder.Parent = ReplicatedStorage
-end
 
 local function addPart(model: Model, piece: ModelShapes.Piece, color: Color3, material: Enum.Material, scale: number, side: number)
 	local size = piece.size * scale
@@ -87,6 +77,21 @@ local function build(name: string, shape: ModelShapes.Shape, scale: number): Mod
 		end
 	end
 	return model
+end
+
+-- Um modelo de cada criatura, para o cliente montar as fotos do Índice.
+function ModelService.start()
+	CreatureMeshes.load()
+	local folder = Instance.new("Folder")
+	folder.Name = "CreatureModels"
+	for _, creature in CreatureConfig do
+		ModelService.createCreature(creature.id).Parent = folder
+	end
+	-- A foto das que saíram do jogo, na janela da troca (ReplacedPopup).
+	for id in RetiredCreatureConfig do
+		build(id, ModelShapes.missing, 1).Parent = folder
+	end
+	folder.Parent = ReplicatedStorage
 end
 
 -- `wild`: no ninho ou no chão, onde o ovo é maior e tem mais aura. Senão, na mão ou no templo.

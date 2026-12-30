@@ -8,6 +8,7 @@ type Source = {
 	looped: boolean,
 	sampleRate: number,
 	tracks: { [string]: any }, -- { { number } }, com "at" quando a peça só gira: as amostras são só o quaternion
+	sizes: { [string]: { { number } } }?, -- peças que esticam: vezes o tamanho, uma por amostra
 	rates: { [string]: number }?, -- quantas vezes mais amostras uma peça tem, como as pálpebras
 }
 type Animation = {
@@ -16,12 +17,15 @@ type Animation = {
 	sampleRate: number,
 	tracks: { [string]: { CFrame } },
 	rates: { [string]: number },
+	sizes: { [string]: { Vector3 } },
 }
+export type Sizes = { [string]: Vector3 } -- vezes o tamanho de cada peça que estica
 export type Pose = { [string]: CFrame } -- cada pivô em relação ao pivô pai, na unidade do Blender
 export type Rig = {
 	scale: number,
-	pieces: { { name: string, parent: string?, offset: CFrame } }, -- pais antes dos filhos
+	pieces: { { name: string, parent: string?, offset: CFrame, size: Vector3 } }, -- pais antes dos filhos
 	animations: { [string]: Animation },
+	stretchy: { [string]: boolean }, -- as que esticam em alguma animação
 	effects: { [string]: { { number } } }, -- do ataque: x, y, z e escala
 }
 
@@ -38,6 +42,7 @@ local function load(creatureId: string): Rig
 		scale = CreatureMeshConfig[creatureId].scale,
 		pieces = {},
 		animations = {},
+		stretchy = {},
 		effects = data.attack.effects,
 	}
 	for index, piece: Piece in data.pieces do
@@ -46,6 +51,7 @@ local function load(creatureId: string): Rig
 			name = piece.name,
 			parent = piece.parent,
 			offset = CFrame.new(center[1], center[2], center[3]) * TURN,
+			size = Vector3.new(piece.size[1], piece.size[2], piece.size[3]),
 		}
 	end
 	for _, name in { "idle", "move", "attack", "look", "stop", "wake", "windup", "charge" } do
@@ -67,12 +73,21 @@ local function load(creatureId: string): Rig
 			tracks[piece] = frames
 			count = math.max(count, #samples / (rates[piece] or 1))
 		end
+		local sizes: { [string]: { Vector3 } } = {}
+		for piece, samples in source.sizes or {} do
+			rig.stretchy[piece] = true
+			sizes[piece] = {}
+			for index, s in samples do
+				sizes[piece][index] = Vector3.new(s[1], s[2], s[3])
+			end
+		end
 		rig.animations[name] = {
 			looped = source.looped,
 			seconds = (if source.looped then count else count - 1) / source.sampleRate,
 			sampleRate = source.sampleRate,
 			tracks = tracks,
 			rates = rates,
+			sizes = sizes,
 		}
 	end
 	return rig
@@ -88,18 +103,44 @@ function CreatureRig.get(creatureId: string): Rig?
 	return rig
 end
 
+-- As duas amostras em volta de um instante, e quanto falta para a segunda.
+local function around<T>(frames: { T }, position: number, looped: boolean): (T, T, number)
+	local index = math.floor(position)
+	if #frames == 1 or index + 1 >= #frames and not looped then
+		local last = frames[math.min(index + 1, #frames)]
+		return last, last, 0
+	end
+	return frames[index % #frames + 1], frames[(index + 1) % #frames + 1], position - index
+end
+
+-- O tamanho das peças que esticam num instante; nil em quem não tem nenhuma, que é quase todo mundo.
+function CreatureRig.sizes(rig: Rig, name: string, seconds: number): Sizes?
+	if not next(rig.stretchy) then
+		return nil
+	end
+	local animation = rig.animations[name]
+	local time = if animation.looped then seconds % animation.seconds else math.min(seconds, animation.seconds)
+	local sizes: Sizes = {}
+	for piece in rig.stretchy do
+		local frames = animation.sizes[piece]
+		if frames then
+			local from, to, alpha = around(frames, time * animation.sampleRate, animation.looped)
+			sizes[piece] = from:Lerp(to, alpha)
+		else
+			sizes[piece] = Vector3.one
+		end
+	end
+	return sizes
+end
+
 function CreatureRig.pose(rig: Rig, name: string, seconds: number): Pose
 	local animation = rig.animations[name]
 	local time = if animation.looped then seconds % animation.seconds else math.min(seconds, animation.seconds)
 	local pose: Pose = {}
 	for piece, frames in animation.tracks do
 		local position = time * animation.sampleRate * (animation.rates[piece] or 1)
-		local index = math.floor(position)
-		local from = frames[index % #frames + 1]
-		local to = frames[(index + 1) % #frames + 1]
-		pose[piece] = if #frames == 1 or index + 1 >= #frames and not animation.looped
-			then frames[math.min(index + 1, #frames)]
-			else from:Lerp(to, position - index)
+		local from, to, alpha = around(frames, position, animation.looped)
+		pose[piece] = if alpha == 0 then from else from:Lerp(to, alpha)
 	end
 	return pose
 end
@@ -132,7 +173,7 @@ function CreatureRig.getScale(rig: Rig, model: Model): number
 	return rig.scale * model:GetScale()
 end
 
-function CreatureRig.apply(rig: Rig, model: Model, pose: Pose)
+function CreatureRig.apply(rig: Rig, model: Model, pose: Pose, sizes: Sizes?)
 	local origin = model:GetPivot()
 	local scale = CreatureRig.getScale(rig, model)
 	local pivots: { [string]: CFrame } = {}
@@ -144,7 +185,16 @@ function CreatureRig.apply(rig: Rig, model: Model, pose: Pose)
 		-- Longe do jogador, uma peça pode ainda não ter chegado.
 		local part = model:FindFirstChild(name)
 		if part and part:IsA("BasePart") then
-			local goal = pivot * scaled(piece.offset, scale)
+			local offset = piece.offset
+			local size = sizes and sizes[name]
+			if size then
+				offset = offset.Rotation + offset.Position * size
+				local wanted = piece.size * size * scale
+				if not part.Size:FuzzyEq(wanted, 1e-3) then
+					part.Size = wanted
+				end
+			end
+			local goal = pivot * scaled(offset, scale)
 			-- Peça parada não custa nada: numa base cheia, quase todas estão assim.
 			if not part.CFrame:FuzzyEq(goal, 1e-4) then
 				part.CFrame = goal
