@@ -127,14 +127,14 @@ ChatTag.start()
 local playtime = Playtime.create()
 local daily = Daily.create()
 UpgradeSigns.start()
+-- Duas colunas, por decisão do dono: Rebirth, Loja e Diário; Recompensas, Criaturas e Índice.
 Hud.start({
 	{ text = Rebirth.title, icon = Icons.rebirth, open = Rebirth.open },
-	{ text = Store.title, icon = Icons.store, open = Store.open },
-	{ text = Index.title, icon = Icons.index, open = Index.open },
-	{ text = daily.title, icon = Icons.daily, open = daily.open },
-}, {
 	{ text = playtime.title, icon = Icons.playtime, open = playtime.open },
+	{ text = Store.title, icon = Icons.store, open = Store.open },
 	{ text = "Criaturas", icon = Icons.creatures, open = Creatures.open },
+	{ text = daily.title, icon = Icons.daily, open = daily.open },
+	{ text = Index.title, icon = Icons.index, open = Index.open },
 })
 -- Põem botões na tela principal, então vêm depois dela.
 Store.start()

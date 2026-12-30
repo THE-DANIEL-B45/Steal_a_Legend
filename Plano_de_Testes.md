@@ -561,6 +561,7 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] As chances de cada ovo somam 100% e o sorteio as respeita (testes).
 - [x] [Claude] Um ovo Mítico da região 7 e um Épico da 4 abertos no Studio: saíram um Épico e um Raro, e o número subiu até 870,000 com os algarismos arredondados.
 - [x] [Claude] O quadro do ovo aparece com o mouse em cima e some quando ele sai, mesmo com o ovo na mão; em um Galaxy A06 simulado, aparece ao pegá-lo.
-- [x] [Claude] Os 4 botões da esquerda ficam logo acima dos recursos, sobem com o cartão do tutorial e descem quando ele sai.
+- [x] [Claude] Os 6 botões ficam à direita, em 2 colunas de 3, sem cobrir o placar, o botão de pular nem o de parry, no computador e em um Galaxy A06 simulado.
+- [ ] [Dono] Os 6 botões da direita são fáceis de tocar em um celular de verdade.
 - [ ] [Você] O ovo do tutorial dá sempre Comum, e o de presente, sempre Mítico.
 - [ ] [Você] Os testadores acham os números das últimas regiões mais empolgantes, e o ovo Mítico não frustra.

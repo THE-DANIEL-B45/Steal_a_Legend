@@ -14,6 +14,7 @@ local StudUI = require(script.Parent:WaitForChild("StudUI"))
 local rgb = Color3.fromRGB
 local WHITE = Color3.new(1, 1, 1)
 local SHIELD = "rbxassetid://116965577082727" -- CheckUIIcons, Item/Shield
+local MENU_WIDTH = 224 -- os botões da direita (Hud), antes da escala da tela
 local SIZE = 124 -- pixels do desenho
 local MIN_SCALE = 0.74 -- menor que isso, fica pequeno para o dedo
 local LIP = 7 -- espessura do botão
@@ -158,9 +159,11 @@ function ParryButton.create(): GuiButton
 	button.BackgroundTransparency = 1
 	button.AutoButtonColor = false
 	button.Size = UDim2.fromOffset(SIZE, SIZE)
-	-- À esquerda do botão de pular e acima do tempo até a noite.
+	-- À esquerda do botão de pular e dos botões do menu, e acima do tempo até a noite.
 	button.AnchorPoint = Vector2.new(1, 1)
-	button.Position = UDim2.new(1, -126, 1, -76)
+	HudKit.onResize(function()
+		button.Position = UDim2.new(1, -math.max(126, MENU_WIDTH * HudKit.getScale() + 26), 1, -76)
+	end)
 	button.Visible = false
 	HudKit.scale(button, MIN_SCALE)
 

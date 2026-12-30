@@ -643,12 +643,12 @@ Textos com contorno e ícones, soltos sobre o jogo, sem painéis. As medidas enc
 - **Embaixo à esquerda:** bônus de amigo com o botão de convidar (depois do tutorial), diamantes, Velocidade e dinheiro. Ao lado do dinheiro, um selo com tudo o que o multiplica junto ("x8"), de cor mais forte quanto maior (branco, amarelo, laranja, vermelho, rosa, roxo e, no máximo possível do jogo, arco-íris), e a renda por segundo; embaixo, quanto há a coletar. Acima dos recursos, os bônus que acabam (2x, Cervo e Festa), com o tempo de cada um.
 - **Embaixo à direita:** uma lua e o tempo até a noite. No celular fica no topo, ao lado do troféu, porque o de baixo é do botão de pular.
 - **No topo, no centro:** o próximo evento e quanto falta, pequeno. Abaixo, só o que exige atenção, como a perseguição (vermelho), em um cartão com ícone.
-- **No canto esquerdo, acima dos botões:** o passo do tutorial (azul) e, embaixo dele, a noite caindo (laranja). Entram deslizando da esquerda, como uma gaveta, e saem de volta. Em telas baixas, como a do celular, entram logo abaixo dos botões, que sobem para dar lugar e depois descem. Os 4 botões da esquerda ficam sempre logo acima dos bônus e recursos, nunca no alto da tela. Embaixo deles vêm a Festa do Servidor, em uma linha só dela, e depois os outros bônus com tempo; se tudo aparecer junto, a coluna encolhe para caber.
+- **No canto esquerdo, acima dos bônus e recursos:** o passo do tutorial (azul) e, embaixo dele, a noite caindo (laranja). Entram deslizando da esquerda, como uma gaveta, e saem de volta. Nunca ficam no meio da tela. Embaixo deles vêm a Festa do Servidor, em uma linha só dela, e depois os outros bônus com tempo; se tudo aparecer junto, a coluna encolhe para caber.
 
 Ao entrar em uma região, uma faixa mostra o nome dela e um emoji por 3 segundos **[TESTAR]**. Na luta, o contador do chefe vira a barra de vida dele, com o tempo restante. No celular, aparece o botão "Atirar".
 
 ### Botões
-Cada um é um ícone com o nome embaixo. Um círculo verde mostra quantos prêmios esperam nele, ou "!" quando dá para fazer o rebirth. À **esquerda**: Rebirth, Loja, Índice e Diário. À **direita**, de cima para baixo: Recompensas e Criaturas. O chefe não tem botão: usa o convite no topo.
+Cada um é um ícone com o nome embaixo. Um círculo verde mostra quantos prêmios esperam nele, ou "!" quando dá para fazer o rebirth. Os 6 ficam à **direita**, em 2 colunas de 3: Rebirth, Loja e Diário na primeira; Recompensas, Criaturas e Índice na segunda. No celular, encolhem para caber acima do botão de pular. O lado esquerdo fica só para avisos, bônus e recursos. O chefe não tem botão: usa o convite no topo.
 
 | Botão | Função |
 |---|---|

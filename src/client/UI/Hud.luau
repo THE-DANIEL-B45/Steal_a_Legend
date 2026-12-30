@@ -1,9 +1,8 @@
 --!strict
--- Tela principal, solta sobre o jogo: evento no topo, botões dos dois lados, recursos embaixo à
+-- Tela principal, solta sobre o jogo: evento no topo, botões à direita, avisos, bônus e recursos embaixo à
 -- esquerda e o tempo até a noite embaixo à direita.
 local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
@@ -30,10 +29,10 @@ local NARROW = 600 -- telas mais estreitas não têm espaço para o evento entre
 local EVENT_SIZE = 32
 local NIGHT_SPACE = 44 -- em pixels, para o tempo até a noite
 local COLUMN_TOP = 4 -- a coluna da esquerda nunca passa da barra do Roblox
-local COLUMN_SPACE = 50 -- entre os botões da esquerda e o que fica embaixo
-local DRAWER_GAP = 8
-local PUSH = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out) -- os botões subindo para dar lugar a um cartão
-local JUMP_SPACE = 90 -- e para o botão de pular, no celular
+local SMALL_TOUCH = 500 -- até este tamanho, o Roblox usa o botão de pular pequeno
+local JUMP_SPACE, BIG_JUMP_SPACE = 90, 210 -- e para o botão de pular: no celular e no tablet
+local MENU_COLUMNS = 2
+local RIGHT_MIN_SCALE = 0.36 -- menor que isso, os botões não servem para o dedo
 
 export type MenuEntry = { text: string, icon: string, open: () -> () }
 
@@ -43,6 +42,7 @@ local top: Frame
 local topRight: Frame
 local leftColumn: Frame
 local rightColumn: Frame
+local rightScale: UIScale
 local moneyLabel: TextLabel
 local incomeLabel: TextLabel
 local pendingLabel: TextLabel
@@ -60,8 +60,6 @@ local nightLabel: TextLabel
 local objectiveDrawer: HudKit.Drawer
 local drawers: Frame -- passo do tutorial e, embaixo, a noite caindo
 local drawersScale: UIScale
-local leftSpace: Frame
-local drawersHeight = 0 -- para onde a altura dos cartões está indo, na escala da coluna
 local eventGroup: Frame
 local eventEmoji: TextLabel
 local eventLabel: TextLabel
@@ -80,14 +78,28 @@ local function isTouch(): boolean
 	return UserInputService.PreferredInput == Enum.PreferredInput.Touch
 end
 
--- Perto do meio, mas abaixo do placar e acima do que fica no canto de baixo.
+local function getBottomSpace(): number
+	if not isTouch() then
+		return NIGHT_SPACE
+	end
+	local view = (Workspace.CurrentCamera :: Camera).ViewportSize
+	return if math.min(view.X, view.Y) <= SMALL_TOUCH then JUMP_SPACE else BIG_JUMP_SPACE
+end
+
+-- Perto do meio, mas abaixo do placar e acima do que fica no canto de baixo. Encolhe se faltar altura.
 local function placeRightColumn()
 	local screenHeight = (rightColumn.Parent :: ScreenGui).AbsoluteSize.Y
-	local height = rightColumn.AbsoluteSize.Y
-	local lowest = screenHeight - height - (if isTouch() then JUMP_SPACE else NIGHT_SPACE)
-	local y = math.max(screenHeight * 0.44 - height / 2, rightTop)
-	rightColumn.Position = UDim2.new(1, -EDGE, 0, math.max(4, math.min(y, lowest)))
-	rightColumn.Visible = lowest >= rightTop -- sem espaço, o placar aberto fica no lugar dela
+	local natural = rightColumn.AbsoluteSize.Y / rightScale.Scale
+	if natural <= 0 or screenHeight <= 0 then
+		return
+	end
+	local highest, bottom = math.max(COLUMN_TOP, rightTop), screenHeight - getBottomSpace()
+	local fitted = math.min(HudKit.getScale(), (bottom - highest) / natural)
+	rightColumn.Visible = fitted >= RIGHT_MIN_SCALE -- no celular, o placar aberto fica no lugar dela
+	rightScale.Scale = math.max(fitted, RIGHT_MIN_SCALE)
+	local height = natural * rightScale.Scale
+	local y = math.clamp(screenHeight * 0.44 - height / 2, highest, math.max(highest, bottom - height))
+	rightColumn.Position = UDim2.new(1, -EDGE, 0, y)
 end
 
 local function addMenu(column: Frame, name: string, columns: number, entries: { MenuEntry })
@@ -132,19 +144,13 @@ local function setTimed(label: TextLabel, endsAt: number?, text: string): boolea
 	return left > 0
 end
 
-local function createColumns(screen: ScreenGui, left: { MenuEntry }, right: { MenuEntry })
+local function createColumns(screen: ScreenGui, entries: { MenuEntry })
 	leftColumn = HudKit.group(screen, "Left", Enum.FillDirection.Vertical, 6)
 	leftColumn.AnchorPoint = Vector2.new(0, 1)
 	leftColumn.Position = UDim2.new(0, EDGE, 1, -EDGE)
 	HudKit.scale(leftColumn)
-	addMenu(leftColumn, "Menu", 2, left)
-	leftSpace = Instance.new("Frame")
-	leftSpace.Name = "Space"
-	leftSpace.BackgroundTransparency = 1
-	leftSpace.LayoutOrder = 3
-	leftSpace.Parent = leftColumn
 
-	-- 2: os cartões, no celular deitado. 4: a festa (PartyView). 6: o bônus de amigos (Friends).
+	-- 2: os cartões. 4: a festa (PartyView). 6: o bônus de amigos (Friends).
 	timedRow = HudKit.group(leftColumn, "Timed", Enum.FillDirection.Horizontal, 16)
 	timedRow.LayoutOrder = 5
 	boostLabel = addTimed(MenuKit.icons.boost, HudKit.colors.warning)
@@ -165,8 +171,10 @@ local function createColumns(screen: ScreenGui, left: { MenuEntry }, right: { Me
 	rightColumn = HudKit.group(screen, "Right", Enum.FillDirection.Vertical, 10)
 	rightColumn.AnchorPoint = Vector2.new(1, 0);
 	(rightColumn:FindFirstChildOfClass("UIListLayout") :: UIListLayout).HorizontalAlignment = Enum.HorizontalAlignment.Right
-	HudKit.scale(rightColumn)
-	addMenu(rightColumn, "Menu", 1, right)
+	rightScale = Instance.new("UIScale")
+	rightScale.Parent = rightColumn
+	HudKit.onResize(placeRightColumn)
+	addMenu(rightColumn, "Menu", MENU_COLUMNS, entries)
 end
 
 local function createNight(screen: ScreenGui)
@@ -221,50 +229,29 @@ local function createEvent()
 	GuiService:GetPropertyChangedSignal("TopbarInset"):Connect(placeEvent)
 end
 
--- Tudo se apoia embaixo, com os botões logo acima dos bônus e recursos. Na tela baixa (celular deitado), os cartões entram
--- entre os dois e empurram os botões para cima; se não couber, a sobra diminui e depois a coluna encolhe.
+-- Tudo se apoia embaixo: cartões, bônus e recursos. Se não couber na altura da tela, a coluna encolhe.
 local function fitLeftColumn()
 	local scale = leftColumn:FindFirstChildOfClass("UIScale") :: UIScale
-	local normal = HudKit.getScale()
-	if not HudKit.isShort() then
-		scale.Scale = normal
-		leftSpace.Size = UDim2.fromOffset(0, COLUMN_SPACE)
+	local layout = leftColumn:FindFirstChildOfClass("UIListLayout") :: UIListLayout
+	local height = (leftColumn.Parent :: ScreenGui).AbsoluteSize.Y - EDGE - COLUMN_TOP
+	if height <= 0 then
 		return
 	end
-	local layout = leftColumn:FindFirstChildOfClass("UIListLayout") :: UIListLayout
-	local needed = -layout.Padding.Offset
+	local needed = 0
 	for _, child in leftColumn:GetChildren() do
 		if child:IsA("GuiObject") and child.Visible then
-			needed += layout.Padding.Offset
-			if child ~= leftSpace and child ~= drawers then
-				needed += child.AbsoluteSize.Y / scale.Scale
-			end
+			needed += layout.Padding.Offset + child.AbsoluteSize.Y / scale.Scale
 		end
 	end
-	local cards = 0
-	for _, drawer in { objectiveDrawer, nightDrawer } do
-		if drawer and drawer.frame.Visible then
-			cards += drawer.frame.AbsoluteSize.Y / scale.Scale + (if cards > 0 then DRAWER_GAP * drawersScale.Scale else 0)
-		end
-	end
-	needed += cards
-	if drawers and math.abs(cards - drawersHeight) > 1 then
-		drawersHeight = cards
-		TweenService:Create(drawers, PUSH, { Size = UDim2.fromOffset(0, cards / drawersScale.Scale) }):Play()
-	end
-	local height = (leftColumn.Parent :: ScreenGui).AbsoluteSize.Y - EDGE - COLUMN_TOP
-	local fitted = math.min(normal, height / needed)
-	leftSpace.Size = UDim2.fromOffset(0, math.clamp(height / fitted - needed, 0, COLUMN_SPACE))
-	scale.Scale = fitted
+	scale.Scale = math.min(HudKit.getScale(), height / math.max(needed, 1))
 end
 
--- Acima dos botões da esquerda; na tela baixa, logo abaixo deles, dentro da coluna.
+-- No alto da coluna da esquerda, acima dos bônus e recursos.
 local function createDrawers(screen: ScreenGui)
-	drawers = HudKit.group(screen, "Drawers", Enum.FillDirection.Vertical, DRAWER_GAP)
+	drawers = HudKit.group(leftColumn, "Drawers", Enum.FillDirection.Vertical, 8)
 	drawers.LayoutOrder = 2
 	drawersScale = Instance.new("UIScale")
 	drawersScale.Parent = drawers
-	local layout = drawers:FindFirstChildOfClass("UIListLayout") :: UIListLayout
 	local rgb = Color3.fromRGB
 	objectiveDrawer = HudKit.drawer("Objective", "blue", rgb(5, 25, 75), true)
 	nightDrawer = HudKit.drawer("NightFalling", "amber", rgb(75, 30, 0), false)
@@ -273,34 +260,22 @@ local function createDrawers(screen: ScreenGui)
 		drawer.frame.Parent = drawers
 		drawer.frame:GetPropertyChangedSignal("Visible"):Connect(fitLeftColumn)
 	end
-	local menu = leftColumn:FindFirstChild("Menu") :: Frame
-	local function place()
-		local short = HudKit.isShort()
-		drawers.Parent = if short then leftColumn else screen
-		drawers.AutomaticSize = Enum.AutomaticSize.None
-		if not short then
-			drawersHeight = 0
-			drawers.Size = UDim2.new()
-		end
-		layout.VerticalAlignment = if short then Enum.VerticalAlignment.Top else Enum.VerticalAlignment.Bottom
-		-- Na coluna, o cartão segue só a escala dela, sem a mínima que ele tem sozinho.
-		local own = objectiveDrawer.frame:FindFirstChildOfClass("UIScale") :: UIScale
-		drawersScale.Scale = if short then 1 / own.Scale else 1
-		if not short then
-			drawers.Position = UDim2.fromOffset(EDGE, menu.AbsolutePosition.Y - screen.AbsolutePosition.Y - 14)
-		end
-	end
+	local own = objectiveDrawer.frame:FindFirstChildOfClass("UIScale") :: UIScale
 	local function update()
-		place()
+		-- O cartão segue só a escala da coluna, sem a mínima que ele tem sozinho.
+		if own.Scale > 0 then -- na entrada, a câmera ainda não tem o tamanho da tela
+			drawersScale.Scale = 1 / own.Scale
+		end
 		fitLeftColumn()
 	end
-	update()
-	menu:GetPropertyChangedSignal("AbsolutePosition"):Connect(place)
 	screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(update)
 	HudKit.onResize(update)
+	-- A ordem dos avisos de tamanho varia: a escala do cartão pode mudar depois.
+	own:GetPropertyChangedSignal("Scale"):Connect(update)
 end
 
-function Hud.start(left: { MenuEntry }, right: { MenuEntry })
+-- `entries`: da esquerda para a direita, uma fileira de cada vez.
+function Hud.start(entries: { MenuEntry })
 	local screen = Kit.screen("Hud", 0)
 
 	top = Instance.new("Frame")
@@ -328,7 +303,7 @@ function Hud.start(left: { MenuEntry }, right: { MenuEntry })
 	Hud.addToTop(bossBar)
 
 	createEvent()
-	createColumns(screen, left, right)
+	createColumns(screen, entries)
 	createNight(screen)
 	createDrawers(screen)
 	placeRightColumn()
