@@ -1,0 +1,328 @@
+# BLENDER CHARACTER BUILDER — THUNDERBIRD
+## LEGENDARY STORM BIRD — ROBLOX LOW-POLY
+
+### GOAL
+
+Create a complete, rigged, optimized and animation-ready 3D Thunderbird based on the provided reference and model sheet.
+
+The creature is a majestic mythical bird with:
+- Large crimson-red chest.
+- Red feathered head.
+- Dark electric-blue beak.
+- Glowing cyan eyes.
+- Enormous blue-and-white feathered wings.
+- Powerful dark talons.
+- Electric lightning aura.
+
+The character is designed as a premium collectible creature for a Roblox fantasy simulator.
+
+### 1. BODY ANATOMY
+
+Create a large stylized bird.
+
+Include:
+- Main torso.
+- Large chest.
+- Neck.
+- Head.
+- Two wings.
+- Two articulated legs.
+- Two feet.
+- Long tail.
+
+The body should have a strong, majestic silhouette.
+
+Use faceted geometric construction.
+
+Avoid realistic bird anatomy that is excessively complex.
+
+### 2. HEAD AND FACE
+
+Create a large eagle-inspired head.
+
+Objects:
+- Head_Main
+- Beak_Upper
+- Beak_Lower
+- Eye_L
+- Eye_R
+- Brow_Feathers
+- Head_Feathers
+
+The head must have crimson-red feathers.
+
+The beak must be electric blue with dark navy shadows.
+
+The eyes must use a bright cyan emission material.
+
+Suggested materials:
+- Thunderbird_Red: #B93648
+- Thunderbird_DarkRed: #8F2339
+- Thunderbird_Beak: #145B9A
+- Thunderbird_Eye: #54DFFF
+
+The beak must support a small opening movement during idle.
+
+### 3. CHEST AND BODY FEATHERS
+
+Create a volumetric crimson-red chest.
+
+Use separate overlapping geometric feather meshes.
+
+Include:
+- Main chest feathers.
+- Neck feathers.
+- Shoulder feathers.
+- Belly feathers.
+- Back feathers.
+
+The feathers should gradually transition from crimson red to pale gray and white around the lower body.
+
+Use:
+- #8F2339
+- #B93648
+- #D9515D
+- #E9F3F8
+- #A8C4D8
+
+The chest must remain visually prominent.
+
+### 4. WING CONSTRUCTION
+
+Create TWO enormous articulated wings.
+
+Each wing must have its own independent structure.
+
+**LEFT WING**
+
+- Wing_L_Root
+- Wing_L_01
+- Wing_L_02
+- Wing_L_03
+- Wing_L_Tip
+
+**RIGHT WING**
+
+- Wing_R_Root
+- Wing_R_01
+- Wing_R_02
+- Wing_R_03
+- Wing_R_Tip
+
+Create individual feather geometry:
+
+- Large flight feathers.
+- Secondary feathers.
+- Inner cover feathers.
+- Outer cover feathers.
+- Small shoulder feathers.
+
+### 5. WING COLOR DISTRIBUTION
+
+This is a critical requirement.
+
+The external surfaces of the wings must be predominantly blue.
+
+The internal surfaces must be predominantly white.
+
+Do not make both sides identical.
+
+Use separate material assignments for the feather groups.
+
+**OUTER FEATHERS**
+- #174A83
+- #267CC0
+- #132F55
+- #54DFFF
+
+**INNER FEATHERS**
+- #FFFFFF
+- #E9F3F8
+- #D5E9F5
+- #A8C4D8
+
+The feathers must remain visually distinct during wing movement.
+
+Do not replace the feathers with a single flat mesh.
+
+### 6. LEGS AND TALONS
+
+Create two powerful bird legs.
+
+Include:
+- UpperLeg_L / UpperLeg_R
+- LowerLeg_L / LowerLeg_R
+- Ankle_L / Ankle_R
+- Foot_L / Foot_R
+- Toes
+- Talons
+
+Each foot must have:
+- Three forward-facing toes.
+- One rear-facing toe.
+- Separate curved talons.
+
+Use dark charcoal and blue-gray materials.
+
+The claws must be sharp and angular.
+
+### 7. TAIL
+
+Create a fan-shaped tail with multiple separate feathers.
+
+Use blue, white and dark blue.
+
+Create a tail base and articulated feather groups.
+
+The tail must be capable of subtle movement during flight and idle.
+
+### 8. LIGHTNING SYSTEM
+
+Create a separate electrical effects system.
+
+Attachment points:
+
+- Lightning_Head
+- Lightning_Chest
+- Lightning_Wing_L
+- Lightning_Wing_R
+- Lightning_Tail
+- Lightning_Talon_L
+- Lightning_Talon_R
+
+The lightning effects should include:
+- Thin electric-blue arcs.
+- Branching lightning shapes.
+- Short electrical flashes.
+- Small cyan particles.
+- Energy pulses.
+
+Create separate geometry or effect assets.
+
+Do not permanently merge lightning geometry with the body.
+
+The electrical effects must be independently controllable in Roblox.
+
+### 9. ARMATURE AND RIGGING
+
+Create a unified bird armature.
+
+**CORE**
+- Root
+- Body
+- Chest
+- Neck
+- Head
+- Tail_Base
+- Tail_Mid
+- Tail_Tip
+
+**LEFT WING**
+- Wing_L_Root
+- Wing_L_01
+- Wing_L_02
+- Wing_L_03
+- Wing_L_Tip
+
+**RIGHT WING**
+- Wing_R_Root
+- Wing_R_01
+- Wing_R_02
+- Wing_R_03
+- Wing_R_Tip
+
+**LEFT LEG**
+- Leg_L_Upper
+- Leg_L_Lower
+- Foot_L
+- Toes_L
+
+**RIGHT LEG**
+- Leg_R_Upper
+- Leg_R_Lower
+- Foot_R
+- Toes_R
+
+**ADDITIONAL CONTROLS**
+- Beak_Control
+- Tail_Control
+- Feather_Control_L
+- Feather_Control_R
+
+The individual feathers must follow their respective wing bones.
+
+The wings must support complete folding and extension.
+
+### 10. ROBLOX ORGANIZATION
+
+Create collections:
+
+Thunderbird_Root
+- Body
+- Head
+- Beak
+- Eyes
+- Chest_Feathers
+- Back_Feathers
+- Left_Wing
+- Right_Wing
+- Outer_Feathers
+- Inner_Feathers
+- Tail
+- Legs
+- Talons
+- Lightning_Geometry
+- Effect_Attachments
+- Armature
+
+### 11. ROBLOX OPTIMIZATION
+
+Use:
+- Separate articulated wing meshes.
+- Reusable feather materials.
+- Optimized geometry.
+- Separate lightning effects.
+- Lightweight particle systems.
+- Emission materials where supported.
+- Appropriate mesh complexity.
+
+Preserve the large wing silhouette.
+
+Prepare all visual effects for Roblox-compatible implementation.
+
+Do not assume Blender-only shaders or particle systems automatically transfer into Roblox.
+
+### 12. VALIDATION
+
+Verify:
+- Crimson-red head.
+- Crimson-red chest.
+- Blue beak.
+- Glowing cyan eyes.
+- Two enormous wings.
+- Blue outer wing feathers.
+- White inner wing feathers.
+- Individual feather readability.
+- Correct wing articulation.
+- Two functional bird legs.
+- Four toes per foot.
+- Separate curved talons.
+- Functional tail.
+- Independent lightning effects.
+- Unified armature.
+
+### FINAL OUTPUT
+
+Produce:
+
+1. Complete Blender project (.blend).
+2. Rigged Thunderbird model.
+3. Separate feather meshes.
+4. Separate lightning effect assets.
+5. Materials and textures.
+6. Roblox-compatible FBX export.
+7. Front, side, back and hero renders.
+8. Animation-ready unified armature.
+9. Roblox implementation instructions.
+
+Do not claim successful exports or tests unless they were actually performed.

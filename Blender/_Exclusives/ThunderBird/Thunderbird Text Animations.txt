@@ -1,0 +1,421 @@
+# THUNDERBIRD — COMPLETE ANIMATION BUILDER
+## LEGENDARY STORM BIRD — BLENDER
+
+### GOAL
+
+Using the existing rigged THUNDERBIRD model, create THREE complete animations in one Blender project.
+
+All animations must use the same creature, armature, geometry, materials, feathers, wings, tail and talons.
+
+The Thunderbird is a majestic electric bird.
+
+Its animations must communicate power, elegance and control over lightning.
+
+Create all three animations in one production task.
+
+---
+
+# ANIMATION 01 — IDLE: AWAKENING STORM
+
+**ANIMATION NAME:** Thunderbird_Idle
+
+**LOOP:** YES — seamless infinite loop.
+
+### PURPOSE
+
+The Thunderbird stands on the ground with both feet planted firmly.
+
+Its wings begin folded against its body.
+
+The creature slowly looks around, then dramatically opens both wings.
+
+When the wings are fully spread, it opens its beak and releases an electrical energy discharge.
+
+The lightning must emanate FROM THE CREATURE and spread outward around it.
+
+The creature then folds its wings and returns to its original position.
+
+### INITIAL POSE
+
+- Standing firmly on both feet.
+- Wings folded against the body.
+- Head facing forward.
+- Beak closed.
+- Tail resting naturally.
+- Talons firmly touching the ground.
+
+### MOVEMENT SEQUENCE
+
+**PHASE 1 — ALERTNESS**
+
+The Thunderbird slowly turns its head toward the left.
+
+It then turns toward the right.
+
+The eyes glow with increasing intensity.
+
+Small electric arcs begin appearing around the head and shoulders.
+
+**PHASE 2 — WING OPENING**
+
+The Thunderbird slowly spreads both wings.
+
+The wings open symmetrically.
+
+The outer blue feathers become clearly visible.
+
+The inner white feathers are revealed as the wings extend.
+
+The chest rises slightly.
+
+The creature opens its beak.
+
+**PHASE 3 — ELECTRICAL DISCHARGE**
+
+When both wings are fully extended, the Thunderbird releases a powerful electrical burst.
+
+Create several electric-blue lightning bolts emanating from:
+- Left wing.
+- Right wing.
+- Chest.
+- Head.
+- Body.
+
+The lightning branches outward in multiple directions.
+
+The bolts should appear around the creature, not exclusively falling from the sky.
+
+Add a short bright cyan flash at the moment of discharge.
+
+The effect should look like an electrical shockwave radiating from the Thunderbird.
+
+**PHASE 4 — WING CLOSING**
+
+The Thunderbird gradually folds both wings.
+
+The beak closes.
+
+The lightning discharge disappears.
+
+A few small electric sparks remain around the feathers.
+
+**PHASE 5 — RETURN TO REST**
+
+The wings return to their exact initial folded position.
+
+The head faces forward.
+
+The creature returns to its original standing posture.
+
+### SECONDARY MOTION
+
+Animate:
+- Subtle chest movement.
+- Head turning.
+- Tail adjustments.
+- Small feather movements.
+- Eye emission pulses.
+- Electric arcs crawling over the wings.
+- Small sparks surrounding the talons.
+
+### LOOP REQUIREMENTS
+
+The animation must return to the exact initial pose.
+
+The final wing position must match the first frame.
+
+The electrical discharge must complete before the loop restarts.
+
+Avoid sudden jumps.
+
+The animation must loop infinitely.
+
+---
+
+# ANIMATION 02 — FLIGHT
+
+**ANIMATION NAME:** Thunderbird_Fly
+
+**LOOP:** YES — seamless infinite loop.
+
+### PURPOSE
+
+The Thunderbird flies forward with powerful and majestic wingbeats.
+
+Its enormous blue-and-white wings generate the movement.
+
+Electricity continuously flows through its feathers.
+
+A blue lightning trail follows the creature during flight.
+
+### FLIGHT POSITION
+
+- Body slightly inclined forward.
+- Head facing forward.
+- Beak slightly open.
+- Legs positioned naturally beneath or behind the body.
+- Both wings extended and actively flapping.
+- Tail extended backward.
+
+### WING MOVEMENT
+
+Create a powerful and coordinated wingbeat.
+
+Both wings must:
+- Rise during the recovery phase.
+- Extend outward.
+- Sweep downward with force.
+- Return upward smoothly.
+
+The large primary feathers must follow the wing structure.
+
+Individual feathers should have subtle secondary motion.
+
+The blue exterior and white interior of the wings must remain visually distinguishable throughout the animation.
+
+Do not make the wings rigid.
+
+### ELECTRICAL CURRENTS
+
+This is one of the most important features of the flight animation.
+
+Create thin electric-blue currents traveling across the wings.
+
+The electricity should:
+- Travel from the wing roots toward the tips.
+- Branch between selected feathers.
+- Occasionally jump between neighboring feathers.
+- Produce small cyan flashes.
+- Appear on both wings.
+
+The electrical currents must be continuously active but not excessively bright.
+
+### LIGHTNING TRAIL
+
+Create an electric-blue trail behind the Thunderbird.
+
+The trail should contain:
+- Short branching lightning bolts.
+- Small cyan particles.
+- Brief electrical flashes.
+- Small fading sparks.
+
+The trail should follow the character's movement direction.
+
+It must fade progressively rather than remain permanently visible.
+
+### TAIL AND BODY
+
+The tail feathers move naturally during flight.
+
+The torso responds subtly to each wingbeat.
+
+The head remains stable and directed forward.
+
+The legs remain tucked naturally.
+
+### LOOP REQUIREMENTS
+
+The wingbeat must be continuous.
+
+The animation must return to its original flight pose.
+
+The electrical effects must remain compatible with infinite playback.
+
+The character must maintain a consistent flying direction.
+
+---
+
+# ANIMATION 03 — THUNDER CLAW ATTACK
+
+**ANIMATION NAME:** Thunderbird_Attack
+
+**LOOP:** NO.
+
+**MAXIMUM DURATION:** 0.75 SECONDS.
+
+### PURPOSE
+
+The Thunderbird attacks while airborne.
+
+IMPORTANT: The creature remains in flight throughout the entire attack.
+
+It does NOT land.
+
+It does NOT perform a ground attack.
+
+Instead of grabbing the target, it performs a powerful forward wingbeat and releases TWO ELECTRIC LIGHTNING BOLTS FROM ITS TALONS.
+
+One bolt must originate from the left talon.
+
+The other bolt must originate from the right talon.
+
+### MOVEMENT SEQUENCE
+
+**PHASE 1 — PREPARATION**
+
+The Thunderbird slightly inclines its torso forward.
+
+Both legs move forward beneath the body.
+
+The two feet extend slightly.
+
+The talons open.
+
+The wings prepare for a powerful downward beat.
+
+Electrical energy begins gathering around both feet.
+
+**PHASE 2 — POWERFUL WINGBEAT**
+
+The Thunderbird performs a strong simultaneous wingbeat.
+
+Both wings sweep downward forcefully.
+
+The torso moves slightly forward.
+
+The two feet extend toward the target.
+
+The talons remain open.
+
+The movement must feel aggressive and powerful.
+
+**PHASE 3 — DOUBLE LIGHTNING RELEASE**
+
+At the peak of the wingbeat, two electric bolts are released.
+
+LEFT TALON:
+- A bright blue lightning bolt emerges from the left foot.
+
+RIGHT TALON:
+- A second bright blue lightning bolt emerges from the right foot.
+
+Both bolts travel forward toward the target.
+
+Each lightning bolt should have:
+- Bright cyan-white core.
+- Electric-blue branches.
+- Jagged angular shape.
+- Small electrical particles.
+- Short glowing trail.
+
+The two bolts should remain visually separate during their initial travel.
+
+They may branch slightly as they move forward.
+
+The lightning must originate exactly from the talons, not the wings or chest.
+
+**PHASE 4 — RECOVERY**
+
+The Thunderbird brings both legs back into the normal flight position.
+
+The wings return to the standard flight cycle.
+
+The torso returns to its regular flying posture.
+
+Electrical energy around the feet fades.
+
+The character transitions directly back into the flight animation.
+
+### TIMING
+
+The entire attack must never exceed 0.75 seconds.
+
+Use this timing:
+
+- Preparation: 0.15 seconds.
+- Powerful wingbeat: 0.20 seconds.
+- Double lightning release: 0.10 seconds.
+- Recovery: 0.30 seconds.
+
+TOTAL: 0.75 SECONDS.
+
+The lightning projectiles may continue traveling after the animation finishes.
+
+The character animation itself must remain within the 0.75-second limit.
+
+---
+
+# GLOBAL ANIMATION REQUIREMENTS
+
+### WING SYSTEM
+
+Both wings must work correctly in all three animations.
+
+They must support:
+- Complete folding.
+- Full extension.
+- Powerful downward wingbeats.
+- Smooth flight cycles.
+- Feather secondary motion.
+
+The exterior blue feathers and interior white feathers must remain visually consistent.
+
+### ELECTRICAL EFFECT SYSTEM
+
+Create separate effects for:
+- Wing electricity.
+- Chest electricity.
+- Head electricity.
+- Idle electrical discharge.
+- Flight lightning trail.
+- Left talon lightning.
+- Right talon lightning.
+
+All effects must be independently controllable.
+
+### TALON SYSTEM
+
+Both feet must be articulated.
+
+The talons must open during the attack.
+
+Each talon must have its own lightning attachment.
+
+Use:
+- Lightning_Talon_L
+- Lightning_Talon_R
+
+The bolts must originate from the correct attachment points.
+
+### ROBLOX IMPLEMENTATION
+
+Prepare the electrical effects for Roblox Studio.
+
+Provide implementation instructions for:
+- ParticleEmitters.
+- Attachments.
+- Beam-based lightning.
+- Electrical trails.
+- Wing electricity.
+- Talon projectiles.
+- Impact effects.
+
+Use separate Roblox effects rather than relying on Blender-only simulations.
+
+### FINAL OUTPUT
+
+Create all three animations in the same Blender project.
+
+Export:
+
+1. Thunderbird_Idle — looping.
+2. Thunderbird_Fly — looping.
+3. Thunderbird_Attack — non-looping, maximum 0.75 seconds.
+
+All animations must use the same armature.
+
+Provide animation previews and Roblox implementation instructions.
+
+Verify:
+- Correct wing folding and opening.
+- Correct blue exterior and white interior feather appearance.
+- Idle electrical discharge emanating from the creature.
+- Continuous electrical currents during flight.
+- Electric trail following the creature.
+- Two separate lightning bolts originating from the two talons.
+- Airborne attack posture.
+- Seamless idle and flight loops.
+- Attack duration within 0.75 seconds.
+
+Do not claim successful exports or tests unless they were actually performed.
