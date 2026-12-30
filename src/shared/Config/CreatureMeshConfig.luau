@@ -20,7 +20,10 @@ export type CreatureMesh = {
 		| "ChimeraSlash"
 		| "AntlerCharge"
 		| "EarthStomp"
-		| "TalonRake", -- módulo em client/World/AttackEffects
+		| "TalonRake"
+		| "HoundClaws"
+		| "TripleBite"
+		| "CompanionBite", -- módulo em client/World/AttackEffects
 	attackGap: number?, -- studs a mais entre ela e o que ataca, para o golpe não sair dentro do caixote
 	flyHeight: number?, -- studs acima do chão ao seguir o jogador, sem contar a altura que já vem na animação
 	transparency: { [string]: number }?, -- por peça
@@ -131,6 +134,25 @@ return {
 				glow = 1,
 			},
 		},
+	},
+	cerbero = {
+		assetId = 110086780934416,
+		scale = 1, -- [TESTAR] uns 5 studs de altura e 6 de comprimento, com a cauda
+		attackGap = 1.6, -- [TESTAR]
+		attackEffect = "HoundClaws",
+	},
+	-- Anda voando baixo, pela própria animação, e pousa ao parar e ao atacar: por isso não tem `flies`.
+	hidra = {
+		assetId = 127380374075494,
+		scale = 0.75, -- [TESTAR] uns 5,5 studs de altura e 7 de comprimento, com a cauda
+		attackGap = 2.8, -- [TESTAR]
+		attackEffect = "TripleBite",
+	},
+	medusa = {
+		assetId = 70370597090171,
+		scale = 0.85, -- [TESTAR] uns 5,5 studs de altura
+		attackGap = 0.8, -- [TESTAR]
+		attackEffect = "CompanionBite",
 	},
 	cervo_celestial = {
 		assetId = 120979958337099,

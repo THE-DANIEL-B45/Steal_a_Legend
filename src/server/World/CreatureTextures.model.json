@@ -126,6 +126,33 @@
         "EmissiveMaskContent": "rbxassetid://82614409061999",
         "EmissiveStrength": 0
       }
+    },
+    {
+      "name": "cerbero",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://75748860177947",
+        "EmissiveMaskContent": "rbxassetid://75748860177947",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "hidra",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://116298560789642",
+        "EmissiveMaskContent": "rbxassetid://116298560789642",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "medusa",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://108498622332496",
+        "EmissiveMaskContent": "rbxassetid://108498622332496",
+        "EmissiveStrength": 0
+      }
     }
   ]
 }

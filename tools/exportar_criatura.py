@@ -107,6 +107,51 @@ def minotaur_tree():
     return {"Torso": body}
 
 
+def limb(*names):
+    return {names[0]: limb(*names[1:])} if names else {}
+
+
+def cerberus_tree():
+    body = limb("Tail_Base", "Tail_Middle", "Tail_Upper", "Tail_Tip")
+    for side in ("Center", "Left", "Right"):
+        body[f"Neck_{side}"] = {f"Head_{side}": {
+            **limb(f"Jaw_{side}", f"Tongue_{side}"),
+            **{f"{part}_{eye}_{side}": {} for part in ("Ear", "Eyelid") for eye in ("Left", "Right")},
+        }}
+    body["Neck_Center"]["Skull_Pendant"] = {}
+    for end in ("Front", "Hind"):
+        for side in ("Left", "Right"):
+            body.update(limb(*(f"{end}_{side}_{part}" for part in ("Upper_Leg", "Lower_Leg", "Paw"))))
+    return body
+
+
+def hydra_tree():
+    body = limb(*(f"Tail_{i:02}" for i in range(1, 12)), "Tail_Blades")
+    for side, joints in (("Center", 9), ("Left", 7), ("Right", 7)):
+        body.update(limb(*(f"Neck_{side}_{i:02}" for i in range(1, joints + 1)),
+                         f"Head_{side}", f"Jaw_{side}", f"Tongue_{side}"))
+    for side in ("Left", "Right"):
+        body.update(limb(f"Wing_{side}", f"Wing_{side}_Hand", f"Wing_{side}_Tip"))
+        for end in ("Front", "Hind"):
+            body.update(limb(*(f"{end}_{side}_{part}" for part in ("Upper_Leg", "Lower_Leg", "Foot"))))
+    return body
+
+
+def medusa_tree():
+    head = {"Lid": {}}
+    for i in range(1, 17):
+        joints = {1: 2, 5: 3, 9: 3}.get(i, 4)
+        head.update(limb(*(f"Snake_{i:02}_{j}" for j in range(1, joints + 1)), f"Snake_{i:02}_Head"))
+    torso = {
+        "Neck": {"Head": head},
+        **limb(*(f"Companion_Neck_{i:02}" for i in range(1, 10)), "Companion_Head", "Companion_Jaw", "Companion_Tongue"),
+        **limb(*(f"Companion_Back_{i:02}" for i in range(1, 13))),
+    }
+    for side in ("Left", "Right"):
+        torso.update(limb(f"{side}_Upper_Arm", f"{side}_Forearm", f"{side}_Hand"))
+    return torso
+
+
 def stag_leg(code, name):
     return {
         f"{code}_Leg": (f"Leg{name}", "Body"),
@@ -149,6 +194,11 @@ def stag_side(side):
 # skip: malhas que ficam de fora, como faíscas que só mudam de tamanho.
 # flat: material sem imagem -> cor (0 a 255); ganha uma faixa na paleta (build/fada/<id>_paleta.png).
 # compact: para modelos com muitas peças. Uma linha por peça, e o lugar que não muda sai uma vez só ("at").
+# shrinks: peça que encolhe na animação, como a língua que entra na boca. O jogo não tem escala: ela recua até a
+# ponta ficar no mesmo lugar.
+# fast_step: quadros entre as amostras das peças de fast; padrão 1. Só vale nas ações com um múltiplo dele.
+# fit: ação -> segundos que ela dura no jogo. O golpe precisa caber em 1 s (ATTACK_PERIOD, em CreatureAnimator).
+# split: para as maiores: uma pasta em Shared/Animations, com um script por animação.
 CREATURES = {
     "fada": {
         "pivots": {
@@ -448,6 +498,62 @@ CREATURES = {
         "flat": {"HH_Glow": (176, 92, 255)},
         "compact": True,
     },
+    "cerbero": {
+        "pivots": {"Body": ("Body", None), **mesh_pivots(cerberus_tree(), "Body")},
+        "actions": {
+            "1_Cerberus_Idle": ("idle", True, 6),
+            "2_Cerberus_Run": ("move", True, 2),
+            "3_Cerberus_Attack": ("attack", False, 1),
+        },
+        "effects": {},
+        "elbows": {},
+        "shrinks": [f"Tongue_{side}" for side in ("Center", "Left", "Right")],
+        "fast": [f"Eyelid_{eye}_{side}" for side in ("Center", "Left", "Right") for eye in ("Left", "Right")],
+        "fast_step": 2,
+        "glow": "CB_Glow",
+        "compact": True,
+        "split": True,
+    },
+    "hidra": {
+        "pivots": {
+            "Anim_Corpo": ("Body", None),
+            **mesh_pivots(hydra_tree(), "Body"),
+            "Tiny_Fly": ("Fly", None),
+        },
+        "actions": {
+            "1_Hydra_Idle": ("idle", True, 6),
+            "2_Hydra_Flying": ("move", True, 3),
+            "3_Hydra_Attack": ("attack", False, 2),
+        },
+        "effects": {},
+        "elbows": {},
+        "hides": {"Tiny_Fly": (0, 0, 2.15)},
+        "fast": ["Jaw_Center"],
+        "fast_step": 2,
+        "fit": {"attack": 1},
+        "glow": "NH_Glow",
+        "compact": True,
+        "split": True,
+    },
+    "medusa": {
+        "pivots": {
+            "Torso": ("Body", None),
+            **mesh_pivots(medusa_tree(), "Body"),
+            **mesh_pivots({"Skirt": {}, **limb(*(f"Serpent_Tail_{i:02}" for i in range(1, 22)))}),
+            "Lid": ("Eyelids", "Head"),
+        },
+        "actions": {
+            "1_Medusa_Idle": ("idle", True, 4),
+            "2_Medusa_Run": ("move", True, 1),
+            "3_Medusa_Attack": ("attack", False, 1),
+        },
+        "effects": {},
+        "elbows": {},
+        "lids": {"Lid": ("Eyelids", None, (0, 0.3, 0))},
+        "glow": "MD_Glow",
+        "compact": True,
+        "split": True,
+    },
     "ent_ancestral": {
         "pivots": mesh_pivots(guardian_tree()),
         "actions": {
@@ -521,6 +627,9 @@ for lid, (source, side, _) in LIDS.items():
 
 
 FAST = {*LIDS, *HIDES, *CONFIG.get("fast", ())}
+# Peça que encolhe -> a ponta dela, o vértice mais longe do pivô.
+SHRINKS = {name: max((v.co.copy() for v in objects[name].data.vertices), key=lambda co: co.length)
+           for name in CONFIG.get("shrinks", ())}
 
 
 def use_action(name):
@@ -544,6 +653,9 @@ def local(name):
     if parent is None:
         return pivot.matrix_world.copy()
     matrix = objects[BLENDER_NAME[parent]].matrix_world.inverted() @ pivot.matrix_world
+    if name in SHRINKS:
+        at, rotation, scale = matrix.decompose()
+        return Matrix.LocRotScale(at + rotation @ (SHRINKS[name] * (scale.x - 1)), rotation, None)
     if name in LIDS and objects[LIDS[name][0]].scale.x < 0.5:
         matrix = matrix @ Matrix.Translation(LIDS[name][2])
     return matrix
@@ -584,17 +696,22 @@ def one_cycle(samples, looped):
 
 
 lines = []
+starts = {}  # animação -> onde ela começa em lines
 for action_name, (name, looped, step) in CONFIG["actions"].items():
     last = use_action(action_name)
+    starts[name] = len(lines)
+    fast_step = CONFIG.get("fast_step", 1)
+    fast_step = fast_step if step % fast_step == 0 else step
     tracks = {game: [] for game, _ in PIVOTS.values()}
     effects = {game: [] for game in CONFIG["effects"].values()} if name == "attack" else {}
     for frame in range(1, last + 1):
         sampled = (frame - 1) % step == 0
-        if not sampled and not FAST:
+        sampled_fast = (frame - 1) % fast_step == 0
+        if not sampled and not (FAST and sampled_fast):
             continue
         scene.frame_set(frame)
         for pivot, (game, _) in PIVOTS.items():
-            if not sampled and pivot not in FAST:
+            if not (sampled_fast if pivot in FAST else sampled):
                 continue
             at, rotation, scale = (AXES @ local(pivot) @ AXES.inverted()).decompose()
             assert (scale - Vector((1, 1, 1))).length < 1e-3, pivot
@@ -603,12 +720,14 @@ for action_name, (name, looped, step) in CONFIG["actions"].items():
             matrix = objects[source].matrix_world
             effects[game].append((*(AXES @ matrix.translation), matrix.to_scale().x))
     lines.append(f"\t{name} = {{\n\t\tlooped = {str(looped).lower()},")
-    lines.append(f"\t\tsampleRate = {fmt(scene.render.fps / step)},\n\t\ttracks = {{")
+    fit = CONFIG.get("fit", {}).get(name)
+    rate = ((last - 1) // step) / fit if fit else scene.render.fps / step
+    lines.append(f"\t\tsampleRate = {fmt(rate)},\n\t\ttracks = {{")
     for game, samples in tracks.items():
         lines += track(game, one_cycle(samples, looped))
     lines.append("\t\t},")
-    if FAST and step > 1:
-        rates = ", ".join(f"{game} = {step}" for pivot, (game, _) in PIVOTS.items() if pivot in FAST)
+    if FAST and step > fast_step:
+        rates = ", ".join(f"{game} = {step // fast_step}" for pivot, (game, _) in PIVOTS.items() if pivot in FAST)
         lines.append(f"\t\trates = {{ {rates} }}, -- amostras a mais dessas peças")
     if effects:
         lines.append("\t\teffects = { -- x, y, z, escala")
@@ -860,6 +979,26 @@ for game, parent in PIVOTS.values():
     center, size = centers[game]
     link = f'parent = "{parent}", ' if parent else ""
     header.append(f'\t\t{{ name = "{game}", {link}center = {row(center)}, size = {row(size)} }},')
-header += ["\t},", *lines, "}", ""]
-with open(f"{ROOT}/src/shared/Animations/{CREATURE}.luau", "w", encoding="utf-8", newline="\n") as file:
-    file.write("\n".join(header))
+
+
+def write(path, content):
+    text = "\n".join([*content, ""])
+    assert len(text) < 200_000, f"{path}: {len(text)} caracteres"
+    with open(f"{ROOT}/src/shared/Animations/{path}.luau", "w", encoding="utf-8", newline="\n") as file:
+        file.write(text)
+
+
+if CONFIG.get("split"):
+    assert not CONFIG.get("still")
+    os.makedirs(f"{ROOT}/src/shared/Animations/{CREATURE}", exist_ok=True)
+    ends = [*starts.values(), len(lines)][1:]
+    for (name, first), end in zip(starts.items(), ends):
+        content = [line.replace("\n\t", "\n").removeprefix("\t") for line in lines[first + 1:end - 1]]
+        opening = lines[first].split("\n")[1].removeprefix("\t")
+        write(f"{CREATURE}/{name}", [*header[:2], "return {", opening, *content, "}"])
+        header_line = f'\t{name} = require(script:WaitForChild("{name}")),'
+        lines[first] = header_line
+    header += ["\t},", *(lines[first] for first in starts.values()), "}"]
+    write(f"{CREATURE}/init", header)
+else:
+    write(CREATURE, [*header, "\t},", *lines, "}"])

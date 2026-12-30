@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = ReplicatedStorage.Shared.Config
 local BossConfig = require(Config.BossConfig)
 local CreatureConfig = require(Config.CreatureConfig)
+local CreatureMeshConfig = require(Config.CreatureMeshConfig)
 local EggLookConfig = require(Config.EggLookConfig)
 local GuardianConfig = require(Config.GuardianConfig)
 local RegionConfig = require(Config.RegionConfig)
@@ -104,7 +105,7 @@ function ModelService.createEgg(regionId: number, rarity: string, modifier: stri
 end
 
 function ModelService.createCreature(creatureId: string, modifier: string?): Model
-	local shape = ModelShapes.creatures[creatureId]
+	local shape = ModelShapes.creatures[creatureId] or (CreatureMeshConfig[creatureId] and ModelShapes.missing)
 	assert(shape, `criatura sem modelo: {creatureId}`)
 	local model = CreatureMeshes.clone(creatureId) or build(creatureId, shape, 1)
 	model:SetAttribute("FireTrail", shape.fireTrail) -- client/World/Followers
