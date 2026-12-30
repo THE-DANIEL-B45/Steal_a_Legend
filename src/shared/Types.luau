@@ -67,6 +67,9 @@ export type Volumes = { music: number, effects: number, ambience: number }
 -- História do Cervo Celestial (DeerService). `seconds`: quanto resta do teste, em "trial".
 export type Deer = { stage: string, seconds: number }
 
+-- Tarefas do Baihu já feitas (OfferSpotConfig.tasks), e se já o recebeu.
+export type Baihu = { tasks: { [string]: boolean }, claimed: boolean }
+
 export type PlayerData = {
 	version: number,
 	money: number,
@@ -100,6 +103,7 @@ export type PlayerData = {
 	luck: number, -- ovos abertos desde a última sorte garantida (EggConfig.luck)
 	replaced: { Replacement }, -- trocas de criaturas que o jogador ainda não viu; `items` já tem as novas
 	deer: Deer,
+	baihu: Baihu,
 	giftStartedAt: number?, -- os.time() em que começou a espera pelo ovo de presente; nil = já pegou, ou jogava antes de ele existir
 	pendingTrade: PendingTrade?, -- troca sendo gravada; ainda não mudou `items`
 }

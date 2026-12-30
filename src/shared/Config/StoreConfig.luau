@@ -55,7 +55,7 @@ local products: { Product } = {
 		key = "starter",
 		id = 3753159555, -- 99 Robux
 		name = "Pacote Inicial",
-		prize = { exclusive = "fenix_celestial", moneySeconds = 5 * MINUTE, boostSeconds = 10 * MINUTE }, -- [TESTAR]
+		prize = { exclusive = "thunderbird", moneySeconds = 5 * MINUTE, boostSeconds = 10 * MINUTE }, -- [TESTAR]
 		once = true,
 	},
 	{

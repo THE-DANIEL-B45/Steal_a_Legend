@@ -8,6 +8,7 @@ local CreatureConfig = require(Shared.Config.CreatureConfig)
 local Format = require(Shared.Format)
 local Formulas = require(Shared.Formulas)
 local ItemText = require(Shared.ItemText)
+local OfferSpotConfig = require(Shared.Config:WaitForChild("OfferSpotConfig"))
 local RegionArtConfig = require(Shared.Config.RegionArtConfig)
 local RegionConfig = require(Shared.Config.RegionConfig)
 local RewardConfig = require(Shared.Config.RewardConfig)
@@ -105,7 +106,10 @@ local function drawDetail(current: Types.PlayerState)
 		Formulas.incomePerSecond(creature.regionId, creature.rarity, "Nenhum", creature.exclusiveQuality or NORMAL)
 	detailIncome.Text = `${Format.number(income)}/s`
 	detailDamage.Text = Format.number(Formulas.crateDamage(income))
-	detailPlace.Text = if creature.exclusiveQuality then "Loja" else RegionConfig[creature.regionId].name
+	detailPlace.Text = if creature.id == OfferSpotConfig.spots.baihu.creatureId
+		then "Grátis no spawn"
+		elseif creature.exclusiveQuality then "Loja"
+		else RegionConfig[creature.regionId].name
 	local reward = Formulas.moneyReward(current.incomePerSecond, RewardConfig.discoverySeconds)
 	detailReward.Text = `+${Format.number(reward)}`
 
@@ -246,7 +250,7 @@ local function addHeading(parent: Instance, id: number, y: number)
 		theme = if exclusive then "exclusive" else "blue",
 	})
 	MenuKit.scene(plate, getScene(id), 0.18)
-	MenuKit.text(plate, if exclusive then "Exclusivas da Loja" else RegionConfig[id].name, {
+	MenuKit.text(plate, if exclusive then "Exclusivas" else RegionConfig[id].name, {
 		size = Vector2.new(276, 60),
 		at = Vector2.new(16, 16),
 		max = 34,

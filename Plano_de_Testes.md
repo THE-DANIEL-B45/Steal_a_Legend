@@ -19,7 +19,7 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 **Renda**
 - [x] [Claude] Raro + Diamante + Ótimo na região 1 rende $90/s.
 - [x] [Claude] Nenhuma combinação rende menos que antes.
-- [x] [Claude] A Fênix Celestial continua em $500/s.
+- [x] [Claude] A exclusiva do Pacote Inicial continua em $500/s.
 - [x] [Claude] O ritmo simulado até a região 7 continua perto de 3 horas.
 
 **Caixotes**
@@ -584,3 +584,16 @@ Ficou pendente das fases anteriores:
 - [ ] [Dono] Os 6 botões da direita são fáceis de tocar em um celular de verdade.
 - [ ] [Você] O ovo do tutorial dá sempre Comum, e o de presente, sempre Mítico.
 - [ ] [Você] Os testadores acham os números das últimas regiões mais empolgantes, e o ovo Mítico não frustra.
+
+## Regiões 3, 5 e 6, Baihu e Thunderbird (30/12/2026)
+- [x] [Claude] As 18 criaturas e as 2 exclusivas no lugar dos blocos: paradas e atacando um bloco do tamanho do caixote, com os efeitos.
+- [x] [Claude] No templo (8 delas) e no Índice (6 de 6 em cada região, e as 3 exclusivas).
+- [x] [Claude] Um save antigo: Fênix Celestial vira Thunderbird, e Salamandra, Cão Infernal, Troll e Ratatoskr viram outra melhor.
+- [x] [Claude] Baihu: aviso do like, 30 s de espera, erro do favorito, comunidade conferida, pegar uma vez só, e o círculo some.
+- [x] [Claude] Pacote Inicial: a compra simulada entrega o Thunderbird e o círculo some.
+- [x] [Claude] As duas telas no computador e em um Galaxy A06 simulado.
+- [ ] [Você] No jogo publicado: a tela de favoritar do Roblox abre e a tarefa conta? No Studio ela não abre em um lugar sem publicar.
+- [ ] [Você] No jogo publicado: a tela de entrar na comunidade, com uma conta que não está nela.
+- [ ] [Você] O tamanho e os efeitos do ataque de cada uma agradam?
+- [ ] [Você] $350/s para o Baihu é pouco ou muito?
+- [ ] [Você] Enviar `Traducao/textos.csv` de novo ao Creator Hub: há textos novos.

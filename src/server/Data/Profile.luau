@@ -111,6 +111,10 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 	[15] = function(data)
 		data.quality = readQuality(nil)
 	end,
+	-- 17: Baihu, a recompensa grátis.
+	[16] = function(data)
+		data.baihu = { tasks = {}, claimed = false }
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -164,6 +168,7 @@ function Profile.new(): Types.PlayerData
 		luck = 0,
 		replaced = {},
 		deer = { stage = "waiting", seconds = 0 },
+		baihu = { tasks = {}, claimed = false },
 		giftStartedAt = os.time(),
 		pendingTrade = nil,
 	}
@@ -309,6 +314,10 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 	if type(raw.deer) == "table" and DEER_STAGES[raw.deer.stage] then
 		data.deer.stage = raw.deer.stage
 		data.deer.seconds = math.min(amountOr(raw.deer.seconds, 0), DeerConfig.trialSeconds)
+	end
+	if type(raw.baihu) == "table" then
+		data.baihu.tasks = readSet(raw.baihu.tasks)
+		data.baihu.claimed = raw.baihu.claimed == true
 	end
 	-- nil também vale: o perfil novo traz a hora de agora, que não pode devolver o ovo a quem já o pegou.
 	data.giftStartedAt = if type(raw.giftStartedAt) == "number" then math.min(raw.giftStartedAt, os.time()) else nil

@@ -1,5 +1,5 @@
 --!strict
--- Os golpes das criaturas das regiões 4 e 7: um anel com lascas no ponto do impacto (SkyCharge), gotas ou um sopro
+-- Os golpes das criaturas das regiões 3 a 7 e das exclusivas: um anel com lascas no ponto do impacto (SkyCharge), gotas ou um sopro
 -- que saem da boca (VenomBite), ou os dois. Tempo e lugar são os dos efeitos do arquivo da artista (as linhas FX
 -- de tools/exportar_criatura.py); as cores e os tamanhos são [TESTAR]. Um nome por criatura, em `attackEffect`.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -102,4 +102,110 @@ return {
 	}),
 	-- Chicotada do dragão oriental.
 	DragonWhip = strike(ring(0.43, Vector3.new(-0.5, 1.6, -5.2), 1.7, rgb(35, 190, 175), rgb(255, 130, 40))),
+	-- Soco duplo do Elemental de Lava.
+	LavaPunch = strike(ring(0.42, Vector3.new(0, 3.6, -6.2), 1.9, rgb(255, 110, 25), rgb(110, 45, 30))),
+	-- Mergulho do Inseto das Fornalhas: brasas.
+	EmberDive = strike(ring(0.38, Vector3.new(0, 3.2, -5.6), 1.5, rgb(255, 110, 25), rgb(255, 200, 60)), {
+		at = 0.38,
+		seconds = 0.4,
+		jaw = "Head",
+		colors = { rgb(255, 110, 25), rgb(255, 200, 60) },
+		size = 0.4,
+	}),
+	-- Chifrada do Touro de Bronze.
+	BronzeGore = strike(ring(0.37, Vector3.new(0, 3, -6.6), 2, rgb(215, 130, 60), rgb(255, 110, 25))),
+	-- Sopro do Dragão de Fogo.
+	DragonFire = strike(nil, {
+		at = 0.33,
+		seconds = 0.4,
+		jaw = "Jaw",
+		colors = { rgb(255, 110, 25), rgb(255, 200, 60) },
+		size = 0.95,
+		breath = 14,
+	}),
+	-- Explosão de fogo da Fênix.
+	PhoenixBurst = strike(ring(0.27, Vector3.new(-0.18, 3.87, -5.1), 2, rgb(255, 110, 25), rgb(255, 200, 60)), {
+		at = 0.3,
+		seconds = 0.35,
+		jaw = "BeakLower",
+		colors = { rgb(255, 110, 25), rgb(255, 200, 60) },
+		size = 0.5,
+	}),
+	-- Faíscas da palma do Ifrit.
+	PalmSparks = strike(nil, {
+		at = 0.15,
+		seconds = 0.4,
+		jaw = "HandR",
+		colors = { rgb(255, 110, 25), rgb(255, 200, 60) },
+		size = 0.4,
+		breath = 9,
+	}),
+	-- Golpe do Gigante de Gelo.
+	IceSpear = strike(ring(0.3, Vector3.new(1.06, 3.94, -6.36), 1.8, rgb(120, 215, 255), rgb(230, 248, 255))),
+	-- Mordida do Fenrir.
+	WolfBite = strike(ring(0.4, Vector3.new(0, 7, -9.6), 2.4, rgb(80, 190, 255), rgb(230, 248, 255)), {
+		at = 0.4,
+		seconds = 0.4,
+		jaw = "Jaw",
+		colors = { rgb(80, 190, 255), rgb(230, 248, 255) },
+		size = 0.6,
+	}),
+	-- Os cascos do Sleipnir batem no chão.
+	RuneHooves = strike(ring(0.42, Vector3.new(0, 0.2, -3.4), 1.9, rgb(255, 190, 50), rgb(90, 220, 255), true)),
+	-- Machadada da Valquíria.
+	AxeSweep = strike(ring(0.27, Vector3.new(-1.2, 1.6, -3.4), 1.5, rgb(255, 190, 50), rgb(255, 240, 190))),
+	-- Sopro do Dragão de Gelo.
+	WyrmFrost = strike(nil, {
+		at = 0.1,
+		seconds = 0.4,
+		jaw = "JawLower",
+		colors = { rgb(230, 248, 255), rgb(120, 215, 255) },
+		size = 0.8,
+		breath = 12,
+	}),
+	-- Garras do Corvo Mágico.
+	RavenClaws = strike(ring(0.37, Vector3.new(0, 3.79, -3.3), 1.5, rgb(150, 70, 255), rgb(90, 220, 255))),
+	-- Patada do Gato Sagrado.
+	CatPaw = strike(ring(0.35, Vector3.new(-0.2, 1.8, -4), 1.1, rgb(255, 190, 50), rgb(60, 200, 210))),
+	-- Chifrada do Escaravelho Gigante.
+	ScarabHorn = strike(ring(0.33, Vector3.new(-0.02, 4.08, -5.5), 1.9, rgb(255, 190, 50), rgb(40, 170, 190))),
+	-- Magia do Ammit.
+	AmmitMagic = strike(ring(0.3, Vector3.new(0.09, 2.84, -2.9), 1.8, rgb(70, 225, 160), rgb(255, 190, 50))),
+	-- Rajada do Djinn, uma mão depois da outra.
+	DjinnBlast = strike(ring(0.23, Vector3.new(0.88, 5.48, -2.7), 1.2, rgb(90, 170, 255), rgb(255, 190, 50)), {
+		at = 0.43,
+		seconds = 0.35,
+		jaw = "HandLeft01",
+		colors = { rgb(90, 170, 255), rgb(190, 225, 255) },
+		size = 0.45,
+		breath = 10,
+	}),
+	-- Estalo de dedos do Anúbis.
+	AnubisSnap = strike(ring(0.22, Vector3.new(0.95, 2.98, -1.4), 1.7, rgb(255, 190, 50), rgb(80, 110, 255))),
+	-- Bote da Serpente Apep.
+	ApepBite = strike(ring(0.37, Vector3.new(0, 3.8, -7), 1.7, rgb(160, 60, 235), rgb(255, 190, 50)), {
+		at = 0.37,
+		seconds = 0.4,
+		jaw = "Jaw",
+		colors = { rgb(160, 60, 235), rgb(215, 140, 255) },
+		size = 0.5,
+	}),
+	-- Rugido do Baihu: um sopro de estrelas.
+	StarRoar = strike(ring(0.17, Vector3.new(0, 2.9, -3.4), 1.6, rgb(120, 90, 255), rgb(150, 235, 255)), {
+		at = 0.15,
+		seconds = 0.4,
+		jaw = "JawLower",
+		colors = { rgb(255, 255, 255), rgb(150, 120, 255), rgb(110, 225, 255) },
+		size = 0.4,
+		breath = 11,
+	}),
+	-- Raios das garras do Thunderbird.
+	TalonBolts = strike(ring(0.35, Vector3.new(0, 2.5, -3.3), 2, rgb(60, 160, 255), rgb(230, 248, 255)), {
+		at = 0.35,
+		seconds = 0.4,
+		jaw = "FootL",
+		colors = { rgb(60, 160, 255), rgb(230, 248, 255) },
+		size = 0.4,
+		breath = 14,
+	}),
 }

@@ -33,6 +33,7 @@ export type WindowOptions = {
 	theme: MenuKit.Theme?, -- do cabeçalho
 	drawn: boolean?, -- tamanho fixo e conteúdo posicionado por quem chama; encolhe inteira para caber
 	scroll: boolean?, -- com `drawn`: o conteúdo rola
+	bare: boolean?, -- sem cabeçalho nem fundo: só o X, por cima do conteúdo, que ocupa tudo
 	footerHeight: number?,
 	onClose: (() -> ())?, -- pelo X, por outra janela ou pelo código
 }
@@ -335,11 +336,21 @@ function Kit.window(titleText: string, options: WindowOptions?): Window
 	frame.Parent = holder
 
 	local header, title = createHeader(holder, titleText, settings)
+	if settings.bare then
+		local corner = Instance.new("Frame")
+		corner.Name = "Header"
+		corner.BackgroundTransparency = 1
+		corner.Size = header.Size
+		corner.ZIndex = 20
+		header:Destroy()
+		header = corner
+	end
+	local headerHeight = if settings.bare then 0 else HEADER_HEIGHT + 4
 	header.Parent = frame
 
 	local body = Instance.new("ScrollingFrame")
-	body.Position = UDim2.fromOffset(0, HEADER_HEIGHT + 4)
-	body.Size = UDim2.new(1, 0, 1, -HEADER_HEIGHT - 4 - footerHeight)
+	body.Position = UDim2.fromOffset(0, headerHeight)
+	body.Size = UDim2.new(1, 0, 1, -headerHeight - footerHeight)
 	body.BackgroundTransparency = 1
 	body.BorderSizePixel = 0
 	body.ScrollBarThickness = 10
@@ -361,7 +372,7 @@ function Kit.window(titleText: string, options: WindowOptions?): Window
 	local window = {} :: Window
 	window.title = title
 	window.header = header
-	window.size = Vector2.new(size.X, size.Y - HEADER_HEIGHT - 4 - footerHeight)
+	window.size = Vector2.new(size.X, size.Y - headerHeight - footerHeight)
 	window.body = body
 	if footerHeight > 0 then
 		local footer = Instance.new("Frame")

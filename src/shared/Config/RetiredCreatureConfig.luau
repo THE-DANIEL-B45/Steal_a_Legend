@@ -5,4 +5,9 @@ return {
 	peixe_abissal = "Peixe Abissal",
 	serpente_marinha = "Serpente Marinha",
 	kitsune = "Kitsune",
+	salamandra = "Salamandra",
+	cao_infernal = "Cão Infernal",
+	ratatoskr = "Ratatoskr",
+	troll = "Troll",
+	fenix_celestial = "Fênix Celestial", -- virou o Thunderbird (`replaces`, em CreatureConfig)
 } :: { [string]: string }

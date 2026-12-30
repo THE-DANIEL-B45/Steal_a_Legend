@@ -25,7 +25,7 @@ const sparkle = (x, y, r, color = "#fff") =>
 const THEMES = {
 	green: ["#d6ff7a", "#3fce57", "#0c7d4b"], blue: ["#b4f3ff", "#2fa4ff", "#1b3fc0"], purple: ["#f0c8ff", "#a04dff", "#4a1bb0"],
 	orange: ["#fff19a", "#ffa21f", "#e0480c"], gold: ["#fffbd0", "#ffd02e", "#f08a00"], pink: ["#ffd9a8", "#ff4fa0", "#7b2be0"],
-	red: ["#ffd3a0", "#ff5a55", "#b3154a"], teal: ["#d9ffe9", "#25cfae", "#0b6f86"], cosmic: ["#ffd0f4", "#d13be0", "#3a1a9c"],
+	red: ["#ffd3a0", "#ff5a55", "#b3154a"], teal: ["#d9ffe9", "#25cfae", "#0b6f86"], cosmic: ["#ffd0f4", "#d13be0", "#3a1a9c"], storm: ["#b9f1ff", "#2b6dff", "#1a1470"],
 };
 function background(theme, center = [C, C - 20]) {
 	const [light, middle, dark] = THEMES[theme];
@@ -89,13 +89,10 @@ const magnet = () => path("M-104 96V-14A104 104 0 0 1 104 -14V96H44V-14A44 44 0 
 // Cabeça do Cervo Celestial: foto do modelo da artista (tools/foto_cervo.py).
 const DEER = readFileSync("tools/cervo.png").toString("base64");
 const deer = () => `<image x="-200" y="-200" width="400" height="400" href="data:image/png;base64,${DEER}"/>`;
-// Fênix Celestial de asas abertas.
-function phoenix() {
-	const wing = [["#ff9d1c", 1], ["#ffcf3a", 0.8], ["#fff7cf", 0.58]].map(([fill, s]) => at(24, 10, s, 0, path("M0 0Q50 -40 60 -128Q92 -112 96 -76Q124 -98 146 -92Q152 -58 134 -34Q160 -34 168 -18Q150 22 112 28Q124 38 122 50Q60 78 0 44Z", fill))).join("");
-	const tail = [["#ff9d1c", 1], ["#ffe17a", 0.66]].map(([fill, s]) => at(0, 56, s, 0, path("M-24 0Q-70 58 -48 112Q-28 84 -16 80Q-14 124 0 146Q14 124 16 80Q28 84 48 112Q70 58 24 0Z", fill))).join("");
-	return tail + wing + `<g transform="scale(-1 1)">${wing}</g>` + path("M0 -66C34 -66 48 -34 42 6C38 48 20 80 0 82C-20 80 -38 48 -42 6C-48 -34 -34 -66 0 -66Z", "#fffdf0") + path("M42 6C38 48 20 80 0 82Q22 30 16 -62Q48 -44 42 6Z", "#ffdf9a") +
-		path("M-34 -62L-44 -112L-18 -88L0 -126L18 -88L44 -112L34 -62Z", "#ffc526") + path("M-34 -62L-44 -112L-18 -88L-14 -62Z", "#fff0a0") + `<circle cx="-16" cy="-30" r="8" fill="${INK}"/><circle cx="16" cy="-30" r="8" fill="${INK}"/>` + poly([[-13, -16], [13, -16], [0, 10]], "#ff8a00");
-}
+// Thunderbird em voo: foto do modelo da artista (tools/foto_thunderbird.py), com raios atrás.
+const THUNDERBIRD = readFileSync("tools/thunderbird.png").toString("base64");
+const thunderbird = () => `<image x="-210" y="-210" width="420" height="420" href="data:image/png;base64,${THUNDERBIRD}"/>`;
+const blueBolt = () => poly([[28, -140], [-92, 22], [-14, 22], [-44, 140], [96, -38], [16, -38], [66, -140]], "#38c8ff") + poly([[28, -140], [-92, 22], [-54, 22], [58, -118], [66, -140]], "#e6fbff") + poly([[-14, 22], [-44, 140], [96, -38], [62, -38]], "#1c7dff");
 // Portal de região: arco com o caminho das lendas dentro.
 const portal = () => path("M-128 118V-24A128 128 0 0 1 128 -24V118Z", "#8d96c4") + path("M-128 118V-24A128 128 0 0 1 -40 -145Q-96 -92 -98 -24V118Z", "#c9d1f2") + path("M-84 118V-22A84 84 0 0 1 84 -22V118Z", "#ffb02e") + path("M-84 118V-22A84 84 0 0 1 84 -22V8Q30 -34 0 10T-84 24Z", "#7a35d8") + `<circle cx="22" cy="-46" r="20" fill="#fff3a8"/>` + path("M-84 76L-40 26L-6 62L34 14L84 70V118H-84Z", "#24a56a") + poly([[0, -170], [24, -146], [0, -118], [-24, -146]], "#4fe0ff");
 
@@ -128,7 +125,7 @@ const images = {
 	fastHatch: background("orange") + at(200, 256, 1.1, -8, sticker(egg())) + at(342, 300, 0.96, 0, sticker(chevrons())) + glints([92, 128, 26], [388, 150, 34], [330, 92, 18]),
 	extraSlots: background("purple") + at(C, 214, 1.08, 0, sticker(temple())) + glints([86, 300, 22], [430, 296, 26], [400, 108, 22]) + label("+2", 442, 124),
 	autoCollect: background("blue") + at(C, 184, 1.02, 0, sticker(magnet())) + at(154, 356, 0.62, -8, sticker(bills())) + at(358, 360, 0.62, 8, sticker(diamond())) + glints([92, 150, 26], [424, 160, 30], [C, 318, 24], [C, 410, 18]),
-	starter: background("cosmic") + at(C, 246, 1.06, 0, sticker(phoenix())) + glints([100, 376, 26], [410, 380, 30], [C + 110, 80, 22]),
+	starter: background("storm") + at(110, 330, 0.84, 12, sticker(blueBolt())) + at(400, 330, 0.84, -4, sticker(blueBolt())) + at(C + 4, 252, 0.93, 0, sticker(thunderbird())) + glints([92, 196, 24], [C, 74, 26], [424, 236, 22]),
 	regionPack: background("green") + at(C, 210, 1, 0, sticker(portal())) + at(136, 372, 0.6, -6, sticker(bills())) + at(382, 366, 0.6, 8, sticker(diamond())) + at(C, 398, 0.68, 0, sticker(shoe("blue"))) + glints([104, 160, 26], [412, 176, 28]),
 	boost10: background("orange") + at(C, 200, 1.08, 6, sticker(bolt())) + two(300, 150) + glints([110, 140, 26], [404, 150, 32]) + label("10 min", 420, 76),
 	boost: background("red") + at(150, 210, 0.86, -8, sticker(bolt())) + at(366, 210, 0.86, 14, sticker(bolt())) + at(C, 190, 1.08, 4, sticker(bolt())) + two(300, 150) + glints([110, 110, 22], [410, 104, 28]) + label("30 min", 420, 76),

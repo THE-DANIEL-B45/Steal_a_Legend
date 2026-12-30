@@ -34,6 +34,8 @@ local FUNCTIONS = {
 	"ClaimPlaytime", -- PlaytimeService (minutes: number)
 	"ClaimDaily", -- DailyService ()
 	"ClaimGift", -- GiftService () o ovo de presente dos novatos, um dia depois da primeira entrada
+	"FinishBaihuTask", -- BaihuService (task: string) OfferSpotConfig.tasks
+	"ClaimBaihu", -- BaihuService () a recompensa grátis do spawn
 	"ClaimOffline", -- OfflineService ()
 	"ClaimReplaced", -- OfflineService () viu as criaturas que mudaram; elas já estão com ele
 	"RequestTrade", -- TradeService (userId: number)

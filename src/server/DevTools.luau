@@ -125,6 +125,11 @@ function DevTools.create(services: { [string]: any })
 		services.GiftService.setForTest(player, secondsLeft)
 	end
 
+	-- Baihu: tira o do jogador e devolve o círculo com as três tarefas.
+	function commands.baihu(player: Player)
+		services.BaihuService.resetForTest(player)
+	end
+
 	-- Antecipa a próxima troca entre dia e noite.
 	function commands.nightIn(seconds: number)
 		services.NightService.changeIn(seconds)

@@ -113,7 +113,6 @@ function ModelService.createCreature(creatureId: string, modifier: string?): Mod
 	local shape = ModelShapes.creatures[creatureId] or (CreatureMeshConfig[creatureId] and ModelShapes.missing)
 	assert(shape, `criatura sem modelo: {creatureId}`)
 	local model = CreatureMeshes.clone(creatureId) or build(creatureId, shape, 1)
-	model:SetAttribute("FireTrail", shape.fireTrail) -- client/World/Followers
 	for _, creature in CreatureConfig do
 		if creature.id == creatureId then
 			model:SetAttribute("Flies", creature.flies) -- client/World/Followers

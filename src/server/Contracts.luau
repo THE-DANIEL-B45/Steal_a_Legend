@@ -203,6 +203,11 @@ export type GiftService = Service & {
 	setForTest: (player: Player, secondsLeft: number) -> (), -- devolve o ovo, com esse tempo de espera
 }
 
+-- Baihu, de graça para quem cumpre as três tarefas do círculo do spawn.
+export type BaihuService = Service & {
+	resetForTest: (player: Player) -> (), -- tira o Baihu e devolve as tarefas
+}
+
 -- Bônus por ter um amigo no servidor. Já está nos multiplicadores de renda e de esteira.
 export type FriendService = Service & {
 	hasFriend: (player: Player) -> boolean,
@@ -275,6 +280,7 @@ export type Services = {
 	RebirthService: RebirthService,
 	DeerService: DeerService,
 	GiftService: GiftService,
+	BaihuService: BaihuService,
 	FriendService: FriendService,
 	DiamondService: DiamondService,
 	AmuletService: AmuletService,

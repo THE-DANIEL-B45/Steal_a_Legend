@@ -10,6 +10,8 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local CreatureMeshConfig = require(Shared:WaitForChild("Config"):WaitForChild("CreatureMeshConfig"))
 local CreatureRig = require(Shared:WaitForChild("CreatureRig"))
 
+local CreatureAura = require(script.Parent:WaitForChild("CreatureAura"))
+
 local AttackEffects = script.Parent:WaitForChild("AttackEffects")
 
 -- Um módulo com create, update e destroy para cada attackEffect de CreatureMeshConfig.
@@ -48,6 +50,7 @@ type State = {
 	blendFrom: CreatureRig.Pose?,
 	effects: any, -- módulo em AttackEffects
 	effect: any?, -- o que ele criou, só durante o ataque
+	aura: CreatureAura.Aura?,
 }
 
 local CreatureAnimator = {}
@@ -61,31 +64,40 @@ local function removeEffect(state: State)
 	end
 end
 
-local function watch(folder: Instance)
-	local function add(model: Instance)
-		local id = model:GetAttribute("Rig")
-		local rig = if type(id) == "string" then CreatureRig.get(id) else nil
-		if rig and model:IsA("Model") then
-			states[model] = {
-				model = model,
-				rig = rig,
-				animation = "idle",
-				effects = EFFECTS[CreatureMeshConfig[id :: string].attackEffect],
-				-- Para as da mesma base não girarem juntas.
-				startedAt = os.clock() - math.random() * rig.animations.idle.seconds,
-			}
-		end
+-- Anima também um modelo solto, como os do spawn (World/OfferSpots). `remove` precisa vir depois.
+function CreatureAnimator.add(model: Instance)
+	local id = model:GetAttribute("Rig")
+	local rig = if type(id) == "string" then CreatureRig.get(id) else nil
+	if rig and model:IsA("Model") then
+		local config = CreatureMeshConfig[id :: string]
+		states[model] = {
+			model = model,
+			rig = rig,
+			animation = "idle",
+			effects = EFFECTS[config.attackEffect],
+			aura = if config.aura then CreatureAura.create(model) else nil,
+			-- Para as da mesma base não girarem juntas.
+			startedAt = os.clock() - math.random() * rig.animations.idle.seconds,
+		}
 	end
-	folder.ChildAdded:Connect(add)
-	folder.ChildRemoved:Connect(function(model: Instance)
-		local state = states[model :: Model]
-		if state then
-			removeEffect(state)
-			states[model :: Model] = nil
+end
+
+function CreatureAnimator.remove(model: Instance)
+	local state = states[model :: Model]
+	if state then
+		removeEffect(state)
+		if state.aura then
+			CreatureAura.destroy(state.aura)
 		end
-	end)
+		states[model :: Model] = nil
+	end
+end
+
+local function watch(folder: Instance)
+	folder.ChildAdded:Connect(CreatureAnimator.add)
+	folder.ChildRemoved:Connect(CreatureAnimator.remove)
 	for _, model in folder:GetChildren() do
-		add(model)
+		CreatureAnimator.add(model)
 	end
 end
 
@@ -98,6 +110,9 @@ end
 
 local function update(state: State, cameraPosition: Vector3)
 	local model = state.model
+	if state.aura then
+		CreatureAura.update(state.aura, cameraPosition)
+	end
 	if not model.PrimaryPart or (model:GetPivot().Position - cameraPosition).Magnitude > MAX_DISTANCE then
 		removeEffect(state)
 		return

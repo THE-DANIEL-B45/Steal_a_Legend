@@ -85,6 +85,12 @@ Põe o ovo de volta no pedestal. O número é quantos segundos faltam para poder
 game.ServerStorage.Dev:Invoke("gift", game.Players:GetPlayers()[1], 20)
 ```
 
+### Baihu, a recompensa grátis
+Tira o Baihu e devolve o círculo do spawn com as três tarefas por fazer.
+```lua
+game.ServerStorage.Dev:Invoke("baihu", game.Players:GetPlayers()[1])
+```
+
 ## Testar sem mexer no save
 Com o jogo **parado**, antes do Play, cole:
 ```lua

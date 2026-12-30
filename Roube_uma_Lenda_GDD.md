@@ -174,7 +174,7 @@ Atributos especiais que aparecem em poucos ovos. Não criam criaturas novas: **m
 - Duas criaturas iguais, com o mesmo modificador, viram uma com o próximo: Nenhum → Secreto → Diamante → Cósmico → Divino. Um Divino custa 16 criaturas iguais sem modificador.
 - Valem as da mochila e as dos slots. É de graça, e a nova fica com a melhor qualidade das duas.
 - A nova vai sempre para a **mão do jogador**, mesmo que as duas estivessem em slots, que ficam vazios. Se uma delas seguia o jogador, deixa de seguir. Com as duas em slots e a mochila cheia, a fusão é recusada.
-- A janela junta as criaturas iguais, propõe a de melhor com a de pior qualidade e mostra o resultado e as rendas antes de confirmar. A Fênix Celestial não pode ser fundida.
+- A janela junta as criaturas iguais, propõe a de melhor com a de pior qualidade e mostra o resultado e as rendas antes de confirmar. As criaturas exclusivas não podem ser fundidas.
 - Ao fundir, a janela se limpa e mostra a cena: as fotos das duas tremem com um som cada vez mais agudo, se batem e viram a nova, com partículas, o nome, a chance subindo de 1 até a dela e um elogio conforme o modificador. Depois de 2 segundos, a lista volta com a criatura nova no alto. Um toque adianta a cena.
 - Fundir é uma escolha. Por slot sempre rende mais, mas as duas somadas às vezes rendiam mais: dois Secretos somam 4x e viram um Diamante de 3x.
 
@@ -385,7 +385,7 @@ Colocar um ovo ou outra criatura em um slot ocupado envia a criatura anterior pa
 - Multiplica a Velocidade contra os guardiões (seção 6), quebra caixotes e luta no evento de chefe.
 - **Melhor seguidor:** um botão na janela Criaturas escolhe a de maior multiplicador de Velocidade e, no empate, a de maior dano. Se ela está na mochila, vai para um slot vazio ou troca de lugar com a de menor renda.
 - Anda solto do jogador, no chão ou voando: demora um instante para segui-lo e passeia em volta quando ele para. O giro e o empurrão do jogador não o afetam.
-- **Voam** as criaturas com asas e o Djinn: Fada, Fada das Trevas, Grifo, Pégaso, Harpia, Fênix, Dragão de Fogo, Dragão de Gelo, Valquíria e Fênix Celestial. Ficam a uns 3 studs do chão **[TESTAR]**, também ao atacar um caixote ou o chefe. É só visual: não muda a velocidade nem o dano.
+- **Voam** as criaturas com asas e o Djinn: Fada, Fada das Trevas, Grifo, Pégaso, Harpia, Inseto das Fornalhas, Fênix, Dragão de Fogo, Dragão de Gelo, Corvo Mágico e Thunderbird. Ficam a uns 3 studs do chão **[TESTAR]**, também ao atacar um caixote ou o chefe. É só visual: não muda a velocidade nem o dano.
 
 ## 10. Eventos
 
@@ -521,7 +521,7 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
 - Sair da zona segura, sair do jogo ou fechar a tela cancela a troca, e nada muda.
 - Os dois confirmam. Começa uma contagem de **5 segundos** com o aviso "Cuidado: a troca é irreversível" e um botão de cancelar. Qualquer mudança na oferta desfaz as confirmações.
 - **Limite de região:** só dá para receber criaturas de até **1 região à frente** da mais distante que o jogador já alcançou, mesmo que tenha feito rebirth depois. Região alcançada é a mais distante de onde ele já **levou um ovo até a base**.
-- Ficam fora: ovos, diamantes e a Fênix Celestial. Uma criatura recebida em troca não dá o prêmio do Índice.
+- Ficam fora: ovos, diamantes e as criaturas exclusivas. Uma criatura recebida em troca não dá o prêmio do Índice.
 - O servidor confere tudo de novo no fim e salva os dois jogadores juntos.
 
 ### Longo prazo
@@ -593,7 +593,7 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 | VIP | Passe | 199 | Nome dourado com etiqueta VIP, também no chat; +20% na esteira; ganho offline de 20% da renda por até 12 horas. |
 | +2 Slots | Passe | 149 | Dois slots além dos comprados com dinheiro. |
 | Coleta Automática | Passe | 49 **[TESTAR]** | Dinheiro e diamantes coletados sozinhos. Também à venda na plaquinha ao lado do botão. |
-| Pacote Inicial | Uma vez por jogador | 99 | Fênix Celestial, 5 minutos de renda em dinheiro e 10 minutos de 2x. |
+| Pacote Inicial | Uma vez por jogador | 99 | Thunderbird, 5 minutos de renda em dinheiro e 10 minutos de 2x. |
 | Choco Rápido | Passe | 199 | Todos os ovos chocam na metade do tempo. |
 | Pacote da Região | Uma vez por região alcançada | 149 | Dinheiro, Velocidade e diamantes em boa quantidade para aquela região. |
 | Dinheiro | Pacotes | 9 / 49 / 99 / 199 / 399 / 799 | 5 min, 30 min, 70 min, 3 h, 7 h ou 16 h da renda do jogador. |
@@ -604,7 +604,10 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 
 **Diamantes servem para:** amuletos; **polir** uma criatura na máquina de fusão (sobe um nível de qualidade, sempre com sucesso; exclusivas não); **acelerar** um ovo no slot, pelo tempo que falta; e **rastros**, só visuais, na aba Comprar da loja do spawn. Uma criatura polida não pode ser trocada se o país de um dos dois jogadores não permite trocar itens pagos. Quando falta dinheiro ou diamante, um aviso mostra quanto falta e leva à loja.
 
-- **Fênix Celestial:** exclusiva do Pacote Inicial. Branca e dourada, com asas brilhantes e uma coroa de luz, e deixa um rastro de fogo por onde passa. Vem sempre Perfeita e rende **$500/s**, tudo mostrado antes da compra. Não sai de ovos, não pode ser vendida, não conta para a "região mais distante" dos prêmios e tem uma seção própria no Índice.
+- **Thunderbird:** exclusivo do Pacote Inicial, no lugar da antiga Fênix Celestial (quem a tinha recebe ele). Ave de penas azuis, brancas e vermelhas, com raios azuis em volta do corpo e um rastro de faíscas por onde passa. Fica à mostra em um círculo azul no spawn, à direita, perto da linha segura, com "ÓTIMA OFERTA!" e "PACOTE INICIAL"; entrar no círculo abre a tela da oferta, sem cena. O círculo some para quem já comprou. Vem sempre Perfeito e rende **$500/s**, tudo mostrado antes da compra. Não sai de ovos, não pode ser vendida, não conta para a "região mais distante" dos prêmios e tem uma seção própria no Índice.
+- **Celestial Tiger Baihu:** o tigre branco celestial, exclusivo e **grátis**. Fica em um círculo roxo com aura de galáxia, à esquerda, perto da linha segura e dos placares, com "RECOMPENSA GRÁTIS!". Entrar no círculo abre a tela com três tarefas: dar like no jogo, favoritar e entrar na comunidade. Com as três feitas, o jogador pega o Baihu, e o círculo some para ele. Vem Perfeito, rende **$350/s** (como um Épico da região 2) e dá x2 de Velocidade **[TESTAR]**.
+  - O Roblox não conta a um jogo quem deu like: o primeiro toque avisa que falta o like e bloqueia por 30 segundos; o seguinte vale. O favorito é a resposta da tela do Roblox. A comunidade é conferida de verdade.
+  - Os dois círculos só aparecem depois do tutorial.
 - **Cervo Celestial, da deusa Ártemis:** exclusivo do passe 2x Dinheiro, de bônus, sem aumentar o preço. Verde e branco, com folhas no corpo, luas de Ártemis no pelo, cascos dourados e passarinhos nos chifres de galho. Impõe respeito pelo poder e pela luz, nunca pelo medo. Como toda exclusiva, não pode ser vendido, trocado nem fundido. Vem Perfeito, rende **$750/s** e dá x2.2 de Velocidade **[TESTAR]**.
   - **Chegada:** quem leva à base um ovo da região 2 (ou de uma mais distante) e sai da base é parado na frente dela. O cervo vem trotando pelo céu, com rastro verde e folhas caindo, desce em espiral e para diante do jogador, que faz carinho e o doma por **10 minutos**. Ele vai para a mochila, e o dinheiro fica em dobro nesse tempo. Os minutos só contam dentro do jogo.
   - **Despedida:** acabado o tempo, na zona segura, o jogador aparece na frente da base e o cervo, que já mora ali, vem do templo: passa ao lado da câmera, recebe carinho e tenta ir embora, e o jogador pede para ele ficar. Uma tela oferece o passe 2x Dinheiro, com o preço do Roblox e o botão "Deixar ele ir" sempre à vista.
@@ -723,7 +726,7 @@ A biblioteca de áudio gratuita do Roblox pode ser usada.
 
 ## 18. Regiões e criaturas
 
-Raridades da região 1: Fada e Centauro (Comum), Basilisco e Mantícora (Incomum), Grifo (Raro), Pégaso (Épico), Unicórnio (Lendário) e Fada das Trevas (Mítico). Região 2: Sátiro (Comum), Quimera (Incomum), Harpia (Raro), Cérbero (Épico), Hidra (Lendário) e Medusa (Mítico). Região 4: Hipocampo (Comum), Sereia (Incomum), Megalodon (Raro), Tritão (Épico), Dragão Aquático (Lendário) e Leviatã (Mítico). Região 7: Tanuki (Comum), Kappa (Incomum), Tengu (Raro), Yuki-onna (Épico), Kirin (Lendário) e Dragão Oriental (Mítico). As listas das regiões 1, 2, 4 e 7 são finais: não entra mais nenhuma criatura nelas. As raridades das regiões 3, 5 e 6 são **[DECIDIR]**. Várias criaturas do mesmo bioma podem ter a mesma raridade, mas todas as raridades sorteáveis precisam ter ao menos uma criatura. Por enquanto, as regiões 3, 5 e 6 têm no jogo 6 criaturas, uma por raridade, com raridades provisórias, listadas em `MVP_Parametros.md` (seção 5).
+Raridades da região 1: Fada e Centauro (Comum), Basilisco e Mantícora (Incomum), Grifo (Raro), Pégaso (Épico), Unicórnio (Lendário) e Fada das Trevas (Mítico). Região 2: Sátiro (Comum), Quimera (Incomum), Harpia (Raro), Cérbero (Épico), Hidra (Lendário) e Medusa (Mítico). Região 3: Elemental de Lava (Comum), Inseto das Fornalhas, o Pyrausta (Incomum), Touro de Bronze (Raro), Dragão de Fogo (Épico), Fênix (Lendário) e Ifrit (Mítico). Região 4: Hipocampo (Comum), Sereia (Incomum), Megalodon (Raro), Tritão (Épico), Dragão Aquático (Lendário) e Leviatã (Mítico). Região 5: Gigante de Gelo (Comum), Fenrir (Incomum), Sleipnir (Raro), Valquíria (Épico), Dragão de Gelo (Lendário) e Corvo Mágico (Mítico). Região 6: Gato Sagrado (Comum), Escaravelho Gigante (Incomum), Ammit (Raro), Djinn (Épico), Anúbis (Lendário) e Serpente Apep (Mítico). Região 7: Tanuki (Comum), Kappa (Incomum), Tengu (Raro), Yuki-onna (Épico), Kirin (Lendário) e Dragão Oriental (Mítico). As listas das 7 regiões são finais: não entra mais nenhuma criatura nelas. Várias criaturas do mesmo bioma podem ter a mesma raridade, mas todas as raridades sorteáveis precisam ter ao menos uma criatura.
 
 **Quando uma criatura muda de raridade ou de região, ou sai do jogo**, quem já a tinha recebe sempre uma melhor no lugar, no mesmo slot. Ao voltar ao jogo, depois da janela do ganho com ele fora, o jogador vê o que mudou e o que ganhou.
 
@@ -731,10 +734,10 @@ Raridades da região 1: Fada e Centauro (Comum), Basilisco e Mantícora (Incomum
 | --- | ------------------- | ------------- | -------------------------------------------------------------------------------------------------------------- |
 | 1   | Floresta Encantada  | Ent Ancestral | Unicórnio, Fada, Pégaso, Grifo, Basilisco, Centauro, Fada das Trevas, Mantícora                                |
 | 2   | Labirinto de Creta  | Minotauro     | Hidra, Cérbero, Harpia, Quimera, Medusa, Sátiro                                                                |
-| 3   | Forja Vulcânica     | Ciclope       | Fênix, Dragão de Fogo, Salamandra, Cão Infernal, Quimera de Fogo, Elemental de Lava, Ifrit, Salamandra Dourada |
+| 3   | Forja Vulcânica     | Ciclope       | Elemental de Lava, Inseto das Fornalhas, Touro de Bronze, Dragão de Fogo, Fênix, Ifrit |
 | 4   | Atlantis            | Kraken        | Hipocampo, Sereia, Megalodon, Tritão, Dragão Aquático, Leviatã                                                 |
-| 5   | Reinos Nórdicos     | Jörmungandr   | Fenrir, Sleipnir, Valquíria, Gigante de Gelo, Troll, Dragão de Gelo, Ratatoskr, Corvo Mágico                   |
-| 6   | Deserto Egípcio     | Esfinge       | Anúbis, Ammit, Bennu, Escaravelho Gigante, Serpente Apep, Djinn, Gato Sagrado, Guardião das Areias             |
+| 5   | Reinos Nórdicos     | Jörmungandr   | Gigante de Gelo, Fenrir, Sleipnir, Valquíria, Dragão de Gelo, Corvo Mágico |
+| 6   | Deserto Egípcio     | Esfinge       | Gato Sagrado, Escaravelho Gigante, Ammit, Djinn, Anúbis, Serpente Apep |
 | 7   | Floresta dos Yokais | Oni           | Tanuki, Kappa, Tengu, Yuki-onna, Kirin, Dragão Oriental                                                        |
 
 ### Criaturas especiais

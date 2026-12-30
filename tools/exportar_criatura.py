@@ -2,6 +2,7 @@
 #   blender -b --disable-autoexec <arquivo.blend> --python tools/exportar_criatura.py -- <raiz do projeto> <id>
 # Gera build/fada/<id>.glb (uma malha por pivô; a pasta é a liberada no Studio para envio) e
 # src/shared/Animations/<id>.luau (movimento dos pivôs).
+from fnmatch import fnmatchcase
 import os
 import sys
 
@@ -205,14 +206,15 @@ def stag_side(side):
 # Os efeitos do ataque ficam de fora: o exportador só mostra onde e quando aparecem (linhas FX).
 # freeze: malha que só pulsa -> escala fixa com que ela sai, presa à peça de cima.
 # solid: peça que no arquivo some por engano (escala zero) e no jogo aparece, como as mãos do Kappa parado.
-def scripted(root, body, prefix, names, glow, attack_step=2, **options):
+# `steps`: de quantos em quantos quadros cada animação é amostrada (arquivos de 60 e de 24 por segundo).
+def scripted(root, body, prefix, names, glow, attack_step=2, steps=(6, 3), **options):
     actions = {f"{i}_{prefix}_{name}": game for i, (name, game) in enumerate(zip(names, (
-        ("idle", True, 6), ("move", True, 3), ("attack", False, attack_step))), 1)}
+        ("idle", True, steps[0]), ("move", True, steps[1]), ("attack", False, attack_step))), 1)}
     return {"auto": (root, body), "pivots": {}, "actions": actions, "effects": {}, "elbows": {}, "glow": glow,
             "fast_step": 2, "compact": True, "split": True, **options}
 
 
-SWIM, RUN = ("Idle", "Swim", "Attack"), ("Idle", "Run", "Attack")
+SWIM, RUN, FLY = (("Idle", move, "Attack") for move in ("Swim", "Run", "Fly"))
 CREATURES = {
     "fada": {
         "pivots": {
@@ -583,6 +585,34 @@ CREATURES = {
     "yuki_onna": scripted("Body_Root", "Kimono_Lower", "YukiOnna", RUN, "YukiOnna_Glow", skip=["FrostBreathOrigin"]),
     "kirin": scripted("Anim_Corpo", "Pelvis", "Kirin", RUN, "Kirin_Glow", attack_step=1),
     "dragao_oriental": scripted("Anim_Corpo", "Spine_08", "OrientalDragon", RUN, "Dragon_Glow"),
+    "elemental_lava": scripted("Anim_Corpo", "Pelvis", "LavaElemental", ("Idle", "Run", "DoublePunch"), "LE_Glow", 1, (2, 1)),
+    "pyrausta": scripted("Anim_Corpo", "Thorax", "Pirausta", FLY, "PI_Glow", 1, (2, 1)),
+    "touro_bronze": scripted("Anim_Corpo", "Torso", "Khalkotauroi", RUN, "KT_Glow"),
+    "dragao_fogo": scripted("Anim_Corpo", "Torso", "Fire_Dragon", FLY, "FD_Glow"),
+    "fenix": scripted("Anim_Corpo", "Torso", "Phoenix", FLY, "PX_Glow"),
+    "ifrit": scripted("Anim_Corpo", "Hips", "Ifrit", RUN, "IF_Glow",
+                      skip=["Ember_*", "Fragment_*", "Palm_Glow_*", "Spark_*", "Streak_*", "Trail_*"]),
+    "gigante_gelo": scripted("Anim_Corpo", "Pelvis", "FrostTitan", RUN, "FT_Glow"),
+    "fenrir": scripted("Fenrir_Root", "Main_Body", "Fenrir", RUN, "FN_Glow", solid=["Chest"]),
+    "sleipnir": scripted("Anim_Corpo", "Body", "Lapner", RUN, "Lapner_Glow"),
+    "valquiria": scripted("Anim_Corpo", "Hips", "Valkyrie", FLY, "VK_Glow", skip=["Axe_Grip"]),
+    "dragao_gelo": scripted("Anim_Corpo", "Body", "FrostWyrm", FLY, "Frostwyrm_Glow",
+                            skip=["IceBreath_Attachment"]),
+    "corvo_magico": scripted("Anim_Corpo", "Body", "Raven", FLY, "RR_Glow"),
+    "gato_sagrado": scripted("Anim_Corpo", "Hips", "Sacred_Cat", RUN, "SC_Glow"),
+    "escaravelho_gigante": scripted("Anim_Corpo", "Body_Main", "Giant_Scarab", FLY, "GS_Glow"),
+    "ammit": scripted("Anim_Corpo", "Hips", "Ammit", ("Idle", "Walk", "Attack"), "AT_Glow"),
+    "djinn": scripted("Djinn_Root", "Spine", "Ancient_Djinn", ("Idle", "Levitate", "Attack"), "DJ_Glow",
+                      skip=["Magic_Particle_*", "Smoke_Puff_*", "Burst_*", "Ring_*"]),
+    "anubis": scripted("Anubis_Root", "Hips", "Anubis", ("Idle", "Cloud_Ride", "Snap"), "AN_Glow",
+                       skip=["Gold_Particle_*", "Snap_*"]),
+    "serpente_apep": scripted("Anim_Corpo", "Body_Coil_01", "PharaohCobra", ("Idle", "Slither", "Bite"), "GPC_Glow"),
+    "baihu": scripted("Baihu_Root", "Hips", "Baihu", RUN, "BH_Glow",
+                      skip=["Burst_*", "Cosmic_Dust_*", "Cosmic_Star_*", "Galaxy_Fragment_*", "Nebula_*", "Mouth_Glow",
+                            "Puff_*", "Ripple_*", "Roar_Ring_*"]),
+    "thunderbird": scripted("Anim_Corpo", "Body", "Thunderbird", FLY, "TB_Glow", steps=(8, 3),
+                            skip=["*_Arc_*", "Discharge_*", "Flash", "Shock_Ring_*", "Spark_*", "Talon_Bolt_*",
+                                  "Talon_Flash_*", "Trail_Bolt_*"]),
     "ent_ancestral": {
         "pivots": mesh_pivots(guardian_tree()),
         "actions": {
@@ -621,6 +651,7 @@ TURN = Matrix.Rotation(3.141592653589793, 4, "Z")
 scene = bpy.context.scene
 objects = bpy.data.objects
 HIDES = CONFIG.get("hides", {})
+CONFIG["skip"] = {o.name for o in objects if any(fnmatchcase(o.name, name) for name in CONFIG.get("skip", ()))}
 COMPACT = CONFIG.get("compact", False)
 
 # Imagem com o caminho do computador da artista: vale a que está ao lado do .blend, uma só.
@@ -665,9 +696,11 @@ def find_pivots(root, body):
 
     def walk(owner):
         for child in sorted(owner.children, key=lambda o: o.name):
-            if child.type == "MESH" and child.name not in skip:
+            if child.name in skip:
+                continue
+            if child.type == "MESH":
                 pieces.append(child)
-                walk(child)
+            walk(child)
 
     walk(objects[root])
     frozen, solid = CONFIG.get("freeze", {}), CONFIG.get("solid", ())
@@ -690,12 +723,13 @@ def find_pivots(root, body):
                 if max(abs(a - b) for x, y in zip(now, was) for a, b in zip(x, y)) > 0.02:
                     moved.add(piece)
     for piece in pieces:
-        if piece.parent != objects[root] and piece not in moved:
+        if piece.parent.type == "MESH" and piece not in moved:
             continue
         owner = piece.parent
         while owner.name not in PIVOTS and owner != objects[root]:
             owner = owner.parent
         game = "Body" if piece.name == body else piece.name.replace("_", "")
+        game = "Trunk" if game == "Body" and piece.name != body else game
         assert game not in [g for g, _ in PIVOTS.values()], game
         PIVOTS[piece.name] = (game, PIVOTS[owner.name][0] if owner.name in PIVOTS else None)
         middle = lambda o: sum((Vector(c) for c in o.bound_box), Vector()) / 8
@@ -714,7 +748,7 @@ def show_effects(root):
     seconds = lambda frame: (frame - 1) * (fit / (last - 1) if fit else 1 / scene.render.fps)
     for frame in range(1, last + 1):
         scene.frame_set(frame)
-        for o in objects[root].parent.children:
+        for o in (*(objects[root].parent or objects[root]).children, *objects["Anim_Corpo"].children) if "Anim_Corpo" in objects else ():
             size = max(o.matrix_world.to_scale())
             if o.type == "MESH" and size > best.get(o.name, (0.05,))[0]:
                 points = [AXES @ (o.matrix_world @ Vector(c)) for c in o.bound_box]

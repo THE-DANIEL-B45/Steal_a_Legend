@@ -14,6 +14,7 @@ local SOUNDS: { [string]: string } = {
 	ClaimOffline = "offline",
 	ClaimReplaced = "claim",
 	ClaimGift = "claim",
+	ClaimBaihu = "claim",
 	ClaimDaily = "claim",
 	ClaimPlaytime = "claim",
 	ClaimDiscovery = "claim",

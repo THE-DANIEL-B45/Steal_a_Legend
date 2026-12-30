@@ -26,7 +26,7 @@ No começo de cada etapa: resumo do que será feito e perguntas. No fim: testes,
 - **Renda = base da região × raridade × modificador × qualidade.** As raridades não mudam: 1 / 1,5 / 2 / 3,5 / 5 / 8.
 - **Modificadores:** Secreto 2x, Diamante 3x, Cósmico 5x, Divino 10x (hoje somam 0,5 / 1 / 3 / 4).
 - **Qualidades:** Normal 1x, Bom 1,25x, Ótimo 1,5x, Perfeito 2x, Imaculado 4x (hoje somam 0 / 0,25 / 0,5 / 1 / 2).
-- **Exemplos na região 1:** Raro Diamante Ótimo vai de $35/s para $90/s. Mítico Divino Perfeito vai de $130/s para $1.600/s. A Fênix Celestial continua em $500/s.
+- **Exemplos na região 1:** Raro Diamante Ótimo vai de $35/s para $90/s. Mítico Divino Perfeito vai de $130/s para $1.600/s. A exclusiva do Pacote Inicial (hoje o Thunderbird) continua em $500/s.
 - **Ritmo:** simulei valores bem próximos destes, e a região 7 fica em cerca de 2 h 50 min (hoje, 2 h 54 min). A conta ainda não inclui fusão, amuletos nem eventos; refaço quando eles entrarem.
 - Vale também para as criaturas que os jogadores já têm. Nenhuma passa a render menos.
 - **Caixotes:** o prêmio passa a depender da região do caixote: 60 s da renda, ou da esteira, de um jogador típico dali (8 criaturas Comuns da região). Em dinheiro, a região 5 paga 625x a região 1. O rebirth de cada um continua multiplicando.
@@ -68,7 +68,7 @@ No começo de cada etapa: resumo do que será feito e perguntas. No fim: testes,
 - Os dois confirmam; 10 s de contagem com "Cuidado: a troca é irreversível" e botão de cancelar. Qualquer mudança na oferta desfaz as confirmações.
 - O servidor confere tudo de novo e salva os dois jogadores na hora, para nada sumir nem duplicar.
 - Só dá para receber criaturas de até **1 região à frente** da mais distante que o jogador já alcançou. O save passa a guardar essa região, para o rebirth não a apagar. As bloqueadas aparecem com o motivo. Conta a região de onde ele já levou um ovo até a base.
-- Ficam fora: ovos, diamantes e a Fênix Celestial (o Roblox tem regras próprias para trocar itens comprados). Criatura recebida em troca não dá prêmio do Índice.
+- Ficam fora: ovos, diamantes e as criaturas exclusivas (o Roblox tem regras próprias para trocar itens comprados). Criatura recebida em troca não dá prêmio do Índice.
 
 ## Decidido por você
 - Amuletos, modificadores e qualidades multiplicam. Parry só contra jogadores. Trocas com até 1 região à frente. Pacotes de diamantes podem ser criados na sua conta, fora de venda.

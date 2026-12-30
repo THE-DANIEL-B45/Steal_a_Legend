@@ -261,6 +261,186 @@
         "EmissiveMaskContent": "rbxassetid://122577431438103",
         "EmissiveStrength": 0
       }
+    },
+    {
+      "name": "elemental_lava",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://139564698416620",
+        "EmissiveMaskContent": "rbxassetid://139564698416620",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "pyrausta",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://135932276117928",
+        "EmissiveMaskContent": "rbxassetid://135932276117928",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "touro_bronze",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://91378726239081",
+        "EmissiveMaskContent": "rbxassetid://91378726239081",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "dragao_fogo",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://99251386670245",
+        "EmissiveMaskContent": "rbxassetid://99251386670245",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "fenix",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://103151894047625",
+        "EmissiveMaskContent": "rbxassetid://103151894047625",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "ifrit",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://130834104183014",
+        "EmissiveMaskContent": "rbxassetid://130834104183014",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "gigante_gelo",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://132028098653298",
+        "EmissiveMaskContent": "rbxassetid://132028098653298",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "fenrir",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://97138114919667",
+        "EmissiveMaskContent": "rbxassetid://97138114919667",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "sleipnir",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://130211434921125",
+        "EmissiveMaskContent": "rbxassetid://130211434921125",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "valquiria",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://140714271940984",
+        "EmissiveMaskContent": "rbxassetid://140714271940984",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "dragao_gelo",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://103485357041915",
+        "EmissiveMaskContent": "rbxassetid://103485357041915",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "corvo_magico",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://114188551965331",
+        "EmissiveMaskContent": "rbxassetid://114188551965331",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "gato_sagrado",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://86994549220294",
+        "EmissiveMaskContent": "rbxassetid://86994549220294",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "escaravelho_gigante",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://83579127456975",
+        "EmissiveMaskContent": "rbxassetid://83579127456975",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "ammit",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://93699597386494",
+        "EmissiveMaskContent": "rbxassetid://93699597386494",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "djinn",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://127635919849598",
+        "EmissiveMaskContent": "rbxassetid://127635919849598",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "anubis",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://131177717842641",
+        "EmissiveMaskContent": "rbxassetid://131177717842641",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "serpente_apep",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://137790839424856",
+        "EmissiveMaskContent": "rbxassetid://137790839424856",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "baihu",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://122933185654729",
+        "EmissiveMaskContent": "rbxassetid://122933185654729",
+        "EmissiveStrength": 0
+      }
+    },
+    {
+      "name": "thunderbird",
+      "className": "SurfaceAppearance",
+      "properties": {
+        "ColorMap": "rbxassetid://127994229762051",
+        "EmissiveMaskContent": "rbxassetid://127994229762051",
+        "EmissiveStrength": 0
+      }
     }
   ]
 }

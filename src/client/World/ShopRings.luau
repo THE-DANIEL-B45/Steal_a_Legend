@@ -1,6 +1,7 @@
 --!strict
 -- Aro brilhante na frente de cada loja do spawn: pisar nele abre a janela dela, e sair fecha. Sem tecla nenhuma.
--- O servidor marca o lugar (etiqueta ShopRing) e confere a distância de novo em cada pedido.
+-- O servidor marca o lugar das lojas (etiqueta ShopRing), e OfferSpots, o dos círculos de oferta, só neste aparelho,
+-- com o próprio raio no atributo Radius. O servidor confere a distância de novo em cada pedido.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -25,6 +26,7 @@ local TURNS = {
 
 type Ring = {
 	mark: BasePart,
+	radius: number,
 	folder: Folder,
 	disc: Part,
 	light: PointLight,
@@ -42,29 +44,31 @@ local opened = false -- já abriu desde que ele entrou: fechar no X não a abre 
 
 local function build(mark: BasePart): Ring
 	local color = mark.Color
+	local radius = mark:GetAttribute("Radius") :: number? or RADIUS
+	local size = radius / RADIUS
 	local folder = Instance.new("Folder")
 	folder.Name = "ShopRing"
 	local center = CFrame.new(mark.Position * Vector3.new(1, 0, 1))
 	local disc = EffectParts.new(color, Enum.Material.Neon, folder)
 	disc.Shape = Enum.PartType.Cylinder
 	disc.CastShadow = false
-	disc.Size = Vector3.new(0.12, RADIUS * 2, RADIUS * 2)
+	disc.Size = Vector3.new(0.12, radius * 2, radius * 2)
 	disc.CFrame = center * CFrame.new(0, 0.14, 0) * CFrame.Angles(0, 0, math.pi / 2)
 	local light = Instance.new("PointLight")
 	light.Color = color
 	light.Range = 12
 	light.Parent = disc
 
-	local ring: Ring = { mark = mark, folder = folder, disc = disc, light = light, blocks = {}, turns = {}, heat = 0 }
+	local ring: Ring = { mark = mark, radius = radius, folder = folder, disc = disc, light = light, blocks = {}, turns = {}, heat = 0 }
 	for turn, entry in TURNS do
 		for index = 1, entry.count do
 			local shade = if turn == 1 and index % 2 == 0 then color:Lerp(WHITE, 0.55) else color
 			local block = EffectParts.new(shade, Enum.Material.Neon, folder)
 			block.CastShadow = false
-			block.Size = entry.size
+			block.Size = entry.size * Vector3.new(size, 1, 1)
 			table.insert(ring.blocks, block)
 			table.insert(ring.turns, {
-				offset = CFrame.Angles(0, index / entry.count * 2 * math.pi, 0) * CFrame.new(0, 0.26, -RADIUS * entry.radius),
+				offset = CFrame.Angles(0, index / entry.count * 2 * math.pi, 0) * CFrame.new(0, 0.26, -radius * entry.radius),
 				speed = entry.speed,
 			})
 		end
@@ -72,7 +76,7 @@ local function build(mark: BasePart): Ring
 
 	local source = EffectParts.new(color, Enum.Material.SmoothPlastic, folder)
 	source.Transparency = 1
-	source.Size = Vector3.new(RADIUS * 1.5, 0.1, RADIUS * 1.5)
+	source.Size = Vector3.new(radius * 1.5, 0.1, radius * 1.5)
 	source.CFrame = center * CFrame.new(0, 0.4, 0)
 	local sparks = Instance.new("ParticleEmitter")
 	sparks.Texture = "rbxasset://textures/particles/sparkles_main.dds"
@@ -115,10 +119,10 @@ local function findRing(): string?
 	if not root or not root:IsA("BasePart") or not humanoid or humanoid.Health <= 0 then
 		return nil
 	end
-	for mark in rings do
+	for mark, ring in rings do
 		local offset = root.Position - (mark :: BasePart).Position
 		local name = mark:GetAttribute("Shop") :: string
-		local limit = RADIUS + (if inside == name then LEAVE_MARGIN else 0)
+		local limit = ring.radius + (if inside == name then LEAVE_MARGIN else 0)
 		if math.abs(offset.Y) < MAX_HEIGHT and (offset * Vector3.new(1, 0, 1)).Magnitude <= limit then
 			return name
 		end

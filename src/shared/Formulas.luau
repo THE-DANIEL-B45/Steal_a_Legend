@@ -197,6 +197,14 @@ end
 -- Fica com o modificador, a qualidade e o slot da antiga, uma raridade acima da que ela tinha. As Míticas
 -- já estão no topo: sobem a qualidade ou, se ela for a melhor, o modificador.
 function Formulas.replaceCreature(old: Types.Creature): Types.Creature?
+	for _, entry in CreatureConfig do
+		if entry.exclusiveQuality and entry.replaces == old.creatureId then
+			local new = table.clone(old)
+			new.creatureId, new.regionId, new.rarity = entry.id, entry.regionId, entry.rarity
+			new.quality = entry.exclusiveQuality
+			return new
+		end
+	end
 	if not RetiredCreatureConfig[old.creatureId] then
 		local entry = find(CreatureConfig :: any, old.creatureId) :: CreatureConfig.Creature
 		if entry.exclusiveQuality or (entry.rarity == old.rarity and entry.regionId == old.regionId) then

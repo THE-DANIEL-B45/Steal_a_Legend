@@ -191,7 +191,7 @@ test("fusão: duas iguais viram uma com o próximo modificador e a melhor qualid
 	assert(not Formulas.fuse(a, make("b", "Nenhum", "Normal", "outra")), "criatura diferente")
 	assert((Formulas.fuse(a, make("b", "Nenhum", "Normal", nil, 3)) :: any).slot == nil, "fica no slot")
 	assert(not Formulas.fuse(make("a", "Divino", "Normal"), make("b", "Divino", "Normal")), "Divino")
-	assert(not Formulas.fuse(make("a", "Nenhum", "Perfeito", "fenix_celestial"), make("b", "Nenhum", "Perfeito", "fenix_celestial")), "Fênix")
+	assert(not Formulas.fuse(make("a", "Nenhum", "Perfeito", "thunderbird"), make("b", "Nenhum", "Perfeito", "thunderbird")), "Thunderbird")
 	assert(not Formulas.fuse(a, { kind = "egg", id = "b", regionId = 1, rarity = "Raro", modifier = "Nenhum" }), "ovo")
 end)
 
@@ -314,6 +314,16 @@ test("criatura que mudou de raridade vira outra sempre melhor", function()
 		{ regionId = 4, id = "peixe_abissal", rarity = "Comum", expected = "sereia" },
 		{ regionId = 4, id = "serpente_marinha", rarity = "Épico", expected = "dragao_aquatico" },
 		{ regionId = 7, id = "kitsune", rarity = "Mítico", expected = "dragao_oriental" },
+		{ regionId = 3, id = "salamandra", rarity = "Comum", expected = "pyrausta" },
+		{ regionId = 3, id = "cao_infernal", rarity = "Incomum", expected = "touro_bronze" },
+		{ regionId = 3, id = "elemental_lava", rarity = "Raro", expected = "dragao_fogo" },
+		{ regionId = 3, id = "ifrit", rarity = "Épico", expected = "fenix" },
+		{ regionId = 3, id = "fenix", rarity = "Mítico", expected = "ifrit" },
+		{ regionId = 5, id = "ratatoskr", rarity = "Comum", expected = "fenrir" },
+		{ regionId = 5, id = "troll", rarity = "Incomum", expected = "sleipnir" },
+		{ regionId = 5, id = "fenrir", rarity = "Mítico", expected = "corvo_magico" },
+		{ regionId = 6, id = "gato_sagrado", rarity = "Incomum", expected = "ammit" },
+		{ regionId = 6, id = "anubis", rarity = "Mítico", expected = "serpente_apep" },
 	}
 	local function income(c)
 		return Formulas.incomePerSecond(c.regionId, c.rarity, c.modifier, c.quality)
@@ -337,6 +347,26 @@ test("criatura que mudou de raridade vira outra sempre melhor", function()
 			{ kind = "creature", id = "a", creatureId = entry.id, regionId = entry.regionId, rarity = entry.rarity, modifier = "Nenhum", quality = "Bom" }
 		assert(not Formulas.replaceCreature(current), entry.id .. " não mudou")
 	end
+end)
+
+test("Thunderbird: fica no lugar da Fênix Celestial, com o que ela já tinha", function()
+	local old: any = { kind = "creature", id = "a", creatureId = "fenix_celestial", regionId = 3, rarity = "Comum", modifier = "Nenhum", quality = "Perfeito", slot = 2 }
+	local new = Formulas.replaceCreature(old) :: any
+	assert(new.creatureId == "thunderbird" and new.id == "a" and new.slot == 2 and new.quality == "Perfeito")
+	assert(old.creatureId == "fenix_celestial" and not Formulas.replaceCreature(new))
+	near(Formulas.incomePerSecond(new.regionId, new.rarity, new.modifier, new.quality), 500)
+end)
+
+test("Baihu: exclusivo, com a renda de um Épico da segunda região", function()
+	for _, creature in CreatureConfig do
+		if creature.id == "baihu" then
+			assert(Formulas.isExclusive("baihu"))
+			near(Formulas.incomePerSecond(creature.regionId, creature.rarity, "Nenhum", creature.exclusiveQuality), 350)
+			near(Formulas.followerMultiplier(creature), 2)
+			return
+		end
+	end
+	error("falta o Baihu em CreatureConfig")
 end)
 
 test("números abreviados em inglês", function()
@@ -369,7 +399,7 @@ test("chance da criatura multiplica raridade, modificador e qualidade", function
 		{ kind = "creature", id = "a", creatureId = "fada_das_trevas", regionId = 1, rarity = "Mítico", modifier = "Divino", quality = "Imaculado" }
 	near(1 / Formulas.creatureChance(creature) :: number, 1_303_781, 1)
 	near(1 / Formulas.chanceBeforeQuality(creature) :: number, 26_075.6, 1)
-	creature.creatureId = "fenix_celestial"
+	creature.creatureId = "thunderbird"
 	assert(Formulas.creatureChance(creature) == nil)
 	assert(Formulas.chanceBeforeQuality(creature) == nil)
 
@@ -554,7 +584,7 @@ test("vender tudo: só o que está na mochila, e nunca as exclusivas", function(
 		return { kind = "creature", id = "a", creatureId = creatureId, regionId = 1, rarity = "Raro", modifier = "Nenhum", quality = "Normal", slot = slot }
 	end
 	assert(Formulas.canSell(creature("fada", nil)) and not Formulas.canSell(creature("fada", 1)))
-	assert(not Formulas.canSell(creature("fenix_celestial", nil)))
+	assert(not Formulas.canSell(creature("thunderbird", nil)))
 	assert(Formulas.canSell({ kind = "egg", id = "a", regionId = 1, rarity = "Raro", modifier = "Nenhum" }))
 end)
 
@@ -658,7 +688,7 @@ test("criatura exclusiva: fora dos sorteios e da região dos prêmios, e rende $
 	for step = 0, 99 do
 		assert(not Formulas.isExclusive(Formulas.rollCreature(3, "Comum", step / 100)))
 	end
-	near(Formulas.farthestRegion({ a = { kind = "creature", regionId = 3, creatureId = "fenix_celestial" } }), 1)
+	near(Formulas.farthestRegion({ a = { kind = "creature", regionId = 3, creatureId = "thunderbird" } }), 1)
 	near(Formulas.incomePerSecond(3, "Comum", "Nenhum", "Perfeito"), 500)
 end)
 
@@ -673,7 +703,7 @@ test("loja: chaves e ids não se repetem, e todo produto tem conteúdo", functio
 		end
 	end
 	local starter = PrizeText.describe(StoreConfig.products[1].prize, 0, 1, 1)
-	assert(starter == "Fênix Celestial (exclusiva, Perfeito, $500/s) + $3K + 2x dinheiro e Velocidade por 10 min", starter)
+	assert(starter == "Thunderbird (exclusiva, Perfeito, $500/s) + $3K + 2x dinheiro e Velocidade por 10 min", starter)
 end)
 
 test("todo prêmio tem texto e raridade válida", function()
@@ -934,7 +964,11 @@ test("cada upgrade de slots custa alguns minutos da renda da sua região", funct
 end)
 
 test("prêmios de dinheiro rápidos não passam de alguns minutos de renda", function()
-	local early = #CreatureConfig / #RegionConfig * RewardConfig.discoverySeconds -- a região 1 inteira
+	local common = 0
+	for _, creature in CreatureConfig do
+		common += if creature.exclusiveQuality then 0 else 1
+	end
+	local early = common / #RegionConfig * RewardConfig.discoverySeconds -- uma região inteira, na média
 	for _, prize in PlaytimeConfig.prizes do
 		if prize.minutes <= 5 then
 			early += prize.moneySeconds or 0
@@ -1094,7 +1128,7 @@ test("troca: até uma região à frente, e nunca a exclusiva", function()
 	assert(TradeRules.regionLimit(1) == 2 and TradeRules.regionLimit(7) == 7)
 	local wolf = creature("a", "dragao_oriental", 3)
 	assert(TradeRules.getBlock(wolf, 3, false) == nil and TradeRules.getBlock(wolf, 2, true) == "region")
-	assert(TradeRules.getBlock(creature("b", "fenix_celestial", 1), 7, true) == "exclusive")
+	assert(TradeRules.getBlock(creature("b", "thunderbird", 1), 7, true) == "exclusive")
 	local polished = Formulas.polish(wolf)
 	assert(TradeRules.getBlock(polished, 3, true) == nil and TradeRules.getBlock(polished, 3, false) == "polished")
 end)
@@ -1115,7 +1149,7 @@ end)
 test("troca: região alcançada de saves antigos", function()
 	assert(Formulas.guessRegionReached({}, {}) == 1)
 	assert(Formulas.guessRegionReached({ a = creature("a", "dragao_oriental", 4) }, {}) == 4)
-	assert(Formulas.guessRegionReached({ a = creature("a", "fenix_celestial", 7) }, {}) == 1)
+	assert(Formulas.guessRegionReached({ a = creature("a", "thunderbird", 7) }, {}) == 1)
 	local last = CreatureConfig[1]
 	for _, entry in CreatureConfig do
 		if not entry.exclusiveQuality and entry.regionId > last.regionId then
@@ -1314,7 +1348,7 @@ test("polir: sobe um nível de cada vez até o último e nunca muda o resto", fu
 		creature, last, steps = result, price, steps + 1
 	end
 	assert(steps == #EggConfig.qualities - 1 and creature.quality == EggConfig.qualities[#EggConfig.qualities].id)
-	assert(Formulas.polish({ creatureId = "fenix_celestial", quality = "Normal" }) == nil)
+	assert(Formulas.polish({ creatureId = "thunderbird", quality = "Normal" }) == nil)
 end)
 
 test("acelerar ovo: mais tempo custa mais, e nunca menos que o mínimo", function()

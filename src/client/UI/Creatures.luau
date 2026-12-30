@@ -53,7 +53,7 @@ local function addRow(theme: MenuKit.Theme, item: Types.Item?): Frame
 		-- O cenário e o nome da região de onde ela veio.
 		local exclusive = item.kind == "creature" and Formulas.isExclusive(item.creatureId)
 		MenuKit.scene(plate, if exclusive then RegionArtConfig.exclusive else RegionArtConfig.regions[item.regionId], 0.3)
-		MenuKit.text(plate, if exclusive then "Exclusiva da Loja" else RegionConfig[item.regionId].name, {
+		MenuKit.text(plate, if exclusive then "Exclusiva" else RegionConfig[item.regionId].name, {
 			name = "Region",
 			size = Vector2.new(520, 34),
 			at = Vector2.new(LEFT, 98),

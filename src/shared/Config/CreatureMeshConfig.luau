@@ -35,10 +35,31 @@ export type CreatureMesh = {
 		| "KaratePunch"
 		| "FrostBreath"
 		| "FireBreath"
-		| "DragonWhip", -- módulo em client/World/AttackEffects
+		| "DragonWhip"
+		| "LavaPunch"
+		| "EmberDive"
+		| "BronzeGore"
+		| "DragonFire"
+		| "PhoenixBurst"
+		| "PalmSparks"
+		| "IceSpear"
+		| "WolfBite"
+		| "RuneHooves"
+		| "AxeSweep"
+		| "WyrmFrost"
+		| "RavenClaws"
+		| "CatPaw"
+		| "ScarabHorn"
+		| "AmmitMagic"
+		| "DjinnBlast"
+		| "AnubisSnap"
+		| "ApepBite"
+		| "StarRoar"
+		| "TalonBolts", -- módulo em client/World/AttackEffects
 	attackGap: number?, -- studs a mais entre ela e o que ataca, para o golpe não sair dentro do caixote
 	flyHeight: number?, -- studs acima do chão ao seguir o jogador, sem contar a altura que já vem na animação
 	transparency: { [string]: number }?, -- por peça
+	aura: "storm"?, -- raios em volta dela (client/World/CreatureAura)
 	particles: { ModifierLookConfig.Particles }?, -- saem do corpo o tempo todo, além das do modificador
 }
 
@@ -166,7 +187,7 @@ return {
 		attackGap = 0.8, -- [TESTAR]
 		attackEffect = "CompanionBite",
 	},
-	-- Regiões 4 e 7. Flutuam ou correm pela própria animação: por isso não têm `flies`.
+	-- Regiões 3 a 7 e exclusivas. Voam, flutuam ou correm pela própria animação: por isso não têm `flies`.
 	hipocampo = {
 		assetId = 136039448950549,
 		scale = 0.75, -- [TESTAR] uns 5 studs de altura e 8 de comprimento, com a cauda
@@ -292,6 +313,353 @@ return {
 		scale = 2.1, -- [TESTAR] uns 6 studs de altura, com a galhada
 		attackGap = 1.4, -- [TESTAR]
 		attackEffect = "AntlerCharge",
+	},
+	elemental_lava = {
+		assetId = 129995775757400,
+		scale = 0.75, -- [TESTAR] uns 4,7 studs de altura
+		attackGap = 2.2, -- [TESTAR]
+		attackEffect = "LavaPunch",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 215, 90), Color3.fromRGB(255, 85, 20) },
+				rate = 16,
+				seconds = 1.3,
+				speed = 2.6,
+				size = 0.7,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	pyrausta = {
+		assetId = 91236506542768,
+		scale = 0.85, -- [TESTAR] uns 4 studs de altura
+		attackGap = 1.6, -- [TESTAR]
+		attackEffect = "EmberDive",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 215, 90), Color3.fromRGB(255, 85, 20) },
+				rate = 16,
+				seconds = 1.3,
+				speed = 2.6,
+				size = 0.7,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	touro_bronze = {
+		assetId = 131041597544177,
+		scale = 0.65, -- [TESTAR] uns 4,1 studs de altura
+		attackGap = 2.5, -- [TESTAR]
+		attackEffect = "BronzeGore",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 215, 90), Color3.fromRGB(255, 85, 20) },
+				rate = 16,
+				seconds = 1.3,
+				speed = 2.6,
+				size = 0.7,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	dragao_fogo = {
+		assetId = 110781542226636,
+		scale = 0.75, -- [TESTAR] uns 4,8 studs de altura
+		attackGap = 3.2, -- [TESTAR]
+		attackEffect = "DragonFire",
+	},
+	fenix = {
+		assetId = 138014342476846,
+		scale = 0.65, -- [TESTAR] uns 5 studs de altura
+		attackGap = 1.7, -- [TESTAR]
+		attackEffect = "PhoenixBurst",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 215, 90), Color3.fromRGB(255, 85, 20) },
+				rate = 16,
+				seconds = 1.3,
+				speed = 2.6,
+				size = 0.7,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	ifrit = {
+		assetId = 102465489632175,
+		scale = 0.95, -- [TESTAR] uns 4,9 studs de altura
+		attackGap = 1.4, -- [TESTAR]
+		attackEffect = "PalmSparks",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 215, 90), Color3.fromRGB(255, 85, 20) },
+				rate = 16,
+				seconds = 1.3,
+				speed = 2.6,
+				size = 0.7,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	gigante_gelo = {
+		assetId = 91982481556629,
+		scale = 0.7, -- [TESTAR] uns 5,8 studs de altura
+		attackGap = 2.7, -- [TESTAR]
+		attackEffect = "IceSpear",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 255, 255), Color3.fromRGB(150, 220, 255) },
+				rate = 14,
+				seconds = 1.8,
+				speed = 1.6,
+				size = 0.6,
+				transparency = 0,
+				glow = 0.6,
+			},
+		},
+	},
+	fenrir = {
+		assetId = 102322696555230,
+		scale = 0.48, -- [TESTAR] uns 5,8 studs de altura
+		attackGap = 2, -- [TESTAR]
+		attackEffect = "WolfBite",
+	},
+	sleipnir = {
+		assetId = 92451563443937,
+		scale = 0.8, -- [TESTAR] uns 5,4 studs de altura
+		attackGap = 0.8, -- [TESTAR]
+		attackEffect = "RuneHooves",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(140, 235, 255), Color3.fromRGB(120, 90, 255) },
+				rate = 14,
+				seconds = 1.4,
+				speed = 1.8,
+				size = 0.7,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	valquiria = {
+		assetId = 128992534088940,
+		scale = 0.85, -- [TESTAR] uns 5,4 studs de altura
+		attackGap = 0.4, -- [TESTAR]
+		attackEffect = "AxeSweep",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 235, 150), Color3.fromRGB(255, 180, 40) },
+				rate = 12,
+				seconds = 1.4,
+				speed = 1.6,
+				size = 0.6,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	dragao_gelo = {
+		assetId = 85233348425694,
+		scale = 0.8, -- [TESTAR] uns 4,7 studs de altura
+		attackGap = 3.8, -- [TESTAR]
+		attackEffect = "WyrmFrost",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 255, 255), Color3.fromRGB(150, 220, 255) },
+				rate = 14,
+				seconds = 1.8,
+				speed = 1.6,
+				size = 0.6,
+				transparency = 0,
+				glow = 0.6,
+			},
+		},
+	},
+	corvo_magico = {
+		assetId = 77269350736843,
+		scale = 0.85, -- [TESTAR] uns 5,3 studs de altura
+		attackGap = 0.9, -- [TESTAR]
+		attackEffect = "RavenClaws",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(140, 235, 255), Color3.fromRGB(120, 90, 255) },
+				rate = 14,
+				seconds = 1.4,
+				speed = 1.8,
+				size = 0.7,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	gato_sagrado = {
+		assetId = 111291955279387,
+		scale = 0.8, -- [TESTAR] uns 4,6 studs de altura
+		attackGap = 1.2, -- [TESTAR]
+		attackEffect = "CatPaw",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 235, 150), Color3.fromRGB(255, 180, 40) },
+				rate = 12,
+				seconds = 1.4,
+				speed = 1.6,
+				size = 0.6,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	escaravelho_gigante = {
+		assetId = 90035267632541,
+		scale = 0.9, -- [TESTAR] uns 3,9 studs de altura
+		attackGap = 3.1, -- [TESTAR]
+		attackEffect = "ScarabHorn",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 235, 150), Color3.fromRGB(255, 180, 40) },
+				rate = 12,
+				seconds = 1.4,
+				speed = 1.6,
+				size = 0.6,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	ammit = {
+		assetId = 95609823097384,
+		scale = 0.85, -- [TESTAR] uns 4,8 studs de altura
+		attackGap = 0.7, -- [TESTAR]
+		attackEffect = "AmmitMagic",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 235, 150), Color3.fromRGB(255, 180, 40) },
+				rate = 12,
+				seconds = 1.4,
+				speed = 1.6,
+				size = 0.6,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	djinn = {
+		assetId = 79575114738279,
+		scale = 0.75, -- [TESTAR] uns 5,7 studs de altura
+		attackGap = 0.6, -- [TESTAR]
+		attackEffect = "DjinnBlast",
+		particles = { -- [TESTAR]
+			{
+				texture = "smoke",
+				colors = { Color3.fromRGB(90, 200, 255), Color3.fromRGB(60, 70, 220) },
+				rate = 8,
+				seconds = 1.4,
+				speed = 1.4,
+				size = 2,
+				transparency = 0.45,
+				glow = 0.7,
+			},
+		},
+	},
+	anubis = {
+		assetId = 130619082408644,
+		scale = 1.05, -- [TESTAR] uns 4,7 studs de altura
+		attackGap = 0.8, -- [TESTAR]
+		attackEffect = "AnubisSnap",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 235, 150), Color3.fromRGB(255, 180, 40) },
+				rate = 12,
+				seconds = 1.4,
+				speed = 1.6,
+				size = 0.6,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	serpente_apep = {
+		assetId = 98267179234724,
+		scale = 0.85, -- [TESTAR] uns 5,7 studs de altura
+		attackGap = 3.4, -- [TESTAR]
+		attackEffect = "ApepBite",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 235, 150), Color3.fromRGB(255, 180, 40) },
+				rate = 12,
+				seconds = 1.4,
+				speed = 1.6,
+				size = 0.6,
+				transparency = 0,
+				glow = 1,
+			},
+		},
+	},
+	baihu = {
+		assetId = 70396590090515,
+		scale = 1, -- [TESTAR] uns 5 studs de altura
+		attackGap = 2.4, -- [TESTAR]
+		attackEffect = "StarRoar",
+		particles = { -- [TESTAR] estrelas e fumaça de galáxia
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(255, 255, 255), Color3.fromRGB(110, 220, 255) },
+				rate = 18,
+				seconds = 1.8,
+				speed = 1.6,
+				size = 0.7,
+				transparency = 0,
+				glow = 1,
+			},
+			{
+				texture = "smoke",
+				colors = { Color3.fromRGB(70, 110, 255), Color3.fromRGB(170, 70, 255) },
+				rate = 8,
+				seconds = 1.8,
+				speed = 1,
+				size = 2.2,
+				transparency = 0.55,
+				glow = 0.6,
+			},
+		},
+	},
+	thunderbird = {
+		assetId = 135231113454750,
+		scale = 1.05, -- [TESTAR] uns 5,7 studs de altura
+		attackGap = 3.4, -- [TESTAR]
+		attackEffect = "TalonBolts",
+		aura = "storm",
+		particles = { -- [TESTAR]
+			{
+				texture = "sparkle",
+				colors = { Color3.fromRGB(225, 245, 255), Color3.fromRGB(40, 140, 255) },
+				rate = 18,
+				seconds = 1.2,
+				speed = 2.4,
+				size = 0.7,
+				transparency = 0,
+				glow = 1,
+			},
+		},
 	},
 	-- Guardião da região 1 (GuardianConfig.models).
 	ent_ancestral = {
