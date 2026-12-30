@@ -1,5 +1,5 @@
 """Animations of the Pot Tanuki. 1_PotTanuki_Idle, 3.2 s loop: the pot rocks gently and the tanuki looks to both sides.
-2_PotTanuki_Run, 0.8 s loop: hops with the whole pot. 3_PotTanuki_Attack, 1.1 s: jumps and slams the big tail on the ground (marker TailImpact)."""
+2_PotTanuki_Run, 0.8 s loop: hops with the whole pot. 3_PotTanuki_Attack, 1.3 s: jumps and rolls forwards; the big tail comes over the top, slams the ground in front (marker TailImpact) and goes back."""
 FPS = 60
 KIT = r"C:\Users\ray83\Downloads\robloxgame\Steal_a_Legend\Blender\_Kit\animation_kit.py"
 exec(open(KIT, encoding="utf-8").read())
@@ -8,10 +8,10 @@ names = lambda *b: sorted(o.name for o in bpy.data.objects if o.name.startswith(
 BODY, SIDES = 'Anim_Corpo', (('R', -1), ('L', 1))
 TAIL = ['Tail_Base', 'Tail_01', 'Tail_02', 'Tail_03', 'Tail_04', 'Tail_05', 'Tail_Tip']
 LEAVES = ['Lid_Leaf', 'Leaf_01', 'Leaf_02', 'Leaf_03']
-MOVES = [BODY, 'Tanuki_UpperBody', 'Tanuki_Head', 'Tanuki_Ear_R', 'Tanuki_Ear_L', 'Lid_Hat', 'Tanuki_Paw_R', 'Tanuki_Paw_L', 'Bow_Center', 'Bow_Right', 'Bow_Left', 'Tanuki_Muzzle'] + LEAVES + TAIL
+MOVES = [BODY, 'Tanuki_UpperBody', 'Tanuki_Head', 'Tanuki_Ear_R', 'Tanuki_Ear_L', 'Lid_Hat', 'Tanuki_Paw_R', 'Tanuki_Paw_L', 'Bow_Center', 'Bow_Right', 'Bow_Left', 'Tanuki_Muzzle'] + LEAVES + TAIL[1:]
 DUST, SOIL = names('Dust_0', 'Dust_1'), names('Soil_')
 FX = DUST + SOIL + ['Dust_Ring', 'Shock_Ring', 'Ground_Crack']
-SCALED = ['Eyelids', 'Anim_Corpo'] + FX
+SCALED = ['Eyelids', 'Anim_Corpo', 'Tail_Base'] + FX
 clear_animations()
 joints(*(MOVES + SCALED))
 K = .0115
@@ -65,6 +65,7 @@ def idle0(t):
 
 def idle(t):
     p = idle0(t)
+    p.size('Tail_Base', 1)
     blink(p, 'Eyelids', t, (.30, 1.42, 1.62, 2.72), .11)
     hide(p, FX)
     return p
@@ -103,6 +104,7 @@ def hop0(t):
 
 def run(t):
     p = hop0(t)
+    p.size('Tail_Base', 1)
     p.size('Eyelids', 0)
     hide(p, FX)
     u = t % TF
@@ -118,58 +120,87 @@ def run(t):
     return p
 
 
-TA, OFF_, DOWN, HIT = 1.1, .24, .60, .60
+TA, OFF_, HIT, PUSH, DOWN = 1.3, .24, .62, .67, .95           # leaves the ground, tail blow, pushes off, lands
+MIDDLE = V((0, 0, 2.1))                                      # the pot turns round this point
+TURN_, LOW = 248, .30                                        # turn and height of the pot at the blow
+
+
+def spin(t):
+    """one whole turn forwards; it stops for a moment while the tail is on the ground"""
+    if t < HIT:
+        x = max(0, (t - OFF_) / (HIT - OFF_))
+        return TURN_ * x * x * (1.75 - .75 * x)
+    return track(t, (HIT, TURN_), (PUSH, TURN_ + 5), (DOWN - .02, 360))
+
+
+def height(t):
+    if t < HIT:
+        return air(t, OFF_, HIT, 80.) + LOW * max(0, (t - OFF_) / (HIT - OFF_))
+    if t < PUSH:
+        return LOW - .06 * sin(pi * (t - HIT) / (PUSH - HIT))
+    return air(t, PUSH, DOWN, 84.) + LOW * max(0, 1 - (t - PUSH) / (DOWN - PUSH))
 
 
 def attack0(t):
-    k = 1 - pulse(t, 0, .12, .92, TA)                        # the idle pose fades out and back in
+    """jumps and rolls forwards: the tail comes over the top, hits the ground in front and goes back behind with the rest of the turn"""
+    k = 1 - pulse(t, 0, .12, 1.10, TA)                       # the idle pose fades out and back in
     q0 = idle0(0)
     p = Pose()
-    h = air(t, OFF_, DOWN, 54.)
-    c = track(t, (0, 0), (.13, .10), (.20, .115), (.27, -.06), (.42, -.02), (.58, -.05), (.635, .155), (.70, .13), (.84, -.025), (.95, .008), (TA, 0))
-    lean = track(t, (0, .8 * sin(.6)), (.15, 9), (.22, 9), (.34, 12), (.46, 6), (.58, -11), (.64, -9), (.72, -7), (.90, 1.5), (TA, .8 * sin(.6)))
-    tilt(p, lean, 0, 1.5 * sin(-.5) * k, (0, 0, h), c)
-    p.add('Tanuki_UpperBody', track(t, (0, 0), (.16, 7), (.40, 5), (.60, -3), (.68, 3), (.9, 0)), -2.0 * sin(-.3) * k, 0, (0, 0, track(t, (0, 0), (.18, -.07), (.38, .06), (.58, .05), (.65, -.09), (.86, .02), (TA, 0))))
-    p.add('Tanuki_Head', track(t, (0, 1.6 * sin(-.4)), (.16, 3), (.40, -4), (.58, -2), (.66, 13), (.75, 9), (.92, -3), (TA, 1.6 * sin(-.4))), -2.6 * sin(-.4) * k, track(t, (0, 0), (.18, 9), (.45, 14), (.62, 5), (.9, 0)))
-    f = lambda x: track(x, (0, 0), (.14, .8), (.28, -1.4), (.46, .2), (.58, -.6), (.67, 2.2), (.76, -1.0), (.83, .4), (.89, 0))
+    c = track(t, (0, 0), (.13, .10), (.20, .115), (.28, -.06), (.45, -.03), (HIT, 0), (HIT + .02, .05), (.74, -.03), (.93, -.04), (.985, .14), (1.04, .12), (1.15, -.02), (1.23, .006), (TA, 0))
+    lean = track(t, (0, .8 * sin(.6)), (.15, -5), (.20, -5), (.28, 0), (.92, 0), (1.0, 5), (1.14, -1), (TA, .8 * sin(.6)))
+    # turned a little to the side in the air, so that the tail comes down right in front
+    tilt(p, lean, 0, 1.5 * sin(-.5) * k + 32 * pulse(t, .20, .46, .70, .95), (0, 0, height(t)), c)
+    r = rot(spin(t), 0, 0)
+    a = p[BODY][1] @ (MIDDLE - AT[BODY])
+    p.turn(BODY, r, a - r @ a + V((0, -.45 * pulse(t, OFF_, HIT, PUSH, DOWN), 0)))
+    p.add('Tanuki_UpperBody', track(t, (0, 0), (.16, -4), (.40, 6), (HIT, 4), (.80, 5), (.98, 5), (1.12, -1), (1.2, 0)), -2.0 * sin(-.3) * k, 0, (0, 0, track(t, (0, 0), (.18, -.07), (.40, -.02), (HIT, -.02), (.9, .03), (1.0, -.09), (1.14, .02), (TA, 0))))
+    p.add('Tanuki_Head', track(t, (0, 1.6 * sin(-.4)), (.16, -5), (.36, 7), (HIT, 9), (.80, 6), (.98, 11), (1.08, 5), (1.2, -2), (TA, 1.6 * sin(-.4))), -2.6 * sin(-.4) * k, 0)
+    f = lambda x: track(x, (0, 0), (.14, .8), (.28, -1.2), (.48, .3), (HIT, -.4), (HIT + .05, 1.6), (.76, -.8), (.90, .2), (.985, 1.8), (1.05, -.7), (1.10, 0))
     shake(p, lambda d: f(t - d) + (.45 * sin(-2 * WI * d) + .35 * sin(-WI * d)) * k, .9)
     for s, z in SIDES:
         p.add('Tanuki_Paw_' + s, 3 * f(t - .03) + 1.0 * sin(z) * k, 0, z * 1.5 * sin(-.6) * k)
-        p.add('Tanuki_Ear_' + s, track(t, (0, 0), (.2, -12), (.55, -10), (.68, 12), (.85, -3), (TA, 0)))
+        p.add('Tanuki_Ear_' + s, track(t, (0, 0), (.2, 8), (.5, -11), (HIT + .05, 9), (.8, -9), (1.0, 11), (1.14, -3), (TA, 0)))
     for i, n in enumerate(TAIL):
-        l = .012 * i
-        # up over the back, then down like a whip: the root leads and the tip closes the blow
-        a = track(t - l, (0, 0), (.16, 9), (.26, 13), (.44, 15), (.50, 12), (HIT - .072, STRIKE[i]), (.70, STRIKE[i]), (.86, STRIKE[i] * .45), (.98, 3), (1.028, 0))
+        l = .008 * i
+        # dragged behind by the turn, then ahead like a whip; it pushes the ground and goes home with the pot
+        a = track(t - l, (0, 0), (.15, 6), (.22, 7), (.34, -5), (.49, STRIKE[i] - 5), (HIT - .05, STRIKE[i]), (PUSH + .01, STRIKE[i]), (.76, 5), (.93, 5), (1.02, -5), (1.13, 1.5), (1.25, 0))
         lz = track(t - l, (0, 0), (.3, -LEAN[i]), (HIT - .07, -LEAN[i] * .4), (.72, -LEAN[i] * .4), (1.0, 0))
         r = q0[n][1]
         p.turn(n, rot(a, 0, lz) @ ID.lerp(r, k).to_quaternion().to_matrix() if 0 < k < 1 else rot(a, 0, lz) @ (r if k == 1 else ID))
+    p.size('Tail_Base', stretch(t))
     return p
 
 
-STRIKE = [-26, -16, -13, -10, -8, -6, -4]
+def stretch(t):
+    """the tail grows a little in the air, to reach the ground in front"""
+    return 1 + .32 * pulse(t, .34, HIT - .06, PUSH, .80)
+
+
+STRIKE = [-20, -11, -8, -5, -3, -1, 1]
 LEAN = [6, 6, 5, 5, 4, 3, 3]
 
 
 def tail_low(p):
     """lowest point of the tail in this pose, and where it is"""
-    s = p[BODY][2]
-    best = None
+    b, best = p.world('Tail_Base')[0], None
     for n in TAIL[2:]:
         o = O[n]
         c, q = p.world(n)
         for v in o.data.vertices:
-            x = c + q @ v.co
+            x = b + (c + q @ v.co - b) * p['Tail_Base'][2]
             if best is None or x.z < best.z:
                 best = x
     return best
 
 
-HOLD = tail_low(attack0(HIT + .03))
+HOLD = tail_low(attack0(HIT + .02))
 TI_ = V((HOLD.x, HOLD.y, 0))                                 # TailImpactOrigin
 
 
 def attack(t):
     p = attack0(t)
+    if HIT <= t < DOWN:                                      # the pot leans on the tail and is pushed up by it
+        p.add(BODY, 0, 0, 0, (0, 0, max(0, -tail_low(p).z, .74 * pulse(t, PUSH - .02, .725, .735, DOWN - .01))))
     p.size('Eyelids', .0)
     hide(p, FX)
     x = t - HIT
@@ -191,24 +222,25 @@ def attack(t):
 
 # lets the tail reach the ground: the strike is turned until its lowest point is at z = 0
 def reach():
-    lo, hi = -14., 14.
+    lo, hi = -14., 22.
     base = STRIKE[:]
     for _ in range(18):
         m = (lo + hi) / 2
         STRIKE[:] = [b + m for b in base]
-        if tail_low(attack0(HIT + .03)).z > .0:
-            hi = m
-        else:
+        if tail_low(attack0(HIT + .02)).z > .0:
             lo = m
+        else:
+            hi = m
     return round(m, 2)
 
 
 TURN = reach()
-HOLD = tail_low(attack0(HIT + .03))
+HOLD = tail_low(attack0(HIT + .02))
 TI_ = V((HOLD.x, HOLD.y, 0))
 result = make_actions('Tanuki', [('1_PotTanuki_Idle', idle, TI, True), ('2_PotTanuki_Run', run, TF, True), ('3_PotTanuki_Attack', attack, TA, False)], MOVES, SCALED)
 bpy.data.actions['3_PotTanuki_Attack'].pose_markers.new('TailImpact').frame = 1 + round(HIT * FPS)
 result['ground'] = [ground(['Pot_Body'], a, s) for a, s in (('1_PotTanuki_Idle', 6), ('2_PotTanuki_Run', 1), ('3_PotTanuki_Attack', 1))]
 result['tail'] = [ground(TAIL, a, s) for a, s in (('1_PotTanuki_Idle', 6), ('2_PotTanuki_Run', 1), ('3_PotTanuki_Attack', 1))]
+result['flight'] = ground([o.name for o in O if o.type == 'MESH' and o.name not in FX], '3_PotTanuki_Attack', 1)
 result['impact'] = (TURN, [round(x, 2) for x in HOLD])
 usar('1_PotTanuki_Idle')

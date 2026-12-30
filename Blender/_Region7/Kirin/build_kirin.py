@@ -150,11 +150,57 @@ tube(MT, Curve([P(0, 742, 296), P(0, 722, 302.5), P(0, 702, 305)], UP, 5), px((0
 for s in (-1, 1):
     spike(JW, P(s * 7, 702, 307), P(s * 7, 700, 300), 2 * K, 2 * K, F, ('white', 3))
 EY, LD = Part('Eyes', 'Kirin_Head', HD.origin, 'Head'), Part('Eyelids', 'Kirin_Head', HD.origin, 'Head')
+# the eye as drawn in the side view (sx, gy): the outer corner rises and the lids cut the iris
+PAINT = (704, 290), (706, 282), (712, 275), (720, 270.5), (730, 267), (741, 262.5), (738.5, 271), (735, 278), (729, 283.5), (720, 285.5), (712, 287)
+LASH = (705.5, 288.5), (708, 281), (713, 275), (720, 271.2), (729, 268.3), (738, 265), (731.5, 271.5), (728.8, 277), (725.2, 281), (721, 283.6), (714.5, 285.3)
+BALL = (709.8, 284.4), (711.8, 279.8), (715.6, 275.8), (721, 273.2), (730, 270.8), (728.4, 276), (725, 280.2), (720.9, 283), (714.8, 284.7)
+SHUT = (706, 288.2, .5), (711, 286, 1.0), (716, 284.2, 1.2), (721.5, 281.6, 1.2), (726.5, 277.6, 1.1), (731, 272, .8), (736, 266.6, .3)   # line of the closed eye: point, half height
+EYE, GROW = (717, 274), .90
+
+
+def flat(pts):
+    return [((x - EYE[0]) * 1.2 * GROW * K, (EYE[1] - y) * GROW * K) for x, y in pts]
+
+
+def clip(pts, zone):
+    """the part of an outline inside a convex zone"""
+    m = V((sum(p[0] for p in zone), sum(p[1] for p in zone))) / len(zone)
+    for k, a in enumerate(zone):
+        b = zone[(k + 1) % len(zone)]
+        side_ = lambda p: (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+        o = 1 if side_(m) > 0 else -1
+        out = []
+        for i, p in enumerate(pts):
+            q = pts[(i + 1) % len(pts)]
+            e, g = side_(p) * o, side_(q) * o
+            if e >= 0:
+                out.append(p)
+            if (e >= 0) != (g >= 0):
+                x = e / (e - g)
+                out.append((p[0] + (q[0] - p[0]) * x, p[1] + (q[1] - p[1]) * x))
+        pts = out
+    return pts
+
+
+def round_(x, y, rx, ry, n=14):
+    return clip([(a + cos(2 * pi * k / n) * rx * GROW * K, b + sin(2 * pi * k / n) * ry * GROW * K) for a, b in flat([(x, y)]) for k in range(n)], flat(BALL))
+
+
 for s, side in SIDES:
-    d = V((s * .80, -.60, .10)).normalized()
-    c, _ = ray(HD, P(s * 22, 718, 278) + d * 2, -d)
-    eye(EY, LD, c, d, (9.5 * K, 5.0 * K), s, .55, [(1.45, ('red', 1), 0, 0), (1.12, ('ink', 0), 0, 0), (1, ('eye', 3), 0, 0), (1, ('eye', 1), -s * .01, 0, (4.8 * K, 5.0 * K)), (1, ('eye', 2), -s * .01, -.018, (3.4 * K, 2.8 * K)), (1, ('eye', 0), -s * .01, .006, (2.2 * K, 2.8 * K)), (1, ('eye', 3), -s * .01 - .022, .028, (1.3 * K, 1.3 * K))], ('red', 2), back=.12, lift=.03)
-    feather(HD, P(s * 24, 728, 276), P(s * 31, 748, 260), 5 * K, 4 * K, (s, -.3, .1), RED)
+    d = V((s * .87, -.47, .13)).normalized()
+    c, _ = ray(HD, P(s * 22, EYE[0], EYE[1] - 1.5) + d * 2, -d)
+    put = lambda part, pts, z, col, back=.02: flatdisc(part, c, d, [(x * s, y) for x, y in pts][::s], z, back, col)
+    put(EY, flat(PAINT), .030, ('red', 1), .14)
+    put(EY, flat(LASH), .038, ('ink', 0))
+    put(EY, flat(BALL), .046, ('eye', 3))
+    put(EY, round_(718.6, 278.3, 6.3, 6.3), .053, ('eye', 0))
+    put(EY, round_(718.6, 278.5, 5.5, 5.5), .060, ('eye', 1))
+    put(EY, round_(718.6, 281.4, 3.9, 2.6), .067, ('eye', 2))
+    put(EY, round_(718.6, 278.0, 2.4, 3.0), .074, ('ink', 0))
+    put(EY, round_(716.4, 276.6, 1.4, 1.4, 8), .081, ('eye', 3))
+    put(LD, flat(LASH), .090, ('red', 2))
+    for (x0, y0, a0), (x1, y1, a1) in zip(SHUT, SHUT[1:]):
+        put(LD, flat([(x0, y0 + a0), (x1, y1 + a1), (x1, y1 - a1), (x0, y0 - a0)]), .098, ('ink', 0))
     E = Part('Ear_' + side, 'Kirin_Head', P(s * 26, 764, 262), 'Head')
     a, b = P(s * 24, 762, 268), P(s * 62, 800, 236)
     feather(E, a, b, 13 * K, 6 * K, (s * .5, -1, .1), WHITE, bend=-.08, shape=((0, .55), (.3, 1), (.6, .85), (.85, .4)))
