@@ -26,6 +26,9 @@ local EFFECTS: { [string]: any } = {
 	AntlerCharge = require(AttackEffects:WaitForChild("AntlerCharge")),
 	EarthStomp = require(AttackEffects:WaitForChild("EarthStomp")),
 	TalonRake = require(AttackEffects:WaitForChild("TalonRake")),
+	HoundClaws = require(AttackEffects:WaitForChild("HoundClaws")),
+	TripleBite = require(AttackEffects:WaitForChild("TripleBite")),
+	CompanionBite = require(AttackEffects:WaitForChild("CompanionBite")),
 }
 
 local BLEND_SECONDS = 0.2

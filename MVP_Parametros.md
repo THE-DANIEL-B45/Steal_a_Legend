@@ -839,6 +839,15 @@ Trilha de setinhas (`TutorialTrailConfig`), pedida pelo dono em 29/12/2026. Medi
 | Altura do voo da Harpia (`flyHeight`) | 1 stud, mais a da animação | [TESTAR] |
 | Aura da Harpia (`particles`) | 14 chamas roxas e 7 faíscas por segundo | Arquivo da artista, feito com partículas [TESTAR] |
 | Ataque da Harpia (`TalonRake`) | 3 riscos por pé, aos 0,27 s e 0,4 s | Tempo e lugar do arquivo da artista |
+| Modelo do Cérbero | asset 110086780934416, textura 75748860177947 | Enviado em 30/12/2026 |
+| Tamanho do Cérbero | 1 stud por unidade do Blender, 5 de altura e 6 de comprimento, com a cauda | [TESTAR] |
+| Ataque do Cérbero (`HoundClaws`) | 3 riscos vermelhos por pata, aos 0,31 s e 0,45 s | Tempo do arquivo da artista; os riscos são [TESTAR] |
+| Modelo da Hidra | asset 127380374075494, textura 116298560789642 | Enviado em 30/12/2026 |
+| Tamanho da Hidra | 0,75 stud por unidade do Blender, 5,5 de altura e 7 de comprimento, com a cauda | [TESTAR] |
+| Ataque da Hidra (`TripleBite`) | 3 mordidas com jato azul, aos 0,23 s, 0,48 s e 0,75 s | A animação de 1,3 s toca em 1 s, o tempo de um golpe; o jato é [TESTAR] |
+| Modelo da Medusa | asset 70370597090171, textura 108498622332496 | Enviado em 30/12/2026 |
+| Tamanho da Medusa | 0,85 stud por unidade do Blender, 5,7 de altura | [TESTAR] |
+| Ataque da Medusa (`CompanionBite`) | A cobra dos braços morde aos 0,33 s, com veneno verde | Tempo do arquivo da artista; o veneno é [TESTAR] |
 | Modelo do Cervo Celestial (`Moonveil_Stag`) | asset 120979958337099, textura 76908177794964 | Enviado em 28/12/2026 |
 | Tamanho do Cervo Celestial | 2,1 studs por unidade do Blender, 6,3 de altura com os chifres; 1,75x nas cenas | [TESTAR] |
 | Ataque do Cervo Celestial (`AntlerCharge`) | Anel verde e folhas aos 0,29 s | [TESTAR] |
@@ -855,7 +864,7 @@ Trilha de setinhas (`TutorialTrailConfig`), pedida pelo dono em 29/12/2026. Medi
 | Passada do Minotauro (`GuardianView`) | Ritmo da artista a 24 studs/s correndo e a 30 na investida, de 0,8x a 1,7x | [TESTAR] |
 | Preparo da investida do Minotauro | A animação de 1,83 s toca em 1 s, o tempo do aviso (`warningSeconds`) | O aviso não mudou |
 | Chifrada do Minotauro (`HornGore`) e poeira dos cascos | Anel laranja e poeira na ponta dos chifres; poeira na investida e ao raspar o chão | [TESTAR] Os efeitos são nossos |
-| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8; Cervo Celestial 1,4; Sátiro e Quimera 0,9; Harpia 0,4 | [TESTAR] Para o golpe não sair dentro do caixote |
+| Distância extra ao atacar (`attackGap`) | Centauro 0,8; Basilisco 3; Mantícora e Grifo 2,4; Pégaso 1,5; Unicórnio 0,8; Cervo Celestial 1,4; Sátiro e Quimera 0,9; Harpia 0,4; Cérbero 1,6; Hidra 2,8; Medusa 0,8 | [TESTAR] Para o golpe não sair dentro do caixote |
 | Transparência das asas | 0,1 | Arquivo da artista |
 | Cor e brilho do modificador na textura (`ModifierLookConfig`) | `textureTint`, `glowColor` e `glowStrength` | [TESTAR] |
 

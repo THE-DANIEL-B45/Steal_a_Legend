@@ -461,6 +461,15 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [ ] [Você] O tamanho das três, a aura da Harpia e o pisão do Sátiro.
 - [ ] [Você] A fluidez no celular com várias Harpias na base (20 mil triângulos cada).
 
+## Cérbero, Hidra e Medusa da artista (30/12/2026)
+- [x] [Claude] Os três no slot, na barra de itens e no Índice; a Medusa também no pedestal.
+- [x] [Claude] Poses de cada animação: bocas fechadas sem a língua aparecer, pálpebras, corrida e voo.
+- [x] [Claude] Golpe dos três na frente de um caixote da região 2; o Cérbero também tirando vida dele.
+- [x] [Claude] Modelos antigos de blocos da região 2 retirados.
+- [ ] [Você] O tamanho dos três e o efeito de cada ataque.
+- [ ] [Você] A Hidra andando: voa baixo e pousa ao parar.
+- [ ] [Você] A fluidez no celular com Medusas na base (132 peças cada, a mais pesada até agora).
+
 ## Loja nova, rastros, polir e festa (28/12/2026)
 - [x] [Claude] Cada pacote entrega o que promete; o Pacote da Região vai da região mais distante para a primeira.
 - [x] [Claude] Festa do Servidor: banner, confete, foto, nome e tempo na tela; soma com o 2x pessoal (3x).

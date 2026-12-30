@@ -1,5 +1,6 @@
 --!strict
 -- Chutes da harpia: três riscos claros para cada pé, primeiro o direito e depois o esquerdo.
+-- As patadas do cérbero usam os mesmos riscos, com outros `Look`.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local CreatureRig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CreatureRig"))
@@ -25,13 +26,15 @@ export type Effect = { ClawSlash.Effect }
 
 local TalonRake = {}
 
-function TalonRake.create(): Effect
-	return { ClawSlash.create(LOOKS[1]), ClawSlash.create(LOOKS[2]) }
+function TalonRake.create(custom: { ClawSlash.Look }?): Effect
+	local looks = custom or LOOKS
+	return { ClawSlash.create(looks[1]), ClawSlash.create(looks[2]) }
 end
 
-function TalonRake.update(effect: Effect, rig: CreatureRig.Rig, model: Model, time: number)
+function TalonRake.update(effect: Effect, rig: CreatureRig.Rig, model: Model, time: number, custom: { ClawSlash.Look }?)
+	local looks = custom or LOOKS
 	for index, slash in effect do
-		ClawSlash.update(slash, rig, model, time, LOOKS[index])
+		ClawSlash.update(slash, rig, model, time, looks[index])
 	end
 end
 

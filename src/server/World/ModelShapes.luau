@@ -202,130 +202,6 @@ local creatures: { [string]: Shape } = {
 		},
 	},
 
-	satiro = {
-		palette = {
-			body = rgb(215, 155, 110),
-			skin = rgb(215, 155, 110),
-			legs = rgb(100, 65, 40),
-			horns = rgb(235, 225, 200),
-			flute = rgb(200, 170, 60),
-		},
-		groups = {
-			BIPED,
-			ARMS,
-			{
-				{ size = v3(1.2, 0.6, 0.9), at = v3(0, 1.6, 0), color = "legs" },
-				{ size = v3(0.4, 0.5, 0.2), at = v3(0, 2.95, -0.45), color = "legs" },
-				{ size = v3(0.25, 0.8, 0.25), at = v3(0.35, 4.2, 0), angles = v3(0, 0, -20), mirror = true, color = "horns" },
-				{ size = v3(1.4, 0.25, 0.25), at = v3(0.5, 2.7, -0.6), color = "flute" },
-			},
-		},
-	},
-	harpia = {
-		palette = {
-			body = rgb(130, 70, 150),
-			skin = rgb(240, 200, 170),
-			legs = rgb(240, 180, 50),
-			wings = rgb(90, 45, 115),
-			hair = rgb(60, 30, 80),
-		},
-		groups = {
-			BIPED,
-			{
-				{ size = v3(1.7, 1.6, 0.25), at = v3(1.4, 2.7, 0.1), angles = v3(0, 0, 15), mirror = true, color = "wings" },
-				{ size = v3(1.1, 0.8, 0.6), at = v3(0, 3.7, 0.35), color = "hair" },
-				{ size = v3(0.5, 0.2, 0.9), at = v3(0.3, 0.1, -0.3), mirror = true, color = "legs" },
-				{ size = v3(0.9, 0.2, 1.2), at = v3(0, 1.8, 0.8), color = "wings" },
-			},
-		},
-	},
-	cerbero = {
-		palette = {
-			body = rgb(60, 55, 65),
-			legs = rgb(45, 40, 50),
-			snout = rgb(130, 90, 70),
-			eyes = rgb(255, 70, 30),
-		},
-		groups = {
-			QUADRUPED,
-			{
-				{ size = v3(0.9, 0.9, 1), at = v3(0, 3.3, -1.4), color = "body" },
-				{ size = v3(0.5, 0.4, 0.5), at = v3(0, 3.1, -2.1), color = "snout" },
-				{ size = v3(0.2, 0.2, 0.1), at = v3(0.25, 3.5, -1.92), mirror = true, color = "eyes" },
-				{ size = v3(0.9, 0.9, 1), at = v3(1.05, 2.8, -1.2), mirror = true, color = "body" },
-				{ size = v3(0.5, 0.4, 0.5), at = v3(1.05, 2.6, -1.9), mirror = true, color = "snout" },
-				{ size = v3(0.5, 0.2, 0.1), at = v3(1.05, 3, -1.72), mirror = true, color = "eyes" },
-				{ size = v3(0.2, 0.4, 0.2), at = v3(0.3, 3.9, -1.2), mirror = true, color = "body" },
-				{ size = v3(0.25, 1, 0.25), at = v3(0, 2.8, 1.8), angles = v3(20, 0, 0), color = "body" },
-			},
-		},
-	},
-	quimera = {
-		palette = {
-			body = rgb(230, 140, 50),
-			legs = rgb(205, 115, 40),
-			mane = rgb(140, 50, 30),
-			goat = rgb(235, 230, 220),
-			horns = rgb(90, 80, 75),
-			snake = rgb(70, 170, 70),
-		},
-		groups = {
-			QUADRUPED,
-			{
-				{ size = v3(1.9, 1.9, 0.6), at = v3(0, 2.8, -1.2), color = "mane" },
-				{ size = v3(1.1, 1.1, 0.9), at = v3(0, 2.8, -1.9), color = "body" },
-				{ size = v3(0.5, 1.2, 0.5), at = v3(0, 3.2, 0.4), color = "goat" },
-				{ size = v3(0.6, 0.6, 1), at = v3(0, 4, 0.2), color = "goat" },
-				{ size = v3(0.2, 0.7, 0.2), at = v3(0.2, 4.6, 0.5), angles = v3(20, 0, 0), mirror = true, color = "horns" },
-				{ size = v3(0.3, 1.7, 0.3), at = v3(0, 2.9, 1.85), color = "snake" },
-				{ size = v3(0.5, 0.4, 0.8), at = v3(0, 3.9, 1.7), color = "snake" },
-			},
-		},
-	},
-	medusa = {
-		palette = {
-			scales = rgb(40, 120, 90),
-			skin = rgb(165, 205, 140),
-			dress = rgb(235, 190, 70),
-			snakes = rgb(130, 230, 60),
-			eyes = rgb(230, 40, 90),
-		},
-		groups = {
-			COIL,
-			{
-				{ size = v3(1.1, 1.7, 0.7), at = v3(0, 2.3, 0.3), color = "dress" },
-				{ size = v3(0.35, 1.4, 0.35), at = v3(0.75, 2.4, 0.2), mirror = true, color = "skin" },
-				{ shape = "Sphere", size = v3(1.1, 1.2, 1.1), at = v3(0, 3.7, 0.3), color = "skin" },
-				{ size = v3(0.2, 0.2, 0.15), at = v3(0.22, 3.8, -0.22), mirror = true, color = "eyes" },
-				{ size = v3(0.2, 1, 0.2), at = v3(0.25, 4.5, 0.3), angles = v3(0, 0, -15), mirror = true, color = "snakes" },
-				{ size = v3(0.2, 1, 0.2), at = v3(0.75, 4.1, 0.3), angles = v3(0, 0, -60), mirror = true, color = "snakes" },
-				{ size = v3(0.2, 1, 0.2), at = v3(0.75, 3.4, 0.4), angles = v3(0, 0, -115), mirror = true, color = "snakes" },
-			},
-		},
-	},
-	hidra = {
-		palette = {
-			body = rgb(30, 140, 160),
-			belly = rgb(150, 220, 210),
-			heads = rgb(20, 100, 130),
-			eyes = rgb(255, 230, 60),
-		},
-		groups = {
-			{
-				{ size = v3(2.2, 1.4, 2.4), at = v3(0, 1.4, 0.6), color = "body" },
-				{ size = v3(1.6, 1, 0.1), at = v3(0, 1.4, -0.62), color = "belly" },
-				{ size = v3(0.7, 0.9, 0.8), at = v3(1, 0.45, -0.2), mirror = true, color = "body" },
-				{ size = v3(0.7, 0.9, 0.8), at = v3(1, 0.45, 1.4), mirror = true, color = "body" },
-				{ size = v3(0.5, 2.6, 0.5), at = v3(0, 3.3, 0), color = "body" },
-				{ size = v3(0.8, 0.7, 1.3), at = v3(0, 4.8, -0.4), color = "heads" },
-				{ size = v3(0.5, 0.2, 0.1), at = v3(0, 4.95, -1.07), color = "eyes" },
-				{ size = v3(0.5, 2.2, 0.5), at = v3(1.1, 2.9, -0.3), angles = v3(0, 0, -25), mirror = true, color = "body" },
-				{ size = v3(0.8, 0.7, 1.3), at = v3(1.6, 4, -0.8), mirror = true, color = "heads" },
-				{ size = v3(0.5, 0.2, 0.1), at = v3(1.6, 4.15, -1.47), mirror = true, color = "eyes" },
-			},
-		},
-	},
-
 	salamandra = {
 		palette = {
 			body = rgb(235, 95, 40),
@@ -1336,6 +1212,12 @@ local guardians: { GuardianShape } = {
 	},
 }
 
+-- Estátua cinza, no lugar de uma criatura da artista que não carregou e não tem mais modelo de blocos.
+local missing: Shape = {
+	palette = { body = rgb(150, 150, 155), legs = rgb(130, 130, 135), skin = rgb(165, 165, 170) },
+	groups = { BIPED, ARMS },
+}
+
 -- Medusa Colossal, o chefe. Outra silhueta e outras cores que a criatura Medusa: roxa, de armadura e coroa.
 local boss = {
 	height = 10,
@@ -1388,4 +1270,5 @@ return table.freeze({
 	boss = boss,
 	creatures = creatures,
 	guardians = guardians,
+	missing = missing,
 })
