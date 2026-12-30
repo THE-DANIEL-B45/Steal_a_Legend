@@ -1,0 +1,362 @@
+# FROST WYRM — COMPLETE ANIMATION BUILDER
+## CRYSTALLINE ICE DRAGON — BLENDER
+
+### GOAL
+
+Using the existing rigged FROST WYRM model, create THREE complete animations in one Blender project.
+
+All animations must use the same dragon, armature, geometry, materials and crystalline wings.
+
+The creature must maintain its dark-blue body, luminous cyan eyes, crystalline wings, ice teeth and dorsal crystals.
+
+The primary movement animation is FLIGHT.
+
+The primary attack is a powerful ICE BREATH emitted directly from the mouth.
+
+Create all three animations in one production task.
+
+---
+
+# ANIMATION 01 — IDLE
+
+**ANIMATION NAME:** FrostWyrm_Idle
+
+**LOOP:** YES — seamless infinite loop.
+
+### PURPOSE
+
+The dragon remains seated in a resting position with both enormous crystalline wings folded against its body.
+
+It should look like an ancient creature resting while constantly radiating freezing energy.
+
+### INITIAL POSE
+
+- Body resting in a seated quadrupedal position.
+- Front legs supporting the upper body.
+- Rear legs folded underneath.
+- Wings folded against the back and sides.
+- Tail resting on the ground with its crystalline tip visible.
+- Head held upright.
+- Eyes glowing cyan.
+
+### MOVEMENT SEQUENCE
+
+1. The chest and neck perform slow breathing movements.
+
+2. The head slowly turns toward the left.
+
+3. The head returns to the center and looks toward the right.
+
+4. The head returns to its neutral position.
+
+5. The dragon occasionally moves its ears and makes subtle head adjustments.
+
+6. After a short period, the dragon performs a special wing movement:
+   - Both wings begin opening slightly.
+   - The crystalline structures extend outward.
+   - The wings make a brief controlled shake.
+   - A few ice fragments break away and fall.
+   - The wings slowly fold back against the body.
+
+7. The dragon returns to its original resting posture.
+
+8. The tail makes subtle movements.
+
+### ICE BREATH EFFECT
+
+The dragon continuously exhales a small amount of cold mist.
+
+The breath should emerge naturally from the mouth.
+
+Create:
+- Small white-blue vapor clouds.
+- Subtle cyan particles.
+- Occasional tiny ice crystals.
+- Short-lived cold mist.
+
+The effect should be subtle during idle, not a full attack.
+
+### FALLING CRYSTALS
+
+Small crystal fragments continuously detach from:
+- Back spikes.
+- Shoulder crystals.
+- Wing edges.
+- Tail formations.
+
+The fragments fall downward and disappear after a short lifetime.
+
+The main body geometry must never be permanently damaged.
+
+### LOOP REQUIREMENTS
+
+The animation must return to the exact initial resting pose.
+
+The special wing movement must fit naturally within the looping animation.
+
+Avoid abrupt transitions.
+
+---
+
+# ANIMATION 02 — FLIGHT
+
+**ANIMATION NAME:** FrostWyrm_Fly
+
+**LOOP:** YES — seamless infinite loop.
+
+### PURPOSE
+
+The dragon performs a continuous natural flight animation.
+
+This is the primary movement animation.
+
+The dragon must never run or walk during this animation.
+
+### FLIGHT POSITION
+
+- Body positioned horizontally.
+- Head facing forward.
+- Neck slightly extended.
+- Front legs partially folded.
+- Rear legs naturally extended backward or slightly folded.
+- Tail extending behind the body.
+- Both wings actively flapping.
+
+### WING MOVEMENT
+
+The crystalline wings must perform powerful, coordinated flight cycles.
+
+Each wing should:
+- Raise during the recovery phase.
+- Extend fully.
+- Sweep downward with force.
+- Return upward smoothly.
+
+The movement must resemble a powerful dragon flying through cold air.
+
+The wings must preserve their rigid crystalline structure.
+
+Do not deform the crystal panels like fabric.
+
+Animate the wing joints and structural supports.
+
+Both wings must move symmetrically, with subtle natural differences.
+
+### BODY AND TAIL MOVEMENT
+
+The torso should move slightly with every wingbeat.
+
+The neck remains extended.
+
+The head remains stable and looks forward.
+
+The tail performs subtle horizontal and vertical corrections.
+
+The legs remain tucked into a natural flying position.
+
+### ICE TRAIL
+
+During flight, generate a continuous magical icy trail behind the dragon.
+
+Include:
+- Small floating ice crystals.
+- Tiny cyan particles.
+- White-blue frost fragments.
+- Occasional larger crystal shards.
+- Subtle cold vapor.
+- A faint luminous blue trail.
+
+The trail should follow the dragon's movement and gradually disappear.
+
+### FALLING CRYSTALS
+
+Small fragments should occasionally detach from the dorsal crystals and wing edges.
+
+They must fall backward and downward relative to the flight direction.
+
+Do not remove the main crystals from the dragon.
+
+### LOOP REQUIREMENTS
+
+The flight animation must be seamless.
+
+The wings must return to their initial positions at the end of each cycle.
+
+The body and tail must maintain continuous movement.
+
+The animation must support infinite playback in Roblox.
+
+---
+
+# ANIMATION 03 — ICE BREATH ATTACK
+
+**ANIMATION NAME:** FrostWyrm_Attack
+
+**LOOP:** NO.
+
+**MAXIMUM DURATION:** 0.75 SECONDS.
+
+### PURPOSE
+
+The dragon remains in flight and performs a powerful freezing breath attack.
+
+IMPORTANT: THE DRAGON MUST CONTINUE FLYING THROUGHOUT THE ENTIRE ATTACK.
+
+Do not land.
+
+Do not stop the flight animation.
+
+Do not perform a melee attack.
+
+The attack is exclusively a powerful ice breath emitted from the mouth.
+
+### MOVEMENT SEQUENCE
+
+**PHASE 1 — MOUTH OPENING**
+
+The dragon continues its flight cycle.
+
+The head moves slightly forward.
+
+The jaw opens rapidly.
+
+The neck extends slightly.
+
+A bright cyan glow begins forming inside the mouth.
+
+The eyes become more luminous.
+
+**PHASE 2 — ICE BREATH**
+
+The dragon releases a concentrated stream of freezing energy.
+
+The breath must emerge directly from the mouth attachment.
+
+Create a powerful forward-directed icy blast.
+
+The effect should include:
+- Dense white-blue frost vapor.
+- Bright cyan energy particles.
+- Small sharp ice crystals.
+- Larger crystalline fragments.
+- A concentrated frozen beam or cone.
+- A subtle glowing blue core.
+
+The attack should travel forward in the direction the dragon is facing.
+
+The effect must be visually strong but must not obscure the dragon completely.
+
+**PHASE 3 — RELEASE**
+
+The icy breath stops.
+
+A few remaining ice particles continue traveling forward.
+
+The jaw begins closing.
+
+The cyan glow inside the mouth fades.
+
+**PHASE 4 — RECOVERY**
+
+The mouth closes completely.
+
+The head returns to its normal flying position.
+
+The dragon continues its regular wing-flapping cycle.
+
+The transition back to the flight animation must be seamless.
+
+### TIMING
+
+The entire attack must never exceed 0.75 seconds.
+
+Use the following timing:
+
+- Mouth opening: 0.10 seconds.
+- Ice breath emission: 0.35 seconds.
+- Mouth closing: 0.10 seconds.
+- Recovery: 0.20 seconds.
+
+TOTAL: 0.75 SECONDS.
+
+The attack should feel instantaneous, powerful and magical.
+
+Do not introduce a long charging animation.
+
+---
+
+# GLOBAL ANIMATION REQUIREMENTS
+
+### WING CONSISTENCY
+
+Both wings must preserve their crystalline appearance.
+
+The wing geometry must not bend unnaturally.
+
+Use rigid articulated sections and controlled pivots.
+
+The wings must work correctly during:
+- Idle wing opening.
+- Idle wing shaking.
+- Continuous flight.
+- Flight attack.
+
+### ICE EFFECT SYSTEM
+
+Prepare reusable particle assets for:
+- Falling ice crystals.
+- Tiny floating fragments.
+- Large ice shards.
+- Cold mist.
+- Ice breath.
+- Flight trail.
+- Cyan magical particles.
+
+All effects must be independent from the main skeletal animation.
+
+### ROBLOX IMPLEMENTATION
+
+Prepare the animations for Roblox Studio.
+
+The ice breath should be implemented using the mouth attachment:
+
+IceBreath_Attachment
+
+Provide instructions for:
+- ParticleEmitter configuration.
+- Beam or cone-style breath effect.
+- Crystal fragment emission.
+- Frost vapor.
+- Cyan glow.
+- Flight trail.
+
+The breath attack must be synchronized with the jaw opening and closing.
+
+The particle effect must be activated only during the attack window.
+
+Do not assume Blender particle systems automatically transfer into Roblox.
+
+### FINAL OUTPUT
+
+Create all three animations in the same Blender project.
+
+Export:
+
+1. FrostWyrm_Idle — looping.
+2. FrostWyrm_Fly — looping.
+3. FrostWyrm_Attack — non-looping, maximum 0.75 seconds.
+
+All animations must use the same armature.
+
+Provide animation previews and Roblox implementation instructions.
+
+Verify:
+- Both wings articulate correctly.
+- The dragon remains airborne during flight.
+- The dragon continues flying during the attack.
+- The mouth opens correctly.
+- The ice breath emerges from the correct position.
+- The animations transition correctly.
+- The loops are seamless.
+
+Do not claim successful exports or tests unless they were actually performed.

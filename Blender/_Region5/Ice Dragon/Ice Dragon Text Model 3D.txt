@@ -1,0 +1,340 @@
+# BLENDER CREATURE BUILDER — FROST WYRM
+## CRYSTALLINE ICE DRAGON — ROBLOX LOW-POLY
+
+### GOAL
+
+Rebuild FROST WYRM using the attached character reference and model sheet.
+
+Create a complete, optimized, rigged and animation-ready 3D ice dragon for a Roblox fantasy simulator.
+
+Preserve its dark sapphire-blue body, luminous cyan eyes, crystalline wings, frozen teeth, dorsal ice crystals and long icy tail.
+
+The creature must have exactly four legs, two wings, one head and one tail.
+
+### 1. BODY ANATOMY
+
+Create a quadrupedal dragon with:
+- Powerful muscular torso.
+- Broad chest.
+- Strong shoulders.
+- Defined hindquarters.
+- Long flexible neck.
+- Large dragon head.
+- Four articulated legs.
+- Long segmented tail.
+- Two large articulated wings.
+
+Use separate geometry for major articulated body sections.
+
+The silhouette should resemble the reference: an elegant but intimidating ice dragon with a slightly serpentine posture.
+
+### 2. BODY MATERIALS
+
+Create these materials:
+
+- Frostwyrm_DarkBody
+- Frostwyrm_BlueArmor
+- Frostwyrm_IceScales
+- Frostwyrm_LightCrystal
+- Frostwyrm_CyanCrystal
+- Frostwyrm_DeepCrystal
+- Frostwyrm_EyeEmission
+- Frostwyrm_ToothIce
+- Frostwyrm_ClawIce
+- Frostwyrm_BreathEffect
+
+Color palette:
+- #102C55
+- #174B83
+- #246EAD
+- #62B8E8
+- #19DFFF
+- #E9FAFF
+- #BDEEFF
+- #00E9FF
+
+The primary body must remain predominantly dark blue.
+
+Use lighter colors for the crystals, teeth and wing surfaces.
+
+### 3. HEAD AND JAW
+
+Create a detailed angular dragon head.
+
+Include:
+- Elongated snout.
+- Two main horns.
+- Smaller facial horns.
+- Sharp cheek plates.
+- Glowing cyan eyes.
+- Frozen teeth.
+- Lower jaw.
+- Upper jaw.
+
+The mouth must open widely enough for the ice-breath animation.
+
+Create separate upper and lower jaw geometry.
+
+The teeth must be individual translucent crystalline ice pieces.
+
+Create a clean jaw pivot for animation.
+
+Add a dedicated attachment point:
+
+IceBreath_Attachment
+
+Position it inside the mouth, slightly behind the front teeth, oriented toward the dragon's forward direction.
+
+This attachment will be used for the ice-breath particle system in Roblox.
+
+### 4. CRYSTALLINE WINGS
+
+The wings are the most important structural feature.
+
+Both wings must be made of solid crystalline ice geometry.
+
+Do not use ordinary fabric, skin or feather membranes.
+
+Build each wing using:
+- Strong dark-blue structural supports.
+- Articulated wing bones.
+- Large icy-white crystal panels.
+- Cyan crystalline facets.
+- Sharp pointed outer edges.
+- Layered geometric surfaces.
+
+Create separate geometry sections for:
+- Wing root.
+- Upper wing support.
+- Main wing arm.
+- Secondary support.
+- Outer wing tip.
+- Individual crystal panels.
+
+The wings must fold naturally against the body.
+
+They must also open fully for flight.
+
+Use articulated rigid sections and appropriate pivots rather than bending the entire wing as a soft membrane.
+
+Preserve the crystalline appearance during all wing movements.
+
+### 5. BACK AND BODY CRYSTALS
+
+Create large ice spikes along:
+- Back of the head.
+- Neck.
+- Upper spine.
+- Middle spine.
+- Lower spine.
+- Base of the tail.
+
+Use different sizes and alternating dark-blue and cyan surfaces.
+
+The crystals should have sharp tips and multiple visible facets.
+
+Add smaller crystals to the shoulders, forearms, thighs and tail.
+
+Create some separate fragment meshes for particle effects.
+
+Do not permanently detach the main body crystals.
+
+### 6. LEGS AND CLAWS
+
+Create four complete articulated dragon legs.
+
+Required anatomy:
+- Upper leg.
+- Knee joint.
+- Lower leg.
+- Ankle.
+- Foot.
+- Three or four distinct toes.
+- Sharp crystalline claws.
+
+Use strong angular proportions.
+
+The legs should support both ground-standing poses and flight poses.
+
+### 7. TAIL
+
+Create a long segmented dragon tail.
+
+Use multiple connected sections:
+
+- Tail_01
+- Tail_02
+- Tail_03
+- Tail_04
+- Tail_05
+- Tail_06
+
+The tail should taper toward its tip.
+
+Add dorsal ice spikes and a large crystalline terminal formation.
+
+The tail must support smooth secondary movement during idle and flight.
+
+### 8. ARMATURE AND RIGGING
+
+Create a unified armature.
+
+**Core**
+- Root
+- Pelvis
+- Body
+- Chest
+- Neck_01
+- Neck_02
+- Neck_03
+- Head
+
+**Jaw**
+- Jaw_Upper
+- Jaw_Lower
+
+**Front Left Leg**
+- FrontLeg_L_Upper
+- FrontLeg_L_Lower
+- FrontLeg_L_Foot
+
+**Front Right Leg**
+- FrontLeg_R_Upper
+- FrontLeg_R_Lower
+- FrontLeg_R_Foot
+
+**Rear Left Leg**
+- RearLeg_L_Upper
+- RearLeg_L_Lower
+- RearLeg_L_Foot
+
+**Rear Right Leg**
+- RearLeg_R_Upper
+- RearLeg_R_Lower
+- RearLeg_R_Foot
+
+**Left Wing**
+- Wing_L_Root
+- Wing_L_01
+- Wing_L_02
+- Wing_L_03
+- Wing_L_Tip
+
+**Right Wing**
+- Wing_R_Root
+- Wing_R_01
+- Wing_R_02
+- Wing_R_03
+- Wing_R_Tip
+
+**Tail**
+- Tail_01 through Tail_06
+
+**Additional controls**
+- Horn_L
+- Horn_R
+- Dorsal_Crystal_Control
+- Tail_Crystal_Control
+- Eye_L
+- Eye_R
+
+Create proper parenting for the rigid crystal panels.
+
+All major wing sections must be independently articulated.
+
+The jaw must open and close naturally.
+
+### 9. ICE BREATH PREPARATION
+
+Create an attachment point inside the mouth.
+
+Prepare separate effect assets for:
+- Cold mist.
+- Tiny ice particles.
+- Large ice shards.
+- Crystal fragments.
+- Frozen breath stream.
+- Impact frost burst.
+
+The breath should travel forward from the mouth.
+
+It must be possible to control the direction, emission rate, speed and lifetime of the effect in Roblox.
+
+Keep the breath effects separate from the character's main geometry.
+
+### 10. ROBLOX ORGANIZATION
+
+Create collections:
+
+FrostWyrm_Root
+- Body
+- Head
+- Jaw
+- Neck
+- Legs
+- Left_Wing
+- Right_Wing
+- Dorsal_Crystals
+- Tail
+- Claws
+- Ice_Teeth
+- Ice_Effects
+- Armature
+- Effect_Attachments
+
+Create the attachment:
+IceBreath_Attachment
+
+Keep the wing geometry and crystal panels organized by side.
+
+### 11. OPTIMIZATION
+
+Use Stylized Faceted Low-Poly / Chunky Geometric 3D.
+
+Voxel-inspired geometry, not literal voxel construction.
+
+Optimize geometry for Roblox.
+
+Use textures or decals for small surface details.
+
+Preserve the large crystalline silhouette.
+
+Avoid unnecessary tiny polygons.
+
+Prepare materials for Roblox-compatible rendering.
+
+Do not assume Blender-specific transparency, emission or particle systems will transfer automatically.
+
+### 12. VALIDATION
+
+Verify:
+- Four legs.
+- Two wings.
+- One tail.
+- Two main horns.
+- Correct dragon anatomy.
+- Crystalline wing structure.
+- Articulated wing folding.
+- Functional jaw.
+- Visible ice teeth.
+- Glowing eyes.
+- Proper dorsal crystal placement.
+- Correct attachment for the ice breath.
+- Functional unified armature.
+- No intersecting major geometry.
+- Roblox-compatible export.
+
+### FINAL OUTPUT
+
+Produce:
+1. Complete Blender project (.blend).
+2. Rigged FROST WYRM model.
+3. Separate organized wing crystal meshes.
+4. Separate ice breath effect assets.
+5. Materials and textures.
+6. Roblox-compatible FBX export.
+7. Front, side, back and hero renders.
+8. Animation-ready unified armature.
+9. Roblox implementation documentation.
+
+Do not claim successful exports or tests unless they were actually performed.
