@@ -13,6 +13,8 @@ CREATURES = {
                   studio=dict(TARGET=(0, .4, 2.62), WIDE=6.2, WORLD=.6, KEY=2.2, HERO_AZ=-32, HERO_UP=.10, HERO_ZOOM=.92)),
     'baihu': dict(folder=r'_Exclusives\Baihu', build='build_baihu.py', animate='animate_baihu.py', name='Baihu', idle='1_Baihu_Idle',
                   studio=dict(TARGET=(0, .62, 2.6), WIDE=7.4, WORLD=.6, KEY=1.9, HERO_AZ=-38, HERO_UP=.14, HERO_ZOOM=.92)),
+    'thunder': dict(folder=r'_Exclusives\ThunderBird', build='build_thunderbird.py', animate='animate_thunderbird.py', name='Thunderbird', idle='1_Thunderbird_Idle',
+                    studio=dict(TARGET=(0, .2, 3.35), WIDE=12.6, WORLD=.6, KEY=2.1, HERO_AZ=-34, HERO_UP=.08, HERO_ZOOM=.95)),
     'pirausta': dict(folder=r'_Region3\Pyrausta', build='build_pirausta.py', animate='animate_pirausta.py', name='Pirausta', idle='1_Pirausta_Idle',
                      studio=dict(TARGET=(0, .5, 2.2), WIDE=8.4, HERO_AZ=-30, HERO_UP=.16)),
     'cerberus': dict(folder='Cerberus', build='build_cerberus.py', animate='animate_cerberus.py', name='Cerberus', idle='1_Cerberus_Idle',
