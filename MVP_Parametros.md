@@ -553,7 +553,7 @@ A última compra (nível 7 da esteira) passou do minuto 46 para o 130. A simula�
 
 **Compras com Robux (`StoreConfig`)**
 
-Preços e "à venda" ficam no Creator Hub, não no código. Todos foram criados fora de venda.
+Preços e "à venda" ficam no Creator Hub, não no código. Os 5 passes e os 21 produtos estão à venda desde 30/12/2026.
 
 | Produto | Robux | Valor no jogo | Id |
 |---|---|---|---|

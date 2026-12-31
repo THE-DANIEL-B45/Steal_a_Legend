@@ -398,7 +398,7 @@ local function buildStarter()
 	local gains = {
 		{ creature.name, ICONS.paw, TEXT.sky },
 		{ "", ICONS.money, TEXT.lime },
-		{ `{RewardConfig.boostMultiplier}x everything for {minutes} minutes`, ICONS.boost, TEXT.gold },
+		{ `{RewardConfig.boostMultiplier}x money + Speed: {minutes} min`, ICONS.boost, TEXT.gold },
 	} :: { any }
 	for index, gain in gains do
 		local label = MenuKit.chip(plate, gain[1], {
@@ -406,7 +406,7 @@ local function buildStarter()
 			at = Vector2.new(RIGHT, 172 + (index - 1) * 74),
 			theme = "night",
 			icon = gain[2],
-			max = 30,
+			max = if index == 3 then 22 else 30,
 			colors = gain[3],
 		})
 		if index == 2 then

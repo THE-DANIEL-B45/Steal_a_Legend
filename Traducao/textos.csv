@@ -624,7 +624,8 @@ pode ser vendida"
 ,GIANT,,,GIGANTE
 ,REGION PACK,,,PACOTE DA REGIÃO
 ,1 PER REGION!,,,1 POR REGIÃO!
-,{1}x EVERYTHING,,,{1}x TUDO
+,{1}x MONEY + SPEED,,,{1}x DINHEIRO + VELOCIDADE
+,{n}x money + Speed: {m} min,,,{n}x dinheiro + Velocidade: {m} min
 ,FOR EVERYONE,,,PARA TODO MUNDO
 ,{1}x money and Speed for all players!,,,{1}x dinheiro e Velocidade para todos os jogadores!
 ,Your name and photo are shown to the whole server.,,,Seu nome e sua foto aparecem para o servidor inteiro.
@@ -732,7 +733,6 @@ pode ser vendida"
 ,Join the community,,,Entre na comunidade
 ,{n} of {t},,,{n} de {t}
 ,{n} s,,,{n} s
-,{n}x everything for {m} minutes,,,{n}x tudo por {m} minutos
 ,You need to like the game!,,,Você precisa dar like no jogo!
 ,You haven't favorited this game!,,,Você não favoritou esse jogo!
 ,You haven't joined the community!,,,Você não entrou na comunidade!

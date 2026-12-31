@@ -512,17 +512,17 @@ local function addBoosts(products: { StoreConfig.Product })
 		})
 		MenuFx.gleam(card, 12, 4.2, 3 - index)
 		MenuFx.edge(card, 12, Color3.fromRGB(255, 245, 150), 3.8, index)
-		setPhotoIcon(card, { icon = ICONS.boost, glow = Color3.fromRGB(255, 255, 190) }, Vector2.new(66, 68), 104, index)
-		MenuFx.wave(card, `{RewardConfig.boostMultiplier}x EVERYTHING`, {
-			size = Vector2.new(170, 44),
+		setPhotoIcon(card, { icon = ICONS.boost, glow = Color3.fromRGB(255, 255, 190) }, Vector2.new(66, 50), 84, index)
+		MenuFx.wave(card, `{RewardConfig.boostMultiplier}x MONEY + SPEED`, {
+			size = Vector2.new(HALF - 140, 44),
 			at = Vector2.new(128, 8),
 			max = 36,
 			colors = MenuFx.flow.gold,
 			align = Enum.HorizontalAlignment.Left,
 		})
 		MenuKit.chip(card, `{(product.prize.boostSeconds or 0) // 60} min`, {
-			size = Vector2.new(116, 40),
-			at = Vector2.new(HALF - 128, 12),
+			size = Vector2.new(116, 36),
+			at = Vector2.new(8, 96),
 			theme = "night",
 			icon = ICONS.clock,
 			max = 24,

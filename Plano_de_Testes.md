@@ -630,3 +630,11 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] No maior templo com o passe, as criaturas de asa larga não encostam nas vizinhas.
 - [x] [Claude] O ovo racha no tamanho novo e a revelação enquadra a criatura.
 - [ ] [Você] O tamanho dos slots e o espaço entre eles agradam?
+
+## Itens da loja à venda (30/12/2026)
+- [x] [Claude] Os 26 itens à venda, com o preço da tabela, no Creator Hub e nos botões da loja.
+- [x] [Claude] Os 21 produtos entregam o valor exato, e o mesmo recibo nunca entrega duas vezes.
+- [x] [Claude] Os 5 passes: renda 2x e Cervo; VIP (esteira, etiqueta, ganho offline); choque pela metade; 2 slots usáveis; coleta automática de dinheiro e diamantes.
+- [x] [Claude] Compra simulada do Studio, do botão ao recibo: 2x por 10 minutos e Pacote Inicial.
+- [x] [Claude] O 2x por tempo diz "dinheiro e Velocidade", e não mais "tudo".
+- [ ] [Você] No jogo publicado, comprar um passe e um pacote barato com outra conta (o criador já tem todos os passes).
