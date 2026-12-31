@@ -804,6 +804,7 @@ Trilha de setinhas (`TutorialTrailConfig`), pedida pelo dono em 29/12/2026. Medi
 | Seta aos pés do jogador | a 3 dele, 1,25 vez o tamanho das outras |
 | Começo e fim da trilha | a 5,5 do jogador e a 3,5 do destino |
 | Seta em cima do destino | a 7 de altura |
+| Letras do passo de seguir (`hint`) | a 14 do slot; até 460 pixels ou 36% da tela, e no mínimo 55% disso de longe; entre 15% e 60% da altura, até 74% da largura |
 
 ## Tela de carregamento (`src/first/Loading.client.luau`)
 
@@ -811,6 +812,13 @@ Trilha de setinhas (`TutorialTrailConfig`), pedida pelo dono em 29/12/2026. Medi
 |---|---|---|
 | Espera máxima pelos modelos das criaturas | 15 s (o progresso não tem limite) | Provisório |
 | Aviso de demora | 20 s | Provisório |
+| Quanto da barra cada etapa ocupa | mapa 35%, progresso 15%, criaturas 50% | [TESTAR] |
+| Troca de dica | a cada 5 s | [TESTAR] |
+| Espera pela logo antes do nome escrito | 1,5 s | [TESTAR] |
+| Tamanho de referência | 900 x 520; a escala vai de 0,4 a 1,7 | [TESTAR] |
+| Logo | asset 127682420587223, 1024 x 502 | Logo do dono, enviada em 30/12/2026 |
+| Nuvens do fundo | asset 96715631480714, 1280 x 720 | Primeiro quadro do vídeo do dono, enviado em 30/12/2026 |
+| Vídeo no fundo | não tem | Decisão do dono: enviar um vídeo custa 2.000 Robux |
 
 ## Modelos 3D da artista (`CreatureMeshConfig`)
 

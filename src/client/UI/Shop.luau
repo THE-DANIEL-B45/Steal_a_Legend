@@ -108,7 +108,7 @@ local function drawItem(page: Frame, item: Types.Item, at: Vector2)
 	})
 	Translate.set(detailsLabel, table.concat(details, " · "))
 	if exclusive then
-		MenuKit.chip(card, "Exclusive:\ncan't be sold", {
+		MenuKit.chip(card, "Exclusive: can't be sold", {
 			name = "NotForSale",
 			size = Vector2.new(CARD.X - 20, 54),
 			at = Vector2.new(10, CARD.Y - 64),

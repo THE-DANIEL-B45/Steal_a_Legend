@@ -47,6 +47,8 @@ const rows = readRows(fs.readFileSync(LIST, "utf8"));
 const known = new Set(rows.map((row) => shape(row[1])));
 if (known.size !== rows.length) console.log("Há origens repetidas na lista");
 for (const [, source, , , translated] of rows) {
+	// O arquivo guarda a quebra de linha de um jeito e o jogo de outro: o Roblox nunca acha o texto.
+	if (/\n/.test(source)) console.log(`Origem com quebra de linha: ${source}`);
 	if (!source || !translated || parameters(source) !== parameters(translated)) console.log(`Linha errada: ${source}`);
 }
 

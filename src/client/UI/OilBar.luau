@@ -16,7 +16,7 @@ local ICON = "rbxassetid://132160586991855" -- fogo
 local LOW = 0.35
 local FULL_THEME = { rgb(255, 220, 90), rgb(240, 135, 30) }
 local LOW_THEME = { rgb(255, 120, 110), rgb(210, 40, 55) }
-local EMPTY_TEXT = "YOUR LANTERN IS OUT OF OIL!\nGo back to base now or refill it"
+local EMPTY_TEXT = "YOUR LANTERN IS OUT OF OIL! Go back to base now or refill it"
 
 local OilBar = {}
 

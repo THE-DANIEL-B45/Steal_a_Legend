@@ -582,10 +582,13 @@ function Formulas.nextTutorialStep(data: Types.PlayerData, eggState: string?, tr
 		return step
 	elseif step == "train" then
 		return if trained >= TutorialConfig.trainGain then "done" else step
-	elseif data.slotCount > EconomyConfig.startSlots then
-		return "train"
-	elseif step == "upgrade" or data.money >= 1 then
-		return "upgrade"
+	end
+	-- Ninguém chega à compra sem ter feito uma criatura segui-lo.
+	if data.followerId or step == "upgrade" then
+		if data.slotCount > EconomyConfig.startSlots then
+			return "train"
+		end
+		return if step == "upgrade" or data.money >= 1 then "upgrade" else "collect"
 	end
 	local hasItem, hasEggInSlot, hasCreatureInSlot = false, false, false
 	for _, item in data.items do
@@ -595,8 +598,8 @@ function Formulas.nextTutorialStep(data: Types.PlayerData, eggState: string?, tr
 			hasCreatureInSlot = hasCreatureInSlot or item.kind == "creature"
 		end
 	end
-	if hasCreatureInSlot or data.pendingMoney >= 1 then
-		return "collect"
+	if hasCreatureInSlot then
+		return "follow"
 	elseif hasEggInSlot then
 		return "hatch"
 	elseif hasItem then
@@ -679,6 +682,23 @@ function Formulas.bestFollower(items: { [string]: Types.Item }, followerId: stri
 		end
 		if wins then
 			best, bestScore = item, score
+		end
+	end
+	return best
+end
+
+-- A de maior sorte: a de menor chance ("1 em X"), de qualquer região; no empate, a de maior renda. As exclusivas não
+-- saem de ovos, então nunca contam.
+function Formulas.luckiest(items: { [string]: Types.Item }): Types.Creature?
+	local best: Types.Creature? = nil
+	local bestChance, bestIncome = math.huge, 0
+	for _, item in items do
+		local chance = if item.kind == "creature" then Formulas.creatureChance(item) else nil
+		if item.kind == "creature" and chance then
+			local income = Formulas.incomePerSecond(item.regionId, item.rarity, item.modifier, item.quality)
+			if chance < bestChance or (chance == bestChance and income > bestIncome) then
+				best, bestChance, bestIncome = item, chance, income
+			end
 		end
 	end
 	return best

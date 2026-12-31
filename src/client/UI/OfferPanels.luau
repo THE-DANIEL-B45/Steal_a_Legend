@@ -165,8 +165,8 @@ local function finishTask(name: string, failText: string)
 	end
 end
 
--- A resposta da tela do Roblox. Quem já tinha favoritado não a recebe com sucesso: aí vale a consulta, e, se nem ela
--- responder, só o que a tela disse.
+-- A resposta da tela do Roblox: "Sim" dá Success ou, para quem já tinha favoritado, Failed (testado em 31/12/2026);
+-- "Não" dá PermissionDenied. GetFavoriteAsync não serve: exige outra permissão do jogador, a de ver o inventário.
 local function promptFavorite(): boolean
 	local answer: Enum.AvatarPromptResult?
 	local connection = AvatarEditorService.PromptSetFavoriteCompleted:Connect(function(result)
@@ -181,15 +181,7 @@ local function promptFavorite(): boolean
 		task.wait(0.1)
 	end
 	connection:Disconnect()
-	if answer == Enum.AvatarPromptResult.Success then
-		return true
-	elseif answer == Enum.AvatarPromptResult.PermissionDenied then
-		return false
-	end
-	local ok, favorited = pcall(function()
-		return AvatarEditorService:GetFavoriteAsync(game.PlaceId, Enum.AvatarItemType.Asset)
-	end)
-	return ok and favorited == true
+	return answer == Enum.AvatarPromptResult.Success or answer == Enum.AvatarPromptResult.Failed
 end
 
 local function promptCommunity(): boolean

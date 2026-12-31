@@ -38,6 +38,7 @@ local compass: Arrow -- aos pés do jogador
 local marker: Arrow
 local ring: BasePart
 local target: Vector3?
+local showMarker = true
 local style = settings.normal
 local ground = RaycastParams.new()
 ground.FilterType = Enum.RaycastFilterType.Include
@@ -210,7 +211,8 @@ local function drawMarker(to: Vector3, parts: { BasePart }, cframes: { CFrame })
 	-- De longe ela cresce, para continuar visível.
 	local scale = math.clamp(distance / 45, 1, 3)
 	local bounce = math.abs(math.sin(now * 3.2)) * 1.2 * scale
-	place(marker, CFrame.new(to + Vector3.yAxis * (settings.markerHeight + bounce)) * CFrame.Angles(0, now * 2, 0), scale, parts, cframes)
+	local spin = CFrame.new(to + Vector3.yAxis * (settings.markerHeight + bounce)) * CFrame.Angles(0, now * 2, 0)
+	place(marker, if showMarker then spin else nil, scale, parts, cframes)
 
 	local progress = now / settings.ringSeconds % 1
 	local spot = findGround(to)
@@ -268,9 +270,10 @@ function TutorialTrail.start()
 	RunService.RenderStepped:Connect(draw)
 end
 
--- nil = sem caminho.
-function TutorialTrail.set(to: Vector3?, urgent: boolean)
+-- nil = sem caminho. `hideMarker`: sem a seta em cima do destino, que ficaria dentro de uma criatura.
+function TutorialTrail.set(to: Vector3?, urgent: boolean, hideMarker: boolean?)
 	target = to
+	showMarker = not hideMarker
 	style = if urgent then settings.urgent else settings.normal
 	paint(style.color)
 end

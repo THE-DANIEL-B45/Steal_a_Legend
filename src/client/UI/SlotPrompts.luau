@@ -40,13 +40,16 @@ local function getHeldItem(current: Types.PlayerState): Types.Item?
 	return if item and not item.slot then item else nil
 end
 
-local function getCreatureAction(occupant: Types.Item?, followerId: string?): Action?
+local function getCreatureAction(occupant: Types.Item?, followerId: string?, tutorialStep: string): Action?
 	if not occupant or occupant.kind == "egg" then
 		return nil
 	end
 	local following = followerId == occupant.id
+	if following and tutorialStep ~= "done" then
+		return nil -- um segundo toque sem querer desfaria o passo
+	end
 	return {
-		text = if following then "Stop following" else "Follow",
+		text = if following then "Stop following" elseif tutorialStep == "follow" then "Make it follow you" else "Follow",
 		object = ItemText.title(occupant),
 		holdSeconds = 0,
 		run = function()
@@ -55,7 +58,10 @@ local function getCreatureAction(occupant: Types.Item?, followerId: string?): Ac
 	}
 end
 
-local function getItemAction(slot: number, occupant: Types.Item?, held: Types.Item?, inTutorial: boolean): Action?
+local function getItemAction(slot: number, occupant: Types.Item?, held: Types.Item?, tutorialStep: string): Action?
+	if tutorialStep == "follow" and occupant and occupant.kind == "creature" then
+		return nil -- só a opção de seguir, para não confundir
+	end
 	if occupant and occupant.kind == "egg" then
 		-- Com ovo no slot, só dá para rachá-lo, mesmo com outro item na mão.
 		-- hatchAt vem do relógio do servidor, não do aparelho do jogador.
@@ -64,7 +70,7 @@ local function getItemAction(slot: number, occupant: Types.Item?, held: Types.It
 		end
 		local left = occupant.hatchAt - Workspace:GetServerTimeNow()
 		if left > 0 then
-			if inTutorial then
+			if tutorialStep ~= "done" then
 				return nil
 			end
 			local price = Formulas.hurryPrice(left)
@@ -180,8 +186,8 @@ function SlotPrompts.tick()
 	for slot = 1, current.slotCount + current.extraSlots do
 		local pad = base:FindFirstChild(`Slot{slot}`)
 		if pad then
-			show(getPrompt(creaturePrompts, slot, pad), getCreatureAction(bySlot[slot], current.followerId))
-			show(getPrompt(itemPrompts, slot, pad), getItemAction(slot, bySlot[slot], held, current.tutorialStep ~= "done"))
+			show(getPrompt(creaturePrompts, slot, pad), getCreatureAction(bySlot[slot], current.followerId, current.tutorialStep))
+			show(getPrompt(itemPrompts, slot, pad), getItemAction(slot, bySlot[slot], held, current.tutorialStep))
 		end
 	end
 end

@@ -30,7 +30,7 @@ type Display = { itemId: string, model: Model, timer: TextLabel? }
 type Showcase = { id: string?, model: Model?, waiting: string?, since: number }
 
 local SHOWCASE_SCALE = 1.1 -- [TESTAR] em relação ao slot
-local SHOWCASE_TITLE = "★ BEST CREATURE ★"
+local SHOWCASE_TITLE = "★ BIGGEST LUCK ★"
 local SHOWCASE_DELAY = 11.5 -- da criatura saindo do ovo até o fim da roleta: só depois o destaque mostra a qualidade
 
 local TempleService = {}
@@ -111,26 +111,10 @@ local function getSlotScale(item: Types.Item, model: Model): number
 	return (if mesh and mesh.slotScale then mesh.slotScale else model:GetScale()) * SceneryConfig.slotScale
 end
 
--- A de menor chance; no empate, a de maior renda. As exclusivas da loja não têm chance: só entram se não houver outra.
-local function findRarest(data: Types.PlayerData): Types.Creature?
-	local best: Types.Creature? = nil
-	local bestChance, bestIncome = math.huge, 0
-	for _, item in data.items do
-		if item.kind == "creature" then
-			local chance = Formulas.creatureChance(item) or 1
-			local income = Formulas.incomePerSecond(item.regionId, item.rarity, item.modifier, item.quality)
-			if chance < bestChance or (chance == bestChance and income > bestIncome) then
-				best, bestChance, bestIncome = item, chance, income
-			end
-		end
-	end
-	return best
-end
-
 -- Só para ver: sem ItemId nem prompt, ninguém interage com ela.
 local function refreshShowcase(player: Player, data: Types.PlayerData, now: boolean)
 	local showcase = showcases[player]
-	local rarest = findRarest(data)
+	local rarest = Formulas.luckiest(data.items)
 	local id = if rarest then rarest.id else nil
 	if not showcase or showcase.id == id then
 		return

@@ -8,6 +8,7 @@ local TutorialTrailConfig = require(ReplicatedStorage.Shared.Config:WaitForChild
 local World = script.Parent.Parent:WaitForChild("World")
 local EffectParts = require(World:WaitForChild("EffectParts"))
 local Entrance = require(World:WaitForChild("Entrance"))
+local FollowHint = require(World:WaitForChild("FollowHint"))
 local HatchShow = require(World:WaitForChild("HatchShow"))
 local TutorialTrail = require(World:WaitForChild("TutorialTrail"))
 local GameSounds = require(script.Parent:WaitForChild("GameSounds"))
@@ -30,11 +31,13 @@ local ICONS: { [string]: string } = {
 	recover = Icons.sadEgg,
 	place = Icons.egg,
 	hatch = Icons.crackedEgg,
+	follow = Icons.creatures,
 	collect = Icons.money,
 	upgrade = Icons.upgrade,
 	train = Icons.velocidade,
 }
 
+local shownStep = ""
 local shown = 0 -- número do passo na tela; 0 = nenhum ainda
 local lastTarget: Vector3?
 local latest = 0 -- conta os avisos do servidor: só o último vale
@@ -48,11 +51,15 @@ local function apply(step: string, target: Vector3?)
 			EffectParts.burst(lastTarget + Vector3.yAxis * 2, TutorialTrailConfig.normal.color, 40, 9)
 		end
 	end
-	shown, lastTarget = number, target
+	if shownStep == "follow" and number > shown then
+		Toast.show(TutorialConfig.followDone, "creature")
+	end
+	shown, shownStep, lastTarget = number, step, target
+	FollowHint.set(if step == "follow" then target else nil)
 	Hud.setObjective(if done
 		then nil
 		else { icon = ICONS[step], text = TutorialConfig.texts[step], note = `{number}/{#TutorialConfig.order}` })
-	TutorialTrail.set(target, step == "escape" or step == "recover")
+	TutorialTrail.set(target, step == "escape" or step == "recover", step == "follow")
 	if done then
 		Toast.show("Tutorial complete! It's up to you now.", "done")
 	end
@@ -60,6 +67,7 @@ end
 
 function Tutorial.start()
 	TutorialTrail.start()
+	FollowHint.start()
 end
 
 -- O servidor também chama quando só o destino muda, e o passo pode voltar atrás.

@@ -34,7 +34,7 @@ O tema central é **mitologia e fantasia**. Ícones conhecidos de terror e cultu
 ### Spawn (zona segura)
 - Praça retangular com **7 templos** lado a lado, um no meio e três de cada lado, de frente para o corredor, um por jogador. O jogador nasce em frente ao seu.
 - Cada base tem templo, slots, esteira e botão verde de coleta. O jogador nasce no círculo do pátio, entre a esteira e o botão.
-- **Destaque:** na frente do pátio, do lado do botão de coleta (à direita de quem sai do templo), um slot roxo sem número mostra a **criatura mais rara** do dono, com o título "Melhor criatura" (a de menor chance, do templo ou da mochila), com o mesmo texto dos slots. É só para ver: ninguém interage com ela. As exclusivas da loja, que não têm chance, só aparecem se não houver outra.
+- **Destaque:** na frente do pátio, do lado do botão de coleta (à direita de quem sai do templo), um slot roxo sem número mostra a criatura de **maior sorte** do dono, com o título "Maior sorte" (a de maior "1 em X", de qualquer região, do templo ou da mochila), com o mesmo texto dos slots. É só para ver: ninguém interage com ela. As exclusivas, que não têm a ver com sorte, nunca aparecem ali.
 - **Ovo de presente dos novatos:** do outro lado (à esquerda de quem sai do templo), um pedestal com um **ovo Mítico Divino** da região a que o jogador já chegou. O ovo muda conforme ele chega a outras regiões; vale a região da hora em que ele pega. Em cima, o tempo que falta para 24 horas desde a primeira entrada, contadas também fora do jogo, e o texto "Volte amanhã" com as letras em onda. Antes disso dá para ver, mas não para pegar. Depois, o texto vira "Pegue seu ovo!". Só uma vez: o pedestal some e nunca mais aparece. Quem já tinha terminado o tutorial antes desta novidade não o recebe.
 - **O templo muda de aparência a cada upgrade de slots:** são 6, de ruína a templo grego de mármore.
 - **O templo nunca segura a câmera:** o lado que fica entre ela e o jogador (colunas, paredes ou telhado) fica transparente.
@@ -609,7 +609,7 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 
 - **Thunderbird:** exclusivo do Pacote Inicial, no lugar da antiga Fênix Celestial (quem a tinha recebe ele). Ave de penas azuis, brancas e vermelhas, com raios azuis em volta do corpo e um rastro de faíscas por onde passa. Fica à mostra em um círculo azul no spawn, à direita, perto da linha segura, com "ÓTIMA OFERTA!" e "PACOTE INICIAL"; entrar no círculo abre a tela da oferta, sem cena. O círculo some para quem já comprou. Vem sempre Perfeito e rende **$500/s**, tudo mostrado antes da compra. Não sai de ovos, não pode ser vendida, não conta para a "região mais distante" dos prêmios e tem uma seção própria no Índice.
 - **Celestial Tiger Baihu:** o tigre branco celestial, exclusivo e **grátis**. Fica em um círculo roxo com aura de galáxia, à esquerda, perto da linha segura e dos placares, com "RECOMPENSA GRÁTIS!". Entrar no círculo abre a tela com três tarefas: dar like no jogo, favoritar e entrar na comunidade. Com as três feitas, o jogador pega o Baihu, e o círculo some para ele. Vem Perfeito, rende **$350/s** (como um Épico da região 2) e dá x2 de Velocidade **[TESTAR]**.
-  - O Roblox não conta a um jogo quem deu like: o primeiro toque avisa que falta o like e bloqueia por 30 segundos; o seguinte vale. O favorito é a resposta da tela do Roblox. A comunidade é conferida de verdade.
+  - O Roblox não conta a um jogo quem deu like: o primeiro toque avisa que falta o like e bloqueia por 30 segundos; o seguinte vale. O favorito é a resposta da tela do Roblox; quem já tinha favoritado toca em "Sim" e também vale. A comunidade é conferida de verdade.
   - Os dois círculos só aparecem depois do tutorial.
 - **Cervo Celestial, da deusa Ártemis:** exclusivo do passe 2x Dinheiro, de bônus, sem aumentar o preço. Verde e branco, com folhas no corpo, luas de Ártemis no pelo, cascos dourados e passarinhos nos chifres de galho. Impõe respeito pelo poder e pela luz, nunca pelo medo. Como toda exclusiva, não pode ser vendido, trocado nem fundido. Vem Perfeito, rende **$750/s** e dá x2.2 de Velocidade **[TESTAR]**.
   - **Chegada:** quem leva à base um ovo da região 2 (ou de uma mais distante) e sai da base é parado na frente dela. O cervo vem trotando pelo céu, com rastro verde e folhas caindo, desce em espiral e para diante do jogador, que faz carinho e o doma por **10 minutos**. Ele vai para a mochila, e o dinheiro fica em dobro nesse tempo. Os minutos só contam dentro do jogo.
@@ -623,16 +623,17 @@ Preços pesquisados em jogos parecidos em 26/12/2026. **[TESTAR]**
 
 ## 14. Primeiros 5 minutos
 
-O jogador começa com **5 de Velocidade** e **0 de dinheiro**. Uma trilha de setinhas no chão, que andam até o destino, guia cada passo e aparece assim que ele entra. Uma seta maior fica aos pés do jogador, sempre virada para o destino, e outra pula em cima dele. Na fuga, a trilha fica verde e mais rápida. O passo atual fica em um cartão no canto esquerdo, com o número dele, como "2/7", e um ícone da ação. O texto diz o que fazer, nunca qual botão apertar. A cada passo concluído, o cartão sai pela esquerda e outro entra, com um som e faíscas. A trilha some enquanto o ovo racha.
+O jogador começa com **5 de Velocidade** e **0 de dinheiro**. Uma trilha de setinhas no chão, que andam até o destino, guia cada passo e aparece assim que ele entra. Uma seta maior fica aos pés do jogador, sempre virada para o destino, e outra pula em cima dele. Na fuga, a trilha fica verde e mais rápida. O passo atual fica em um cartão no canto esquerdo, com o número dele, como "2/8", e um ícone da ação. O texto diz o que fazer, nunca qual botão apertar. A cada passo concluído, o cartão sai pela esquerda e outro entra, com um som e faíscas. A trilha some enquanto o ovo racha.
 
 1. Ir até o primeiro ovo da região 1.
 2. Pegar o ovo e fugir.
 3. Levar ao templo e colocar no slot.
 4. O ovo racha **automaticamente** e mostra a criatura e sua qualidade.
-5. Coletar o dinheiro no botão verde.
-6. Comprar o primeiro upgrade (de 2 para 4 slots). O jogo garante dinheiro suficiente.
-7. Ir até a esteira e ganhar Velocidade.
-8. Fim do tutorial. Jogo livre, com possível popup do pacote inicial **[DECIDIR]**.
+5. Fazer a criatura seguir o jogador. É obrigatório, porque poucos jogos do gênero têm isso: letras grandes e uma seta em cima da criatura pedem e dizem o motivo ("Ela aumenta sua Velocidade!"), só a opção de seguir aparece, e um aviso confirma. Até o fim do tutorial não dá para mandar ela parar.
+6. Coletar o dinheiro no botão verde.
+7. Comprar o primeiro upgrade (de 2 para 4 slots). O jogo garante dinheiro suficiente.
+8. Ir até a esteira e ganhar Velocidade.
+9. Fim do tutorial. Jogo livre, com possível popup do pacote inicial **[DECIDIR]**.
 
 Proteções do tutorial:
 - não dá para se inscrever no chefe, e o convite não aparece;

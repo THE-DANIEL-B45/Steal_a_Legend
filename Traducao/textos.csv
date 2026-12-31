@@ -9,6 +9,7 @@ Key,Source,Context,Example,pt
 ,"At night, eggs respawn in every region.",,,"À noite, os ovos renascem em todas as regiões."
 ,Your creatures are always safe in the temple.,,,Suas criaturas estão sempre seguras no templo.
 ,Fuse two matching creatures to get a better one.,,,Duas criaturas iguais podem virar uma melhor na fusão.
+,Tip,,,Dica
 ,Common,,,Comum
 ,Uncommon,,,Incomum
 ,Rare,,,Raro
@@ -208,6 +209,11 @@ Key,Source,Context,Example,pt
 ,You dropped the egg! Grab it before it returns to the nest,,,O ovo caiu! Pegue-o antes que volte ao ninho
 ,Place the egg in a slot in your temple,,,Coloque o ovo em um slot do seu templo
 ,Wait for the egg to crack!,,,Espere o ovo rachar!
+,Make your creature follow you!,,,Faça sua criatura seguir você!
+,MAKE IT FOLLOW YOU!,,,FAÇA ELA SEGUIR VOCÊ!
+,It boosts your Speed!,,,Ela aumenta sua Velocidade!
+,Make it follow you,,,Fazer me seguir
+,Your creature follows you now and boosts your Speed!,,,Sua criatura agora segue você e aumenta sua Velocidade!
 ,Collect your creature's money,,,Colete o dinheiro da sua criatura
 ,Buy more slots for your temple,,,Compre mais slots para o seu templo
 ,Train on the treadmill to gain Speed,,,Treine na esteira para ganhar Velocidade
@@ -237,7 +243,7 @@ Key,Source,Context,Example,pt
 ,Equipped,,,Equipado
 ,Equip,,,Equipar
 ,One of each type at a time. Rebirth won't take them!,,,Um de cada tipo por vez. O rebirth não tira!
-,★ BEST CREATURE ★,,,★ MELHOR CRIATURA ★
+,★ BIGGEST LUCK ★,,,★ MAIOR SORTE ★
 ,{q:translate} · 1 in {n},,,{q:translate} · 1 em {n}
 ,{q:translate} · Exclusive,,,{q:translate} · Exclusiva
 ,1 in {n},,,1 em {n}
@@ -291,14 +297,10 @@ Key,Source,Context,Example,pt
 ,"Guaranteed luck: every {n} eggs, 1 is {q:translate} or better",,,"Sorte garantida: a cada {n} ovos, 1 vem {q:translate} ou melhor"
 ,Welcome back!,,,Você voltou!
 ,"{p} of your income, for up to {h} h away",,,"{p} da renda, por até {h} h fora"
-,"YOUR LANTERN IS OUT OF OIL!
-Go back to base now or refill it",,,"SUA LANTERNA ESTÁ SEM ÓLEO!
-Volte para a base agora ou reabasteça"
+,YOUR LANTERN IS OUT OF OIL! Go back to base now or refill it,,,SUA LANTERNA ESTÁ SEM ÓLEO! Volte para a base agora ou reabasteça
 ,OUT OF OIL!,,,SEM ÓLEO!
 ,LANTERN OIL,,,ÓLEO DA LANTERNA
-,"REFILL YOUR
-LANTERN HERE!",,,"RECARREGUE A
-LANTERNA AQUI!"
+,REFILL YOUR LANTERN HERE!,,,RECARREGUE A LANTERNA AQUI!
 ,PARRY,,,PARRY
 ,Income multiplier,,,Multiplicador de renda
 ,Nice!,,,Boa!
@@ -316,13 +318,9 @@ LANTERNA AQUI!"
 ,Bat,,,Bastão
 ,RESETS,,,ZERA
 ,YOU KEEP,,,VOCÊ MANTÉM
-,"All {n} rebirths done!
-{m}x money
-{t}x treadmill
-Divine Bat",,,"Todos os {n} rebirths feitos!
-{m}x dinheiro
-{t}x esteira
-Bastão Divino"
+,All {n} rebirths done!,,,Todos os {n} rebirths feitos!
+,{n}x money,,,{n}x dinheiro
+,{n}x treadmill,,,{n}x esteira
 ,"These creatures changed in the game, so you got others instead:",,,"Estas criaturas mudaram no jogo, e você recebeu outras no lugar:"
 ,You got better ones!,,,Você ganhou melhores!
 ,Couldn't reach the server. Try again.,,,Não foi possível falar com o servidor. Tente de novo.
@@ -351,9 +349,7 @@ Bastão Divino"
 ,Ambience,,,Ambiente
 ,No creatures in your backpack.,,,Nenhuma criatura na mochila.
 ,No eggs in your backpack.,,,Nenhum ovo na mochila.
-,"Exclusive:
-can't be sold",,,"Exclusiva: não
-pode ser vendida"
+,Exclusive: can't be sold,,,Exclusiva: não pode ser vendida
 ,FUSE,,,FUNDIR
 ,NEW CREATURE!,,,NOVA CRIATURA!
 ,Get 2 matching creatures!,,,Junte 2 criaturas iguais!
@@ -719,7 +715,7 @@ pode ser vendida"
 ,Sleipnir,,,Sleipnir
 ,Magic Raven,,,Corvo Mágico
 ,Thunderbird,,,Thunderbird
-,Celestial Tiger Baihu,,,Celestial Tiger Baihu
+,Celestial Tiger Baihu,,,Tigre Celestial Baihu
 ,Exclusives,,,Exclusivas
 ,Free at spawn,,,Grátis no spawn
 ,FREE REWARD!,,,RECOMPENSA GRÁTIS!

@@ -14,6 +14,7 @@ local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 local NotEnough = require(script.Parent:WaitForChild("NotEnough"))
+local Translate = require(script.Parent:WaitForChild("Translate"))
 local request = require(script.Parent.request)
 local toolPhoto = require(script.Parent:WaitForChild("toolPhoto"))
 
@@ -75,7 +76,10 @@ local function draw()
 	comparison.Visible = nextRebirth ~= nil
 	finished.Visible = nextRebirth == nil
 	if not nextRebirth then
-		finished.Text = `All {total} rebirths done!\n{moneyNow}x money\n{treadmillNow}x treadmill\n{CombatConfig.bats[state.rebirths + 1].name}`
+		Translate.set(
+			finished,
+			`All {total} rebirths done!\n{moneyNow}x money\n{treadmillNow}x treadmill\n{CombatConfig.bats[state.rebirths + 1].name}`
+		)
 		return
 	end
 	money.now.Text = `{moneyNow}x`

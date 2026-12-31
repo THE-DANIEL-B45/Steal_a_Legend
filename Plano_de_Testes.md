@@ -142,6 +142,10 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 ## Tela de carregamento
 - [x] [Claude] A tela aparece antes de tudo e só some depois que o progresso chega.
 - [x] [Claude] Ao abrir, o dinheiro, a Velocidade e o tutorial já estão na tela.
+- [x] [Claude] A barra só anda pelo que já chegou e termina em 100%.
+- [x] [Claude] A logo, a barra e a dica cabem no computador, no iPhone 13 e no Galaxy A06.
+- [x] [Claude] A cena de entrada começa sem falha quando a tela some.
+- [x] [Claude] Sem a logo e sem as nuvens, o nome escrito aparece e o jogo abre.
 - [ ] [Você] No celular, o texto cabe e nada é apertado por baixo dela.
 - [ ] [Você] No jogo publicado, com o seu progresso de verdade.
 
@@ -516,6 +520,16 @@ Os comandos para facilitar os testes (dinheiro, criaturas, noite) estão em `Com
 - [x] [Claude] Cartões do tutorial e da noite no canto esquerdo: um embaixo do outro, e a cada passo um sai e outro entra, também depois do ovo rachar.
 - [x] [Claude] Sem altura acima dos botões (simulado), os cartões ficam ao lado deles.
 - [ ] [Você] Jogar o tutorial no celular: a trilha se entende sem ler o texto? Os sons agradam?
+
+## Correções depois da publicação (31/12/2026)
+
+- [x] [Claude] Tutorial com 8 passos: depois do ovo rachar, pede para a criatura seguir o jogador, e só avança quando ela segue (tecla F de verdade).
+- [x] [Claude] Letras e seta do passo de seguir no computador e no Galaxy A06 (simulador), sem cobrir o placar nem os botões.
+- [x] [Claude] Baihu: quem já tinha favoritado toca em "Sim" e a tarefa vale; "Não" continua recusando.
+- [x] [Claude] "Maior sorte": a maior "1 em X", de qualquer região; ganhar uma exclusiva não muda o pedestal.
+- [x] [Claude] Loja: "Exclusiva: não pode ser vendida" é achada pela tradução (tabela temporária no Studio).
+- [ ] [Você] Enviar o Traducao/textos.csv no Creator Hub e ver em português: loja, nome do Baihu, "Maior sorte" e o passo novo.
+- [ ] [Você] Sua namorada consegue pegar o Baihu no jogo publicado.
 
 ## Antes do lançamento
 - [ ] [Você] Decidir se a Medusa volta ao sorteio: `enabled = true` em `EventConfig`.

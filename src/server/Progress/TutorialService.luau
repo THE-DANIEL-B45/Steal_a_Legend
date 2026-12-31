@@ -39,9 +39,9 @@ local function firstFreeSlot(data: Types.PlayerData): number
 	return 1
 end
 
-local function eggSlot(data: Types.PlayerData): number
+local function slotOf(data: Types.PlayerData, kind: "egg" | "creature"): number
 	for _, item in data.items do
-		if item.kind == "egg" and item.slot then
+		if item.kind == kind and item.slot then
 			return item.slot
 		end
 	end
@@ -55,8 +55,11 @@ local function getTarget(player: Player, data: Types.PlayerData, step: string): 
 		return services.EggService.getTutorialEgg(player)
 	elseif step == "escape" then
 		return SAFE_POINT
-	elseif step == "place" or step == "hatch" then
-		local cframe = world.getSlotCFrame(player, if step == "place" then firstFreeSlot(data) else eggSlot(data))
+	elseif step == "place" or step == "hatch" or step == "follow" then
+		local slot = if step == "place"
+			then firstFreeSlot(data)
+			else slotOf(data, if step == "hatch" then "egg" else "creature")
+		local cframe = world.getSlotCFrame(player, slot)
 		return cframe and cframe.Position
 	end
 	local part: Instance? = nil

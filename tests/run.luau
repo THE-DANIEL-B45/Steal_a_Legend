@@ -742,8 +742,41 @@ test("todo prêmio tem texto e raridade válida", function()
 	end
 end)
 
+test("maior sorte: o maior 1 em X, de qualquer região, e nunca uma exclusiva", function()
+	local function creature(id, creatureId, regionId, rarity, modifier, quality)
+		return { kind = "creature", id = id, creatureId = creatureId, regionId = regionId, rarity = rarity, modifier = modifier, quality = quality }
+	end
+	local items = {
+		egg = { kind = "egg", id = "egg", regionId = 7, rarity = "Mítico", modifier = "Divino" },
+		baihu = creature("baihu", "baihu", 2, "Épico", "Nenhum", "Perfeito"),
+	}
+	assert(Formulas.luckiest({}) == nil and Formulas.luckiest(items) == nil)
+	for _, entry in CreatureConfig do
+		if not entry.exclusiveQuality then
+			for _, modifier in { "Nenhum", "Divino" } do
+				local id = entry.id .. modifier
+				items[id] = creature(id, entry.id, entry.regionId, entry.rarity, modifier, "Normal")
+			end
+		end
+	end
+	local best = Formulas.luckiest(items)
+	for _, item in items do
+		local chance = if item.kind == "creature" then Formulas.creatureChance(item) else nil
+		assert(not chance or Formulas.creatureChance(best) <= chance)
+	end
+	-- A sorte vale mais que a renda: uma Divina da região 1 passa na frente de uma Comum da região 7.
+	local lucky = creature("a", "fada", 1, "Comum", "Divino", "Normal")
+	local rich = nil
+	for _, entry in CreatureConfig do
+		if entry.regionId == 7 and entry.rarity == "Comum" then
+			rich = creature("b", entry.id, 7, "Comum", "Nenhum", "Normal")
+		end
+	end
+	assert(Formulas.luckiest({ a = lucky, b = rich }) == (if Formulas.creatureChance(lucky) < Formulas.creatureChance(rich) then lucky else rich))
+end)
+
 test("tutorial avança e volta conforme o estado do jogador", function()
-	for step, automatic in { steal = false, hatch = false, collect = false, upgrade = true, train = true, done = true } do
+	for step, automatic in { steal = false, hatch = false, follow = false, collect = false, upgrade = true, train = true, done = true } do
 		assert(Formulas.collectsAlone(true, step) == automatic and not Formulas.collectsAlone(false, step))
 	end
 	local data = { tutorialStep = "steal", money = 0, pendingMoney = 0, slotCount = 2, items = {} }
@@ -761,11 +794,20 @@ test("tutorial avança e volta conforme o estado do jogador", function()
 	data.items.a.slot = 1
 	expect("hatch")
 	data.items.a.kind = "creature"
+	expect("follow")
+	data.pendingMoney, data.money, data.slotCount = 5, 12, 4 -- nem coletando ou comprando antes ele pula este passo
+	expect("follow")
+	data.money, data.slotCount = 0, 2
+	data.followerId = "a"
 	expect("collect")
-	data.items.a.slot = nil -- guardou a criatura antes de render
+	data.items.a.slot, data.followerId = nil, nil -- guardou a criatura antes de coletar
 	expect("place")
 	data.items.a.slot = 1
+	expect("follow")
+	data.followerId = "a"
 	data.money = 12
+	expect("upgrade")
+	data.followerId = nil -- daqui em diante não volta mais
 	expect("upgrade")
 	data.money, data.slotCount = 0, 4
 	expect("train")
