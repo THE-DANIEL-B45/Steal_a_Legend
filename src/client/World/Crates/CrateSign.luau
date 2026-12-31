@@ -1,6 +1,7 @@
 --!strict
 -- Placa em cima de cada caixote, para ele não se confundir com o cenário: martelo batendo, "Break this crate!", o que
--- pode sair dele e uma seta. Aparece mesmo atrás de árvores. Some no caixote que a criatura do jogador já ataca, para
+-- pode sair dele e uma seta. Só de perto e só no caixote mais próximo que está na tela: várias juntas poluíam a tela.
+-- Aparece mesmo atrás de árvores. Some no caixote que a criatura do jogador já ataca, para
 -- não tapar a luta, e durante o tutorial, que não deixa quebrar caixotes. Medidas em CrateSignConfig.
 -- Fica numa tela, e não no mundo, para as janelas a cobrirem e as cenas de câmera a esconderem.
 local Players = game:GetService("Players")
@@ -40,6 +41,7 @@ local signs: { [Model]: Sign } = {}
 local attackedBy = `AttackedBy{Players.LocalPlayer.UserId}`
 local inTutorial = true -- até chegar o progresso do jogador
 local screen: ScreenGui
+local current: Model? -- o caixote que está com a placa
 
 function CrateSign.add(model: Model, top: Vector3, landsAt: number)
 	local canvas = Instance.new("Frame")
@@ -112,20 +114,37 @@ local function swing(clock: number): number
 	return if turn < 0.7 then 28 * math.sin(turn / 0.7 * math.pi / 2) else 28 - 46 * math.sin((turn - 0.7) / 0.3 * math.pi)
 end
 
-local function place(model: Model, sign: Sign, camera: Camera)
+-- O caixote mais próximo que está na tela, a pouca distância e livre.
+local function choose(camera: Camera): Model?
+	if inTutorial then
+		return nil
+	end
+	local eye = camera.CFrame.Position
+	local serverNow = Workspace:GetServerTimeNow()
+	local best: Model?, bestDistance = nil, math.huge
+	for model, sign in signs do
+		local distance = (sign.top - eye).Magnitude
+		if distance > settings.maxDistance or serverNow < sign.landsAt or model:GetAttribute(attackedBy) then
+			continue
+		end
+		local point = camera:WorldToViewportPoint(sign.top)
+		-- Só a altura pode passar da tela: aí a placa desce até caber.
+		if point.Z <= 0 or point.X < 0 or point.X > camera.ViewportSize.X then
+			continue
+		end
+		if model == current then
+			distance *= settings.keepShare -- entre dois quase iguais, ela não fica pulando de um para o outro
+		end
+		if distance < bestDistance then
+			best, bestDistance = model, distance
+		end
+	end
+	return best
+end
+
+local function place(sign: Sign, camera: Camera)
 	local canvas = sign.canvas
 	local point = camera:WorldToViewportPoint(sign.top)
-	if
-		inTutorial
-		or point.Z <= 0
-		or point.Z > settings.maxDistance
-		or model:GetAttribute(attackedBy)
-		or Workspace:GetServerTimeNow() < sign.landsAt
-	then
-		canvas.Visible = false
-		sign.shownAt = nil
-		return
-	end
 	local now = os.clock()
 	local shownAt = sign.shownAt or now
 	sign.shownAt = shownAt
@@ -137,7 +156,6 @@ local function place(model: Model, sign: Sign, camera: Camera)
 	local pop = math.min((now - shownAt) / POP_SECONDS, 1)
 	sign.scale.Scale = size * math.max(pop + math.sin(pop * math.pi) * 0.25, 0.01)
 	canvas.Position = UDim2.fromOffset(point.X, math.max(point.Y, view.Y * settings.top + CANVAS.Y * size))
-	canvas.ZIndex = math.floor(settings.maxDistance - point.Z) -- a mais perto fica na frente
 	canvas.Visible = true
 	sign.hammer.Rotation = -swing(now)
 	sign.arrow.Position = UDim2.fromOffset(CANVAS.X / 2, CANVAS.Y - BOUNCE * math.abs(math.sin(now * 4)))
@@ -145,8 +163,14 @@ end
 
 local function draw()
 	local camera = Workspace.CurrentCamera
+	current = choose(camera)
 	for model, sign in signs do
-		place(model, sign, camera)
+		if model == current then
+			place(sign, camera)
+		else
+			sign.canvas.Visible = false
+			sign.shownAt = nil
+		end
 	end
 end
 
