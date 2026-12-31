@@ -652,3 +652,10 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] Compra simulada do Studio, do botão ao recibo: 2x por 10 minutos e Pacote Inicial.
 - [x] [Claude] O 2x por tempo diz "dinheiro e Velocidade", e não mais "tudo".
 - [ ] [Você] No jogo publicado, comprar um passe e um pacote barato com outra conta (o criador já tem todos os passes).
+
+## Tela deitada no celular e placas de upgrade novas (31/12/2026)
+- [x] [Claude] Em um iPhone 13 simulado, em pé, o jogo entra e vira sozinho para deitado.
+- [x] [Claude] Placas do templo e da esteira: sem dinheiro (a barra enche), com dinheiro (mão e seta) e no máximo.
+- [x] [Claude] Tocar na placa ou no botão compra; sem dinheiro, o botão abre o aviso de quanto falta.
+- [ ] [Você] Depois de publicar, entrar com o celular em pé: a tela vira?
+- [ ] [Você] As placas novas agradam, e um jogador novo entende que é para apertar?

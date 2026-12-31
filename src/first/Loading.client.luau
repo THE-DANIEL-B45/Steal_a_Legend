@@ -54,6 +54,9 @@ local TIPS = {
 local player = Players.LocalPlayer
 local startedAt = os.clock()
 
+-- O jogo é feito para a tela deitada: no celular ela vira sozinha, mesmo com o aparelho em pé.
+player:WaitForChild("PlayerGui").ScreenOrientation = Enum.ScreenOrientation.LandscapeSensor
+
 local function create(class: string, properties: { [string]: any }, parent: Instance?): any
 	local object = Instance.new(class) :: any
 	if object:IsA("GuiObject") then

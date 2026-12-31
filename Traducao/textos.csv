@@ -256,11 +256,11 @@ Key,Source,Context,Example,pt
 ,Auto Collect,,,Coleta Automática
 ,AUTO,,,COLETA
 ,COLLECT,,,AUTOMÁTICA
-,Treadmill level {n},,,Esteira nível {n}
+,Upgrade,,,Melhorar
+,Upgrade temple,,,Melhorar templo
+,Upgrade treadmill,,,Melhorar esteira
 ,{n} slots,,,{n} slots
-,{a} → {b} slots,,,{a} → {b} slots
 ,{n} slots (+{c}),,,{n} slots (+{c})
-,{a} → {b} slots (+{c}),,,{a} → {b} slots (+{c})
 ,You can't invite friends right now.,,,Não dá para convidar amigos agora.
 ,Store,,,Guardar
 ,Best follower,,,Melhor seguidor
