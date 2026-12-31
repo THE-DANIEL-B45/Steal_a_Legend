@@ -674,3 +674,9 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] Nada entra nas placas, e nenhuma das 7 esteiras encosta na dela.
 - [x] [Claude] Coletar funciona no lugar novo, e o botão azul da Coleta Automática cobre o verde.
 - [ ] [Você] As distâncias e as alturas agradam?
+
+## Placa em cima dos caixotes (31/12/2026)
+- [x] [Claude] Aparece de perto e de longe, em cima dos enfeites do caixote (regiões 1, 3, 4, 5 e 7), no computador e no celular mais baixo (Galaxy A06) simulado.
+- [x] [Claude] Escondida no tutorial e no caixote marcado como atacado pelo jogador; volta depois, e sai quando ele quebra.
+- [ ] [Você] Jogadores novos encontram os caixotes? A placa agrada?
+- [ ] [Você] No celular de verdade: o tamanho está bom?

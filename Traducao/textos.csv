@@ -229,6 +229,7 @@ Key,Source,Context,Example,pt
 ,Replace {name:translate},,,Substituir {name:translate}
 ,Attack,,,Atacar
 ,Crate,,,Caixote
+,Break this crate!,,,Quebre este caixote!
 ,This creature is too weak!,,,Criatura fraca demais!
 ,Trade creatures,,,Trocar criaturas
 ,Sell,,,Vender

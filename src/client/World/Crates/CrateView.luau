@@ -15,6 +15,7 @@ local TextStyle = require(Shared:WaitForChild("TextStyle"))
 local EffectParts = require(script.Parent.Parent:WaitForChild("EffectParts"))
 local CrateBuilder = require(script.Parent:WaitForChild("CrateBuilder"))
 local CrateLooks = require(script.Parent:WaitForChild("CrateLooks"))
+local CrateSign = require(script.Parent:WaitForChild("CrateSign"))
 local DamagePop = require(script.Parent:WaitForChild("DamagePop"))
 
 -- Distâncias em studs. [TESTAR]
@@ -324,6 +325,18 @@ local function createAura(view: { look: CrateLooks.Look, size: number }, anchor:
 	return light, motes
 end
 
+-- Do chão ao ponto mais alto, com os enfeites.
+local function getHeight(pieces: { Piece }): number
+	local height = 0
+	for _, piece in pieces do
+		local size, turn = piece.part.Size, piece.offset
+		local half = (math.abs(turn.RightVector.Y) * size.X + math.abs(turn.UpVector.Y) * size.Y + math.abs(turn.LookVector.Y) * size.Z) / 2
+		local center = if piece.spin then (piece.spin.center * piece.offset).Y else turn.Y
+		height = math.max(height, center + half)
+	end
+	return height
+end
+
 local function add(model: Instance)
 	if not model:IsA("Model") or views[model] then
 		return
@@ -373,6 +386,7 @@ local function add(model: Instance)
 	setHealth(view, model:GetAttribute("HealthLeft") :: number, maximum, true)
 	views[model] = view
 	folder.Parent = viewsFolder
+	CrateSign.add(model, (base * CFrame.new(0, getHeight(builder.pieces), 0)).Position, view.landsAt)
 
 	model:GetAttributeChangedSignal("HealthLeft"):Connect(function()
 		if views[model] ~= view then
@@ -383,6 +397,7 @@ local function add(model: Instance)
 			setHealth(view, left, maximum, false)
 		else
 			views[model] = nil
+			CrateSign.remove(model)
 			if view.shown then
 				popDamage(view, 0, maximum)
 				shatter(view)
@@ -396,6 +411,7 @@ local function remove(model: Instance)
 	local view = views[model :: Model]
 	if view then -- saiu de perto, sem quebrar
 		views[model :: Model] = nil
+		CrateSign.remove(model :: Model)
 		view.folder:Destroy()
 	end
 end
