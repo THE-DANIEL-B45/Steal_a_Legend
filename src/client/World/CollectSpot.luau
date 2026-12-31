@@ -26,7 +26,7 @@ local PASS_KEY = "autoCollect"
 
 -- Texto, em studs
 local BOARD_SIZE = Vector2.new(12, 2.9)
-local BOARD_POSITION = Vector3.new(2.5, 9.8, -1) -- acima da placa do templo, para não tapá-la
+local BOARD_POSITION = Vector3.new(2.5, 11.4, 0) -- acima da placa do templo, para não tapá-la
 local BOARD_DISTANCE = 70
 -- Parte da altura do quadro
 local MONEY_ROW, DIAMOND_ROW, HINT_ROW = 0.4, 0.33, 0.27

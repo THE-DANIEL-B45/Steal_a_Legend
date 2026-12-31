@@ -1,5 +1,6 @@
 --!strict
 -- Jogo de ritmo da esteira: enquanto o jogador corre, os tênis caem e ele aperta na hora certa.
+-- No modo automático nada cai, e o ganho é fixo. Um botão troca de modo e outro tira o jogador da esteira.
 -- Esta tela julga o toque; o servidor guarda a barra de perfeição e confere o ritmo (SpeedService).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -20,6 +21,12 @@ local HINTS = {
 	[Enum.PreferredInput.Gamepad] = "Press A on the beat! Walk to leave",
 	[Enum.PreferredInput.Touch] = "Tap the screen on the beat! Walk to leave",
 }
+-- No automático, o pulo não é um toque: ele sai da esteira.
+local AUTO_HINTS = {
+	[Enum.PreferredInput.KeyboardAndMouse] = "Walk or press SPACE to leave",
+	[Enum.PreferredInput.Gamepad] = "Walk or press A to leave",
+	[Enum.PreferredInput.Touch] = "Walk or jump to leave",
+}
 local KEYS = {
 	[Enum.KeyCode.F] = true,
 	[Enum.KeyCode.ButtonX] = true,
@@ -33,6 +40,8 @@ type Note = { hitAt: number, fall: number, beaten: boolean, view: RhythmView.Not
 local Rhythm = {}
 
 local playing = false
+local auto = false -- vale até o jogador trocar de modo ou sair do jogo
+local shown: RhythmView.Mode = "hidden"
 local notes: { Note } = {} -- a primeira é a próxima a chegar
 local lastHitAt = 0 -- a hora certa da última nota criada
 local halfBeatAt: number? = nil
@@ -61,6 +70,10 @@ local function report(hit: RhythmMath.Hit)
 end
 
 local function refreshHint()
+	if auto then
+		RhythmView.setHint(AUTO_HINTS[UserInputService.PreferredInput] or "Walk to leave")
+		return
+	end
 	RhythmView.setHint(if hits < 6 then HINTS[UserInputService.PreferredInput] or "" else "Walk to leave")
 end
 
@@ -69,6 +82,7 @@ local function miss(note: Note, text: string)
 	combo = 0
 	if misses >= RhythmConfig.quietMisses then
 		RhythmView.clearCombo()
+		RhythmView.suggestAuto(true) -- quem só quer treinar parado
 	else
 		RhythmView.miss(text)
 		GameSounds.play("beatMiss")
@@ -82,6 +96,7 @@ end
 local function press()
 	local note = notes[1]
 	misses = 0
+	RhythmView.suggestAuto(false)
 	if not note then
 		return
 	end
@@ -115,9 +130,15 @@ local function setPlaying(value: boolean)
 	if value then
 		lastHitAt = os.clock() + 0.3
 		reportedAt = os.clock()
-		refreshHint()
 	end
-	RhythmView.setVisible(value)
+end
+
+local function toggleAuto()
+	auto = not auto
+	meter, hits, bestLevel = 0, 0, 0
+	task.spawn(pcall, function()
+		Remotes.func("SetTreadmillAuto"):InvokeServer(auto)
+	end)
 end
 
 local function addNotes(now: number)
@@ -161,9 +182,16 @@ local function update(deltaTime: number)
 		meter, hits, bestLevel = 0, 0, 0
 	end
 	-- Com uma janela ou uma cena aberta, a barra de itens some, e o jogo de ritmo espera junto.
-	local wanted = running and Hotbar.isVisible()
+	local visible = running and Hotbar.isVisible()
+	local wanted = visible and not auto
 	if wanted ~= playing then
 		setPlaying(wanted)
+	end
+	local mode: RhythmView.Mode = if not visible then "hidden" elseif auto then "auto" else "game"
+	if mode ~= shown then
+		shown = mode
+		RhythmView.setMode(mode)
+		refreshHint()
 	end
 	local now = os.clock()
 	if now - reportedAt > RhythmConfig.silenceSeconds then
@@ -191,7 +219,7 @@ function Rhythm.isPlaying(): boolean
 end
 
 function Rhythm.start()
-	RhythmView.start()
+	RhythmView.start(toggleAuto, TreadmillRun.leave)
 	RunService.RenderStepped:Connect(update)
 	-- O pulo (espaço, A ou o botão do celular) chega por TreadmillRun.
 	UserInputService.InputBegan:Connect(function(input, processed)

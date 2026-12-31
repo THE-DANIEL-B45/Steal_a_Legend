@@ -18,6 +18,7 @@ local levels: { Level } = {
 
 return table.freeze({
 	levels = levels,
+	autoMultiplier = 1, -- [TESTAR] ganho no modo automático, sempre o mesmo e sem jogar
 	secondsToFull = 30, -- acertando tudo na mosca
 
 	-- Do começo ao fim da barra: quanto mais cheia, mais rápido. No fim, para de acelerar.

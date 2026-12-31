@@ -55,9 +55,22 @@ local function showHealth(crate: Crate)
 	crate.model:SetAttribute("HealthLeft", if crate.health <= EMPTY then 0 else crate.health)
 end
 
+-- Marca no caixote quem o ataca: a tela desse jogador esconde o botão (client/World/Crates/CratePrompts).
+local function setAttack(player: Player, attack: Attack?)
+	local name = `AttackedBy{player.UserId}`
+	local old = attacks[player]
+	if old then
+		old.crate.model:SetAttribute(name, nil)
+	end
+	attacks[player] = attack
+	if attack then
+		attack.crate.model:SetAttribute(name, true)
+	end
+end
+
 local function stopAttack(player: Player)
 	if attacks[player] then
-		attacks[player] = nil
+		setAttack(player, nil)
 		services.TempleService.recallFollower(player)
 	end
 end
@@ -84,7 +97,7 @@ local function startAttack(player: Player, crate: Crate)
 		Remotes.event("CrateTooStrong"):FireClient(player, follower.creatureId, follower.modifier)
 		return
 	end
-	attacks[player] = { crate = crate, creatureId = follower.id, nextHitAt = os.clock() + CrateConfig.hitSeconds }
+	setAttack(player, { crate = crate, creatureId = follower.id, nextHitAt = os.clock() + CrateConfig.hitSeconds })
 
 	-- Do lado de onde o jogador está, de frente para o caixote.
 	local offset = (living.root.Position - crate.position) * Vector3.new(1, 0, 1)
@@ -202,7 +215,7 @@ function CrateService.start()
 end
 
 function CrateService.playerRemoving(player: Player)
-	attacks[player] = nil
+	setAttack(player, nil)
 	for _, crate in crates do
 		crate.damage[player] = nil
 	end

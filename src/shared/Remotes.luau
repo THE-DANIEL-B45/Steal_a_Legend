@@ -25,6 +25,7 @@ local FUNCTIONS = {
 	"BuyTrail", -- TrailService (id: string) TrailConfig
 	"EquipTrail", -- TrailService (id: string) o que já está equipado é tirado
 	"HitBeat", -- SpeedService (hit: RhythmMath.Hit) toque no jogo de ritmo da esteira; devolve também `meter`
+	"SetTreadmillAuto", -- SpeedService (auto: boolean) modo automático da esteira, sem o jogo de ritmo
 	"SwingBat", -- CombatService ()
 	"HitWithBat", -- CombatService (userId: number) quem o arco do último golpe tocou na tela de quem bate
 	"Parry", -- CombatService ()

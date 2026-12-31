@@ -8,6 +8,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local RhythmConfig = require(Shared.Config:WaitForChild("RhythmConfig"))
 local TextStyle = require(Shared:WaitForChild("TextStyle"))
 
+local Hotbar = require(script.Parent:WaitForChild("Hotbar"))
 local HudKit = require(script.Parent:WaitForChild("HudKit"))
 local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent.Kit)
@@ -19,7 +20,22 @@ local WHITE = Color3.new(1, 1, 1)
 local CENTER = UDim2.fromScale(0.5, 0.5)
 local MIDDLE = Vector2.new(0.5, 0.5)
 
-local TARGET_Y = 0.6 -- parte da altura da tela
+-- `target` é parte da altura da tela; o resto, a distância do meio da moldura. No celular deitado tudo se junta.
+-- Os botões ficam logo acima da barra de itens: `gap` é o espaço até ela, e `button`, a menor altura deles em pixels.
+type Layout = {
+	target: number,
+	judgement: number,
+	auto: number,
+	hint: number,
+	meter: number,
+	meterScale: number,
+	gap: number,
+	button: number,
+}
+local TALL: Layout =
+	{ target = 0.6, judgement = 98, auto = 92, hint = 146, meter = 78, meterScale = 1, gap = 22, button = 34 }
+local SHORT: Layout =
+	{ target = 0.42, judgement = -100, auto = 40, hint = 82, meter = 40, meterScale = 0.86, gap = 10, button = 38 }
 local TARGET = 116 -- lado da moldura
 local TARGET_CORNER = 30
 local TARGET_COLORS = { rgb(255, 248, 190), rgb(255, 190, 40) }
@@ -41,6 +57,11 @@ for index, level in RhythmConfig.levels do
 	LEVELS[index] = { name = level.name, from = level.from, multiplier = level.multiplier, colors = colors }
 end
 
+local MODE_BUTTON = Vector2.new(250, 54)
+local LEAVE_BUTTON = Vector2.new(170, 54)
+local BUTTON_GAP = 16
+
+export type Mode = "hidden" | "game" | "auto"
 export type Note = { frame: Frame, icon: ImageLabel, trail: Frame }
 
 local RhythmView = {}
@@ -62,6 +83,11 @@ local fillScale: UIScale
 local rows: { { label: TextLabel, scale: UIScale, mark: Frame } } = {}
 local banner: TextLabel
 local bannerScale: UIScale
+local autoLabel: TextLabel
+local buttons: Frame
+local meterScale: UIScale
+local buttonsScale: UIScale
+local modeButton: MenuKit.Button
 local shownLevel = -1
 local shownMeter = 0
 
@@ -153,6 +179,7 @@ local function createMeter()
 	meterHolder.AnchorPoint = Vector2.new(0.5, 1)
 	meterHolder.Size = UDim2.fromOffset(METER.X, METER.Y)
 	meterHolder.BackgroundTransparency = 1
+	meterScale = newScale(meterHolder)
 	local plate = MenuKit.plate(meterHolder, {
 		size = METER,
 		at = Vector2.zero,
@@ -188,21 +215,52 @@ local function createMeter()
 	meterHolder.Parent = root
 end
 
+-- Trocar de modo e sair, embaixo de tudo.
+local function createButtons(onMode: () -> (), onLeave: () -> ())
+	local holder = Instance.new("Frame")
+	buttons = holder
+	holder.Name = "Buttons"
+	holder.AnchorPoint = Vector2.new(0.5, 1)
+	holder.Size = UDim2.fromOffset(MODE_BUTTON.X + BUTTON_GAP + LEAVE_BUTTON.X, MODE_BUTTON.Y)
+	holder.BackgroundTransparency = 1
+	holder.ZIndex = 10
+	buttonsScale = newScale(holder)
+	modeButton = MenuKit.button(holder, { name = "Mode", size = MODE_BUTTON, at = Vector2.zero, theme = "blue", text = "Auto", max = 30, onActivated = onMode })
+	MenuKit.button(holder, {
+		name = "Leave",
+		size = LEAVE_BUTTON,
+		at = Vector2.new(MODE_BUTTON.X + BUTTON_GAP, 0),
+		theme = "red",
+		text = "Leave",
+		max = 30,
+		onActivated = onLeave,
+	})
+	holder.Parent = root
+end
+
 local function resize()
 	local screen = root.Parent :: ScreenGui
 	local scale = HudKit.getScale()
-	length = screen.AbsoluteSize.Y * TARGET_Y / scale
+	local layout = if HudKit.isShort() then SHORT else TALL
+	root.Position = UDim2.fromScale(0.5, layout.target)
+	judgement.Position = CENTER + UDim2.fromOffset(0, layout.judgement)
+	autoLabel.Position = CENTER + UDim2.fromOffset(0, layout.auto)
+	hint.Position = CENTER + UDim2.fromOffset(0, layout.hint)
+	local bottom = screen.AbsoluteSize.Y * (1 - layout.target) - Hotbar.getHeight()
+	buttons.Position = CENTER + UDim2.fromOffset(0, bottom / scale - layout.gap)
+	meterScale.Scale = layout.meterScale
+	buttonsScale.Scale = math.max(1, layout.button / (MODE_BUTTON.Y * scale))
+	length = screen.AbsoluteSize.Y * layout.target / scale
 	lane.Size = UDim2.fromOffset(8, math.max(length - TARGET / 2, 0))
 	local half = screen.AbsoluteSize.X / 2 / scale
-	meterHolder.Position = CENTER + UDim2.fromOffset(math.min(METER_X, half - METER_ROOM), TARGET / 2 + 20)
+	meterHolder.Position = CENTER + UDim2.fromOffset(math.min(METER_X, half - METER_ROOM), layout.meter)
 end
 
-function RhythmView.start()
+function RhythmView.start(onMode: () -> (), onLeave: () -> ())
 	local screen = Kit.screen("Rhythm", 1)
 	root = Instance.new("Frame")
 	root.Name = "Root"
 	root.AnchorPoint = MIDDLE
-	root.Position = UDim2.fromScale(0.5, TARGET_Y)
 	root.Size = UDim2.fromOffset(TARGET, TARGET)
 	root.BackgroundTransparency = 1
 	root.Visible = false
@@ -218,24 +276,42 @@ function RhythmView.start()
 	effects.ZIndex = 7
 	newScale(effects).Scale = 0.6
 	effects.Parent = root
-	judgement, judgementScale = newText("Judgement", 46, Vector2.new(0, 98), GOOD_COLORS)
+	judgement, judgementScale = newText("Judgement", 46, Vector2.zero, GOOD_COLORS)
 	comboLabel = newText("Combo", 34, Vector2.new(-125, 0), HudKit.colors.bonus)
-	hint = newText("Hint", 27, Vector2.new(0, 146), HudKit.colors.white)
+	hint = newText("Hint", 27, Vector2.zero, HudKit.colors.white)
 	banner, bannerScale = newText("Banner", 78, Vector2.new(0, -190), HudKit.colors.bonus)
 	banner.Visible = false
+	autoLabel = newText("Auto", 46, Vector2.zero, HudKit.colors.bonus)
+	autoLabel.Text = `Auto training: {RhythmConfig.autoMultiplier}x`
 	createMeter()
+	createButtons(onMode, onLeave)
 	root.Parent = screen
-	resize()
+	-- Os dois: a tela pode mudar antes da câmera, e aí a escala e o arranjo ainda seriam os antigos.
+	HudKit.onResize(resize)
 	screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
 	RhythmView.setMeter(0, 0, 0)
 end
 
-function RhythmView.setVisible(visible: boolean)
-	root.Visible = visible
-	if visible then
-		judgement.Text, comboLabel.Text = "", ""
-		banner.Visible = false
+function RhythmView.setMode(mode: Mode)
+	root.Visible = mode ~= "hidden"
+	local game = mode == "game"
+	for _, object: GuiObject in { lane, target, effects, meterHolder, judgement, comboLabel } do
+		object.Visible = game
 	end
+	autoLabel.Visible = mode == "auto"
+	judgement.Text, comboLabel.Text = "", ""
+	banner.Visible = false
+	modeButton.setPulse(false)
+	if game then
+		modeButton.set("Auto", "blue", true)
+	else
+		modeButton.set(`Play: up to {LEVELS[#LEVELS].multiplier}x`, "green", true)
+	end
+end
+
+-- O botão do modo automático pulsa para quem está parado sem jogar.
+function RhythmView.suggestAuto(on: boolean)
+	modeButton.setPulse(on)
 end
 
 function RhythmView.newNote(): Note

@@ -66,7 +66,9 @@ local TEMPLE_HEIGHT = 3 * SCALE
 local TREADMILL_OFFSET = CFrame.new(-15, 0, -29) * CFrame.Angles(0, math.pi, 0)
 local BELT = { center = Vector3.new(0, 0, -0.3), size = Vector3.new(5, 0.7, 8.8) }
 local CONSOLE = { center = Vector3.new(0, 0, 4.8), size = Vector3.new(6, 5, 1.4) }
-local COLLECT_OFFSET = CFrame.new(9 * WIDE, 0, -18 * SCALE)
+-- Afastado da placa do templo, para não parecer parte dela.
+local COLLECT_OFFSET = CFrame.new(9 * WIDE, 0, -20 * SCALE)
+local COLLECT_ART = CFrame.new(9 * WIDE, 0, -18 * SCALE) -- onde ele está no modelo
 local COLLECT_SIZE = Vector3.new(6, 0.55, 6) * TEMPLE_SCALE
 -- Camadas que cobrem o botão verde da artista, de quem tem a Coleta Automática. Lado e altura.
 local AUTO_COLLECT_LAYERS = { Vector2.new(6.9, 0.2) * SCALE, Vector2.new(6.3, 0.6) * SCALE, Vector2.new(5.5, 0.64) * SCALE }
@@ -74,11 +76,13 @@ local AUTO_COLLECT_IMAGE = "rbxassetid://104524954351557" -- dinheiro azul
 -- No meio do círculo, entre a esteira e o botão de coleta.
 local SPAWN_OFFSET = CFrame.new(0, 0.4 * SCALE, -20 * SCALE)
 -- Placas de upgrade da artista. A da esteira ficava atrás dela, que agora é alta: foi para o lado de fora,
--- virada para o círculo e atrás do painel. O dono vê o botão de compra na frente do quadro.
+-- virada para o círculo e atrás do painel. A do templo tem os pés altos, por causa dos arbustos na frente dela.
+-- O dono vê o botão de compra na frente do quadro.
 local SIGN_BOARD = { size = Vector3.new(5.2 * WIDE, 3.2 * SCALE, 0.1), height = 1.25 * SCALE, front = -0.45 * SCALE }
+local TEMPLE_SIGN_LIFT = 1.4 * SCALE -- SIGN_LIFT em tools/exportar_cenario.py
 local SIGN_OFFSETS = {
-	TreadmillSign = CFrame.new(-21, 0, -21.5) * CFrame.Angles(0, -math.pi / 2, 0),
-	TempleSign = CFrame.new(9 * WIDE, 0, -11.94 * SCALE),
+	TreadmillSign = CFrame.new(-21.7, 0, -23) * CFrame.Angles(0, -math.pi / 2, 0),
+	TempleSign = CFrame.new(9 * WIDE, TEMPLE_SIGN_LIFT, -11.94 * SCALE),
 }
 -- Slot de destaque, na frente do pátio e do lado do botão de coleta: à direita de quem sai do templo.
 local SHOWCASE_OFFSET = CFrame.new(16, 0, -42.25)
@@ -510,6 +514,14 @@ local function buildTempleColliders(parent: Instance, center: CFrame, data: Scen
 	end
 end
 
+-- Leva uma peça do lugar que ela tem no modelo da artista para o lugar dela no jogo.
+local function movePiece(art: Model, name: string, center: CFrame, from: CFrame, to: CFrame)
+	local part = art:FindFirstChild(name)
+	if part and part:IsA("BasePart") then
+		part.CFrame = center * to * from:Inverse() * center:ToObjectSpace(part.CFrame)
+	end
+end
+
 -- `slotCount` escolhe o templo; `openSlots` inclui os slots do passe.
 local function showTemple(base: Base, slotCount: number, openSlots: number)
 	local key = `{slotCount}|{openSlots}`
@@ -532,12 +544,9 @@ local function showTemple(base: Base, slotCount: number, openSlots: number)
 	local folder = Instance.new("Folder")
 	folder.Name = "Temple"
 	local art = Scenery.place(name, center, folder, TEMPLE_SCALE)
-	local sign = art and art:FindFirstChild("SignTreadmill")
-	if sign and sign:IsA("BasePart") then
-		sign.CFrame = center
-			* SIGN_OFFSETS.TreadmillSign
-			* TREADMILL_SIGN_ART:Inverse()
-			* center:ToObjectSpace(sign.CFrame)
+	if art then
+		movePiece(art, "SignTreadmill", center, TREADMILL_SIGN_ART, SIGN_OFFSETS.TreadmillSign)
+		movePiece(art, "CollectButton", center, COLLECT_ART, COLLECT_OFFSET)
 	end
 	buildTempleColliders(folder, center, data, art ~= nil)
 

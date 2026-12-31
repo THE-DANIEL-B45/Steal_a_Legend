@@ -1377,6 +1377,8 @@ test("ritmo da esteira: níveis, tempo e erros", function()
 	assert(perfect > 25 and perfect < 32 and good > perfect and good < 42)
 	assert(RhythmMath.multiplier(0) == 1 and RhythmMath.multiplier(1) == 5)
 	assert(RhythmMath.apply(0, "miss") == 0 and RhythmMath.apply(1, "perfect") == 1)
+	-- O automático nunca rende mais que jogar bem.
+	assert(RhythmConfig.autoMultiplier >= 1 and RhythmConfig.autoMultiplier < 5)
 	-- Um erro no topo não tira mais que um nível.
 	assert(RhythmMath.level(RhythmMath.apply(1, "miss")) >= #RhythmConfig.levels - 1)
 	assert(RhythmMath.judge(0.05) == "perfect" and RhythmMath.judge(-0.15) == "good" and RhythmMath.judge(0.2) == nil)

@@ -3,7 +3,9 @@
 -- Em studs, nos eixos do Roblox, com a frente em -Z e a origem do arquivo da artista.
 return {
 	pieces = {
+		{ name = "CollectButton", center = { 9, 0.32, -18 }, size = { 6, 0.64, 6 } },
 		{ name = "Roof", center = { 9.601, 14.939, 6.618 }, size = { 2.224, 2.081, 27.556 } },
+		{ name = "SignTemple", center = { 9, 2.943, -11.935 }, size = { 5.3, 5.914, 0.77 } },
 		{ name = "SignTreadmill", center = { -9, 2.245, -11.935 }, size = { 5.3, 4.511, 0.77 } },
 		{ name = "Solid_1", center = { 0, 3.322, 0 }, size = { 26, 8.645, 50 } },
 		{ name = "Solid_2", center = { 0.002, 2.282, 7.001 }, size = { 25.937, 4.601, 35.921 } },
@@ -31,7 +33,7 @@ return {
 		{ center = { -4.798, 1.595, -12.104 }, size = { 2.029, 3.216, 3.43 } },
 		{ center = { 4.091, 5.999, 19.589 }, size = { 1.887, 6.019, 1.878 } },
 		{ center = { -4.103, 6.013, 19.6 }, size = { 1.88, 6.032, 1.891 } },
-		{ center = { 9, 2.243, -11.935 }, size = { 5, 4.514, 0.47 } },
+		{ center = { 9, 2.943, -11.935 }, size = { 5, 5.914, 0.47 } },
 		{ center = { -9.594, 6.696, -5.994 }, size = { 1.872, 7.427, 1.888 } },
 		{ center = { 6.005, 5.204, -6.001 }, size = { 1.869, 4.434, 1.88 } },
 		{ center = { -6.006, 5.209, -5.99 }, size = { 1.854, 4.432, 1.881 } },

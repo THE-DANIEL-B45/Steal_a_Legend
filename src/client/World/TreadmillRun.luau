@@ -19,6 +19,7 @@ local findBase = require(script.Parent.Parent:WaitForChild("UI"):WaitForChild("f
 local MAX_HEIGHT = 7 -- da lona ao centro do corpo
 local MAX_PULL = 7 -- mais longe que isso, alguém levou o jogador embora (noite, chefe): solta
 local EXIT_SECONDS = 0.7 -- pulo para fora
+local EXIT_STUDS = 11 -- quem é rápido para antes, para não atravessar a base
 local AFTER_CONTROLS = Enum.RenderPriority.Character.Value + 1
 
 type Run = { humanoid: Humanoid, root: BasePart, target: CFrame, track: AnimationTrack? }
@@ -36,6 +37,7 @@ local exitDirection = Vector3.zero
 local onJump: (() -> ())?
 local wasJumping = false
 local canWalkOff = false -- só depois de soltar as teclas com que subiu
+local canJumpOff = false -- o mesmo, para quem subiu pulando
 local walkingSince: number?
 local othersTracks: { [Humanoid]: AnimationTrack } = {}
 
@@ -99,6 +101,7 @@ local function start(belt: BasePart, humanoid: Humanoid, root: BasePart)
 	end
 	humanoid.AutoRotate = false
 	canWalkOff = false
+	canJumpOff = false
 	run = {
 		humanoid = humanoid,
 		root = root,
@@ -107,13 +110,17 @@ local function start(belt: BasePart, humanoid: Humanoid, root: BasePart)
 	}
 end
 
-local function jumpOff()
+-- `hop`: dá o pulo; sem isto, o jogador já está pulando.
+local function jumpOff(hop: boolean)
 	local current = run
 	stop()
 	if current then
 		-- Para o lado do círculo, onde o caminho está livre.
 		exitDirection = current.target.RightVector
-		exitUntil = os.clock() + EXIT_SECONDS
+		exitUntil = os.clock() + math.min(EXIT_SECONDS, EXIT_STUDS / math.max(current.humanoid.WalkSpeed, 1))
+		if hop then
+			current.humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+		end
 	end
 end
 
@@ -139,8 +146,12 @@ local function update()
 		return
 	end
 	if humanoid.Jump or humanoid:GetState() == Enum.HumanoidStateType.Jumping then
-		jumpOff()
-		return
+		if canJumpOff then
+			jumpOff(false)
+			return
+		end
+	else
+		canJumpOff = true
 	end
 	root.CFrame = root.CFrame:Lerp(current.target, 0.35)
 	root.AssemblyLinearVelocity = Vector3.zero
@@ -252,6 +263,11 @@ end
 
 function TreadmillRun.isRunning(): boolean
 	return run ~= nil
+end
+
+-- Botão de sair (UI/Rhythm).
+function TreadmillRun.leave()
+	jumpOff(true)
 end
 
 -- `callback` recebe o pulo no lugar da saída. nil = o pulo volta a sair.

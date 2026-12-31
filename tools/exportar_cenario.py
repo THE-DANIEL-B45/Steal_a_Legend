@@ -43,8 +43,13 @@ TEXTS = [
 # Partes do templo que o jogo move ou trata à parte.
 GROUPS = {
     "SignTreadmill": r"Upgrade_Sign_R$",
+    "SignTemple": r"Upgrade_Sign_L$",
+    "CollectButton": r"Cash_Button$",
     "Roof": r"(Roof|Roof_Crest|Pediments|Pediment_Relief|Palmette|Pegasus|Victory_..|Griffin_..)$",
 }
+# As molduras douradas das placas e do botão estão neste objeto, junto com as do resto do templo: cada uma vai com a sua peça.
+TRIMS = r"Gold_Trims$"
+SIGN_LIFT = 1.4  # a placa do templo sobe com os pés esticados, para os arbustos não a taparem; TEMPLE_SIGN_LIFT em WorldService
 # Do piso para cima. Separadas por lado: no jogo, o lado que tapa a câmera fica transparente (client/World/TempleFade).
 SEE_THROUGH = r"^(?!Fallen).*(Column|Wall|Entablature|Curtains|Drapes|Banner|Banners|Main_Sign|Sign_Post|Gold_Trims)(_|$)"
 TEMPLE_SKIP = r"(Conveyor|Slot_\d+)$"  # a esteira e os slots são modelos à parte
@@ -561,6 +566,8 @@ def export_temples():
         depth = 0
         for o in meshes_in(collection):
             mesh = world_mesh(o)
+            if re.search(GROUPS["SignTemple"], o.name):
+                lift_sign(mesh)
             low, high = bounds(mesh)
             slot = re.search(r"Slot_(\d+)$", o.name)
             if slot:
@@ -577,8 +584,19 @@ def export_temples():
             if group or not re.search(SEE_THROUGH, o.name):
                 add(parts, palette, mesh, group)
             else:
-                walls.append(mesh)
-        for mesh in walls:
+                walls.append((o.name, mesh))
+        for owner, mesh in walls:
+            if re.search(TRIMS, owner):
+                # O objeto inteiro primeiro: mantém a ordem das cores na paleta, já enviada ao Roblox.
+                for piece in split_sides(mesh, depth).values():
+                    add({}, palette, piece)
+                for group in ("SignTreadmill", "SignTemple", "CollectButton"):
+                    piece = part_of(mesh, lambda f: trim_group(f.calc_center_bounds()) == group)
+                    if piece:
+                        if group == "SignTemple":
+                            lift_sign(piece)
+                        add(parts, palette, piece, group)
+                mesh = part_of(mesh, lambda f: trim_group(f.calc_center_bounds()) is None)
             for side, piece in split_sides(mesh, depth).items():
                 add(parts, palette, piece, side)
         extra = [f"\tbackZ = {fmt(depth)}, -- fundo do templo", "\tslots = { -- centro de cada um, no chão do templo"]
@@ -595,6 +613,24 @@ def export_temples():
     for name in [n for n in slot_parts if n not in ("Number1", "Number2")]:
         slot_parts["Pass" + name] = [slot_palette.purple(m) for m in slot_parts[name]]
     export("slots", slot_parts, slot_palette, [])
+
+
+def lift_sign(mesh):
+    for v in mesh.vertices:
+        if v.co.z > 0.3:  # as bases dos pés ficam no chão
+            v.co.z += SIGN_LIFT
+
+
+# De qual peça de GROUPS é a moldura dourada nesse ponto; None para as do próprio templo.
+def trim_group(point):
+    side = abs(point.x)
+    if not 5.8 < side < 12.2:
+        return None
+    if -12.6 < point.y < -11.5 and 1.6 < point.z < 5.4:
+        return "SignTreadmill" if point.x > 0 else "SignTemple"
+    if point.x < 0 and -21.3 < point.y < -14.7 and 0 < point.z < 0.9:
+        return "CollectButton"
+    return None
 
 
 # { lado: malha }. Uma peça pequena, como uma coluna, vai inteira para um lado; as compridas são cortadas.

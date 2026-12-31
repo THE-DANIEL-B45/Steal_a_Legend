@@ -23,6 +23,7 @@ type State = {
 	steppedAt: number,
 	trainedSeconds: number, -- tempo na esteira ainda não convertido em Velocidade
 	onBeltAt: number, -- última vez em cima da esteira
+	auto: boolean, -- modo automático: ganho fixo, sem o jogo de ritmo
 	meter: number, -- barra de perfeição; RhythmMath
 	reportedAt: number, -- último toque
 	credit: number, -- segundos de ritmo que o jogador ainda pode gastar em acertos
@@ -35,9 +36,13 @@ local services: Contracts.Services
 local states: { [Player]: State } = {}
 local fixedWalkSpeed: { [Player]: number } = {}
 
+local function getBonus(state: State): number
+	return if state.auto then RhythmConfig.autoMultiplier else RhythmMath.multiplier(state.meter)
+end
+
 local function setMeter(player: Player, state: State, meter: number)
 	state.meter = meter
-	player:SetAttribute("TreadmillBonus", RhythmMath.multiplier(meter)) -- client/World/TreadmillGain
+	player:SetAttribute("TreadmillBonus", getBonus(state)) -- client/World/TreadmillGain
 end
 
 local function step(player: Player, state: State)
@@ -57,7 +62,7 @@ local function step(player: Player, state: State)
 	end
 
 	-- Os bônus se somam: ritmo de 5x com bônus 2x dá 6x.
-	local multiplier = services.BoostService.getMultiplier(player) + RhythmMath.multiplier(state.meter) - 1
+	local multiplier = services.BoostService.getMultiplier(player) + getBonus(state) - 1
 	-- Segundos inteiros, para a Velocidade subir em valores redondos.
 	state.trainedSeconds += elapsed
 	local seconds = math.floor(state.trainedSeconds)
@@ -71,7 +76,7 @@ end
 -- A tela do jogador julga o toque; aqui os acertos não passam do ritmo das notas.
 local function hitBeat(player: Player, hit: any): Types.Result & { meter: number? }
 	local state = states[player]
-	if not state or (hit ~= "perfect" and hit ~= "good" and hit ~= "miss") then
+	if not state or state.auto or (hit ~= "perfect" and hit ~= "good" and hit ~= "miss") then
 		return { ok = false }
 	end
 	local now = Workspace:GetServerTimeNow()
@@ -89,6 +94,16 @@ local function hitBeat(player: Player, hit: any): Types.Result & { meter: number
 	end
 	setMeter(player, state, RhythmMath.apply(state.meter, hit))
 	return { ok = true, meter = state.meter }
+end
+
+local function setAuto(player: Player, auto: any): Types.Result
+	local state = states[player]
+	if not state or type(auto) ~= "boolean" then
+		return { ok = false }
+	end
+	state.auto = auto
+	setMeter(player, state, 0)
+	return { ok = true }
 end
 
 local function buyTreadmill(player: Player): Types.Result
@@ -115,6 +130,7 @@ end
 
 function SpeedService.start()
 	bindRemote("HitBeat", hitBeat)
+	bindRemote("SetTreadmillAuto", setAuto)
 	bindRemote("BuyTreadmill", buyTreadmill)
 	task.spawn(function()
 		while true do
@@ -132,6 +148,7 @@ function SpeedService.playerReady(player: Player)
 		steppedAt = Workspace:GetServerTimeNow(),
 		trainedSeconds = 0,
 		onBeltAt = 0,
+		auto = false,
 		meter = 0,
 		reportedAt = 0,
 		credit = 0,

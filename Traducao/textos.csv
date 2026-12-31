@@ -328,6 +328,12 @@ Key,Source,Context,Example,pt
 ,Press A on the beat! Walk to leave,,,Aperte A no tempo certo! Ande para sair
 ,Tap the screen on the beat! Walk to leave,,,Toque na tela no tempo certo! Ande para sair
 ,Walk to leave,,,Ande para sair
+,Walk or press SPACE to leave,,,Ande ou aperte ESPAÇO para sair
+,Walk or press A to leave,,,Ande ou aperte A para sair
+,Walk or jump to leave,,,Ande ou pule para sair
+,Leave,,,Sair
+,Auto training: {n}x,,,Treino automático: {n}x
+,Play: up to {n}x,,,Jogar: até {n}x
 ,EARLY!,,,CEDO!
 ,LATE!,,,TARDE!
 ,OOPS!,,,OPS!

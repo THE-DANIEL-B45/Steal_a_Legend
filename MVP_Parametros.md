@@ -357,6 +357,7 @@ Todos os níveis são provisórios. Do 3 em diante, cada nível serve para trein
 | Parâmetro | Valor | Origem |
 |---|---|---|
 | Níveis do ritmo (`RhythmConfig`) | Bom 1,2x, Craque 1,5x, Perfeito 2x, Perfeitíssimo 3x, Divino 5x | Pedido do dono; do 2x ao 3x, [TESTAR] |
+| Modo automático (`autoMultiplier`) | 1x, sempre | Pedido do dono; o valor é [TESTAR] |
 | Onde cada nível começa na barra | 12%, 32%, 53%, 74% e 95% | [TESTAR] |
 | Tempo até o Divino | cerca de 28 s só com "NA MOSCA!"; um "BOA!" enche 75% disso | Pedido do dono (30 s) |
 | Tempo entre dois tênis | de 1 s a 0,55 s, conforme a barra; no fim, não acelera mais | [TESTAR] |
@@ -982,3 +983,13 @@ Aura da esteira (`AuraConfig`): as chamas são desenhadas 3 studs atrás do corp
 Animações do personagem (`AnimationConfig`), 27/12/2026: corrida 616117076, caminhada 616122287, pulo 18537367238, queda 616108001 e parado 18537376492 e 18537371272, todas oficiais do Roblox. Golpes do bastão de 0,36 a 0,58 s, mais 0,22 s para voltar; travada de 0,07 s ao acertar [TESTAR].
 
 Cena de entrada (`EntranceConfig`), 27/12/2026: cerca de 12 s (`seconds`, uma duração por parte), rasgo de 120 x 62 studs a 92 studs de altura, céu do paraíso 300 studs atrás dele, mão de Zeus em escala 1,4, queda de 1,1 s, 2 s de pose enquanto a energia sai do corpo, explosão de 34 studs, marca preta de 17 studs que fica 9 s e some em 4 s [TESTAR]. Sons (`entrance*`, em `SoundConfig`): harpa da APM Music e efeitos da Pro Sound Effects. Em 28/12/2026, a pedido dos testadores, os efeitos baixaram para 30% a 58% do volume (valem também nas cenas da Fúria e do Eclipse), e a câmera passou a mostrar o rasgo inteiro: chega só até 86 studs dele, com campo de visão fixo de 70.
+
+## Placas de upgrade e botão de coletar (31/12/2026)
+
+| O quê | Valor | De onde veio |
+|---|---|---|
+| Placa da esteira | X -21,7 e Z -23 na base (era -21 e -21,5) | Pedido do dono: mais para a frente |
+| Placa do templo | 2,1 studs mais alta (`TEMPLE_SIGN_LIFT`) | Pedido do dono: os arbustos entravam nela |
+| Botão de coletar | 3 studs mais para a frente (`COLLECT_OFFSET`) | Pedido do dono: longe da placa |
+| Texto do botão de coletar | altura 11,4 (era 9,8) | Para não tapar a placa mais alta |
+| Modelos `templo1` a `templo6` | assets novos em `SceneryConfig` | Enviados em 31/12/2026 |

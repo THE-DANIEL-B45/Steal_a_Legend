@@ -3,16 +3,18 @@
 -- Em studs, nos eixos do Roblox, com a frente em -Z e a origem do arquivo da artista.
 return {
 	pieces = {
+		{ name = "CollectButton", center = { 9, 0.315, -18 }, size = { 6, 0.63, 6 } },
 		{ name = "Glow", center = { -0.007, 5.41, -9.037 }, size = { 9.597, 1.5, 1.165 } },
 		{ name = "Roof_1", center = { 0, 18.665, 13.696 }, size = { 24.96, 10.285, 48.808 } },
 		{ name = "Roof_2", center = { 0, 17.188, 14.029 }, size = { 25.012, 7.065, 48.338 } },
-		{ name = "SignTreadmill", center = { -9, 2.245, -11.935 }, size = { 5.3, 4.511, 0.77 } },
-		{ name = "Solid_1", center = { 0, 3.642, 6.98 }, size = { 25.98, 8.005, 63.94 } },
-		{ name = "Solid_2", center = { 0, 1.419, 7 }, size = { 26, 4.837, 64 } },
+		{ name = "SignTemple", center = { 9, 3.293, -11.985 }, size = { 5.7, 6.614, 0.87 } },
+		{ name = "SignTreadmill", center = { -9, 2.595, -11.985 }, size = { 5.7, 5.211, 0.87 } },
+		{ name = "Solid_1", center = { 0, 3.322, 7 }, size = { 26, 8.645, 64 } },
+		{ name = "Solid_2", center = { 0.005, 2.644, 14 }, size = { 25.744, 2.387, 47.96 } },
 		{ name = "Solid_3", center = { -0.007, 2.515, 14.004 }, size = { 25.939, 5.069, 49.925 } },
 		{ name = "Solid_4", center = { 0, 2.644, 38.242 }, size = { 22.907, 2.387, 1.284 } },
 		{ name = "WallBack", center = { 0, 8.49, 35.475 }, size = { 24, 10.98, 5.27 } },
-		{ name = "WallFront", center = { 0, 7.915, -8.63 }, size = { 24, 12.13, 7.58 } },
+		{ name = "WallFront", center = { 0, 8.49, -7.875 }, size = { 24, 10.98, 6.07 } },
 		{ name = "WallLeft_1", center = { -10.5, 8.4, 14 }, size = { 2.4, 10.8, 44.02 } },
 		{ name = "WallLeft_2", center = { -10.5, 7.3, 26.694 }, size = { 2.08, 8.6, 12.716 } },
 		{ name = "WallRight_1", center = { 10.5, 8.4, 14 }, size = { 2.4, 10.8, 44.02 } },
@@ -32,7 +34,7 @@ return {
 		{ -5.4, 3, 34.5 },
 	},
 	boxes = { -- colisão
-		{ center = { 9, 2.243, -11.935 }, size = { 5, 4.514, 0.47 } },
+		{ center = { 9, 2.943, -11.935 }, size = { 5, 5.914, 0.47 } },
 		{ center = { 4.2, 4.58, -9 }, size = { 1.3, 3.16, 1.3 } },
 		{ center = { -4.2, 4.58, -9 }, size = { 1.3, 3.16, 1.3 } },
 		{ center = { 0, 7.3, 36.85 }, size = { 2.26, 8.6, 1.78 } },

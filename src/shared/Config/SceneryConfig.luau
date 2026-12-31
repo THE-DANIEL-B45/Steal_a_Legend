@@ -8,12 +8,12 @@ return table.freeze({
 		slots = 85824517299892,
 		pedras = 116860396759383,
 		-- Um templo por compra de slots (EconomyConfig.slotUpgrades), começando pelo inicial.
-		templo1 = 75716243826873,
-		templo2 = 119352300823466,
-		templo3 = 117956588910102,
-		templo4 = 81172035887502,
-		templo5 = 139384434221694,
-		templo6 = 128971686285150,
+		templo1 = 120274319421813,
+		templo2 = 102166694484788,
+		templo3 = 123288363995842,
+		templo4 = 80078263481195,
+		templo5 = 129408012316236,
+		templo6 = 121748923133285,
 		-- Uma esteira por nível de SpeedConfig.treadmillLevels.
 		esteira1 = 77900337745472,
 		esteira2 = 113685907592508,

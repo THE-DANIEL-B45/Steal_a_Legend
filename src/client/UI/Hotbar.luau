@@ -562,6 +562,11 @@ function Hotbar.getWidth(): number
 	return rowFrame.AbsoluteSize.X / barScale.Scale
 end
 
+-- Da borda de baixo da tela ao alto da fileira de itens, em pixels.
+function Hotbar.getHeight(): number
+	return 8 + SLOT * math.max(HudKit.getScale(), MIN_SCALE)
+end
+
 function Hotbar.isVisible(): boolean
 	return screen ~= nil and screen.Enabled
 end

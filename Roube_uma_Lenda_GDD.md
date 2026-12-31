@@ -301,7 +301,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
 ### Esteira
 - Cada base tem uma. Em cima dela, o jogador ganha Velocidade por segundo.
 - **As esteiras têm vida própria:** a lona rola devagar mesmo vazia, e cada modelo tem as suas animações (a gárgula e o unicórnio batem as asas, o dragão mexe a cabeça, o relógio e as engrenagens giram). Com alguém correndo, tudo acelera e saem partículas da lona.
-- **Quem chega perto sobe sozinho** e corre no lugar, de frente para o corredor, sem parar. Para sair, é só **andar por um instante**: pular é o toque do jogo de ritmo.
+- **Quem chega perto sobe sozinho** e corre no lugar, de frente para o corredor, sem parar. Para sair, há um **botão "Sair"** na tela, que faz o personagem pular para fora, ou basta **andar por um instante**. Pular é o toque do jogo de ritmo; no modo automático, também sai.
 - Pode ser usada AFK.
 - Cada um dos 7 níveis tem o próprio modelo: madeira, ouro, diamante, vulcânica, arco-íris, dragão de jade e galáxia.
 - **Ganho visível:** quem corre vê a Velocidade saltar do corpo em números que, somados, dão o ganho real. Uma placa em cima da esteira mostra o ganho por segundo e o bônus ativo. Quanto maior o ganho, mais bonito o texto, nas cores das raridades. Só o dono vê.
@@ -310,6 +310,7 @@ Calcular a velocidade do guardião em relação à velocidade de movimento atual
   - O ritmo acelera com a barra, até um limite. Um erro tira só um pouco dela e deixa o ritmo mais calmo: o objetivo é manter o jogador no ritmo, não fazê-lo perder.
   - **Aura:** o corpo de quem joga pega fogo, e todos veem. Cresce a cada nível: fogo pequeno, fogo no corpo todo, fogo roxo, fogo rosa com raios e, no Divino, fogo dourado com feixes de luz e auréola. O fogo fica atrás do corpo: a skin sempre aparece.
   - Quem não aperta nada treina normalmente, sem avisos de erro. Fora da esteira, a barra zera.
+- **Modo automático:** um botão desliga o jogo de ritmo. Nada mais cai na tela, e o ganho é sempre **1x** **[TESTAR]**. O mesmo botão volta para o jogo, que vai até 5x. Quem erra vários seguidos sem apertar nada vê o botão pulsar.
 - Upgrades aumentam o ganho por segundo. São comprados em uma **placa com botão ao lado da esteira**.
 - Tempo de esteira até cada região, com o nível feito para ela e sem o jogo de ritmo **[TESTAR]**: 3 min até a região 3, 8 min até a 4, 22 min até a 5, 40 min até a 6 e 1 h até a 7.
 
@@ -468,7 +469,7 @@ Depois das serpentes, a sequência recomeça.
 - **Só quebra quem é forte:** a criatura seguidora precisa ser da região do caixote ou de uma mais avançada. Se for de uma anterior, o ataque nem começa, e uma gaveta pequena desce do alto da tela com a foto dela e "Criatura fraca demais!", sem tampar o jogo de quem está fugindo. Antes, os jogadores ficavam batendo nos caixotes das regiões avançadas só pelo prêmio.
 - **Aparência:** um caixote por região, cada um maior e mais imponente que o anterior: baú vivo com raízes (Floresta), templo com chifres (Creta), vulcão acorrentado (Forja), concha nos braços do Kraken (Atlantis), dragões e Mjölnir (Nórdicos), tesouro com as asas de Ísis (Egito) e santuário do Oni com nove caudas (Yokais).
 - **Quebra aos poucos:** ele racha, treme e perde pedaços conforme o dano, e a energia de dentro aparece. No fim, explode em pedaços.
-- O jogador chega perto, escolhe "Atacar", e o seguidor vai até o caixote. Se o jogador se afastar, trocar de seguidor ou escolher outro caixote, o ataque é interrompido. O caixote guarda o dano já sofrido.
+- O jogador chega perto, escolhe "Atacar", e o seguidor vai até o caixote. Se o jogador se afastar, trocar de seguidor ou escolher outro caixote, o ataque é interrompido. O caixote guarda o dano já sofrido. Basta apertar uma vez: enquanto o seguidor ataca, o botão daquele caixote some para o dono dele.
 - O dano é proporcional à renda da criatura: 1.000/s causa 100 de dano por segundo **[TESTAR]**.
 - **Vida:** uma criatura Comum da região, sem bônus, leva cerca de **15 segundos** **[TESTAR]** sozinha. As mais fortes quebram mais rápido.
 - **Recompensa:** dinheiro ou Velocidade, sorteado meio a meio. O prêmio depende da **região do caixote**: **78 segundos** **[TESTAR]** (30% a mais que antes, porque os testadores acharam pouco) da renda, ou da esteira, de um jogador típico dali (a renda de 8 criaturas Comuns da região). O rebirth e os outros multiplicadores de cada jogador continuam valendo. Antes, todas as regiões pagavam igual, e ninguém tinha motivo para avançar. Em dinheiro, a região 5 paga 625 vezes a região 1.

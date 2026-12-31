@@ -659,3 +659,18 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] Tocar na placa ou no botão compra; sem dinheiro, o botão abre o aviso de quanto falta.
 - [ ] [Você] Depois de publicar, entrar com o celular em pé: a tela vira?
 - [ ] [Você] As placas novas agradam, e um jogador novo entende que é para apertar?
+
+## Modo automático da esteira, botão de sair e o "E" dos caixotes (31/12/2026)
+- [x] [Claude] Trocar de modo e voltar: no automático nada cai, o ganho é 1x e o servidor recusa toques.
+- [x] [Claude] Sair pelo botão e, no automático, pulando: o personagem vai para o círculo. Subir pulando não o expulsa.
+- [x] [Claude] Os botões cabem em cima da barra de itens no computador e no celular mais baixo (Galaxy A06).
+- [x] [Claude] O "E" do caixote some ao mandar atacar e volta quando o ataque para.
+- [ ] [Você] Os botões, os textos e o ganho de 1x no automático agradam?
+- [ ] [Você] No celular de verdade: trocar de modo e sair com o dedo.
+- [ ] [2+] Dois jogadores: o "E" do caixote continua para quem não está atacando.
+
+## Placas de upgrade e botão de coletar (31/12/2026)
+- [x] [Claude] Os 6 templos novos carregam, com a placa, o botão e a área que coleta no mesmo lugar.
+- [x] [Claude] Nada entra nas placas, e nenhuma das 7 esteiras encosta na dela.
+- [x] [Claude] Coletar funciona no lugar novo, e o botão azul da Coleta Automática cobre o verde.
+- [ ] [Você] As distâncias e as alturas agradam?
