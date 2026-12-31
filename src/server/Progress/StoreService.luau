@@ -39,6 +39,11 @@ local function isTest(): boolean
 	return RunService:IsStudio() and not services.DataService.isPersistent()
 end
 
+-- O Roblox diz que o criador tem todos os passes, mesmo sem comprar: para ele, vale como não ter nenhum.
+local function isCreator(player: Player): boolean
+	return game.CreatorType == Enum.CreatorType.User and player.UserId == game.CreatorId
+end
+
 local function apply(player: Player, key: string, owned: boolean)
 	local state = states[player]
 	if not state or state.owned[key] == owned then
@@ -81,6 +86,11 @@ local function checkAll(player: Player)
 			local state = states[player]
 			if isTest() or pass.id == 0 then
 				apply(player, pass.key, false)
+			elseif isCreator(player) then
+				-- Só na entrada: não desfaz o que o Dev:Invoke("setPass") ligou depois.
+				if state and state.owned[pass.key] == nil then
+					apply(player, pass.key, false)
+				end
 			elseif state and not state.owned[pass.key] then
 				check(player, pass, CHECK_ATTEMPTS, false)
 			end
