@@ -89,7 +89,7 @@ local function addStats(plate: Frame, creature: CreatureConfig.Creature)
 	for index, chip in
 		{
 			{ `${Format.number(income)}/s`, ICONS.money, TEXT.lime },
-			{ `x{Formulas.followerMultiplier(creature)}`, ICONS.velocidade, TEXT.sky },
+			{ `x{Formulas.speedMultiplier(income)}`, ICONS.velocidade, TEXT.sky },
 			{ Label.of(creature.exclusiveQuality :: string), ICONS.star, TEXT.gold },
 		} :: { any }
 	do

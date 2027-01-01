@@ -149,7 +149,7 @@ function DeerPanels.showOffer(gui: ScreenGui): Offer
 	addText(panel, "FOREVER", 138, 62, 56, MenuFx.text.lime)
 	addChip(panel, `{StoreConfig.moneyMultiplier}x money forever`, ICONS.money, 210, "night", MenuFx.text.lime)
 	addChip(panel, `It earns ${Format.number(income)}/s`, ICONS.star, 268, "night", MenuFx.text.gold)
-	addChip(panel, `x{Formulas.followerMultiplier(deer)} Speed when it follows you`, ICONS.velocidade, 326, "night", MenuFx.text.sky)
+	addChip(panel, `x{Formulas.speedMultiplier(income)} Speed when it follows you`, ICONS.velocidade, 326, "night", MenuFx.text.sky)
 	local sticker = MenuKit.sticker(panel, "EXCLUSIVE!", { size = Vector2.new(190, 50), at = Vector2.new(22, 108), theme = "red", rotation = -10 })
 	MenuFx.sway(sticker, 4, 1.6)
 

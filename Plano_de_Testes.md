@@ -692,3 +692,10 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] Todos os ovos são trocados na cena, e a contagem da noite recomeça em 5 min.
 - [x] [Claude] O aviso dos ovos novos aparece depois do aviso da Fúria, sem um cobrir o outro.
 - [ ] [Você] Deixar o jogo na esteira durante uma Fúria de verdade.
+
+## Melhor seguidor é o melhor em tudo (01/01/2027)
+- [x] [Claude] Com todas as combinações de região, raridade, modificador e qualidade, quem rende mais nunca perde em dano, Velocidade ou caixote.
+- [x] [Claude] "Best follower" escolhe o Corvo Mágico em vez do Gato Sagrado, e ele quebra um caixote do Egito.
+- [x] [Claude] Com as criaturas do testador, escolhe o Elemental de Lava Divino, que ataca um caixote de Atlântida; a Medusa é recusada lá.
+- [x] [Claude] Nenhuma exclusiva perde renda nem Velocidade.
+- [ ] [Você] Os testadores ainda acham o "Best follower" esquisito?

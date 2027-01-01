@@ -359,7 +359,7 @@ local function addDeer(pass: StoreConfig.Pass)
 			})
 			local chips = {
 				{ `${Format.number(income)}/s`, ICONS.money, TEXT.lime },
-				{ `x{Formulas.followerMultiplier(creature)}`, ICONS.velocidade, TEXT.sky },
+				{ `x{Formulas.speedMultiplier(income)}`, ICONS.velocidade, TEXT.sky },
 				{ Label.of(creature.exclusiveQuality), ICONS.star, TEXT.gold },
 			}
 			for index, chip in chips do

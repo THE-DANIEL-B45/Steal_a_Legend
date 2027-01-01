@@ -73,7 +73,7 @@ local function run(player, seed)
 		while #creatures > 14 do
 			table.remove(creatures)
 		end
-		pet = math.max(pet, Formulas.followerMultiplier({ regionId = regionId, rarity = rarity }))
+		pet = math.max(pet, Formulas.speedMultiplier(Formulas.incomePerSecond(regionId, rarity, modifier, quality)))
 		local isNew = not found[id]
 		if isNew then
 			found[id] = true

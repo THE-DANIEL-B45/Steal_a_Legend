@@ -93,7 +93,7 @@ local function startAttack(player: Player, crate: Crate)
 		Remotes.event("CrateRefused"):FireClient(player, "noCreature")
 		return
 	end
-	if not Formulas.canAttackCrate(follower.regionId, crate.regionId) then
+	if not Formulas.canAttackCrate(follower, crate.regionId) then
 		Remotes.event("CrateRefused"):FireClient(player, "tooWeak", follower.creatureId, follower.modifier)
 		return
 	end

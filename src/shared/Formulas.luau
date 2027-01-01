@@ -8,6 +8,7 @@ local DiamondConfig = require("./Config/DiamondConfig")
 local EconomyConfig = require("./Config/EconomyConfig")
 local EggConfig = require("./Config/EggConfig")
 local EventConfig = require("./Config/EventConfig")
+local FollowerConfig = require("./Config/FollowerConfig")
 local FriendConfig = require("./Config/FriendConfig")
 local GiftConfig = require("./Config/GiftConfig")
 local GuardianConfig = require("./Config/GuardianConfig")
@@ -473,9 +474,10 @@ function Formulas.creatureDamage(creature: Types.Creature): number
 	)
 end
 
--- Só quem é da região do caixote, ou de uma mais avançada, consegue quebrá-lo.
-function Formulas.canAttackCrate(creatureRegion: number, crateRegion: number): boolean
-	return creatureRegion >= crateRegion
+-- Só quebra quem bate pelo menos como uma Comum da região do caixote, sem bônus. Vale a força, e não a região, para
+-- a melhor criatura servir também aqui.
+function Formulas.canAttackCrate(creature: Types.Creature, crateRegion: number): boolean
+	return Formulas.creatureDamage(creature) >= Formulas.crateDamage(RegionConfig[crateRegion].baseIncome)
 end
 
 -- O que uma criatura Comum da região, sem bônus, tira em `breakSeconds`.
@@ -649,16 +651,40 @@ function Formulas.nightDarkness(isNight: boolean, left: number): (number, boolea
 	return math.max(dusk, dawn), dawn > dusk
 end
 
--- Quanto a criatura seguidora multiplica a Velocidade, com uma casa decimal. Só vale contra os guardiões.
-function Formulas.followerMultiplier(follower: { regionId: number, rarity: string }?): number
+-- Os pontos da curva de renda → multiplicador, em logaritmo: a Comum de cada região e, no fim, a Mítica da última.
+local speedPoints: { { income: number, multiplier: number } } = {}
+for _, region in RegionConfig do
+	table.insert(speedPoints, { income = math.log(region.baseIncome), multiplier = math.log(region.velocidadeMultiplier) })
+end
+table.insert(speedPoints, {
+	income = math.log(RegionConfig[#RegionConfig].baseIncome * find(EggConfig.rarities :: any, "Mítico").multiplier),
+	multiplier = math.log(FollowerConfig.maxMultiplier),
+})
+
+-- Quanto uma criatura com esta renda multiplica a Velocidade, com uma casa decimal. Vem só da renda, como o dano: a que
+-- mais rende é a melhor em tudo.
+function Formulas.speedMultiplier(incomePerSecond: number): number
+	local income = math.log(incomePerSecond)
+	local result = speedPoints[1].multiplier
+	for index = 2, #speedPoints do
+		local from, to = speedPoints[index - 1], speedPoints[index]
+		local progress = math.clamp((income - from.income) / (to.income - from.income), 0, 1)
+		result += (to.multiplier - from.multiplier) * progress
+	end
+	return math.round(math.exp(result) * 10) / 10
+end
+
+-- Quanto a criatura seguidora multiplica a Velocidade. Só vale contra os guardiões.
+function Formulas.followerMultiplier(follower: Types.Creature?): number
 	if not follower then
 		return 1
 	end
-	local scale = find(EggConfig.rarities :: any, follower.rarity).velocidadeScale
-	return math.round(RegionConfig[follower.regionId].velocidadeMultiplier * scale * 10) / 10
+	return Formulas.speedMultiplier(
+		Formulas.incomePerSecond(follower.regionId, follower.rarity, follower.modifier, follower.quality)
+	)
 end
 
--- A que mais multiplica a Velocidade; no empate, a de maior dano. Em empate total, fica quem já segue
+-- A de maior dano, que também é a que mais rende e a que mais multiplica a Velocidade. No empate, fica quem já segue
 -- e depois quem já está em um slot.
 function Formulas.bestFollower(items: { [string]: Types.Item }, followerId: string?): Types.Creature?
 	local best: Types.Creature? = nil
@@ -668,7 +694,6 @@ function Formulas.bestFollower(items: { [string]: Types.Item }, followerId: stri
 			continue
 		end
 		local score = {
-			Formulas.followerMultiplier(item),
 			Formulas.creatureDamage(item),
 			if item.id == followerId then 1 else 0,
 			if item.slot then 1 else 0,

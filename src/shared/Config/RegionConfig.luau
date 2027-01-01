@@ -4,7 +4,7 @@ export type Region = {
 	name: string,
 	guardian: string,
 	requirement: number, -- Velocidade exigida, já com o multiplicador da criatura seguidora
-	velocidadeMultiplier: number, -- da criatura seguidora Comum desta região; as raridades de EggConfig aumentam
+	velocidadeMultiplier: number, -- da criatura seguidora Comum desta região; entre uma e outra, vem da renda (Formulas.speedMultiplier)
 	baseIncome: number, -- dinheiro por segundo
 	oddsScale: number, -- multiplica o "1 em X" das criaturas daqui; só o número mostrado, nunca o sorteio
 	eggCount: number,

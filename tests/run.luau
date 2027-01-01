@@ -387,7 +387,7 @@ test("Baihu: exclusivo, com a renda de um Épico da segunda região", function()
 		if creature.id == "baihu" then
 			assert(Formulas.isExclusive("baihu"))
 			near(Formulas.incomePerSecond(creature.regionId, creature.rarity, "Nenhum", creature.exclusiveQuality), 350)
-			near(Formulas.followerMultiplier(creature), 2)
+			near(Formulas.speedMultiplier(350), 2.1)
 			return
 		end
 	end
@@ -653,11 +653,47 @@ test("caixote: Comum da região leva 15 s; mais forte, menos", function()
 	near(Formulas.crateDamage(1000), 100)
 end)
 
-test("caixote só quebra com criatura da região dele ou mais avançada", function()
-	assert(not Formulas.canAttackCrate(1, 2) and Formulas.canAttackCrate(2, 2) and Formulas.canAttackCrate(7, 2))
+-- Uma criatura com só o que as regras usam.
+local function creatureOf(regionId: number, rarity: string, modifier: string?, quality: string?): any
+	return { regionId = regionId, rarity = rarity, modifier = modifier or "Nenhum", quality = quality or "Normal" }
+end
+
+test("caixote só quebra com criatura tão forte quanto uma Comum da região dele", function()
+	assert(not Formulas.canAttackCrate(creatureOf(1, "Comum"), 2))
+	for regionId in RegionConfig do
+		for crate = 1, regionId do
+			assert(Formulas.canAttackCrate(creatureOf(regionId, "Comum"), crate), `{regionId} no caixote {crate}`)
+		end
+	end
+	-- O caso dos testadores: o Corvo é mais forte que o Gato Sagrado.
+	assert(Formulas.canAttackCrate(creatureOf(5, "Mítico"), 6) and not Formulas.canAttackCrate(creatureOf(5, "Lendário"), 7))
 end)
 
-test("melhor seguidor: maior multiplicador e, no empate, maior dano", function()
+test("a criatura que mais rende é a melhor em dano, Velocidade e caixote", function()
+	local all = {}
+	for regionId in RegionConfig do
+		for _, rarity in EggConfig.rarities do
+			for _, modifier in EggConfig.modifiers do
+				for _, quality in EggConfig.qualities do
+					local creature = creatureOf(regionId, rarity.id, modifier.id, quality.id)
+					table.insert(all, { creature = creature, damage = Formulas.creatureDamage(creature) })
+				end
+			end
+		end
+	end
+	table.sort(all, function(a, b)
+		return a.damage < b.damage
+	end)
+	for index = 2, #all do
+		local worse, better = all[index - 1].creature, all[index].creature
+		assert(Formulas.followerMultiplier(better) >= Formulas.followerMultiplier(worse))
+		for crate in RegionConfig do
+			assert(Formulas.canAttackCrate(better, crate) or not Formulas.canAttackCrate(worse, crate))
+		end
+	end
+end)
+
+test("melhor seguidor: a mais forte, mesmo de uma região anterior", function()
 	local function creature(id: string, regionId: number, rarity: string, quality: string, slot: number?)
 		return {
 			kind = "creature" :: "creature",
@@ -675,6 +711,8 @@ test("melhor seguidor: maior multiplicador e, no empate, maior dano", function()
 	assert((Formulas.bestFollower(items, "a") :: any).id == "b")
 	items.c = creature("c", 5, "Comum", "Perfeito")
 	assert((Formulas.bestFollower(items, "b") :: any).id == "c")
+	local crow = { a = creature("a", 5, "Mítico", "Normal"), b = creature("b", 6, "Comum", "Normal", 1) } :: any
+	assert((Formulas.bestFollower(crow, "b") :: any).id == "a")
 	items.d = creature("d", 5, "Comum", "Perfeito")
 	assert((Formulas.bestFollower(items, "d") :: any).id == "d")
 	assert((Formulas.bestFollower(items, "c") :: any).id == "c")
@@ -819,7 +857,7 @@ end)
 -- O que a criatura seguidora de quem chega a cada região costuma dar.
 local PETS = { 1 }
 for regionId = 2, #RegionConfig do
-	PETS[regionId] = Formulas.followerMultiplier({ regionId = regionId - 1, rarity = "Incomum" })
+	PETS[regionId] = Formulas.followerMultiplier(creatureOf(regionId - 1, "Incomum"))
 end
 
 -- `velocidade` é a do jogador. Fuga em linha reta, sem desviar da investida. Devolve true se o jogador chegou à zona segura.
@@ -885,7 +923,7 @@ end)
 -- Com o rebirth que o jogador costuma ter ao treinar para cada região.
 test("esteira: tempo entre regiões com o nível e o rebirth de cada uma", function()
 	local rebirths = { [3] = 0, [4] = 1, [5] = 2, [6] = 2, [7] = 3 }
-	local minutes = { [3] = { 3, 6 }, [4] = { 5, 10 }, [5] = { 8, 14 }, [6] = { 22, 37 }, [7] = { 28, 40 } }
+	local minutes = { [3] = { 3, 6 }, [4] = { 5, 10 }, [5] = { 8, 14 }, [6] = { 22, 37 }, [7] = { 28, 41 } }
 	for regionId, range in minutes do
 		local _, multiplier = Formulas.rebirthMultipliers(rebirths[regionId])
 		local distance = baseRequirement(regionId) - baseRequirement(regionId - 1)
@@ -1059,33 +1097,46 @@ test("movimento cresce com a Velocidade, de 1x a 5x", function()
 	end
 end)
 
-test("criatura seguidora: x10 é só a melhor, e cresce com a raridade e a região", function()
+test("criatura seguidora: a Comum de cada região dá o multiplicador dela, e o teto é x10", function()
 	near(Formulas.followerMultiplier(nil), 1)
-	local best = 0
-	for _, creature in CreatureConfig do
-		local multiplier = Formulas.followerMultiplier(creature)
-		assert(multiplier > 1 and (multiplier < 10 or creature.id == "dragao_oriental"), creature.id)
-		best = math.max(best, multiplier)
-	end
-	near(best, 10)
-	for regionId = 1, #RegionConfig do
+	for regionId, region in RegionConfig do
+		near(Formulas.followerMultiplier(creatureOf(regionId, "Comum")), region.velocidadeMultiplier)
 		local previous = 0
 		for _, rarity in EggConfig.rarities do
-			local multiplier = Formulas.followerMultiplier({ regionId = regionId, rarity = rarity.id })
-			assert(multiplier > previous, `{regionId} {rarity.id}`)
+			local multiplier = Formulas.followerMultiplier(creatureOf(regionId, rarity.id))
+			assert(multiplier >= previous and multiplier > 1, `{regionId} {rarity.id}`)
+			assert(multiplier < 10 or (regionId == #RegionConfig and rarity.id == "Mítico"), `{regionId} {rarity.id}`)
 			previous = multiplier
-			if regionId > 1 then
-				assert(multiplier > Formulas.followerMultiplier({ regionId = regionId - 1, rarity = rarity.id }))
-			end
+		end
+	end
+	near(Formulas.followerMultiplier(creatureOf(7, "Mítico")), 10)
+	near(Formulas.followerMultiplier(creatureOf(7, "Mítico", "Divino", "Imaculado")), 10)
+end)
+
+-- Há quem pagou por elas: nunca podem ficar mais fracas do que já foram. Ao criar uma, anote aqui os números dela.
+test("criaturas exclusivas nunca perdem renda nem Velocidade", function()
+	local promised = {
+		thunderbird = { income = 500, multiplier = 2 },
+		baihu = { income = 350, multiplier = 2 },
+		cervo_celestial = { income = 750, multiplier = 2.2 },
+	}
+	for _, creature in CreatureConfig do
+		if creature.exclusiveQuality then
+			local least = promised[creature.id]
+			assert(least, `falta {creature.id}`)
+			local owned = creatureOf(creature.regionId, creature.rarity, "Nenhum", creature.exclusiveQuality)
+			assert(Formulas.incomePerSecond(owned.regionId, owned.rarity, owned.modifier, owned.quality) >= least.income, creature.id)
+			assert(Formulas.followerMultiplier(owned) >= least.multiplier, creature.id)
 		end
 	end
 end)
 
+-- Com a Velocidade de quem acabou de chegar a uma região.
 test("nem a melhor criatura de uma região deixa pular a seguinte", function()
 	for regionId = 2, #RegionConfig - 1 do
-		local best = Formulas.followerMultiplier({ regionId = regionId - 1, rarity = "Mítico" })
-		local base = RegionConfig[regionId].requirement / best
-		assert(base * best < RegionConfig[regionId + 1].requirement / 3, `região {regionId}`)
+		local best = Formulas.followerMultiplier(creatureOf(regionId - 1, "Mítico", "Divino", "Imaculado"))
+		local base = RegionConfig[regionId].requirement / PETS[regionId]
+		assert(base * best < RegionConfig[regionId + 1].requirement, `região {regionId}`)
 	end
 end)
 
@@ -1391,7 +1442,7 @@ test("Cervo Celestial: exclusivo, com a renda e a Velocidade anunciadas", functi
 		if creature.id == "cervo_celestial" then
 			assert(Formulas.isExclusive(creature.id))
 			assert(Formulas.incomePerSecond(creature.regionId, creature.rarity, "Nenhum", creature.exclusiveQuality) == 750)
-			assert(math.abs(Formulas.followerMultiplier(creature) - 2.2) < 1e-6)
+			assert(math.abs(Formulas.speedMultiplier(750) - 2.4) < 1e-6)
 			return
 		end
 	end

@@ -60,7 +60,9 @@ Com 7 regiões de 144 studs e movimento de 5x, ir e voltar pelo corredor inteiro
 | Renda base por segundo (5x a cada região) | 10 | 50 | 250 | 1.250 | 6.250 | 31.250 | 156.250 | GDD [TESTAR] |
 | Ovos | 6 | 6 | 6 | 6 | 6 | 6 | 6 | GDD |
 
-O multiplicador da criatura cresce com a raridade (`velocidadeScale` em `EggConfig`): Comum 1, Incomum 1,1, Raro 1,2, Épico 1,3, Lendário 1,45 e Mítico 1,667. O resultado é arredondado para uma casa; só o Dragão Oriental chega a x10. Qualidade e modificador não contam.
+O multiplicador da criatura vem só da renda dela (`Formulas.speedMultiplier`), como o dano, por decisão do dono (01/01/2027): a que mais rende é a melhor em tudo. A Comum de cada região dá o valor da tabela; entre uma e outra, a curva é contínua, em logaritmo; a Mítica da região 7 dá x10 (`FollowerConfig.maxMultiplier`), que é o teto. Qualidade e modificador contam. Antes vinha da região e da raridade, e em 33% das mochilas simuladas a mais rápida não era a mais forte; agora, em nenhuma. De Incomum a Mítica, sem modificador e de qualidade Normal, a maioria perdeu um pouco (Medusa: x2,5 → x2,2; Corvo Mágico: x5,7 → x4,9). As exclusivas nunca podem perder, e um teste confere.
+
+Minuto de chegada à região 7 na simulação, antes e depois: casual 262 → 252, ativo 167 → 160, com 2x 144 → 139 e muito bom 96 → 90.
 
 Os requisitos subiram junto (eram 200, 1.000, 5.000, 25.000, 120.000 e 600.000), para o jogo não acelerar. Na simulação, a região 7 chega no minuto 167; antes da mudança, na mesma simulação, 169.
 
@@ -583,13 +585,13 @@ Na simulação, um pacote de 16 h quase não muda a chegada às regiões, porque
 | Acelerar ovo (`hurry`) | 1,6 × minutos^0,85, mínimo 2 (59 min = 52) | [TESTAR] |
 | Rastros (`TrailConfig`) | 16, de 50 a 3.000; só visual; cada um com as suas partículas (de 3 a 18 por segundo, até 1,5x para quem corre rápido, por 0,35 a 1,1 s) e cauda de 0,25 a 0,6 s | Pedido do dono [TESTAR] |
 
-O Thunderbird é, no `CreatureConfig`, um Comum Perfeito da região 3, só para render $500/s e dar x2 de Velocidade. Recibos guardados no save: os 100 últimos.
+O Thunderbird é, no `CreatureConfig`, um Comum Perfeito da região 3, só para render $500/s e dar x2.2 de Velocidade (era x2). Recibos guardados no save: os 100 últimos.
 
 **Círculos do spawn (`OfferSpotConfig`)**
 
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Baihu | $350/s e x2 (no `CreatureConfig`, um Épico Perfeito da região 2) | Pedido do dono, 30/12/2026 [TESTAR] |
+| Baihu | $350/s e x2.1, era x2 (no `CreatureConfig`, um Épico Perfeito da região 2) | Pedido do dono, 30/12/2026 [TESTAR] |
 | Lugar | X -62 (Baihu) e 62 (Thunderbird), Z 17 | Pedido do dono [TESTAR] |
 | Raio do círculo e tamanho da criatura | 7,5 studs; 1,35x o do templo | Provisório |
 | Espera depois do primeiro toque no like | 30 s | Pedido do dono |
@@ -602,7 +604,7 @@ O Thunderbird é, no `CreatureConfig`, um Comum Perfeito da região 3, só para 
 | Libera a chegada | ovo da região 2 ou mais distante, entregue na base | Pedido do dono |
 | Tempo com ele | 600 s, só dentro do jogo | Pedido do dono |
 | Dinheiro nesse tempo | 2x, fora dos prêmios | Pedido do dono |
-| Renda e Velocidade | $750/s e x2.2 (no `CreatureConfig`, um Incomum Perfeito da região 3) | [TESTAR] |
+| Renda e Velocidade | $750/s e x2.4, era x2.2 (no `CreatureConfig`, um Incomum Perfeito da região 3) | [TESTAR] |
 | Distância de um evento para começar uma cena | 60 s | Provisório |
 | Cena interrompida | tenta de novo depois de 10 s; na 3ª vez, vale como vista | Provisório |
 | Tela da despedida | espera 120 s pela resposta | Provisório |
@@ -650,7 +652,7 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 | Distância mínima entre caixotes | 24 (era 14: os novos têm anéis em volta) | Provisório |
 | Distância das bordas da região | 11 (era 8) | Provisório |
 | Lado do caixote, sem os enfeites | 4,4 / 4,8 / 5,2 / 5,6 / 6 / 6,5 / 7,2 studs, da região 1 à 7 | Provisório |
-| Criatura que consegue quebrar | da região do caixote ou de uma mais avançada | Dono, 28/12/2026 |
+| Criatura que consegue quebrar | a que causa pelo menos o dano de uma Comum da região do caixote, sem bônus (antes: ser da região dele ou de uma mais avançada) | Dono, 01/01/2027 |
 | Balões do prêmio (`CratePrizes`) | sobem 6 studs em 2,8 s | Provisório |
 | Placa em cima do caixote (`CrateSignConfig`) | até 210 pixels (era 290) ou 20% da tela; encolhe a partir de 40 studs, até 60% do tamanho; some a 90 studs (era 200); só no caixote mais próximo na tela | Dono, 31/12/2026: menor e sem aparecer de longe; medidas [TESTAR] |
 | Aviso de que não dá para atacar (`CrateRefusal`) | gaveta vermelha no alto da tela, com som: criatura fraca 2,5 s, sem criatura 4 s, no tutorial 3 s | Dono, 28 e 31/12/2026 (tempos provisórios) |

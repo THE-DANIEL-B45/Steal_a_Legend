@@ -1,19 +1,18 @@
 --!strict
 -- Chances entre 0 e 1. Em cada lista a soma precisa ser 1 (conferido em tests/run.luau).
--- `velocidadeScale` multiplica o `velocidadeMultiplier` da região, quando a criatura segue o jogador.
-export type Rarity = { id: string, multiplier: number, chance: number, velocidadeScale: number }
+export type Rarity = { id: string, multiplier: number, chance: number }
 -- `hatchScale` multiplica o tempo de choque, sem passar do máximo da região.
 export type Modifier = { id: string, multiplier: number, chance: number, hatchScale: number }
 export type Quality = { id: string, multiplier: number, chance: number }
 
 -- [TESTAR]
 local rarities: { Rarity } = {
-	{ id = "Comum", multiplier = 1, chance = 0.48, velocidadeScale = 1 },
-	{ id = "Incomum", multiplier = 1.5, chance = 0.25, velocidadeScale = 1.1 },
-	{ id = "Raro", multiplier = 2, chance = 0.15, velocidadeScale = 1.2 },
-	{ id = "Épico", multiplier = 3.5, chance = 0.07, velocidadeScale = 1.3 },
-	{ id = "Lendário", multiplier = 5, chance = 0.04, velocidadeScale = 1.45 },
-	{ id = "Mítico", multiplier = 8, chance = 0.01, velocidadeScale = 5 / 3 },
+	{ id = "Comum", multiplier = 1, chance = 0.48 },
+	{ id = "Incomum", multiplier = 1.5, chance = 0.25 },
+	{ id = "Raro", multiplier = 2, chance = 0.15 },
+	{ id = "Épico", multiplier = 3.5, chance = 0.07 },
+	{ id = "Lendário", multiplier = 5, chance = 0.04 },
+	{ id = "Mítico", multiplier = 8, chance = 0.01 },
 }
 
 -- [TESTAR] "Nenhum" fica com o que sobra das outras chances.
