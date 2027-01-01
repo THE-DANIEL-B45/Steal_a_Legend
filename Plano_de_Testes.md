@@ -685,3 +685,10 @@ Ficou pendente das fases anteriores:
 ## Aviso vermelho ao atacar o caixote sem criatura (31/12/2026)
 - [x] [Claude] Sem criatura, no tutorial e com criatura fraca: gaveta vermelha no alto, com som, e ela se fecha sozinha.
 - [ ] [Você] O som e o texto agradam? Os jogadores agora entendem?
+
+## Fúria sem tirar da esteira e valendo como noite (01/01/2027)
+- [x] [Claude] Na esteira, no jogo de ritmo e no automático: o jogador não sai do lugar e ganha Velocidade durante a cena e depois.
+- [x] [Claude] Fora da esteira, volta à base; com um ovo na mão, perde o ovo sem ele ser entregue.
+- [x] [Claude] Todos os ovos são trocados na cena, e a contagem da noite recomeça em 5 min.
+- [x] [Claude] O aviso dos ovos novos aparece depois do aviso da Fúria, sem um cobrir o outro.
+- [ ] [Você] Deixar o jogo na esteira durante uma Fúria de verdade.

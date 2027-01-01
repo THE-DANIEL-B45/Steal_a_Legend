@@ -147,7 +147,7 @@ export type EventService = Service & {
 
 export type NightService = Service & {
 	isNight: () -> boolean,
-	holdCorridor: (eventEndsAt: number) -> (), -- abertura de um evento: tira os ovos das mãos, manda todos para a base e fecha o corredor. A noite só cai depois do fim dele
+	holdCorridor: (reopensAt: number, eventEndsAt: number) -> (), -- abertura de um evento, que vale como uma noite: renova os ovos, manda para a base quem não está na esteira, fecha o corredor e recomeça a contagem
 	releaseCorridor: () -> (),
 }
 

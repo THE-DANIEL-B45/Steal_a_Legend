@@ -57,7 +57,7 @@ local function open(id: string, seconds: number)
 	local now = Workspace:GetServerTimeNow()
 	status = { id = id, active = false, startsAt = now + seconds, sceneAt = now }
 	Remotes.event("EventChanged"):FireAllClients(status)
-	services.NightService.holdCorridor(status.startsAt + (SECONDS[id] or 0))
+	services.NightService.holdCorridor(status.startsAt, status.startsAt + (SECONDS[id] or 0))
 	task.wait(status.startsAt - Workspace:GetServerTimeNow())
 	services.NightService.releaseCorridor()
 end
@@ -77,6 +77,12 @@ local function run()
 		endsAt = if seconds then Workspace:GetServerTimeNow() + seconds else nil,
 	}
 	Remotes.event("EventChanged"):FireAllClients(status)
+	if sceneSeconds then
+		-- Os ovos renasceram na cena (NightService.holdCorridor).
+		task.delay(EventConfig.renewedSeconds, function()
+			Remotes.event("EggsRenewed"):FireAllClients(services.EggService.getModifiedEggs())
+		end)
+	end
 	-- Um erro em um evento não pode parar os próximos.
 	local ok, message = pcall(RUN[id])
 	if not ok then

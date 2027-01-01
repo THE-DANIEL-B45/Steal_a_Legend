@@ -15,7 +15,8 @@ return table.freeze({
 	warningSeconds = 30, -- [TESTAR] o contador fica em destaque
 	-- [TESTAR] cena de abertura: todos na base e o paredão fechado. As partes de cada uma ficam no EventSceneConfig.
 	sceneSeconds = table.freeze({ fury = 14, eclipse = 14 }) :: { [string]: number },
-	nightGapSeconds = 30, -- decidido: a noite que cairia no evento espera isto depois do fim dele
+	nightGapSeconds = 30, -- decidido: o mínimo entre o fim do evento e a próxima noite, que conta a partir da reabertura do corredor
+	renewedSeconds = 5.5, -- [TESTAR] do começo até o aviso dos ovos novos: depois de a câmera voltar e do EventNotice sair
 	fadeSeconds = 1, -- [TESTAR] a luz do evento chega e vai embora
 
 	fury = table.freeze({

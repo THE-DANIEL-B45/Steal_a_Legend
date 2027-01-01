@@ -678,7 +678,8 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 | Círculo do raio | 10 studs, com 8 livres até o próximo | Provisório |
 | Contador em destaque | últimos 30 s | Provisório |
 | Cena de abertura da Fúria e do Eclipse | 14 s, mais 0,9 s do paredão caindo e 1 s da câmera voltando | [TESTAR] |
-| Noite que cairia na Fúria ou no Eclipse | 30 s depois do fim (`nightGapSeconds`) | Dono [TESTAR] |
+| Noite depois da Fúria ou do Eclipse | o evento vale como uma noite: a próxima vem 5 min depois de o corredor reabrir, e nunca a menos de 30 s do fim (`nightGapSeconds`) | Pedido do dono (01/01/2027) |
+| Aviso dos ovos novos na Fúria e no Eclipse | 5,5 s depois do começo (`renewedSeconds`), quando o aviso do evento já saiu | [TESTAR] |
 | Óleo da lanterna | dura 15,5 s (era 11,5; o corredor cresceu); enche em 0,8 s | Medido [TESTAR] |
 | Postes de óleo | X = 17, Z = -202 (região 2) e X = -22, Z = -486 (região 4), a 24 studs ou mais de qualquer caixote; alcance de 10 studs | Medido [TESTAR] |
 | Vampiros | 2 por região, até 3 atrás do mesmo jogador, visão de 75 studs | [TESTAR] |

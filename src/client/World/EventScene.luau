@@ -1,5 +1,5 @@
 --!strict
--- Cena de abertura da Fúria dos Deuses e do Eclipse. O servidor leva todos para a base e fecha o paredão; aqui a câmera
+-- Cena de abertura da Fúria dos Deuses e do Eclipse. O servidor leva para a base quem não está na esteira e fecha o paredão; aqui a câmera
 -- mostra o céu sobre o corredor, o paredão cai e a câmera volta para trás do jogador. Tudo segue o relógio do servidor,
 -- então todos veem a mesma cena ao mesmo tempo. O que acontece em cada uma: EclipseScene e FuryScene.
 local Players = game:GetService("Players")
@@ -23,6 +23,7 @@ local Entrance = require(script.Parent:WaitForChild("Entrance"))
 local FuryScene = require(script.Parent:WaitForChild("FuryScene"))
 local HatchShow = require(script.Parent:WaitForChild("HatchShow"))
 local Sky = require(script.Parent:WaitForChild("Sky"))
+local TreadmillRun = require(script.Parent:WaitForChild("TreadmillRun"))
 
 local AFTER_CONTROLS = Enum.RenderPriority.Character.Value + 1
 local AFTER_CAMERA = Enum.RenderPriority.Camera.Value + 1
@@ -106,7 +107,7 @@ local function play(status: Types.EventStatus, own: Cinema.Screen, folder: Folde
 		if now >= 1 and not faced then
 			faced = true
 			local _, root = getBody()
-			if root then
+			if root and not TreadmillRun.isRunning() then
 				root.CFrame = CFrame.lookAlong(root.Position, TO_CORRIDOR)
 			end
 		end

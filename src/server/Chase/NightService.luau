@@ -1,7 +1,7 @@
 --!strict
 -- Ciclo da noite: fecha o corredor, manda quem está nele para a base e renova os ovos.
--- A cena de abertura de um evento fecha o corredor do mesmo jeito, mas não renova os ovos. A noite nunca cai durante
--- um evento que muda o mapa: ela espera ele acabar.
+-- A cena de abertura de um evento que muda o mapa vale como uma noite: fecha o corredor, renova os ovos e recomeça a
+-- contagem. A noite nunca cai durante um desses eventos.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -11,6 +11,7 @@ local EventConfig = require(Shared.Config.EventConfig)
 local NightConfig = require(Shared.Config.NightConfig)
 local Remotes = require(Shared.Remotes)
 local Contracts = require(script.Parent.Parent.Contracts)
+local isStandingOn = require(script.Parent.Parent.Base.isStandingOn)
 local getLiving = require(script.Parent.getLiving)
 
 local TICK_SECONDS = 0.25
@@ -33,19 +34,23 @@ local function clearCorridor()
 	end
 end
 
+-- Antes de mandar para a base: chegar à zona segura com o ovo na mão o entregaria.
+local function renewEggs(message: string)
+	for _, player in Players:GetPlayers() do
+		if services.EggService.isCarrying(player) then
+			Remotes.event("Notify"):FireClient(player, message)
+		end
+	end
+	services.EggService.renewAll()
+	services.GuardianService.resetAll()
+end
+
 local function setNight(value: boolean)
 	night = value
 	changesAt = Workspace:GetServerTimeNow() + (if value then NightConfig.wallSeconds else NightConfig.intervalSeconds)
 	services.WorldService.setWallClosed(value or held)
 	if value then
-		for _, player in Players:GetPlayers() do
-			if services.EggService.isCarrying(player) then
-				Remotes.event("Notify"):FireClient(player, "Night fell and you lost the egg.")
-			end
-		end
-		-- Antes de mandar para a base: chegar à zona segura com o ovo na mão o entregaria.
-		services.EggService.renewAll()
-		services.GuardianService.resetAll()
+		renewEggs("Night fell and you lost the egg.")
 	end
 	Remotes.event("NightChanged"):FireAllClients(night, changesAt)
 end
@@ -80,27 +85,17 @@ function NightService.isNight(): boolean
 	return night
 end
 
-function NightService.holdCorridor(eventEndsAt: number)
+function NightService.holdCorridor(reopensAt: number, eventEndsAt: number)
 	held = true
 	blockedUntil = eventEndsAt + EventConfig.nightGapSeconds
-	if not night and changesAt < blockedUntil then
-		changesAt = blockedUntil
-		Remotes.event("NightChanged"):FireAllClients(night, changesAt)
-	end
+	-- Como depois de uma noite: a próxima conta a partir da reabertura do corredor.
+	changesAt = math.max(reopensAt + NightConfig.intervalSeconds, blockedUntil)
+	Remotes.event("NightChanged"):FireAllClients(night, changesAt)
 	services.WorldService.setWallClosed(true)
+	renewEggs("The event started and you lost the egg.")
 	for _, player in Players:GetPlayers() do
-		local state = services.EggService.getEggState(player)
-		if state then
-			services.EggService.returnEgg(player)
-			if state == "carried" then
-				Remotes.event("Notify"):FireClient(player, "The event started and you lost the egg.")
-			end
-		end
-	end
-	services.GuardianService.resetAll()
-	-- Depois dos ovos: chegar à zona segura com um na mão o entregaria.
-	for _, player in Players:GetPlayers() do
-		if getLiving(player) then
+		-- Quem treina na esteira continua nela: pode estar longe do teclado.
+		if getLiving(player) and not isStandingOn(player, services.WorldService.getTreadmill(player)) then
 			services.WorldService.sendToBase(player)
 		end
 	end
