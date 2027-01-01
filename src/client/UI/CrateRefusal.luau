@@ -1,5 +1,6 @@
 --!strict
--- Gaveta que desce do alto da tela, por cima dos avisos: a criatura seguidora não consegue quebrar o caixote.
+-- Gaveta que desce do alto da tela, por cima dos avisos: por que o jogador não consegue atacar o caixote. Vermelha
+-- e com som, porque ninguém via o aviso escuro de baixo.
 -- Pequena e sem segurar toques, porque o jogador pode estar fugindo.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
@@ -10,7 +11,12 @@ local Kit = require(script.Parent.Kit)
 local MenuKit = require(script.Parent:WaitForChild("MenuKit"))
 local fillPhoto = require(script.Parent:WaitForChild("fillPhoto"))
 
-local SECONDS = 2.5 -- [TESTAR] aberta
+-- O motivo que o servidor manda (CrateService). `icon` fica no lugar da foto; sem ele, é a da criatura. `seconds`: aberta. [TESTAR]
+local REASONS: { [string]: { text: string, icon: string?, seconds: number } } = {
+	tooWeak = { text = "This creature is too weak!", seconds = 2.5 },
+	noCreature = { text = "You need a creature! Make one follow you.", icon = MenuKit.icons.paw, seconds = 4 },
+	tutorial = { text = "Finish the tutorial to break crates.", icon = MenuKit.icons.lock, seconds = 3 },
+}
 local SIZE = Vector2.new(470, 104)
 local HIDDEN = 40 -- parte de cima fora da tela, para a gaveta não descolar da borda ao passar do ponto
 local PHOTO = 84
@@ -19,15 +25,16 @@ local CLOSE = TweenInfo.new(0.25, Enum.EasingStyle.Quad, Enum.EasingDirection.In
 local OPENED = UDim2.new(0.5, 0, 0, -HIDDEN)
 local CLOSED = UDim2.new(0.5, 0, 0, -HIDDEN - SIZE.Y - 20)
 
-local WeakCreature = {}
+local CrateRefusal = {}
 
 local screen: ScreenGui
 local drawer: Frame
 local photo: ViewportFrame
+local parts: { [string]: { GuiObject } } = {} -- o que só aparece em cada motivo
 local shownAt = 0
 
-function WeakCreature.start()
-	screen = Kit.screen("WeakCreature", 12)
+function CrateRefusal.start()
+	screen = Kit.screen("CrateRefusal", 12)
 	screen.IgnoreGuiInset = true
 	screen.Enabled = false
 	-- Encolhe a partir do meio do alto da tela.
@@ -69,23 +76,36 @@ function WeakCreature.start()
 	photo.Position = UDim2.fromOffset(4, 4)
 	photo.ZIndex = 4
 	photo.Parent = tile
-	MenuKit.text(drawer, "This creature is too weak!", {
-		size = Vector2.new(SIZE.X - PHOTO - 40, 60),
-		at = Vector2.new(PHOTO + 26, HIDDEN + 20),
-		max = 36,
-	})
+	for name, reason in REASONS do
+		local text = MenuKit.text(drawer, reason.text, {
+			size = Vector2.new(SIZE.X - PHOTO - 40, 72),
+			at = Vector2.new(PHOTO + 26, HIDDEN + 14),
+			max = 36,
+		})
+		parts[name] = { text }
+		if reason.icon then
+			table.insert(parts[name], MenuKit.image(tile, reason.icon, { size = Vector2.new(64, 64), at = Vector2.new(10, 10), rotation = -8 }))
+		end
+	end
 end
 
--- Outro aviso com a gaveta aberta só troca a foto e recomeça o tempo.
-function WeakCreature.show(creatureId: string, modifier: string)
+-- Outro aviso com a gaveta aberta só troca o que está nela e recomeça o tempo. A criatura só vem com `tooWeak`.
+function CrateRefusal.show(reason: string, creatureId: string?, modifier: string?)
 	photo:ClearAllChildren()
-	fillPhoto(photo, creatureId, modifier, 1.2)
+	if creatureId and modifier then
+		fillPhoto(photo, creatureId, modifier, 1.2)
+	end
+	for name, objects in parts do
+		for _, object in objects do
+			object.Visible = name == reason
+		end
+	end
 	screen.Enabled = true
 	TweenService:Create(drawer, OPEN, { Position = OPENED }):Play()
 	GameSounds.play("tooWeak")
 	local now = os.clock()
 	shownAt = now
-	task.delay(SECONDS, function()
+	task.delay(REASONS[reason].seconds, function()
 		if shownAt ~= now then
 			return
 		end
@@ -98,4 +118,4 @@ function WeakCreature.show(creatureId: string, modifier: string)
 	end)
 end
 
-return WeakCreature
+return CrateRefusal

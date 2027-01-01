@@ -70,7 +70,7 @@ return table.freeze({
 		-- Fusão: as fotos tremem ("tim, tim, tim", cada vez mais agudo) e se batem ("pum").
 		fuseShake = { id = BELL, volume = 0.35, speed = 0.8, endSpeed = 2.2, voices = 6 },
 		fuse = { id = "rbxassetid://9125640290", volume = 1.1, also = { { sound = "fuseBoom", delay = 0 } } },
-		tooWeak = { id = "rbxassetid://9113085764", volume = 0.8, speed = 0.6 }, -- campainha de "não dá": a criatura não consegue quebrar o caixote
+		tooWeak = { id = "rbxassetid://9113085764", volume = 0.8, speed = 0.6 }, -- campainha de "não dá": não dá para atacar o caixote (client/UI/CrateRefusal)
 		cratePrize = { id = BELL, volume = 0.5, voices = 3, also = { { sound = "coins", delay = 0 } } }, -- o prêmio salta do caixote
 		fuseBoom = { id = "rbxassetid://9113535176", volume = 1.6, speed = 0.6 },
 

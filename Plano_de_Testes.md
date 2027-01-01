@@ -681,3 +681,7 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] Menor, e com 14 caixotes no mapa: no máximo uma placa por vez, e nenhuma a mais de 90 studs.
 - [ ] [Você] Jogadores novos encontram os caixotes? A placa agrada?
 - [ ] [Você] No celular de verdade: o tamanho está bom?
+
+## Aviso vermelho ao atacar o caixote sem criatura (31/12/2026)
+- [x] [Claude] Sem criatura, no tutorial e com criatura fraca: gaveta vermelha no alto, com som, e ela se fecha sozinha.
+- [ ] [Você] O som e o texto agradam? Os jogadores agora entendem?

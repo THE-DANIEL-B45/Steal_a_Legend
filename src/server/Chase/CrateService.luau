@@ -81,7 +81,7 @@ local function startAttack(player: Player, crate: Crate)
 		return
 	end
 	if services.TutorialService.isActive(player) then
-		notify(player, "Finish the tutorial to break crates.")
+		Remotes.event("CrateRefused"):FireClient(player, "tutorial")
 		return
 	end
 	local living = getLiving(player)
@@ -90,11 +90,11 @@ local function startAttack(player: Player, crate: Crate)
 		return
 	end
 	if not follower then
-		notify(player, "Choose a creature to follow you: it breaks the crate.")
+		Remotes.event("CrateRefused"):FireClient(player, "noCreature")
 		return
 	end
 	if not Formulas.canAttackCrate(follower.regionId, crate.regionId) then
-		Remotes.event("CrateTooStrong"):FireClient(player, follower.creatureId, follower.modifier)
+		Remotes.event("CrateRefused"):FireClient(player, "tooWeak", follower.creatureId, follower.modifier)
 		return
 	end
 	setAttack(player, { crate = crate, creatureId = follower.id, nextHitAt = os.clock() + CrateConfig.hitSeconds })

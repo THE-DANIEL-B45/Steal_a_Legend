@@ -72,7 +72,7 @@ local EVENTS = {
 	"EggHatched", -- (creature: Types.Creature, isNew: boolean, opened: number?, eggRarity: string?) opened: posição na barra da sorte; nil = prêmio, não conta. eggRarity: do ovo, que pode ser outra
 	"Notify", -- (message: string, look: string?) look: o que o jogador ganhou, de client/UI/Toast; nil = aviso comum
 	"CratePrize", -- (position: Vector3, regionId: number, gains: Types.Gains) o caixote quebrou e o jogador ganhou
-	"CrateTooStrong", -- (creatureId: string, modifier: string) a seguidora é de uma região anterior à do caixote
+	"CrateRefused", -- (reason: string, creatureId: string?, modifier: string?) por que não dá para atacar o caixote; motivos em client/UI/CrateRefusal
 	"PartyStarted", -- (giverId: number, giverName: string, seconds: number) Festa do Servidor
 	"Purchased", -- () compra com Robux entregue; só para o som
 	"DeerScene", -- (kind: "arrive" | "leave") começa a cena do Cervo Celestial; o cliente responde com FinishDeerScene

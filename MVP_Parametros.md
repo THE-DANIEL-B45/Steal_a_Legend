@@ -653,7 +653,7 @@ Cena da fusão (`FusionShowConfig`), pedida pelo dono em 28/12/2026, números [T
 | Criatura que consegue quebrar | da região do caixote ou de uma mais avançada | Dono, 28/12/2026 |
 | Balões do prêmio (`CratePrizes`) | sobem 6 studs em 2,8 s | Provisório |
 | Placa em cima do caixote (`CrateSignConfig`) | até 210 pixels (era 290) ou 20% da tela; encolhe a partir de 40 studs, até 60% do tamanho; some a 90 studs (era 200); só no caixote mais próximo na tela | Dono, 31/12/2026: menor e sem aparecer de longe; medidas [TESTAR] |
-| Aviso de criatura fraca (`WeakCreature`) | gaveta no alto da tela, 2,5 s | Dono, 28/12/2026 (tempo provisório) |
+| Aviso de que não dá para atacar (`CrateRefusal`) | gaveta vermelha no alto da tela, com som: criatura fraca 2,5 s, sem criatura 4 s, no tutorial 3 s | Dono, 28 e 31/12/2026 (tempos provisórios) |
 
 **Trocas (`TradeConfig`)**
 
