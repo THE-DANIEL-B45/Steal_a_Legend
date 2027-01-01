@@ -297,10 +297,13 @@ A linha atravessa o corredor de parede a parede. A abertura fica a no máximo 40
 | Tempo abertos | 4 s; quem não passou é pego | Provisório |
 | Tamanho de cada portal | 9 de largura, 10 de altura | Provisório |
 | Distância entre os centros | 11 | Provisório |
+| Muro entre eles (`wallHeight`) | 9 de altura, de parede a parede; atravessá-lo é um golpe na hora | Pedido do dono (01/01/2027); altura [TESTAR] |
 | Folga do azul além da borda | 1 | Provisório |
 | Distância mínima da linha segura | 6 | Provisório |
 
-Não há outro aviso no chão: os próprios portais aparecem 2 s antes. Eles não têm colisão.
+Não há outro aviso no chão: os próprios portais e o muro sobem 2 s antes, com som. Eles não têm colisão, e descem assim que o perseguido atravessa, para não tapar a câmera.
+
+Som de erro da esteira (`beatMiss`), 01/01/2027: era uma campainha, e virou uma batida abafada, com pico medido de 32 (era 38). No segundo erro seguido toca com metade do volume, e do terceiro em diante não toca, até o próximo acerto [TESTAR].
 
 ### Desfile dos Cem Demônios, do Oni (`parade`)
 Tudo provisório [TESTAR]. O círculo e a emboscada se revezam até o fim da perseguição.

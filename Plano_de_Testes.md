@@ -699,3 +699,11 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] Com as criaturas do testador, escolhe o Elemental de Lava Divino, que ataca um caixote de Atlântida; a Medusa é recusada lá.
 - [x] [Claude] Nenhuma exclusiva perde renda nem Velocidade.
 - [ ] [Você] Os testadores ainda acham o "Best follower" esquisito?
+
+## Muro da Esfinge e som de erro da esteira (01/01/2027)
+- [x] [Claude] O muro e os portais fecham o corredor de parede a parede, sem fresta, em qualquer posição.
+- [x] [Claude] Em uma perseguição: atravessar o muro derruba o jogador e solta o ovo na hora; pelo azul, a fuga continua.
+- [x] [Claude] O som de erro tem pico menor que o antigo.
+- [ ] [Você] Os testadores entendem que precisam passar pelo portal azul? O visual agrada?
+- [ ] [Você] O som de erro da esteira está sutil o bastante, e some depois de dois erros seguidos?
+- [ ] [Você] No celular de verdade: o jogo não trava quando o muro sobe?

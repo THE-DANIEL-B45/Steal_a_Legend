@@ -14,6 +14,7 @@ local GiftConfig = require("../src/shared/Config/GiftConfig")
 local GuardianConfig = require("../src/shared/Config/GuardianConfig")
 local DailyConfig = require("../src/shared/Config/DailyConfig")
 local ParadeMath = require("../src/shared/ParadeMath")
+local PortalMath = require("../src/shared/PortalMath")
 local PlayerConfig = require("../src/shared/Config/PlayerConfig")
 local PlaytimeConfig = require("../src/shared/Config/PlaytimeConfig")
 local Label = require("../src/shared/Label")
@@ -978,6 +979,34 @@ test("portais da Esfinge: um grupo por vez, e o azul mais longe dá tempo", func
 	local forward = PlayerConfig.baseWalkSpeed * portals.arriveSeconds
 	local seconds = math.sqrt(sideways ^ 2 + forward ^ 2) / PlayerConfig.baseWalkSpeed
 	assert(seconds + 0.5 < portals.openSeconds, `{seconds} s até o azul`)
+end)
+
+test("muro da Esfinge: fecha o corredor inteiro, e só o azul é seguro", function()
+	local portals = GuardianConfig.portals
+	local edge = WorldConfig.corridorWidth / 2
+	local reach = edge - portals.spacing - portals.width / 2
+	for _, center in { -reach, 0, 13, reach } do
+		local spots = {}
+		for index = 1, 3 do
+			spots[index] = { X = center + (index - 2) * portals.spacing, Z = -100 }
+		end
+		-- Muros e portais, em ordem, cobrem de parede a parede sem fresta.
+		local covered = -edge
+		for index, wall in PortalMath.walls(spots) do
+			near(wall.from, covered)
+			assert(wall.to >= wall.from - 1e-6, "muro ao contrário")
+			covered = wall.to + (if index <= 3 then portals.width else 0)
+		end
+		near(covered, edge)
+		for safeIndex = 1, 3 do
+			for x = -edge, edge, 0.5 do
+				local safe = math.abs(x - spots[safeIndex].X) <= portals.width / 2 + portals.safeMargin
+				local result = PortalMath.cross({ X = x, Z = -101 }, { X = x, Z = -99 }, spots, safeIndex)
+				assert(result == if safe then "safe" else "wrong", `x {x}`)
+			end
+			assert(PortalMath.cross({ X = 0, Z = -110 }, { X = 0, Z = -101 }, spots, safeIndex) == nil)
+		end
+	end
 end)
 
 -- Corre a partir do centro do círculo travado: `reaction` segundos reto e, se `turns`, depois para a abertura.

@@ -103,6 +103,7 @@ return table.freeze({
 		openSeconds = 4, -- quem não passou até aqui é pego
 		width = 9, -- com as colunas
 		height = 10,
+		wallHeight = 9, -- [TESTAR] do muro entre eles, um pouco mais baixo para os portais se destacarem
 		spacing = 11, -- entre os centros
 		safeMargin = 1, -- folga do azul além da borda
 		exitMargin = 6, -- não abrem mais perto da linha segura que isto

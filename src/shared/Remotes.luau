@@ -62,7 +62,7 @@ local EVENTS = {
 	"TentaclesRising", -- (risesAt: number, spots: { Vector3 }) tentáculos do Kraken
 	"TentacleGrabbed", -- (risesAt: number, index: number, player: Player, direction: Vector3) um deles prendeu o jogador
 	"VenomSpat", -- (targetId: number, from: Vector3, landsAt: number, spots: { Vector3 }) veneno de Jörmungandr
-	"PortalsOpened", -- (targetId: number, closesAt: number, spots: { Vector3 }, safeIndex: number) portais da Esfinge
+	"PortalsOpened", -- (targetId: number, closesAt: number, spots: { Vector3 }, safeIndex: number) portais e muro da Esfinge
 	"SpiritRing", -- (targetId: number, ring: ParadeMath.Ring, guardianPosition: Vector3) círculo de yokais do Oni
 	"SpiritRingTurned", -- (targetId: number, ring: ParadeMath.Ring) antes de travar, a abertura trocou de lado
 	"SpiritRingLocked", -- (targetId: number, center: Vector3) soltou-se do jogador e começou a fechar

@@ -51,6 +51,7 @@ local reportedAt = 0
 local combo = 0
 local hits = 0 -- nesta corrida
 local misses = 0 -- seguidos, sem apertar nada
+local errors = 0 -- seguidos, apertando ou não
 local bestLevel = 0
 
 local function report(hit: RhythmMath.Hit)
@@ -77,15 +78,22 @@ local function refreshHint()
 	RhythmView.setHint(if hits < 6 then HINTS[UserInputService.PreferredInput] or "" else "Walk to leave")
 end
 
+-- Volume do som de cada erro seguido: depois destes, silêncio até o próximo acerto.
+local MISS_VOLUMES = { 1, 0.5 }
+
 local function miss(note: Note, text: string)
 	table.remove(notes, table.find(notes, note))
 	combo = 0
+	errors += 1
 	if misses >= RhythmConfig.quietMisses then
 		RhythmView.clearCombo()
 		RhythmView.suggestAuto(true) -- quem só quer treinar parado
 	else
 		RhythmView.miss(text)
-		GameSounds.play("beatMiss")
+		local volume = MISS_VOLUMES[errors]
+		if volume then
+			GameSounds.play("beatMiss", 0, volume)
+		end
 	end
 	if meter > 0 then
 		report("miss")
@@ -110,6 +118,7 @@ local function press()
 	end
 	table.remove(notes, 1)
 	combo += 1
+	errors = 0
 	hits += 1
 	report(hit)
 	RhythmView.hit(note.view, hit == "perfect", combo)
@@ -125,7 +134,7 @@ local function setPlaying(value: boolean)
 	end
 	table.clear(notes)
 	halfBeatAt = nil
-	combo, misses = 0, 0
+	combo, misses, errors = 0, 0, 0
 	TreadmillRun.setOnJump(if value then press else nil)
 	if value then
 		lastHitAt = os.clock() + 0.3

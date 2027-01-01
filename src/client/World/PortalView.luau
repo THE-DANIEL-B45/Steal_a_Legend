@@ -1,122 +1,224 @@
 --!strict
--- Desenha os portais da Esfinge: molduras de pedra egípcia em blocos, com um sol alado em cima e um redemoinho de
--- cubos dentro, azul ou vermelho. Sobem do chão e descem ao fechar. O servidor decide por onde o jogador passou.
+-- Desenha os portais da Esfinge e o muro de pedra que fecha o resto do corredor. Cada portal é uma porta egípcia com um
+-- redemoinho liso dentro, azul ou vermelho. Tudo sobe do chão e desce ao fechar ou quando o perseguido atravessa.
+-- O servidor decide por onde o jogador passou.
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
 
-local GuardianConfig = require(ReplicatedStorage.Shared.Config.GuardianConfig)
+local Shared = ReplicatedStorage.Shared
+local GuardianConfig = require(Shared.Config.GuardianConfig)
+local SoundConfig = require(Shared.Config.SoundConfig)
+local PortalMath = require(Shared.PortalMath)
 local EffectParts = require(script.Parent.EffectParts)
 
 local config = GuardianConfig.portals
 local rgb = Color3.fromRGB
-local STONES = { rgb(226, 188, 112), rgb(208, 166, 90), rgb(238, 204, 136) }
-local DARK_STONE, GOLD = rgb(150, 108, 58), rgb(255, 196, 40)
--- Do fundo do redemoinho ao clarão.
-local SAFE = { rgb(12, 34, 130), rgb(20, 84, 230), rgb(40, 150, 255), rgb(150, 225, 255) }
-local WRONG = { rgb(84, 4, 22), rgb(170, 14, 32), rgb(240, 44, 44), rgb(255, 150, 90) }
-local WING = { rgb(40, 190, 200), GOLD, rgb(215, 60, 50) }
+
+type Look = { deep: Color3, main: Color3, light: Color3, core: Color3 }
+local SAFE: Look = { deep = rgb(8, 30, 130), main = rgb(20, 110, 255), light = rgb(90, 215, 255), core = rgb(225, 250, 255) }
+local WRONG: Look = { deep = rgb(90, 0, 16), main = rgb(225, 24, 34), light = rgb(255, 110, 70), core = rgb(255, 225, 180) }
+
+local STONES = { rgb(214, 172, 100), rgb(202, 158, 88) }
+local FRAME, DARK_STONE, GOLD = rgb(238, 204, 136), rgb(140, 98, 54), rgb(255, 196, 40)
+local DANGER = rgb(255, 50, 40)
 local PILLAR = 1
-local BLOCKS = 5 -- por coluna
-local COLUMNS, ROWS = 5, 7 -- cubos do redemoinho
-local CUBES = 7 -- soltos, em volta de cada portal
+local WALL_BLOCK = 7 -- largura aproximada de cada bloco do muro
+local WALL_DEPTH = 1.6
 local MOVE_SECONDS = 0.35 -- para subir e para descer
-local SWIRL_STEP = 0.09 -- segundos entre dois quadros do redemoinho
 local DEPTH = config.height + 5
+local PIXELS = 30 -- por stud, nos redemoinhos
+local ARCS = 6 -- voltas de luz de cada redemoinho
 
 type Piece = { part: BasePart, home: CFrame }
-type Cell = { part: BasePart, phase: number, palette: { Color3 } }
-type Cube = { part: BasePart, spot: Vector3, phase: number, side: number, speed: number }
+type Arc = { gradient: UIGradient, speed: number, phase: number }
 
 local PortalView = {}
 
-local function build(folder: Instance, spot: Vector3, palette: { Color3 }, pieces: { Piece }, cells: { Cell }, cubes: { Cube })
-	local function add(x: number, y: number, z: number, size: Vector3, color: Color3, neon: boolean?): Part
+local function adder(folder: Instance, pieces: { Piece })
+	return function(position: Vector3, size: Vector3, color: Color3, neon: boolean?, turn: CFrame?): Part
 		local part = EffectParts.new(color, if neon then Enum.Material.Neon else Enum.Material.SmoothPlastic, folder)
 		part.Size = size
-		part.CastShadow = not neon
-		table.insert(pieces, { part = part, home = CFrame.new(spot + Vector3.new(x, y, z)) })
+		part.CastShadow = false
+		table.insert(pieces, { part = part, home = CFrame.new(position) * (turn or CFrame.identity) })
 		return part
 	end
-	local half = (config.width - PILLAR) / 2
-	local step = config.height / BLOCKS
-	for _, side in { -1, 1 } do
-		-- Pé em degrau, blocos de tons e tamanhos alternados e uma faixa com a cor do portal.
-		add(side * half, 0.45, 0, Vector3.new(PILLAR + 0.7, 0.9, 2.6), DARK_STONE)
-		for block = 1, BLOCKS do
-			local wide = if block % 2 == 0 then 0.24 else 0
-			local size = Vector3.new(PILLAR + wide, step, 1.6 + wide)
-			add(side * half, (block - 0.5) * step, 0, size, STONES[(block + (if side > 0 then 1 else 0)) % #STONES + 1])
-		end
-		add(side * half, step * 2, 0, Vector3.new(PILLAR + 0.4, 0.35, 2), GOLD)
-		add(side * half, step * 4, 0, Vector3.new(PILLAR + 0.4, 0.35, 2), GOLD)
-		add(side * half, step * 3, 0, Vector3.new(0.5, 1.1, 2.1), palette[3], true)
-	end
-	-- Travessa em degraus
-	local top = config.height
-	add(0, top + 0.45, 0, Vector3.new(config.width + 0.9, 0.9, 2), STONES[1])
-	add(0, top + 1.05, 0, Vector3.new(config.width + 1.4, 0.3, 2.4), GOLD)
-	add(0, top + 1.5, 0, Vector3.new(config.width - 1, 0.6, 1.8), STONES[2])
-	-- Sol alado: o disco tem a cor do portal.
-	local sun = top + 3
-	add(0, sun, 0, Vector3.new(1.5, 2.3, 0.9), GOLD)
-	add(0, sun, 0, Vector3.new(2.3, 1.5, 0.9), GOLD)
-	add(0, sun, 0, Vector3.new(1.3, 1.3, 1.3), palette[3], true)
-	for _, side in { -1, 1 } do
-		for feather = 1, 3 do
-			local length = 3.6 - feather * 0.8
-			add(side * (1.1 + length / 2), sun + 0.55 - (feather - 1) * 0.5, 0, Vector3.new(length, 0.5, 0.6), WING[feather])
-		end
-		add(side * 3.75, sun + 0.95, 0, Vector3.new(0.6, 0.9, 0.6), WING[1])
-	end
-	-- Luz da cor do portal no chão, dos dois lados
-	add(0, 0.12, 0, Vector3.new(config.width - 2 * PILLAR, 0.1, 5), palette[2], true).Transparency = 0.45
+end
 
-	local cellWidth = (config.width - 2 * PILLAR) / COLUMNS
-	local cellHeight = config.height / ROWS
-	for column = 1, COLUMNS do
-		for row = 1, ROWS do
-			local x, y = column - (COLUMNS + 1) / 2, row - (ROWS + 1) / 2
-			local away = math.max(math.abs(x) * ROWS / COLUMNS, math.abs(y))
-			local part = add(x * cellWidth, (row - 0.5) * cellHeight, 0, Vector3.new(cellWidth, cellHeight, 0.25 + away * 0.16), palette[2], true)
-			part.Transparency = 0.2
-			-- Uma espiral: a volta em torno do meio mais a distância até ele.
-			table.insert(cells, { part = part, phase = away * 0.9 + math.atan2(y, x) / (2 * math.pi) * #palette, palette = palette })
+-- O redemoinho de uma face: fundo em degradê, arcos de luz girando cada um no seu ritmo e um clarão no meio.
+local function addSwirl(part: BasePart, face: Enum.NormalId, look: Look, arcs: { Arc })
+	local gui = Instance.new("SurfaceGui")
+	gui.Face = face
+	gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+	gui.PixelsPerStud = PIXELS
+	gui.LightInfluence = 0
+	gui.Brightness = 1.6
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+	-- `share`: o tamanho, em relação à porta.
+	local function oval(share: number, color: Color3, transparency: number, order: number): Frame
+		local frame = Instance.new("Frame")
+		frame.AnchorPoint = Vector2.new(0.5, 0.5)
+		frame.Position = UDim2.fromScale(0.5, 0.5)
+		frame.Size = UDim2.fromScale(share, share)
+		frame.BackgroundColor3 = color
+		frame.BackgroundTransparency = transparency
+		frame.BorderSizePixel = 0
+		frame.ZIndex = order
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(1, 0)
+		corner.Parent = frame
+		frame.Parent = gui
+		return frame
+	end
+
+	local back = Instance.new("Frame")
+	back.Size = UDim2.fromScale(1, 1)
+	back.BorderSizePixel = 0
+	back.BackgroundColor3 = look.deep
+	back.Parent = gui
+	-- Ovais cada vez menores e mais claras: juntas, parecem um degradê até o centro.
+	local steps = 9
+	for step = 1, steps do
+		local progress = step / steps
+		oval(1.15 - progress * 0.95, look.deep:Lerp(look.main, progress), 0.25, 1 + step)
+	end
+	for index = 1, ARCS do
+		local frame = oval(1.06 - index * 0.14, look.main, 1, 20 + index)
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = Color3.new(1, 1, 1)
+		stroke.Thickness = 11 - index
+		stroke.Parent = frame
+		local gradient = Instance.new("UIGradient")
+		gradient.Color = ColorSequence.new(look.main, look.light)
+		-- Some de um lado e brilha do outro, como a cauda de um cometa.
+		gradient.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 1),
+			NumberSequenceKeypoint.new(0.45, 0.85),
+			NumberSequenceKeypoint.new(1, 0),
+		})
+		gradient.Parent = stroke
+		table.insert(arcs, { gradient = gradient, speed = 110 + index * 38, phase = index * 62 })
+	end
+	oval(0.22, look.light, 0.45, 40)
+	oval(0.14, look.core, 0.1, 41)
+	gui.Parent = part
+end
+
+local function buildPortal(folder: Instance, spot: Vector3, look: Look, pieces: { Piece }, arcs: { Arc }, emitters: { ParticleEmitter })
+	local add = adder(folder, pieces)
+	local top = config.height
+	local half = (config.width - PILLAR) / 2
+	for _, side in { -1, 1 } do
+		add(spot + Vector3.new(side * half, 0.5, 0), Vector3.new(PILLAR + 0.5, 1, 2.9), GOLD)
+		add(spot + Vector3.new(side * half, top / 2, 0), Vector3.new(PILLAR, top, 2.4), FRAME)
+		-- Um filete de luz na frente e atrás da coluna inteira
+		add(spot + Vector3.new(side * half, top / 2 + 0.3, 0), Vector3.new(0.3, top - 2, 2.5), look.light, true)
+	end
+	add(spot + Vector3.new(0, top + 0.6, 0), Vector3.new(config.width + 0.4, 1.2, 2.6), FRAME)
+	add(spot + Vector3.new(0, top + 1.4, 0), Vector3.new(config.width + 1.2, 0.4, 3), GOLD)
+	-- Disco do sol, na cor do portal
+	local flat = CFrame.Angles(0, math.pi / 2, 0)
+	add(spot + Vector3.new(0, top + 2.9, 0), Vector3.new(0.9, 3, 3), GOLD, false, flat).Shape = Enum.PartType.Cylinder
+	add(spot + Vector3.new(0, top + 2.9, 0), Vector3.new(1.1, 2.2, 2.2), look.main, true, flat).Shape = Enum.PartType.Cylinder
+
+	local door = add(spot + Vector3.new(0, top / 2, 0), Vector3.new(config.width - 2 * PILLAR, top, 0.3), look.deep)
+	addSwirl(door, Enum.NormalId.Front, look, arcs)
+	addSwirl(door, Enum.NormalId.Back, look, arcs)
+	local light = Instance.new("PointLight")
+	light.Color = look.main
+	light.Range = 16
+	light.Brightness = 1
+	light.Parent = door
+	local emitter = Instance.new("ParticleEmitter")
+	emitter.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	emitter.Color = ColorSequence.new(look.core, look.main)
+	emitter.LightEmission = 0.8
+	emitter.Size = NumberSequence.new(0.7, 0)
+	emitter.Lifetime = NumberRange.new(0.5, 1)
+	emitter.Speed = NumberRange.new(3, 7)
+	emitter.SpreadAngle = Vector2.new(25, 25)
+	emitter.Rate = 14
+	emitter.EmissionDirection = Enum.NormalId.Front -- para quem vem correndo
+	emitter.Parent = door
+	table.insert(emitters, emitter)
+end
+
+local function buildWall(folder: Instance, from: number, to: number, lineZ: number, pieces: { Piece })
+	local width = to - from
+	if width <= 0 then
+		return
+	end
+	local add = adder(folder, pieces)
+	local height = config.wallHeight
+	local middle = Vector3.new((from + to) / 2, 0, lineZ)
+	add(middle + Vector3.yAxis * 0.6, Vector3.new(width, 1.2, WALL_DEPTH + 0.6), DARK_STONE)
+	add(middle + Vector3.yAxis * (height + 0.25), Vector3.new(width, 0.5, WALL_DEPTH + 0.5), GOLD)
+	add(middle + Vector3.yAxis * (height - 1), Vector3.new(width, 0.3, WALL_DEPTH + 0.1), DANGER, true)
+	local blocks = math.max(1, math.round(width / WALL_BLOCK))
+	local size = width / blocks
+	for block = 1, blocks do
+		local center = Vector3.new(from + (block - 0.5) * size, 0, lineZ)
+		add(center + Vector3.yAxis * height / 2, Vector3.new(size, height, WALL_DEPTH), STONES[block % 2 + 1])
+		if size > 4 then
+			-- Losango vermelho aceso: por aqui, não.
+			local turn = CFrame.Angles(0, 0, math.pi / 4)
+			local eye = center + Vector3.yAxis * height * 0.47
+			add(eye, Vector3.new(2.5, 2.5, WALL_DEPTH + 0.2), DARK_STONE, false, turn)
+			add(eye, Vector3.new(1.5, 1.5, WALL_DEPTH + 0.4), DANGER, true, turn)
+			-- Espigão no alto
+			add(center + Vector3.yAxis * (height + 0.5), Vector3.new(1.7, 1.7, WALL_DEPTH * 0.7), DARK_STONE, false, turn)
 		end
 	end
-	for index = 1, CUBES do
-		local part = EffectParts.new(palette[2 + index % 3], Enum.Material.Neon, folder)
-		part.CastShadow = false
-		part.Size = Vector3.one * (0.3 + index % 3 * 0.16)
-		table.insert(cubes, {
-			part = part,
-			spot = spot,
-			phase = index / CUBES,
-			side = if index % 2 == 0 then 1 else -1,
-			speed = 0.3 + index % 4 * 0.07,
-		})
-	end
+end
+
+local function getRoot(userId: number): BasePart?
+	local player = Players:GetPlayerByUserId(userId)
+	local character = player and player.Character
+	return character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
 end
 
 function PortalView.show(targetId: number, closesAt: number, spots: { Vector3 }, safeIndex: number)
 	local folder = EffectParts.chaseFolder("Portals", targetId)
-	local pieces: { Piece }, cells: { Cell }, cubes: { Cube } = {}, {}, {}
+	local pieces: { Piece }, arcs: { Arc }, emitters: { ParticleEmitter } = {}, {}, {}
 	for index, spot in spots do
-		build(folder, spot, if index == safeIndex then SAFE else WRONG, pieces, cells, cubes)
+		buildPortal(folder, spot, if index == safeIndex then SAFE else WRONG, pieces, arcs, emitters)
+	end
+	for _, wall in PortalMath.walls(spots) do
+		buildWall(folder, wall.from, wall.to, spots[1].Z, pieces)
 	end
 	local parts: { BasePart } = {}
 	for _, piece in pieces do
 		table.insert(parts, piece.part)
 	end
-	local cubeParts: { BasePart } = {}
-	for _, cube in cubes do
-		table.insert(cubeParts, cube.part)
-	end
 
+	local root = getRoot(targetId)
+	local last = root and root.Position
+	if last then
+		EffectParts.worldSound(last, SoundConfig.world.portalWall)
+	end
 	local opensAt = Workspace:GetServerTimeNow()
-	local standing, swirledAt = false, 0
+	local standing, crossed = false, false
 	while folder.Parent and Workspace:GetServerTimeNow() < closesAt do
 		local now = Workspace:GetServerTimeNow()
+		root = getRoot(targetId)
+		if root and last and not crossed then
+			local position = root.Position
+			local result = PortalMath.cross(last, position, spots, safeIndex)
+			last = position
+			if result then
+				crossed = true
+				-- Já serviu: desce logo, para não ficar entre a câmera e o jogador.
+				closesAt = math.min(closesAt, now + MOVE_SECONDS)
+				if result == "wrong" then
+					EffectParts.burst(position, DANGER, 30, 14)
+					EffectParts.worldSound(position, SoundConfig.world.portalWrong)
+				else
+					EffectParts.burst(position, SAFE.light, 24, 10)
+				end
+			end
+		end
 		local shown = math.clamp(math.min(now - opensAt, closesAt - now) / MOVE_SECONDS, 0, 1)
 		if shown < 1 or not standing then
 			local drop = Vector3.yAxis * DEPTH * (1 - shown) ^ 2
@@ -126,23 +228,13 @@ function PortalView.show(targetId: number, closesAt: number, spots: { Vector3 },
 			end
 			Workspace:BulkMoveTo(parts, poses, Enum.BulkMoveMode.FireCFrameChanged)
 			standing = shown >= 1
-		end
-		if now - swirledAt >= SWIRL_STEP then
-			swirledAt = now
-			for _, cell in cells do
-				cell.part.Color = cell.palette[math.floor(cell.phase - now * 3.2) % #cell.palette + 1]
+			for _, emitter in emitters do
+				emitter.Enabled = standing
 			end
 		end
-		-- Os cubos sobem pela frente e por trás, girando.
-		local cubePoses = table.create(#cubes)
-		for index, cube in cubes do
-			local rise = (cube.phase + now * cube.speed) % 1
-			local x = math.sin((cube.phase + now * 0.12) * 2 * math.pi) * config.width * 0.42
-			local y = rise * (config.height + 1) - DEPTH * (1 - shown)
-			cubePoses[index] = CFrame.new(cube.spot + Vector3.new(x, y, cube.side * (1.6 + math.sin(rise * math.pi) * 0.8)))
-				* CFrame.Angles(now * 2 + index, now * 1.4, 0)
+		for _, arc in arcs do
+			arc.gradient.Rotation = (arc.phase + (now - opensAt) * arc.speed) % 360
 		end
-		Workspace:BulkMoveTo(cubeParts, cubePoses, Enum.BulkMoveMode.FireCFrameChanged)
 		RunService.PreRender:Wait()
 	end
 	folder:Destroy()

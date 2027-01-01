@@ -52,7 +52,7 @@ return table.freeze({
 		-- Jogo de ritmo da esteira: o bumbo no tempo certo, uma nota da melodia por acerto e o acorde de cada nível.
 		beat = { id = "rbxassetid://9113535176", volume = 0.45, speed = 1.3, voices = 2 },
 		beatHit = { id = BELL, volume = 0.45, speed = 1, endSpeed = 2, voices = 6 }, -- Rhythm escolhe o tom
-		beatMiss = { id = "rbxassetid://9113085764", volume = 0.3, speed = 0.5, interval = 0.2 },
+		beatMiss = { id = "rbxassetid://9113535176", volume = 0.12, speed = 0.7, interval = 0.2 }, -- uma batida abafada; some com erros seguidos (Rhythm)
 		rhythmLevel = { id = FANFARE, volume = 0.4, speed = 0.9, endSpeed = 1.5, voices = 2, also = { { sound = "fanfareBell", delay = 0.05, speed = 1 } } },
 		rhythmDivine = {
 			id = FANFARE,
@@ -353,6 +353,8 @@ return table.freeze({
 	world = {
 		crateHit = { id = "rbxassetid://9126267639", volume = 1.1, speed = 0.95, endSpeed = 1.08 },
 		lightning = { id = "rbxassetid://9120729973", volume = 0.9, speed = 0.92, endSpeed = 1.08, skip = 0.1 }, -- raio da Fúria
+		portalWall = { id = "rbxassetid://9113535176", volume = 1.1, speed = 0.45 }, -- o muro da Esfinge sobe do chão
+		portalWrong = { id = "rbxassetid://9120801590", volume = 0.8, speed = 0.9 }, -- bateu no muro ou no portal vermelho
 		-- Vampiros do Eclipse
 		vampireHiss = { id = "rbxassetid://9113991080", volume = 0.7, speed = 0.8, endSpeed = 0.95 }, -- viu um jogador
 		vampireScared = { id = "rbxassetid://9125474229", volume = 0.6, speed = 0.95, endSpeed = 1.15 }, -- a luz o assusta
