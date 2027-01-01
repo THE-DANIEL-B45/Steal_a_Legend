@@ -703,7 +703,7 @@ Ficou pendente das fases anteriores:
 ## Muro da Esfinge e som de erro da esteira (01/01/2027)
 - [x] [Claude] O muro e os portais fecham o corredor de parede a parede, sem fresta, em qualquer posição.
 - [x] [Claude] Em uma perseguição: atravessar o muro derruba o jogador e solta o ovo na hora; pelo azul, a fuga continua.
-- [x] [Claude] O som de erro tem pico menor que o antigo.
+- [x] [Claude] O som de erro toca no minigame em cada erro, mais baixo a cada um seguido, e em um tom que caixas pequenas reproduzem.
 - [ ] [Você] Os testadores entendem que precisam passar pelo portal azul? O visual agrada?
-- [ ] [Você] O som de erro da esteira está sutil o bastante, e some depois de dois erros seguidos?
+- [ ] [Você] O som de erro da esteira se ouve e está sutil o bastante?
 - [ ] [Você] No celular de verdade: o jogo não trava quando o muro sobe?

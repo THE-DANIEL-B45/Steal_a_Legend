@@ -78,8 +78,8 @@ local function refreshHint()
 	RhythmView.setHint(if hits < 6 then HINTS[UserInputService.PreferredInput] or "" else "Walk to leave")
 end
 
--- Volume do som de cada erro seguido: depois destes, silêncio até o próximo acerto.
-local MISS_VOLUMES = { 1, 0.5 }
+-- Volume do som de cada erro seguido; o último vale até o próximo acerto.
+local MISS_VOLUMES = { 1, 0.7, 0.45 }
 
 local function miss(note: Note, text: string)
 	table.remove(notes, table.find(notes, note))
@@ -90,10 +90,7 @@ local function miss(note: Note, text: string)
 		RhythmView.suggestAuto(true) -- quem só quer treinar parado
 	else
 		RhythmView.miss(text)
-		local volume = MISS_VOLUMES[errors]
-		if volume then
-			GameSounds.play("beatMiss", 0, volume)
-		end
+		GameSounds.play("beatMiss", 0, MISS_VOLUMES[math.min(errors, #MISS_VOLUMES)])
 	end
 	if meter > 0 then
 		report("miss")

@@ -303,7 +303,7 @@ A linha atravessa o corredor de parede a parede. A abertura fica a no máximo 40
 
 Não há outro aviso no chão: os próprios portais e o muro sobem 2 s antes, com som. Eles não têm colisão, e descem assim que o perseguido atravessa, para não tapar a câmera.
 
-Som de erro da esteira (`beatMiss`), 01/01/2027: era uma campainha, e virou uma batida abafada, com pico medido de 32 (era 38). No segundo erro seguido toca com metade do volume, e do terceiro em diante não toca, até o próximo acerto [TESTAR].
+Som de erro da esteira (`beatMiss`), 01/01/2027: era uma campainha de uns 1.850 Hz, e virou a mesma nota dos acertos, mais grave (uns 350 Hz). No segundo erro seguido toca com 70% do volume, e do terceiro em diante com 45%, até o próximo acerto [TESTAR]. Uma primeira versão, com uma batida grave, não se ouvia: abaixo de uns 250 Hz, caixas pequenas quase não tocam.
 
 ### Desfile dos Cem Demônios, do Oni (`parade`)
 Tudo provisório [TESTAR]. O círculo e a emboscada se revezam até o fim da perseguição.

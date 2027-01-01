@@ -52,7 +52,7 @@ return table.freeze({
 		-- Jogo de ritmo da esteira: o bumbo no tempo certo, uma nota da melodia por acerto e o acorde de cada nível.
 		beat = { id = "rbxassetid://9113535176", volume = 0.45, speed = 1.3, voices = 2 },
 		beatHit = { id = BELL, volume = 0.45, speed = 1, endSpeed = 2, voices = 6 }, -- Rhythm escolhe o tom
-		beatMiss = { id = "rbxassetid://9113535176", volume = 0.12, speed = 0.7, interval = 0.2 }, -- uma batida abafada; some com erros seguidos (Rhythm)
+		beatMiss = { id = BELL, volume = 0.2, speed = 0.667, interval = 0.2 }, -- a nota dos acertos, grave e curta; mais baixa com erros seguidos (Rhythm)
 		rhythmLevel = { id = FANFARE, volume = 0.4, speed = 0.9, endSpeed = 1.5, voices = 2, also = { { sound = "fanfareBell", delay = 0.05, speed = 1 } } },
 		rhythmDivine = {
 			id = FANFARE,
