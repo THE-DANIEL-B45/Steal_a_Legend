@@ -208,7 +208,7 @@ local function updateAbility(guardian: Guardian, run: Run, root: BasePart): bool
 	end
 	if os.clock() >= guardian.nextAbilityAt and not services.CombatService.isHeld(player) then
 		guardian.nextAbilityAt = os.clock() + ability.config.intervalSeconds
-		local volley = ability.module.start(player, root, guardian.position, services.SpeedService.getWalkSpeed(player))
+		local volley = ability.module.start(player, root, guardian.position, services.SpeedService.getWalkSpeed(player), guardian.model)
 		if volley then
 			table.insert(guardian.volleys, volley)
 		end

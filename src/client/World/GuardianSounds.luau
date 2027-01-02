@@ -97,6 +97,9 @@ local function watch(guardian: Model, config: SoundConfig.Guardian)
 	guardian:GetAttributeChangedSignal("AttackedAt"):Connect(function()
 		playAll(guardian, config.attack, HEARING.awake)
 	end)
+	guardian:GetAttributeChangedSignal("ThrewAt"):Connect(function()
+		playAll(guardian, config.throw, HEARING.awake)
+	end)
 	update()
 end
 

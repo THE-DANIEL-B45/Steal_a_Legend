@@ -45,9 +45,10 @@ return table.freeze({
 	-- Pedras do Ciclope. [TESTAR], menos o que está marcado como decidido.
 	rocks = table.freeze({
 		regionId = 3,
-		firstDelaySeconds = 2, -- do começo da perseguição até a primeira chuva
-		intervalSeconds = 3.5, -- decidido: do começo de uma até a próxima
-		warningSeconds = 1, -- decidido: círculo no chão antes de cair
+		firstDelaySeconds = 2, -- do começo da perseguição até o primeiro arremesso
+		intervalSeconds = 3.5, -- decidido: do começo de um até o próximo
+		releaseSeconds = 0.88, -- do começo da animação até as pedras saírem da mão (marca RockRelease no .blend)
+		warningSeconds = 1, -- decidido: voo das pedras, com o círculo no chão
 		count = 4,
 		width = 8, -- decidido: o dobro do jogador
 		height = 10,

@@ -962,7 +962,7 @@ end)
 
 test("pedras do Ciclope: caem antes da próxima e deixam passagem", function()
 	local rocks = GuardianConfig.rocks
-	assert(rocks.warningSeconds + 0.4 < rocks.intervalSeconds, "duas chuvas ao mesmo tempo")
+	assert(rocks.releaseSeconds + rocks.warningSeconds + 0.4 < rocks.intervalSeconds, "duas chuvas ao mesmo tempo")
 	assert(rocks.gap > 2 * rocks.hitMargin, "sem passagem entre duas pedras")
 	-- Dá para sair do círculo andando de lado, mesmo sem criatura.
 	assert(16 * rocks.warningSeconds > rocks.width / 2 + rocks.hitMargin, "não dá tempo de sair")

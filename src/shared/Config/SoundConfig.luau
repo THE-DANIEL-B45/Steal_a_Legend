@@ -21,6 +21,7 @@ export type Guardian = {
 	wake: { Note }?,
 	run: Repeated?, -- um passo por vez, só enquanto persegue
 	attack: { Note }?,
+	throw: { Note }?, -- o Ciclope arranca as pedras do chão e arremessa
 	music: { id: string, volume: number, from: number }?, -- só para quem é perseguido; `from`: segundo em que começa
 }
 
@@ -219,6 +220,10 @@ return table.freeze({
 				{ id = "rbxassetid://9125869814", volume = 1, speed = 0.8 },
 				{ id = "rbxassetid://9114629771", volume = 1.2, speed = 0.9, skip = 0.05, delay = 0.05 },
 			},
+			throw = {
+				{ id = "rbxassetid://9113535176", volume = 0.9, speed = 0.8, delay = 0.24 }, -- a pedra sai do chão
+				{ id = "rbxassetid://9125628981", volume = 1, speed = 0.8, skip = 0.2, delay = 0.62 }, -- o urro do arremesso
+			},
 			music = { id = "rbxassetid://1847008221", volume = 1.1, from = 0 },
 		},
 		-- Kraken
@@ -353,6 +358,7 @@ return table.freeze({
 	world = {
 		crateHit = { id = "rbxassetid://9126267639", volume = 1.1, speed = 0.95, endSpeed = 1.08 },
 		lightning = { id = "rbxassetid://9120729973", volume = 0.9, speed = 0.92, endSpeed = 1.08, skip = 0.1 }, -- raio da Fúria
+		rockLand = { id = "rbxassetid://9113535176", volume = 1.1, speed = 0.55, endSpeed = 0.65 }, -- pedras do Ciclope no chão
 		portalWall = { id = "rbxassetid://9113535176", volume = 1.1, speed = 0.45 }, -- o muro da Esfinge sobe do chão
 		portalWrong = { id = "rbxassetid://9120801590", volume = 0.8, speed = 0.9 }, -- bateu no muro ou no portal vermelho
 		-- Vampiros do Eclipse

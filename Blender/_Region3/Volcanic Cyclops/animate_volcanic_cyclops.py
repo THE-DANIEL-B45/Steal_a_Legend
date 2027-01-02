@@ -1,7 +1,8 @@
 """Animations of the Volcanic Cyclops, one Action each, over the rigid pivots of the model (only movement and rotation, no scale).
 1_Cyclops_Sleep, 6 s loop: asleep on his feet, leaning on the club. 2_Cyclops_WakeUp, 0.75 s: a short scare that ends in the first frame of the run.
 3_Cyclops_Run, 0.7 s loop, in place. 4_Cyclops_Attack, 0.75 s: overhead club smash (marker ClubImpact), starts and ends in the original pose.
-Run inside Blender with Volcanic_Cyclops.blend open. It replaces these four Actions; it adds the piece Eyelid once."""
+5_Cyclops_Throw, 1.35 s: over the run, rips rocks off the ground (marker RockGrab) and hurls them (marker RockRelease).
+Run inside Blender with Volcanic_Cyclops.blend open. It replaces these Actions; it adds the piece Eyelid once."""
 FPS = 60
 KIT = r"C:\Users\ray83\Downloads\robloxgame\Steal_a_Legend\Blender\_Kit\animation_kit.py"
 exec(open(KIT, encoding="utf-8").read())
@@ -356,9 +357,39 @@ def attack(t):
     return body(**c)
 
 
-CLIPS = [('1_Cyclops_Sleep', sleep, TS, True), ('2_Cyclops_WakeUp', wake, TW, False), ('3_Cyclops_Run', run_, TR, True), ('4_Cyclops_Attack', attack, TA, False)]
+# ================================================================ 5: rips rocks off the ground and hurls them, without stopping the run
+# The game plays only the pieces from the Torso up, over the run: the legs and the Pelvis are here just to watch it in Blender.
+TH, GRAB, LIFT, COCK, LET_GO = 1.35, .26, .60, .80, .92
+RELEASE = .88                                                   # the rocks leave the hand still high: GuardianConfig.rocks.releaseSeconds
+
+
+def throw(t):
+    a = {**REST, **running(t % TR)}
+    c = dict(a)
+    k = lambda name, *keys: flow(t, (0, r[name]), *keys, (TH, r[name]))
+    r = {**a, 'tr': V((13, 0, 0)), 'hr': V((-17, 0, 0)), 'tR': V((-1.50, -.30, 2.32)), 'tL': V((1.76, -.46, 2.80)), 'eR': V((-.55, .9, -.3)), 'hand': V((-14, 0, 0)),
+         'jaw': -3, 'brow': -.03, 'ear': -20, 'neck': -14, 'club': V((.42, .40, .80))}
+    c['tr'] = k('tr', (GRAB, (42, -14, 16)), (GRAB + .08, (42, -14, 17)), (LIFT, (-12, 5, -20)), (COCK, (-22, 6, -32)), (LET_GO, (18, -4, 16)), (1.02, (38, -8, 30)), (1.14, (33, -6, 24)))
+    c['hr'] = k('hr', (GRAB, (-30, 6, -12)), (LIFT, (4, -4, 16)), (COCK, (10, -5, 26)), (LET_GO, (-20, 3, -13)), (1.02, (-32, 5, -24)), (1.14, (-28, 4, -18)))
+    c['tR'] = k('tR', (.12, (-1.62, -.55, 2.25)), (GRAB, (-1.20, -.78, 1.92)), (GRAB + .08, (-1.20, -.74, 1.95)), (.47, (-1.95, -.45, 3.60)), (LIFT, (-1.50, .10, 4.95)),
+                (COCK, (-1.28, .78, 4.92)), (.87, (-1.15, .10, 5.20)), (LET_GO, (-1.02, -.80, 4.85)), (1.02, (-.62, -1.35, 3.35)), (1.14, (-.62, -1.05, 2.55)))
+    c['eR'] = k('eR', (GRAB, (-.9, .6, .2)), (LIFT, (-1, -.2, -.1)), (COCK, (-.9, -.5, .1)), (LET_GO, (-.9, -.2, -.3)), (1.02, (-.8, .5, -.2)))
+    c['hand'] = k('hand', (GRAB, (22, 0, 0)), (LIFT, (-8, 0, 0)), (COCK, (-34, 0, 0)), (LET_GO, (16, 0, 0)), (1.02, (42, 0, 0)), (1.14, (20, 0, 0)))
+    c['tL'] = k('tL', (GRAB, (1.80, -.15, 2.85)), (LIFT, (1.72, -.72, 2.95)), (COCK, (1.66, -.95, 3.10)), (LET_GO, (1.82, -.30, 2.80)), (1.02, (1.86, -.10, 2.72)))
+    c['club'] = k('club', (GRAB, (.55, .12, .80)), (COCK, (.40, .62, .70)), (1.02, (.60, .10, .78))).normalized()
+    c['jaw'] = k('jaw', (GRAB, 2), (LIFT, -6), (COCK, -20), (LET_GO, -18), (1.14, -6))
+    c['brow'] = k('brow', (GRAB, -.03), (COCK, .02), (LET_GO, -.03))
+    c['ear'] = k('ear', (GRAB, -4), (LIFT, 6), (LET_GO, -24), (1.14, -6))
+    c['neck'] = k('neck', (GRAB, -34), (LIFT, 10), (COCK, 16), (1.02, -40), (1.14, -20))
+    return body(**c)
+
+
+CLIPS = [('1_Cyclops_Sleep', sleep, TS, True), ('2_Cyclops_WakeUp', wake, TW, False), ('3_Cyclops_Run', run_, TR, True), ('4_Cyclops_Attack', attack, TA, False),
+         ('5_Cyclops_Throw', throw, TH, False)]
 if globals().get('BAKE', True):
     result = make_actions('Volcanic Cyclops', CLIPS, MOVES, [])
     bpy.data.actions['4_Cyclops_Attack'].pose_markers.new('ClubImpact').frame = 1 + round(HIT * FPS)
     bpy.data.actions['2_Cyclops_WakeUp'].pose_markers.new('Scare').frame = 1 + round(.10 * FPS)
+    bpy.data.actions['5_Cyclops_Throw'].pose_markers.new('RockGrab').frame = 1 + round(GRAB * FPS)
+    bpy.data.actions['5_Cyclops_Throw'].pose_markers.new('RockRelease').frame = 1 + round(RELEASE * FPS)
     usar('1_Cyclops_Sleep')

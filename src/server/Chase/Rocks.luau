@@ -1,5 +1,6 @@
 --!strict
--- Chuva de pedras do Ciclope: várias caem em volta do perseguido, um pouco à frente dele.
+-- Pedras do Ciclope: ele arranca um punhado do chão, ergue e arremessa, sem parar de correr. Caem em volta do
+-- perseguido, um pouco à frente dele; só na hora em que saem da mão o lugar de cada uma é escolhido.
 -- Uma delas mira onde ele vai estar se continuar reto. O cliente desenha; o servidor decide o acerto.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
@@ -13,14 +14,15 @@ local getViewDelay = require(script.Parent.getViewDelay)
 local config = GuardianConfig.rocks
 
 export type Volley = {
-	landsAt: number, -- Workspace:GetServerTimeNow()
-	spots: { Vector3 }, -- no chão
+	releasesAt: number, -- Workspace:GetServerTimeNow()
+	landsAt: number,
+	spots: { Vector3 }?, -- no chão; nil enquanto as pedras estão na mão
 }
 
 local Rocks = {}
 local rng = Random.new()
 
-function Rocks.start(player: Player, root: BasePart): Volley
+local function release(volley: Volley, player: Player, root: BasePart)
 	local velocity = root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)
 	local ahead = root.Position + velocity * (config.warningSeconds + getViewDelay(player))
 	local center = ahead + (if velocity.Magnitude > 1 then velocity.Unit * config.aheadDistance else Vector3.zero)
@@ -29,17 +31,30 @@ function Rocks.start(player: Player, root: BasePart): Volley
 		local distance = config.spread * math.sqrt(rng:NextNumber()) -- espalha por igual na área
 		return center + Vector3.new(math.cos(angle), 0, math.sin(angle)) * distance
 	end)
-	local volley: Volley = { landsAt = Workspace:GetServerTimeNow() + config.warningSeconds, spots = spots }
+	volley.landsAt = Workspace:GetServerTimeNow() + config.warningSeconds
+	volley.spots = spots
 	Remotes.event("RocksFalling"):FireAllClients(volley.landsAt, spots)
-	return volley
+end
+
+-- `ThrewAt`: client/World/GuardianView começa a animação do arremesso.
+function Rocks.start(_player: Player, _root: BasePart, _from: Vector3, _walkSpeed: number, guardian: Model): Volley
+	guardian:SetAttribute("ThrewAt", os.clock())
+	return { releasesAt = Workspace:GetServerTimeNow() + config.releaseSeconds, landsAt = math.huge, spots = nil }
 end
 
 -- "hit" vem com a direção do golpe, da pedra até o jogador.
 function Rocks.update(volley: Volley, player: Player, root: BasePart): ("active" | "over" | "hit", Vector3?)
+	local spots = volley.spots
+	if not spots then
+		if Workspace:GetServerTimeNow() >= volley.releasesAt then
+			release(volley, player, root)
+		end
+		return "active"
+	end
 	if Workspace:GetServerTimeNow() < volley.landsAt + getViewDelay(player) then
 		return "active"
 	end
-	for _, spot in volley.spots do
+	for _, spot in spots do
 		local offset = (root.Position - spot) * Vector3.new(1, 0, 1)
 		if offset.Magnitude <= config.width / 2 + config.hitMargin then
 			return "hit", offset

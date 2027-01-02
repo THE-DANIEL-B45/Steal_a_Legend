@@ -37,5 +37,6 @@ return {
 	wake = require(script:WaitForChild("wake")),
 	move = require(script:WaitForChild("move")),
 	attack = require(script:WaitForChild("attack")),
+	throw = require(script:WaitForChild("throw")),
 	look = require(script:WaitForChild("look")),
 }

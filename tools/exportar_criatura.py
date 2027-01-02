@@ -216,13 +216,13 @@ def scripted(root, body, prefix, names, glow, attack_step=2, steps=(6, 3), **opt
 
 # Guardião feito por script: "look", de pé, é o último quadro de quando ele acorda.
 def guardian(root, body, prefix, names, glow, wake_end, **options):
-    sleep, wake, run, attack = names
+    sleep, wake, *others = names
     return {"auto": (root, body), "pivots": {}, "effects": {}, "elbows": {}, "glow": glow, "fast_step": 2,
             "compact": True, "split": True, "still": {"look": (f"{prefix}_{wake}".replace("#", "2"), wake_end)},
             "actions": {f"{prefix}_{sleep}".replace("#", "1"): ("idle", True, 10),
                         f"{prefix}_{wake}".replace("#", "2"): ("wake", False, 2),
                         **{f"{prefix}_{name}".replace("#", number): (game, looped, 2)
-                           for number, name, game, looped in (run, attack)}}, **options}
+                           for number, name, game, looped in others}}, **options}
 
 
 SWIM, RUN, FLY = (("Idle", move, "Attack") for move in ("Swim", "Run", "Fly"))
@@ -652,7 +652,8 @@ CREATURES = {
         "elbows": {},
     },
     "ciclope": guardian("Volcanic_Cyclops_Rig_Root", "Pelvis", "#_Cyclops",
-                        ("Sleep", "WakeUp", ("3", "Run", "move", True), ("4", "Attack", "attack", False)), "VC_Glow", 45),
+                        ("Sleep", "WakeUp", ("3", "Run", "move", True), ("4", "Attack", "attack", False),
+                         ("5", "Throw", "throw", False)), "VC_Glow", 45),
     "kraken": guardian("Abyssal_Kraken_Rig_Root", "Central_Body", "#_Kraken",
                        ("Sleep", "WakeUp", ("3", "Run", "move", True), ("4", "Attack", "attack", False)), "AK_Glow", 48),
     "jormungandr": guardian("Ancient_Frost_Serpent_Root", "Body_01", "#_FrostSerpent",

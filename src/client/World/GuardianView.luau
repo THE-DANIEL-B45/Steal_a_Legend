@@ -1,6 +1,6 @@
 --!strict
 -- Guardiões com modelo 3D da artista (GuardianConfig.models). O servidor só move um ponto invisível e
--- guarda o que o guardião faz nos atributos Mood, AttackedAt e Charge; o corpo é deste cliente: segue o ponto e
+-- guarda o que o guardião faz nos atributos Mood, AttackedAt, ThrewAt e Charge; o corpo é deste cliente: segue o ponto e
 -- escolhe a animação. É só visual: quem decide os golpes é o servidor.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -9,6 +9,8 @@ local Workspace = game:GetService("Workspace")
 local CreatureRig = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("CreatureRig"))
 
 local GuardianConfig = require(ReplicatedStorage.Shared:WaitForChild("Config"):WaitForChild("GuardianConfig"))
+
+local FallingRocks = require(script.Parent:WaitForChild("FallingRocks"))
 
 local AttackEffects = script.Parent:WaitForChild("AttackEffects")
 local HornGore = require(AttackEffects:WaitForChild("HornGore"))
@@ -25,6 +27,12 @@ local MOVING_SPEED = 3 -- studs/s
 local BLEND_SECONDS = { idle = 0.7, attack = 0.12 }
 local DEFAULT_BLEND_SECONDS = 0.2
 local MIN_STRIDE, MAX_STRIDE = 0.8, 1.7
+-- O arremesso do Ciclope é só do tronco para cima, por cima da corrida: as pernas não param.
+local THROW_BODY = "Torso" -- esta peça e todas as presas nela
+local THROW_HAND = "HandR"
+local THROW_GRAB = 0.26 -- segundos: a mão toca o chão (marca RockGrab no .blend)
+local THROW_IN, THROW_OUT = 0.1, 0.22 -- segundos para entrar e sair da animação
+local THROW_PALM = Vector3.new(0, -0.85, 0) -- do meio da mão ao meio do punhado de pedras, na unidade do Blender
 type Look = {
 	effect: any, -- módulo do golpe
 	attackFrom: number, -- segundos: o golpe já valeu quando o aviso chega, então a animação começa quase nele
@@ -110,6 +118,9 @@ type State = {
 	dust: { ParticleEmitter },
 	name: BillboardGui,
 	nameHeight: number,
+	thrower: { string }, -- peças que o arremesso move; vazia em quem não arremessa
+	throwTime: number?, -- segundos dentro da animação do arremesso
+	throwWeight: number, -- 0 = só a corrida, 1 = só o arremesso
 }
 
 local GuardianView = {}
@@ -130,7 +141,16 @@ local function removeEffect(state: State)
 	end
 end
 
+local function stopThrow(state: State)
+	if state.throwTime then
+		state.throwTime = nil
+		state.throwWeight = 0
+		FallingRocks.drop()
+	end
+end
+
 local function hide(state: State)
+	stopThrow(state)
 	if state.shown then
 		state.shown = nil
 		state.speed = 0
@@ -174,6 +194,38 @@ local function canRest(state: State, cameraPosition: Vector3): boolean
 		and (shown.Position - cameraPosition).Magnitude > REST_DISTANCE
 end
 
+-- As peças de `THROW_BODY` para cima; vazia sem a animação.
+local function getThrower(rig: CreatureRig.Rig): { string }
+	local thrower, isIn = {}, {}
+	for _, piece in if rig.animations.throw then rig.pieces else {} do
+		if piece.name == THROW_BODY or piece.parent and isIn[piece.parent] then
+			isIn[piece.name] = true
+			table.insert(thrower, piece.name)
+		end
+	end
+	return thrower
+end
+
+-- Mistura o arremesso na pose. Um golpe ou o fim da perseguição o interrompe, e as pedras somem da mão.
+local function addThrow(state: State, pose: CreatureRig.Pose, time: number, dt: number)
+	local cut = state.animation == "attack" or state.guardian:GetAttribute("Mood") ~= "chasing"
+	if cut then
+		FallingRocks.drop()
+	end
+	local leaving = cut or time > state.rig.animations.throw.seconds - THROW_OUT
+	local weight = state.throwWeight + (if leaving then -dt / THROW_OUT else dt / THROW_IN)
+	state.throwWeight = math.clamp(weight, 0, 1)
+	if leaving and weight <= 0 then
+		stopThrow(state)
+		return
+	end
+	local throw = CreatureRig.pose(state.rig, "throw", time)
+	for _, piece in state.thrower do
+		pose[piece] = pose[piece]:Lerp(throw[piece], state.throwWeight)
+	end
+	state.throwTime = time + dt
+end
+
 local function update(state: State, cameraPosition: Vector3, dt: number)
 	local root = state.guardian.PrimaryPart
 	if not root or (root.Position - cameraPosition).Magnitude > MAX_DISTANCE then
@@ -204,8 +256,16 @@ local function update(state: State, cameraPosition: Vector3, dt: number)
 	if state.blendFrom and state.blended < blendSeconds then
 		pose = CreatureRig.blend(state.blendFrom, pose, state.blended / blendSeconds)
 	end
+	local throwTime = state.throwTime
+	if throwTime then
+		addThrow(state, pose, throwTime, dt)
+	end
 	state.pose = pose
 	CreatureRig.apply(state.rig, state.model, pose)
+	local hand = state.model:FindFirstChild(THROW_HAND)
+	if state.throwTime and state.throwTime >= THROW_GRAB and hand and hand:IsA("BasePart") then
+		FallingRocks.hold(hand.CFrame * CFrame.new(THROW_PALM * CreatureRig.getScale(state.rig, state.model)))
+	end
 
 	if state.animation == "attack" then
 		local effect = state.effect or state.look.effect.create()
@@ -291,10 +351,19 @@ local function add(guardian: Model)
 		dust = dust,
 		name = name,
 		nameHeight = look.nameHeights.idle or look.nameStanding,
+		thrower = getThrower(rig),
+		throwTime = nil,
+		throwWeight = 0,
 	}
 	table.insert(states, state)
 	guardian:GetAttributeChangedSignal("AttackedAt"):Connect(function()
 		play(state, "attack", look.attackFrom)
+	end)
+	guardian:GetAttributeChangedSignal("ThrewAt"):Connect(function()
+		if state.shown and #state.thrower > 0 then
+			state.throwTime, state.throwWeight = 0, 0
+			FallingRocks.grab()
+		end
 	end)
 end
 

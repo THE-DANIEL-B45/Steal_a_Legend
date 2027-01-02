@@ -58,7 +58,7 @@ local EVENTS = {
 	"EggsRenewed", -- (eggs: { Types.NestEgg }) o corredor reabriu; só os ovos com modificador
 	"EggCracked", -- (position: Vector3) um ovo caiu vezes demais e sumiu
 	"ChaseChanged", -- (regionId: number?) nil = ninguém perseguindo
-	"RocksFalling", -- (landsAt: number, spots: { Vector3 }) pedras do Ciclope
+	"RocksFalling", -- (landsAt: number, spots: { Vector3 }) as pedras saíram da mão do Ciclope
 	"TentaclesRising", -- (risesAt: number, spots: { Vector3 }) tentáculos do Kraken
 	"TentacleGrabbed", -- (risesAt: number, index: number, player: Player, direction: Vector3) um deles prendeu o jogador
 	"VenomSpat", -- (targetId: number, from: Vector3, landsAt: number, spots: { Vector3 }) veneno de Jörmungandr

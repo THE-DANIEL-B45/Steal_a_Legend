@@ -243,10 +243,12 @@ A direção é travada no começo do aviso, e uma faixa vermelha no chão mostra
 ### Pedras do Ciclope
 | Parâmetro | Valor | Origem |
 |---|---|---|
-| Do começo da perseguição até a primeira chuva | 2 s | Provisório |
-| De uma chuva até a próxima | 3,5 s | GDD |
-| Aviso no chão | 1 s | GDD |
-| Pedras por chuva | até 4 | Provisório |
+| Do começo da perseguição até o primeiro arremesso | 2 s | Provisório |
+| De um arremesso até o próximo | 3,5 s | GDD |
+| Do começo da animação até as pedras saírem da mão | 0,88 s | Da animação |
+| Voo das pedras, com o aviso no chão | 1 s | GDD |
+| Altura do arco do voo | 7% da distância, de 4 a 12 studs | Provisório |
+| Pedras por arremesso | até 4 | Provisório |
 | Tamanho | 8 de largura, 10 de altura (o dobro do jogador) | GDD |
 | Folga do acerto além do círculo | 1 | Provisório |
 | Espalhadas em | raio de 20, com o centro 6 à frente do jogador | Provisório |

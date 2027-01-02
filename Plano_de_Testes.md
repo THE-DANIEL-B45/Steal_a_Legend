@@ -725,3 +725,9 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] A Fúria começa com a loja aberta: depois da cena, a tela não fica escura.
 - [x] [Claude] Sem evento, a roleta abre e fecha como antes, também depois de uma Fúria.
 - [ ] [Você] Publicar e pedir ao amigo para chocar um ovo perto da hora da Fúria.
+
+## Ciclope arremessa as pedras (01/01/2027)
+- [x] [Claude] Ele arranca as pedras do chão, ergue e arremessa sem parar de correr; elas saem da mão e caem nos círculos.
+- [x] [Claude] Quem corre reto continua sendo atingido, e o golpe conta como antes.
+- [x] [Claude] O ovo cai no meio do gesto: as pedras somem da mão e nenhuma é lançada.
+- [ ] [Você] Os testadores entendem de onde vêm as pedras? Os sons do arremesso e da queda agradam?
