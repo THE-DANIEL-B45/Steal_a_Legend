@@ -719,3 +719,9 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] Um save antigo carrega sem perder nada e fica fora dos funis.
 - [ ] [Você] Publicar e reiniciar os servidores, jogar um pouco e conferir em "Ver eventos" se os eventos chegaram.
 - [ ] [Você] No dia seguinte, os gráficos de Economia, Funis e Explorar têm dados.
+
+## Roleta presa depois da Fúria (01/01/2027)
+- [x] [Claude] A Fúria começa com a roleta aberta: depois da cena, a roleta não volta e a tela fica normal.
+- [x] [Claude] A Fúria começa com a loja aberta: depois da cena, a tela não fica escura.
+- [x] [Claude] Sem evento, a roleta abre e fecha como antes, também depois de uma Fúria.
+- [ ] [Você] Publicar e pedir ao amigo para chocar um ovo perto da hora da Fúria.

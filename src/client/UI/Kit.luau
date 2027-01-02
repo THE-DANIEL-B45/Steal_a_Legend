@@ -59,7 +59,9 @@ Kit.textSize = table.freeze({ small = 15, normal = 18, large = 24 })
 Kit.gap = 8
 
 local windowScreen: ScreenGui?
-local shadeOf: ScreenGui? -- fundo escuro
+-- Fundo escuro. O quadro, e não a tela dele: no fim de uma cena de câmera, Cinema liga de novo as telas que escondeu,
+-- mesmo que a janela tenha fechado durante a cena.
+local shadeOf: Frame?
 local openWindow: Window?
 
 local created = 0
@@ -242,7 +244,7 @@ end
 -- Com uma janela aberta, escurece o jogo e esconde a barra de itens.
 local function setBackdrop(visible: boolean)
 	if shadeOf then
-		shadeOf.Enabled = visible
+		shadeOf.Visible = visible
 	end
 	Hotbar.setVisible(not visible)
 end
@@ -254,14 +256,14 @@ local function getScreen(): ScreenGui
 	end
 	local shadeScreen = Kit.screen("WindowShade", 9)
 	shadeScreen.IgnoreGuiInset = true
-	shadeScreen.Enabled = false
 	local shade = Instance.new("Frame")
 	shade.BackgroundColor3 = Color3.fromRGB(10, 8, 25)
 	shade.BackgroundTransparency = 0.45
 	shade.BorderSizePixel = 0
 	shade.Size = UDim2.fromScale(1, 1)
+	shade.Visible = false
 	shade.Parent = shadeScreen
-	shadeOf = shadeScreen
+	shadeOf = shade
 	local screen = Kit.screen("Windows", 10)
 	screen.IgnoreGuiInset = true -- a altura toda: no celular, a letra fica maior
 	windowScreen = screen

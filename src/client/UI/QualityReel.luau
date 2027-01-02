@@ -53,6 +53,7 @@ type Strip = { frame: Frame, shade: Frame, scale: UIScale, name: UIScale, qualit
 local QualityReel = {}
 
 local screen: ScreenGui
+local shown = false
 local side: Frame
 local sideScale: UIScale -- entrada e saída
 local panel: Frame
@@ -304,10 +305,17 @@ local function place()
 	cheer.Position = if wide then UDim2.new(0, -112, 0, TOP + PANEL.Y / 2) else UDim2.new(0.5, 0, 0, 40)
 end
 
+-- Nunca por `screen.Enabled`: as cenas de câmera (Cinema) o desligam e, no fim, ligam de novo, mesmo que a roleta tenha
+-- fechado durante a cena.
+local function setShown(value: boolean)
+	shown = value
+	side.Visible = value
+	info.Visible = value
+end
+
 function QualityReel.start()
 	screen = Kit.screen("QualityReel", 15) -- acima das janelas
 	screen.IgnoreGuiInset = true
-	screen.Enabled = false
 	local holder = newFrame(screen, "Side", UDim2.fromOffset(SIDE.X, SIDE.Y), UDim2.fromScale(0.74, 0.5))
 	HudKit.scale(holder)
 	side = holder
@@ -330,6 +338,7 @@ function QualityReel.start()
 	createSkip()
 	side = holder
 	createInfo()
+	setShown(false)
 	HudKit.onResize(place)
 
 	-- Baixa as ilustrações antes do primeiro ovo.
@@ -440,7 +449,7 @@ function QualityReel.open(creature: Types.Creature, lucky: boolean)
 	rays.ImageTransparency = 1
 	skipLabel.Text = "SKIP"
 
-	screen.Enabled = true
+	setShown(true)
 	pop(sideScale, 0.6)
 end
 
@@ -540,13 +549,13 @@ end
 
 function QualityReel.close()
 	current = nil
-	if not screen.Enabled then
+	if not shown then
 		return
 	end
 	local tween = TweenService:Create(sideScale, CLOSE, { Scale = 0 })
 	tween.Completed:Once(function()
 		if not current then
-			screen.Enabled = false
+			setShown(false)
 		end
 	end)
 	tween:Play()
