@@ -60,8 +60,9 @@ export type DataService = Service & {
 }
 
 export type EconomyService = Service & {
-	addMoney: (player: Player, amount: number) -> (),
-	trySpend: (player: Player, amount: number) -> boolean,
+	-- `source` e `sink` são chaves de StatsConfig; `detail` diz qual item, dia ou nível.
+	addMoney: (player: Player, amount: number, source: string, detail: string?) -> (),
+	trySpend: (player: Player, amount: number, sink: string, detail: string?) -> boolean,
 	getIncome: (player: Player) -> number, -- com o rebirth e os passes, sem o bônus temporário
 	getMultiplier: (player: Player) -> number, -- só a parte do rebirth e dos passes
 	reset: (player: Player) -> (), -- só para o rebirth, como os outros `reset`
@@ -151,20 +152,21 @@ export type NightService = Service & {
 	releaseCorridor: () -> (),
 }
 
+-- `source` e `detail`: de onde veio, para as estatísticas (StatsConfig).
 -- `seconds` = quantos segundos de ganho o prêmio vale. Os give devolvem o valor entregue.
 export type RewardService = Service & {
 	getMoney: (player: Player, seconds: number) -> number,
 	getVelocidade: (player: Player, seconds: number) -> number,
-	giveMoney: (player: Player, seconds: number) -> number,
+	giveMoney: (player: Player, seconds: number, source: string) -> number,
 	giveVelocidade: (player: Player, seconds: number) -> number,
 	-- Entrega e avisa, sem conferir nada; devolve o texto.
-	givePrize: (player: Player, prize: Types.Prize) -> string,
+	givePrize: (player: Player, prize: Types.Prize, source: string, detail: string?) -> string,
 	getRegionPack: (player: Player, regionId: number) -> Types.RegionPack,
 	giveRegionPack: (player: Player, regionId: number) -> (),
 	-- Os segundos são do ganho típico da região do caixote. Não avisa: devolve as quantidades, que saltam do caixote na tela.
 	giveCratePrize: (player: Player, prize: Types.Prize, regionId: number) -> Types.Gains,
 	-- Resgate pelo jogador: confere tutorial e espaço, e entrega tudo ou nada. `markClaimed` roda antes da entrega, para nunca pagar duas vezes.
-	claimPrize: (player: Player, prize: Types.Prize, markClaimed: () -> ()) -> Types.Result,
+	claimPrize: (player: Player, prize: Types.Prize, source: string, detail: string?, markClaimed: () -> ()) -> Types.Result,
 }
 
 -- Bônus temporário de dinheiro e Velocidade. Não aumenta os prêmios.
@@ -217,8 +219,9 @@ export type FriendService = Service & {
 
 -- Moeda dos amuletos. O rebirth não mexe nela.
 export type DiamondService = Service & {
-	add: (player: Player, amount: number) -> (),
-	trySpend: (player: Player, amount: number) -> boolean,
+	-- Como em EconomyService.
+	add: (player: Player, amount: number, source: string, detail: string?) -> (),
+	trySpend: (player: Player, amount: number, sink: string, detail: string?) -> boolean,
 	collect: (player: Player) -> (), -- o que as criaturas encontraram; chamado no botão verde
 }
 
@@ -255,6 +258,15 @@ export type OfflineService = Service
 -- Só atende o cliente.
 export type SettingsService = Service
 
+-- Estatísticas do Creator Hub. Quem muda dinheiro e diamantes avisa por aqui.
+export type StatsService = Service & {
+	earned: (player: Player, currency: string, amount: number, source: string, detail: string?) -> (), -- depois de somar
+	spent: (player: Player, currency: string, amount: number, sink: string, detail: string?) -> (), -- depois de descontar
+	tutorialChanged: (player: Player, step: string) -> (),
+	regionReached: (player: Player, regionId: number) -> (), -- só na primeira vez
+	getLogForTest: () -> { any }, -- vazio fora do Studio
+}
+
 -- Só mostra dados dos outros serviços.
 export type LeaderboardService = Service
 
@@ -262,6 +274,7 @@ export type Services = {
 	WorldService: WorldService,
 	ModelService: ModelService,
 	DataService: DataService,
+	StatsService: StatsService,
 	EconomyService: EconomyService,
 	TempleService: TempleService,
 	SpeedService: SpeedService,

@@ -17,6 +17,7 @@ local ParadeMath = require("../src/shared/ParadeMath")
 local PortalMath = require("../src/shared/PortalMath")
 local PlayerConfig = require("../src/shared/Config/PlayerConfig")
 local PlaytimeConfig = require("../src/shared/Config/PlaytimeConfig")
+local StatsConfig = require("../src/shared/Config/StatsConfig")
 local Label = require("../src/shared/Label")
 local PrizeText = require("../src/shared/PrizeText")
 local CombatConfig = require("../src/shared/Config/CombatConfig")
@@ -777,6 +778,19 @@ test("todo prêmio tem texto e raridade válida", function()
 			if prize.egg or prize.creature then
 				Formulas.rollCreature(2, prize.egg or prize.creature, 0)
 			end
+		end
+	end
+end)
+
+test("estatísticas: todo passo do tutorial tem nome e todo ganho e gasto tem um tipo que o Roblox aceita", function()
+	assert(#StatsConfig.tutorialSteps == #TutorialConfig.order + 1, "um nome por passo, e um para o fim")
+	local accepted = { IAP = true, TimedReward = true, Onboarding = true, Shop = true, Gameplay = true, ContextualPurchase = true }
+	local names = {}
+	for _, list in { StatsConfig.sources, StatsConfig.sinks } do
+		for key, flow in list do
+			assert(accepted[flow.transaction], key)
+			assert(not names[flow.name], `{flow.name} repetido`)
+			names[flow.name] = true
 		end
 	end
 end)

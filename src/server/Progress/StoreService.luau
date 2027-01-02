@@ -118,7 +118,7 @@ end
 -- Entrega o conteúdo. Sem yield: o save leva a entrega e o recibo juntos.
 local function give(player: Player, data: Types.PlayerData, product: StoreConfig.Product)
 	if not product.regionPack then
-		services.RewardService.givePrize(player, product.prize)
+		services.RewardService.givePrize(player, product.prize, "store", product.key)
 		data.starterPack = data.starterPack or product.once == true
 		return
 	end

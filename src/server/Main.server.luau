@@ -12,6 +12,7 @@ local SERVICES = {
 	{ "World", "WorldService" },
 	{ "World", "ModelService" },
 	{ "Data", "DataService" },
+	{ "Progress", "StatsService" }, -- logo depois dos dados: na saída, é o último a fechar as contas
 	{ "Base", "EconomyService" },
 	{ "Chase", "CombatService" }, -- antes do templo: o bastão ocupa a tecla 1 da mochila
 	{ "Base", "TempleService" },

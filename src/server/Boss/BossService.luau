@@ -76,7 +76,7 @@ local function givePrizes(ended: FightState.Fight)
 		local result: Types.BossResult = {
 			won = ended.health == 0,
 			share = done / ended.maxHealth,
-			prize = if prize then services.RewardService.givePrize(player, prize) else nil,
+			prize = if prize then services.RewardService.givePrize(player, prize, "boss") else nil,
 		}
 		Remotes.event("BossEnded"):FireClient(player, result)
 	end

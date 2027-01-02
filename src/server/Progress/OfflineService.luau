@@ -28,7 +28,7 @@ local function claim(player: Player): Types.Result
 	end
 	local amount = data.offlineMoney
 	data.offlineMoney = 0
-	services.EconomyService.addMoney(player, amount)
+	services.EconomyService.addMoney(player, amount, "offline")
 	Remotes.event("Notify"):FireClient(player, `You received: ${Format.number(amount)}`, "money")
 	return { ok = true }
 end

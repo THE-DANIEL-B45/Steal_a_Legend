@@ -45,7 +45,7 @@ local function claim(player: Player, minutes: any): Types.Result
 			if not Formulas.canClaimPlaytime(data.playtime, prize.minutes, data.playtime.seconds) then
 				break
 			end
-			return services.RewardService.claimPrize(player, prize, function()
+			return services.RewardService.claimPrize(player, prize, "playtime", tostring(prize.minutes), function()
 				data.playtime.claimed[tostring(prize.minutes)] = true
 			end)
 		end

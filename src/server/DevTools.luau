@@ -18,7 +18,7 @@ function DevTools.create(services: { [string]: any })
 
 	local commands = {}
 
-	-- Chama qualquer função pública: ("call", "EconomyService", "addMoney", player, 1000)
+	-- Chama qualquer função pública: ("call", "EconomyService", "addMoney", player, 1000, "test")
 	function commands.call(service: string, name: string, ...: any): ...any
 		return services[service][name](...)
 	end
@@ -47,11 +47,11 @@ function DevTools.create(services: { [string]: any })
 
 	-- Soma ao que o jogador já tem.
 	function commands.giveMoney(player: Player, amount: number)
-		services.EconomyService.addMoney(player, amount)
+		services.EconomyService.addMoney(player, amount, "test")
 	end
 
 	function commands.giveDiamonds(player: Player, amount: number)
-		services.DiamondService.add(player, amount)
+		services.DiamondService.add(player, amount, "test")
 	end
 
 	function commands.giveVelocidade(player: Player, amount: number)

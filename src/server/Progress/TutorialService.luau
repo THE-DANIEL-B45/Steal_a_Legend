@@ -87,13 +87,14 @@ local function update(player: Player, state: State)
 	if step ~= data.tutorialStep then
 		data.tutorialStep = step
 		services.DataService.markChanged(player)
+		services.StatsService.tutorialChanged(player, step)
 	end
 
 	if step == "upgrade" then
 		-- O GDD garante o dinheiro do primeiro upgrade.
 		local missing = EconomyConfig.slotUpgrades[1].price - data.money
 		if missing > 0 then
-			services.EconomyService.addMoney(player, missing)
+			services.EconomyService.addMoney(player, missing, "tutorial")
 		end
 	elseif step == "train" then
 		state.trainFrom = state.trainFrom or data.velocidade
@@ -122,8 +123,10 @@ function TutorialService.start()
 end
 
 function TutorialService.playerReady(player: Player)
-	if TutorialService.isActive(player) then
+	local data = services.DataService.get(player)
+	if data and TutorialService.isActive(player) then
 		states[player] = {}
+		services.StatsService.tutorialChanged(player, data.tutorialStep)
 	end
 end
 

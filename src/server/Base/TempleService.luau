@@ -299,7 +299,7 @@ local function hurryEgg(player: Player, slot: any): Types.Result
 		return fail("Finish the tutorial to speed up eggs.")
 	end
 	local price = Formulas.hurryPrice(egg.hatchAt - os.time())
-	if not services.DiamondService.trySpend(player, price) then
+	if not services.DiamondService.trySpend(player, price, "hurry") then
 		return { ok = false, missing = { kind = "diamonds", amount = price - data.diamonds } }
 	end
 	egg.hatchAt = os.time()
@@ -498,7 +498,7 @@ local function sellItem(player: Player, itemId: any): Types.Result
 	end
 	data.items[item.id] = nil
 	syncTools(player, data)
-	services.EconomyService.addMoney(player, Formulas.itemSellValue(item))
+	services.EconomyService.addMoney(player, Formulas.itemSellValue(item), "sale")
 	return result
 end
 
@@ -524,7 +524,7 @@ local function sellItems(player: Player, itemIds: any): Types.Result
 		return fail("There is nothing to sell.")
 	end
 	syncTools(player, data)
-	services.EconomyService.addMoney(player, value)
+	services.EconomyService.addMoney(player, value, "sale")
 	Remotes.event("Notify"):FireClient(player, `Sold {count} for ${Format.number(value)}!`, "money")
 	return result
 end
@@ -591,7 +591,7 @@ local function polishCreature(player: Player, itemId: any): Types.Result
 	if not services.WorldService.isAtShop(player, "Fusion") then
 		return fail("Get closer to the fusion machine.")
 	end
-	if not services.DiamondService.trySpend(player, price) then
+	if not services.DiamondService.trySpend(player, price, "polish") then
 		return { ok = false, missing = { kind = "diamonds", amount = price - data.diamonds } }
 	end
 	local held = InventoryTools.getHeldId(player) == item.id
@@ -620,7 +620,7 @@ local function buySlots(player: Player): Types.Result
 	if not upgrade then
 		return fail("Your temple already has every slot.")
 	end
-	if not services.EconomyService.trySpend(player, upgrade.price) then
+	if not services.EconomyService.trySpend(player, upgrade.price, "slots", tostring(upgrade.slots)) then
 		return { ok = false, missing = { kind = "money", amount = upgrade.price - data.money } }
 	end
 	data.slotCount = upgrade.slots

@@ -24,7 +24,7 @@ local function claim(player: Player): Types.Result
 		return { ok = false, message = "You already claimed today's prize." }
 	end
 	local step = data.daily.nextStep
-	return services.RewardService.claimPrize(player, DailyConfig.prizes[step], function()
+	return services.RewardService.claimPrize(player, DailyConfig.prizes[step], "daily", tostring(step), function()
 		data.daily = { nextStep = step % #DailyConfig.prizes + 1, claimedOn = today }
 	end)
 end

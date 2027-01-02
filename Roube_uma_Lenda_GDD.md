@@ -770,6 +770,8 @@ Homenagens a ícones conhecidos (referências: Verity, Poppy Playtime, Sonic ama
 - Salvar uma versão antes de cada grande mudança (histórico de versões do Roblox).
 - Com vários agentes, definir a área de cada um e um agente coordenador.
 
+**Estatísticas:** o jogo conta ao Creator Hub de onde vêm o dinheiro e os diamantes, em que são gastos, em que passo do tutorial e em que região os jogadores param, e quantos minutos jogados levam até cada região. Nada disso aparece para o jogador.
+
 ## 20. Escopo de lançamento
 
 A primeira versão sai com as **7 regiões** e todos os sistemas já prontos. Antes dela, faltam as artes e uma nova lista de itens, ainda a definir.

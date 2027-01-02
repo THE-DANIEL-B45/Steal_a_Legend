@@ -476,6 +476,7 @@ function TradeService.regionReached(player: Player, regionId: number)
 	if data and regionId > data.regionReached then
 		data.regionReached = regionId
 		services.DataService.markChanged(player)
+		services.StatsService.regionReached(player, regionId)
 	end
 end
 

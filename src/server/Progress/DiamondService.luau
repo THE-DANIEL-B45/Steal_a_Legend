@@ -61,21 +61,23 @@ function DiamondService.playerRemoving(player: Player)
 	nextRollAt[player] = nil
 end
 
-function DiamondService.add(player: Player, amount: number)
+function DiamondService.add(player: Player, amount: number, source: string, detail: string?)
 	local data = services.DataService.get(player)
 	if data then
 		data.diamonds += amount
 		services.DataService.markChanged(player)
+		services.StatsService.earned(player, "diamonds", amount, source, detail)
 	end
 end
 
-function DiamondService.trySpend(player: Player, amount: number): boolean
+function DiamondService.trySpend(player: Player, amount: number, sink: string, detail: string?): boolean
 	local data = services.DataService.get(player)
 	if not data or data.diamonds < amount then
 		return false
 	end
 	data.diamonds -= amount
 	services.DataService.markChanged(player)
+	services.StatsService.spent(player, "diamonds", amount, sink, detail)
 	return true
 end
 
@@ -84,7 +86,7 @@ function DiamondService.collect(player: Player)
 	local amount = if data then data.pendingDiamonds else 0
 	if data and amount > 0 then
 		data.pendingDiamonds = 0
-		DiamondService.add(player, amount)
+		DiamondService.add(player, amount, "creatures")
 		local word = if amount == 1 then "diamond" else "diamonds"
 		Remotes.event("Notify"):FireClient(player, `You collected {amount} {word}!`, "diamonds")
 	end

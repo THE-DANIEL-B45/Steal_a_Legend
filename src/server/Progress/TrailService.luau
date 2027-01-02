@@ -53,7 +53,7 @@ local function buy(player: Player, id: any): Types.Result
 	if data.trails[trail.id] then
 		return fail("You already have this trail.")
 	end
-	if not services.DiamondService.trySpend(player, trail.price) then
+	if not services.DiamondService.trySpend(player, trail.price, "trail", trail.id) then
 		return { ok = false, missing = { kind = "diamonds", amount = trail.price - data.diamonds } }
 	end
 	data.trails[trail.id] = true

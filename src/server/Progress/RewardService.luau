@@ -50,9 +50,9 @@ function RewardService.getVelocidade(player: Player, seconds: number): number
 	return Formulas.velocidadeReward(services.SpeedService.getGainPerSecond(player), seconds)
 end
 
-function RewardService.giveMoney(player: Player, seconds: number): number
+function RewardService.giveMoney(player: Player, seconds: number, source: string): number
 	local amount = RewardService.getMoney(player, seconds)
-	services.EconomyService.addMoney(player, amount)
+	services.EconomyService.addMoney(player, amount, source)
 	return amount
 end
 
@@ -62,7 +62,13 @@ function RewardService.giveVelocidade(player: Player, seconds: number): number
 	return amount
 end
 
-function RewardService.claimPrize(player: Player, prize: Types.Prize, markClaimed: () -> ()): Types.Result
+function RewardService.claimPrize(
+	player: Player,
+	prize: Types.Prize,
+	source: string,
+	detail: string?,
+	markClaimed: () -> ()
+): Types.Result
 	local data = services.DataService.get(player)
 	if not data then
 		return { ok = false, message = "Your progress is still loading." }
@@ -75,11 +81,11 @@ function RewardService.claimPrize(player: Player, prize: Types.Prize, markClaime
 		return { ok = false, message = "Your backpack is full. Make room to claim." }
 	end
 	markClaimed()
-	RewardService.givePrize(player, prize)
+	RewardService.givePrize(player, prize, source, detail)
 	return { ok = true }
 end
 
-function RewardService.givePrize(player: Player, prize: Types.Prize): string
+function RewardService.givePrize(player: Player, prize: Types.Prize, source: string, detail: string?): string
 	local data = services.DataService.get(player)
 	if not data then
 		return ""
@@ -89,13 +95,13 @@ function RewardService.givePrize(player: Player, prize: Types.Prize): string
 	local income, gain = economy.getIncome(player), speed.getGainPerSecond(player)
 	local text = PrizeText.describe(prize, income, gain, regionId)
 	if prize.moneySeconds then
-		economy.addMoney(player, Formulas.moneyReward(income, prize.moneySeconds))
+		economy.addMoney(player, Formulas.moneyReward(income, prize.moneySeconds), source, detail)
 	end
 	if prize.velocidadeSeconds then
 		speed.addVelocidade(player, Formulas.velocidadeReward(gain, prize.velocidadeSeconds))
 	end
 	if prize.diamonds then
-		services.DiamondService.add(player, prize.diamonds)
+		services.DiamondService.add(player, prize.diamonds, source, detail)
 	end
 	if prize.boostSeconds then
 		services.BoostService.add(player, prize.boostSeconds)
@@ -130,9 +136,10 @@ end
 
 function RewardService.giveRegionPack(player: Player, regionId: number)
 	local pack = RewardService.getRegionPack(player, regionId)
-	services.EconomyService.addMoney(player, pack.money)
+	local detail = `regionPack {regionId}`
+	services.EconomyService.addMoney(player, pack.money, "store", detail)
 	services.SpeedService.addVelocidade(player, pack.velocidade)
-	services.DiamondService.add(player, pack.diamonds)
+	services.DiamondService.add(player, pack.diamonds, "store", detail)
 	local text = `${Format.number(pack.money)} + {Format.number(pack.velocidade)} Speed + {Format.number(pack.diamonds)} diamonds`
 	Remotes.event("Notify"):FireClient(player, `You received: {text}`, "gift")
 end
@@ -146,7 +153,7 @@ function RewardService.giveCratePrize(player: Player, prize: Types.Prize, region
 	local income, gain = Formulas.crateGains(regionId)
 	if prize.moneySeconds then
 		local amount = Formulas.moneyReward(income * economy.getMultiplier(player), prize.moneySeconds)
-		economy.addMoney(player, amount)
+		economy.addMoney(player, amount, "crate")
 		gains.money = amount
 	end
 	if prize.velocidadeSeconds then
@@ -155,7 +162,7 @@ function RewardService.giveCratePrize(player: Player, prize: Types.Prize, region
 		gains.velocidade = amount
 	end
 	if prize.diamonds then
-		services.DiamondService.add(player, prize.diamonds)
+		services.DiamondService.add(player, prize.diamonds, "crate")
 		gains.diamonds = prize.diamonds
 	end
 	services.DataService.markChanged(player)

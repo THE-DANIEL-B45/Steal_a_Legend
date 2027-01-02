@@ -105,6 +105,7 @@ export type PlayerData = {
 	deer: Deer,
 	baihu: Baihu,
 	giftStartedAt: number?, -- os.time() em que começou a espera pelo ovo de presente; nil = já pegou, ou jogava antes de ele existir
+	playSeconds: number?, -- tempo total jogado, para as estatísticas; nil = jogava antes de ele ser contado
 	pendingTrade: PendingTrade?, -- troca sendo gravada; ainda não mudou `items`
 }
 

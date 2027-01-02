@@ -115,6 +115,10 @@ local MIGRATIONS: { [number]: (data: any) -> () } = {
 	[16] = function(data)
 		data.baihu = { tasks = {}, claimed = false }
 	end,
+	-- 18: tempo total jogado, para as estatísticas. De quem já jogava não há registro: fica nil e fora delas.
+	[17] = function(data)
+		data.playSeconds = nil
+	end,
 }
 
 local function idSet(list: { any }): { [any]: boolean }
@@ -170,6 +174,7 @@ function Profile.new(): Types.PlayerData
 		deer = { stage = "waiting", seconds = 0 },
 		baihu = { tasks = {}, claimed = false },
 		giftStartedAt = os.time(),
+		playSeconds = 0,
 		pendingTrade = nil,
 	}
 end
@@ -321,6 +326,8 @@ function Profile.read(raw: any, rawUnknown: any): (Types.PlayerData, { [string]:
 	end
 	-- nil também vale: o perfil novo traz a hora de agora, que não pode devolver o ovo a quem já o pegou.
 	data.giftStartedAt = if type(raw.giftStartedAt) == "number" then math.min(raw.giftStartedAt, os.time()) else nil
+	-- Aqui também: o perfil novo traz 0, e nil é de quem jogava antes de o tempo ser contado.
+	data.playSeconds = if type(raw.playSeconds) == "number" then amountOr(raw.playSeconds, 0) else nil
 	local pending = raw.pendingTrade
 	if
 		type(pending) == "table"

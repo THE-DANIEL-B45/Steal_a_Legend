@@ -115,7 +115,7 @@ local function buyTreadmill(player: Player): Types.Result
 	if not nextLevel then
 		return { ok = false, message = "Your treadmill is already at max level." }
 	end
-	if not services.EconomyService.trySpend(player, nextLevel.price) then
+	if not services.EconomyService.trySpend(player, nextLevel.price, "treadmill", tostring(data.treadmillLevel + 1)) then
 		return { ok = false, missing = { kind = "money", amount = nextLevel.price - data.money } }
 	end
 	data.treadmillLevel += 1

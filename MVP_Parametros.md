@@ -490,7 +490,17 @@ Luz do dia (sol, sombras azuladas, céu, brilho e saturação das cores): tudo e
 | Salvamento automático | 60 s, e ao sair | Provisório |
 | Tentativas em caso de falha | 5, com espera crescente | Provisório |
 | Validade da trava de sessão | 180 s sem renovação | Provisório |
-| Versão do formato | 13 | Provisório |
+| Versão do formato | 18 | Provisório |
+
+**Estatísticas do Creator Hub (`StatsConfig`)**, pedido do dono (01/01/2027)
+
+| Parâmetro | Valor |
+|---|---|
+| Envio somado (renda, vendas e caixotes) | a cada 60 s, e ao sair |
+| Limite do Roblox | 120 eventos por minuto + 20 por jogador online |
+| Funil do tutorial | 9 passos, de "Entrou no jogo" a "Terminou o tutorial" |
+| Funil "Regioes" | o fim do tutorial e o primeiro ovo de cada região, da 2 à 7, levado à base |
+| Evento "Minutos jogados ate chegar" | tempo jogado até o fim do tutorial e até cada região, só de quem começou depois desta versão |
 
 ## 12. Prêmios (`RewardConfig`)
 

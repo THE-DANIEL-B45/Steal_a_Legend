@@ -36,11 +36,11 @@ local function pay(player: Player, data: Types.PlayerData, creatureIds: { string
 	end
 	local parts = {}
 	if #creatureIds > 0 then
-		local amount = services.RewardService.giveMoney(player, RewardConfig.discoverySeconds * #creatureIds)
+		local amount = services.RewardService.giveMoney(player, RewardConfig.discoverySeconds * #creatureIds, "index")
 		table.insert(parts, `${Format.number(amount)}`)
 	end
 	if diamonds > 0 then
-		services.DiamondService.add(player, diamonds)
+		services.DiamondService.add(player, diamonds, "index")
 		table.insert(parts, `{Format.number(diamonds)} diamonds`)
 	end
 	local look = if #parts > 1 then "gift" elseif diamonds > 0 then "diamonds" else "money"

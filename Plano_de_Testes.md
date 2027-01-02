@@ -712,3 +712,10 @@ Ficou pendente das fases anteriores:
 - [x] [Claude] Dias 2 e 6 do Diário entregam 200 e 1.000 diamantes; 5 e 20 min das Recompensas entregam 30 e 100.
 - [x] [Claude] Os cartões das duas janelas mostram o diamante e a quantidade certa.
 - [ ] [Você] Os testadores gostaram? As vendas de diamantes com Robux caíram?
+
+## Estatísticas do Creator Hub (01/01/2027)
+- [x] [Claude] Ganhos menos gastos enviados dão exatamente o saldo de dinheiro e de diamantes, passando por quase todas as origens e todos os gastos.
+- [x] [Claude] O tutorial e a chegada a uma região nova enviam os passos e o tempo; repetir a região não envia de novo.
+- [x] [Claude] Um save antigo carrega sem perder nada e fica fora dos funis.
+- [ ] [Você] Publicar e reiniciar os servidores, jogar um pouco e conferir em "Ver eventos" se os eventos chegaram.
+- [ ] [Você] No dia seguinte, os gráficos de Economia, Funis e Explorar têm dados.

@@ -53,7 +53,7 @@ local function step(player: Player, state: State)
 		data.pendingMoney -= amount
 		state.collectedAt = now
 		state.sentAt = now
-		EconomyService.addMoney(player, amount)
+		EconomyService.addMoney(player, amount, "creatures")
 	elseif income > 0 and now - state.sentAt >= UPDATE_SECONDS then
 		state.sentAt = now
 		services.DataService.markChanged(player)
@@ -83,7 +83,7 @@ function EconomyService.playerRemoving(player: Player)
 	states[player] = nil
 end
 
-function EconomyService.addMoney(player: Player, amount: number)
+function EconomyService.addMoney(player: Player, amount: number, source: string, detail: string?)
 	local data = services.DataService.get(player)
 	if not isValidAmount(amount) then
 		warn(`[EconomyService] valor recusado: {amount}`)
@@ -92,16 +92,18 @@ function EconomyService.addMoney(player: Player, amount: number)
 	if data then
 		data.money += amount
 		services.DataService.markChanged(player)
+		services.StatsService.earned(player, "money", amount, source, detail)
 	end
 end
 
-function EconomyService.trySpend(player: Player, amount: number): boolean
+function EconomyService.trySpend(player: Player, amount: number, sink: string, detail: string?): boolean
 	local data = services.DataService.get(player)
 	if not data or not isValidAmount(amount) or data.money < amount then
 		return false
 	end
 	data.money -= amount
 	services.DataService.markChanged(player)
+	services.StatsService.spent(player, "money", amount, sink, detail)
 	return true
 end
 
@@ -109,9 +111,11 @@ end
 function EconomyService.reset(player: Player)
 	local data = services.DataService.get(player)
 	if data then
+		local lost = data.money - PlayerConfig.startMoney
 		data.money = PlayerConfig.startMoney
 		data.pendingMoney = 0
 		services.DataService.markChanged(player)
+		services.StatsService.spent(player, "money", lost, "rebirth")
 	end
 end
 

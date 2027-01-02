@@ -45,7 +45,7 @@ local function buy(player: Player, id: any): Types.Result
 	if data.amulets[amulet.id] then
 		return fail("You already have that amulet.")
 	end
-	if not services.DiamondService.trySpend(player, amulet.price) then
+	if not services.DiamondService.trySpend(player, amulet.price, "amulet", amulet.id) then
 		return { ok = false, missing = { kind = "diamonds", amount = amulet.price - data.diamonds } }
 	end
 	data.amulets[amulet.id] = true
