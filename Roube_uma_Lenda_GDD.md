@@ -545,9 +545,9 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
   |---|---|
   | 1 min | Dinheiro: 20 s de renda **[TESTAR]** |
   | 3 min | Velocidade: 1 min de esteira **[TESTAR]** |
-  | 5 min | Dinheiro: 1 min de renda **[TESTAR]** |
+  | 5 min | 30 diamantes **[TESTAR]** |
   | 10 min | **Criatura Épica aleatória**, já chocada, direto na mochila |
-  | 20 min | Dinheiro: 3 min de renda **[TESTAR]** |
+  | 20 min | 100 diamantes **[TESTAR]** |
   | 30 min | **2x dinheiro e Velocidade por 10 min** |
 
 - **Diário:** um prêmio por dia, em um ciclo de 7. Quem falta **continua de onde parou**, sem voltar ao dia 1.
@@ -555,11 +555,11 @@ Chefe, Índice e outras recompensas são calculados pelo **ganho por segundo** d
   | Dia | Prêmio |
   |---|---|
   | 1 | Dinheiro: 3 min de renda **[TESTAR]** |
-  | 2 | Ovo Raro aleatório |
+  | 2 | 200 diamantes **[TESTAR]** |
   | 3 | Ovo Épico aleatório |
   | 4 | Velocidade: 5 min de esteira **[TESTAR]** |
   | 5 | Ovo Lendário aleatório |
-  | 6 | Dinheiro: 10 min de renda **[TESTAR]** |
+  | 6 | 1.000 diamantes **[TESTAR]** |
   | 7 | Ovo Mítico aleatório + dinheiro (20 min de renda) + Velocidade (10 min de esteira) **[TESTAR]** |
 
 - **Região dos ovos e criaturas dados como prêmio:** a mais distante entre as criaturas que o jogador tem; sem criaturas, a região 1. Vêm sem modificador, e a qualidade é sorteada como em qualquer ovo.

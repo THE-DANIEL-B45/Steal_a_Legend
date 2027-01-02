@@ -707,3 +707,8 @@ Ficou pendente das fases anteriores:
 - [ ] [Você] Os testadores entendem que precisam passar pelo portal azul? O visual agrada?
 - [ ] [Você] O som de erro da esteira se ouve e está sutil o bastante?
 - [ ] [Você] No celular de verdade: o jogo não trava quando o muro sobe?
+
+## Diamantes no Diário e nas Recompensas (01/01/2027)
+- [x] [Claude] Dias 2 e 6 do Diário entregam 200 e 1.000 diamantes; 5 e 20 min das Recompensas entregam 30 e 100.
+- [x] [Claude] Os cartões das duas janelas mostram o diamante e a quantidade certa.
+- [ ] [Você] Os testadores gostaram? As vendas de diamantes com Robux caíram?

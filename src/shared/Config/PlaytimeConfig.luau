@@ -7,9 +7,9 @@ export type PlaytimePrize = Types.Prize & { minutes: number }
 local prizes: { PlaytimePrize } = {
 	{ minutes = 1, moneySeconds = 20 }, -- [TESTAR]
 	{ minutes = 3, velocidadeSeconds = 60 }, -- [TESTAR]
-	{ minutes = 5, moneySeconds = 60 }, -- [TESTAR]
+	{ minutes = 5, diamonds = 30 }, -- [TESTAR]
 	{ minutes = 10, creature = "Épico" },
-	{ minutes = 20, moneySeconds = 3 * 60 }, -- [TESTAR]
+	{ minutes = 20, diamonds = 100 }, -- [TESTAR]
 	{ minutes = 30, boostSeconds = 10 * 60 },
 }
 

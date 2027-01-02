@@ -511,9 +511,9 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 |---|---|
 | 1 | 20 s de renda |
 | 3 | 60 s de esteira |
-| 5 | 60 s de renda |
+| 5 | 30 diamantes (pedido do dono, 01/01/2027) |
 | 10 | Criatura Épica |
-| 20 | 180 s de renda |
+| 20 | 100 diamantes (pedido do dono, 01/01/2027) |
 | 30 | Bônus 2x por 600 s |
 
 **Diário (`DailyConfig`).** Tipos: GDD. Tamanhos: provisórios.
@@ -521,11 +521,11 @@ Todo prêmio vale alguns segundos do ganho do jogador, nunca uma parte do saldo 
 | Dia | Prêmio |
 |---|---|
 | 1 | 180 s de renda |
-| 2 | Ovo Raro |
+| 2 | 200 diamantes (pedido do dono, 01/01/2027) |
 | 3 | Ovo Épico |
 | 4 | 300 s de esteira |
 | 5 | Ovo Lendário |
-| 6 | 600 s de renda |
+| 6 | 1.000 diamantes (pedido do dono, 01/01/2027) |
 | 7 | Ovo Mítico + 1.200 s de renda + 600 s de esteira |
 
 **Rebalanceamento de 26/12/2026** (histórico: os upgrades de slots agora são de 2 em 2, seção 8). Os prêmios de dinheiro caíram e os slots 5 a 8 subiram, porque dava para comprar todos os slots em cerca de 5 minutos. Minuto de cada compra em uma simulação de jogador ativo (mediana de 60 partidas; é uma estimativa, não um teste com jogadores):
